@@ -709,21 +709,72 @@ body.washon.washadv #meanswrap{display:block!important}body.washon.washstory #st
 .bpanel{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 16px}
 .bpanel .rbox{margin:0 0 12px}
 .kinfo{margin:8px 0 14px}
-/* 26-11-2026: taalknoppen en Licht/Donker vol en gelijkmatig over de breedte van de pagina verspreiden */
-header .tools{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;gap:8px!important;box-sizing:border-box}
-header .tools .seg{display:flex!important;width:100%!important;box-sizing:border-box;min-height:46px!important;padding:4px!important;gap:4px!important}
-header .tools .seg.lang{flex-wrap:wrap!important}
-header .tools .seg.lang button{flex:1 1 0!important;min-width:72px;font-size:13.5px!important;padding:8px 6px!important;min-height:40px!important;white-space:nowrap}
-header .tools .seg:not(.lang){width:auto!important;max-width:220px;align-self:center;margin:0 auto}#rolegroups{border-bottom:0!important;padding-bottom:14px!important;margin-bottom:18px!important}.rolegroup.nlg{border-top:0!important}header .tools .seg:not(.lang) button{flex:0 0 auto!important;min-width:84px;font-size:13.5px!important;padding:6px 14px!important;min-height:38px!important}
+/* 30-11-2026: compacte taalknop links naast Licht/Donker (past altijd op mobiel & DeX) + klassieke Taaktickets CSS */
+header .tools{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;width:100%!important;gap:8px!important;box-sizing:border-box;position:relative}
+.langwrap{position:relative;display:inline-flex;align-items:center}
+#lang-toggle{min-height:40px;padding:6px 14px;font-size:14px;font-weight:700;border-radius:10px;border:2px solid var(--ink,#1e293b);background:var(--panel,#fff);color:var(--ink,#1e293b);cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+header .tools .seg.lang{display:none!important;position:absolute;top:calc(100% + 6px);left:0;z-index:1200;min-width:210px;max-width:min(92vw,300px);flex-direction:row!important;flex-wrap:wrap!important;padding:8px!important;gap:6px!important;background:var(--panel,#fff);border:2px solid var(--ink,#1e293b);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.18)}
+header .tools .seg.lang.open{display:flex!important}
+header .tools .seg.lang button{flex:1 1 45%!important;min-width:88px;font-size:13.5px!important;padding:8px 8px!important;min-height:40px!important;white-space:nowrap}
+header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-height:40px!important;padding:3px!important;gap:4px!important}#rolegroups{border-bottom:0!important;padding-bottom:14px!important;margin-bottom:18px!important}.rolegroup.nlg{border-top:0!important}header .tools .seg:not(.lang) button{flex:0 0 auto!important;min-width:74px;font-size:13.5px!important;padding:6px 12px!important;min-height:36px!important}
+/* Klassieke taaktickets (contract-look met perforatielijn) */
+.tboard{display:flex;flex-direction:column;gap:12px;margin:10px 0 14px}
+.tstatbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border-radius:10px;background:#eef2ff;border:1.5px solid #c7d2fe;font-size:14px}
+.tticket{position:relative;background:#fffdf7;border:2px solid #1e293b;border-left:8px solid #0f766e;border-radius:12px;box-shadow:3px 3px 0 rgba(30,41,59,.14);overflow:hidden;color:#1e293b}
+.tticket.done{border-left-color:#15803d;background:#f0fdf4}
+.tticket.remote{border-left-color:#2563eb}
+.tticket.market{border-left-color:#d97706}
+.ttop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:12px 14px 8px;flex-wrap:wrap}
+.tnum{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:18px;font-weight:900;letter-spacing:.04em;color:#0f766e;background:#ccfbf1;padding:3px 9px;border-radius:6px;border:1px solid #5eead4}
+.tticket.done .tnum{color:#15803d;background:#dcfce7;border-color:#86efac}
+.tticket.remote .tnum{color:#1d4ed8;background:#dbeafe;border-color:#93c5fd}
+.tticket.market .tnum{color:#b45309;background:#fef3c7;border-color:#fcd34d}
+.tfee{text-align:right}
+.tfee .tamt{font-size:20px;font-weight:900;color:#0f172a;line-height:1.1}
+.tfee .tmeta{font-size:12px;font-weight:700;color:#475569;margin-top:2px}
+.tbody{padding:4px 14px 10px}
+.ttitle{font-size:16px;font-weight:800;margin:0 0 4px;line-height:1.25}
+.tdesc{font-size:13.5px;color:#334155;margin:0 0 8px;line-height:1.4}
+.tprogwrap{display:flex;align-items:center;gap:8px;margin:6px 0 8px}
+.tprogbar{flex:1;height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden;border:1px solid #cbd5e1}
+.tprogfill{height:100%;background:#0f766e;transition:width .2s}
+.tticket.done .tprogfill{background:#15803d}
+.tprogtxt{font-size:12.5px;font-weight:700;color:#334155;white-space:nowrap}
+.tfoot{border-top:2px dashed #94a3b8;background:#f8fafc;padding:7px 14px;font-size:11.5px;line-height:1.35;color:#475569}
+.tact{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.tsumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:10px 0 14px}
+.tsumcard{background:#fff;border:1.5px solid #cbd5e1;border-radius:10px;padding:10px 12px}
+.tsumcard b{display:block;font-size:14px;color:#0f172a;margin-bottom:3px}
+.tsumcard .tsumval{font-size:16px;font-weight:800;color:#0f766e}
+.tsumcard small{display:block;font-size:12.5px;color:#475569;margin-top:3px;line-height:1.35}
+.arr{font-weight:900;font-size:1.15em;line-height:1;display:inline-block}
 </style>
 
 <div class="book">
 <header>
   <div class="tools">
-    <div class="seg lang" role="group" aria-label="Taal / Language"><button id="lang-en">English</button><button id="lang-es">Español</button><button id="lang-fr">Français</button><button id="lang-nl">Nederlands</button><button id="lang-su">Susu</button><button id="lang-sw">Swahili</button><button id="lang-tw">Twi</button></div>
+    <div class="langwrap">
+      <button type="button" id="lang-toggle" aria-expanded="false" aria-haspopup="true">🌐 <span id="lang-cur">English</span> ▾</button>
+      <div class="seg lang" id="lang-menu" role="group" aria-label="Taal / Language"><button id="lang-en">English</button><button id="lang-es">Español</button><button id="lang-fr">Français</button><button id="lang-nl">Nederlands</button><button id="lang-su">Susu</button><button id="lang-sw">Swahili</button><button id="lang-tw">Twi</button></div>
+    </div>
     <a class="btn" id="askjump" href="#" hidden></a>
     <div class="seg" role="group" aria-label="Licht / Donker"><button type="button" id="th-light"></button><button type="button" id="th-dark"></button></div>
   </div>
+  <script>
+  (function(){
+   var t=document.getElementById('lang-toggle'), m=document.getElementById('lang-menu'), c=document.getElementById('lang-cur');
+   if(!t||!m) return;
+   function syncLbl(){
+    var on=m.querySelector('button[aria-pressed="true"]');
+    if(on&&c) c.textContent=on.textContent;
+   }
+   t.addEventListener('click',function(e){ e.stopPropagation(); var open=!m.classList.contains('open'); m.classList.toggle('open',open); t.setAttribute('aria-expanded',String(open)); });
+   m.addEventListener('click',function(){ setTimeout(function(){ syncLbl(); m.classList.remove('open'); t.setAttribute('aria-expanded','false'); },0); });
+   document.addEventListener('click',function(e){ if(!m.contains(e.target)&&e.target!==t){ m.classList.remove('open'); t.setAttribute('aria-expanded','false'); } });
+   window.addEventListener('load',function(){ setTimeout(syncLbl,120); });
+   setTimeout(syncLbl,300);
+  })();
+  </script>
   <p class="langnote" id="langnote" hidden></p>
   <!-- PAUZE 29-10-2026: <h1><span class="sun">☀</span> <span id="t1"></span> <span id="t2"></span></h1> stond boven de knoppen -->
 <h1><span class="sun">☀</span> <span id="t1"></span> <span id="t2"></span></h1>
@@ -922,20 +973,109 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;align-self:ce
  }
  function shortcuts(){
   var w=document.getElementById('wshort'); if(!w)return;
-  /* 21-11-2026: Werk met ons is compleet: alle betaalde werkplekken, elk met een korte uitleg (Data Collector en SketchUp Tekenaar erbij) */
-  var N=nl(), W=[
-   {id:'aanmeld',t:N?'Data Collector':'Data Collector',d:N?'Je spreekt vrouwen in je buurt, vraagt hoe ze nu wassen en koken en meet prijzen. Per taak krijg je een vergoeding; zie de Prijslijst.':'You talk to women in your neighbourhood, ask how they wash and cook now, and measure prices. You get a fee per task; see the Price list.'},
-   {id:'sketchup',t:N?'SketchUp Tekenaar':'SketchUp Drawer',d:N?'Je tekent onze machines netjes in SketchUp. De maten staan klaar. Je vergoeding is de tijd van een vakman maal het uurtarief, vooraf afgesproken.':'You draw our machines neatly in SketchUp. The measurements are ready. Your fee is a craftsman\'s time times the hourly rate, agreed in advance.'},
-   {id:'jong_gh',d:N?'Je bouwt mee aan de pers en de wasmachine in Kumasi, met een vergoeding per taak.':'You help build the press and the washing machine in Kumasi, with a fee per task.'},
-   {id:'jong_nl',d:N?'Je denkt en bouwt mee met tijd en ideeën: tekeningen, software of een slimme oplossing.':'You think and build along with time and ideas: drawings, software or a smart solution.'},
-   {id:'ondernemer',d:N?'Je plaatst en beheert later apparaten in je buurt, betaald per taak.':'Later you place and manage devices in your neighbourhood, paid per task.'}];
-  W.forEach(function(it){
-   var src=it.id==='sketchup'?document.getElementById('skbtn'):document.querySelector('#rolegroups .role[data-r="'+it.id+'"]');
-   var tt=it.t||(src?src.textContent.trim():''); if(!tt)return;
-   var b=document.createElement('button'); b.type='button'; b.className='btn'; b.style.cssText='display:block;width:100%;margin:8px 0;text-align:left';
-   b.innerHTML='<b></b><br><small></small>'; b.firstChild.textContent=tt; b.lastChild.textContent=it.d;
-   b.onclick=function(){ open=null; fill(); try{ var sk=document.querySelector('#tour:not([hidden]) [data-tv="skip"]'); if(sk) sk.click(); }catch(e){} var blocked=!!(src&&src.disabled); if(src&&!blocked){ if(it.id==='sketchup'){ if(src.getAttribute('aria-pressed')!=='true') src.click(); } else src.click(); } try{ var m=document.getElementById('main'); var tg=blocked?document.getElementById('rolegroups'):(it.id==='sketchup'?document.getElementById('roledia'):null); (tg||document.querySelector('h1')||m).scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} };
-   w.appendChild(b);
+  /* 30-11-2026: Werk met ons dominant op Taaktickets (samenwerken op afstand), samenvatting per type persoon/activiteit/waarde, persoonlijke voortgang + taakticket Teksten nakijken (TAAL-T1) */
+  var N=nl();
+  function getLs(k){ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } }
+  var quotes=getLs('wash_mat_quotes')||{};
+  var qAll=getLs('wash_q')||[];
+  var matCnt=Object.keys(quotes).length;
+  var hhCnt=qAll.filter(function(x){return x.rec&&(x.rec.blok==='nulmeting'||x.rec.onderdeel==='vragenlijst')}).length;
+  var compCnt=qAll.filter(function(x){return x.rec&&x.rec.onderdeel==='compound'}).length;
+  var waQuotes=Object.keys(quotes).filter(function(k){return quotes[k]&&quotes[k].bron==='whatsapp'}).length;
+  var txtDone=!!getLs('wash_taal_done');
+  var dcDone=(hhCnt>=5?1:0)+(compCnt>=1?1:0)+(matCnt>=5?1:0)+(waQuotes>=3?1:0)+(matCnt>=50?1:0);
+  var totalDone=dcDone+(txtDone?1:0);
+  var totalAvail=9;
+
+  var html='';
+  html+='<div class="rbox" style="margin-top:6px;background:#f0fdfa;border:1.5px solid #5eead4">';
+  html+='<h3 style="margin-top:0;color:#0f766e">'+(N?'Zo werken wij samen op afstand: met Taaktickets':'How we work together remotely: with Task Tickets')+'</h3>';
+  html+='<p style="margin:6px 0">'+(N?'Elke klus in dit project — van prijzen meten en teksten nakijken tot zagen, bouwen en keuren — is een duidelijk <b>taakticket</b> met een eigen nummer, een vaste vergoeding via MoMo en korte spelregels. Geen vast contract nodig: je kiest een open ticket, rondt het af en krijgt betaald per taak.':'Every job in this project — from measuring prices and checking texts to building and inspecting — is a clear <b>task ticket</b> with its own number, a fixed fee via MoMo and clear rules. No permanent contract needed: pick an open ticket, complete it and get paid per task.')+'</p>';
+  html+='<div class="tstatbar"><span><b>'+(N?'Jouw ticket-overzicht op deze telefoon:':'Your ticket progress on this phone:')+'</b> '+totalDone+(N?' gedaan · ':' done · ')+Math.max(0,totalAvail-totalDone)+(N?' direct beschikbaar':' directly available')+'</span><span><b>'+(N?'Projecttotaal: 100+ taaktickets':'Project total: 100+ task tickets')+'</b></span></div>';
+  html+='</div>';
+
+  html+='<h4 style="margin:12px 0 6px">'+(N?'Overzicht taaktickets per rol & activiteit (machine 1 + voorbereiding)':'Task tickets overview by role & activity (machine 1 + preparation)')+'</h4>';
+  html+='<div class="tsumgrid">';
+  var sums=N?[
+   ['Data Collectors (Kumasi)','5 tickets · tot GH₵ 303','Wijkgesprekken, erf & wasvrouwen, buurtwinkels, bellen/WhatsApp en marktronde Suame/Adum'],
+   ['Teksten nakijken (op afstand)','1+ tickets · GH₵ 7 / ronde','Twi, Engels of Nederlands nakijken vanuit huis — apart van Data Collection'],
+   ['Bouwers (Kumasi — duo)','51 tickets · GH₵ 7.081','Staal zagen & boren, frame, ton, pers, elektra, plaatsen en proefdraaien'],
+   ['Mama Manager & Dochter','21 tickets · GH₵ 1.378','Begeleiding op het erf, opslag, wekelijkse controle en overdracht'],
+   ['Vakmensen & Test-wasvrouwen','10 tickets · GH₵ 310','Veiligheidskeuring door automonteur & elektricien + eerste proefwassen'],
+   ['SketchUp & Techniek (op afstand)','Tickets op maat','3D-tekeningen, software & slimme verbeteringen — vooraf afgesproken tarief']
+  ]:[
+   ['Data Collectors (Kumasi)','5 tickets · up to GH₵ 303','Neighbourhood interviews, compound & washerwomen, local shops, calls/WhatsApp & Suame/Adum market'],
+   ['Text checkers (remote)','1+ tickets · GH₵ 7 / round','Check Twi, English or Dutch texts from home — separate from Data Collection'],
+   ['Builders (Kumasi — duo)','51 tickets · GH₵ 7,081','Cutting & drilling steel, frame, drum, press, wiring, installation & testing'],
+   ['Mama Manager & Daughter','21 tickets · GH₵ 1,378','Compound guidance, storage, weekly checks and handover'],
+   ['Specialists & Trial washers','10 tickets · GH₵ 310','Safety inspection by auto mechanic & electrician + first trial washes'],
+   ['SketchUp & Tech (remote)','Custom tickets','3D drawings, software & smart improvements — fee agreed in advance']
+  ];
+  sums.forEach(function(s){
+   html+='<div class="tsumcard"><b>'+s[0]+'</b><div class="tsumval">'+s[1]+'</div><small>'+s[2]+'</small></div>';
+  });
+  html+='</div>';
+
+  html+='<h4 style="margin:12px 0 6px">'+(N?'Direct starten met een open taakticket':'Start directly with an open task ticket')+'</h4>';
+  html+='<div class="tboard" id="wticketboard"></div>';
+  w.innerHTML=html;
+
+  var tb=document.getElementById('wticketboard'); if(!tb) return;
+  var cards=[
+   {id:'aanmeld',num:'DC-T1..T5',cls:'',amt:N?'Tot GH₵ 303':'Up to GH₵ 303',meta:N?'MoMo · lopend / WhatsApp / trotro':'MoMo · on foot / WhatsApp / trotro',
+    t:N?'Data Collector in Kumasi (5 taaktickets)':'Data Collector in Kumasi (5 task tickets)',
+    d:N?'Kies zelf losse tickets: interviews met vrouwen, erf & wasvrouwen, buurtwinkels op loopafstand, bellen/WhatsApp naar winkels en de marktronde Suame/Adum.':'Pick individual tickets: interviews with women, compound & washerwomen, local shops on foot, calling/WhatsApping shops, and Suame/Adum market round.',
+    prog:dcDone+'/5',pct:Math.round((dcDone/5)*100),done:dcDone>=5,
+    btn:N?'Aanmelden / tickets bekijken ▶':'Sign up / view tickets ▶'},
+   {id:'taal_ticket',num:'TAAL-T1',cls:'remote',amt:'GH₵ 7',meta:N?'MoMo · thuis op afstand · geen reiskosten':'MoMo · remote from home · no travel',
+    t:N?'Teksten nakijken (Twi, Engels of Nederlands)':'Check the texts (Twi, English or Dutch)',
+    d:N?'Lees de vragen en teksten op deze pagina na en geef aan welke zinnen niet natuurlijk klinken of beter kunnen. Losse taak, helemaal apart van Data Collection.':'Read through the questions and texts on this page and point out sentences that do not sound natural or can be improved. Separate task, unrelated to Data Collection.',
+    prog:txtDone?(N?'✓ Gedaan':'✓ Done'):(N?'Open (0/1)':'Open (0/1)'),pct:txtDone?100:0,done:txtDone,
+    btn:N?'Start ticket TAAL-T1 ▶':'Start ticket TAAL-T1 ▶'},
+   {id:'sketchup',num:'SKETCH-T1',cls:'remote',amt:N?'Vaktarief × tijd':'Craft rate × time',meta:N?'Op afstand · vooraf afgesproken':'Remote · agreed in advance',
+    t:N?'SketchUp Tekenaar (3D-machines)':'SketchUp Drawer (3D machines)',
+    d:N?'Teken de pers, wasmachine en kookapparaten netjes in SketchUp. Alle maten en 3D-voorbeelden staan al klaar.':'Draw the press, washing machine and cooking devices neatly in SketchUp. All measurements and 3D examples are ready.',
+    prog:N?'Open':'Open',pct:0,done:false,
+    btn:N?'Bekijk SketchUp-ticket ▶':'View SketchUp ticket ▶'},
+   {id:'jong_gh',num:'BOUW-T1',cls:'market',amt:N?'51 tickets · GH₵ 7.081':'51 tickets · GH₵ 7,081',meta:N?'Kumasi · MoMo per afgerond ticket':'Kumasi · MoMo per completed ticket',
+    t:N?'Meebouwen in Kumasi (pers & ZonTon)':'Build along in Kumasi (press & SunSpin)',
+    d:N?'Bouw in tweetallen aan het stalen frame (bouten, niet lassen), de ton, de pers en de elektra — stap voor stap per goedgekeurd ticket.':'Build in pairs on the steel frame (bolted, no welding), drum, press and wiring — step by step per approved ticket.',
+    prog:N?'Start na marktmetingen':'Starts after market checks',pct:0,done:false,
+    btn:N?'Meer over meebouwen ▶':'More about building ▶'},
+   {id:'ondernemer',num:'ONDERN-T1',cls:'',amt:N?'21+ tickets · beheer':'21+ tickets · management',meta:N?'Kumasi · vergoeding per taak':'Kumasi · fee per task',
+    t:N?'Sociaal ondernemen in je buurt':'Social entrepreneurship in your area',
+    d:N?'Plaats en beheer apparaten op compounds in je eigen wijk en verdien per afgeronde beheer- of begeleidingstaak.':'Place and manage devices in compounds in your own area and earn per completed management or support task.',
+    prog:N?'Start na eerste proef':'Starts after first trial',pct:0,done:false,
+    btn:N?'Bekijk ondernemersrol ▶':'View entrepreneur role ▶'},
+   {id:'jong_nl',num:'NL-T1',cls:'remote',amt:N?'Vrijwillig / op afspraak':'Voluntary / by agreement',meta:N?'Nederland · op afstand':'Netherlands · remote',
+    t:N?'Meedenken & meebouwen (Nederland)':'Think & build along (Netherlands)',
+    d:N?'Help mee met tijd, tekeningen, software of slimme oplossingen vanuit Nederland.':'Help out with time, drawings, software or smart solutions from the Netherlands.',
+    prog:N?'Open':'Open',pct:0,done:false,
+    btn:N?'Doe mee vanuit NL ▶':'Join from NL ▶'}
+  ];
+  var rulesSmall=N?'Spelregels ticket: geen vast dienstverband · uitbetaling via MoMo na controle door John · geen namen/gezichten op foto\u2019s · eerlijk en zorgvuldig werken.':'Ticket rules: no permanent employment · MoMo payout after John checks your work · no names/faces in photos · honest, careful work.';
+  cards.forEach(function(c){
+   var elT=document.createElement('div');
+   elT.className='tticket'+(c.done?' done':'')+(c.cls?' '+c.cls:'');
+   elT.innerHTML=
+    '<div class="ttop"><span class="tnum">'+c.num+'</span><div class="tfee"><div class="tamt">'+c.amt+'</div><div class="tmeta">'+c.meta+'</div></div></div>'+
+    '<div class="tbody"><div class="ttitle">'+c.t+'</div><p class="tdesc">'+c.d+'</p>'+
+    '<div class="tprogwrap"><div class="tprogbar"><div class="tprogfill" style="width:'+c.pct+'%"></div></div><span class="tprogtxt">'+c.prog+'</span></div>'+
+    '<div class="tact"><button type="button" class="btn primary" style="min-height:40px;font-size:14px">'+c.btn+'</button></div></div>'+
+    '<div class="tfoot">'+rulesSmall+'</div>';
+   var btn=elT.querySelector('button');
+   btn.onclick=function(){
+    open=null; fill();
+    try{ var sk=document.querySelector('#tour:not([hidden]) [data-tv="skip"]'); if(sk) sk.click(); }catch(e){}
+    if(c.id==='taal_ticket'){
+     if(window.__openTextTicket){ window.__openTextTicket(); return; }
+    }
+    var src=c.id==='sketchup'?document.getElementById('skbtn'):document.querySelector('#rolegroups .role[data-r="'+c.id+'"]');
+    var blocked=!!(src&&src.disabled);
+    if(src&&!blocked){ if(c.id==='sketchup'){ if(src.getAttribute('aria-pressed')!=='true') src.click(); } else src.click(); }
+    try{ var m=document.getElementById('main'); var tg=blocked?document.getElementById('rolegroups'):(c.id==='sketchup'?document.getElementById('roledia'):null); (tg||document.querySelector('h1')||m).scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){}
+   };
+   tb.appendChild(elT);
   });
  }
  ['prijs','werk','spel'].forEach(function(k){ var b=document.getElementById('bb-'+k); if(b)b.onclick=function(){ open=(open===k)?null:k; fill(); if(open){ try{ document.getElementById('bp-'+k).scrollIntoView({behavior:'smooth',block:'nearest'}); }catch(e){} } }; });
@@ -1004,7 +1144,7 @@ const PRESET = {
   hh_mix:{hkGroot:0,hkKlein:4,hkZakje:0,gasMaat:3,gasKeer:1,gasBedrag:62,hkRest:20,gasRest:50}};
 const seenN=new Set(); const BASE0 = Object.assign({}, BASE); /* vaste testwaarden voor de Rekencontrole: gedeelde instellingen uit de database mogen die niet veranderen */
 let S = Object.assign({}, BASE);
-let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ modelStamp="30-11-2026 07:50", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
+let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ modelStamp="30-11-2026 11:20", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
 window.__cur=function(){return curPref};
 
 /* ---------- Rollen ---------- */
@@ -2326,7 +2466,7 @@ function bump(){ document.querySelectorAll(".tile .v").forEach(v=>{ v.classList.
 const KL=[["arbeid","Vergoeding voor werk","Labour","#1baf7a"],["zon","Zonnepaneel","Solar panel","#f2c200"],["elektro","Elektrotechnische materialen","Electrical materials","#2a78d6"],["veilig","Veiligheid","Safety","#d93a30"],["hout","Hout","Wood","#8b5a2b"],["vervoer","Vervoer","Transport","#8a8f9c"],["overig","Andere kosten","Other costs","#8a5bd6"]];
 /* Bron: tabblad Taartdata in de Sheet (BOM). [naam,euro,kanaal] kanaal: L=lokaal (Kumasi of Nederland), A=AliExpress */
 const PIES=[
- {nl:"Kleding Pers",en:"Clothes Press (wringer)",k:{overig:126.77,arbeid:3.08},top:[["Waslijn: 6 touwen en 2 palen met rode hoekprofielen (stalen hoekstukken met gaten waar de touwen doorheen lopen)",68.69,"L"],["4 voorweekbakken met deksel",18.15,"L"],["Bouten, ringen, moeren, spijkers en schroeven",14.62,"L"],["Staal: twee buizen van 2 inch voor de staanders en een persarm van vierkante buis; hardhout voor de stamper (prijs nog navragen)",10.69,"L"],["Emmer met gaatjes en een ronde stalen persschijf met HDPE (kunststof dat niet roest)",6.92,"L"],["Busje, touw en een stuk autoband",4.62,"L"],["Lage opvangbak voor het uitgeperste water",3.08,"L"]],arb:[["Bouwer: pers in elkaar zetten en op maat maken",2.69],["Lasser of elektricien: een kwartier, alleen als het nodig is",0.38]]}, /* 25-11-2026: pakket per erf uit Html-tekst Deel 18 (€ 130 = materiaal + € 3 vergoeding); staal, geen hout */
+ {nl:"Kleding Pers",en:"Clothes Press (wringer)",k:{overig:126.77,arbeid:3.08},top:[["Waslijn: 6 touwen en 2 palen met rode hoekprofielen (stalen hoekstukken met gaten waar de touwen doorheen lopen)",68.69,"L"],["4 voorweekbakken met deksel",18.15,"L"],["Bouten, ringen, moeren, spijkers en schroeven",14.62,"L"],["Staal: twee buizen van 2 inch voor de staanders, een persarm van vierkante buis en een stalen persstang (geen hardhout)",10.69,"L"],["Emmer met gaatjes en een ronde stalen persschijf met HDPE (kunststof dat niet roest)",6.92,"L"],["Busje, touw en een stuk autoband",4.62,"L"],["Lage opvangbak voor het uitgeperste water",3.08,"L"]],arb:[["Bouwer: pers in elkaar zetten en op maat maken",2.69],["Lasser of elektricien: een kwartier, alleen als het nodig is",0.38]]}, /* 25-11-2026: pakket per erf uit Html-tekst Deel 18 (€ 130 = materiaal + € 3 vergoeding); staal, geen hout */
  {nl:"ZonTon",en:"SunSpin",k:{zon:131.38,elektro:168.77,veilig:46.69,arbeid:217.77,vervoer:18.62,overig:383.08},top:[["Vergoedingen voor bouwen en keuren",217.77,"L"],["Frame van metaal (hoekijzer: staal in de vorm van een L; alles met bouten vastgezet)",133.23,"L"],["Zonnepaneel 200 Wp met frame",131.38,"L"],["Veiligheid, kasten en Twi-kaart",46.69,"L"],["Twee motoren 24 V, tweedehands, met koeling en spatkap",66.92,"L"],["Huur gereedschap en opslag",66.46,"L"],["Ton van 120 liter",36.31,"L"],["Aandrijving zonder riem",37.31,"L"],["Laadregelaar, relais en dioden",34.0,"L"],["Voedingskast met slot",41.0,"L"],["Waterleiding naar de machine",33.23,"L"],["Thermostaat en tijdklok",26.62,"L"],["Bouten, ringen en moeren voor het frame",26.92,"L"],["Vervoer",18.62,"L"],["Accu's",18.46,"L"],["Tellers",16.0,"L"],["Afvoerput met pluiszeef",8.62,"L"],["Laadstroombegrenzer",6.77,"L"]],arb:[["Bouwer 1: meten, voedingskast, drukwiel, spatkap, proefwassen begeleiden, waslijnen en leiding, overdragen",33.69],["Bouwer 2: meten, ton, kast en elektra, afvoer en put, Twi-kaart, overdragen",32.92],["Bouwer 1 en 2 samen: metaalpakket zagen, boren en vijlen, frame en wieg monteren, binnenribben, paneelframe, vervoer",54.62],["Keuring door de Auto-Monteur en de elektricien, test-wasvrouwen, dochter van de mama, Mama Manager en pot voor eerlijk gemelde fouten",96.54]]}, /* 25-11-2026: uit Html-tekst Deel 18 (BOM blokken, totaal GH₵ 12.562 = € 966); frame van metaal, geen hout */
  {nl:"Alles-Beschermer",en:"All-Protector",k:{elektro:16.91,veilig:15.39,arbeid:1.79,overig:12.46},top:[["Aardlekschakelaar 30 mA (beschermt tegen een schok)",11.54,"L"],["Vermogensregelaar 4000 W, vast op 450 W",9.23,"L"],["Spatwaterdichte doos",6.92,"L"],["Zekering 6 A (schakelt af als de regelaar doorslaat)",3.85,"L"],["Kleinmateriaal en koelplaatje",3.08,"L"],["Stekker 13 A",2.69,"L"],["Snoer 3 × 1,5 mm², 2 m",2.69,"L"],["Stopcontact voor de eigen waterkoker",1.92,"L"],["Kabelwartels, 2 stuks",1.54,"L"],["Gebruikerskaart met plaatjes",0.92,"L"],["Beveiliging tegen spanningspieken",0.38,"L"]],arb:[["Bouwhulp: 40 minuten (doos boren, monteren, snoer en stekker)",0.51],["Elektricien: 50 minuten (bedraden, afregelen op 450 W, veiligheidstest)",1.28]]}, /* 20-11-2026: onderdelenlijst Gemini, basis; schatting, nog nameten in Kumasi */
  {nl:"Alles-Koker Start",en:"All-Cooker Start",k:{zon:0,elektro:18.5,veilig:14.5,arbeid:8.85,vervoer:8,overig:17.23},top:[["Stekker die uitschakelt bij lekstroom (aardlek)",12,"L"],["Energiemeter met display en stroomring",9,"L"],["Verlengsnoer 3 × 1,5 mm², 5 m",6.15,"L"],["Vermogensregelaar (draaiknop)",5,"L"],["Houten kooktafeltje",4.62,"L"],["Kunststof doos",2,"L"],["Snoer 3 × 1,5 mm²",1.92,"L"],["Zekering 6,3 A traag met houder",1.5,"L"],["Interne bedrading en hulzen",1.5,"L"],["Ingang en contrastekker",1.5,"L"],["Stopcontact met randaarde",1.5,"L"],["Stekker Ghana type G",1.15,"L"],["Beveiliging tegen oververhitting van de regelaar",1,"L"],["Triplex frontpaneel (gelaserd)",1,"L"],["Anti-draaiblokjes",0.38,"L"]]},
@@ -3296,7 +3436,7 @@ function done(box){
   const cp=btn(T("Kopieer antwoorden (zonder telefoonnummer)","Copy answers (without phone number)"),"btn",async()=>{ const txt=JSON.stringify(queue().filter(x=>!x.synced).map(x=>x.rec)); try{ await navigator.clipboard.writeText(txt); cp.textContent=T("Gekopieerd","Copied"); }catch(e){ const ta=document.createElement("textarea"); ta.value=txt; ta.className="iv73in"; box.appendChild(ta); ta.select(); } });
   box.appendChild(cp);
 }
-function status(){ const s=el("iv73status"); if(!s) return; const q=queue(), n=q.filter(x=>!x.synced).length; s.textContent=T(n+" interview(s) wachten op verzenden; "+(q.length-n)+" verzonden.",n+" interview(s) waiting to be sent; "+(q.length-n)+" sent."); }
+function status(){ const s=el("iv73status"); if(!s) return; const q=queue(), n=q.filter(x=>!x.synced).length; s.textContent=n?T("✓ Opgeslagen op je telefoon ("+n+"). Wordt automatisch verstuurd zodra je internet hebt.","✓ Saved on your phone ("+n+"). Will be sent automatically when you have internet."):T("✓ Alles is veilig ontvangen.","✓ Everything has been received safely."); }
 let syncing=false;
 async function sync(){
   if(syncing) return; syncing=true;
@@ -3542,10 +3682,10 @@ function aanGo(n,volgende){return {go:function(i){return i===n?-1:volgende}}}
 var WA_NUMMER='31623164839';
 function waUrl(c){return 'https://wa.me/'+WA_NUMMER+'?text='+encodeURIComponent((NL()?'Mijn Data Collector-code: ':'My Data Collector code: ')+c)}
 var AANMELD=[
-[14,'aanmeld','Deel 1 — In je eigen wijk (lopend): je houdt 5 korte gesprekken met vrouwen over wassen en koken, vraagt de prijs van houtskool en gas bij 3 verkopers, en bekijkt 1 binnenplaats op water en zon. Past dit bij jou?','Part 1 — In your own area (on foot): you hold 5 short talks with women about washing and cooking, ask 3 sellers for charcoal and gas prices, and check 1 compound for water and sun. Does this suit you?',JA1,{go:function(i){return i===3?-1:15}}],
-[15,'aanmeld','Deel 2 — Materialen prijzen (eerst in je eigen wijk, daarna Suame Magazine / Adum): begin eerst lopend bij 1 of 2 bouw- of elektrawinkels in je eigen buurt (PVC, spijkers, schroeven, buizen, verf, kabels, stopcontacten) om rustig ervaring op te doen met de app. Voor standaardmateriaal kun je winkeliers ook via WhatsApp prijzen vragen met de kant-en-klare 1-tik lijst in de app; voor tweedehands onderdelen (zoals motoren/boor) en metaalwerkplaatsen ga je langs of vraag je een foto. Ga daarna met de trotro naar Suame Magazine of Adum (2 winkels per onderdeel). Wil je dit doen?','Part 2 — Material prices (start in your own area first, then Suame Magazine / Adum): start on foot at 1 or 2 local hardware or electrical shops in your own neighbourhood (PVC, nails, screws, pipes, paint, cables, sockets) to get comfortable with the app first. For standard materials you can also request prices via WhatsApp using the ready-made 1-tap list in the app; for second-hand parts (such as motors/drill) and metalwork workshops, visit in person or ask for a photo. After that, take the trotro to Suame Magazine or Adum (2 shops per item). Do you want to do this?',JA1,{go:function(i){return i===3?-1:16}}],
+[14,'aanmeld','Taaktickets in je eigen buurt (lopend): (DC-T1) 5 korte gesprekken met vrouwen over koken en wassen; (DC-T2) 1 erf (compound) bekijken, houtskool & gas bij 3 verkopers en 2 wasvrouwen (informeel) of buurtbedrijven vragen; (DC-T3) 1–2 bouw- of elektrawinkels op loopafstand voor de eerste materiaalprijzen. Past dit bij jou?','Task tickets in your own area (on foot): (DC-T1) 5 short talks with women about cooking and washing; (DC-T2) inspect 1 compound, check charcoal & gas at 3 sellers and ask 2 washerwomen (informal) or local businesses; (DC-T3) visit 1–2 hardware or electrical shops within walking distance for the first material prices. Does this suit you?',JA1,{go:function(i){return i===3?-1:15}}],
+[15,'aanmeld','Taaktickets bellen/WhatsApp & marktronde: (DC-T4) Bellen en WhatsApp naar winkels (met kant-en-klare 1-tik lijst in de app voor standaardmaterialen, incl. beltegoed & data); (DC-T5) Marktronde in Suame Magazine of Adum voor specifieke en tweedehands onderdelen (zoals motoren, staal en werkplaatsen, 2 winkels per onderdeel, incl. trotro retour). Wil je dit doen?','Task tickets for calling/WhatsApp & market round: (DC-T4) Calling and WhatsApping shops (using the ready-made 1-tap list in the app for standard materials, incl. airtime & data); (DC-T5) Market round in Suame Magazine or Adum for specific and second-hand parts (such as motors, steel and workshops, 2 shops per item, incl. return trotro). Do you want to do this?',JA1,{go:function(i){return i===3?-1:16}}],
 [16,'aanmeld',"Foto's en privacy: bij een klein deel van de materialen en bij een binnenplaats maak je 1 foto. De app verkleint alleen de foto die jij kiest en bewaart die apart in de app-opslag op je telefoon — wij hebben nooit toegang tot jouw andere foto's. Zet nooit mensen op de foto. Vind je dit goed?",'Photos and privacy: for a small number of materials and for a compound you take 1 photo. The app only resizes the photo you choose and keeps it separately in the app storage on your phone — we never have access to your other photos. Never put people in a photo. Do you agree?',JA2,{go:function(i){return i===3?-1:17}}],
-[17,'aanmeld','Vergoeding via MoMo (na controle door John): 1 wijkdag = GH₵ 81 (incl. GH₵ 10 mobiele data) en 1 volledige marktdag Suame/Adum = GH₵ 184 (incl. GH₵ 16 trotro retour en GH₵ 10 data). Samen GH₵ 265 voor ongeveer 2 dagen werk die je zelf indeelt. Dit is geen vaste baan en we beloven geen werk voor later. Vind je dit eerlijk en duidelijk?','Fee via MoMo (after John checks your entries): 1 area day = GH₵ 81 (incl. GH₵ 10 mobile data) and 1 full market day in Suame/Adum = GH₵ 184 (incl. GH₵ 16 return trotro and GH₵ 10 data). Together GH₵ 265 for about 2 days of work in your own time. This is not a permanent job and we do not promise future work. Do you find this fair and clear?',JA2,{go:function(i){return i===3?-1:21}}],
+[17,'aanmeld','Vergoeding per taakticket via MoMo (na controle door John): DC-T1 = GH₵ 55, DC-T2 = GH₵ 21, DC-T3 = GH₵ 14, DC-T4 (bellen/WhatsApp incl. GH₵ 10 beltegoed & data) = GH₵ 29, DC-T5 (marktronde Suame/Adum incl. GH₵ 16 trotro retour & GH₵ 10 data) = GH₵ 184. Samen tot GH₵ 303 als je alle tickets afrondt — je kiest per ticket en deelt je eigen tijd in. Dit is geen vaste baan en we beloven geen werk voor later. Vind je dit eerlijk en duidelijk?','Fee per task ticket via MoMo (after John checks your entries): DC-T1 = GH₵ 55, DC-T2 = GH₵ 21, DC-T3 = GH₵ 14, DC-T4 (calling/WhatsApp incl. GH₵ 10 airtime & data) = GH₵ 29, DC-T5 (Suame/Adum market round incl. GH₵ 16 return trotro & GH₵ 10 data) = GH₵ 184. Up to GH₵ 303 in total if you complete all tickets — you choose per ticket in your own time. This is not a permanent job and we do not promise future work. Do you find this fair and clear?',JA2,{go:function(i){return i===3?-1:21}}],
 [18,'aanmeld','Je bekijkt de vragen en antwoorden in {talen} en zegt wat niet klopt of moeilijk te begrijpen is.','You look at the questions and answers in {talen} and say what is wrong or hard to understand.',JA1,{c:function(){return false},go:function(i){return 21}}],
 [19,'aanmeld','Heb je in totaal 2 dagen de tijd om te werken als Data Collector? Je kunt het werk uitvoeren wanneer je wilt.','Do you have 2 days in total to work as a Data Collector? You can do the work whenever you want.',[L('Ja, precies 2 dagen','Yes, exactly 2 days'),L('Ja, meer dan 2 dagen','Yes, more than 2 days'),L('Nee','No'),L('Ik weet het nog niet','I do not know yet'),AN],{c:function(){return false},go:function(i){return 21}}],
 [20,'aanmeld','Je krijgt een vaste vergoeding via MoMo in GH₵ per taak. Vind je dit goed?','You receive a fixed fee via MoMo in GH₵ per task. Do you agree?',JA2,{c:function(){return false},go:function(i){return 21}}],
@@ -3804,6 +3944,68 @@ function placeWrap(){ if(!wrap)return; var kb=document.getElementById('kennisbtn
 function naBoven(){ setTimeout(function(){ try{ var h=document.querySelector('h1'); if(h)h.scrollIntoView({behavior:'smooth',block:'start'}); else window.scrollTo({top:0,behavior:'smooth'}); }catch(e){} },1200); }
 
 var dcFeesOpen=false, dcMoreOpen=false;
+window.__openTextTicket=function(){
+ st.role='scout'; st.blok='scout'; st.saved=null; st.stop=''; st.editRij=undefined;
+ st.a={244:99}; st.skip={}; st.open=st.open||{}; st.tijd={}; st.t0=Date.now(); st.code=maakCode();
+ persist();
+ /* Open direct vraag 266 (Teksten nakijken) als apart taakticket TAAL-T1 */
+ var q266=Q[BY[266]];
+ if(q266){ st.a={}; st.editRij=266; lsSet('wash_taal_done',true); persist(); }
+ render();
+ try{ document.getElementById('washwrap').scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){}
+};
+function dcTicketBoard(){
+ var nl=NL(), box=el('div','tboard');
+ var quotes=lsGet('wash_mat_quotes')||{};
+ var matCnt=Object.keys(quotes).length;
+ var waCnt=Object.keys(quotes).filter(function(k){return quotes[k]&&quotes[k].bron==='whatsapp'}).length;
+ var qAll=queue();
+ var hhCnt=qAll.filter(function(x){return x.rec&&(x.rec.blok==='nulmeting'||x.rec.onderdeel==='vragenlijst')}).length;
+ var compCnt=qAll.filter(function(x){return x.rec&&x.rec.onderdeel==='compound'}).length;
+ var tickets=[
+  {num:'DC-T1',cls:'',amt:'GH₵ 55',meta:nl?'MoMo · lopend in eigen wijk · € 0 reiskosten':'MoMo · on foot in own area · no travel',
+   title:nl?'Wijkgesprekken: 5 vrouwen over koken & wassen':'Neighbourhood talks: 5 women on cooking & washing',
+   desc:nl?'Houd 5 korte gesprekken (ca. 35 min per gesprek) met vrouwen op compounds in je eigen buurt.':'Hold 5 short interviews (approx. 35 min each) with women on compounds in your own area.',
+   cur:Math.min(hhCnt,5),max:5,unit:nl?'gesprekken':'talks',goIdx:0},
+  {num:'DC-T2',cls:'',amt:'GH₵ 21',meta:nl?'MoMo · lopend in eigen wijk · € 0 reiskosten':'MoMo · on foot in own area · no travel',
+   title:nl?'Erf (compound), houtskool/gas & wasvrouwen (informeel)':'Compound check, charcoal/gas & informal washerwomen',
+   desc:nl?'Beoordeel 1 erf incl. 1 foto, meet houtskool & gas bij 3 verkopers en vraag 2 wasvrouwen (informeel) of buurtbedrijven.':'Inspect 1 compound incl. 1 photo, check charcoal & gas at 3 sellers, and ask 2 informal washerwomen or local businesses.',
+   cur:Math.min(compCnt,1),max:1,unit:nl?'erf gecheckt':'compound checked',goIdx:3},
+  {num:'DC-T3',cls:'',amt:'GH₵ 14',meta:nl?'MoMo · lopend in eigen buurt · € 0 reiskosten':'MoMo · on foot in own area · no travel',
+   title:nl?'Buurtwinkels op loopafstand (eerste materiaalprijzen)':'Local shops within walking distance (first prices)',
+   desc:nl?'Bezoek 1–2 bouw- of elektrawinkels op loopafstand (PVC, spijkers, schroeven, verf, kabels, stopcontacten) om rustig met de lijst te starten.':'Visit 1–2 hardware or electrical shops within walking distance (PVC, nails, screws, paint, cables, sockets) to start smoothly.',
+   cur:Math.min(matCnt,10),max:10,unit:nl?'materialen':'items',goIdx:1},
+  {num:'DC-T4',cls:'remote',amt:'GH₵ 29',meta:nl?'MoMo · op afstand · incl. GH₵ 10 beltegoed & data':'MoMo · remote · incl. GH₵ 10 airtime & data',
+   title:nl?'Bellen & WhatsApp naar winkels (standaardmaterialen)':'Calling & WhatsApping shops (standard materials)',
+   desc:nl?'Stuur de kant-en-klare 1-tik WhatsApp-offertelijst naar 6–8 winkels/leveranciers en bel ze na voor prijzen en voorraad.':'Send the ready-made 1-tap WhatsApp quote list to 6–8 shops/suppliers and follow up by phone for prices and stock.',
+   cur:Math.min(waCnt,10),max:10,unit:nl?'WhatsApp-offertes':'WhatsApp quotes',goIdx:1},
+  {num:'DC-T5',cls:'market',amt:'GH₵ 184',meta:nl?'MoMo · incl. GH₵ 16 trotro retour & GH₵ 10 data':'MoMo · incl. GH₵ 16 return trotro & GH₵ 10 data',
+   title:nl?'Marktronde Suame Magazine & Adum (specifiek & tweedehands)':'Market round Suame Magazine & Adum (specific & used)',
+   desc:nl?'Meet de overige materialen en werkplaatsen ter plekke (motoren, accu, ton, staal, zonnepaneel — 2 winkels per onderdeel, foto alleen bij 📷).':'Measure remaining items and workshops in person (motors, battery, drum, steel, solar panel — 2 shops per item, photo only at 📷).',
+   cur:Math.min(matCnt,50),max:50,unit:nl?'materialen':'items',goIdx:1}
+ ];
+ var doneCnt=tickets.filter(function(t){return t.cur>=t.max}).length;
+ var bar=el('div','tstatbar');
+ bar.innerHTML='<span><b>'+(nl?'Jouw taaktickets:':'Your task tickets:')+'</b> '+doneCnt+(nl?' gedaan · ':' done · ')+(tickets.length-doneCnt)+(nl?' nog open':' still open')+'</span><span><b>'+(nl?'Totaal beschikbaar: GH₵ 303':'Total available: GH₵ 303')+'</b></span>';
+ box.appendChild(bar);
+ var rulesTxt=nl?'Spelregels ticket (mini-contract): geen vast dienstverband · vergoeding per afgerond ticket via MoMo na controle door John · nooit gokken · nooit mensen/gezichten op foto\u2019s · bij dozen: doosprijs + aantal + of los kopen kan.':'Ticket rules (mini-contract): no permanent employment · fee per completed ticket via MoMo after John checks your entries · never guess · never people/faces in photos · for boxes: box price + count + whether single pieces are sold.';
+ tickets.forEach(function(tk){
+  var isDone=tk.cur>=tk.max;
+  var pct=Math.round((tk.cur/tk.max)*100);
+  var card=el('div','tticket'+(isDone?' done':'')+(tk.cls?' '+tk.cls:''));
+  card.innerHTML=
+   '<div class="ttop"><span class="tnum">'+tk.num+'</span><div class="tfee"><div class="tamt">'+tk.amt+'</div><div class="tmeta">'+tk.meta+'</div></div></div>'+
+   '<div class="tbody"><div class="ttitle">'+tk.title+'</div><p class="tdesc">'+tk.desc+'</p>'+
+   '<div class="tprogwrap"><div class="tprogbar"><div class="tprogfill" style="width:'+pct+'%"></div></div><span class="tprogtxt">'+(isDone?(nl?'✓ Gedaan':'✓ Done'):(tk.cur+'/'+tk.max+' '+tk.unit))+'</span></div>'+
+   '<div class="tact"><button type="button" class="btn primary" style="min-height:40px;font-size:14px">'+(isDone?(nl?'Nogmaals openen ▶':'Open again ▶'):(nl?'Start '+tk.num+' ▶':'Start '+tk.num+' ▶'))+'</button></div></div>'+
+   '<div class="tfoot">'+rulesTxt+'</div>';
+  card.querySelector('button').onclick=function(){
+   st.a[244]=tk.goIdx; persist(); render();
+  };
+  box.appendChild(card);
+ });
+ return box;
+}
 function dcFeesPanel(){
  var nl=NL();
  var box=el('div','');
@@ -4423,7 +4625,7 @@ function render(){
  syncFocus();
  var fbar=el('div','focusbar');
  fbar.appendChild(el('span','',NL()?'Focus-stand (rustig scherm)':'Focus mode (calm screen)'));
- var fbtn=el('button','btn',focusPaused?(NL()?'Volledig scherm':'Full screen'):(NL()?'← Even naar startscherm':'← View home screen'));
+ var fbtn=el('button','btn',focusPaused?(NL()?'Volledig scherm':'Full screen'):(NL()?'◀ Even naar startscherm':'◀ View home screen'));
  fbtn.type='button';
  fbtn.onclick=function(){ focusPaused=!focusPaused; syncFocus(); render(); if(!focusPaused) window.scrollTo({top:0,behavior:'smooth'}); };
  fbar.appendChild(fbtn);
@@ -4441,7 +4643,7 @@ function render(){
   if(st.blok==='scout'&&st.a[244]===2) wrap.appendChild(dcDailyFeedback());
   wrap.appendChild(el('p','note',tx(T.codeUitleg))); status(wrap);
   if(st.blok==='scout'&&st.a[244]===1){
-   var bSec=el('button','btn primary',NL()?'← Terug naar de materialenlijst (volgende winkel)':'← Back to material list (next shop)');bSec.type='button';
+   var bSec=el('button','btn primary',NL()?'◀ Terug naar de materialenlijst (volgende winkel)':'◀ Back to material list (next shop)');bSec.type='button';
    bSec.onclick=function(){st.saved=null;st.a={244:1};st.skip={};st.editRij=undefined;st.open={};st.tijd={};st.t0=0;st.code=maakCode();persist();render()};
    wrap.appendChild(bSec);
   }
@@ -4465,7 +4667,7 @@ function render(){
  var allDone=!curQ && w.list.length>0;
  if(curQ){
   if(st.blok==='scout'&&curQ[0]===245) wrap.appendChild(dcMapPanel());
-  if(st.blok==='scout'&&curQ[0]===244){ wrap.appendChild(dcFeesPanel()); wrap.appendChild(dcDashboardExtras()); wrap.appendChild(dcPracticeCheck()); }
+  if(st.blok==='scout'&&curQ[0]===244){ wrap.appendChild(dcFeesPanel()); wrap.appendChild(dcTicketBoard()); wrap.appendChild(dcDashboardExtras()); wrap.appendChild(dcPracticeCheck()); }
   if(st.blok==='scout'&&curQ[0]===262.9){
    wrap.appendChild(dcPriceListPanel(curQ));
    applyGlossary(wrap);
@@ -4480,7 +4682,7 @@ function render(){
   var qnav=el('div','qnavrow');
   var leftSlot=el('div','');
   if(curIdx>0 && st.editRij===undefined){
-   var prevB=el('button','btn',NL()?'← Vorige vraag':'← Previous question'); prevB.type='button';
+   var prevB=el('button','btn',NL()?'◀ Vorige vraag':'◀ Previous question'); prevB.type='button';
    prevB.onclick=function(){ var pid=w.list[curIdx-1][0]; delete st.a[pid]; delete st.skip[pid]; persist(); render(); };
    leftSlot.appendChild(prevB);
   }
@@ -4491,7 +4693,7 @@ function render(){
    doneEd.onclick=function(){ st.editRij=undefined; persist(); render(); };
    rightSlot.appendChild(doneEd);
   } else {
-   var nextB=el('button','btn',NL()?'Volgende vraag →':'Next question →'); nextB.type='button';
+   var nextB=el('button','btn',NL()?'Volgende vraag ▶':'Next question ▶'); nextB.type='button';
    nextB.onclick=function(){ st.skip=st.skip||{}; st.skip[curQ[0]]=true; persist(); render(); };
    rightSlot.appendChild(nextB);
   }
@@ -4620,7 +4822,7 @@ function leesbaar(){
 function kopieKnop(){var b=el('button','btn',tx(T.kopie));b.type='button';b.onclick=function(){var txt=leesbaar();
  var done=function(){b.textContent=tx(T.gekopieerd)};var nee=function(){var ta=el('textarea');ta.className='iv73in';ta.value=txt;b.parentNode.appendChild(ta);ta.select()};
  try{navigator.clipboard.writeText(txt).then(done,nee)}catch(e){nee()}};return b}
-function status(box){var q=queue(),n=q.filter(function(x){return !(x.synced||x.hetzner)}).length;if(!q.length)return;box.appendChild(el('p','note',n+tx(T.wacht)+(q.length-n)+tx(T.verzonden)))}
+function status(box){var q=queue(),n=q.filter(function(x){return !(x.synced||x.hetzner)}).length;if(!q.length)return;box.appendChild(el('p','note',n?(NL()?'✓ Opgeslagen op je telefoon ('+n+'). Wordt automatisch verstuurd zodra je internet hebt.':'✓ Saved on your phone ('+n+'). Will be sent automatically when you have internet.'):(NL()?'✓ Alles is veilig ontvangen.':'✓ Everything has been received safely.')))}
 function calcCompoundScore(){
  var s=0, det={};
  // Check Data Collector compound inspection (267..274) or Mama compound questions (97..133)
@@ -5195,7 +5397,9 @@ const RD={ /* 20-11-2026: vloeiende tekst (besluit John) */
           en:["Build along","Do you want to think and build along? You help with time and ideas: drawings, software or a smart solution, because together we build faster and better. That is possible now, during the preparation. First a few questions about your time and talent."]},
  sketchup:{nl:["Tekenen in SketchUp, tegen betaling","We zoeken mensen die onze machines netjes in SketchUp tekenen: de pers, de wasmachine en de kookapparaten. Alle maten staan al klaar in onze maatlijst en in een draaibare 3D-tekening. Voor elke tekening krijg je een vergoeding: de tijd van een vakman maal het uurtarief, vooraf afgesproken. Eerst willen we weten hoeveel ervaring je hebt."],
           en:["Drawing in SketchUp, paid","We are looking for people who neatly draw our machines in SketchUp: the press, the washing machine and the cooking devices. All measurements are ready in our list and in a 3D drawing you can turn. For every drawing you get a fee: a craftsman's time times the hourly rate, agreed in advance. First we want to know how much experience you have."]}};
-RD.giver_gh=RD.giver; RD.scout=RD.aanmeld;
+RD.giver_gh=RD.giver;
+RD.scout={nl:["Data Collector — aan de slag","Welkom terug! Kies hieronder je wijk en open direct een taakticket (DC-T1 t/m DC-T5). Elk ticket heeft een eigen nummer, een vaste vergoeding via MoMo en korte spelregels. Alles wordt op je telefoon bewaard en werkt ook zonder internet op straat."],
+          en:["Data Collector — let\u2019s get started","Welcome back! Pick your area below and open a task ticket (DC-T1 to DC-T5) straight away. Every ticket has its own number, a fixed fee via MoMo and clear rules. Everything is saved on your phone and also works offline on the street."]};
 const SEEN={}; let CUR="";
 let LASTR="", SKA="";
 function skForm(nl){ const O=nl?["Ik begin net","Ik heb al een paar tekeningen gemaakt","Ik teken regelmatig","Ik teken voor mijn werk"]:["I am just starting","I have made a few drawings","I draw regularly","I draw for my work"];
