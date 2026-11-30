@@ -7934,7 +7934,7 @@ let th=-0.9, ph=1.05, R=3200; const tgt=new THREE.Vector3();
 function load(k){ if(G) scene.remove(G); if(LAB) scene.remove(LAB); PARTS=[]; ANIM=null; G=new THREE.Group(); LAB=new THREE.Group(); scene.add(G); scene.add(LAB);
  const rows=MATEN.filter(r=>r.m===k); rows.forEach(r=>{ const o=maak(r); G.add(o); PARTS.push(o); });
  BOX.setFromObject(G); const c=BOX.getCenter(new THREE.Vector3()), s=BOX.getSize(new THREE.Vector3()), big=Math.max(s.x,s.y*1.3,s.z);
- tgt.copy(c); window.__c0=c.clone(); R=big*2.15; window.__R0=R; th=-0.85; ph=1.08; { const vis=grid.visible; scene.remove(grid); const gx=Math.ceil((s.x+300)/200)*200, gz=Math.ceil((s.z+300)/200)*200; grid=mkGrid(gx,gz); grid.visible=vis; scene.add(grid); } grid.position.set(c.x,0,c.z); const lk=big/2600;
+ tgt.copy(c); window.__c0=c.clone(); R=big*1.35; window.__R0=R; th=-0.85; ph=1.08; { const vis=grid.visible; scene.remove(grid); const gx=Math.ceil((s.x+300)/200)*200, gz=Math.ceil((s.z+300)/200)*200; grid=mkGrid(gx,gz); grid.visible=vis; scene.add(grid); } grid.position.set(c.x,0,c.z); const lk=big/2600;
  let li=0; const LM=new THREE.LineBasicMaterial({color:0x2a3a8f,depthTest:false}); /* 20-11-2026: elk label met een lijn naar wat het aanwijst */
  rows.forEach((r,i)=>{ if(!r.label) return; const o=PARTS[i]; const b=new THREE.Box3().setFromObject(o); const cc=b.getCenter(new THREE.Vector3()); const k=Math.max(.45,lk);
   const an=new THREE.Vector3(cc.x,b.max.y,cc.z), lp=new THREE.Vector3(cc.x,b.max.y+(260+(li%3)*170)*k,cc.z); li++;
