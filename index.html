@@ -760,6 +760,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
 .tprogtxt{font-size:12.5px;font-weight:700;color:#334155;white-space:nowrap}
 .tfoot{border-top:2px dashed #94a3b8;background:#f8fafc;padding:7px 14px;font-size:11.5px;line-height:1.4;color:#475569}
 .tact{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.tcompact{box-shadow:none;border-width:1.5px;border-left-width:6px;margin:0}.tcompact .trow{display:flex;align-items:center;gap:8px;width:100%;min-height:56px;padding:8px 10px;background:transparent;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}.tcompact .trow .tnum{font-size:13px;padding:2px 6px;flex:none}.tcompact .trtitle{flex:1;font-size:14px;font-weight:700;line-height:1.25}.tcompact .trright{display:flex;flex-direction:column;align-items:flex-end;flex:none;font-size:14px}.tcompact .trright small{font-size:12px;color:#475569}.tcompact .trarr{flex:none;font-size:16px}.tboard{gap:8px}.dcmeer{margin-top:14px}
 .tsumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:10px 0 14px}
 .tsumcard{background:#fff;border:1.5px solid #cbd5e1;border-radius:10px;padding:10px 12px}
 .tsumcard b{display:block;font-size:14px;color:#0f172a;margin-bottom:3px}
@@ -1252,7 +1253,7 @@ const PRESET = {
   hh_mix:{hkGroot:0,hkKlein:4,hkZakje:0,gasMaat:3,gasKeer:1,gasBedrag:62,hkRest:20,gasRest:50}};
 const seenN=new Set(); const BASE0 = Object.assign({}, BASE); /* vaste testwaarden voor de Rekencontrole: gedeelde instellingen uit de database mogen die niet veranderen */
 let S = Object.assign({}, BASE);
-let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ modelStamp="01-12-2026 13:14 (version 0.88)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
+let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ modelStamp="01-12-2026 13:29 (version 0.89)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
 window.__cur=function(){return curPref};
 
 /* ---------- Rollen ---------- */
@@ -4075,7 +4076,7 @@ function noteer(q,i,open){ if(st.editRij===q[0]&&i!==undefined&&(!q[4]||!q[4][i]
 function placeWrap(){ if(!wrap)return; /* 0.85: ook Leer John staat in de pagina zelf (in de onderste balk werd het scherm leeg in de Focus-stand) */ { var mn=document.getElementById('main'); if(mn&&mn.parentNode&&wrap.nextElementSibling!==mn) mn.parentNode.insertBefore(wrap,mn); } }
 function naBoven(){ setTimeout(function(){ try{ var h=document.querySelector('h1'); if(h)h.scrollIntoView({behavior:'smooth',block:'start'}); else window.scrollTo({top:0,behavior:'smooth'}); }catch(e){} },1200); }
 
-var dcFeesOpen=false, dcMoreOpen=false;
+var dcFeesOpen=false, dcMoreOpen=false, dcOpenTk='';
 window.__openTextTicket=function(){
  st.role='scout'; st.blok='scout'; st.saved=null; st.stop=''; st.editRij=undefined;
  st.a={244:99}; st.skip={}; st.open=st.open||{}; st.tijd={}; st.t0=Date.now(); st.code=maakCode();
@@ -4141,72 +4142,76 @@ function dcTicketBoard(){
  var whoLine=(nl?'Wijk: ':'Area: ')+'<b>'+curWijk+'</b> · '+(nl?'Jouw code: ':'Your code: ')+'<b>'+curCode+'</b>'+(curDuo?' · Duo: <b>'+curDuo+'</b>':'');
 
  var tickets=[
-  {num:'DC-T1a',hdr:'DC-T1a | Data Collector Ticket 1a',cls:'',amt:dcFee('DC-T1a'),
+  {num:'DC-T1a',kort:nl?'5 interviews wasvrouwen':'5 interviews with washerwomen',hdr:'DC-T1a | Data Collector Ticket 1a',cls:'',amt:dcFee('DC-T1a'),
    meta:nl?dcS().pay+' · lopend · incl. '+dcN(dcS().dS)+' telefoondata':dcS().pay+' · on foot · incl. '+dcN(dcS().dS)+' phone data',
    title:nl?'Interview jonge wasvrouwen (Wassen met zonnestroom)':'Interview young washerwomen (Washing with solar power)',
    desc:nl?'Interview 5 jonge vrouwen die voor geld wassen. Op jouw telefoon; zij heeft er zelf geen nodig.':'Interview 5 young women who wash clothes for money. Use your phone; she does not need one.',
    cur:Math.min(t1aCnt,5),max:5,unit:nl?'interviews':'interviews',openRole:'was0'},
-  {num:'DC-T1b',hdr:'DC-T1b | Data Collector Ticket 1b',cls:'',amt:dcFee('DC-T1b'),
+  {num:'DC-T1b',kort:nl?'5 interviews kokende vrouwen':'5 interviews with cooking women',hdr:'DC-T1b | Data Collector Ticket 1b',cls:'',amt:dcFee('DC-T1b'),
    meta:nl?dcS().pay+' · lopend · incl. '+dcN(dcS().dS)+' telefoondata':dcS().pay+' · on foot · incl. '+dcN(dcS().dS)+' phone data',
    title:nl?'Interview jonge kokende vrouwen (Goedkoper & lekker koken)':'Interview young cooking women (Cook cheaper & tastier)',
    desc:nl?'Interview 5 jonge vrouwen die thuis koken (op houtskool of gas) één-op-één op jouw telefoon. Zij gebruiken zelf geen mobiel.':'Interview 5 young women who cook at home (on charcoal or gas) one-on-one on your phone. They do not use a phone themselves.',
    cur:Math.min(t1bCnt,5),max:5,unit:nl?'interviews':'interviews',openRole:'hh_charcoal'},
-  {num:'DC-T1c',hdr:'DC-T1c | Data Collector Ticket 1c',cls:'',amt:dcFee('DC-T1c'),
+  {num:'DC-T1c',kort:nl?'2 interviews mogelijke ondernemers':'2 interviews with future entrepreneurs',hdr:'DC-T1c | Data Collector Ticket 1c',cls:'',amt:dcFee('DC-T1c'),
    meta:nl?dcS().pay+' · lopend · incl. '+dcN(dcS().dS)+' telefoondata':dcS().pay+' · on foot · incl. '+dcN(dcS().dS)+' phone data',
    title:nl?'Interview mogelijke sociaal ondernemer (Sociaal ondernemen)':'Interview potential social entrepreneur (Social entrepreneurship)',
    desc:nl?'Interview 2 ondernemende vrouwen of mannen in de wijk die later apparaten op een erf willen beheren, één-op-één op jouw telefoon.':'Interview 2 enterprising women or men in the neighbourhood who want to manage devices on a compound, one-on-one on your phone.',
    cur:Math.min(t1cCnt,2),max:2,unit:nl?'interviews':'interviews',openRole:'ondernemer'},
-  {num:'DC-T2',hdr:'DC-T2 | Data Collector Ticket 2',cls:'',amt:dcFee('DC-T2'),
+  {num:'DC-T2',kort:nl?'1 erf + 3 verkopers + 2 wasvrouwen':'1 compound + 3 sellers + 2 washerwomen',hdr:'DC-T2 | Data Collector Ticket 2',cls:'',amt:dcFee('DC-T2'),
    meta:nl?dcS().pay+' · lopend · incl. '+dcN(dcS().dS)+' telefoondata':dcS().pay+' · on foot · incl. '+dcN(dcS().dS)+' phone data',
    title:nl?'1 potentieel veelbelovend erf + houtskool/gas + wasvrouwen':'1 potentially promising compound + charcoal/gas + washerwomen',
    desc:nl?'Zoek 1 veelbelovend erf (actieve wasvrouwen, water, zon, dak; 1 foto). Meet houtskool/gas bij 3 verkopers en spreek 2 wasvrouwen.':'Find 1 promising compound (active washerwomen, water, sun, roof; 1 photo). Check charcoal/gas at 3 sellers and talk to 2 washerwomen.',
    cur:Math.min(compCnt,6),max:6,unit:nl?'delen (1 erf, 3 verkopers, 2 wasvrouwen)':'parts (1 compound, 3 sellers, 2 washerwomen)',goIdx:3},
-  {num:'DC-T3',hdr:'DC-T3 | Data Collector Ticket 3',cls:'',amt:dcFee('DC-T3'),
+  {num:'DC-T3',kort:nl?'Prijzen in winkels in je buurt':'Prices in shops near you',hdr:'DC-T3 | Data Collector Ticket 3',cls:'',amt:dcFee('DC-T3'),
    meta:nl?dcS().pay+' · lopend · incl. '+dcN(dcS().dS)+' telefoondata':dcS().pay+' · on foot · incl. '+dcN(dcS().dS)+' phone data',
    title:nl?'Buurtwinkels op loopafstand (eerste materiaalprijzen)':'Local shops within walking distance (first prices)',
    desc:nl?'Bezoek 1 tot 2 bouw- of elektrawinkels op loopafstand voor alledaagse spullen zoals PVC, spijkers, schroeven, verf, kabels en stopcontacten.':'Visit 1 or 2 hardware or electrical shops within walking distance for everyday items such as PVC, nails, screws, paint, cables and sockets.',
    cur:Math.min(wijkCnt,10),max:10,unit:nl?'materialen':'items',goIdx:1,locFilter:'WIJK'},
-  {num:'DC-T4',hdr:'DC-T4 | Data Collector Ticket 4',cls:'remote',amt:dcFee('DC-T4'),
+  {num:'DC-T4',kort:nl?'Prijzen via bellen en WhatsApp':'Prices by phone and WhatsApp',hdr:'DC-T4 | Data Collector Ticket 4',cls:'remote',amt:dcFee('DC-T4'),
    meta:nl?dcS().pay+' · op afstand · incl. '+dcN(dcS().dL)+' beltegoed en telefoondata':dcS().pay+' · remote · incl. '+dcN(dcS().dL)+' phone credit and data',
    title:nl?'Bellen & WhatsApp naar winkels (offertes direct naar John)':'Calling & WhatsApping shops (forward quotes straight to John)',
    desc:nl?'Stuur de 1-tik WhatsApp-lijst naar 6–8 winkels en bel na. Stuur hun prijzen direct door naar John (+31 6 2316 4839).':'Send the 1-tap WhatsApp list to 6–8 shops and call them. Forward their replies straight to John (+31 6 2316 4839).',
    cur:Math.min(waCnt,10),max:10,unit:nl?'WhatsApp-offertes':'WhatsApp quotes',goIdx:1,locFilter:'ALL'},
-  {num:'DC-T5',hdr:'DC-T5 | Data Collector Ticket 5',cls:'market',amt:dcFee('DC-T5'),
+  {num:'DC-T5',kort:nl?'Prijzen op de grote markt':'Prices at the main market',hdr:'DC-T5 | Data Collector Ticket 5',cls:'market',amt:dcFee('DC-T5'),
    meta:nl?dcS().pay+' · incl. '+dcN(dcS().tr)+' '+dcS().vv+' retour & '+dcN(dcS().dL)+' telefoondata':dcS().pay+' · incl. '+dcN(dcS().tr)+' return '+dcS().vv+' & '+dcN(dcS().dL)+' phone data',
    title:nl?'Marktronde '+dcS().markt+' (specifiek & tweedehands)':'Market round '+dcS().markt+' (specific & used)',
    desc:nl?'Voor materialen die niet in de wijk te koop zijn, zoals staalprofielen, 24V-motoren, accu, ton, zonnepaneel en werkplaatsen. Maak alleen een foto bij het camera-icoon.':'For items not available in local neighbourhoods, such as steel profiles, 24V motors, battery, drum, solar panel and workshops. Take a photo only where the camera icon is shown.',
    cur:Math.min(marktCnt,50),max:50,unit:nl?'materialen':'items',goIdx:1,locFilter:'MARKT'},
-  {num:'DC-T6',hdr:'DC-T6 | Data Collector Ticket 6',cls:'remote',amt:dcFee('DC-T6'),
+  {num:'DC-T6',kort:nl?'Prijzen op AliExpress':'Prices on AliExpress',hdr:'DC-T6 | Data Collector Ticket 6',cls:'remote',amt:dcFee('DC-T6'),
    meta:nl?dcS().pay+' · vanaf je telefoon · incl. '+dcN(dcS().dS)+' telefoondata':dcS().pay+' · from your phone · incl. '+dcN(dcS().dS)+' phone data',
    title:nl?'AliExpress & online import (moeilijk te vinden materialen)':'AliExpress & online import (hard-to-find parts)',
    desc:nl?'Beantwoord 4 korte vragen over jouw ervaring met AliExpress in jouw stad (aankomst, ophalen, douane) en zoek daarna vanaf je telefoon de prijzen inclusief verzending voor ~'+impTot+' speciale import-onderdelen op.':'Answer 4 quick questions on your experience with AliExpress in your city (delivery, pickup, customs) and then look up phone prices including shipping for ~'+impTot+' special import parts.',
    cur:impCnt,max:impTot,unit:nl?'import-items':'import items',openAli:true},
-  {num:'DC-T7',hdr:'DC-T7 | Data Collector Ticket 7',cls:'market',amt:dcFee('DC-T7'),
+  {num:'DC-T7',kort:nl?'8 vragen aan een vakman':'8 questions to an expert',hdr:'DC-T7 | Data Collector Ticket 7',cls:'market',amt:dcFee('DC-T7'),
    meta:nl?dcS().pay+' · zelfde dag als ticket 5 (geen extra vervoer) · incl. '+dcN(dcS().dS)+' telefoondata':dcS().pay+' · same day as ticket 5 (no extra transport) · incl. '+dcN(dcS().dS)+' phone data',
    title:nl?'Vraag het de vakman: PVC-buis, kraan en mengribben in de ton':'Ask the expert: PVC pipe, tap and mixing ribs in the drum',
-   desc:nl?'Stel op '+dcS().markt1+' 8 korte vragen aan een PVC-winkel en een bouwer. Maak 3 foto\u2019s (geen mensen).':'Ask a PVC shop and a builder op '+dcS().markt1+' 8 short questions. Take 3 photos (no people).',
+   desc:nl?'Stel op '+dcS().markt1+' 8 korte vragen aan een PVC-winkel en een bouwer. Maak 3 foto\u2019s (geen mensen).':'Ask a PVC shop and a builder at '+dcS().markt1+' 8 short questions. Take 3 photos (no people).',
    cur:Math.min(tkCnt('DC-T7'),1),max:1,unit:nl?'vragenlijst':'question list',openVak:true}
  ];
  var doneCnt=tickets.filter(function(t){return t.cur>=t.max}).length;
  var bar=el('div','tstatbar');
- bar.innerHTML='<span><b>'+(nl?'Jouw taaktickets:':'Your task tickets:')+'</b> '+doneCnt+(nl?' gedaan · ':' done · ')+(tickets.length-doneCnt)+(nl?' nog open':' still open')+'</span><div style="font-size:12px;color:#475569;margin-top:4px">'+(nl?'Opmerking: alles wat je hebt verstuurd blijft veilig bewaard bij John, ook als je later een andere telefoon gebruikt.':'Note: everything you have sent stays safely with John, even if you switch to another phone later.')+'</div>';
+ bar.innerHTML='<span><b>'+(nl?'Kies een ticket':'Choose a ticket')+'</b> · '+doneCnt+(nl?' gedaan · ':' done · ')+(tickets.length-doneCnt)+(nl?' open':' open')+'</span>';
  box.appendChild(bar);
+ box.appendChild(el('p','note',nl?'Tik op een ticket voor uitleg en de startknop. Je kiest zelf welke en wanneer.':'Tap a ticket for details and the start button. You choose which ones and when.'));
  var rulesBox=document.createElement('details'); rulesBox.className='tfoot'; rulesBox.style.cssText='margin:0 0 10px;padding:8px 10px;border-radius:8px;background:#fff8e1;border:1px solid #f0d68a';
  rulesBox.innerHTML=nl?'<summary><b>Spelregels voor alle tickets</b> (tik om te lezen)</summary><ol style="margin:6px 0 0 18px;padding:0"><li>We verkopen niets en beloven niets.</li><li>Geen vast dienstverband: je krijgt betaald per taak.</li><li>Geen namen. Geen mensen op foto\u2019s.</li><li>Help niet met de antwoorden. Gok nooit.</li><li>Alleen per doos te koop? Schrijf: doosprijs + aantal in de doos + los te koop ja/nee.</li><li>Betaling via '+dcS().pay+' binnen 2 dagen nadat John je werk heeft goedgekeurd. De ticketcode is de betaalreferentie; de '+dcS().pay+'-kosten betalen wij.</li></ol>':'<summary><b>Rules for all tickets</b> (tap to read)</summary><ol style="margin:6px 0 0 18px;padding:0"><li>We sell nothing and promise nothing.</li><li>No employment: you are paid per task.</li><li>No names. No people in photos.</li><li>Do not help with the answers. Never guess.</li><li>Sold only per box? Write: box price + pieces in the box + single pieces yes/no.</li><li>Paid via '+dcS().pay+' within 2 days after John approves your work. The ticket code is the payment reference; we pay the '+dcS().pay+' fee.</li></ol>';
- box.appendChild(rulesBox);
+ window.__dcRulesBox=rulesBox; /* 0.89: spelregels staan in het blok 'Meer' onder de tickets */
 
  var rulesTxt=nl?'Spelregels ticket: wij verkopen niets en beloven niets · deelnemers mogen altijd stoppen en hun naam wordt niet bewaard · je helpt niet met de antwoorden · uitbetaling via MoMo binnen 2 dagen nadat John je werk heeft goedgekeurd (de ticketcode is de betaalreferentie, de MoMo-kosten betalen wij) · nooit gokken en nooit mensen op foto\u2019s · bij dozen: noteer doosprijs, aantal stuks en of los kopen kan.':'Ticket rules: we sell nothing and promise nothing · participants may stop anytime and no names are kept · do not help with answers · MoMo payout within 2 days after John has approved your work (the ticket code is the payment reference, we pay the MoMo fee) · never guess and never put people in photos · for boxes: record box price, exact count and whether single pieces are sold.';
  tickets.forEach(function(tk){
   var isDone=tk.cur>=tk.max;
   var pct=Math.round((tk.cur/tk.max)*100);
-  var card=el('div','tticket'+(isDone?' done':'')+(tk.cls?' '+tk.cls:''));
+  var card=el('div','tticket tcompact'+(isDone?' done':'')+(tk.cls?' '+tk.cls:''));
+  var isOpen=(dcOpenTk===tk.num);
   card.innerHTML=
-   '<div class="ttop"><span class="tnum">'+tk.hdr+'</span><div class="tfee"><div class="tamt">'+tk.amt+'</div><div class="tmeta">'+tk.meta+'</div></div></div>'+
-   '<div class="tbody"><div style="font-size:12.5px;color:#0f766e;margin:0 0 6px">'+whoLine+'</div><div class="ttitle">'+tk.title+'</div><p class="tdesc">'+tk.desc+'</p>'+
+   '<button type="button" class="trow" aria-expanded="'+isOpen+'"><span class="tnum">'+tk.num+'</span><span class="trtitle">'+(tk.kort||tk.title)+'</span><span class="trright"><b>'+tk.amt+'</b><small>'+(isDone?(nl?'✓ Gedaan':'✓ Done'):(tk.cur+'/'+tk.max))+'</small></span><span class="trarr">'+(isOpen?'▴':'▾')+'</span></button>'+
+   (isOpen?('<div class="tbody"><div class="ttitle">'+tk.title+'</div><div class="tmeta" style="margin:2px 0 6px">'+tk.meta+'</div><p class="tdesc">'+tk.desc+'</p>'+
    '<div class="tprogwrap"><div class="tprogbar"><div class="tprogfill" style="width:'+pct+'%"></div></div><span class="tprogtxt">'+(isDone?(nl?'✓ Gedaan':'✓ Done'):(tk.cur+'/'+tk.max+' '+tk.unit))+'</span></div>'+
-   '<div class="tact"><button type="button" class="btn primary" style="min-height:40px;font-size:14px">'+(isDone?(nl?'Nogmaals openen ▶':'Open again ▶'):(nl?'Start '+tk.num+' ▶':'Start '+tk.num+' ▶'))+'</button></div></div>'+
+   '<div class="tact"><button type="button" class="btn primary tstart" style="min-height:44px;font-size:15px">'+(isDone?(nl?'Nogmaals openen ▶':'Open again ▶'):(nl?'Start '+tk.num+' ▶':'Start '+tk.num+' ▶'))+'</button></div></div>'):'')+
    '';
-  card.querySelector('button').onclick=function(){
+  card.querySelector('.trow').onclick=function(){ dcOpenTk=(dcOpenTk===tk.num)?'':tk.num; render(); setTimeout(function(){ var c=document.querySelector('#washwrap .tcompact .trow[aria-expanded="true"]'); if(c) c.scrollIntoView({behavior:'smooth',block:'nearest'}); },60); };
+  if(!isOpen){ box.appendChild(card); return; }
+  card.querySelector('.tstart').onclick=function(){ dcOpenTk='';
    st.tTicket=undefined; st.dcDeel=undefined;
    if(tk.openRole){
     st.role=tk.openRole; st.blok=(tk.openRole==='ondernemer'?'ond':(tk.openRole==='hh_charcoal'?'koken':'was0'));
@@ -4235,8 +4240,9 @@ function dcFeesPanel(){
  var curW=String(lsGet('wash_wijk')||'').trim();
  if(curW){
   var wbar=el('div','kmapinfo'); wbar.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;padding:8px 10px;border-radius:8px;background:var(--indigo-soft,#eef0fb);border:1px solid #d6daf0';
-  var wl=el('span',''); wl.innerHTML=(nl?'<b>Gekozen wijk:</b> ':'<b>Selected area:</b> ')+curW;
-  var wb=el('button','btn',nl?'Wijk wijzigen':'Change area'); wb.type='button'; wb.style.cssText='min-height:36px;padding:4px 10px;font-size:13px';
+  var _sc=String(lsGet('wash_scoutcode')||'').trim();
+  var wl=el('span',''); wl.innerHTML=(nl?'<b>Wijk:</b> ':'<b>Area:</b> ')+curW+(_sc?(' · '+(nl?'Jouw code: ':'Your code: ')+'<b>'+_sc+'</b>'):'');
+  var wb=el('button','btn',nl?'Wijzig':'Change'); wb.type='button'; wb.style.cssText='min-height:36px;padding:4px 10px;font-size:13px';
   wb.onclick=function(){ lsSet('wash_wijk',''); delete st.a[245]; delete st.skip[245]; persist(); render(); };
   wbar.appendChild(wl); wbar.appendChild(wb); box.appendChild(wbar);
  }
@@ -5010,7 +5016,17 @@ function render(){
  var allDone=!curQ && w.list.length>0;
  if(curQ){
   if(st.blok==='scout'&&curQ[0]===245) wrap.appendChild(dcMapPanel());
-  if(st.blok==='scout'&&curQ[0]===244){ wrap.appendChild(dcFeesPanel()); wrap.appendChild(dcTicketBoard()); wrap.appendChild(dcDashboardExtras()); wrap.appendChild(dcPracticeCheck()); }
+  if(st.blok==='scout'&&curQ[0]===244){ /* 0.89 (verzoek John): eerst alleen de tickets, de rest in 1 inklapbaar blok; de oude keuzevraag 'Wat wil je doen?' niet meer onder het bord */
+   wrap.appendChild(dcFeesPanel()); wrap.appendChild(dcTicketBoard());
+   var meer=el('details','dcbox dcmeer'); meer.open=dcMoreOpen; meer.addEventListener('toggle',function(){ dcMoreOpen=meer.open; });
+   meer.appendChild(el('summary',null,NL()?'Meer: spelregels, jouw voortgang en hulp':'More: rules, your progress and help'));
+   var mIn=el('div',''); mIn.style.marginTop='8px';
+   if(window.__dcRulesBox){ window.__dcRulesBox.open=true; mIn.appendChild(window.__dcRulesBox); }
+   mIn.appendChild(el('p','note',NL()?'Alles wat je hebt verstuurd blijft veilig bewaard bij John, ook als je later een andere telefoon gebruikt.':'Everything you have sent stays safely with John, even if you switch to another phone later.'));
+   mIn.appendChild(dcDashboardExtras()); mIn.appendChild(dcPracticeCheck());
+   meer.appendChild(mIn); wrap.appendChild(meer);
+   return;
+  }
   if(st.blok==='scout'&&curQ[0]===262.9){
    wrap.appendChild(dcPriceListPanel(curQ));
    applyGlossary(wrap);
@@ -5383,8 +5399,7 @@ window.__johnJump=function(mode){
     if(window.__panelClose && document.getElementById('panelfocus')) window.__panelClose(true);
     if(reg!=="af") setReg("af");
     function go(){
-      var sc=null; try{ sc=localStorage.getItem('wash_scoutcode'); }catch(e){}
-      var rb=document.querySelector('#rolegroups [data-r="'+(sc?'scout':'aanmeld')+'"]');
+      var rb=document.querySelector('#rolegroups [data-r="aanmeld"]'); /* 0.89 (besluit John 01-12): altijd identiek aan 'Ik wil Data Collector worden'; wie al een code heeft kiest 'Ik ben Data Collector' */
       if(rb && rb.getAttribute('aria-pressed')!=='true') rb.click();
       window.scrollTo({top:0,behavior:'smooth'});
     }
