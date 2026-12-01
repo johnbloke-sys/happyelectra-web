@@ -766,7 +766,8 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
 .tprogtxt{font-size:12.5px;font-weight:700;color:#334155;white-space:nowrap}
 .tfoot{border-top:2px dashed #94a3b8;background:#f8fafc;padding:7px 14px;font-size:11.5px;line-height:1.4;color:#475569}
 .tact{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
-.tcompact{box-shadow:none;border-width:1.5px;border-left-width:6px;margin:0}.tcompact .trow{display:flex;align-items:center;gap:8px;width:100%;min-height:56px;padding:8px 10px;background:transparent;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}.tcompact .trow .tnum{font-size:13px;padding:2px 6px;flex:none}.tcompact .trtitle{flex:1;font-size:14px;font-weight:700;line-height:1.25}.tcompact .trright{display:flex;flex-direction:column;align-items:flex-end;flex:none;font-size:14px}.tcompact .trright small{font-size:12px;color:#475569}.tcompact .trarr{flex:none;font-size:16px}.tboard{gap:8px}.dcmeer{margin-top:14px}
+.tcompact{box-shadow:none;border-width:1.5px;border-left-width:6px;margin:0}.tlocked{opacity:.6}
+.tcompact .trow{display:flex;align-items:center;gap:8px;width:100%;min-height:56px;padding:8px 10px;background:transparent;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}.tcompact .trow .tnum{font-size:13px;padding:2px 6px;flex:none}.tcompact .trtitle{flex:1;font-size:14px;font-weight:700;line-height:1.25}.tcompact .trright{display:flex;flex-direction:column;align-items:flex-end;flex:none;font-size:14px}.tcompact .trright small{font-size:12px;color:#475569}.tcompact .trarr{flex:none;font-size:16px}.tboard{gap:8px}.dcmeer{margin-top:14px}
 .tsumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:10px 0 14px}
 .tsumcard{background:#fff;border:1.5px solid #cbd5e1;border-radius:10px;padding:10px 12px}
 .tsumcard b{display:block;font-size:14px;color:#0f172a;margin-bottom:3px}
@@ -1285,7 +1286,7 @@ const PRESET = {
   hh_mix:{hkGroot:0,hkKlein:4,hkZakje:0,gasMaat:3,gasKeer:1,gasBedrag:62,hkRest:20,gasRest:50}};
 const seenN=new Set(); const BASE0 = Object.assign({}, BASE); /* vaste testwaarden voor de Rekencontrole: gedeelde instellingen uit de database mogen die niet veranderen */
 let S = Object.assign({}, BASE);
-let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ /* 0.94 */ modelStamp="01-12-2026 20:05 (version 0.95)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
+let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ /* 0.95 */ modelStamp="01-12-2026 22:00 (version 0.96)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
 window.__cur=function(){return curPref};
 
 /* ---------- Rollen ---------- */
@@ -3716,13 +3717,18 @@ var Q=[
 
 /* --- Data Collector: keuze uit rij 244, daarna rij 267 t/m 279 --- */
 [244,'scout','Wat wil je doen?','What do you want to do?',[L('Een erf bekijken','Look at a compound'),L('Een bedrijf vragen naar was','Ask a business about laundry')],{go:function(i){return i===0?267:275}}],
-[267,'scout','Wat is de code van het erf? (geen naam)','What is the code of the compound? (no name)',[L('Zelf invullen: de code van het erf (geen naam)','Fill in yourself: the code of the compound (no name)')],{t:1}],
+[267,'scout','Wat is de code van het erf? Gebruik de code van je erf-tip (geen naam).','What is the code of the compound? Use the code of your compound tip (no name).',[L('Zelf invullen: de code van het erf (geen naam)','Fill in yourself: the code of the compound (no name)')],{t:1,i:L('Zeg eerst: wij zoeken erven voor een proef met een wasmachine op zonne-energie. Er is niets toegezegd; John kiest later samen met de partnerorganisatie.','First say: we are looking for compounds for a trial with a solar washing machine. Nothing has been promised; John chooses later together with the partner organisation.')}],
 [268,'scout','Tel de waslijn op het erf in grote stappen. Hoeveel stappen zijn het?','Count the washing line on the compound in big steps. How many steps is it?',[L('Minder dan 10 stappen','Less than 10 steps'),L('10 tot minder dan 20 stappen','10 to 20 steps'),L('20 tot minder dan 40 stappen','20 to 40 steps'),L('40 stappen of meer','More than 40 steps'),L('Zelf invullen, aantal stappen','Fill in yourself, number of steps')]],
 [269,'scout','Kijk zelf: is er een kraan, een put of een boorput op het erf?','Look for yourself: is there a tap, a well or a borehole in the yard?',[L('Ja, een kraan','Yes, a tap'),L('Ja, een put of boorput','Yes, a well or borehole'),NEE,L('Ik mocht niet kijken','I was not allowed to look'),AN]],
 [270,'scout','Meet de plek onder het dak in grote stappen. Is de plek 3 stappen lang en 2 stappen breed?','Measure the place under the roof in big steps. Is it 3 steps long and 2 steps wide?',[JA,L('Ja, maar kleiner','Yes, but smaller'),L('Nee, er is geen dak','No, there is no roof'),L('Ik mocht niet kijken','I was not allowed to look'),AN]],
 [271,'scout','Kijk rond 12 uur \'s middags naar de plek voor het zonnepaneel. Valt er schaduw op?','Look at the place for the solar panel around 12 noon. Is there shade on it?',[L('Geen schaduw','No shade'),L('Minder dan de helft van de plek in de schaduw','Less than half of the spot in shade'),L('Meer dan de helft van de plek in de schaduw','More than half of the spot in shade'),L('Ik was er niet rond 12 uur','I was not there around 12 noon'),AN]],
 [272,'scout','Waar zie je het zeepwater naartoe lopen?','Where do you see the soapy water go?',[L('In de grond op het erf','Into the ground in the yard'),L('In een open goot','Into an open gutter'),L('In een gesloten afvoer','Into a closed drain'),L('Dat was niet te zien','That could not be seen'),AN]],
-[273,'scout','Belangrijk voor ons model — Hoeveel wasvrouwen wassen er regelmatig kleren voor klanten op dit erf én in de directe straat (weinig, een aantal, of redelijk veel)?','Important for our model — How many washerwomen regularly wash clothes for customers on this compound and in the nearby street (few, several, or quite many)?',[L('0 of 1 (te weinig)','0 or 1 (too few)'),L('2 of 3 (een klein aantal)','2 or 3 (a small number)'),L('4 tot 6 (verschillende)','4 to 6 (several)'),L('7 of meer (redelijk veel / druk)','7 or more (quite many / busy)'),AN]],
+[273,'scout','Hoeveel wasvrouwen wassen regelmatig kleren voor klanten op dit erf of binnen 5 minuten lopen?','How many washerwomen regularly wash clothes for customers on this compound or within 5 minutes walk?',[L('0 of 1 (te weinig)','0 or 1 (too few)'),L('2 of 3 (een klein aantal)','2 or 3 (a small number)'),L('4 tot 6 (verschillende)','4 to 6 (several)'),L('7 of meer (redelijk veel / druk)','7 or more (quite many / busy)'),AN]],
+[273.1,'scout','Hoeveel teilen klantenwas wassen deze wasvrouwen samen in een gewone week? Vraag het hen.','How many tubs of customer laundry do these washerwomen wash together in a normal week? Ask them.',[L('Minder dan 20','Less than 20'),L('20 tot 39','20 to 39'),L('40 tot 60','40 to 60'),L('Meer dan 60','More than 60'),L('Zelf invullen, aantal','Fill in yourself, number')],{n:1}],
+[273.2,'scout','Op hoeveel dagen van de week komt er water uit de kraan of put op het erf?','On how many days a week does water come from the tap or well on the compound?',[L('Elke dag','Every day'),L('5 of 6 dagen','5 or 6 days'),L('3 of 4 dagen','3 or 4 days'),L('2 dagen of minder','2 days or less'),AN],{c:function(){return A(269)===0||A(269)===1}}],
+[273.3,'scout','Is de mama van het erf bijna elke dag op het erf?','Is the mama of the compound on the compound almost every day?',[L('Ja, elke dag','Yes, every day'),L('Ja, de meeste dagen','Yes, most days'),L('Nee, ze is vaak weg','No, she is often away'),L('Er is geen mama die het erf leidt','There is no mama who leads the compound'),AN]],
+[273.4,'scout','Woont er een dochter, zoon of familielid van 18 jaar of ouder met een eigen smartphone op het erf, die Telegram wil gebruiken?','Does a daughter, son or relative aged 18 or older with their own smartphone live on the compound, who wants to use Telegram?',[L('Ja, met eigen smartphone en Telegram','Yes, with own smartphone and Telegram'),L('Ja, eigen smartphone, nog geen Telegram','Yes, own smartphone, no Telegram yet'),L('Ja, maar zonder eigen smartphone','Yes, but without own smartphone'),L('Nee','No'),AN]],
+[273.5,'scout','Mag van de eigenaar een wasmachine, een waslijn en een put voor zeepwater op het erf komen? Vraag het de mama.','Does the owner allow a washing machine, a washing line and a pit for soapy water on the compound? Ask the mama.',[L('Ja, de eigenaar zei ja','Yes, the owner said yes'),L('De mama moet het nog vragen','The mama still has to ask'),L('Nee','No'),L('Weet ik niet','I do not know'),AN]],
 [274,'scout','Maak een foto van de plek voor de wasmachine. Zet geen mensen en geen kleding op de foto.','Take a photo of the place for the washing machine. Do not put people or clothes in the photo.',[L('Foto maken','Take photo')],{foto:1,go:function(){return 0}}],
 [275,'scout','Wie vraag je naar de was? (Vooral wasvrouwen die informeel — zelfstandig, zonder officiële winkel — op een erf of in de wijk voor klanten wassen, én kleine bedrijven in de buurt.)','Who are you asking about laundry? (Especially washerwomen who work informally — on their own, without a formal shop — washing clothes for customers in a compound or neighbourhood, as well as small local businesses.)',[L('Wasvrouw (werkt informeel / zelfstandig voor klanten)','Washerwoman (works informally / independently for customers)'),L('Gastenhuis of hostel','Guesthouse or hostel'),L('Kapper of salon','Hairdresser or salon'),L('Kliniek','Clinic'),L('Eethuis','Eating place'),AN]],
 [276,'scout','Hoeveel minuten lopen is het van het erf naar deze wasvrouw of dit bedrijf?','How many minutes is the walk from the compound to this washerwoman or business?',[L('Minder dan 5 minuten','Less than 5 minutes'),L('5 tot minder dan 10 minuten','5 to 10 minutes'),L('10 tot minder dan 20 minuten','10 to 20 minutes'),L('20 minuten of meer','More than 20 minutes'),L('Zelf invullen, minuten','Fill in yourself, minutes')]],
@@ -3824,7 +3830,7 @@ function aanGo(n,volgende){return {go:function(i){return i===n?-1:volgende}}}
 var WA_NUMMER='31623164839';
 function waUrl(c){return 'https://wa.me/'+WA_NUMMER+'?text='+encodeURIComponent((NL()?'Mijn Data Collector-code: ':'My Data Collector code: ')+c)}
 var AANMELD=[
-[14,'aanmeld','Taaktickets in je eigen buurt (lopend):\n• DC-T1a / 1b / 1c: korte één-op-één interviews op jouw telefoon met jonge kokende vrouwen, wasvrouwen of mogelijke sociaal ondernemers.\n• DC-T2: 1 potentieel veelbelovend erf bekijken (veel actieve wasvrouwen, water, zon en dak — geen willekeurig erf), houtskool en gas bij 3 verkopers meten en 2 informeel werkende wasvrouwen of buurtbedrijven spreken.\n• DC-T3: 1 tot 2 bouw- of elektrawinkels op loopafstand bezoeken voor de eerste materiaalprijzen.\n\nPast dit bij jou?','Task tickets in your own area (on foot):\n• DC-T1a / 1b / 1c: short one-on-one interviews on your phone with young cooking women, washerwomen or potential social entrepreneurs.\n• DC-T2: inspect 1 potentially promising compound (many active washerwomen, water, sun and roof — not a random compound), check charcoal and gas at 3 sellers, and speak with 2 informal washerwomen or local businesses.\n• DC-T3: visit 1 or 2 hardware or electrical shops within walking distance for the first material prices.\n\nDoes this suit you?',JA1,{go:function(i){return i===3?-1:15}}],
+[14,'aanmeld','Eerst zoeken we samen 3 geschikte erven in jouw stad (DC-T0 erf-tip en DC-T2 erf-bezoek). Pas daarna gaan de andere tickets open.\n\nTaaktickets in je eigen buurt (lopend):\n• DC-T1a / 1b / 1c: korte één-op-één interviews op jouw telefoon met jonge kokende vrouwen, wasvrouwen of mogelijke sociaal ondernemers.\n• DC-T0: korte erf-tip: 8 vragen over 1 erf (water, wasvrouwen, mama, helper, eigenaar); de app zegt meteen of het erf past.\n• DC-T2: erf-bezoek, alleen bij een erf dat past: meten, de mama spreken en 2 wasvrouwen.\n• DC-T3: 1 tot 2 bouw- of elektrawinkels op loopafstand bezoeken voor de eerste materiaalprijzen.\n\nPast dit bij jou?','First we look together for 3 suitable compounds in your city (DC-T0 compound tip and DC-T2 compound visit). Only then do the other tickets open.\n\nTask tickets in your own area (on foot):\n• DC-T1a / 1b / 1c: short one-on-one interviews on your phone with young cooking women, washerwomen or potential social entrepreneurs.\n• DC-T0: short compound tip: 8 questions about 1 compound (water, washerwomen, mama, helper, owner); the app tells you right away whether it fits.\n• DC-T2: compound visit, only for a compound that fits: measure, talk to the mama and 2 washerwomen.\n• DC-T3: visit 1 or 2 hardware or electrical shops within walking distance for the first material prices.\n\nDoes this suit you?',JA1,{go:function(i){return i===3?-1:15}}],
 [15,'aanmeld','Taaktickets op afstand en op de grote markt:\n• DC-T4: Winkels bellen en appen voor standaardmaterialen. Je gebruikt de 1-tik lijst in de app en stuurt ontvangen WhatsApp-prijzen direct door naar John.\n• DC-T5: Marktronde op {markt} voor specifieke en tweedehands onderdelen, zoals motoren, staal en werkplaatsen (2 winkels per onderdeel, retourvervoer {vv} inbegrepen).\n• DC-T6: Vanaf je telefoon op AliExpress prijzen en levertijd opzoeken voor ~14 speciale import-onderdelen, plus 4 korte vragen over jouw ervaring met AliExpress in jouw stad.\n\nWil je dit doen?','Task tickets remotely and at the main market:\n• DC-T4: Call and WhatsApp shops for standard materials. You use the 1-tap list in the app and forward received WhatsApp quotes straight to John.\n• DC-T5: Market round at {markt} for specific and second-hand parts, such as motors, steel and metalwork workshops (2 shops per item, return {vv} fare included).\n• DC-T6: From your phone, check AliExpress prices and delivery to your city for ~14 special import parts, plus 4 quick questions on your experience with AliExpress in your city.\n\nDo you want to do this?',JA1,{go:function(i){return i===3?-1:16}}],
 [16,'aanmeld',"Foto's en privacy:\nBij een klein deel van de materialen en bij een binnenplaats maak je 1 foto.\n\nDe app verkleint alleen de foto die jij kiest en bewaart die apart op je telefoon. Wij hebben nooit toegang tot jouw andere foto's. Zet nooit mensen op de foto.\n\nVind je dit goed?",'Photos and privacy:\nFor a small number of materials and for a compound you take 1 photo.\n\nThe app only resizes the photo you choose and keeps it separately on your phone. We never have access to your other photos. Never put people in a photo.\n\nDo you agree?',JA2,{go:function(i){return i===3?-1:17}}],
 [17,'aanmeld','Vergoeding per taakticket via {pay} (elk ticket heeft zijn eigen data of beltegoed, dus je kiest los welke tickets je doet):\n• DC-T1a (5× wassen): {f:DC-T1a}\n• DC-T1b (5× koken): {f:DC-T1b}\n• DC-T1c (2× ondernemen): {f:DC-T1c}\n• DC-T2 (veelbelovend erf + houtskool/gas + wasvrouwen): {f:DC-T2}\n• DC-T3 (buurtwinkels op loopafstand): {f:DC-T3}\n• DC-T4 (bellen & WhatsApp, incl. {dL} beltegoed en telefoondata): {f:DC-T4}\n• DC-T5a (markt {markt}: staal, bouten & maakwerk, incl. {tr} {vv} & {dS} data): {f:DC-T5a}\n• DC-T5b (markt {markt}: elektra, zon & motor, incl. {tr} {vv} & {dS} data): {f:DC-T5b}\n• DC-T5c (markt {markt}: kunststof, vaten, hout & overig, incl. {tr} {vv} & {dS} data): {f:DC-T5c}\n• DC-T6 (AliExpress online check vanaf je telefoon, incl. {dS} telefoondata): {f:DC-T6}\n• DC-T7 (vraag het de vakman op {markt1}, incl. {dS} telefoondata): {f:DC-T7}\n\nSamen tot {tot}. Dit is geen vaste baan en we beloven geen werk voor later.\n\nVind je dit eerlijk en duidelijk?','Fee per task ticket via {pay} (every ticket includes its own data or airtime, so you pick individual tickets whenever you want):\n• DC-T1a (5× washing): {f:DC-T1a}\n• DC-T1b (5× cooking): {f:DC-T1b}\n• DC-T1c (2× entrepreneur): {f:DC-T1c}\n• DC-T2 (promising compound + charcoal/gas + washerwomen): {f:DC-T2}\n• DC-T3 (local shops on foot): {f:DC-T3}\n• DC-T4 (calling & WhatsApp, incl. {dL} phone credit and data): {f:DC-T4}\n• DC-T5a (market {markt}: steel, bolts & metalwork, incl. {tr} {vv} & {dS} data): {f:DC-T5a}\n• DC-T5b (market {markt}: electrical, solar & motor, incl. {tr} {vv} & {dS} data): {f:DC-T5b}\n• DC-T5c (market {markt}: plastic, drums, wood & other, incl. {tr} {vv} & {dS} data): {f:DC-T5c}\n• DC-T6 (AliExpress online check from your phone, incl. {dS} phone data): {f:DC-T6}\n• DC-T7 (ask the expert at {markt1}, incl. {dS} phone data): {f:DC-T7}\n\nUp to {tot} in total. You are paid per task. This is not employment, and we do not promise more tasks later.\n\nDo you find this fair and clear?',JA2,{go:function(i){return i===3?-1:21}}],
@@ -4220,9 +4226,9 @@ var MUNT={euro:{sym:'€',rate:1,r:function(v){return Math.round(v*100)/100}},ku
 function stad(){var b=document.querySelector('#cityseg button[aria-pressed="true"]');return (b&&b.dataset.c)||'kumasi'}
 /* 0.86 (besluit John 01-12): Kitale en Conakry doen volwaardig mee. Vergoeding voor het werk volgt het minimumloon in de stad (DC Vergoedingen rij 53-74: Kitale 20,40 KSh en Conakry 730 GNF per GH₵ werk); telefoondata en vervoer tegen lokale prijzen; Kumasi ongewijzigd. */
 var DCSTAD={
- kumasi:{sym:'GH₵',pay:'MoMo',markt:'Suame/Adum',markt1:'Suame',vv:'trotro',fac:1,ex:13,dS:5,dL:10,tr:16,txt:12,tot:481,fee:{'DC-T1a':60,'DC-T1b':60,'DC-T1c':27,'DC-T2':25,'DC-T3':20,'DC-T4':25,'DC-T5':220,'DC-T5a':75,'DC-T5b':75,'DC-T5c':70,'DC-T6':29,'DC-T7':15},doos:250,stuk:3},
- kitale:{sym:'KSh',pay:'M-Pesa',markt:'Kitale Municipal Market',markt1:'Kitale Municipal Market',vv:'boda boda/matatu',fac:20.4,ex:143.05,dS:50,dL:100,tr:200,txt:200,tot:9040,fee:{'DC-T1a':1170,'DC-T1b':1170,'DC-T1c':500,'DC-T2':460,'DC-T3':350,'DC-T4':400,'DC-T5':4200,'DC-T5a':1400,'DC-T5b':1400,'DC-T5c':1400,'DC-T6':530,'DC-T7':260},doos:2800,stuk:28},
- conakry:{sym:'GNF',pay:'Orange Money',markt:'Marché Madina',markt1:'Marché Madina',vv:'taxi',fac:730,ex:9738,dS:5000,dL:10000,tr:20000,txt:11000,tot:383000,fee:{'DC-T1a':45000,'DC-T1b':45000,'DC-T1c':21000,'DC-T2':20000,'DC-T3':16000,'DC-T4':21000,'DC-T5':180000,'DC-T5a':60000,'DC-T5b':60000,'DC-T5c':60000,'DC-T6':22000,'DC-T7':13000},doos:190000,stuk:1900}};
+ kumasi:{sym:'GH₵',pay:'MoMo',markt:'Suame/Adum',markt1:'Suame',vv:'trotro',fac:1,ex:13,dS:5,dL:10,tr:16,txt:12,tot:481,fee:{'DC-T0':5,'DC-T1a':60,'DC-T1b':60,'DC-T1c':27,'DC-T2':25,'DC-T3':20,'DC-T4':25,'DC-T5':220,'DC-T5a':75,'DC-T5b':75,'DC-T5c':70,'DC-T6':29,'DC-T7':15},doos:250,stuk:3},
+ kitale:{sym:'KSh',pay:'M-Pesa',markt:'Kitale Municipal Market',markt1:'Kitale Municipal Market',vv:'boda boda/matatu',fac:20.4,ex:143.05,dS:50,dL:100,tr:200,txt:200,tot:9040,fee:{'DC-T0':100,'DC-T1a':1170,'DC-T1b':1170,'DC-T1c':500,'DC-T2':460,'DC-T3':350,'DC-T4':400,'DC-T5':4200,'DC-T5a':1400,'DC-T5b':1400,'DC-T5c':1400,'DC-T6':530,'DC-T7':260},doos:2800,stuk:28},
+ conakry:{sym:'GNF',pay:'Orange Money',markt:'Marché Madina',markt1:'Marché Madina',vv:'taxi',fac:730,ex:9738,dS:5000,dL:10000,tr:20000,txt:11000,tot:383000,fee:{'DC-T0':4000,'DC-T1a':45000,'DC-T1b':45000,'DC-T1c':21000,'DC-T2':20000,'DC-T3':16000,'DC-T4':21000,'DC-T5':180000,'DC-T5a':60000,'DC-T5b':60000,'DC-T5c':60000,'DC-T6':22000,'DC-T7':13000},doos:190000,stuk:1900}};
 window.__DCSTAD=DCSTAD;
 function dcS(){return DCSTAD[stad()]||DCSTAD.kumasi}
 function dcN(v){var c=dcS();return c.sym+' '+Number(v).toLocaleString(NL()?'nl-NL':'en-GB')}
@@ -4380,10 +4386,57 @@ var VAK_QS=[
 VAK_QS.forEach(function(aq){ Q.push(aq); BY[aq[0]]=Q.length-1; });
 
 
+
+/* 0.96 (besluit John 01-12): eerst 3 geschikte erven per stad; pas daarna interviews en prijzen. DC-T0 = korte erf-tip */
+var DC_ERVEN={kumasi:0,kitale:0,conakry:0}; /* aantal erven dat John gekozen heeft; Claude zet dit na de keuze van John */ window.__DC_ERVEN=DC_ERVEN;
+function dcErvenGekozen(){ return DC_ERVEN[stad()]||0; }
+function dcErfSlot(){ return dcErvenGekozen()<3; }
+var ERF_QS=[
+ [300,'scout','Hoe ken je dit erf?','How do you know this compound?',[L('Ik woon er zelf of mijn familie woont er','I live there or my family lives there'),L('Een wasvrouw vertelde erover','A washerwoman told me about it'),L('Ik heb er zelf rondgekeken','I looked around there myself'),L('Iemand anders vertelde erover','Someone else told me about it'),AN],{i:L('Tip: begin bij wasvrouwen met klanten. Vraag waar zij wassen en waar zij water halen. Zeg altijd: er is niets toegezegd.','Tip: start with washerwomen who have customers. Ask where they wash and where they get water. Always say: nothing has been promised.')}],
+ [301,'scout','Is er op het erf zelf een kraan, put of boorput?','Is there a tap, well or borehole on the compound itself?',[L('Ja, een kraan','Yes, a tap'),L('Ja, een put of boorput','Yes, a well or borehole'),L('Nee, het water komt van buiten het erf','No, the water comes from outside the compound'),L('Weet ik niet','I do not know'),AN]],
+ [302,'scout','Op hoeveel dagen van de week komt er water?','On how many days a week is there water?',[L('Elke dag','Every day'),L('5 of 6 dagen','5 or 6 days'),L('4 dagen of minder','4 days or less'),L('Weet ik niet','I do not know'),AN],{c:function(){return A(301)===0||A(301)===1}}],
+ [303,'scout','Hoeveel vrouwen wassen kleren voor klanten op dit erf of binnen 5 minuten lopen?','How many women wash clothes for customers on this compound or within 5 minutes walk?',[L('Geen','None'),L('1','1'),L('2 of 3','2 or 3'),L('4 of meer','4 or more'),L('Zelf invullen, aantal','Fill in yourself, number')],{n:1}],
+ [304,'scout','Hoeveel teilen klantenwas wassen zij samen in een gewone week?','How many tubs of customer laundry do they wash together in a normal week?',[L('Minder dan 20','Less than 20'),L('20 tot 39','20 to 39'),L('40 of meer','40 or more'),L('Weet ik niet (vraag ik bij het bezoek)','I do not know (I will ask during the visit)'),L('Zelf invullen, aantal','Fill in yourself, number')],{n:1,c:function(){return A(303)!==0}}],
+ [305,'scout','Is er een mama die het erf leidt en bijna elke dag op het erf is?','Is there a mama who leads the compound and is there almost every day?',[L('Ja, elke dag','Yes, every day'),L('Ja, de meeste dagen','Yes, most days'),L('Nee, ze is vaak weg','No, she is often away'),L('Weet ik niet','I do not know'),AN]],
+ [306,'scout','Woont er een dochter, zoon of familielid van 18 jaar of ouder met een eigen smartphone op het erf?','Does a daughter, son or relative aged 18 or older with their own smartphone live on the compound?',[L('Ja, met eigen smartphone','Yes, with own smartphone'),L('Ja, maar zonder eigen smartphone','Yes, but without own smartphone'),L('Nee','No'),L('Weet ik niet','I do not know'),AN]],
+ [307,'scout','Wie is de eigenaar van het erf?','Who is the owner of the compound?',[L('De mama of haar familie','The mama or her family'),L('De eigenaar woont op het erf','The owner lives on the compound'),L('De eigenaar woont ergens anders','The owner lives somewhere else'),L('Weet ik niet','I do not know'),AN]],
+ [308,'scout','In welke wijk ligt het erf? (geen adres, geen naam)','In which area is the compound? (no address, no name)',[L('Zelf invullen: wijk','Fill in yourself: area')],{t:1,tl:40,go:function(){return 0}}]
+];
+ERF_QS.forEach(function(aq){ Q.push(aq); BY[aq[0]]=Q.length-1; });
+function erfNum(r){ var v=parseFloat(String((st.open&&st.open[r])||'').replace(',','.')); return isFinite(v)?v:null; }
+/* harde eisen (besluit John 01-12): water, wasvrouwen (minstens 2 en samen minstens 40 teilen per week), mama, helper 18+ met smartphone, eigenaar */
+function erfOordeel(){
+ var h={}, z=0, zMax=0, soort='';
+ function k(naam,v){ h[naam]=v; }
+ if(st.fromDC==='DC-T0'||st.a[301]!==undefined){
+  soort='tip';
+  var w=A(301); k('water', w===0||w===1?'ok':(w===3||w===4||w===undefined?'?':'nee'));
+  if(w===0||w===1){ var d=A(302); k('waterdagen', d===0||d===1?'ok':(d===2?'nee':'?')); }
+  var n=A(303), nv=(n===4?erfNum(303):[0,1,2.5,4][n]); k('wasvrouwen', nv===undefined||nv===null?'?':(nv>=2?'ok':'nee'));
+  if(n!==0){ var t=A(304), tv=(t===4?erfNum(304):(t===0?10:(t===1?30:(t===2?40:null)))); k('teilen', tv===null||tv===undefined?'?':(tv>=40?'ok':'nee')); }
+  var m=A(305); k('mama', m===0||m===1?'ok':(m===2?'nee':'?'));
+  var p=A(306); k('helper', p===0?'ok':(p===1||p===2?'nee':'?'));
+  var o=A(307); k('eigenaar', o===0||o===1?'ok':'?');
+ } else if(st.dcDeel==='compound'||st.a[267]!==undefined){
+  soort='bezoek';
+  var w2=A(269); k('water', w2===0||w2===1?'ok':(w2===2?'nee':'?'));
+  if(w2===0||w2===1){ var d2=A(273.2); k('waterdagen', d2===0||d2===1?'ok':(d2===2||d2===3?'nee':'?')); }
+  var n2=A(273), nv2=(n2===4?erfNum(273):[1,2.5,5,7][n2]); k('wasvrouwen', nv2===undefined||nv2===null?'?':(nv2>=2?'ok':'nee'));
+  var t2=A(273.1), tv2=(t2===4?erfNum(273.1):[10,30,40,61][t2]); k('teilen', tv2===undefined||tv2===null?'?':(tv2>=40?'ok':'nee'));
+  var m2=A(273.3); k('mama', m2===0||m2===1?'ok':(m2===2||m2===3?'nee':'?'));
+  var p2=A(273.4); k('helper', p2===0||p2===1?'ok':(p2===2||p2===3?'nee':'?'));
+  var o2=A(273.5); k('eigenaar', o2===0?'ok':(o2===2?'nee':'?'));
+  zMax=4; if(A(270)===0) z++; if(A(271)===0||A(271)===1) z++; if(A(272)===0||A(272)===1||A(272)===2) z++; if(A(268)!==undefined&&A(268)>=1) z++;
+ } else return undefined;
+ var nee=Object.keys(h).filter(function(x){return h[x]==='nee'}), twijfel=Object.keys(h).filter(function(x){return h[x]==='?'});
+ return {soort:soort, oordeel:nee.length?'past niet':(twijfel.length?'twijfel':'past'), nee:nee, twijfel:twijfel, eisen:h, zacht:zMax?(z+'/'+zMax):undefined};
+}
+function erfNaam(x,nl){ return ({water:nl?'water op het erf':'water on the compound',waterdagen:nl?'water op bijna alle dagen':'water on almost all days',wasvrouwen:nl?'minstens 2 wasvrouwen met klanten':'at least 2 washerwomen with customers',teilen:nl?'samen minstens 40 teilen per week':'together at least 40 tubs a week',mama:nl?'mama bijna elke dag op het erf':'mama on the compound almost every day',helper:nl?'helper van 18+ met eigen smartphone':'helper aged 18+ with own smartphone',eigenaar:nl?'toestemming van de eigenaar':'permission of the owner'})[x]||x; }
 /* 0.85: ticket 2 in delen achter elkaar: 1 erf, daarna houtskool en gas bij 3 verkopers, daarna 2 wasvrouwen (besluit John 01-12) */
 function dc2Tel(){ var q=queue().filter(function(x){return x.rec&&x.rec.ticket==='DC-T2'&&x.rec.status!=='gestopt'}); function c(d){return q.filter(function(x){return x.rec.onderdeel===d}).length;} return {erf:c('compound'),brand:c('brandstof'),was:c('bedrijf')}; }
-function dc2Volgende(){ var t=dc2Tel(); if(t.erf<1) return {deel:'compound',start:267,a244:3,nr:1,max:1}; if(t.brand<3) return {deel:'brandstof',start:263,a244:undefined,nr:t.brand+1,max:3}; if(t.was<2) return {deel:'bedrijf',start:275,a244:4,nr:t.was+1,max:2}; return null; }
-function dc2Start(){ var v=dc2Volgende(); st.role='scout'; st.blok='scout'; st.fromDC='DC-T2'; st.a={}; st.skip={}; st.open={}; st.saved=null; st.editRij=undefined; st.mLock=undefined; st.t0=Date.now(); st.code=maakCode();
+function dc2Volgende(){ var t=dc2Tel(); if(t.erf<1) return {deel:'compound',start:267,a244:3,nr:1,max:1}; /* 0.96: houtskool en gas horen bij koken, niet bij het erf-bezoek */ if(t.was<2) return {deel:'bedrijf',start:275,a244:4,nr:t.was+1,max:2}; return null; }
+function dcStartTip(){ st.role='scout'; st.blok='scout'; st.fromDC='DC-T0'; st.startRij=300; st.dcDeel='erftip'; st.a={}; st.skip={}; st.open={}; st.saved=null; st.lastErf=undefined; st.editRij=undefined; st.mLock=undefined; st.t0=Date.now(); st.code=maakCode(); persist(); render(); }
+function dc2Start(){ st.lastErf=undefined; var v=dc2Volgende(); st.role='scout'; st.blok='scout'; st.fromDC='DC-T2'; st.a={}; st.skip={}; st.open={}; st.saved=null; st.editRij=undefined; st.mLock=undefined; st.t0=Date.now(); st.code=maakCode();
  if(!v){ st.fromDC=undefined; st.startRij=undefined; st.dcDeel=undefined; persist(); render(); return; }
  st.startRij=v.start; st.dcDeel=v.deel; if(v.a244!==undefined) st.a[244]=v.a244; persist(); render(); }
 function dcTicketBoard(){
@@ -4395,7 +4448,8 @@ function dcTicketBoard(){
  var impTot=MAT155.filter(function(m){return dcLocType(m)==='IMPORT'}).length||14;
  var qAll=queue();
  var hhCnt=qAll.filter(function(x){return x.rec&&(x.rec.blok==='nulmeting'||x.rec.onderdeel==='vragenlijst')}).length;
- var compCnt=(function(){var t=dc2Tel();return Math.min(t.erf,1)+Math.min(t.brand,3)+Math.min(t.was,2);})();
+ var compCnt=(function(){var t=dc2Tel();return Math.min(t.erf,1)+Math.min(t.was,2);})();
+ var tipsAll=(lsGet('wash_erftips')||[]).filter(function(x){return x.stad===stad()}), tipsPast=tipsAll.filter(function(x){return x.oordeel!=='past niet'});
  /* 30-11-2026 (V75): elk ticket telt alleen zijn eigen werk */
  var tkCnt=function(code){return qAll.filter(function(x){return x.rec&&x.rec.ticket===code&&x.rec.status!=='gestopt'}).length;};
  var t1aCnt=tkCnt('DC-T1a'), t1bCnt=tkCnt('DC-T1b'), t1cCnt=tkCnt('DC-T1c');
@@ -4408,7 +4462,13 @@ function dcTicketBoard(){
  var mktACnt=MAT155.filter(function(m){return dcMarktPart(m)==='MARKT_A'&&quotes[m[1]]&&quotes[m[1]].bron!=='whatsapp'}).length, mktATot=MAT155.filter(function(m){return dcMarktPart(m)==='MARKT_A'}).length;
  var mktBCnt=MAT155.filter(function(m){return dcMarktPart(m)==='MARKT_B'&&quotes[m[1]]&&quotes[m[1]].bron!=='whatsapp'}).length, mktBTot=MAT155.filter(function(m){return dcMarktPart(m)==='MARKT_B'}).length;
  var mktCCnt=MAT155.filter(function(m){return dcMarktPart(m)==='MARKT_C'&&quotes[m[1]]&&quotes[m[1]].bron!=='whatsapp'}).length, mktCTot=MAT155.filter(function(m){return dcMarktPart(m)==='MARKT_C'}).length;
+ var stN=({kumasi:'Kumasi',kitale:'Kitale',conakry:'Conakry'}[stad()]||'Kumasi'), slot=dcErfSlot();
  var tickets=[
+  {num:'DC-T0',kort:nl?'Erf-tip: past dit erf?':'Compound tip: does it fit?',hdr:'DC-T0 | Data Collector Ticket 0',cls:'',amt:dcFee('DC-T0')+(nl?' per tip':' per tip'),
+   meta:nl?dcS().pay+' · lopend of bellen · ca. 10 minuten · incl. telefoondata':dcS().pay+' · on foot or by phone · about 10 minutes · incl. phone data',
+   title:nl?'Erf-tip: ken jij een erf waar wasvrouwen voor klanten wassen?':'Compound tip: do you know a compound where washerwomen wash for customers?',
+   desc:nl?'Beantwoord 8 korte vragen over 1 erf: water, wasvrouwen, mama, helper en eigenaar. De app zegt meteen of het erf past. Begin bij wasvrouwen met klanten: vraag waar zij wassen en water halen. Je krijgt de vergoeding ook als het erf niet past.':'Answer 8 short questions about 1 compound: water, washerwomen, mama, helper and owner. The app tells you right away whether it fits. Start with washerwomen who have customers: ask where they wash and get water. You are paid even if the compound does not fit.',
+   cur:Math.min(tipsAll.length,10),max:10,unit:nl?'erf-tips':'compound tips',openTip:true},
   {num:'DC-T1a',kort:nl?'5 interviews wasvrouwen':'5 interviews with washerwomen',hdr:'DC-T1a | Data Collector Ticket 1a',cls:'',amt:dcFee('DC-T1a'),
    meta:nl?dcS().pay+' · lopend · incl. '+dcN(dcS().dS)+' telefoondata':dcS().pay+' · on foot · incl. '+dcN(dcS().dS)+' phone data',
    title:nl?'Interview jonge wasvrouwen (Wassen met zonnestroom)':'Interview young washerwomen (Washing with solar power)',
@@ -4424,11 +4484,11 @@ function dcTicketBoard(){
    title:nl?'Interview mogelijke sociaal ondernemer (Sociaal ondernemen)':'Interview potential social entrepreneur (Social entrepreneurship)',
    desc:nl?'Interview 2 ondernemende vrouwen of mannen in de wijk die later apparaten op een erf willen beheren, één-op-één op jouw telefoon.':'Interview 2 enterprising women or men in the neighbourhood who want to manage devices on a compound, one-on-one on your phone.',
    cur:Math.min(t1cCnt,2),max:2,unit:nl?'interviews':'interviews',openRole:'ondernemer'},
-  {num:'DC-T2',kort:nl?'1 erf + 3 verkopers + 2 wasvrouwen':'1 compound + 3 sellers + 2 washerwomen',hdr:'DC-T2 | Data Collector Ticket 2',cls:'',amt:dcFee('DC-T2'),
+  {num:'DC-T2',kort:nl?'Erf-bezoek (alleen een erf dat past)':'Compound visit (only a compound that fits)',hdr:'DC-T2 | Data Collector Ticket 2',cls:'',amt:dcFee('DC-T2'),
    meta:nl?dcS().pay+' · lopend · incl. '+dcN(dcS().dS)+' telefoondata':dcS().pay+' · on foot · incl. '+dcN(dcS().dS)+' phone data',
-   title:nl?'1 potentieel veelbelovend erf + houtskool/gas + wasvrouwen':'1 potentially promising compound + charcoal/gas + washerwomen',
-   desc:nl?'Zoek 1 veelbelovend erf (actieve wasvrouwen, water, zon, dak; 1 foto). Meet houtskool/gas bij 3 verkopers en spreek 2 wasvrouwen.':'Find 1 promising compound (active washerwomen, water, sun, roof; 1 photo). Check charcoal/gas at 3 sellers and talk to 2 washerwomen.',
-   cur:Math.min(compCnt,6),max:6,unit:nl?'delen (1 erf, 3 verkopers, 2 wasvrouwen)':'parts (1 compound, 3 sellers, 2 washerwomen)',goIdx:3},
+   title:nl?'Erf-bezoek: meten en vragen bij een erf dat bij de erf-tip paste':'Compound visit: measure and ask at a compound that fitted in the tip',
+   desc:(nl?'Meet de plek onder het dak, het water, de zon om 12 uur, de afvoer en de waslijn. Vraag de mama naar de eigenaar en de helper. Spreek daarna 2 wasvrouwen (hoeveel teilen per week). 1 foto.':'Measure the place under the roof, the water, the sun at 12 noon, the drain and the washing line. Ask the mama about the owner and the helper. Then talk to 2 washerwomen (how many tubs a week). 1 photo.')+(tipsPast.length?(nl?' Jouw erven die passen: ':' Your compounds that fit: ')+tipsPast.map(function(x){return x.code+(x.wijk?' ('+x.wijk+')':'')}).join(', ')+'.':(nl?' Doe eerst een erf-tip (DC-T0).':' First do a compound tip (DC-T0).')),
+   cur:Math.min(compCnt,3),max:3,unit:nl?'delen (1 erf, 2 wasvrouwen)':'parts (1 compound, 2 washerwomen)',goIdx:3},
   {num:'DC-T3',kort:nl?'Prijzen in winkels in je buurt':'Prices in shops near you',hdr:'DC-T3 | Data Collector Ticket 3',cls:'',amt:dcFee('DC-T3'),
    meta:nl?dcS().pay+' · lopend · incl. '+dcN(dcS().dS)+' telefoondata':dcS().pay+' · on foot · incl. '+dcN(dcS().dS)+' phone data',
    title:nl?'Buurtwinkels op loopafstand (eerste materiaalprijzen)':'Local shops within walking distance (first prices)',
@@ -4465,9 +4525,14 @@ function dcTicketBoard(){
    desc:nl?'Stel op '+dcS().markt1+' 8 korte vragen aan een PVC-winkel en een bouwer. Maak 3 foto\u2019s (geen mensen).':'Ask a PVC shop and a builder at '+dcS().markt1+' 8 short questions. Take 3 photos (no people).',
    cur:Math.min(tkCnt('DC-T7'),1),max:1,unit:nl?'vragenlijst':'question list',openVak:true}
  ];
- var doneCnt=tickets.filter(function(t){return t.cur>=t.max}).length;
+ tickets.forEach(function(t){ t.locked=slot&&t.num!=='DC-T0'&&t.num!=='DC-T2'; });
+ tickets=tickets.filter(function(t){return !t.locked}).concat(tickets.filter(function(t){return t.locked})); /* open tickets eerst */
+ var erfBox=el('div','rbox'); erfBox.style.cssText='margin:0 0 10px;background:#eef6ff';
+ erfBox.innerHTML=slot?(nl?'<h3>Stap 1: samen 3 geschikte erven vinden in '+stN+'</h3><p>Gekozen door John: <b>'+dcErvenGekozen()+' van 3</b>. Zonder geschikt erf kan er geen wasmachine komen; daarom gaan de interviews en de prijstickets pas open als er 3 erven gekozen zijn.</p>':'<h3>Step 1: together we find 3 suitable compounds in '+stN+'</h3><p>Chosen by John: <b>'+dcErvenGekozen()+' of 3</b>. Without a suitable compound there can be no washing machine; that is why the interviews and price tickets only open once 3 compounds have been chosen.</p>'):(nl?'<p>✓ In '+stN+' zijn 3 erven gekozen. Alle tickets zijn open.</p>':'<p>✓ 3 compounds have been chosen in '+stN+'. All tickets are open.</p>');
+ box.appendChild(erfBox);
+ var doneCnt=tickets.filter(function(t){return !t.locked&&t.cur>=t.max}).length, openCnt=tickets.filter(function(t){return !t.locked}).length;
  var bar=el('div','tstatbar');
- bar.innerHTML='<span><b>'+(nl?'Kies een ticket':'Choose a ticket')+'</b> · '+doneCnt+(nl?' gedaan · ':' done · ')+(tickets.length-doneCnt)+(nl?' open':' open')+'</span>';
+ bar.innerHTML='<span><b>'+(nl?'Kies een ticket':'Choose a ticket')+'</b> · '+doneCnt+(nl?' gedaan · ':' done · ')+(openCnt-doneCnt)+(nl?' open':' open')+'</span>';
  box.appendChild(bar);
  box.appendChild(el('p','note',nl?'Tik op een ticket voor uitleg en de startknop. Je kiest zelf welke en wanneer.':'Tap a ticket for details and the start button. You choose which ones and when.'));
  var rulesBox=document.createElement('details'); rulesBox.className='tfoot'; rulesBox.style.cssText='margin:0 0 10px;padding:8px 10px;border-radius:8px;background:#fff8e1;border:1px solid #f0d68a';
@@ -4475,20 +4540,23 @@ function dcTicketBoard(){
  window.__dcRulesBox=rulesBox; /* 0.89: spelregels staan in het blok 'Meer' onder de tickets */
 
  var rulesTxt=nl?'Spelregels ticket: wij verkopen niets en beloven niets · deelnemers mogen altijd stoppen en hun naam wordt niet bewaard · je helpt niet met de antwoorden · uitbetaling via MoMo binnen 2 dagen nadat John je werk heeft goedgekeurd (de ticketcode is de betaalreferentie, de MoMo-kosten betalen wij) · nooit gokken en nooit mensen op foto\u2019s · bij dozen: noteer doosprijs, aantal stuks en of los kopen kan.':'Ticket rules: we sell nothing and promise nothing · participants may stop anytime and no names are kept · do not help with answers · MoMo payout within 2 days after John has approved your work (the ticket code is the payment reference, we pay the MoMo fee) · never guess and never put people in photos · for boxes: record box price, exact count and whether single pieces are sold.';
+ var slotKop=false;
  tickets.forEach(function(tk){
+  if(tk.locked&&!slotKop){ slotKop=true; var sk=el('p','note',nl?'🔒 Gaan open zodra er 3 erven gekozen zijn:':'🔒 Open once 3 compounds have been chosen:'); sk.style.cssText='margin:12px 0 4px;font-weight:700'; box.appendChild(sk); }
   var isDone=tk.cur>=tk.max;
   var pct=Math.round((tk.cur/tk.max)*100);
-  var card=el('div','tticket tcompact'+(isDone?' done':'')+(tk.cls?' '+tk.cls:''));
+  var card=el('div','tticket tcompact'+(isDone?' done':'')+(tk.cls?' '+tk.cls:'')+(tk.locked?' tlocked':''));
   var isOpen=(dcOpenTk===tk.num);
   card.innerHTML=
    '<button type="button" class="trow" aria-expanded="'+isOpen+'"><span class="tnum">'+tk.num+'</span><span class="trtitle">'+(tk.kort||tk.title)+'</span><span class="trright"><b>'+tk.amt+'</b><small>'+(isDone?(nl?'✓ Gedaan':'✓ Done'):(tk.cur+'/'+tk.max))+'</small></span><span class="trarr">'+(isOpen?'▴':'▾')+'</span></button>'+
    (isOpen?('<div class="tbody"><div class="ttitle">'+tk.title+'</div><div class="tmeta" style="margin:2px 0 6px">'+tk.meta+'</div><p class="tdesc">'+tk.desc+'</p>'+
    '<div class="tprogwrap"><div class="tprogbar"><div class="tprogfill" style="width:'+pct+'%"></div></div><span class="tprogtxt">'+(isDone?(nl?'✓ Gedaan':'✓ Done'):(tk.cur+'/'+tk.max+' '+tk.unit))+'</span></div>'+
-   '<div class="tact"><button type="button" class="btn primary tstart" style="min-height:44px;font-size:15px">'+(isDone?(nl?'Nogmaals openen ▶':'Open again ▶'):(nl?'Start '+tk.num+' ▶':'Start '+tk.num+' ▶'))+'</button></div></div>'):'')+
+   (tk.locked?'<p class="note">'+(nl?'🔒 Dit ticket gaat open zodra er 3 erven gekozen zijn.':'🔒 This ticket opens once 3 compounds have been chosen.')+'</p></div>':'<div class="tact"><button type="button" class="btn primary tstart" style="min-height:44px;font-size:15px">'+(isDone?(nl?'Nogmaals openen ▶':'Open again ▶'):(nl?'Start '+tk.num+' ▶':'Start '+tk.num+' ▶'))+'</button></div></div>')):'')+
    '';
   card.querySelector('.trow').onclick=function(){ dcOpenTk=(dcOpenTk===tk.num)?'':tk.num; render(); setTimeout(function(){ var c=document.querySelector('#washwrap .tcompact .trow[aria-expanded="true"]'); if(c) c.scrollIntoView({behavior:'smooth',block:'nearest'}); },60); };
-  if(!isOpen){ box.appendChild(card); return; }
+  if(!isOpen||tk.locked){ box.appendChild(card); return; }
   card.querySelector('.tstart').onclick=function(){ dcOpenTk='';
+   if(tk.openTip){ dcStartTip(); return; }
    st.tTicket=undefined; st.dcDeel=undefined;
    if(tk.openRole){
     st.role=tk.openRole; st.blok=(tk.openRole==='ondernemer'?'ond':(tk.openRole==='hh_charcoal'?'koken':'was0'));
@@ -5338,11 +5406,22 @@ function render(){
    bSec.onclick=function(){st.saved=null;st.a={244:1};st.skip={};st.editRij=undefined;st.open={};st.tijd={};st.t0=0;st.code=maakCode();persist();render()};
    wrap.appendChild(bSec);
   }
+  if(st.lastErf&&(st.fromDC==='DC-T0'||st.fromDC==='DC-T2')){ /* 0.96: meteen zeggen of het erf past */
+   var eo=st.lastErf, nlx=NL(), eb=el('div','rbox'); var kl=eo.oordeel==='past'?'#ecfdf5':(eo.oordeel==='twijfel'?'#fffbeb':'#fef2f2');
+   eb.style.cssText='background:'+kl+';margin:8px 0';
+   var kop=eo.oordeel==='past'?(nlx?'Dit erf past bij de harde eisen.':'This compound meets the hard requirements.'):(eo.oordeel==='twijfel'?(nlx?'Dit erf kan passen, maar nog niet alles is bekend.':'This compound may fit, but not everything is known yet.'):(nlx?'Dit erf past niet.':'This compound does not fit.'));
+   var uit=eo.nee.length?((nlx?'Ontbreekt: ':'Missing: ')+eo.nee.map(function(x){return erfNaam(x,nlx)}).join(', ')+'. '):'';
+   if(eo.twijfel.length) uit+=(nlx?'Nog na te vragen: ':'Still to check: ')+eo.twijfel.map(function(x){return erfNaam(x,nlx)}).join(', ')+'. ';
+   var verder=st.fromDC==='DC-T0'?(eo.oordeel==='past niet'?(nlx?'Dank je! Je vergoeding voor deze tip blijft gelden. Zoek gerust een volgend erf.':'Thank you! Your fee for this tip still counts. Feel free to look for another compound.'):(nlx?'Volgende stap: ticket DC-T2, het erf-bezoek. Gebruik daar de code '+st.saved+'.':'Next step: ticket DC-T2, the compound visit. Use the code '+st.saved+' there.')):(eo.oordeel==='past niet'?(nlx?'Dank je! John ziet je antwoorden; dit erf gaat niet verder.':'Thank you! John sees your answers; this compound does not go further.'):(nlx?'John bekijkt de foto en de antwoorden en belt daarna misschien met de mama en de helper. Er is niets toegezegd.':'John looks at the photo and the answers and may then call the mama and the helper. Nothing has been promised.'));
+   eb.innerHTML='<h3>'+kop+'</h3>'+(uit?'<p>'+uit+'</p>':'')+'<p>'+verder+'</p>';
+   wrap.appendChild(eb);
+   if(st.fromDC==='DC-T0'){ var bT=el('button','btn primary',nlx?'▶ Nog een erf-tip':'▶ Another compound tip'); bT.type='button'; bT.onclick=function(){ dcStartTip(); window.scrollTo({top:0,behavior:'smooth'}); }; wrap.appendChild(bT); }
+  }
   if(st.fromDC==='DC-T2'){
    var v2=dc2Volgende();
    if(v2){ var L2={brandstof:NL()?'houtskool en gas, verkoper '+v2.nr+' van 3':'charcoal and gas, seller '+v2.nr+' of 3',bedrijf:NL()?'wasvrouw '+v2.nr+' van 2':'washerwoman '+v2.nr+' of 2',compound:NL()?'het erf':'the compound'}[v2.deel];
     var b2=el('button','btn primary',(NL()?'▶ Volgend deel: ':'▶ Next part: ')+L2); b2.type='button'; b2.onclick=function(){ dc2Start(); window.scrollTo({top:0,behavior:'smooth'}); }; wrap.appendChild(b2); }
-   else wrap.appendChild(el('p','ql',NL()?'✓ Ticket 2 is klaar (erf, 3 verkopers en 2 wasvrouwen). Stuur je code naar John voor de keuring.':'✓ Ticket 2 is done (compound, 3 sellers and 2 washerwomen). Send your code to John for checking.'));
+   else wrap.appendChild(el('p','ql',NL()?'✓ Ticket 2 is klaar (erf en 2 wasvrouwen). Stuur je code naar John voor de keuring.':'✓ Ticket 2 is done (compound and 2 washerwomen). Send your code to John for checking.'));
   }
   if(st.fromDC&&/^DC-T1/.test(st.fromDC)){
    var tMax=st.fromDC==='DC-T1c'?2:5, tDone=queue().filter(function(x){return x.rec&&x.rec.ticket===st.fromDC&&x.rec.status!=='gestopt'}).length;
@@ -5570,25 +5649,9 @@ function kopieKnop(){var b=el('button','btn',tx(T.kopie));b.type='button';b.oncl
  var done=function(){b.textContent=tx(T.gekopieerd)};var nee=function(){var ta=el('textarea');ta.className='iv73in';ta.value=txt;b.parentNode.appendChild(ta);ta.select()};
  try{navigator.clipboard.writeText(txt).then(done,nee)}catch(e){nee()}};return b}
 function status(box){var q=queue(),n=q.filter(function(x){return !(x.synced||x.hetzner)}).length;if(!q.length)return;box.appendChild(el('p','note',n?(NL()?'✓ Opgeslagen op je telefoon ('+n+'). Wordt automatisch verstuurd zodra je internet hebt.':'✓ Saved on your phone ('+n+'). Will be sent automatically when you have internet.'):(NL()?'✓ Alles is veilig ontvangen.':'✓ Everything has been received safely.')))}
-function calcCompoundScore(){
- var s=0, det={};
- // Check Data Collector compound inspection (267..274) or Mama compound questions (97..133)
- if(st.a[269]!==undefined||st.a[270]!==undefined||st.a[271]!==undefined||st.a[272]!==undefined||st.a[273]!==undefined){
-  var wOk=(st.a[269]===0||st.a[269]===1||st.a[269]===2); if(wOk) s++; det.water=wOk;
-  var rOk=(st.a[270]===0); if(rOk) s++; det.ruimte=rOk;
-  var zOk=(st.a[271]===0||st.a[271]===1); if(zOk) s++; det.zon=zOk;
-  var aOk=(st.a[272]===0||st.a[272]===1); if(aOk) s++; det.afvoer=aOk;
-  var vOk=(st.a[273]!==undefined&&st.a[273]>=1); if(vOk) s++; det.wasvrouwen=vOk;
-  return {score:s,max:5,oordeel:s>=4?'GROEN':(s>=3?'ORANJE':'ROOD'),details:det};
- }
- if(st.blok==='mama'||st.blok==='mamak'){
-  var dOk=(st.a[99]===0); if(dOk) s++; det.dak_plek=dOk;
-  var znOk=(st.a[100]===0); if(znOk) s++; det.zon=znOk;
-  var gOk=(st.a[98]!==undefined&&st.a[98]>=1); if(gOk) s++; det.gezinnen=gOk;
-  var fOk=(st.a[101]!==undefined&&st.a[101]>=2); if(fOk) s++; det.thermos=fOk;
-  var r2Ok=(st.a[104]!==undefined&&st.a[104]<=2); if(r2Ok) s++; det.mama_rol=r2Ok;
-  return {score:s,max:5,oordeel:s>=4?'GROEN':(s>=3?'ORANJE':'ROOD'),details:det};
- }
+function calcCompoundScore(){ /* 0.96: harde eisen als poort (was een optelsom die 'geen water' als goed telde) */
+ var e=erfOordeel(); if(e) return e;
+ if(st.blok==='mama'){ var h={water:(A(111)===0||A(111)===1)?'ok':'nee',eigenaar:A(121)===0?'ok':'?',helper:A(126)===0?'ok':'?'}; var nee=Object.keys(h).filter(function(x){return h[x]==='nee'}), tw=Object.keys(h).filter(function(x){return h[x]==='?'}); return {soort:'mama',oordeel:nee.length?'past niet':(tw.length?'twijfel':'past'),nee:nee,twijfel:tw,eisen:h}; }
  return undefined;
 }
 function save(list,gestopt){
@@ -5599,6 +5662,7 @@ function save(list,gestopt){
  var q=queue().filter(function(x){return !(x.rec&&x.rec.code===rec.code&&x.rec.status==='gestopt'&&!x.synced&&!x.hetzner)});q.push({rec:rec,synced:false});setQueue(q);
  if(gestopt){persist();verstuur(rec);sync();render();return}
  if(st.fromDC==='DC-T6'&&st.startRij===280){ persist(); verstuur(rec); sync(); window.__aliSaved=st.code; st.startRij=undefined; st.a={244:1}; st.skip={}; st.open={}; st.editRij=undefined; st.saved=null; dcListState.loc='IMPORT'; dcListState.sec='ALL'; dcListState.q=''; persist(); render(); try{ document.getElementById('washwrap').scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} return; } /* 0.90 (verzoek John): ticket 6 toont na de 4 vragen direct de lijst */
+ if(st.fromDC==='DC-T0'||(st.fromDC==='DC-T2'&&st.dcDeel==='compound')){ var eo=erfOordeel(); st.lastErf=eo; if(st.fromDC==='DC-T0'&&eo){ var tl=lsGet('wash_erftips')||[]; tl.push({code:st.code,wijk:(st.open&&st.open[308])||'',oordeel:eo.oordeel,stad:stad(),tijd:new Date().toISOString()}); lsSet('wash_erftips',tl); } }
  st.saved=st.code;if(st.blok==='aanmeld')lsSet('wash_scoutcode',st.code);if(st.tTicket==='TEXT-T1')lsSet('wash_taal_done',true);persist();verstuur(rec);sync();render();
 }
 /* Advies: de nieuwe antwoorden voeden de bestaande rekenkern (haak window.__koken in de pagina). Rekenregel (besluit John 17-11): nu per maand = uitgave per week × 4,33; houtskool in kilo = uitgave / kiloprijs (kleine zak uit het model of rij 60). */
