@@ -660,6 +660,11 @@ header h1{text-align:center;white-space:nowrap}
 .rbox table{width:100%;border-collapse:collapse}
 .rbox td{padding:8px 6px;border-top:1px solid color-mix(in srgb,var(--rb) 35%,transparent);vertical-align:top}
 .rbox ul{margin:0 0 6px;padding-left:20px}
+/* 0.87 (besluit John 01-12): standaard kader + gekleurde achtergrond (zelfde stijl als Welcome!/rbox) rond vragenschermen; en vragen verbergen bij Terug naar startscherm */
+.rbox.qcard{--rb:#2a78d6;padding:14px 16px 12px;margin:8px 0 14px}
+#washwrap .qcard .knob{border:0;padding:0;margin:0;background:transparent;box-shadow:none}
+#knobswrap .knob,#interviewwrap #iv73box,#entwrap .entq,#ghtipwrap{--rb:#2a78d6;border:2px solid var(--rb);background:color-mix(in srgb,var(--rb) 11%,var(--panel));border-radius:14px;padding:14px 16px 12px;margin:0 0 14px}
+body.washpaused #washwrap{display:none!important}
 #chkbanner{bottom:30px !important}
 body{padding-bottom:34px}
 /* 30-10-2026: ruimere regelhoogtes; extra ruimte boven en onder de titel; knoppen in één kleur */
@@ -1020,7 +1025,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
    var t=L[k][nl()?0:1]; if(b.textContent!==t)b.textContent=t;
    var on=open===k; b.setAttribute('aria-expanded',String(on)); if(pn.hidden===on)pn.hidden=!on;
    if(!on)return;
-   var x=''; if(k==='spel') x+='<p><b>'+(nl()?'Er is niets toegezegd. Alles op deze pagina is een voorbeeld of een vraag aan jou.':'Nothing has been promised. Everything on this page is an example or a question to you.')+'</b></p>';
+   var x=''; if(k==='spel'){ var _sc=(document.querySelector('#cityseg button[aria-pressed="true"]')&&document.querySelector('#cityseg button[aria-pressed="true"]').dataset.c)||window.__workCity||'kumasi'; var _cp=((window.__DCSTAD&&window.__DCSTAD[_sc])||{pay:'MoMo'}).pay; x+='<p><b>'+(nl()?'Er is niets toegezegd. Alles op deze pagina is een voorbeeld of een vraag aan jou.':'Nothing has been promised. Everything on this page is an example or a question to you.')+'</b></p><section class="rbox" style="background:#fff8e1;border:1.5px solid #f0d68a"><h3>'+(nl()?'Spelregels voor alle tickets':'Rules for all tickets')+'</h3><ol style="margin:6px 0 0 18px;padding:0">'+(nl()?'<li>We verkopen niets en beloven niets.</li><li>Geen vast dienstverband: je krijgt betaald per taak.</li><li>Geen namen. Geen mensen op foto\u2019s.</li><li>Help niet met de antwoorden. Gok nooit.</li><li>Alleen per doos te koop? Schrijf: doosprijs + aantal in de doos + los te koop ja/nee.</li><li>Betaling via '+_cp+' binnen 2 dagen nadat John je werk heeft goedgekeurd. De ticketcode is de betaalreferentie; de '+_cp+'-kosten betalen wij.</li>':'<li>We sell nothing and promise nothing.</li><li>No employment: you are paid per task.</li><li>No names. No people in photos.</li><li>Do not help with the answers. Never guess.</li><li>Sold only per box? Write: box price + pieces in the box + single pieces yes/no.</li><li>Paid via '+_cp+' within 2 days after John approves your work. The ticket code is the payment reference; we pay the '+_cp+' fee.</li>')+'</ol></section>'; }
    if(k!=='werk'){ try{ x+=window.rulesPart?window.rulesPart(SEG[k]):''; }catch(e){} }
    if(k==='werk') x+='<div class="wshort" id="wshort"></div>';
    if(pn.dataset.x!==x){ pn.dataset.x=x; pn.innerHTML=x; if(k==='werk') shortcuts(); }
@@ -1247,7 +1252,7 @@ const PRESET = {
   hh_mix:{hkGroot:0,hkKlein:4,hkZakje:0,gasMaat:3,gasKeer:1,gasBedrag:62,hkRest:20,gasRest:50}};
 const seenN=new Set(); const BASE0 = Object.assign({}, BASE); /* vaste testwaarden voor de Rekencontrole: gedeelde instellingen uit de database mogen die niet veranderen */
 let S = Object.assign({}, BASE);
-let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ modelStamp="01-12-2026 12:24 (version 0.86)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
+let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ modelStamp="01-12-2026 12:55 (version 0.87)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
 window.__cur=function(){return curPref};
 
 /* ---------- Rollen ---------- */
@@ -3497,7 +3502,8 @@ function metaForm(q,a,box,upd){
     const zl=document.createElement("p"); zl.className="ql"; zl.textContent=T("Zakmaat","Sack size"); box.appendChild(zl);
     const g=document.createElement("div"); g.className="opts"; ["50 kg","10 kg","2 kg","Olonka"].forEach(z=>{ const b=document.createElement("button"); b.type="button"; b.textContent=z; b.setAttribute("aria-pressed",String(v.zakmaat===z)); b.onclick=()=>{ v.zakmaat=(v.zakmaat===z?undefined:z); persist(); render(); }; g.appendChild(b); }); box.appendChild(g);
     field(box,T("Gewicht (kg)","Weight (kg)"),"number",v.gewicht,x=>{ v.gewicht=x; upd(); },{min:"0",step:"any",inputmode:"decimal"});
-    field(box,T("Prijs (GH₵)","Price (GH₵)"),"number",v.prijs,x=>{ v.prijs=x; upd(); },{min:"0",step:"any",inputmode:"decimal"});
+    var _cs=((window.__DCSTAD&&window.__DCSTAD[(document.querySelector('#cityseg button[aria-pressed="true"]')&&document.querySelector('#cityseg button[aria-pressed="true"]').dataset.c)||'kumasi'])||{}).sym||'GH₵';
+    field(box,T("Prijs ("+_cs+")","Price ("+_cs+")"),"number",v.prijs,x=>{ v.prijs=x; upd(); },{min:"0",step:"any",inputmode:"decimal"});
     const fi=document.createElement("input"); fi.type="file"; fi.accept="image/*"; fi.setAttribute("capture","environment"); fi.className="iv73in"; fi.onchange=()=>{ const f=fi.files&&fi.files[0]; v.foto=f?f.name:""; upd(); }; box.appendChild(fi);
   }
 }
@@ -4082,8 +4088,8 @@ window.__openTextTicket=function(){
 };
 var ALI_QS=[
  [280,'scout','AliExpress in {stadnaam} (1/4) — Heb je zelf ervaring met bestellen op AliExpress (of online bestellen uit China)?','AliExpress in {stadnaam} (1/4) — Do you have experience ordering from AliExpress (or ordering online from China)?',[L('Ja, ik heb zelf al eens besteld','Yes, I have ordered myself before'),L('Niet zelf, maar ik ken iemand die het doet','Not myself, but I know someone who does'),L('Nee, nog geen ervaring','No experience yet'),DK,AN],{go:function(){return 281}}],
- [281,'scout','AliExpress in {stadnaam} (2/4) — Komen pakketjes van AliExpress goed aan in Kumasi?','AliExpress in {stadnaam} (2/4) — Do AliExpress parcels arrive reliably in Kumasi?',[L('Ja, bijna altijd zonder problemen','Yes, almost always without problems'),L('Meestal wel, maar het duurt lang','Usually yes, but it takes a long time'),L('Soms raakt iets kwijt of komt het niet aan','Sometimes items get lost or do not arrive'),DK,AN],{go:function(){return 282}}],
- [282,'scout','AliExpress in {stadnaam} (3/4) — Waar haal je het pakketje meestal op?','AliExpress in {stadnaam} (3/4) — Where do you usually pick up the parcel?',[L('Bij een afhaalpunt / agent in mijn wijk','At a pickup point / agent in my neighbourhood'),L('Bij het postkantoor (Ghana Post) in de stad','At the post office (Ghana Post) in town'),L('Het wordt thuis of op de compound bezorgd','It is delivered to my home or compound'),DK,AN],{go:function(){return 283}}],
+ [281,'scout','AliExpress in {stadnaam} (2/4) — Komen pakketjes van AliExpress goed aan in {stadnaam}?','AliExpress in {stadnaam} (2/4) — Do AliExpress parcels arrive reliably in {stadnaam}?',[L('Ja, bijna altijd zonder problemen','Yes, almost always without problems'),L('Meestal wel, maar het duurt lang','Usually yes, but it takes a long time'),L('Soms raakt iets kwijt of komt het niet aan','Sometimes items get lost or do not arrive'),DK,AN],{go:function(){return 282}}],
+ [282,'scout','AliExpress in {stadnaam} (3/4) — Waar haal je het pakketje meestal op?','AliExpress in {stadnaam} (3/4) — Where do you usually pick up the parcel?',[L('Bij een afhaalpunt / agent in mijn wijk','At a pickup point / agent in my neighbourhood'),L('Bij het lokale postkantoor in de stad','At the local post office in town'),L('Het wordt thuis of op de compound bezorgd','It is delivered to my home or compound'),DK,AN],{go:function(){return 283}}],
  [283,'scout','AliExpress in {stadnaam} (4/4) — Moet je bij aankomst of ophalen nog extra bijbetalen (douane, belasting of afhaalkosten)?','AliExpress in {stadnaam} (4/4) — Do you have to pay extra upon arrival or pickup (customs, tax or handling fee)?',[L('Nee, nooit extra bijbetaald','No, never had to pay extra'),L('Ja, een klein bedrag bij ophalen','Yes, a small fee at pickup'),L('Ja, soms flinke douanekosten','Yes, sometimes significant customs charges'),DK,AN],{na:function(){ lsSet('wash_ali_done',true); dcListState.loc='IMPORT'; dcListState.sec='ALL'; },go:function(){return 0}}] /* V76: de 4 antwoorden worden nu eerst opgeslagen (ticket DC-T6); daarna opent ticket 6 de importlijst */
 ];
 ALI_QS.forEach(function(aq){ Q.push(aq); BY[aq[0]]=Q.length-1; });
@@ -4092,17 +4098,17 @@ var VAK_QS=[
  [290,'scout','Vraag het de vakman (1/8) — Wat staat er gedrukt op de PVC-waterbuis die de winkel "20 mm" noemt?','Ask the expert (1/8) — What is printed on the PVC water pipe the shop calls "20 mm"?',[L('1/2 inch','1/2 inch'),L('3/4 inch','3/4 inch'),L('20 mm','20 mm'),L('25 mm','25 mm'),AN],{go:function(){return 290.5}}],
  [290.5,'scout','Vraag het de vakman — Maak een foto van de opdruk op die buis (zonder mensen).','Ask the expert — Take a photo of the print on that pipe (no people).',[L('Foto maken','Take photo')],{foto:1,go:function(){return 291}}],
  [291,'scout','Vraag het de vakman (2/8) — Is er een overgangsstuk van die buis naar een kraan met 1/2 inch draad?','Ask the expert (2/8) — Is there an adapter from that pipe to a tap with a 1/2 inch thread?',[L('Ja, los te koop','Yes, sold separately'),L('Ja, maar alleen in een set','Yes, but only in a set'),L('Nee, niet te koop','No, not for sale'),DK,AN],{go:function(i){return i<=1?291.5:292}}],
- [291.5,'scout','Vraag het de vakman — Wat kost dat overgangsstuk per stuk (in hele cedi)?','Ask the expert — What does that adapter cost per piece (in whole cedi)?',[L('Zelf invullen, prijs per stuk','Fill in yourself, price per piece')],{t:1,n:1,geld:1,tl:10,go:function(){return 292}}],
+ [291.5,'scout','Vraag het de vakman — Wat kost dat overgangsstuk per stuk (in hele {sym})?','Ask the expert — What does that adapter cost per piece (in whole {sym})?',[L('Zelf invullen, prijs per stuk','Fill in yourself, price per piece')],{t:1,n:1,geld:1,tl:10,go:function(){return 292}}],
  [292,'scout','Vraag het de vakman (3/8) — Welke PVC-buis van 50 mm verkoopt de winkel?','Ask the expert (3/8) — Which 50 mm PVC pipe does the shop sell?',[L('Alleen dunne afvoerbuis','Only thin drain pipe'),L('Alleen dikke drukbuis','Only thick pressure pipe'),L('Allebei','Both'),L('Geen buis van 50 mm','No 50 mm pipe'),AN],{go:function(){return 293}}],
  [293,'scout','Vraag de bouwer (4/8) — Wij zetten 3 stukken PVC-buis van 50 mm binnen in een plastic ton van 120 liter, elk met 2 roestvrije bouten door de tonwand en een rubberen ring binnen en buiten. Hoe doe jij dat zonder lekken?','Ask the builder (4/8) — We fix 3 pieces of 50 mm PVC pipe inside a 120 litre plastic drum, each with 2 stainless bolts through the drum wall and a rubber ring inside and outside. How would you do that without leaks?',[L('Zo is het goed (bouten met rubberen ringen)','That is fine (bolts with rubber rings)'),L('Zo, maar ook nog kit in het gat','Like that, plus sealant in the hole'),L('Alleen lijm of kit, geen bouten','Only glue or sealant, no bolts'),L('Dat lukt niet goed in een plastic ton','That does not work well in a plastic drum'),AN],{go:function(){return 293.5}}],
  [293.5,'scout','Vraag de bouwer — Heeft hij een voorbeeld (een ton of bak met iets vastgeschroefd)? Maak er een foto van, zonder mensen. Geen voorbeeld? Maak een foto van de rubberen ringen of kit die hij aanraadt.','Ask the builder — Does he have an example (a drum or tub with something bolted on)? Take a photo, no people. No example? Take a photo of the rubber rings or sealant he recommends.',[L('Foto maken','Take photo')],{foto:1,go:function(){return 294}}],
  [294,'scout','Vraag het de vakman (5/8) — Zijn roestvrije (RVS) bouten M8 te koop?','Ask the expert (5/8) — Are stainless steel (RVS) M8 bolts for sale?',[L('Ja, bij veel winkels','Yes, in many shops'),L('Ja, maar alleen bij 1 of 2 winkels','Yes, but only in 1 or 2 shops'),L('Nee, niet te vinden','No, cannot be found'),DK,AN],{go:function(i){return i<=1?294.5:295}}],
- [294.5,'scout','Vraag het de vakman — Wat kost 1 roestvrije slotbout (carriage bolt) M8 × 40 mm (in hele cedi)?','Ask the expert — What does 1 stainless carriage bolt M8 × 40 mm cost (in whole cedi)?',[L('Zelf invullen, prijs per stuk','Fill in yourself, price per piece')],{t:1,n:1,geld:1,tl:10,go:function(){return 294.6}}],
- [294.6,'scout','Vraag het de vakman — Wat kost 1 roestvrije moer M8 (in hele cedi)?','Ask the expert — What does 1 stainless M8 nut cost (in whole cedi)?',[L('Zelf invullen, prijs per stuk','Fill in yourself, price per piece')],{t:1,n:1,geld:1,tl:10,go:function(){return 295}}],
+ [294.5,'scout','Vraag het de vakman — Wat kost 1 roestvrije slotbout (carriage bolt) M8 × 40 mm (in hele {sym})?','Ask the expert — What does 1 stainless carriage bolt M8 × 40 mm cost (in whole {sym})?',[L('Zelf invullen, prijs per stuk','Fill in yourself, price per piece')],{t:1,n:1,geld:1,tl:10,go:function(){return 294.6}}],
+ [294.6,'scout','Vraag het de vakman — Wat kost 1 roestvrije moer M8 (in hele {sym})?','Ask the expert — What does 1 stainless M8 nut cost (in whole {sym})?',[L('Zelf invullen, prijs per stuk','Fill in yourself, price per piece')],{t:1,n:1,geld:1,tl:10,go:function(){return 295}}],
  [295,'scout','Vraag het de vakman (6/8) — Wat sluit een gat van 8 mm in een plastic ton het beste af?','Ask the expert (6/8) — What seals an 8 mm hole in a plastic drum best?',[L('Een ring uit een oude binnenband','A ring cut from an old inner tube'),L('Een rubberen ring uit de winkel','A rubber washer from the shop'),L('Siliconenkit','Silicone sealant'),DK,AN],{go:function(){return 296}}],
- [296,'scout','Vraag het de vakman (7/8) — Wat kost 1 rol teflontape (witte tape voor schroefdraad), in hele cedi?','Ask the expert (7/8) — What does 1 roll of PTFE tape (white thread tape) cost, in whole cedi?',[L('Zelf invullen, prijs per rol','Fill in yourself, price per roll')],{t:1,n:1,geld:1,tl:10,go:function(){return 297}}],
+ [296,'scout','Vraag het de vakman (7/8) — Wat kost 1 rol teflontape (witte tape voor schroefdraad), in hele {sym}?','Ask the expert (7/8) — What does 1 roll of PTFE tape (white thread tape) cost, in whole {sym}?',[L('Zelf invullen, prijs per rol','Fill in yourself, price per roll')],{t:1,n:1,geld:1,tl:10,go:function(){return 297}}],
  [297,'scout','Vraag het de vakman (8/8) — Is er een eindkap (afdop) voor PVC-buis van 50 mm?','Ask the expert (8/8) — Is there an end cap for 50 mm PVC pipe?',[L('Ja, te koop','Yes, for sale'),L('Nee, maar een ander dopje past','No, but another cap fits'),L('Nee, dan zagen en glad schuren','No, then saw and sand smooth'),DK,AN],{go:function(i){return i===0?297.5:298}}],
- [297.5,'scout','Vraag het de vakman — Wat kost 1 eindkap van 50 mm (in hele cedi)?','Ask the expert — What does 1 end cap of 50 mm cost (in whole cedi)?',[L('Zelf invullen, prijs per stuk','Fill in yourself, price per piece')],{t:1,n:1,geld:1,tl:10,go:function(){return 298}}],
+ [297.5,'scout','Vraag het de vakman — Wat kost 1 eindkap van 50 mm (in hele {sym})?','Ask the expert — What does 1 end cap of 50 mm cost (in whole {sym})?',[L('Zelf invullen, prijs per stuk','Fill in yourself, price per piece')],{t:1,n:1,geld:1,tl:10,go:function(){return 298}}],
  [298,'scout','Vraag het de vakman — Laatste foto: de eindkap of het overgangsstuk op de toonbank (zonder mensen).','Ask the expert — Last photo: the end cap or the adapter on the counter (no people).',[L('Foto maken','Take photo')],{foto:1,na:function(){ lsSet('wash_vak_done',true); },go:function(){return 0}}]
 ];
 VAK_QS.forEach(function(aq){ Q.push(aq); BY[aq[0]]=Q.length-1; });
@@ -4211,7 +4217,7 @@ function dcTicketBoard(){
    }
    if(tk.openVak){ st.role='scout'; st.blok='scout'; st.fromDC='DC-T7'; st.startRij=290; st.a={}; st.skip={}; st.open={}; st.saved=null; st.editRij=undefined; st.t0=Date.now(); st.code=maakCode(); persist(); render(); return; }
    if(tk.openAli){
-    if(lsGet('wash_ali_done')){ st.startRij=undefined; st.fromDC=undefined; dcListState.loc='IMPORT'; dcListState.sec='ALL'; st.a[244]=1; persist(); render(); return; }
+    if(lsGet('wash_ali_done')){ st.startRij=undefined; st.fromDC='DC-T6'; dcListState.loc='IMPORT'; dcListState.sec='ALL'; st.a[244]=1; persist(); render(); return; }
     st.role='scout'; st.blok='scout'; st.fromDC='DC-T6'; st.startRij=280; st.a={}; st.skip={}; st.open={}; st.saved=null; st.editRij=undefined; st.t0=Date.now(); st.code=maakCode(); persist(); render(); return;
    }
    st.startRij=undefined; st.fromDC=tk.num; st.dcDeel=undefined;
@@ -4289,7 +4295,8 @@ function dcDashboardExtras(){
  md.addEventListener('toggle',function(){ dcMoreOpen=md.open; });
  md.appendChild(el('summary',null,nl?'Meer: zo wordt het een machine, proefwas & updates':'More: how it becomes a machine, trial wash & updates'));
  var mp=el('div',''); mp.style.cssText='font-size:13.5px;line-height:1.45;margin-top:8px';
- mp.innerHTML=(nl?'<p><b>Zo wordt het een machine:</b> Het zonnepaneel geeft stroom, de 24V-motor draait de ton en de pers drukt het water uit de was. Met jouw prijzen rekenen we precies uit wat de bouw kost.</p><p><b>Eerste proefwas:</b> Data Collectors horen als eersten wanneer de eerste proefwas in Kumasi is. Meld het bij John via WhatsApp als je erbij wilt zijn.</p><p><b>Updates:</b> We delen alleen wat echt gebeurd is. Zodra de eerste metingen binnen zijn, delen we updates met alle Data Collectors.</p>':'<p><b>How it becomes a machine:</b> The solar panel supplies power, the 24V motor turns the drum, and the press squeezes water out of the laundry. Your prices let us calculate the real build cost.</p><p><b>First trial wash:</b> Data Collectors hear first when the first trial wash in Kumasi takes place. Let John know on WhatsApp if you want an invite.</p><p><b>Updates:</b> We only share what has actually happened. As soon as the first measurements arrive, we share updates with all Data Collectors.</p>');
+ var _cn={kumasi:'Kumasi',kitale:'Kitale',conakry:'Conakry'}[stad()]||'Kumasi';
+ mp.innerHTML=(nl?'<p><b>Zo wordt het een machine:</b> Het zonnepaneel geeft stroom, de 24V-motor draait de ton en de pers drukt het water uit de was. Met jouw prijzen rekenen we precies uit wat de bouw kost.</p><p><b>Eerste proefwas:</b> Data Collectors horen als eersten wanneer de eerste proefwas in '+_cn+' is. Meld het bij John via WhatsApp als je erbij wilt zijn.</p><p><b>Updates:</b> We delen alleen wat echt gebeurd is. Zodra de eerste metingen binnen zijn, delen we updates met alle Data Collectors.</p>':'<p><b>How it becomes a machine:</b> The solar panel supplies power, the 24V motor turns the drum, and the press squeezes water out of the laundry. Your prices let us calculate the real build cost.</p><p><b>First trial wash:</b> Data Collectors hear first when the first trial wash in '+_cn+' takes place. Let John know on WhatsApp if you want an invite.</p><p><b>Updates:</b> We only share what has actually happened. As soon as the first measurements arrive, we share updates with all Data Collectors.</p>');
  md.appendChild(mp);
  box.appendChild(md);
  return box;
@@ -4346,7 +4353,7 @@ function dcMapPanel(){
 /* 27-11-2026: Learn Your Way Nr 1 (Klaar-als regel voor DC), Nr 4 (Vakwoorden met stippellijn), Nr 15 (5-vragen oefencheck), Nr 16 (Terugkoppeling dagverslag) + Snelle Materiaal-prijzenlijst */
 function dcDoneBanner(kind){
  var nl=NL(), msg='';
- if(kind==='mat') msg=nl?'<b>Tip:</b> begin eerst bij 1 of 2 bouw-/elektrawinkels in je eigen buurt (PVC, spijkers, kabels, verf, stopcontacten) voor je met de bus naar '+dcS().markt+' gaat. <b>Klaar als:</b> je de winkelnaam invult, per materiaal de prijs per eenheid (in hele '+dcS().sym+') opslaat en alleen een foto maakt bij het 📷-icoon (aparte app-opslag, wij zien nooit je andere foto\u2019s; geen mensen op de foto).':'<b>Tip:</b> start at 1 or 2 local hardware/electrical shops in your own area (PVC, nails, cables, paint, sockets) before taking the bus to Suame/Adum. <b>Done when:</b> you fill in the shop name, save the price per unit (in whole '+dcS().sym+') for each item you see, and take a photo only for items with 📷 (stored separately in the app, we never see your other photos; no people in photos).';
+ if(kind==='mat') msg=nl?'<b>Tip:</b> begin eerst bij 1 of 2 bouw-/elektrawinkels in je eigen buurt (PVC, spijkers, kabels, verf, stopcontacten) voor je met de bus naar '+dcS().markt+' gaat. <b>Klaar als:</b> je de winkelnaam invult, per materiaal de prijs per eenheid (in hele '+dcS().sym+') opslaat en alleen een foto maakt bij het 📷-icoon (aparte app-opslag, wij zien nooit je andere foto\u2019s; geen mensen op de foto).':'<b>Tip:</b> start at 1 or 2 local hardware/electrical shops in your own area (PVC, nails, cables, paint, sockets) before taking the bus to '+dcS().markt+'. <b>Done when:</b> you fill in the shop name, save the price per unit (in whole '+dcS().sym+') for each item you see, and take a photo only for items with 📷 (stored separately in the app, we never see your other photos; no people in photos).';
  else if(kind==='comp') msg=nl?'<b>Klaar als:</b> je water, zon/ruimte, afvoer, aantal wasvrouwen én 1 overzichtsfoto van de binnenplaats (zonder mensen) hebt vastgelegd.':'<b>Done when:</b> you have checked water, sun/space, drainage, number of washerwomen and 1 overview photo of the compound (no people).';
  else if(kind==='hh') msg=nl?'<b>Klaar als:</b> je de vragen rustig samen hebt doorlopen (zonder naam van de vrouw op te schrijven) en op Opslaan hebt getikt.':'<b>Done when:</b> you have gone through the questions calmly together (without writing down the woman\u2019s name) and tapped Save.';
  if(!msg) return null;
@@ -4635,7 +4642,7 @@ function dcPriceListPanel(curQ){
  // Direct-forward WhatsApp quotes banner (saves typing time: John processes them with AI!)
  var fwdBox=el('div','');
  fwdBox.style.cssText='margin:8px 0;padding:10px 12px;border-radius:10px;background:#eff6ff;border:1.5px solid #60a5fa;font-size:13.5px;line-height:1.4';
- var scNow=String(lsGet('wash_scoutcode')||'—'), wjNow=String(lsGet('wash_wijk')||'Kumasi');
+ var scNow=String(lsGet('wash_scoutcode')||'—'), wjNow=String(lsGet('wash_wijk')||({kumasi:'Kumasi',kitale:'Kitale',conakry:'Conakry'}[stad()]||'Kumasi'));
  var fwdUrl='https://wa.me/31623164839?text='+encodeURIComponent((nl?'Hoi John, hierbij een ontvangen WhatsApp-offerte van een winkel (Jouw code: '+scNow+', Wijk: '+wjNow+'):\n':'Hi John, forwarding a WhatsApp quote received from a shop (Your code: '+scNow+', Area: '+wjNow+'):\n'));
  fwdBox.innerHTML=(nl
   ?'<b>📩 Prijzen via WhatsApp ontvangen van een winkel?</b> Typ ze niet allemaal over — dat is zonde van je tijd! Stuur het WhatsApp-bericht of de screenshot direct door naar John (+31 6 2316 4839), dan verwerken wij het automatisch.<br><a class="btn primary" href="'+fwdUrl+'" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:40px;margin-top:6px;text-decoration:none">📩 Stuur WhatsApp-offerte direct naar John ▶</a>'
@@ -4838,7 +4845,7 @@ function dcPriceListPanel(curQ){
      var entry={bom:bom,sectie:sid,naam:naam,eenheid:eenh,prijs:pExact,winkel:curShop,prijs2:pExact2||undefined,winkel2:curShop2||undefined,bron:bronVal,verpakking:verpakVal,aantalInDoos:isFinite(curPackCnt)?curPackCnt:undefined,losTeKoop:(verpakVal==='doos'&&losVal)?losVal:undefined,winkelWa:curWaNr||undefined,opm:inpNote.value.trim(),wijk:String(lsGet('wash_wijk')||''),foto:fData||undefined,gratis:(!pExact&&gr)?true:false,tijd:new Date().toISOString()};
      quotes[bom]=entry; lsSet('wash_mat_quotes',quotes); dcMarkDone(bom);
      var now=Date.now(), recCode=maakCode();
-     var rec={id:'W-'+recCode+'-'+String(now).slice(-5),versie:'wash-v2',blok:'scout',rol:'scout',onderdeel:'prijsmeting-lijst',wijk:entry.wijk||undefined,winkel:entry.winkel||undefined,bron:entry.bron,winkelWa:entry.winkelWa,scoutcode:lsGet('wash_scoutcode')||undefined,code:recCode,stad:stad(),munt:dcS().sym,taal:nl?'Nederlands':'English',start:entry.tijd,einde:entry.tijd,status:'nieuw',antwoorden:[{rij:nr,bom:bom,ook:((MAT155.filter(function(x){return x[1]===bom})[0]||[])[8]||undefined),sectie:sid,eenheid:eenh,prijs:pExact,verpakking:entry.verpakking,aantalInDoos:entry.aantalInDoos,losTeKoop:entry.losTeKoop,bron:entry.bron,winkelWa:entry.winkelWa,opmerking:entry.opm||undefined,winkel:entry.winkel||undefined,gratis:entry.gratis||undefined,foto:entry.foto||undefined,tijd:entry.tijd}]};
+     var rec={id:'W-'+recCode+'-'+String(now).slice(-5),versie:'wash-v2',blok:'scout',rol:'scout',ticket:st.fromDC||undefined,onderdeel:'prijsmeting-lijst',wijk:entry.wijk||undefined,winkel:entry.winkel||undefined,bron:entry.bron,winkelWa:entry.winkelWa,scoutcode:lsGet('wash_scoutcode')||undefined,code:recCode,stad:stad(),munt:dcS().sym,taal:nl?'Nederlands':'English',start:entry.tijd,einde:entry.tijd,status:'nieuw',antwoorden:[{rij:nr,bom:bom,ook:((MAT155.filter(function(x){return x[1]===bom})[0]||[])[8]||undefined),sectie:sid,eenheid:eenh,prijs:pExact,verpakking:entry.verpakking,aantalInDoos:entry.aantalInDoos,losTeKoop:entry.losTeKoop,bron:entry.bron,winkelWa:entry.winkelWa,opmerking:entry.opm||undefined,winkel:entry.winkel||undefined,gratis:entry.gratis||undefined,foto:entry.foto||undefined,tijd:entry.tijd}]};
      var q2=queue(); q2.push({rec:rec,synced:false}); setQueue(q2); verstuur(rec); sync();
      dcListState.openBom='';
      render();
@@ -4908,17 +4915,18 @@ var focusPaused=false;
 function syncFocus(){
  var on=!!st.role && !focusPaused && !document.body.classList.contains('rdon');
  document.body.classList.toggle('focuson', on);
+ document.body.classList.toggle('washpaused', !!(st.role && focusPaused));
  var fb=document.getElementById('focusback');
  if(st.role && focusPaused){
   if(!fb){ fb=el('div',''); fb.id='focusback'; document.body.insertBefore(fb, document.body.firstChild); }
   fb.innerHTML='<span>'+(NL()?'Je bent even op het startscherm (je antwoorden blijven bewaard).':'You are viewing the home screen (your answers are saved).')+'</span>';
   var rb=el('button','',NL()?'▶ Verder met jouw vragen':'▶ Back to your questions'); rb.type='button';
-  rb.onclick=function(){ focusPaused=false; syncFocus(); window.scrollTo({top:0,behavior:'smooth'}); };
+  rb.onclick=function(){ focusPaused=false; syncFocus(); render(); window.scrollTo({top:0,behavior:'smooth'}); };
   fb.appendChild(rb);
  } else if(fb){ fb.remove(); }
 }
 function render(){
- ensureWrap(); placeWrap(); if(!st.role){focusPaused=false;wrap.hidden=true;document.body.classList.remove('washon');document.body.classList.remove('focuson');syncFocus();return}
+ ensureWrap(); placeWrap(); if(!st.role){focusPaused=false;wrap.hidden=true;document.body.classList.remove('washon');document.body.classList.remove('focuson');document.body.classList.remove('washpaused');syncFocus();return}
  wrap.hidden=false; document.body.classList.add('washon'); wrap.innerHTML='';
  syncFocus();
  var fbar=el('div','focusbar');
@@ -4931,7 +4939,7 @@ function render(){
  }
  var fbtn=el('button','btn',focusPaused?(NL()?'Volledig scherm':'Full screen'):(NL()?'◀ Terug naar startscherm':'◀ Back to home screen'));
  fbtn.type='button';
- fbtn.onclick=function(){ focusPaused=!focusPaused; syncFocus(); render(); if(!focusPaused) window.scrollTo({top:0,behavior:'smooth'}); };
+ fbtn.onclick=function(){ focusPaused=!focusPaused; syncFocus(); render(); window.scrollTo({top:0,behavior:'smooth'}); };
  fbar.appendChild(fbtn);
  wrap.appendChild(fbar);
  if(st.role==='hh_charcoal')st.blok=st.a[23.9]===1?'mamak':'koken';
@@ -5008,10 +5016,11 @@ function render(){
   }
   if(st.blok==='scout'&&curQ[0]===267){ var bComp=dcDoneBanner('comp'); if(bComp) wrap.appendChild(bComp); }
   if(st.blok==='scout'&&st.a[244]===0&&curIdx===1){ var bHh=dcDoneBanner('hh'); if(bHh) wrap.appendChild(bHh); }
+  var qCard=el('div','rbox qcard');
   var qel=vraag(curQ);
   if(st.role==='kennis'&&curQ[0]===400){ var ki0=qel.querySelector('.kintro'); if(ki0) ki0.remove(); }
-  wrap.appendChild(qel);
-  applyGlossary(wrap);
+  qCard.appendChild(qel);
+  applyGlossary(qCard);
   var qnav=el('div','qnavrow');
   var leftSlot=el('div','');
   if(curIdx>0 && st.editRij===undefined){
@@ -5031,7 +5040,8 @@ function render(){
    rightSlot.appendChild(nextB);
   }
   qnav.appendChild(rightSlot);
-  wrap.appendChild(qnav);
+  qCard.appendChild(qnav);
+  wrap.appendChild(qCard);
  } else if(allDone && !w.end){
   var rev=el('div',''); rev.style.cssText='margin:6px 0 14px;border:1px solid var(--line,#9aa7b8);border-radius:10px;padding:10px 12px;background:var(--panel,#fff)';
   var rh=el('p','yh',NL()?'Jouw antwoorden (tik op Wijzig om iets aan te passen)':'Your answers (tap Edit to change an answer)');
@@ -5089,12 +5099,13 @@ function render(){
  }
  var toon=!!(w.end||(w.klaar&&(laatste()||allDone))||(n>0&&st.stopN===n));
  if(!toon){ if(n>0){var sn=el('button','btn wstopbtn',tx(T.stopNu));sn.type='button';sn.onclick=function(){st.stopN=n;persist();save(w.list,true)};foot.appendChild(sn);} }
- if(foot.childNodes.length) wrap.appendChild(foot);
+ var qHost=(typeof qCard!=='undefined'&&qCard)?qCard:wrap;
+ if(foot.childNodes.length) qHost.appendChild(foot);
  if(toon){ /* 0.85: ook bij stoppen halverwege (met voortgangsbalk) de code en de kopieerknop tonen */
   var info=el('div','wuitleg');var cp=el('p','note');cp.appendChild(document.createTextNode(tx(T.code)));cp.appendChild(el('b',null,st.code));info.appendChild(cp);info.appendChild(el('p','note',tx(T.codeUitleg)));wrap.appendChild(info);
   var nav=el('div','pknav');var rb=el('button','btn',tx(T.terug));rb.type='button';rb.onclick=function(){st.a={};st.skip={};st.editRij=undefined;st.open={};st.tijd={};st.t0=0;st.kBoven=0;st.stopN=undefined;st.code=maakCode();persist();render()};nav.appendChild(rb);nav.appendChild(kopieKnop());wrap.appendChild(nav);wrap.appendChild(el('p','wnavuitleg',tx(T.kopieUitleg)));wrap.appendChild(el('p','wnavuitleg',tx(T.terugUitleg)));
  }
- status(wrap);
+ status(qHost);
 }
 function vraag(q){
  var o=O(q),d=el('div','knob');d.dataset.rij=q[0];
@@ -5256,8 +5267,10 @@ function activate(id){
 document.body.classList.remove('washadv');document.body.classList.remove('washstory');document.body.classList.remove('washent');
  if(st.role!==id||!st.code){st.role=id;st.kBoven=0;st.fromDC=undefined;st.startRij=undefined;st.tTicket=undefined;st.dcDeel=undefined;st.blok=def.blok;st.a={};st.skip={};st.editRij=undefined;st.open={};st.tijd={};st.t0=0;st.saved=null;st.code=maakCode();}
  var ps=window.__wpreset;if(ps&&ps.role===id){window.__wpreset=null;st.a=Object.assign({},ps.a);st.saved=null;if(ps.code)st.code=ps.code;}
+ focusPaused=false;
  persist();paint();render();
- setTimeout(function(){try{wrap.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}},250);
+ window.scrollTo(0,0);
+ setTimeout(function(){try{if(document.body.classList.contains('focuson'))window.scrollTo(0,0);else wrap.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}},250);
 }
 function close(){if(!st.role)return;st.role=null;st.tTicket=undefined;st.dcDeel=undefined;st.startRij=undefined;document.body.classList.remove('washadv');document.body.classList.remove('washstory');document.body.classList.remove('washent');persist();paint();render()}
 function setA(b,k,v){if(b.getAttribute(k)!==v)b.setAttribute(k,v)}
