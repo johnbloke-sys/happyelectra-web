@@ -706,6 +706,8 @@ body.washon.washadv #meanswrap{display:block!important}body.washon.washstory #st
 </style><style>/* 21-11-2026: onderste knoppen; donkerder grijze lijnen om de witte kaders */
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--line:#9aa7b8}}
 :root[data-theme="light"]{--line:#9aa7b8}
+#earncity{position:fixed;inset:0;z-index:1500;overflow-y:auto;background:var(--bg,#fbf8f1);padding:10px 14px 48px}#earncity>*{max-width:760px;margin-left:auto;margin-right:auto}
+#washwrap .focusbar,#roledia .focusbar{position:sticky!important;top:0;z-index:5}
 #panelfocus{position:fixed;inset:0;z-index:1500;overflow-y:auto;background:var(--bg,#fbf8f1);padding:10px 12px 48px}#panelfocus .focusbar{position:sticky;top:0;z-index:2}#panelfocus .bpanel{max-width:760px;margin:0 auto}body.pfon{overflow:hidden}
 #bbar{display:flex;flex-direction:column;gap:12px;max-width:760px;margin:28px auto 8px}
 #bbar .bitem{display:flex;flex-direction:column;gap:10px}
@@ -1086,7 +1088,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
   html+='</div>';
 
   html+='<h4 style="margin:12px 0 6px">'+(N?'Direct starten met een open taakticket':'Start directly with an open task ticket')+'</h4>';
-  html+='<details class="tfoot" style="margin:0 0 10px;padding:8px 10px;border-radius:8px;background:#fff8e1;border:1px solid #f0d68a"><summary><b>'+(N?'Spelregels voor alle tickets':'Rules for all tickets')+'</b> '+(N?'(tik om te lezen)':'(tap to read)')+'</summary><ol style="margin:6px 0 0 18px;padding:0">'+(N?'<li>Geen vast dienstverband: je krijgt betaald per taak.</li><li>Betaling via MoMo binnen 2 dagen nadat John je werk heeft goedgekeurd. De ticketcode is de betaalreferentie; de MoMo-kosten betalen wij.</li><li>Geen namen en geen gezichten op foto\u2019s.</li><li>Werk eerlijk en zorgvuldig.</li>':'<li>No employment: you are paid per task.</li><li>Paid via MoMo within 2 days after John approves your work. The ticket code is the payment reference; we pay the MoMo fee.</li><li>No names and no faces in photos.</li><li>Work honestly and carefully.</li>')+'</ol></details>';
+  html+='<details class="tfoot" style="margin:0 0 10px;padding:8px 10px;border-radius:8px;background:#fff8e1;border:1px solid #f0d68a"><summary><b>'+(N?'Spelregels voor alle tickets':'Rules for all tickets')+'</b> '+(N?'(tik om te lezen)':'(tap to read)')+'</summary><ol style="margin:6px 0 0 18px;padding:0">'+(N?'<li>We verkopen niets en beloven niets.</li><li>Geen vast dienstverband: je krijgt betaald per taak.</li><li>Geen namen. Geen mensen op foto\u2019s.</li><li>Help niet met de antwoorden. Gok nooit.</li><li>Betaling via MoMo binnen 2 dagen nadat John je werk heeft goedgekeurd. De ticketcode is de betaalreferentie; de MoMo-kosten betalen wij.</li>':'<li>We sell nothing and promise nothing.</li><li>No employment: you are paid per task.</li><li>No names. No people in photos.</li><li>Do not help with the answers. Never guess.</li><li>Paid via MoMo within 2 days after John approves your work. The ticket code is the payment reference; we pay the MoMo fee.</li>')+'</ol></details>';
   html+='<div class="tboard" id="wticketboard"></div>';
   w.innerHTML=html;
   w.querySelectorAll('[data-wcity]').forEach(function(b){ b.onclick=function(){ window.__workCity=b.dataset.wcity; shortcuts(); }; });
@@ -1137,7 +1139,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
    var btn=elT.querySelector('button');
    btn.onclick=function(){
     if(window.__panelClose) window.__panelClose(true); else { open=null; fill(); }
-     if(c.id==='aanmeld'&&window.__earnDC){ window.__earnDC(); return; }
+     if(c.id==='aanmeld'&&window.__earnDC){ window.__earnDC(wCity||'kumasi'); return; }
      if(!document.querySelector('#rolegroups .role[data-r="'+c.id+'"]')&&c.id!=='sketchup'&&c.id!=='taal_ticket'){ var af=document.querySelector('#regio2step .r2btn'); if(af){ af.click(); setTimeout(function(){ var s2=document.querySelector('#rolegroups .role[data-r="'+c.id+'"]'); if(s2&&!s2.disabled) s2.click(); try{ document.getElementById('rolegroups').scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} },350); return; } }
     try{ var sk=document.querySelector('#tour:not([hidden]) [data-tv="skip"]'); if(sk) sk.click(); }catch(e){}
     if(c.id==='taal_ticket'){
@@ -1235,7 +1237,7 @@ const PRESET = {
   hh_mix:{hkGroot:0,hkKlein:4,hkZakje:0,gasMaat:3,gasKeer:1,gasBedrag:62,hkRest:20,gasRest:50}};
 const seenN=new Set(); const BASE0 = Object.assign({}, BASE); /* vaste testwaarden voor de Rekencontrole: gedeelde instellingen uit de database mogen die niet veranderen */
 let S = Object.assign({}, BASE);
-let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ modelStamp="01-12-2026 11:21 (version 0.83)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
+let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ modelStamp="01-12-2026 11:38 (version 0.84)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
 window.__cur=function(){return curPref};
 
 /* ---------- Rollen ---------- */
@@ -5317,17 +5319,29 @@ window.__johnJump=function(mode){
     applyReg();
   }
   /* 0.83: 'Geld verdienen per taak' doet precies hetzelfde als 'Ik wil Data Collector worden' (Kumasi) */
-  window.__earnDC = function(){
+  window.__earnDC = function(city){
     if(window.__panelClose && document.getElementById('panelfocus')) window.__panelClose(true);
     if(reg!=="af") setReg("af");
+    function go(){
+      var sc=null; try{ sc=localStorage.getItem('wash_scoutcode'); }catch(e){}
+      var rb=document.querySelector('#rolegroups [data-r="'+(sc?'scout':'aanmeld')+'"]');
+      if(rb && rb.getAttribute('aria-pressed')!=='true') rb.click();
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
     setTimeout(function(){
-      if(!document.querySelector('#cityseg button[aria-pressed="true"]')){ var kb=document.querySelector('#cityseg [data-c="kumasi"]'); if(kb) kb.click(); }
-      setTimeout(function(){
-        var sc=null; try{ sc=localStorage.getItem('wash_scoutcode'); }catch(e){}
-        var rb=document.querySelector('#rolegroups [data-r="'+(sc?'scout':'aanmeld')+'"]');
-        if(rb && rb.getAttribute('aria-pressed')!=='true') rb.click();
-        window.scrollTo({top:0,behavior:'smooth'});
-      },250);
+      if(city){ var cb=document.querySelector('#cityseg [data-c="'+city+'"]'); if(cb && cb.getAttribute('aria-pressed')!=='true') cb.click(); setTimeout(go,250); return; }
+      if(document.querySelector('#cityseg button[aria-pressed="true"]')){ go(); return; }
+      /* 0.84: nog geen stad gekozen: eerst een rustig scherm 'Kies jouw stad' (zelfde stap als bij 'Ik woon in Afrika') */
+      var nl=isNL(), ov=document.getElementById('earncity'); if(ov) ov.remove();
+      ov=document.createElement('div'); ov.id='earncity';
+      ov.innerHTML='<div class="focusbar"><span>'+(nl?'Focus-stand (rustig scherm)':'Focus mode (calm screen)')+'</span><button type="button" class="btn" id="earncityback">'+(nl?'◀ Terug naar startscherm':'◀ Back to home screen')+'</button></div>'
+        +'<h3 style="margin:8px 0">'+(nl?'Geld verdienen per taak: in welke stad woon je?':'Earn money per task: which city do you live in?')+'</h3>'
+        +'<div class="opts" style="display:flex;flex-direction:column;gap:10px">'
+        +[['kumasi','Kumasi (Ghana)'],['kitale','Kitale (Kenya)'],['conakry','Conakry (Guinea)']].map(function(c){ return '<button type="button" class="r2btn" data-earncity="'+c[0]+'" style="width:100%;min-height:52px;font-weight:700">'+c[1]+'</button>'; }).join('')+'</div>';
+      document.body.appendChild(ov); document.body.classList.add('pfon'); window.scrollTo(0,0);
+      function shut(){ ov.remove(); document.body.classList.remove('pfon'); }
+      ov.querySelector('#earncityback').onclick=function(){ shut(); setReg(null); window.scrollTo({top:0,behavior:'smooth'}); };
+      ov.querySelectorAll('[data-earncity]').forEach(function(b){ b.onclick=function(){ shut(); window.__earnDC(b.dataset.earncity); }; });
     },120);
   };
   function drawBar(){
@@ -5749,11 +5763,11 @@ function roleDia(){ css(); if(window.__skipRoleDia){ const d0=document.getElemen
  if(!cr) return; if(!d){ d=document.createElement("section"); d.id="roledia"; d.setAttribute("aria-live","polite"); }
  const sec=cr.parentNode; if(d.previousElementSibling!==sec) sec.parentNode.insertBefore(d,sec.nextSibling);
  const nl=isNL(), x=RD[r][nl?"nl":"en"], L=nl?["Wat betekent dit voor jou?","Wie?","Wat?","Waarom?","Wanneer?","Verder naar de vragen"]:["What does this mean for you?","Who?","What?","Why?","When?","On to the questions"];
- d.hidden=false; document.body.classList.toggle("rdon",r!=="sketchup"); CUR=r;
+ d.hidden=false; document.body.classList.add("rdon"); CUR=r;
  const key=r+"|"+nl+"|"+(r==="sketchup"&&["Ik begin net","Ik heb al een paar tekeningen gemaakt","Ik teken regelmatig","Ik teken voor mijn werk","I am just starting","I have made a few drawings","I draw regularly","I draw for my work"].includes(SKA)?SKA:"");
- if(d.dataset.k!==key){ d.dataset.k=key; d.innerHTML=(r==="sketchup"?'':'<div class="focusbar"><span>'+(nl?'Focus-stand (rustig scherm)':'Focus mode (calm screen)')+'</span><button type="button" class="btn" id="rdback">'+(nl?'◀ Terug naar startscherm':'◀ Back to home screen')+'</button></div>')+'<h3>'+L[0]+'</h3><p><b>'+x[0]+'</b></p><p>'+x[1]+'</p>'+(r==="sketchup"?skForm(nl):'<button type="button" class="btn primary" id="rdgo">'+L[5]+'</button>'); }
+ if(d.dataset.k!==key){ d.dataset.k=key; d.innerHTML=('<div class="focusbar"><span>'+(nl?'Focus-stand (rustig scherm)':'Focus mode (calm screen)')+'</span><button type="button" class="btn" id="rdback">'+(nl?'◀ Terug naar startscherm':'◀ Back to home screen')+'</button></div>')+'<h3>'+L[0]+'</h3><p><b>'+x[0]+'</b></p><p>'+x[1]+'</p>'+(r==="sketchup"?skForm(nl):'<button type="button" class="btn primary" id="rdgo">'+L[5]+'</button>'); }
 }
-document.addEventListener("click",e=>{ if(e.target.closest&&e.target.closest("#rdback")){ const r0=CUR; try{ if(window.__wash&&window.__wash.state().role) window.__wash.close(); }catch(_){} const b0=document.querySelector('#rolegroups [data-r="'+r0+'"][aria-pressed="true"], #johnslot [data-r="'+r0+'"][aria-pressed="true"]'); if(b0) b0.click(); LASTR=""; const d0=document.getElementById("roledia"); if(d0) d0.hidden=true; document.body.classList.remove("rdon"); window.scrollTo({top:0,behavior:"smooth"}); return; }
+document.addEventListener("click",e=>{ if(e.target.closest&&e.target.closest("#rdback")){ const r0=CUR; try{ if(window.__wash&&window.__wash.state().role) window.__wash.close(); }catch(_){} const b0=r0==="sketchup"?document.getElementById("skbtn"):document.querySelector('#rolegroups [data-r="'+r0+'"][aria-pressed="true"], #johnslot [data-r="'+r0+'"][aria-pressed="true"]'); if(b0&&(r0!=="sketchup"||b0.getAttribute("aria-pressed")==="true")) b0.click(); LASTR=""; const d0=document.getElementById("roledia"); if(d0) d0.hidden=true; document.body.classList.remove("rdon"); window.scrollTo({top:0,behavior:"smooth"}); return; }
  const sa=e.target.closest&&e.target.closest("[data-ska]"); if(sa){ SKA=sa.dataset.ska; roleDia(); return; } if(e.target.closest&&e.target.closest("#skclose")){ const b=document.getElementById("skbtn"); if(b) b.setAttribute("aria-pressed","false"); LASTR=""; roleDia(); return; }
  if(e.target.closest&&e.target.closest("#rdgo")){ SEEN[CUR]=1; roleDia(); if(document.body.classList.contains("washon")) document.body.classList.add("focuson"); window.scrollTo({top:0,behavior:"smooth"}); const w=document.getElementById("washwrap"), k=document.getElementById("knobswrap"), tgt=(w&&!w.hidden&&w.offsetHeight)?w:k; if(tgt) setTimeout(()=>tgt.scrollIntoView({behavior:"smooth",block:"start"}),50); return; }
  setTimeout(()=>{ const s=(isNL()?"nl":"en")+stad(); if(s!==LAST){ LAST=s; draw(); } roleDia(); },30); });
