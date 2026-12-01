@@ -97,6 +97,7 @@ body.r2nl .cityrow,body.r2nl .rolegroup.gh{display:none!important}
 
 /* 26-11-2026: knop 7-minuten verhaal (en 1-minuut) gecentreerd + kop H1 iets groter */
 #tourbtn,#story7btn{display:block!important;margin:6px auto 10px!important}
+#r2werk{display:flex!important;align-items:center;justify-content:center;gap:10px;margin:6px auto 12px!important;max-width:340px;width:100%;background:#CDE7FF;font-weight:700}
 header h1{font-size:clamp(30px,5.2vw,38px)!important;text-align:center!important;line-height:1.18!important}
 
 /* 26-11-2026: Sectie 9 (45.1-45.7): DC overzicht, Kumasi wijkkaart, frictieloos delen, knoppen-audit 44px */
@@ -974,6 +975,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
  <div class="bitem" id="bi-john"><span id="johnslot"></span></div>
  <div class="bitem" id="bi-prijs"><button type="button" class="btn bbtn" id="bb-prijs" aria-expanded="false"></button><div class="bpanel" id="bp-prijs" hidden></div></div>
  <div class="bitem" id="bi-werk"><button type="button" class="btn bbtn" id="bb-werk" aria-expanded="false"></button><div class="bpanel" id="bp-werk" hidden></div></div>
+ <div class="bitem" id="bi-part"><button type="button" class="btn bbtn" id="bb-part" aria-expanded="false"></button><div class="bpanel" id="bp-part" hidden></div></div>
  <div class="bitem" id="bi-spel"><button type="button" class="btn bbtn" id="bb-spel" aria-expanded="false"></button><div class="bpanel" id="bp-spel" hidden></div></div>
  <div class="bitem" id="bi-reset"><button class="btn bbtn" id="reset" data-t="reset"></button></div>
 </div>
@@ -1022,17 +1024,40 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
 /* 21-11-2026: onderste knoppen (Prijslijst, Werk met ons, Spelregels); Leer John en Alle details staan in dezelfde balk */
 (function(){
  function nl(){var b=document.getElementById('lang-nl');return !!b&&b.getAttribute('aria-pressed')==='true'}
- var L={prijs:['Prijslijst','Price list'],werk:['Werk met ons','Work with us'],spel:['Spelregels','Rules']};
- var SEG={prijs:['tarief'],werk:['jong'],spel:['afspr']};
+ var L={prijs:['Prijslijst','Price list'],werk:['Werk met ons','Work with us'],part:['Gemeente, school, NGO of fonds?','Municipality, school, NGO or fund?'],spel:['Spelregels','Rules']};
+ var SEG={prijs:['tarief'],werk:['jong'],part:[],spel:['afspr']};
  var open=null;
+ function partnerHTML(N){
+  var h='';
+  h+='<section class="rbox" style="margin-top:6px"><h3>'+(N?'Wat er vandaag al staat: deze pagina is zelf een tastbaar, innovatief resultaat':'What already exists today: this page itself is a tangible, innovative result')+'</h3>'
+   +'<p>'+(N?'Veel energieprojecten beginnen met een dik rapport op papier. Wij kozen bewust voor een werkend product dat nu al op een gewone telefoon op straat draait: <b>één licht, offline-first HTML-bestand</b>, zonder reclame, zonder trackers en zonder afhankelijkheid van snelle servers.':'Many energy projects start with a thick report on paper. We deliberately built a working product that already runs on an ordinary phone in the street: <b>one lightweight, offline-first HTML file</b>, with zero ads, zero trackers and no dependence on fast servers.')+'</p>'
+   +'<ul>'+(N?'<li><b>Direct bruikbaar in 3 steden & 7 talen:</b> Kumasi (Ghana), Kitale (Kenia) en Conakry (Guinee), automatisch in de lokale munt en met de lokale betaalapp (MoMo, M-Pesa, Orange Money).</li><li><b>Transparante taaktickets voor jongeren:</b> 11 concrete veld- en markttickets waarmee lokale jongvolwassenen echte winkelprijzen, foto’s van typeschildjes en interviews verzamelen.</li><li><b>Openbare 3D-tekeningen & stuklijsten:</b> iedereen — van lokale bouwer tot fonds — kan exact zien hoe de machines in elkaar zitten en wat ze kosten.</li>':'<li><b>Ready to use in 3 cities & 7 languages:</b> Kumasi (Ghana), Kitale (Kenya) and Conakry (Guinea), automatically in the local currency and mobile payment app (MoMo, M-Pesa, Orange Money).</li><li><b>Transparent task tickets for young adults:</b> 11 concrete field and market tickets through which local youth collect real shop prices, product-label photos and interviews.</li><li><b>Open 3D drawings & parts lists:</b> anyone — from a local builder to a fund — can see exactly how the machines work and what they cost.</li>')+'</ul></section>';
+  h+='<section class="rbox rb1"><h3>'+(N?'4 meetbare pijlers (aansluitend op SEforALL 2027–2030, Mission 300 & UEF)':'4 measurable pillars (aligned with SEforALL 2027–2030, Mission 300 & UEF)')+'</h3>'
+   +'<ul>'+(N?'<li><b>1. Productive Use of Solar (PURE) voor vrouwen:</b> de zonne-wasmachine met kledingpers verlicht zwaar handwerk én verhoogt het daginkomen van vrouwelijke ondernemers (wasvrouwen) zonder schulden (betalen per wasdag achteraf).</li><li><b>2. Schoon koken (Clean Cooking):</b> elektrische kookoplossingen met slimme vermogensregeling verlagen houtskoolverbruik en keukenrook — voor gezinnen én later schaalbaar naar grootverbruikers zoals scholen.</li><li><b>3. Groene banen & lokale waardeketen:</b> machines worden lokaal in paren gebouwd met lokaal ingekochte materialen; de Mama van het erf beheert het gebruik en onderhoud.</li><li><b>4. Datagedreven & transparant (bankable):</b> eerst echte marktprijzen en besparingen meten, daarna pas bouwen en stap voor stap opschalen.</li>':'<li><b>1. Productive Use of Solar (PURE) for women:</b> the solar washing machine and clothes press lighten heavy manual labour and increase daily income for female entrepreneurs (washerwomen) with zero debt (pay-per-washing-day afterwards).</li><li><b>2. Clean Cooking:</b> electric cooking devices with smart power control cut charcoal use and kitchen smoke — for households and later scalable to larger users such as schools.</li><li><b>3. Green jobs & local value chains:</b> devices are built locally in pairs from locally sourced materials; the Mama of the compound manages daily use and maintenance.</li><li><b>4. Data-driven & transparent (bankable):</b> measure real market prices and savings first, then build and scale step by step.</li>')+'</ul></section>';
+  h+='<section class="rbox rb2"><h3>'+(N?'Publiek resultatenblok — Gemeten in Kumasi, Kitale en Conakry':'Public results block — Measured in Kumasi, Kitale and Conakry')+'</h3>'
+   +'<p>'+(N?'Zodra de eerste geverifieerde marktrondes en interviews van onze Data Collectors binnen zijn, publiceren we hier de echte cijfers per stad (gemeten materiaalprijzen, houtskoolkosten en wasbeurten). Zo kan elke partner en financier onze aannames zelf controleren.':'As soon as the first verified market rounds and interviews from our Data Collectors arrive, we publish the real figures per city here (measured material prices, charcoal costs and washing loads). Every partner and funder can verify our assumptions directly.')+'</p>'
+   +'<table class="pricetab"><thead><tr><th>'+(N?'Stad':'City')+'</th><th>'+(N?'Status':'Status')+'</th><th>'+(N?'Gemeten prijzen':'Prices measured')+'</th><th>'+(N?'Interviews':'Interviews')+'</th></tr></thead><tbody>'
+   +'<tr><td><b>Kumasi (Ghana)</b></td><td>'+(N?'Voorbereiding & eerste metingen gestart':'Preparation & first checks started')+'</td><td>'+(N?'Volgt na 1e marktronde':'Follows after 1st market round')+'</td><td>'+(N?'Volgt na 1e ronde':'Follows after 1st round')+'</td></tr>'
+   +'<tr><td><b>Kitale (Kenya)</b></td><td>'+(N?'Klaar voor Data Collectors (KSh / M-Pesa)':'Ready for Data Collectors (KSh / M-Pesa)')+'</td><td>'+(N?'Volgt na 1e marktronde':'Follows after 1st market round')+'</td><td>'+(N?'Volgt na 1e ronde':'Follows after 1st round')+'</td></tr>'
+   +'<tr><td><b>Conakry (Guinea)</b></td><td>'+(N?'Klaar voor Data Collectors (GNF / Orange Money)':'Ready for Data Collectors (GNF / Orange Money)')+'</td><td>'+(N?'Volgt na 1e marktronde':'Follows after 1st market round')+'</td><td>'+(N?'Volgt na 1e ronde':'Follows after 1st round')+'</td></tr>'
+   +'</tbody></table></section>';
+  h+='<section class="rbox rb3"><h3>'+(N?'Samenwerken als gemeente, school, vrouwenorganisatie of fonds':'Partner as a municipality, school, women’s organisation or fund')+'</h3>'
+   +'<p>'+(N?'Zoek je een concreet, lokaal verankerd pilotproject in Ghana (Ashanti/Kumasi), Kenia (Kitale) of Guinee (Conakry) — bijvoorbeeld voor een binnenplaats, vrouwenorganisatie, schoolkeuken of resultaatgerichte medefinanciering? Neem direct contact op met John.':'Looking for a concrete, locally anchored pilot in Ghana (Ashanti/Kumasi), Kenya (Kitale) or Guinea (Conakry) — for example for a compound, women’s organisation, school kitchen or results-based co-financing? Contact John directly.')+'</p>'
+   +'<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">'
+   +'<a class="btn primary" href="https://wa.me/31623164839?text='+encodeURIComponent(N?'Hoi John, ik wil graag kennismaken over een mogelijke samenwerking (gemeente / school / NGO / fonds) met Hi Happy Electra.':'Hi John, I would like to connect about a possible partnership (municipality / school / NGO / fund) with Hi Happy Electra.')+'" target="_blank" rel="noopener" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none">'+(N?'💬 WhatsApp John':'💬 WhatsApp John')+'</a>'
+   +'<a class="btn" href="mailto:happy.electra.africa@gmail.com?subject='+encodeURIComponent(N?'Samenwerking Hi Happy Electra (partner / fonds)':'Partnership Hi Happy Electra (partner / fund)')+'" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none">'+(N?'✉️ E-mail John':'✉️ Email John')+'</a>'
+   +'</div></section>';
+  return h;
+ }
  function fill(){
-  ['prijs','werk','spel'].forEach(function(k){
+  ['prijs','werk','part','spel'].forEach(function(k){
    var b=document.getElementById('bb-'+k),pn=document.getElementById('bp-'+k); if(!b||!pn)return;
    var t=L[k][nl()?0:1]; if(b.textContent!==t)b.textContent=t;
    var on=open===k; b.setAttribute('aria-expanded',String(on)); if(pn.hidden===on)pn.hidden=!on;
    if(!on)return;
    var x=''; if(k==='spel'){ var _sc=(document.querySelector('#cityseg button[aria-pressed="true"]')&&document.querySelector('#cityseg button[aria-pressed="true"]').dataset.c)||window.__workCity||'kumasi'; var _cp=((window.__DCSTAD&&window.__DCSTAD[_sc])||{pay:'MoMo'}).pay; x+='<p><b>'+(nl()?'Er is niets toegezegd. Alles op deze pagina is een voorbeeld of een vraag aan jou.':'Nothing has been promised. Everything on this page is an example or a question to you.')+'</b></p><section class="rbox" style="background:#fff8e1;border:1.5px solid #f0d68a"><h3>'+window.__dcRulesKop(nl())+'</h3><ol style="margin:6px 0 0 18px;padding:0">'+window.__dcRulesLi(nl(),_cp)+'</ol></section>'; }
-   if(k!=='werk'){ try{ x+=window.rulesPart?window.rulesPart(SEG[k]):''; }catch(e){} }
+   if(k==='part') x+=partnerHTML(nl());
+   if(k!=='werk'&&k!=='part'){ try{ x+=window.rulesPart?window.rulesPart(SEG[k]):''; }catch(e){} }
    if(k==='werk') x+='<div class="wshort" id="wshort"></div>';
    if(pn.dataset.x!==x){ pn.dataset.x=x; pn.innerHTML=x; if(k==='werk') shortcuts(); }
   });
@@ -1177,10 +1202,11 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
  /* 0.82 (01-12-2026): Prijslijst, Werk met ons en Spelregels openen in een rustig scherm zonder de knoppen van het startscherm (zelfde methode als de Focus-stand); terug naar het startscherm met 1 knop bovenaan */
  function pfClose(noScroll){
   var pf=document.getElementById('panelfocus'); document.body.classList.remove('pfon');
-  ['prijs','werk','spel'].forEach(function(k){ var pn=document.getElementById('bp-'+k), bi=document.getElementById('bi-'+k); if(pn&&bi&&pn.parentNode!==bi) bi.appendChild(pn); });
+  ['prijs','werk','part','spel'].forEach(function(k){ var pn=document.getElementById('bp-'+k), bi=document.getElementById('bi-'+k); if(pn&&bi&&pn.parentNode!==bi) bi.appendChild(pn); });
   if(pf) pf.remove(); open=null; fill(); if(!noScroll){ try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){} }
  }
  function pfOpen(k){
+  ['prijs','werk','part','spel'].forEach(function(x){ var p0=document.getElementById('bp-'+x), bi0=document.getElementById('bi-'+x); if(p0&&bi0&&p0.parentNode!==bi0) bi0.appendChild(p0); });
   open=k; fill(); window.__pfKey=k;
   var pf=document.getElementById('panelfocus'); if(pf) pf.remove();
   pf=document.createElement('div'); pf.id='panelfocus';
@@ -1192,13 +1218,13 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
   document.body.appendChild(pf); document.body.classList.add('pfon'); pf.scrollTop=0; try{ window.scrollTo(0,0); }catch(e){}
  }
  window.__panelOpen=pfOpen; window.__panelClose=pfClose;
- ['prijs','werk','spel'].forEach(function(k){ var b=document.getElementById('bb-'+k); if(b)b.onclick=function(){ pfOpen(k); }; });
+ ['prijs','werk','part','spel'].forEach(function(k){ var b=document.getElementById('bb-'+k); if(b)b.onclick=function(){ pfOpen(k); }; });
  document.addEventListener('click',function(){setTimeout(fill,0)});
  window.addEventListener('load',function(){setTimeout(fill,100)}); setTimeout(fill,300);
 })();
 </script>
 <script>
-/* 21-11-2026: iconen voor de zes knoppen onderaan (zelfde stijl en maat als het icoon van Alle details!), en de knop 3D Tekeningen */
+/* 21-11-2026: iconen voor de knoppen onderaan (zelfde stijl en maat als het icoon van Alle details!), en de knop 3D Tekeningen */
 (function(){
  function mk(f,w,c){ return "data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><defs><mask id='m'><rect width='24' height='24' fill='#000'/><g fill='#fff'>"+f+"</g><g stroke='#fff' fill='none' stroke-width='2.2' stroke-linecap='round'>"+w+"</g><g stroke='#000' fill='none' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'>"+c+"</g></mask></defs><rect width='24' height='24' fill='#000' mask='url(#m)'/></svg>"); }
  var I={
@@ -1206,6 +1232,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
   '#bb-3d':mk("<path d='M12 2l9 5v10l-9 5-9-5V7z'/>","","<path d='M12 12l9-5M12 12v10M12 12L3 7'/>"),
   '#bb-prijs':mk("<circle cx='12' cy='12' r='10'/>","","<path d='M15.5 8.5a4.5 4.5 0 1 0 0 7M7.5 11h6M7.5 13.5h6'/>"),
   '#bb-werk':mk("<circle cx='16' cy='8' r='6'/><path d='M2.2 19l2.8 2.8 9.8-9.8-2.8-2.8z'/>","","<path d='M16 8l6-6'/>"),
+  '#bb-part':mk("<path d='M12 3L3 8v2h18V8zM5 11v8h14v-8z'/>","","<path d='M9 11v8M15 11v8M3 20h18'/>"),
   '#bb-spel':mk("<path d='M5 2h14a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z'/>","","<path d='M8 12.5l3 3 5-6'/>"),
   '#reset':mk("<circle cx='12' cy='12' r='10'/>","","<path d='M16.5 9.5A5.5 5.5 0 1 0 17 14M16.5 5.5v4h-4'/>")};
  var css="#r2werk{display:inline-flex;align-items:center;justify-content:center;gap:10px}#r2werk::before{content:'';flex:none;width:24px;height:24px;background:var(--sun);-webkit-mask:url(\""+I['#bb-werk']+"\") center/contain no-repeat;mask:url(\""+I['#bb-werk']+"\") center/contain no-repeat}"; Object.keys(I).forEach(function(s){ css+="#bbar "+s+"::before{content:'';flex:none;width:30px;height:30px;background:var(--sun);-webkit-mask:url(\""+I[s]+"\") center/contain no-repeat;mask:url(\""+I[s]+"\") center/contain no-repeat}"; });
@@ -1258,7 +1285,7 @@ const PRESET = {
   hh_mix:{hkGroot:0,hkKlein:4,hkZakje:0,gasMaat:3,gasKeer:1,gasBedrag:62,hkRest:20,gasRest:50}};
 const seenN=new Set(); const BASE0 = Object.assign({}, BASE); /* vaste testwaarden voor de Rekencontrole: gedeelde instellingen uit de database mogen die niet veranderen */
 let S = Object.assign({}, BASE);
-let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ modelStamp="01-12-2026 19:00 (version 0.93)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
+let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ modelStamp="01-12-2026 19:30 (version 0.94)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
 window.__cur=function(){return curPref};
 
 /* ---------- Rollen ---------- */
@@ -5719,13 +5746,6 @@ window.__johnJump=function(mode){
     bNl.textContent = nl ? "Ik woon in Nederland of elders" : "I live in the Netherlands or elsewhere";
     bNl.onclick = function(){ setReg("nl"); };
     bar.appendChild(bAf); bar.appendChild(bNl);
-    /* V75 (30-11-2026): direct zichtbaar voor jongeren in Kumasi: verdienen per taak */
-    var bW = document.createElement("button");
-    bW.type = "button"; bW.className = "r2btn"; bW.id = "r2werk";
-    bW.style.cssText = "width:100%;background:#CDE7FF;font-weight:700";
-    bW.textContent = nl ? "Geld verdienen per taak" : "Earn money per task";
-    bW.onclick = function(){ if(window.__earnDC) window.__earnDC(); };
-    bar.appendChild(bW);
   }
   // If user clicks any city button or switches language, stay in sync
   document.addEventListener("click", function(e){
@@ -5754,15 +5774,23 @@ window.__johnJump=function(mode){
       btn.onclick=function(){ OPEN7=!OPEN7; draw7(); if(OPEN7&&box) box.scrollIntoView({behavior:"smooth",block:"start"}); };
     }
     if(!box){ box=document.createElement("section"); box.id="story7"; box.setAttribute("aria-live","polite"); }
-    // Lock fixed DOM order: #tourbtn -> #tour -> #story7btn -> #story7 (never swaps!)
+    /* 0.94 (besluit John): Earn money per task direct onder Our story in 7 minutes */
+    var bW=document.getElementById("r2werk");
+    if(!bW){
+      bW=document.createElement("button"); bW.id="r2werk"; bW.type="button"; bW.className="r2btn";
+      bW.onclick=function(){ if(window.__earnDC) window.__earnDC(); };
+    }
+    // Lock fixed DOM order: #tourbtn -> #tour -> #story7btn -> #story7 -> #r2werk
     var ref=t||tb;
     if(ref&&ref.parentNode){
       if(tb&&t&&tb.nextSibling!==t) t.parentNode.insertBefore(tb, t);
       if(btn.previousSibling!==ref) ref.parentNode.insertBefore(btn, ref.nextSibling);
       if(box.previousSibling!==btn) ref.parentNode.insertBefore(box, btn.nextSibling);
+      if(bW.previousSibling!==box) ref.parentNode.insertBefore(bW, box.nextSibling);
     }
     var nl=isNL();
     btn.textContent=nl?(OPEN7?"✕ Sluit het 7-minuten verhaal":"▶ Ons verhaal in 7 minuten"):(OPEN7?"✕ Close the 7-minute story":"▶ Our story in 7 minutes");
+    bW.textContent=nl?"Geld verdienen per taak":"Earn money per task";
     box.hidden=!OPEN7; document.body.classList.toggle("s7on",!!OPEN7);
     if(!OPEN7) return;
     var h='<div class="s7col"><div class="focusbar s7focus"><span>'+(nl?"Focus-stand (rustig scherm)":"Focus mode (calm screen)")+'</span><button type="button" class="btn" id="s7close1">'+(nl?"◀ Terug naar startscherm":"◀ Back to home screen")+'</button></div><h3>'+(nl?"Ons verhaal in 7 minuten":"Our story in 7 minutes")+'</h3>';
