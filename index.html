@@ -1061,46 +1061,35 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
     w.querySelectorAll('[data-wcity]').forEach(function(b){ b.onclick=function(){ window.__workCity=b.dataset.wcity; shortcuts(); }; });
     return;
   }
-  if(wCity==='kitale'||wCity==='conakry'){
-    var cName=wCity==='kitale'?'Kitale (Kenya)':'Conakry (Guinea)';
-    var cLangs=wCity==='kitale'?(N?'Swahili of Engels':'Swahili or English'):(N?'Susu of Frans':'Susu or French');
-    var cPay=wCity==='kitale'?'M-Pesa':'Mobile Money';
-    var waMsg=encodeURIComponent((N?'Hallo John, ik wil graag meedoen met taaktickets in ':'Hi John, I would like to join task tickets in ')+cName);
-    html+='<div class="rbox" style="margin-top:8px;background:#f0fdfa;border:1.5px solid #5eead4">';
-    html+='<h3 style="margin-top:0;color:#0f766e">'+cName+' — '+(N?'Taaktickets in voorbereiding':'Task tickets coming soon')+'</h3>';
-    html+='<p style="margin:6px 0">'+(N?'We starten eerst de veldmetingen in Kumasi en bereiden daarna direct dezelfde taaktickets voor in '+cName+': losse taken (interviews, marktprijzen en teksten nakijken) met een vaste vergoeding via '+cPay+' per goedgekeurde taak. Geen vast contract en geen beloftes vooraf.':'We are starting field checks in Kumasi first and preparing the exact same task tickets for '+cName+' next: separate tasks (interviews, market prices and checking texts) with a fixed fee via '+cPay+' per approved task. No permanent contract and no promises in advance.')+'</p>';
-    html+='<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px">';
-    html+='<a class="btn primary" target="_blank" rel="noopener" href="https://wa.me/31623164839?text='+waMsg+'" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none">'+(N?'Meld je aan via WhatsApp voor '+cName+' ▶':'Sign up via WhatsApp for '+cName+' ▶')+'</a>';
-    html+='<button type="button" class="btn" id="w-taal-city" style="min-height:44px;font-weight:700">'+(N?'Nu al starten: Teksten nakijken ('+cLangs+') ▶':'Start now: Check texts ('+cLangs+') ▶')+'</button>';
-    html+='</div></div>';
-    w.innerHTML=html;
-    w.querySelectorAll('[data-wcity]').forEach(function(b){ b.onclick=function(){ window.__workCity=b.dataset.wcity; shortcuts(); }; });
-    var btl=document.getElementById('w-taal-city');
-    if(btl) btl.onclick=function(){ if(window.__panelClose) window.__panelClose(true); if(window.__openTextTicket) window.__openTextTicket(); };
-    return;
-  }
+  /* 0.86 (besluit John 01-12): Kitale en Conakry doen volwaardig mee, in hun eigen munt (DC Vergoedingen rij 53-74) */
+  var C=(window.__DCSTAD&&window.__DCSTAD[wCity])||(window.__DCSTAD&&window.__DCSTAD.kumasi)||{sym:'GH₵',ex:13,tot:417,fee:{'DC-T1a':60},dS:5,dL:10,txt:12,pay:'MoMo',markt:'Suame/Adum'};
+  var cNaam={kumasi:'Kumasi (Ghana)',kitale:'Kitale (Kenya)',conakry:'Conakry (Guinea)'}[wCity]||'Kumasi (Ghana)', cKort=cNaam.split(' ')[0];
+  var cTaal={kumasi:N?'Twi, Engels of Nederlands':'Twi, English or Dutch',kitale:N?'Swahili of Engels':'Swahili or English',conakry:N?'Susu of Frans':'Susu or French'}[wCity];
+  function wL(v){ return isEur ? ('€ '+(Math.round((v/C.ex)*100)/100).toLocaleString(N?'nl-NL':'en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})) : (C.sym+' '+Number(v).toLocaleString(N?'nl-NL':'en-GB')); }
+  var isKum=(wCity==='kumasi');
+  function wB(v){ return isKum ? wGhs(v) : (N?'bedrag volgt na de marktmetingen in '+cKort:'amount follows after the market checks in '+cKort); }
   html+='<div class="rbox" style="margin-top:6px;background:#f0fdfa;border:1.5px solid #5eead4">';
-  html+='<h3 style="margin-top:0;color:#0f766e">'+(N?'Kumasi (Ghana) — Vergoeding per taakticket':'Kumasi (Ghana) — Fee per task ticket')+'</h3>';
-  html+='<table class="pricetab" style="margin:6px 0 10px"><tr><td><b>'+(N?'Data Collector (9 losse taaktickets)':'Data Collector (9 separate task tickets)')+'</b></td><td><b>'+(N?'samen tot ':'together up to ')+wGhs(417)+'</b></td></tr><tr><td><b>'+(N?'Voorbeeld: 5 wasvrouwen interviewen (ticket 1a)':'Example: interview 5 washerwomen (ticket 1a)')+'</b></td><td><b>'+wGhs(60)+(N?', incl. telefoondata':', incl. phone data')+'</b></td></tr><tr><td><b>'+(N?'Meebouwen aan de zonne-wasmachine: frame, ton, pers en elektra':'Building the solar washing machine: frame, drum, press and wiring')+'</b></td><td><b>'+(N?'per goedgekeurd ticket':'per approved ticket')+'</b></td></tr></table>';
-  html+='<p style="margin:6px 0">'+(N?'Elke klus in dit project — van prijzen meten en teksten nakijken tot zagen, bouwen en keuren — is een duidelijk <b>taakticket</b> met een eigen nummer, een vaste vergoeding via MoMo en korte spelregels. Geen vast contract nodig: je kiest een open ticket, rondt het af en krijgt betaald per taak.':'Every task in this project — from measuring prices and checking texts to building and inspecting — is a clear <b>task ticket</b> with its own number, a fixed fee via MoMo and clear rules. No permanent contract needed: pick an open ticket, complete it and get paid per task.')+'</p>';
+  html+='<h3 style="margin-top:0;color:#0f766e">'+cNaam+(N?' — Vergoeding per taakticket':' — Fee per task ticket')+'</h3>';
+  html+='<table class="pricetab" style="margin:6px 0 10px"><tr><td><b>'+(N?'Data Collector (9 losse taaktickets)':'Data Collector (9 separate task tickets)')+'</b></td><td><b>'+(N?'samen tot ':'together up to ')+wL(C.tot)+'</b></td></tr><tr><td><b>'+(N?'Voorbeeld: 5 wasvrouwen interviewen (ticket 1a)':'Example: interview 5 washerwomen (ticket 1a)')+'</b></td><td><b>'+wL(C.fee['DC-T1a'])+(N?', incl. telefoondata':', incl. phone data')+'</b></td></tr><tr><td><b>'+(N?'Meebouwen aan de zonne-wasmachine: frame, ton, pers en elektra':'Building the solar washing machine: frame, drum, press and wiring')+'</b></td><td><b>'+(N?'per goedgekeurd ticket':'per approved ticket')+'</b></td></tr></table>';
+  html+='<p style="margin:6px 0">'+(N?'Elke klus in dit project — van prijzen meten en teksten nakijken tot zagen, bouwen en keuren — is een duidelijk <b>taakticket</b> met een eigen nummer, een vaste vergoeding via '+C.pay+' en korte spelregels. Geen vast contract nodig: je kiest een open ticket, rondt het af en krijgt betaald per taak.':'Every task in this project — from measuring prices and checking texts to building and inspecting — is a clear <b>task ticket</b> with its own number, a fixed fee via '+C.pay+' and clear rules. No permanent contract needed: pick an open ticket, complete it and get paid per task.')+'</p>';
   html+='<div class="tstatbar"><span><b>'+(N?'Jouw ticket-overzicht op deze telefoon:':'Your ticket progress on this phone:')+'</b> '+totalDone+(N?' gedaan · ':' done · ')+Math.max(0,totalAvail-totalDone)+(N?' direct beschikbaar':' directly available')+'</span><span><b>'+(N?'Projecttotaal: 100+ taaktickets':'Project total: 100+ task tickets')+'</b></span></div>';
   html+='</div>';
 
   html+='<h4 style="margin:12px 0 6px">'+(N?'Wie kan wat verdienen? (voorbereiding en bouw van de eerste zonne-wasmachine)':'Who can earn what? (preparation and building of the first solar washing machine)')+'</h4>';
   html+='<div class="tsumgrid">';
   var sums=N?[
-   ['Data Collectors (Kumasi)','9 taken · samen tot '+wGhs(417),'Praat met vrouwen in je buurt en vraag prijzen in winkels en op de markt.'],
-   ['Teksten nakijken (vanuit huis)',wGhs(12)+' per ronde','Lees onze teksten in het Twi, Engels of Nederlands en zeg wat vreemd klinkt. Incl. '+wGhs(5)+' telefoondata.'],
-   ['Bouwers (Kumasi, met z\u2019n tweeën)','Alle bouwtaken samen: '+wGhs(5597),'Bouw de zonne-wasmachine en de pers: staal zagen en boren, frame, ton, elektra, plaatsen en testen.'],
-   ['Mama van het erf en haar dochter','21 taken · samen '+wGhs(1378),'Zorgen voor de machine op het erf: opbergen, elke week controleren en gebruikers helpen.'],
-   ['Vakmensen en eerste testwasvrouwen','10 taken · samen '+wGhs(310),'Een automonteur en een elektricien keuren de veiligheid; vrouwen doen de eerste proefwas.'],
+   ['Data Collectors ('+cKort+')','9 taken · samen tot '+wL(C.tot),'Praat met vrouwen in je buurt en vraag prijzen in winkels en op de markt.'],
+   ['Teksten nakijken (vanuit huis)',wL(C.txt)+' per ronde','Lees onze teksten in het '+cTaal+' en zeg wat vreemd klinkt. Incl. '+wL(C.dS)+' telefoondata.'],
+   ['Bouwers ('+cKort+', met z\u2019n tweeën)','Alle bouwtaken samen: '+wB(5597),'Bouw de zonne-wasmachine en de pers: staal zagen en boren, frame, ton, elektra, plaatsen en testen.'],
+   ['Mama van het erf en haar dochter','21 taken · samen '+wB(1378),'Zorgen voor de machine op het erf: opbergen, elke week controleren en gebruikers helpen.'],
+   ['Vakmensen en eerste testwasvrouwen','10 taken · samen '+wB(310),'Een automonteur en een elektricien keuren de veiligheid; vrouwen doen de eerste proefwas.'],
    ['Tekenen en techniek (op afstand)','Bedrag vooraf afgesproken','3D-tekeningen en software voor de machines.']
   ]:[
-   ['Data Collectors (Kumasi)','9 tasks · together up to '+wGhs(417),'Talk with women in your area and ask prices in shops and at the market.'],
-   ['Text checkers (from home)',wGhs(12)+' per round','Read our texts in Twi, English or Dutch and say what sounds strange. Incl. '+wGhs(5)+' phone data.'],
-   ['Builders (Kumasi, in pairs)','All building tasks together: '+wGhs(5597),'Build the solar washing machine and the press: cut and drill steel, frame, drum, wiring, install and test.'],
-   ['Mama of the compound and her daughter','21 tasks · together '+wGhs(1378),'Look after the machine on the compound: store it, check it every week and help users.'],
-   ['Experts and first test washers','10 tasks · together '+wGhs(310),'A car mechanic and an electrician check safety; women do the first test washes.'],
+   ['Data Collectors ('+cKort+')','9 tasks · together up to '+wL(C.tot),'Talk with women in your area and ask prices in shops and at the market.'],
+   ['Text checkers (from home)',wL(C.txt)+' per round','Read our texts in '+cTaal+' and say what sounds strange. Incl. '+wL(C.dS)+' phone data.'],
+   ['Builders ('+cKort+', in pairs)','All building tasks together: '+wB(5597),'Build the solar washing machine and the press: cut and drill steel, frame, drum, wiring, install and test.'],
+   ['Mama of the compound and her daughter','21 tasks · together '+wB(1378),'Look after the machine on the compound: store it, check it every week and help users.'],
+   ['Experts and first test washers','10 tasks · together '+wB(310),'A car mechanic and an electrician check safety; women do the first test washes.'],
    ['Drawing and tech (remote)','Fee agreed in advance','3D drawings and software for the machines.']
   ];
   sums.forEach(function(s){
@@ -1109,20 +1098,20 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
   html+='</div>';
 
   html+='<h4 style="margin:12px 0 6px">'+(N?'Direct starten met een open taakticket':'Start directly with an open task ticket')+'</h4>';
-  html+='<details class="tfoot" style="margin:0 0 10px;padding:8px 10px;border-radius:8px;background:#fff8e1;border:1px solid #f0d68a"><summary><b>'+(N?'Spelregels voor alle tickets':'Rules for all tickets')+'</b> '+(N?'(tik om te lezen)':'(tap to read)')+'</summary><ol style="margin:6px 0 0 18px;padding:0">'+(N?'<li>We verkopen niets en beloven niets.</li><li>Geen vast dienstverband: je krijgt betaald per taak.</li><li>Geen namen. Geen mensen op foto\u2019s.</li><li>Help niet met de antwoorden. Gok nooit.</li><li>Alleen per doos te koop? Schrijf: doosprijs + aantal in de doos + los te koop ja/nee.</li><li>Betaling via MoMo binnen 2 dagen nadat John je werk heeft goedgekeurd. De ticketcode is de betaalreferentie; de MoMo-kosten betalen wij.</li>':'<li>We sell nothing and promise nothing.</li><li>No employment: you are paid per task.</li><li>No names. No people in photos.</li><li>Do not help with the answers. Never guess.</li><li>Sold only per box? Write: box price + pieces in the box + single pieces yes/no.</li><li>Paid via MoMo within 2 days after John approves your work. The ticket code is the payment reference; we pay the MoMo fee.</li>')+'</ol></details>';
+  html+='<details class="tfoot" style="margin:0 0 10px;padding:8px 10px;border-radius:8px;background:#fff8e1;border:1px solid #f0d68a"><summary><b>'+(N?'Spelregels voor alle tickets':'Rules for all tickets')+'</b> '+(N?'(tik om te lezen)':'(tap to read)')+'</summary><ol style="margin:6px 0 0 18px;padding:0">'+(N?'<li>We verkopen niets en beloven niets.</li><li>Geen vast dienstverband: je krijgt betaald per taak.</li><li>Geen namen. Geen mensen op foto\u2019s.</li><li>Help niet met de antwoorden. Gok nooit.</li><li>Alleen per doos te koop? Schrijf: doosprijs + aantal in de doos + los te koop ja/nee.</li><li>Betaling via '+C.pay+' binnen 2 dagen nadat John je werk heeft goedgekeurd. De ticketcode is de betaalreferentie; de '+C.pay+'-kosten betalen wij.</li>':'<li>We sell nothing and promise nothing.</li><li>No employment: you are paid per task.</li><li>No names. No people in photos.</li><li>Do not help with the answers. Never guess.</li><li>Sold only per box? Write: box price + pieces in the box + single pieces yes/no.</li><li>Paid via '+C.pay+' within 2 days after John approves your work. The ticket code is the payment reference; we pay the '+C.pay+' fee.</li>')+'</ol></details>';
   html+='<div class="tboard" id="wticketboard"></div>';
   w.innerHTML=html;
   w.querySelectorAll('[data-wcity]').forEach(function(b){ b.onclick=function(){ window.__workCity=b.dataset.wcity; shortcuts(); }; });
 
   var tb=document.getElementById('wticketboard'); if(!tb) return;
   var cards=[
-   {id:'aanmeld',num:'DC-T1a – DC-T7 | Data Collector Tickets',cls:'',amt:(N?'Tot ':'Up to ')+wGhs(417),meta:N?'MoMo · elk ticket incl. telefoondata ('+wGhs(5)+'–'+wGhs(10)+')':'MoMo · every ticket incl. phone data ('+wGhs(5)+'–'+wGhs(10)+')',
-    t:N?'Data Collector in Kumasi (9 losse taken, samen tot '+wGhs(417)+')':'Data Collector in Kumasi (9 separate tasks, together up to '+wGhs(417)+')',
-    d:N?'Kies zelf losse tickets (ook met tussenpozen): interviews (wassen, koken, ondernemen), veelbelovend erf, buurtwinkels, bellen/WhatsApp, marktronde Suame/Adum en AliExpress online check.':'Pick individual tickets (even with breaks in between): interviews (washing, cooking, entrepreneur), promising compound, local shops, calling/WhatsApp, Suame/Adum market and AliExpress online check.',
+   {id:'aanmeld',num:'DC-T1a – DC-T7 | Data Collector Tickets',cls:'',amt:(N?'Tot ':'Up to ')+wL(C.tot),meta:N?C.pay+' · elk ticket incl. telefoondata ('+wL(C.dS)+'–'+wL(C.dL)+')':C.pay+' · every ticket incl. phone data ('+wL(C.dS)+'–'+wL(C.dL)+')',
+    t:N?'Data Collector in '+cKort+' (9 losse taken, samen tot '+wL(C.tot)+')':'Data Collector in '+cKort+' (9 separate tasks, together up to '+wL(C.tot)+')',
+    d:N?'Kies zelf losse tickets (ook met tussenpozen): interviews (wassen, koken, ondernemen), veelbelovend erf, buurtwinkels, bellen/WhatsApp, marktronde '+C.markt+' en AliExpress online check.':'Pick individual tickets (even with breaks in between): interviews (washing, cooking, entrepreneur), promising compound, local shops, calling/WhatsApp, '+C.markt+' market and AliExpress online check.',
     prog:dcDone+'/9',pct:Math.round((dcDone/9)*100),done:dcDone>=9,
     btn:N?'Aanmelden / tickets bekijken ▶':'Sign up / view tickets ▶'},
-   {id:'taal_ticket',num:'TEXT-T1 | Text Ticket 1',cls:'remote',amt:wGhs(12),meta:N?'MoMo · thuis op afstand · incl. '+wGhs(5)+' telefoondata':'MoMo · remote from home · incl. '+wGhs(5)+' phone data',
-    t:N?'Teksten nakijken (Twi, Engels of Nederlands)':'Check the texts (Twi, English or Dutch)',
+   {id:'taal_ticket',num:'TEXT-T1 | Text Ticket 1',cls:'remote',amt:wL(C.txt),meta:N?C.pay+' · thuis op afstand · incl. '+wL(C.dS)+' telefoondata':C.pay+' · remote from home · incl. '+wL(C.dS)+' phone data',
+    t:N?'Teksten nakijken ('+cTaal+')':'Check the texts ('+cTaal+')',
     d:N?'Lees de vragen en teksten op deze pagina na en geef aan welke zinnen niet natuurlijk klinken of beter kunnen. Losse taak, helemaal apart van Data Collection.':'Read through the questions and texts on this page and point out sentences that do not sound natural or can be improved. Separate task, unrelated to Data Collection.',
     prog:txtDone?(N?'✓ Gedaan':'✓ Done'):(N?'Open (0/1)':'Open (0/1)'),pct:txtDone?100:0,done:txtDone,
     btn:'Start TEXT-T1 ▶'},
@@ -1131,12 +1120,12 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
     d:N?'Teken de pers, wasmachine en kookapparaten netjes in SketchUp. Alle maten en 3D-voorbeelden staan al klaar.':'Draw the press, washing machine and cooking devices neatly in SketchUp. All measurements and 3D examples are ready.',
     prog:N?'Open':'Open',pct:0,done:false,
     btn:N?'Bekijk SketchUp-ticket ▶':'View SketchUp ticket ▶'},
-   {id:'jong_gh',num:'BUILD-T1',cls:'market',amt:(N?'Alle bouwtaken: ':'All building tasks: ')+wGhs(5597),meta:N?'Kumasi · MoMo per afgerond ticket':'Kumasi · MoMo per completed ticket',
-    t:N?'Meebouwen aan de zonne-wasmachine en de pers (Kumasi)':'Build the solar washing machine and the press (Kumasi)',
+   {id:'jong_gh',num:'BUILD-T1',cls:'market',amt:(N?'Alle bouwtaken: ':'All building tasks: ')+wB(5597),meta:N?cKort+' · '+C.pay+' per afgerond ticket':cKort+' · '+C.pay+' per completed ticket',
+    t:N?'Meebouwen aan de zonne-wasmachine en de pers ('+cKort+')':'Build the solar washing machine and the press ('+cKort+')',
     d:N?'Bouw in tweetallen aan het stalen frame (bouten, niet lassen), de ton, de pers en de elektra — stap voor stap per goedgekeurd ticket.':'Build in pairs on the steel frame (bolted, no welding), drum, press and wiring — step by step per approved ticket.',
     prog:N?'Start na marktmetingen':'Starts after market checks',pct:0,done:false,
     btn:N?'Meer over meebouwen ▶':'More about building ▶'},
-   {id:'ondernemer',num:'ENTRE-T1',cls:'',amt:N?'21+ tickets · beheer':'21+ tickets · management',meta:N?'Kumasi · vergoeding per taak':'Kumasi · fee per task',
+   {id:'ondernemer',num:'ENTRE-T1',cls:'',amt:N?'21+ tickets · beheer':'21+ tickets · management',meta:N?cKort+' · vergoeding per taak':cKort+' · fee per task',
     t:N?'Sociaal ondernemen in je buurt':'Social entrepreneurship in your area',
     d:N?'Plaats en beheer apparaten op erven in je eigen wijk en verdien per afgeronde beheer- of begeleidingstaak.':'Place and manage devices in compounds in your own area and earn per completed management or support task.',
     prog:N?'Start na eerste proef':'Starts after first trial',pct:0,done:false,
@@ -1258,7 +1247,7 @@ const PRESET = {
   hh_mix:{hkGroot:0,hkKlein:4,hkZakje:0,gasMaat:3,gasKeer:1,gasBedrag:62,hkRest:20,gasRest:50}};
 const seenN=new Set(); const BASE0 = Object.assign({}, BASE); /* vaste testwaarden voor de Rekencontrole: gedeelde instellingen uit de database mogen die niet veranderen */
 let S = Object.assign({}, BASE);
-let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ modelStamp="01-12-2026 12:17 (version 0.85)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
+let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ modelStamp="01-12-2026 12:24 (version 0.86)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
 window.__cur=function(){return curPref};
 
 /* ---------- Rollen ---------- */
@@ -3797,12 +3786,12 @@ var WA_NUMMER='31623164839';
 function waUrl(c){return 'https://wa.me/'+WA_NUMMER+'?text='+encodeURIComponent((NL()?'Mijn Data Collector-code: ':'My Data Collector code: ')+c)}
 var AANMELD=[
 [14,'aanmeld','Taaktickets in je eigen buurt (lopend):\n• DC-T1a / 1b / 1c: korte één-op-één interviews op jouw telefoon met jonge kokende vrouwen, wasvrouwen of mogelijke sociaal ondernemers.\n• DC-T2: 1 potentieel veelbelovend erf bekijken (veel actieve wasvrouwen, water, zon en dak — geen willekeurig erf), houtskool en gas bij 3 verkopers meten en 2 informeel werkende wasvrouwen of buurtbedrijven spreken.\n• DC-T3: 1 tot 2 bouw- of elektrawinkels op loopafstand bezoeken voor de eerste materiaalprijzen.\n\nPast dit bij jou?','Task tickets in your own area (on foot):\n• DC-T1a / 1b / 1c: short one-on-one interviews on your phone with young cooking women, washerwomen or potential social entrepreneurs.\n• DC-T2: inspect 1 potentially promising compound (many active washerwomen, water, sun and roof — not a random compound), check charcoal and gas at 3 sellers, and speak with 2 informal washerwomen or local businesses.\n• DC-T3: visit 1 or 2 hardware or electrical shops within walking distance for the first material prices.\n\nDoes this suit you?',JA1,{go:function(i){return i===3?-1:15}}],
-[15,'aanmeld','Taaktickets op afstand en op de grote markt:\n• DC-T4: Winkels bellen en appen voor standaardmaterialen. Je gebruikt de 1-tik lijst in de app en stuurt ontvangen WhatsApp-prijzen direct door naar John.\n• DC-T5: Marktronde in Suame Magazine of Adum voor specifieke en tweedehands onderdelen, zoals motoren, staal en werkplaatsen (2 winkels per onderdeel, retourvervoer trotro inbegrepen).\n• DC-T6: Vanaf je telefoon op AliExpress prijzen en levertijd opzoeken voor ~14 speciale import-onderdelen, plus 4 korte vragen over jouw ervaring met AliExpress in Kumasi.\n\nWil je dit doen?','Task tickets remotely and at the main market:\n• DC-T4: Call and WhatsApp shops for standard materials. You use the 1-tap list in the app and forward received WhatsApp quotes straight to John.\n• DC-T5: Market round in Suame Magazine or Adum for specific and second-hand parts, such as motors, steel and metalwork workshops (2 shops per item, return trotro fare included).\n• DC-T6: From your phone, check AliExpress prices and delivery to Kumasi for ~14 special import parts, plus 4 quick questions on your experience with AliExpress in Kumasi.\n\nDo you want to do this?',JA1,{go:function(i){return i===3?-1:16}}],
+[15,'aanmeld','Taaktickets op afstand en op de grote markt:\n• DC-T4: Winkels bellen en appen voor standaardmaterialen. Je gebruikt de 1-tik lijst in de app en stuurt ontvangen WhatsApp-prijzen direct door naar John.\n• DC-T5: Marktronde op {markt} voor specifieke en tweedehands onderdelen, zoals motoren, staal en werkplaatsen (2 winkels per onderdeel, retourvervoer {vv} inbegrepen).\n• DC-T6: Vanaf je telefoon op AliExpress prijzen en levertijd opzoeken voor ~14 speciale import-onderdelen, plus 4 korte vragen over jouw ervaring met AliExpress in jouw stad.\n\nWil je dit doen?','Task tickets remotely and at the main market:\n• DC-T4: Call and WhatsApp shops for standard materials. You use the 1-tap list in the app and forward received WhatsApp quotes straight to John.\n• DC-T5: Market round at {markt} for specific and second-hand parts, such as motors, steel and metalwork workshops (2 shops per item, return {vv} fare included).\n• DC-T6: From your phone, check AliExpress prices and delivery to your city for ~14 special import parts, plus 4 quick questions on your experience with AliExpress in your city.\n\nDo you want to do this?',JA1,{go:function(i){return i===3?-1:16}}],
 [16,'aanmeld',"Foto's en privacy:\nBij een klein deel van de materialen en bij een binnenplaats maak je 1 foto.\n\nDe app verkleint alleen de foto die jij kiest en bewaart die apart op je telefoon. Wij hebben nooit toegang tot jouw andere foto's. Zet nooit mensen op de foto.\n\nVind je dit goed?",'Photos and privacy:\nFor a small number of materials and for a compound you take 1 photo.\n\nThe app only resizes the photo you choose and keeps it separately on your phone. We never have access to your other photos. Never put people in a photo.\n\nDo you agree?',JA2,{go:function(i){return i===3?-1:17}}],
-[17,'aanmeld','Vergoeding per taakticket via MoMo (elk ticket heeft zijn eigen data of beltegoed, dus je kiest los welke tickets je doet):\n• DC-T1a (5× wassen): GH₵ 60\n• DC-T1b (5× koken): GH₵ 60\n• DC-T1c (2× ondernemen): GH₵ 27\n• DC-T2 (veelbelovend erf + houtskool/gas + wasvrouwen): GH₵ 25\n• DC-T3 (buurtwinkels op loopafstand): GH₵ 20\n• DC-T4 (bellen & WhatsApp, incl. GH₵ 10 beltegoed en telefoondata): GH₵ 25\n• DC-T5 (marktronde Suame/Adum, incl. GH₵ 16 trotro & GH₵ 10 telefoondata): GH₵ 156\n• DC-T6 (AliExpress online check vanaf je telefoon, incl. GH₵ 5 telefoondata): GH₵ 29\n• DC-T7 (vraag het de vakman in Suame, incl. GH₵ 5 telefoondata): GH₵ 15\n\nSamen tot GH₵ 417. Dit is geen vaste baan en we beloven geen werk voor later.\n\nVind je dit eerlijk en duidelijk?','Fee per task ticket via MoMo (every ticket includes its own data or airtime, so you pick individual tickets whenever you want):\n• DC-T1a (5× washing): GH₵ 60\n• DC-T1b (5× cooking): GH₵ 60\n• DC-T1c (2× entrepreneur): GH₵ 27\n• DC-T2 (promising compound + charcoal/gas + washerwomen): GH₵ 25\n• DC-T3 (local shops on foot): GH₵ 20\n• DC-T4 (calling & WhatsApp, incl. GH₵ 10 phone credit and data): GH₵ 25\n• DC-T5 (Suame/Adum market round, incl. GH₵ 16 trotro & GH₵ 10 phone data): GH₵ 156\n• DC-T6 (AliExpress online check from your phone, incl. GH₵ 5 phone data): GH₵ 29\n• DC-T7 (ask the expert in Suame, incl. GH₵ 5 phone data): GH₵ 15\n\nUp to GH₵ 417 in total. You are paid per task. This is not employment, and we do not promise more tasks later.\n\nDo you find this fair and clear?',JA2,{go:function(i){return i===3?-1:21}}],
+[17,'aanmeld','Vergoeding per taakticket via {pay} (elk ticket heeft zijn eigen data of beltegoed, dus je kiest los welke tickets je doet):\n• DC-T1a (5× wassen): {f:DC-T1a}\n• DC-T1b (5× koken): {f:DC-T1b}\n• DC-T1c (2× ondernemen): {f:DC-T1c}\n• DC-T2 (veelbelovend erf + houtskool/gas + wasvrouwen): {f:DC-T2}\n• DC-T3 (buurtwinkels op loopafstand): {f:DC-T3}\n• DC-T4 (bellen & WhatsApp, incl. {dL} beltegoed en telefoondata): {f:DC-T4}\n• DC-T5 (marktronde {markt}, incl. {tr} {vv} & {dL} telefoondata): {f:DC-T5}\n• DC-T6 (AliExpress online check vanaf je telefoon, incl. {dS} telefoondata): {f:DC-T6}\n• DC-T7 (vraag het de vakman op {markt1}, incl. {dS} telefoondata): {f:DC-T7}\n\nSamen tot {tot}. Dit is geen vaste baan en we beloven geen werk voor later.\n\nVind je dit eerlijk en duidelijk?','Fee per task ticket via {pay} (every ticket includes its own data or airtime, so you pick individual tickets whenever you want):\n• DC-T1a (5× washing): {f:DC-T1a}\n• DC-T1b (5× cooking): {f:DC-T1b}\n• DC-T1c (2× entrepreneur): {f:DC-T1c}\n• DC-T2 (promising compound + charcoal/gas + washerwomen): {f:DC-T2}\n• DC-T3 (local shops on foot): {f:DC-T3}\n• DC-T4 (calling & WhatsApp, incl. {dL} phone credit and data): {f:DC-T4}\n• DC-T5 (market round at {markt}, incl. {tr} {vv} & {dL} phone data): {f:DC-T5}\n• DC-T6 (AliExpress online check from your phone, incl. {dS} phone data): {f:DC-T6}\n• DC-T7 (ask the expert at {markt1}, incl. {dS} phone data): {f:DC-T7}\n\nUp to {tot} in total. You are paid per task. This is not employment, and we do not promise more tasks later.\n\nDo you find this fair and clear?',JA2,{go:function(i){return i===3?-1:21}}],
 [18,'aanmeld','Je bekijkt de vragen en antwoorden in {talen} en zegt wat niet klopt of moeilijk te begrijpen is.','You look at the questions and answers in {talen} and say what is wrong or hard to understand.',JA1,{c:function(){return false},go:function(i){return 21}}],
 [19,'aanmeld','Heb je in totaal 2 dagen de tijd om te werken als Data Collector? Je kunt het werk uitvoeren wanneer je wilt.','Do you have 2 days in total to work as a Data Collector? You can do the work whenever you want.',[L('Ja, precies 2 dagen','Yes, exactly 2 days'),L('Ja, meer dan 2 dagen','Yes, more than 2 days'),L('Nee','No'),L('Ik weet het nog niet','I do not know yet'),AN],{c:function(){return false},go:function(i){return 21}}],
-[20,'aanmeld','Je krijgt een vaste vergoeding via MoMo in GH₵ per taak. Vind je dit goed?','You receive a fixed fee via MoMo in GH₵ per task. Do you agree?',JA2,{c:function(){return false},go:function(i){return 21}}],
+[20,'aanmeld','Je krijgt een vaste vergoeding via {pay} in {sym} per taak. Vind je dit goed?','You receive a fixed fee via {pay} in {sym} per task. Do you agree?',JA2,{c:function(){return false},go:function(i){return 21}}],
 [21,'aanmeld','Ben je 18 jaar of ouder?','Are you 18 years or older?',[L('Ja, ik ben 18 jaar of ouder','Yes, I am 18 or older'),L('Nee, ik ben jonger dan 18','No, I am younger than 18'),L('Ik vraag eerst mijn ouders om toestemming','I will ask my parents for permission first')],{go:function(i){return i===0?22:-1}}],
 [22,'aanmeld','Heb je een smartphone (of kun je er een lenen)? De app werkt op straat ook zonder internet.','Do you have a smartphone (or can you borrow one)? The app also works without internet on the street.',[L('Ja, ik heb een smartphone','Yes, I have a smartphone'),L('Ja, ik kan een smartphone lenen','Yes, I can borrow a smartphone'),L('Nee, ik heb er geen en kan er geen lenen','No, I do not have one and cannot borrow one'),L('Ik weet het nog niet','I do not know yet'),AN],{go:function(i){return i===2?-1:23}}],
 [23,'aanmeld','Bedankt voor je aanmelding! Jouw persoonlijke code is {code}. Stuur deze code in een WhatsApp-bericht naar John via +31 6 2316 4839. Wij koppelen je aanmelding direct aan het bericht en reageren zo snel mogelijk.','Thank you for signing up! Your personal code is {code}. Send this code in a WhatsApp message to John on +31 6 2316 4839. We link your sign-up to the message straight away and reply as soon as possible.',[L('Stuur een WhatsApp-bericht met mijn code','Send a WhatsApp message with my code'),L('Klaar','Done')],{na:function(i){if(i===0){try{window.open(waUrl(st.code),'_blank')}catch(e){}}setTimeout(function(){if(!st.saved)save(walk().list)},0)}}]
@@ -3957,6 +3946,16 @@ function NL(){var b=document.getElementById('lang-nl');return !!b&&b.getAttribut
 /* Munt: bedragen in de tab staan in euro; de pagina toont ze in de munt van de gekozen stad (koersen uit Marktdata 17-11: GH₵ 13, GNF 9.850, KSh 144,6 per euro) en slaat de getoonde tekst op. */
 var MUNT={euro:{sym:'€',rate:1,r:function(v){return Math.round(v*100)/100}},kumasi:{sym:'GH₵',rate:13,r:function(v){return Math.ceil(v-1e-9)}},conakry:{sym:'GNF',rate:9738,r:function(v){return v<10000?Math.round(v/100)*100:Math.round(v/500)*500}},kitale:{sym:'KSh',rate:143.05,r:function(v){return v<100?Math.round(v):Math.round(v/5)*5}}};
 function stad(){var b=document.querySelector('#cityseg button[aria-pressed="true"]');return (b&&b.dataset.c)||'kumasi'}
+/* 0.86 (besluit John 01-12): Kitale en Conakry doen volwaardig mee. Vergoeding voor het werk volgt het minimumloon in de stad (DC Vergoedingen rij 53-74: Kitale 20,40 KSh en Conakry 730 GNF per GH₵ werk); telefoondata en vervoer tegen lokale prijzen; Kumasi ongewijzigd. */
+var DCSTAD={
+ kumasi:{sym:'GH₵',pay:'MoMo',markt:'Suame/Adum',markt1:'Suame',vv:'trotro',fac:1,ex:13,dS:5,dL:10,tr:16,txt:12,tot:417,fee:{'DC-T1a':60,'DC-T1b':60,'DC-T1c':27,'DC-T2':25,'DC-T3':20,'DC-T4':25,'DC-T5':156,'DC-T6':29,'DC-T7':15},doos:250,stuk:3},
+ kitale:{sym:'KSh',pay:'M-Pesa',markt:'Kitale Municipal Market',markt1:'Kitale Municipal Market',vv:'boda boda/matatu',fac:20.4,ex:143.05,dS:50,dL:100,tr:200,txt:200,tot:7790,fee:{'DC-T1a':1170,'DC-T1b':1170,'DC-T1c':500,'DC-T2':460,'DC-T3':350,'DC-T4':400,'DC-T5':2950,'DC-T6':530,'DC-T7':260},doos:2800,stuk:28},
+ conakry:{sym:'GNF',pay:'Orange Money',markt:'Marché Madina',markt1:'Marché Madina',vv:'taxi',fac:730,ex:9738,dS:5000,dL:10000,tr:20000,txt:11000,tot:328000,fee:{'DC-T1a':45000,'DC-T1b':45000,'DC-T1c':21000,'DC-T2':20000,'DC-T3':16000,'DC-T4':21000,'DC-T5':125000,'DC-T6':22000,'DC-T7':13000},doos:190000,stuk:1900}};
+window.__DCSTAD=DCSTAD;
+function dcS(){return DCSTAD[stad()]||DCSTAD.kumasi}
+function dcN(v){var c=dcS();return c.sym+' '+Number(v).toLocaleString(NL()?'nl-NL':'en-GB')}
+function dcFee(k){return dcN(dcS().fee[k])}
+function dcPH(t){var c=dcS();return t.replace(/\{f:([A-Za-z0-9-]+)\}/g,function(_,k){return dcFee(k)}).replace(/\{dS\}/g,dcN(c.dS)).replace(/\{dL\}/g,dcN(c.dL)).replace(/\{tr\}/g,dcN(c.tr)).replace(/\{tot\}/g,dcN(c.tot)).replace(/\{sym\}/g,c.sym).replace(/\{pay\}/g,c.pay).replace(/\{markt\}/g,c.markt).replace(/\{markt1\}/g,c.markt1).replace(/\{vv\}/g,c.vv).replace(/\{stadnaam\}/g,({kumasi:'Kumasi',kitale:'Kitale',conakry:'Conakry'})[stad()]||'Kumasi')}
 function euroKeuze(){try{return NL()||(window.__cur&&window.__cur()==='eur')}catch(e){return NL()}}
 function munt(){return euroKeuze()?MUNT.euro:(MUNT[stad()]||MUNT.kumasi)}
 function muntBySym(sy){for(var k in MUNT)if(MUNT[k].sym===sy)return MUNT[k];return null}
@@ -4082,10 +4081,10 @@ window.__openTextTicket=function(){
  try{ document.getElementById('washwrap').scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){}
 };
 var ALI_QS=[
- [280,'scout','AliExpress in Kumasi (1/4) — Heb je zelf ervaring met bestellen op AliExpress (of online bestellen uit China)?','AliExpress in Kumasi (1/4) — Do you have experience ordering from AliExpress (or ordering online from China)?',[L('Ja, ik heb zelf al eens besteld','Yes, I have ordered myself before'),L('Niet zelf, maar ik ken iemand die het doet','Not myself, but I know someone who does'),L('Nee, nog geen ervaring','No experience yet'),DK,AN],{go:function(){return 281}}],
- [281,'scout','AliExpress in Kumasi (2/4) — Komen pakketjes van AliExpress goed aan in Kumasi?','AliExpress in Kumasi (2/4) — Do AliExpress parcels arrive reliably in Kumasi?',[L('Ja, bijna altijd zonder problemen','Yes, almost always without problems'),L('Meestal wel, maar het duurt lang','Usually yes, but it takes a long time'),L('Soms raakt iets kwijt of komt het niet aan','Sometimes items get lost or do not arrive'),DK,AN],{go:function(){return 282}}],
- [282,'scout','AliExpress in Kumasi (3/4) — Waar haal je het pakketje meestal op?','AliExpress in Kumasi (3/4) — Where do you usually pick up the parcel?',[L('Bij een afhaalpunt / agent in mijn wijk','At a pickup point / agent in my neighbourhood'),L('Bij het postkantoor (Ghana Post) in de stad','At the post office (Ghana Post) in town'),L('Het wordt thuis of op de compound bezorgd','It is delivered to my home or compound'),DK,AN],{go:function(){return 283}}],
- [283,'scout','AliExpress in Kumasi (4/4) — Moet je bij aankomst of ophalen nog extra bijbetalen (douane, belasting of afhaalkosten)?','AliExpress in Kumasi (4/4) — Do you have to pay extra upon arrival or pickup (customs, tax or handling fee)?',[L('Nee, nooit extra bijbetaald','No, never had to pay extra'),L('Ja, een klein bedrag bij ophalen','Yes, a small fee at pickup'),L('Ja, soms flinke douanekosten','Yes, sometimes significant customs charges'),DK,AN],{na:function(){ lsSet('wash_ali_done',true); dcListState.loc='IMPORT'; dcListState.sec='ALL'; },go:function(){return 0}}] /* V76: de 4 antwoorden worden nu eerst opgeslagen (ticket DC-T6); daarna opent ticket 6 de importlijst */
+ [280,'scout','AliExpress in {stadnaam} (1/4) — Heb je zelf ervaring met bestellen op AliExpress (of online bestellen uit China)?','AliExpress in {stadnaam} (1/4) — Do you have experience ordering from AliExpress (or ordering online from China)?',[L('Ja, ik heb zelf al eens besteld','Yes, I have ordered myself before'),L('Niet zelf, maar ik ken iemand die het doet','Not myself, but I know someone who does'),L('Nee, nog geen ervaring','No experience yet'),DK,AN],{go:function(){return 281}}],
+ [281,'scout','AliExpress in {stadnaam} (2/4) — Komen pakketjes van AliExpress goed aan in Kumasi?','AliExpress in {stadnaam} (2/4) — Do AliExpress parcels arrive reliably in Kumasi?',[L('Ja, bijna altijd zonder problemen','Yes, almost always without problems'),L('Meestal wel, maar het duurt lang','Usually yes, but it takes a long time'),L('Soms raakt iets kwijt of komt het niet aan','Sometimes items get lost or do not arrive'),DK,AN],{go:function(){return 282}}],
+ [282,'scout','AliExpress in {stadnaam} (3/4) — Waar haal je het pakketje meestal op?','AliExpress in {stadnaam} (3/4) — Where do you usually pick up the parcel?',[L('Bij een afhaalpunt / agent in mijn wijk','At a pickup point / agent in my neighbourhood'),L('Bij het postkantoor (Ghana Post) in de stad','At the post office (Ghana Post) in town'),L('Het wordt thuis of op de compound bezorgd','It is delivered to my home or compound'),DK,AN],{go:function(){return 283}}],
+ [283,'scout','AliExpress in {stadnaam} (4/4) — Moet je bij aankomst of ophalen nog extra bijbetalen (douane, belasting of afhaalkosten)?','AliExpress in {stadnaam} (4/4) — Do you have to pay extra upon arrival or pickup (customs, tax or handling fee)?',[L('Nee, nooit extra bijbetaald','No, never had to pay extra'),L('Ja, een klein bedrag bij ophalen','Yes, a small fee at pickup'),L('Ja, soms flinke douanekosten','Yes, sometimes significant customs charges'),DK,AN],{na:function(){ lsSet('wash_ali_done',true); dcListState.loc='IMPORT'; dcListState.sec='ALL'; },go:function(){return 0}}] /* V76: de 4 antwoorden worden nu eerst opgeslagen (ticket DC-T6); daarna opent ticket 6 de importlijst */
 ];
 ALI_QS.forEach(function(aq){ Q.push(aq); BY[aq[0]]=Q.length-1; });
 /* V76 (30-11-2026): DC-T7 Vraag het de vakman (besluit John 30-11) */
@@ -4136,50 +4135,50 @@ function dcTicketBoard(){
  var whoLine=(nl?'Wijk: ':'Area: ')+'<b>'+curWijk+'</b> · '+(nl?'Jouw code: ':'Your code: ')+'<b>'+curCode+'</b>'+(curDuo?' · Duo: <b>'+curDuo+'</b>':'');
 
  var tickets=[
-  {num:'DC-T1a',hdr:'DC-T1a | Data Collector Ticket 1a',cls:'',amt:'GH₵ 60',
-   meta:nl?'MoMo · lopend · incl. GH₵ 5 telefoondata':'MoMo · on foot · incl. GH₵ 5 phone data',
+  {num:'DC-T1a',hdr:'DC-T1a | Data Collector Ticket 1a',cls:'',amt:dcFee('DC-T1a'),
+   meta:nl?dcS().pay+' · lopend · incl. '+dcN(dcS().dS)+' telefoondata':dcS().pay+' · on foot · incl. '+dcN(dcS().dS)+' phone data',
    title:nl?'Interview jonge wasvrouwen (Wassen met zonnestroom)':'Interview young washerwomen (Washing with solar power)',
    desc:nl?'Interview 5 jonge vrouwen die voor geld wassen. Op jouw telefoon; zij heeft er zelf geen nodig.':'Interview 5 young women who wash clothes for money. Use your phone; she does not need one.',
    cur:Math.min(t1aCnt,5),max:5,unit:nl?'interviews':'interviews',openRole:'was0'},
-  {num:'DC-T1b',hdr:'DC-T1b | Data Collector Ticket 1b',cls:'',amt:'GH₵ 60',
-   meta:nl?'MoMo · lopend · incl. GH₵ 5 telefoondata':'MoMo · on foot · incl. GH₵ 5 phone data',
+  {num:'DC-T1b',hdr:'DC-T1b | Data Collector Ticket 1b',cls:'',amt:dcFee('DC-T1b'),
+   meta:nl?dcS().pay+' · lopend · incl. '+dcN(dcS().dS)+' telefoondata':dcS().pay+' · on foot · incl. '+dcN(dcS().dS)+' phone data',
    title:nl?'Interview jonge kokende vrouwen (Goedkoper & lekker koken)':'Interview young cooking women (Cook cheaper & tastier)',
    desc:nl?'Interview 5 jonge vrouwen die thuis koken (op houtskool of gas) één-op-één op jouw telefoon. Zij gebruiken zelf geen mobiel.':'Interview 5 young women who cook at home (on charcoal or gas) one-on-one on your phone. They do not use a phone themselves.',
    cur:Math.min(t1bCnt,5),max:5,unit:nl?'interviews':'interviews',openRole:'hh_charcoal'},
-  {num:'DC-T1c',hdr:'DC-T1c | Data Collector Ticket 1c',cls:'',amt:'GH₵ 27',
-   meta:nl?'MoMo · lopend · incl. GH₵ 5 telefoondata':'MoMo · on foot · incl. GH₵ 5 phone data',
+  {num:'DC-T1c',hdr:'DC-T1c | Data Collector Ticket 1c',cls:'',amt:dcFee('DC-T1c'),
+   meta:nl?dcS().pay+' · lopend · incl. '+dcN(dcS().dS)+' telefoondata':dcS().pay+' · on foot · incl. '+dcN(dcS().dS)+' phone data',
    title:nl?'Interview mogelijke sociaal ondernemer (Sociaal ondernemen)':'Interview potential social entrepreneur (Social entrepreneurship)',
    desc:nl?'Interview 2 ondernemende vrouwen of mannen in de wijk die later apparaten op een erf willen beheren, één-op-één op jouw telefoon.':'Interview 2 enterprising women or men in the neighbourhood who want to manage devices on a compound, one-on-one on your phone.',
    cur:Math.min(t1cCnt,2),max:2,unit:nl?'interviews':'interviews',openRole:'ondernemer'},
-  {num:'DC-T2',hdr:'DC-T2 | Data Collector Ticket 2',cls:'',amt:'GH₵ 25',
-   meta:nl?'MoMo · lopend · incl. GH₵ 5 telefoondata':'MoMo · on foot · incl. GH₵ 5 phone data',
+  {num:'DC-T2',hdr:'DC-T2 | Data Collector Ticket 2',cls:'',amt:dcFee('DC-T2'),
+   meta:nl?dcS().pay+' · lopend · incl. '+dcN(dcS().dS)+' telefoondata':dcS().pay+' · on foot · incl. '+dcN(dcS().dS)+' phone data',
    title:nl?'1 potentieel veelbelovend erf + houtskool/gas + wasvrouwen':'1 potentially promising compound + charcoal/gas + washerwomen',
    desc:nl?'Zoek 1 veelbelovend erf (actieve wasvrouwen, water, zon, dak; 1 foto). Meet houtskool/gas bij 3 verkopers en spreek 2 wasvrouwen.':'Find 1 promising compound (active washerwomen, water, sun, roof; 1 photo). Check charcoal/gas at 3 sellers and talk to 2 washerwomen.',
    cur:Math.min(compCnt,6),max:6,unit:nl?'delen (1 erf, 3 verkopers, 2 wasvrouwen)':'parts (1 compound, 3 sellers, 2 washerwomen)',goIdx:3},
-  {num:'DC-T3',hdr:'DC-T3 | Data Collector Ticket 3',cls:'',amt:'GH₵ 20',
-   meta:nl?'MoMo · lopend · incl. GH₵ 5 telefoondata':'MoMo · on foot · incl. GH₵ 5 phone data',
+  {num:'DC-T3',hdr:'DC-T3 | Data Collector Ticket 3',cls:'',amt:dcFee('DC-T3'),
+   meta:nl?dcS().pay+' · lopend · incl. '+dcN(dcS().dS)+' telefoondata':dcS().pay+' · on foot · incl. '+dcN(dcS().dS)+' phone data',
    title:nl?'Buurtwinkels op loopafstand (eerste materiaalprijzen)':'Local shops within walking distance (first prices)',
    desc:nl?'Bezoek 1 tot 2 bouw- of elektrawinkels op loopafstand voor alledaagse spullen zoals PVC, spijkers, schroeven, verf, kabels en stopcontacten.':'Visit 1 or 2 hardware or electrical shops within walking distance for everyday items such as PVC, nails, screws, paint, cables and sockets.',
    cur:Math.min(wijkCnt,10),max:10,unit:nl?'materialen':'items',goIdx:1,locFilter:'WIJK'},
-  {num:'DC-T4',hdr:'DC-T4 | Data Collector Ticket 4',cls:'remote',amt:'GH₵ 25',
-   meta:nl?'MoMo · op afstand · incl. GH₵ 10 beltegoed en telefoondata':'MoMo · remote · incl. GH₵ 10 phone credit and data',
+  {num:'DC-T4',hdr:'DC-T4 | Data Collector Ticket 4',cls:'remote',amt:dcFee('DC-T4'),
+   meta:nl?dcS().pay+' · op afstand · incl. '+dcN(dcS().dL)+' beltegoed en telefoondata':dcS().pay+' · remote · incl. '+dcN(dcS().dL)+' phone credit and data',
    title:nl?'Bellen & WhatsApp naar winkels (offertes direct naar John)':'Calling & WhatsApping shops (forward quotes straight to John)',
    desc:nl?'Stuur de 1-tik WhatsApp-lijst naar 6–8 winkels en bel na. Stuur hun prijzen direct door naar John (+31 6 2316 4839).':'Send the 1-tap WhatsApp list to 6–8 shops and call them. Forward their replies straight to John (+31 6 2316 4839).',
    cur:Math.min(waCnt,10),max:10,unit:nl?'WhatsApp-offertes':'WhatsApp quotes',goIdx:1,locFilter:'ALL'},
-  {num:'DC-T5',hdr:'DC-T5 | Data Collector Ticket 5',cls:'market',amt:'GH₵ 156',
-   meta:nl?'MoMo · incl. GH₵ 16 trotro retour & GH₵ 10 telefoondata':'MoMo · incl. GH₵ 16 return trotro & GH₵ 10 phone data',
-   title:nl?'Marktronde Suame Magazine & Adum (specifiek & tweedehands)':'Market round Suame Magazine & Adum (specific & used)',
+  {num:'DC-T5',hdr:'DC-T5 | Data Collector Ticket 5',cls:'market',amt:dcFee('DC-T5'),
+   meta:nl?dcS().pay+' · incl. '+dcN(dcS().tr)+' '+dcS().vv+' retour & '+dcN(dcS().dL)+' telefoondata':dcS().pay+' · incl. '+dcN(dcS().tr)+' return '+dcS().vv+' & '+dcN(dcS().dL)+' phone data',
+   title:nl?'Marktronde '+dcS().markt+' (specifiek & tweedehands)':'Market round '+dcS().markt+' (specific & used)',
    desc:nl?'Voor materialen die niet in de wijk te koop zijn, zoals staalprofielen, 24V-motoren, accu, ton, zonnepaneel en werkplaatsen. Maak alleen een foto bij het camera-icoon.':'For items not available in local neighbourhoods, such as steel profiles, 24V motors, battery, drum, solar panel and workshops. Take a photo only where the camera icon is shown.',
    cur:Math.min(marktCnt,50),max:50,unit:nl?'materialen':'items',goIdx:1,locFilter:'MARKT'},
-  {num:'DC-T6',hdr:'DC-T6 | Data Collector Ticket 6',cls:'remote',amt:'GH₵ 29',
-   meta:nl?'MoMo · vanaf je telefoon · incl. GH₵ 5 telefoondata':'MoMo · from your phone · incl. GH₵ 5 phone data',
+  {num:'DC-T6',hdr:'DC-T6 | Data Collector Ticket 6',cls:'remote',amt:dcFee('DC-T6'),
+   meta:nl?dcS().pay+' · vanaf je telefoon · incl. '+dcN(dcS().dS)+' telefoondata':dcS().pay+' · from your phone · incl. '+dcN(dcS().dS)+' phone data',
    title:nl?'AliExpress & online import (moeilijk te vinden materialen)':'AliExpress & online import (hard-to-find parts)',
-   desc:nl?'Beantwoord 4 korte vragen over jouw ervaring met AliExpress in Kumasi (aankomst, ophalen, douane) en zoek daarna vanaf je telefoon de prijzen inclusief verzending voor ~'+impTot+' speciale import-onderdelen op.':'Answer 4 quick questions on your experience with AliExpress in Kumasi (delivery, pickup, customs) and then look up phone prices including shipping for ~'+impTot+' special import parts.',
+   desc:nl?'Beantwoord 4 korte vragen over jouw ervaring met AliExpress in jouw stad (aankomst, ophalen, douane) en zoek daarna vanaf je telefoon de prijzen inclusief verzending voor ~'+impTot+' speciale import-onderdelen op.':'Answer 4 quick questions on your experience with AliExpress in your city (delivery, pickup, customs) and then look up phone prices including shipping for ~'+impTot+' special import parts.',
    cur:impCnt,max:impTot,unit:nl?'import-items':'import items',openAli:true},
-  {num:'DC-T7',hdr:'DC-T7 | Data Collector Ticket 7',cls:'market',amt:'GH₵ 15',
-   meta:nl?'MoMo · zelfde dag als ticket 5 (geen extra vervoer) · incl. GH₵ 5 telefoondata':'MoMo · same day as ticket 5 (no extra transport) · incl. GH₵ 5 phone data',
+  {num:'DC-T7',hdr:'DC-T7 | Data Collector Ticket 7',cls:'market',amt:dcFee('DC-T7'),
+   meta:nl?dcS().pay+' · zelfde dag als ticket 5 (geen extra vervoer) · incl. '+dcN(dcS().dS)+' telefoondata':dcS().pay+' · same day as ticket 5 (no extra transport) · incl. '+dcN(dcS().dS)+' phone data',
    title:nl?'Vraag het de vakman: PVC-buis, kraan en mengribben in de ton':'Ask the expert: PVC pipe, tap and mixing ribs in the drum',
-   desc:nl?'Stel in Suame 8 korte vragen aan een PVC-winkel en een bouwer. Maak 3 foto\u2019s (geen mensen).':'Ask a PVC shop and a builder in Suame 8 short questions. Take 3 photos (no people).',
+   desc:nl?'Stel op '+dcS().markt1+' 8 korte vragen aan een PVC-winkel en een bouwer. Maak 3 foto\u2019s (geen mensen).':'Ask a PVC shop and a builder op '+dcS().markt1+' 8 short questions. Take 3 photos (no people).',
    cur:Math.min(tkCnt('DC-T7'),1),max:1,unit:nl?'vragenlijst':'question list',openVak:true}
  ];
  var doneCnt=tickets.filter(function(t){return t.cur>=t.max}).length;
@@ -4187,7 +4186,7 @@ function dcTicketBoard(){
  bar.innerHTML='<span><b>'+(nl?'Jouw taaktickets:':'Your task tickets:')+'</b> '+doneCnt+(nl?' gedaan · ':' done · ')+(tickets.length-doneCnt)+(nl?' nog open':' still open')+'</span><div style="font-size:12px;color:#475569;margin-top:4px">'+(nl?'Opmerking: alles wat je hebt verstuurd blijft veilig bewaard bij John, ook als je later een andere telefoon gebruikt.':'Note: everything you have sent stays safely with John, even if you switch to another phone later.')+'</div>';
  box.appendChild(bar);
  var rulesBox=document.createElement('details'); rulesBox.className='tfoot'; rulesBox.style.cssText='margin:0 0 10px;padding:8px 10px;border-radius:8px;background:#fff8e1;border:1px solid #f0d68a';
- rulesBox.innerHTML=nl?'<summary><b>Spelregels voor alle tickets</b> (tik om te lezen)</summary><ol style="margin:6px 0 0 18px;padding:0"><li>We verkopen niets en beloven niets.</li><li>Geen vast dienstverband: je krijgt betaald per taak.</li><li>Geen namen. Geen mensen op foto\u2019s.</li><li>Help niet met de antwoorden. Gok nooit.</li><li>Alleen per doos te koop? Schrijf: doosprijs + aantal in de doos + los te koop ja/nee.</li><li>Betaling via MoMo binnen 2 dagen nadat John je werk heeft goedgekeurd. De ticketcode is de betaalreferentie; de MoMo-kosten betalen wij.</li></ol>':'<summary><b>Rules for all tickets</b> (tap to read)</summary><ol style="margin:6px 0 0 18px;padding:0"><li>We sell nothing and promise nothing.</li><li>No employment: you are paid per task.</li><li>No names. No people in photos.</li><li>Do not help with the answers. Never guess.</li><li>Sold only per box? Write: box price + pieces in the box + single pieces yes/no.</li><li>Paid via MoMo within 2 days after John approves your work. The ticket code is the payment reference; we pay the MoMo fee.</li></ol>';
+ rulesBox.innerHTML=nl?'<summary><b>Spelregels voor alle tickets</b> (tik om te lezen)</summary><ol style="margin:6px 0 0 18px;padding:0"><li>We verkopen niets en beloven niets.</li><li>Geen vast dienstverband: je krijgt betaald per taak.</li><li>Geen namen. Geen mensen op foto\u2019s.</li><li>Help niet met de antwoorden. Gok nooit.</li><li>Alleen per doos te koop? Schrijf: doosprijs + aantal in de doos + los te koop ja/nee.</li><li>Betaling via '+dcS().pay+' binnen 2 dagen nadat John je werk heeft goedgekeurd. De ticketcode is de betaalreferentie; de '+dcS().pay+'-kosten betalen wij.</li></ol>':'<summary><b>Rules for all tickets</b> (tap to read)</summary><ol style="margin:6px 0 0 18px;padding:0"><li>We sell nothing and promise nothing.</li><li>No employment: you are paid per task.</li><li>No names. No people in photos.</li><li>Do not help with the answers. Never guess.</li><li>Sold only per box? Write: box price + pieces in the box + single pieces yes/no.</li><li>Paid via '+dcS().pay+' within 2 days after John approves your work. The ticket code is the payment reference; we pay the '+dcS().pay+' fee.</li></ol>';
  box.appendChild(rulesBox);
 
  var rulesTxt=nl?'Spelregels ticket: wij verkopen niets en beloven niets · deelnemers mogen altijd stoppen en hun naam wordt niet bewaard · je helpt niet met de antwoorden · uitbetaling via MoMo binnen 2 dagen nadat John je werk heeft goedgekeurd (de ticketcode is de betaalreferentie, de MoMo-kosten betalen wij) · nooit gokken en nooit mensen op foto\u2019s · bij dozen: noteer doosprijs, aantal stuks en of los kopen kan.':'Ticket rules: we sell nothing and promise nothing · participants may stop anytime and no names are kept · do not help with answers · MoMo payout within 2 days after John has approved your work (the ticket code is the payment reference, we pay the MoMo fee) · never guess and never put people in photos · for boxes: record box price, exact count and whether single pieces are sold.';
@@ -4254,11 +4253,11 @@ function dcDashboardExtras(){
  var qAll=queue();
  var hhCnt=qAll.filter(function(x){return x.rec&&(x.rec.blok==='nulmeting'||x.rec.onderdeel==='vragenlijst')}).length;
  var compCnt=qAll.filter(function(x){return x.rec&&x.rec.onderdeel==='compound'}).length;
- var earnEst=hhCnt*11+compCnt*9+Math.round(matCnt*0.75);
+ var earnEst=Math.ceil((hhCnt*11+compCnt*9+Math.round(matCnt*0.75))*dcS().fac);
  var earnBox=el('div','kmapinfo'); earnBox.style.cssText='margin:0 0 8px;padding:10px 12px;border-radius:8px;background:#fff;border:1.5px solid #cfd6e6;font-size:13.5px;line-height:1.45';
  earnBox.innerHTML=(nl
-  ?'<div><b>Jouw voortgang tot nu toe (geschatte vergoeding: GH₵ '+earnEst+'):</b><br>Op deze telefoon staan nu <b>'+matCnt+' materiaalprijzen</b>, <b>'+hhCnt+' gesprekken met vrouwen</b> en <b>'+compCnt+' beoordeelde erven</b> opgeslagen. Zodra je taken afrondt groeit dit bedrag automatisch mee (inclusief de data-vergoeding per ticket). Na controle van je inzendingen maakt John je vergoeding direct over via MoMo.</div>'
-  :'<div><b>Your progress so far (estimated fee: GH₵ '+earnEst+'):</b><br>Saved on this phone so far: <b>'+matCnt+' material prices</b>, <b>'+hhCnt+' interviews with women</b> and <b>'+compCnt+' checked compounds</b>. As you complete task tickets, this estimate grows automatically (plus the data allowance per ticket). Once John reviews your entries, he sends your fee straight to your MoMo.</div>');
+  ?'<div><b>Jouw voortgang tot nu toe (geschatte vergoeding: '+dcN(earnEst)+'):</b><br>Op deze telefoon staan nu <b>'+matCnt+' materiaalprijzen</b>, <b>'+hhCnt+' gesprekken met vrouwen</b> en <b>'+compCnt+' beoordeelde erven</b> opgeslagen. Zodra je taken afrondt groeit dit bedrag automatisch mee (inclusief de data-vergoeding per ticket). Na controle van je inzendingen maakt John je vergoeding direct over via '+dcS().pay+'.</div>'
+  :'<div><b>Your progress so far (estimated fee: '+dcN(earnEst)+'):</b><br>Saved on this phone so far: <b>'+matCnt+' material prices</b>, <b>'+hhCnt+' interviews with women</b> and <b>'+compCnt+' checked compounds</b>. As you complete task tickets, this estimate grows automatically (plus the data allowance per ticket). Once John reviews your entries, he sends your fee straight to your '+dcS().pay+'.</div>');
  box.appendChild(earnBox);
 
  // 1608 (Duo selector) + 1611 (CV proof — only shown when user has recorded data)
@@ -4277,8 +4276,8 @@ function dcDashboardExtras(){
   var bCv=el('button','btn',nl?'📄 Bewijs voor je cv':'📄 Printable CV proof'); bCv.type='button'; bCv.style.minHeight='44px';
   bCv.onclick=function(){
    var w=window.open('','_blank'); if(!w){ alert(nl?'Sta pop-ups toe om je cv-bewijs te printen.':'Allow pop-ups to print your CV proof.'); return; }
-   var wijk=String(lsGet('wash_wijk')||'Kumasi'), sc=String(lsGet('wash_scoutcode')||'—');
-   w.document.write('<!doc'+'type html><ht'+'ml><head><meta charset=utf-8><title>Data Collector CV Proof</title><style>body{font:16px/1.5 system-ui,sans-serif;max-width:600px;margin:32px auto;padding:24px;border:2px solid #2a3a8f;border-radius:12px}h1{color:#2a3a8f;margin-top:0}</style></head><body><h1>Hi Happy Electra — Data Collector</h1><p>'+(nl?'Bewijs van inzet als Data Collector (code: <b>'+sc+'</b>) in <b>'+wijk+', Kumasi</b>:':'Proof of contribution as Data Collector (code: <b>'+sc+'</b>) in <b>'+wijk+', Kumasi</b>:')+'</p><ul><li>'+(nl?'Materialen geprijsd: ':'Materials priced: ')+matCnt+'</li><li>'+(nl?'Gesprekken met vrouwen: ':'Household talks: ')+hhCnt+'</li><li>'+(nl?'Binnenplaatsen beoordeeld: ':'Compounds checked: ')+compCnt+'</li></ul><p style="font-size:13px;color:#4a5164">'+(nl?'Geverifieerd door John na controle van de metingen.':'Verified by John after review of the recorded data.')+'</p><button onclick="window.print()">Print / Save PDF</button></bo'+'dy></ht'+'ml>');
+   var wijk=String(lsGet('wash_wijk')||({kumasi:'Kumasi',kitale:'Kitale',conakry:'Conakry'}[stad()]||'Kumasi')), sc=String(lsGet('wash_scoutcode')||'—');
+   w.document.write('<!doc'+'type html><ht'+'ml><head><meta charset=utf-8><title>Data Collector CV Proof</title><style>body{font:16px/1.5 system-ui,sans-serif;max-width:600px;margin:32px auto;padding:24px;border:2px solid #2a3a8f;border-radius:12px}h1{color:#2a3a8f;margin-top:0}</style></head><body><h1>Hi Happy Electra — Data Collector</h1><p>'+(nl?'Bewijs van inzet als Data Collector (code: <b>'+sc+'</b>) in <b>'+wijk+', '+({kumasi:'Kumasi',kitale:'Kitale',conakry:'Conakry'}[stad()]||'Kumasi')+'</b>:':'Proof of contribution as Data Collector (code: <b>'+sc+'</b>) in <b>'+wijk+', '+({kumasi:'Kumasi',kitale:'Kitale',conakry:'Conakry'}[stad()]||'Kumasi')+'</b>:')+'</p><ul><li>'+(nl?'Materialen geprijsd: ':'Materials priced: ')+matCnt+'</li><li>'+(nl?'Gesprekken met vrouwen: ':'Household talks: ')+hhCnt+'</li><li>'+(nl?'Binnenplaatsen beoordeeld: ':'Compounds checked: ')+compCnt+'</li></ul><p style="font-size:13px;color:#4a5164">'+(nl?'Geverifieerd door John na controle van de metingen.':'Verified by John after review of the recorded data.')+'</p><button onclick="window.print()">Print / Save PDF</button></bo'+'dy></ht'+'ml>');
    w.document.close();
   };
   rowTools.appendChild(bCv);
@@ -4298,6 +4297,7 @@ function dcDashboardExtras(){
 function dcMapPanel(){
  var nl=NL();
  var kw=el('div','kmapwrap'); kw.style.marginBottom='12px';
+ if(stad()!=='kumasi'){ var cn={kitale:'Kitale',conakry:'Conakry'}[stad()]||stad(); var n0=el('div','note',''); n0.innerHTML=nl?'<b>Stap 1 — Typ hieronder jouw wijk in '+cn+'.</b> (De kaart met wijken komt later; nu is typen genoeg.)':'<b>Step 1 — Type your area in '+cn+' below.</b> (The map of areas comes later; typing is enough for now.)'; kw.appendChild(n0); return kw; } /* 0.86: kaart alleen voor Kumasi */
  kw.appendChild(el('div','note',nl?'<b>Stap 1 — Kies jouw wijk in Kumasi:</b> tik op jouw wijk op de kaart, of typ hieronder een andere wijk.':'<b>Step 1 — Pick your area in Kumasi:</b> tap your area on the map, or type another area below.'));
  kw.firstChild.innerHTML=kw.firstChild.textContent;
  var areas=[
@@ -4346,7 +4346,7 @@ function dcMapPanel(){
 /* 27-11-2026: Learn Your Way Nr 1 (Klaar-als regel voor DC), Nr 4 (Vakwoorden met stippellijn), Nr 15 (5-vragen oefencheck), Nr 16 (Terugkoppeling dagverslag) + Snelle Materiaal-prijzenlijst */
 function dcDoneBanner(kind){
  var nl=NL(), msg='';
- if(kind==='mat') msg=nl?'<b>Tip:</b> begin eerst bij 1 of 2 bouw-/elektrawinkels in je eigen buurt (PVC, spijkers, kabels, verf, stopcontacten) voor je met de bus naar Suame/Adum gaat. <b>Klaar als:</b> je de winkelnaam invult, per materiaal de prijs per eenheid (in hele GH₵) opslaat en alleen een foto maakt bij het 📷-icoon (aparte app-opslag, wij zien nooit je andere foto\u2019s; geen mensen op de foto).':'<b>Tip:</b> start at 1 or 2 local hardware/electrical shops in your own area (PVC, nails, cables, paint, sockets) before taking the bus to Suame/Adum. <b>Done when:</b> you fill in the shop name, save the price per unit (in whole GH₵) for each item you see, and take a photo only for items with 📷 (stored separately in the app, we never see your other photos; no people in photos).';
+ if(kind==='mat') msg=nl?'<b>Tip:</b> begin eerst bij 1 of 2 bouw-/elektrawinkels in je eigen buurt (PVC, spijkers, kabels, verf, stopcontacten) voor je met de bus naar '+dcS().markt+' gaat. <b>Klaar als:</b> je de winkelnaam invult, per materiaal de prijs per eenheid (in hele '+dcS().sym+') opslaat en alleen een foto maakt bij het 📷-icoon (aparte app-opslag, wij zien nooit je andere foto\u2019s; geen mensen op de foto).':'<b>Tip:</b> start at 1 or 2 local hardware/electrical shops in your own area (PVC, nails, cables, paint, sockets) before taking the bus to Suame/Adum. <b>Done when:</b> you fill in the shop name, save the price per unit (in whole '+dcS().sym+') for each item you see, and take a photo only for items with 📷 (stored separately in the app, we never see your other photos; no people in photos).';
  else if(kind==='comp') msg=nl?'<b>Klaar als:</b> je water, zon/ruimte, afvoer, aantal wasvrouwen én 1 overzichtsfoto van de binnenplaats (zonder mensen) hebt vastgelegd.':'<b>Done when:</b> you have checked water, sun/space, drainage, number of washerwomen and 1 overview photo of the compound (no people).';
  else if(kind==='hh') msg=nl?'<b>Klaar als:</b> je de vragen rustig samen hebt doorlopen (zonder naam van de vrouw op te schrijven) en op Opslaan hebt getikt.':'<b>Done when:</b> you have gone through the questions calmly together (without writing down the woman\u2019s name) and tapped Save.';
  if(!msg) return null;
@@ -4363,17 +4363,17 @@ function dcPracticeCheck(){
  box.appendChild(tog);
  if(!dcQuizOpen) return box;
  var qs=nl?[
-  {q:'1/5 — Je ziet een doos met 100 bouten voor GH₵ 250. Wat noteer je? (Je hoeft zelf niets uit te rekenen!)',opts:['Alleen GH₵ 250 zonder aantal','GH₵ 250 voor de doos, 100 stuks in de doos, én of je ze ook los per stuk kunt kopen','Zelf delen en naar boven afronden naar GH₵ 3 per stuk','Weet ik niet'],ok:1,good:'Precies! Reken niet zelf om en rond kleine stuksprijzen niet af — noteer de verpakkingsprijs, het precieze aantal in de doos en of los kopen mogelijk is.',tip:'Reken niets zelf uit: schrijf de doosprijs op (GH₵ 250), het exacte aantal stuks (100) en of je verplicht de hele doos moet kopen of ook los per stuk kunt kopen.'},
+  {q:'1/5 — Je ziet een doos met 100 bouten voor '+dcN(dcS().doos)+'. Wat noteer je? (Je hoeft zelf niets uit te rekenen!)',opts:['Alleen '+dcN(dcS().doos)+' zonder aantal',''+dcN(dcS().doos)+' voor de doos, 100 stuks in de doos, én of je ze ook los per stuk kunt kopen','Zelf delen en naar boven afronden naar '+dcN(dcS().stuk)+' per stuk','Weet ik niet'],ok:1,good:'Precies! Reken niet zelf om en rond kleine stuksprijzen niet af — noteer de verpakkingsprijs, het precieze aantal in de doos en of los kopen mogelijk is.',tip:'Reken niets zelf uit: schrijf de doosprijs op ('+dcN(dcS().doos)+'), het exacte aantal stuks (100) en of je verplicht de hele doos moet kopen of ook los per stuk kunt kopen.'},
   {q:'2/5 — Wanneer maak je een foto van een materiaal in de winkel?',opts:['Altijd van elk van de 155 materialen','Alleen bij materialen met het 📷-icoon (zoals motor, accu, vat of zonnepaneel)','Nooit','Weet ik niet'],ok:1,good:'Heel goed! Zo werk je snel en krijgen we precies de 24 foto\u2019s die echt helpen.',tip:'Je hoeft alleen een foto te maken bij de 24 materialen met een 📷-icoon (geen standaard bouten of buizen).'},
   {q:'3/5 — Mogen verkopers, omstanders of kinderen op jouw foto staan?',opts:['Ja, dat maakt de foto gezellig','Nee, nooit mensen of gezichten op de foto','Alleen als ze lachen','Weet ik niet'],ok:1,good:'Top! Privacy en veiligheid gaan altijd voor.',tip:'Zet nooit mensen of gezichten op de foto — richt de camera alleen op het materiaal of de binnenplaats.'},
   {q:'4/5 — Hoeveel verkopers vraag je voor houtskool & gas in jouw eigen wijk?',opts:['1 verkoper is genoeg','Minstens 3 verschillende verkopers','10 verkopers','Weet ik niet'],ok:1,good:'Klopt! Met 3 verkopers zien we direct een eerlijke marktprijs.',tip:'Vraag altijd minstens 3 verkopers in jouw buurt, dan is de prijs betrouwbaar.'},
-  {q:'5/5 — Wat vul je in als een winkel een materiaal niet heeft of de verkoper de prijs niet weet?',opts:['Zelf een prijs gokken','Overslaan of in een andere winkel vragen — nooit gokken','Altijd GH₵ 0 invullen','Weet ik niet'],ok:1,good:'Uitstekend! Eerlijke data is veel belangrijker dan een volle lijst.',tip:'Gok nooit een prijs. Sla het onderdeel gewoon over in deze winkel en meet het bij de volgende.'}
+  {q:'5/5 — Wat vul je in als een winkel een materiaal niet heeft of de verkoper de prijs niet weet?',opts:['Zelf een prijs gokken','Overslaan of in een andere winkel vragen — nooit gokken','Altijd '+dcS().sym+' 0 invullen','Weet ik niet'],ok:1,good:'Uitstekend! Eerlijke data is veel belangrijker dan een volle lijst.',tip:'Gok nooit een prijs. Sla het onderdeel gewoon over in deze winkel en meet het bij de volgende.'}
  ]:[
-  {q:'1/5 — You see a box of 100 bolts for GH₵ 250. What do you record? (No need to calculate anything!)',opts:['Only GH₵ 250 without the count','GH₵ 250 for the box, 100 pieces in the box, and whether you can also buy single pieces','Divide yourself and round up to GH₵ 3 per piece','I do not know'],ok:1,good:'Spot on! Do not calculate or round small unit prices — record the pack price, the exact count in the box, and whether single pieces can be bought.',tip:'No need to calculate: write down the box price (GH₵ 250), the exact count (100) and whether you must buy the whole box or can buy single pieces.'},
+  {q:'1/5 — You see a box of 100 bolts for '+dcN(dcS().doos)+'. What do you record? (No need to calculate anything!)',opts:['Only '+dcN(dcS().doos)+' without the count',''+dcN(dcS().doos)+' for the box, 100 pieces in the box, and whether you can also buy single pieces','Divide yourself and round up to '+dcN(dcS().stuk)+' per piece','I do not know'],ok:1,good:'Spot on! Do not calculate or round small unit prices — record the pack price, the exact count in the box, and whether single pieces can be bought.',tip:'No need to calculate: write down the box price ('+dcN(dcS().doos)+'), the exact count (100) and whether you must buy the whole box or can buy single pieces.'},
   {q:'2/5 — When do you take a photo of a material in a shop?',opts:['Always for all 155 materials','Only for items with the 📷 icon (like motor, battery, drum or solar panel)','Never','I do not know'],ok:1,good:'Great! That keeps you fast and gives us the exact 24 photos that matter.',tip:'Only take a photo for the 24 items marked with a 📷 icon (not for standard bolts or pipes).'},
   {q:'3/5 — May sellers, bystanders or children appear in your photo?',opts:['Yes, that looks friendly','No, never put people or faces in a photo','Only if they smile','I do not know'],ok:1,good:'Well done! Privacy and safety always come first.',tip:'Never include people or faces in photos — aim only at the material or compound.'},
   {q:'4/5 — How many sellers do you ask for charcoal & gas in your own area?',opts:['1 seller is enough','At least 3 different sellers','10 sellers','I do not know'],ok:1,good:'Correct! 3 sellers give us a fair market picture.',tip:'Always ask at least 3 sellers in your area so the price is reliable.'},
-  {q:'5/5 — What do you enter if a shop does not have an item or does not know the price?',opts:['Guess a price yourself','Skip it or ask in another shop — never guess','Always enter GH₵ 0','I do not know'],ok:1,good:'Excellent! Honest data matters far more than a full list.',tip:'Never guess a price. Just skip the item in this shop and check it at the next shop.'}
+  {q:'5/5 — What do you enter if a shop does not have an item or does not know the price?',opts:['Guess a price yourself','Skip it or ask in another shop — never guess','Always enter '+dcS().sym+' 0','I do not know'],ok:1,good:'Excellent! Honest data matters far more than a full list.',tip:'Never guess a price. Just skip the item in this shop and check it at the next shop.'}
  ];
  var card=el('div','dcquiz');
  if(dcQuizStep>=qs.length){
@@ -4524,7 +4524,7 @@ function dcKumasiEn(bom,naam,aant,eenh){
  return s+' — qty: '+aant+' '+u+(req?' ('+req+')':'');
 }
 function dcBuildWaMsg(secLblEn,items){
- var lines=['Good day! We are pricing materials for a local community project in Kumasi.'];
+ var lines=['Good day! We are pricing materials for a local community project in '+({kumasi:'Kumasi',kitale:'Kitale',conakry:'Conakry'}[stad()]||'Kumasi')+'.'];
  if(secLblEn) lines.push('Category: '+secLblEn);
  lines.push('Please reply with your best cash price per item (and a quick photo if possible):');
  lines.push('');
@@ -4551,7 +4551,7 @@ function dcReqNote(bom,naam,nl){
  if(s.indexOf("thermostaat")>=0) return nl?"Met handmatige reset-knop (schakelt niet vanzelf weer aan).":"With manual reset button (does not auto-restart).";
  if(s.indexOf("klasse 8.8")>=0||s.indexOf("8.8")>=0) return nl?"Herkenbaar aan de cijfers '8.8' (of 3 streepjes) op de boutkop. Gewoon verzinkt staal.":"Recognisable by '8.8' stamped on the bolt head. Ordinary zinc-plated steel.";
  if(s.indexOf("noodstop")>=0||s.indexOf("contactslot")>=0||s.indexOf("relais")>=0) return nl?"Geschikt voor 24V gelijkstroom (DC).":"Rated for 24V DC.";
- if(bom==="ZT04.4.3c"||bom==="ZT10.8.10"||s.indexOf("afstandsbus")>=0||s.indexOf("scharnierpen")>=0||s.indexOf("maakwerk")>=0) return nl?"Apart taakticket werkplaats — vraag een vaste maakprijs bij een metaalwerkplaats op Suame Magazine.":"Separate workshop ticket — ask a fixed fabrication price at a Suame Magazine workshop.";
+ if(bom==="ZT04.4.3c"||bom==="ZT10.8.10"||s.indexOf("afstandsbus")>=0||s.indexOf("scharnierpen")>=0||s.indexOf("maakwerk")>=0) return nl?"Apart taakticket werkplaats — vraag een vaste maakprijs bij een metaalwerkplaats op "+dcS().markt+".":"Separate workshop ticket — ask a fixed fabrication price at a Suame Magazine workshop.";
  return "";
 }
 function dcPriceListPanel(curQ){
@@ -4599,7 +4599,7 @@ function dcPriceListPanel(curQ){
   locRow.appendChild(b);
  }
  addLoc('WIJK',nl?('In de wijk ('+localCnt+')'):('In neighbourhood ('+localCnt+')'));
- addLoc('MARKT',nl?('Suame / Adum ('+marketCnt+')'):('Suame / Adum ('+marketCnt+')'));
+ addLoc('MARKT',dcS().markt+' ('+marketCnt+')');
  addLoc('IMPORT',nl?('Online / AliExpress ('+importCnt+')'):('Online / AliExpress ('+importCnt+')'));
  addLoc('ALL',nl?('Alle ('+MAT155.length+')'):('All ('+MAT155.length+')'));
  sbar.appendChild(locRow);
@@ -4727,11 +4727,11 @@ function dcPriceListPanel(curQ){
    left.appendChild(el('div','dcrowtitle',dcMatTitle(naam,nl)+(needFoto?' 📷':'')));
    var bronIco=savedQ&&savedQ.bron==='whatsapp'?' 💬':(savedQ&&savedQ.bron==='winkel'?' 🏪':'');
    var lt=dcLocType(m);
-   var locTag=lt==='IMPORT'?(nl?'AliExpress / Import':'AliExpress / Import'):(lt==='WIJK'?(nl?'In de wijk':'Near you'):(nl?'Suame/Adum':'Suame/Adum'));
+   var locTag=lt==='IMPORT'?(nl?'AliExpress / Import':'AliExpress / Import'):(lt==='WIJK'?(nl?'In de wijk':'Near you'):dcS().markt);
    var subTxt=locTag+' · '+(nl?'Prijs voor 1 ':'Price for 1 ')+dcUnit(eenh,nl)+' · '+(nl?'Nodig: ':'Needed: ')+aant+' ('+dcUnit(eenh,nl)+')'+(savedQ&&savedQ.winkel?' · '+savedQ.winkel+bronIco:bronIco);
    left.appendChild(el('div','dcrowsub',subTxt));
    head.appendChild(left);
-   var badgeTxt=savedQ?(savedQ.gratis?(nl?'✓ Gratis':'✓ Free'):('✓ GH₵ '+savedQ.prijs)):(nl?'Invullen':'Enter');
+   var badgeTxt=savedQ?(savedQ.gratis?(nl?'✓ Gratis':'✓ Free'):('✓ '+dcS().sym+' '+savedQ.prijs)):(nl?'Invullen':'Enter');
    head.appendChild(el('span','dcbadge',badgeTxt));
    head.onclick=function(){ if(window.getSelection&&String(window.getSelection()).trim()) return; dcListState.openBom=(dcListState.openBom===bom?'':bom); drawList(); };
    row.appendChild(head);
@@ -4789,7 +4789,7 @@ function dcPriceListPanel(curQ){
     dr.appendChild(packExtra);
 
     var g2=el('div',''); g2.style.cssText='display:grid;grid-template-columns:1fr 1.3fr;gap:8px';
-    var lbP=document.createElement('label'); var lbPTxt=document.createTextNode(verpakVal==='doos'?(nl?'Prijs 1 per doos/verpakking (GH₵)':'Price 1 per box/pack (GH₵)'):(nl?('Prijs 1 per '+eenh+' (GH₵)'):('Price 1 per '+eenh+' (GH₵)'))); lbP.appendChild(lbPTxt);
+    var lbP=document.createElement('label'); var lbPTxt=document.createTextNode(verpakVal==='doos'?(nl?'Prijs 1 per doos/verpakking ('+dcS().sym+')':'Price 1 per box/pack ('+dcS().sym+')'):(nl?('Prijs 1 per '+eenh+' ('+dcS().sym+')'):('Price 1 per '+eenh+' ('+dcS().sym+')'))); lbP.appendChild(lbPTxt);
     var inpNorm=document.createElement('input'); inpNorm.type='number'; inpNorm.inputMode='decimal'; inpNorm.step='any'; inpNorm.min='0'; inpNorm.value=pVal;
     lbP.appendChild(inpNorm); g2.appendChild(lbP);
     var lbW=document.createElement('label'); lbW.textContent=sLbl1;
@@ -4798,7 +4798,7 @@ function dcPriceListPanel(curQ){
     dr.appendChild(g2);
 
     var g2b=el('div',''); g2b.style.cssText='display:grid;grid-template-columns:1fr 1.3fr;gap:8px';
-    var lbP2=document.createElement('label'); var lbP2Txt=document.createTextNode(verpakVal==='doos'?(nl?'Prijs 2 per doos/verpakking (GH₵)':'Price 2 per box/pack (GH₵)'):(nl?('Prijs 2 per '+eenh+' (GH₵)'):('Price 2 per '+eenh+' (GH₵)'))); lbP2.appendChild(lbP2Txt);
+    var lbP2=document.createElement('label'); var lbP2Txt=document.createTextNode(verpakVal==='doos'?(nl?'Prijs 2 per doos/verpakking ('+dcS().sym+')':'Price 2 per box/pack ('+dcS().sym+')'):(nl?('Prijs 2 per '+eenh+' ('+dcS().sym+')'):('Price 2 per '+eenh+' ('+dcS().sym+')'))); lbP2.appendChild(lbP2Txt);
     var inpNorm2=document.createElement('input'); inpNorm2.type='number'; inpNorm2.inputMode='decimal'; inpNorm2.step='any'; inpNorm2.min='0'; inpNorm2.value=p2Val;
     lbP2.appendChild(inpNorm2); g2b.appendChild(lbP2);
     var lbW2=document.createElement('label'); lbW2.textContent=sLbl2;
@@ -4806,8 +4806,8 @@ function dcPriceListPanel(curQ){
     lbW2.appendChild(inpShop2); g2b.appendChild(lbW2);
     dr.appendChild(g2b);
 
-    bUnit.onclick=function(){ verpakVal='eenheid'; bUnit.className='dcpill on'; bBox.className='dcpill'; packExtra.style.display='none'; lbPTxt.nodeValue=nl?('Prijs 1 per '+eenh+' (GH₵)'):('Price 1 per '+eenh+' (GH₵)'); lbP2Txt.nodeValue=nl?('Prijs 2 per '+eenh+' (GH₵)'):('Price 2 per '+eenh+' (GH₵)'); };
-    bBox.onclick=function(){ verpakVal='doos'; bBox.className='dcpill on'; bUnit.className='dcpill'; packExtra.style.display='grid'; lbPTxt.nodeValue=nl?'Prijs 1 per doos/verpakking (GH₵)':'Price 1 per box/pack (GH₵)'; lbP2Txt.nodeValue=nl?'Prijs 2 per doos/verpakking (GH₵)':'Price 2 per box/pack (GH₵)'; };
+    bUnit.onclick=function(){ verpakVal='eenheid'; bUnit.className='dcpill on'; bBox.className='dcpill'; packExtra.style.display='none'; lbPTxt.nodeValue=nl?('Prijs 1 per '+eenh+' ('+dcS().sym+')'):('Price 1 per '+eenh+' ('+dcS().sym+')'); lbP2Txt.nodeValue=nl?('Prijs 2 per '+eenh+' ('+dcS().sym+')'):('Price 2 per '+eenh+' ('+dcS().sym+')'); };
+    bBox.onclick=function(){ verpakVal='doos'; bBox.className='dcpill on'; bUnit.className='dcpill'; packExtra.style.display='grid'; lbPTxt.nodeValue=nl?'Prijs 1 per doos/verpakking ('+dcS().sym+')':'Price 1 per box/pack ('+dcS().sym+')'; lbP2Txt.nodeValue=nl?'Prijs 2 per doos/verpakking ('+dcS().sym+')':'Price 2 per box/pack ('+dcS().sym+')'; };
 
     var lbWaNr=document.createElement('label'); lbWaNr.textContent=nl?'WhatsApp-nummer winkel (optioneel, handig voor inkoop)':'Shop WhatsApp number (optional, helpful for buying)';
     var inpWaNr=document.createElement('input'); inpWaNr.type='tel'; inpWaNr.placeholder='024 / 055 / +233…'; inpWaNr.value=waVal;
@@ -4830,7 +4830,7 @@ function dcPriceListPanel(curQ){
     var saveBtn=el('button','btn primary',nl?'Opslaan ✓':'Save ✓'); saveBtn.type='button'; saveBtn.style.cssText='min-height:44px;flex:1';
     saveBtn.onclick=function(){
      var pv=parseFloat(String(inpNorm.value||'').replace(',','.'));
-     if(!isFinite(pv)&&!gr){ alert(nl?'Vul eerst een prijs in (in GH₵).':'Please enter a price (in GH₵) first.'); inpNorm.focus(); return; }
+     if(!isFinite(pv)&&!gr){ alert(nl?'Vul eerst een prijs in (in '+dcS().sym+').':'Please enter a price (in '+dcS().sym+') first.'); inpNorm.focus(); return; }
      var pExact=isFinite(pv)?String(Math.round(pv*100)/100):'';
      var curShop=inpShop.value.trim();
      var pv2=parseFloat(String(inpNorm2.value||'').replace(',','.')); var pExact2=isFinite(pv2)?String(Math.round(pv2*100)/100):''; var curShop2=inpShop2.value.trim(); var curWaNr=inpWaNr.value.trim();
@@ -4838,7 +4838,7 @@ function dcPriceListPanel(curQ){
      var entry={bom:bom,sectie:sid,naam:naam,eenheid:eenh,prijs:pExact,winkel:curShop,prijs2:pExact2||undefined,winkel2:curShop2||undefined,bron:bronVal,verpakking:verpakVal,aantalInDoos:isFinite(curPackCnt)?curPackCnt:undefined,losTeKoop:(verpakVal==='doos'&&losVal)?losVal:undefined,winkelWa:curWaNr||undefined,opm:inpNote.value.trim(),wijk:String(lsGet('wash_wijk')||''),foto:fData||undefined,gratis:(!pExact&&gr)?true:false,tijd:new Date().toISOString()};
      quotes[bom]=entry; lsSet('wash_mat_quotes',quotes); dcMarkDone(bom);
      var now=Date.now(), recCode=maakCode();
-     var rec={id:'W-'+recCode+'-'+String(now).slice(-5),versie:'wash-v2',blok:'scout',rol:'scout',onderdeel:'prijsmeting-lijst',wijk:entry.wijk||undefined,winkel:entry.winkel||undefined,bron:entry.bron,winkelWa:entry.winkelWa,scoutcode:lsGet('wash_scoutcode')||undefined,code:recCode,stad:stad(),munt:'GH₵',taal:nl?'Nederlands':'English',start:entry.tijd,einde:entry.tijd,status:'nieuw',antwoorden:[{rij:nr,bom:bom,ook:((MAT155.filter(function(x){return x[1]===bom})[0]||[])[8]||undefined),sectie:sid,eenheid:eenh,prijs:pExact,verpakking:entry.verpakking,aantalInDoos:entry.aantalInDoos,losTeKoop:entry.losTeKoop,bron:entry.bron,winkelWa:entry.winkelWa,opmerking:entry.opm||undefined,winkel:entry.winkel||undefined,gratis:entry.gratis||undefined,foto:entry.foto||undefined,tijd:entry.tijd}]};
+     var rec={id:'W-'+recCode+'-'+String(now).slice(-5),versie:'wash-v2',blok:'scout',rol:'scout',onderdeel:'prijsmeting-lijst',wijk:entry.wijk||undefined,winkel:entry.winkel||undefined,bron:entry.bron,winkelWa:entry.winkelWa,scoutcode:lsGet('wash_scoutcode')||undefined,code:recCode,stad:stad(),munt:dcS().sym,taal:nl?'Nederlands':'English',start:entry.tijd,einde:entry.tijd,status:'nieuw',antwoorden:[{rij:nr,bom:bom,ook:((MAT155.filter(function(x){return x[1]===bom})[0]||[])[8]||undefined),sectie:sid,eenheid:eenh,prijs:pExact,verpakking:entry.verpakking,aantalInDoos:entry.aantalInDoos,losTeKoop:entry.losTeKoop,bron:entry.bron,winkelWa:entry.winkelWa,opmerking:entry.opm||undefined,winkel:entry.winkel||undefined,gratis:entry.gratis||undefined,foto:entry.foto||undefined,tijd:entry.tijd}]};
      var q2=queue(); q2.push({rec:rec,synced:false}); setQueue(q2); verstuur(rec); sync();
      dcListState.openBom='';
      render();
@@ -5110,7 +5110,7 @@ function vraag(q){
    if(tr.indexOf('• ')===0){
     if(!curUl){ curUl=document.createElement('ul'); curUl.className='qbullets'; qlBox.appendChild(curUl); }
     var li=document.createElement('li'), lt=tr.slice(2), ci=lt.lastIndexOf(': ');
-    if(ci>0 && /^(GH₵|€)/.test(lt.slice(ci+2))){ li.appendChild(document.createTextNode(lt.slice(0,ci+2))); var bb=document.createElement('b'); bb.textContent=lt.slice(ci+2); li.appendChild(bb); } else li.textContent=lt;
+    if(ci>0 && /^(GH₵|KSh|GNF|€)/.test(lt.slice(ci+2))){ li.appendChild(document.createTextNode(lt.slice(0,ci+2))); var bb=document.createElement('b'); bb.textContent=lt.slice(ci+2); li.appendChild(bb); } else li.textContent=lt;
     curUl.appendChild(li);
    } else {
     curUl=null;
@@ -5158,7 +5158,7 @@ function maatTxt(){var a=A(32),q=Q[BY[32]];if(a===undefined)return NL()?'bundels
 function somWeek(){var s=0;[28,29,30,48].forEach(function(r){var q=Q[BY[r]],a=A(r);if(a===undefined)return;var o=O(q);if(a<4)s+=o.mid[a];else{var v=parseFloat(String((st.open&&st.open[r])||'').replace(',','.'));if(isFinite(v))s+=v}});return s}
 function talen(){var map={English:'het Engels','Español':'het Spaans','Français':'het Frans',Nederlands:'het Nederlands',Susu:'het Susu',Swahili:'het Swahili',Twi:'het Twi'};var n=[].map.call(document.querySelectorAll('.seg.lang button[aria-pressed="true"]'),function(b){return b.textContent.trim()}).filter(Boolean);if(!n.length)n=['English','Twi'];return n.map(function(x){return NL()?(map[x]||x):x}).join(NL()?' en ':' and ')}
 function apparaatTxt(){var n=[['de ZonTap','the SunTap'],['de ZonKist','the Sun-Cooker'],['de Alles-Koker','the All-Cooker'],['de ZonTon','the SunSpin']][st.a[88]];return n?tx(n):(NL()?'het apparaat':'the device')}
-function vul(t){return loc(t.replace('{apparaat}',apparaatTxt()).replace('{talen}',talen()).replace('{code}',st.code).replace('{maat}',maatTxt()).replace('{som}',somWeek().toFixed(2)))}
+function vul(t){return loc(dcPH(t).replace('{apparaat}',apparaatTxt()).replace('{talen}',talen()).replace('{code}',st.code).replace('{maat}',maatTxt()).replace('{som}',somWeek().toFixed(2)))}
 function leesbaar(){
  var w=walk(),L2=[],n=0;
  L2.push(NL()?'Happy Electra: mijn antwoorden':'Happy Electra: my answers');
@@ -5807,9 +5807,9 @@ function roleDia(){ css(); if(window.__skipRoleDia){ const d0=document.getElemen
  if(!r||!RD[r]||SEEN[r]){ if(d) d.hidden=true; document.body.classList.remove("rdon"); return; }
  if(!cr) return; if(!d){ d=document.createElement("section"); d.id="roledia"; d.setAttribute("aria-live","polite"); }
  const sec=cr.parentNode; if(d.previousElementSibling!==sec) sec.parentNode.insertBefore(d,sec.nextSibling);
- const nl=isNL(), x=RD[r][nl?"nl":"en"], L=nl?["Wat betekent dit voor jou?","Wie?","Wat?","Waarom?","Wanneer?","Verder naar de vragen"]:["What does this mean for you?","Who?","What?","Why?","When?","On to the questions"];
+ const nl=isNL(), _cb=document.querySelector('#cityseg button[aria-pressed="true"]'), _C=(window.__DCSTAD&&window.__DCSTAD[(_cb&&_cb.dataset.c)||'kumasi'])||{sym:'GH₵',pay:'MoMo'}, x=RD[r][nl?"nl":"en"].map(function(t){return String(t).replace(/GH₵/g,_C.sym).replace(/MoMo/g,_C.pay)}), L=nl?["Wat betekent dit voor jou?","Wie?","Wat?","Waarom?","Wanneer?","Verder naar de vragen"]:["What does this mean for you?","Who?","What?","Why?","When?","On to the questions"];
  d.hidden=false; document.body.classList.add("rdon"); CUR=r;
- const key=r+"|"+nl+"|"+(r==="sketchup"&&["Ik begin net","Ik heb al een paar tekeningen gemaakt","Ik teken regelmatig","Ik teken voor mijn werk","I am just starting","I have made a few drawings","I draw regularly","I draw for my work"].includes(SKA)?SKA:"");
+ const key=r+"|"+nl+"|"+_C.sym+"|"+(r==="sketchup"&&["Ik begin net","Ik heb al een paar tekeningen gemaakt","Ik teken regelmatig","Ik teken voor mijn werk","I am just starting","I have made a few drawings","I draw regularly","I draw for my work"].includes(SKA)?SKA:"");
  if(d.dataset.k!==key){ d.dataset.k=key; d.innerHTML=('<div class="focusbar"><span>'+(nl?'Focus-stand (rustig scherm)':'Focus mode (calm screen)')+'</span><button type="button" class="btn" id="rdback">'+(nl?'◀ Terug naar startscherm':'◀ Back to home screen')+'</button></div>')+'<h3>'+L[0]+'</h3><p><b>'+x[0]+'</b></p><p>'+x[1]+'</p>'+(r==="sketchup"?skForm(nl):'<button type="button" class="btn primary" id="rdgo">'+L[5]+'</button>'); }
 }
 document.addEventListener("click",e=>{ if(e.target.closest&&e.target.closest("#rdback")){ const r0=CUR; try{ if(window.__wash&&window.__wash.state().role) window.__wash.close(); }catch(_){} const b0=r0==="sketchup"?document.getElementById("skbtn"):document.querySelector('#rolegroups [data-r="'+r0+'"][aria-pressed="true"], #johnslot [data-r="'+r0+'"][aria-pressed="true"]'); if(b0&&(r0!=="sketchup"||b0.getAttribute("aria-pressed")==="true")) b0.click(); LASTR=""; const d0=document.getElementById("roledia"); if(d0) d0.hidden=true; document.body.classList.remove("rdon"); window.scrollTo({top:0,behavior:"smooth"}); return; }
