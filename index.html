@@ -991,7 +991,43 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
   var totalDone=dcDone+(txtDone?1:0);
   var totalAvail=9;
 
+  var isEur=false; try{ isEur=N||(window.__cur&&window.__cur()==='eur'); }catch(e){}
+  function wGhs(v){ return isEur ? ('€ '+(Math.round((v/13)*100)/100).toLocaleString(N?'nl-NL':'en-GB',{minimumFractionDigits:v%13?2:0,maximumFractionDigits:2})) : ('GH₵ '+v.toLocaleString(N?'nl-NL':'en-GB')); }
+  var wCity=window.__workCity||'';
+  if(!wCity){ try{ var cb=document.querySelector('#cityseg button[aria-pressed="true"]'); if(cb&&cb.dataset.c) wCity=cb.dataset.c; }catch(e){} }
   var html='';
+  html+='<div class="rbox" style="margin-top:6px;background:#fffbeb;border:1.5px solid #f59e0b">';
+  html+='<h3 style="margin:0 0 8px;color:#92400e">'+(N?'Stap 1: Kies jouw stad':'Step 1: Choose your city')+'</h3>';
+  html+='<p style="margin:0 0 10px;font-size:14px">'+(N?'Wij verzamelen data in drie steden: Kumasi, Kitale en Conakry. Kies eerst jouw stad om de beschikbare taaktickets te zien.':'We collect data in three cities: Kumasi, Kitale and Conakry. Choose your city first to see the available task tickets.')+'</p>';
+  html+='<div style="display:flex;flex-wrap:wrap;gap:8px" id="wcitypick">';
+  [['kumasi','Kumasi (Ghana)'],['kitale','Kitale (Kenya)'],['conakry','Conakry (Guinea)']].forEach(function(c){
+    var on=wCity===c[0];
+    html+='<button type="button" class="btn'+(on?' primary':'')+'" data-wcity="'+c[0]+'" style="min-height:42px;font-weight:700">'+c[1]+'</button>';
+  });
+  html+='</div></div>';
+  if(!wCity){
+    w.innerHTML=html;
+    w.querySelectorAll('[data-wcity]').forEach(function(b){ b.onclick=function(){ window.__workCity=b.dataset.wcity; shortcuts(); }; });
+    return;
+  }
+  if(wCity==='kitale'||wCity==='conakry'){
+    var cName=wCity==='kitale'?'Kitale (Kenya)':'Conakry (Guinea)';
+    var cLangs=wCity==='kitale'?(N?'Swahili of Engels':'Swahili or English'):(N?'Susu of Frans':'Susu or French');
+    var cPay=wCity==='kitale'?'M-Pesa':'Mobile Money';
+    var waMsg=encodeURIComponent((N?'Hallo John, ik wil graag meedoen met taaktickets in ':'Hi John, I would like to join task tickets in ')+cName);
+    html+='<div class="rbox" style="margin-top:8px;background:#f0fdfa;border:1.5px solid #5eead4">';
+    html+='<h3 style="margin-top:0;color:#0f766e">'+cName+' — '+(N?'Taaktickets in voorbereiding':'Task tickets coming soon')+'</h3>';
+    html+='<p style="margin:6px 0">'+(N?'We starten eerst de veldmetingen in Kumasi en bereiden daarna direct dezelfde taaktickets voor in '+cName+': losse taken (interviews, marktprijzen en teksten nakijken) met een vaste vergoeding via '+cPay+' per goedgekeurde taak. Geen vast contract en geen beloftes vooraf.':'We are starting field checks in Kumasi first and preparing the exact same task tickets for '+cName+' next: separate tasks (interviews, market prices and checking texts) with a fixed fee via '+cPay+' per approved task. No permanent contract and no promises in advance.')+'</p>';
+    html+='<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px">';
+    html+='<a class="btn primary" target="_blank" rel="noopener" href="https://wa.me/31623164839?text='+waMsg+'" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none">'+(N?'Meld je aan via WhatsApp voor '+cName+' ▶':'Sign up via WhatsApp for '+cName+' ▶')+'</a>';
+    html+='<button type="button" class="btn" id="w-taal-city" style="min-height:44px;font-weight:700">'+(N?'Nu al starten: Teksten nakijken ('+cLangs+') ▶':'Start now: Check texts ('+cLangs+') ▶')+'</button>';
+    html+='</div></div>';
+    w.innerHTML=html;
+    w.querySelectorAll('[data-wcity]').forEach(function(b){ b.onclick=function(){ window.__workCity=b.dataset.wcity; shortcuts(); }; });
+    var btl=document.getElementById('w-taal-city');
+    if(btl) btl.onclick=function(){ open=null; fill(); if(window.__openTextTicket) window.__openTextTicket(); };
+    return;
+  }
   html+='<div class="rbox" style="margin-top:6px;background:#f0fdfa;border:1.5px solid #5eead4">';
   html+='<h3 style="margin-top:0;color:#0f766e">'+(N?'Zo werken wij samen op afstand: met Taaktickets':'How we work together remotely: with Task Tickets')+'</h3>';
   html+='<p style="margin:6px 0">'+(N?'Elke klus in dit project — van prijzen meten en teksten nakijken tot zagen, bouwen en keuren — is een duidelijk <b>taakticket</b> met een eigen nummer, een vaste vergoeding via MoMo en korte spelregels. Geen vast contract nodig: je kiest een open ticket, rondt het af en krijgt betaald per taak.':'Every job in this project — from measuring prices and checking texts to building and inspecting — is a clear <b>task ticket</b> with its own number, a fixed fee via MoMo and clear rules. No permanent contract needed: pick an open ticket, complete it and get paid per task.')+'</p>';
@@ -1001,18 +1037,18 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
   html+='<h4 style="margin:12px 0 6px">'+(N?'Overzicht taaktickets per rol & activiteit (machine 1 + voorbereiding)':'Task tickets overview by role & activity (machine 1 + preparation)')+'</h4>';
   html+='<div class="tsumgrid">';
   var sums=N?[
-   ['Data Collectors (Kumasi)','8 tickets · tot GH₵ 420','Interviews (wassen, koken, ondernemen), veelbelovend erf, buurtwinkels, bellen/WhatsApp, marktronde Suame/Adum en AliExpress online check'],
-   ['Teksten nakijken (op afstand)','1+ tickets · GH₵ 12 / ronde','Twi, Engels of Nederlands nakijken vanuit huis (incl. GH₵ 5 data) — apart van Data Collection'],
-   ['Bouwers (Kumasi — duo)','51 tickets · GH₵ 7.081','Staal zagen & boren, frame, ton, pers, elektra, plaatsen en proefdraaien'],
-   ['Mama Manager & Dochter','21 tickets · GH₵ 1.378','Begeleiding op het erf, opslag, wekelijkse controle en overdracht'],
-   ['Vakmensen & Test-wasvrouwen','10 tickets · GH₵ 310','Veiligheidskeuring door automonteur & elektricien + eerste proefwassen'],
+   ['Data Collectors (Kumasi)','9 tickets · tot '+wGhs(417),'Interviews (wassen, koken, ondernemen), veelbelovend erf, buurtwinkels, bellen/WhatsApp, marktronde Suame/Adum en AliExpress online check'],
+   ['Teksten nakijken (op afstand)','1+ tickets · '+wGhs(12)+' / ronde','Twi, Engels of Nederlands nakijken vanuit huis (incl. '+wGhs(5)+' data) — apart van Data Collection'],
+   ['Bouwers (Kumasi — duo)','51 tickets · '+wGhs(7081),'Staal zagen & boren, frame, ton, pers, elektra, plaatsen en proefdraaien'],
+   ['Mama Manager & Dochter','21 tickets · '+wGhs(1378),'Begeleiding op het erf, opslag, wekelijkse controle en overdracht'],
+   ['Vakmensen & Test-wasvrouwen','10 tickets · '+wGhs(310),'Veiligheidskeuring door automonteur & elektricien + eerste proefwassen'],
    ['SketchUp & Techniek (op afstand)','Tickets op maat','3D-tekeningen, software & slimme verbeteringen — vooraf afgesproken tarief']
   ]:[
-   ['Data Collectors (Kumasi)','8 tickets · up to GH₵ 420','Interviews (washing, cooking, entrepreneur), promising compound, local shops, calls/WhatsApp, Suame/Adum market & AliExpress online check'],
-   ['Text checkers (remote)','1+ tickets · GH₵ 12 / round','Check Twi, English or Dutch texts from home (incl. GH₵ 5 data) — separate from Data Collection'],
-   ['Builders (Kumasi — duo)','51 tickets · GH₵ 7,081','Cutting & drilling steel, frame, drum, press, wiring, installation & testing'],
-   ['Mama Manager & Daughter','21 tickets · GH₵ 1,378','Compound guidance, storage, weekly checks and handover'],
-   ['Specialists & Trial washers','10 tickets · GH₵ 310','Safety inspection by auto mechanic & electrician + first trial washes'],
+   ['Data Collectors (Kumasi)','9 tickets · up to '+wGhs(417),'Interviews (washing, cooking, entrepreneur), promising compound, local shops, calls/WhatsApp, Suame/Adum market & AliExpress online check'],
+   ['Text checkers (remote)','1+ tickets · '+wGhs(12)+' / round','Check Twi, English or Dutch texts from home (incl. '+wGhs(5)+' data) — separate from Data Collection'],
+   ['Builders (Kumasi — duo)','51 tickets · '+wGhs(7081),'Cutting & drilling steel, frame, drum, press, wiring, installation & testing'],
+   ['Mama Manager & Daughter','21 tickets · '+wGhs(1378),'Compound guidance, storage, weekly checks and handover'],
+   ['Specialists & Trial washers','10 tickets · '+wGhs(310),'Safety inspection by auto mechanic & electrician + first trial washes'],
    ['SketchUp & Tech (remote)','Custom tickets','3D drawings, software & smart improvements — fee agreed in advance']
   ];
   sums.forEach(function(s){
@@ -1023,15 +1059,16 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
   html+='<h4 style="margin:12px 0 6px">'+(N?'Direct starten met een open taakticket':'Start directly with an open task ticket')+'</h4>';
   html+='<div class="tboard" id="wticketboard"></div>';
   w.innerHTML=html;
+  w.querySelectorAll('[data-wcity]').forEach(function(b){ b.onclick=function(){ window.__workCity=b.dataset.wcity; shortcuts(); }; });
 
   var tb=document.getElementById('wticketboard'); if(!tb) return;
   var cards=[
-   {id:'aanmeld',num:N?'DC-T1a t/m DC-T7 | Data Collector-Tickets':'DC-T1a to DC-T7 | Data Collector Tickets',cls:'',amt:N?'Tot GH₵ 417':'Up to GH₵ 417',meta:N?'MoMo · elk ticket incl. data (GH₵ 5–10)':'MoMo · every ticket incl. data (GH₵ 5–10)',
-    t:N?'Data Collector in Kumasi (9 losse taken, samen tot GH₵ 417)':'Data Collector in Kumasi (9 separate tasks, together up to GH₵ 417)',
+   {id:'aanmeld',num:N?'DC-T1a t/m DC-T7 | Data Collector-Tickets':'DC-T1a to DC-T7 | Data Collector Tickets',cls:'',amt:(N?'Tot ':'Up to ')+wGhs(417),meta:N?'MoMo · elk ticket incl. data ('+wGhs(5)+'–'+wGhs(10)+')':'MoMo · every ticket incl. data ('+wGhs(5)+'–'+wGhs(10)+')',
+    t:N?'Data Collector in Kumasi (9 losse taken, samen tot '+wGhs(417)+')':'Data Collector in Kumasi (9 separate tasks, together up to '+wGhs(417)+')',
     d:N?'Kies zelf losse tickets (ook met tussenpozen): interviews (wassen, koken, ondernemen), veelbelovend erf, buurtwinkels, bellen/WhatsApp, marktronde Suame/Adum en AliExpress online check.':'Pick individual tickets (even with breaks in between): interviews (washing, cooking, entrepreneur), promising compound, local shops, calling/WhatsApp, Suame/Adum market and AliExpress online check.',
     prog:dcDone+'/9',pct:Math.round((dcDone/9)*100),done:dcDone>=9,
     btn:N?'Aanmelden / tickets bekijken ▶':'Sign up / view tickets ▶'},
-   {id:'taal_ticket',num:N?'TAAL-T1 | Tekst-Ticket 1':'TAAL-T1 | Text Ticket 1',cls:'remote',amt:'GH₵ 12',meta:N?'MoMo · thuis op afstand · incl. GH₵ 5 data':'MoMo · remote from home · incl. GH₵ 5 data',
+   {id:'taal_ticket',num:N?'TAAL-T1 | Tekst-Ticket 1':'TAAL-T1 | Text Ticket 1',cls:'remote',amt:wGhs(12),meta:N?'MoMo · thuis op afstand · incl. '+wGhs(5)+' data':'MoMo · remote from home · incl. '+wGhs(5)+' data',
     t:N?'Teksten nakijken (Twi, Engels of Nederlands)':'Check the texts (Twi, English or Dutch)',
     d:N?'Lees de vragen en teksten op deze pagina na en geef aan welke zinnen niet natuurlijk klinken of beter kunnen. Losse taak, helemaal apart van Data Collection.':'Read through the questions and texts on this page and point out sentences that do not sound natural or can be improved. Separate task, unrelated to Data Collection.',
     prog:txtDone?(N?'✓ Gedaan':'✓ Done'):(N?'Open (0/1)':'Open (0/1)'),pct:txtDone?100:0,done:txtDone,
@@ -1041,7 +1078,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
     d:N?'Teken de pers, wasmachine en kookapparaten netjes in SketchUp. Alle maten en 3D-voorbeelden staan al klaar.':'Draw the press, washing machine and cooking devices neatly in SketchUp. All measurements and 3D examples are ready.',
     prog:N?'Open':'Open',pct:0,done:false,
     btn:N?'Bekijk SketchUp-ticket ▶':'View SketchUp ticket ▶'},
-   {id:'jong_gh',num:'BOUW-T1',cls:'market',amt:N?'Machine 1 · GH₵ 5.597':'Machine 1 · GH₵ 5,597',meta:N?'Kumasi · MoMo per afgerond ticket':'Kumasi · MoMo per completed ticket',
+   {id:'jong_gh',num:'BOUW-T1',cls:'market',amt:'Machine 1 · '+wGhs(5597),meta:N?'Kumasi · MoMo per afgerond ticket':'Kumasi · MoMo per completed ticket',
     t:N?'Meebouwen in Kumasi (pers & ZonTon)':'Build along in Kumasi (press & SunSpin)',
     d:N?'Bouw in tweetallen aan het stalen frame (bouten, niet lassen), de ton, de pers en de elektra — stap voor stap per goedgekeurd ticket.':'Build in pairs on the steel frame (bolted, no welding), drum, press and wiring — step by step per approved ticket.',
     prog:N?'Start na marktmetingen':'Starts after market checks',pct:0,done:false,
@@ -1098,7 +1135,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
   '#bb-werk':mk("<circle cx='16' cy='8' r='6'/><path d='M2.2 19l2.8 2.8 9.8-9.8-2.8-2.8z'/>","","<path d='M16 8l6-6'/>"),
   '#bb-spel':mk("<path d='M5 2h14a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z'/>","","<path d='M8 12.5l3 3 5-6'/>"),
   '#reset':mk("<circle cx='12' cy='12' r='10'/>","","<path d='M16.5 9.5A5.5 5.5 0 1 0 17 14M16.5 5.5v4h-4'/>")};
- var css=""; Object.keys(I).forEach(function(s){ css+="#bbar "+s+"::before{content:'';flex:none;width:30px;height:30px;background:var(--sun);-webkit-mask:url(\""+I[s]+"\") center/contain no-repeat;mask:url(\""+I[s]+"\") center/contain no-repeat}"; });
+ var css="#r2werk{display:inline-flex;align-items:center;justify-content:center;gap:10px}#r2werk::before{content:'';flex:none;width:24px;height:24px;background:var(--sun);-webkit-mask:url(\""+I['#bb-werk']+"\") center/contain no-repeat;mask:url(\""+I['#bb-werk']+"\") center/contain no-repeat}"; Object.keys(I).forEach(function(s){ css+="#bbar "+s+"::before{content:'';flex:none;width:30px;height:30px;background:var(--sun);-webkit-mask:url(\""+I[s]+"\") center/contain no-repeat;mask:url(\""+I[s]+"\") center/contain no-repeat}"; });
  var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
  function nl(){var b=document.getElementById('lang-nl');return !!b&&b.getAttribute('aria-pressed')==='true'}
  function lg(){var a=['nl','es','fr','sw','su','tw'];for(var i=0;i<a.length;i++){var x=document.getElementById('lang-'+a[i]);if(x&&x.getAttribute('aria-pressed')==='true')return a[i]}return 'en'}
@@ -1148,7 +1185,7 @@ const PRESET = {
   hh_mix:{hkGroot:0,hkKlein:4,hkZakje:0,gasMaat:3,gasKeer:1,gasBedrag:62,hkRest:20,gasRest:50}};
 const seenN=new Set(); const BASE0 = Object.assign({}, BASE); /* vaste testwaarden voor de Rekencontrole: gedeelde instellingen uit de database mogen die niet veranderen */
 let S = Object.assign({}, BASE);
-let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ modelStamp="01-12-2026 07:15 (V78)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
+let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ modelStamp="01-12-2026 07:45 (version 0.79)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
 window.__cur=function(){return curPref};
 
 /* ---------- Rollen ---------- */
@@ -2441,7 +2478,7 @@ function rulesHTML(){ const nl=NL(), tw=lang==="tw";
     +row(nm(PL[5]),/* PAUZE 28-10-2026 (naam stond dubbel): nm(PL[5])+": "+ */Xl("Twee rijstkokers tegelijk en een timer. Alleen met netstroom; je betaalt zelf je stroom.","Two rice cookers at once and a timer. Only with grid power; you pay your own electricity.","Ɛmo-noa-ade abien prɛko ne bere-kyerɛ. Wowɔ ahoɔden (light) a ɛno nko ara."),mw(PL[5].p))
     +row(Xl("ZonKist","Sun-Cooker","Sun-Cooker"),/* PAUZE 28-10-2026 (naam stond dubbel): wd[1][0]+": "+ */wd[1][1]/* PAUZE 28-10-2026 (staat nu boven de prijslijst bij alle apparaten): +" "+Xl("Onderhoud, reparatie en hulp van de mama zitten erin.","Maintenance, repairs and the mama's help are included.","Nsiesie ne maame mmoa ka ho.") */,mw(sS.abon))
     +row(/* PAUZE 28-10-2026 (titel was de pakketnaam, nu de naam van het apparaat): nm(PL[0]) */wd[0][0],/* PAUZE 28-10-2026 (naam stond dubbel): wd[0][0]+": "+ */wd[0][1],mw(PL[0].p)+'<br>'+money(perFl)+' '+Xl("per thermosfles","per thermos flask","thermos biara"))
-    +'</table><h3>'+Xl("Werk voor jong volwassenen (Ghana)","Work for young adults (Ghana)","Adwuma ma mmabaawa")+'</h3><p>'+/* PAUZE 28-10-2026 (oude zin met halve dag): Xl("Een jong volwassene krijgt <b>€ "+JH()+" per halve dag</b> werk, dus € "+(JH()*2)+" per dag. Dit geldt voor elk apparaat.", ...) */Xl("Eerst data verzamelen, dan bouwen. Bij het bouwen krijg je een vergoeding per goedgekeurd taakticket, voor elk apparaat. Op elk ticket staat vooraf het bedrag.","First data collection, then building. When building, you get a fee per approved task ticket, for every device. Each ticket shows the amount in advance.","Aberantɛ nya akatua wɔ ticket biara a wɔagye atom so. Eyi ka mfiri biara ho.")+'</p><table class="pricetab">'/* PAUZE 30-11-2026 (V75): oude tabel met dagen en daggeld vervangen door vergoeding per taakticket (besluit John: geen werkdagen) */+row(Xl("Data Collector: vrouwen in de buurt interviewen, prijzen meten in winkels en op de markt","Data Collector: interviewing women in the neighbourhood, measuring prices in shops and at the market"),Xl("9 losse taaktickets","9 separate task tickets"),Xl("samen tot GH₵ 405 (ca. € 31)","together up to GH₵ 405 (about € 31)"))+row(Xl("Voorbeeld: 5 jonge wasvrouwen interviewen (ticket 1a)","Example: interview 5 young washerwomen (ticket 1a)"),Xl("1 taakticket","1 task ticket"),Xl("GH₵ 60 (ca. € 4,62), incl. data","GH₵ 60 (about € 4.62), incl. data"))+row(Xl("Meebouwen: frame, ton, pers en elektra","Building: frame, drum, press and wiring"),Xl("per goedgekeurd taakticket","per approved task ticket"),Xl("bedrag staat vooraf op het ticket","amount shown on the ticket in advance"))
+    +'</table><h3>'+Xl("Werk voor jong volwassenen (Kumasi, Kitale, Conakry)","Work for young adults (Kumasi, Kitale, Conakry)","Adwuma ma mmabaawa")+'</h3><p>'+/* PAUZE 28-10-2026 (oude zin met halve dag): Xl("Een jong volwassene krijgt <b>€ "+JH()+" per halve dag</b> werk, dus € "+(JH()*2)+" per dag. Dit geldt voor elk apparaat.", ...) */Xl("Eerst data verzamelen, dan bouwen. Bij het bouwen krijg je een vergoeding per goedgekeurd taakticket, voor elk apparaat. Op elk ticket staat vooraf het bedrag.","First data collection, then building. When building, you get a fee per approved task ticket, for every device. Each ticket shows the amount in advance.","Aberantɛ nya akatua wɔ ticket biara a wɔagye atom so. Eyi ka mfiri biara ho.")+'</p><table class="pricetab">'/* PAUZE 30-11-2026 (V75): oude tabel met dagen en daggeld vervangen door vergoeding per taakticket (besluit John: geen werkdagen) */+row(Xl("Data Collector: vrouwen in de buurt interviewen, prijzen meten in winkels en op de markt","Data Collector: interviewing women in the neighbourhood, measuring prices in shops and at the market"),Xl("9 losse taaktickets","9 separate task tickets"),Xl("samen tot ","together up to ")+(CUR==="ghs"&&city==="kumasi"?"GH₵ 417":money(417/S.koers)))+row(Xl("Voorbeeld: 5 jonge wasvrouwen interviewen (ticket 1a)","Example: interview 5 young washerwomen (ticket 1a)"),Xl("1 taakticket","1 task ticket"),(CUR==="ghs"&&city==="kumasi"?"GH₵ 60":money(60/S.koers))+Xl(", incl. data",", incl. data"))+row(Xl("Meebouwen: frame, ton, pers en elektra","Building: frame, drum, press and wiring"),Xl("per goedgekeurd taakticket","per approved task ticket"),Xl("bedrag staat vooraf op het ticket","amount shown on the ticket in advance"))
     +'</table><h3>'+Xl("Afspraken","Agreements","Mmara")+'</h3>';
   /* PAUZE 29-10-2026 (saaie lijst): return pl+'<ul>'+rules.map(r=>'<li>'+r+'</li>').join("")+'</ul>'; */
   const test5='<p><b>'+Xl("Dit alles bespreken we tijdens de testfase:","We discuss all of this during the test phase:")+'</b></p><ol>'+[Xl("Wat jij test, welk apparaat en hoelang, en dat jij en je gezin elk moment kunnen stoppen.","What you test, which device and for how long, and that you and your family can stop at any moment."),Xl("Dat fouten of tegenvallers meteen bij de Mama of de partnerorganisatie worden gemeld. Zo bespreken we problemen voordat ze groot worden.","That mistakes or disappointments are reported straight away to the Mama or the local organisation. That way we discuss problems before they become big."),Xl("Dat we in de testfase samen bespreken wat een apparaat kost en wat het oplevert.","That during the test phase we discuss together what a device costs and what it brings."),Xl("Dat niemand iets kwijt is door mee te doen: het is een test.","That nobody loses anything by taking part: it is a test."),Xl("De betaalpauze en het terughalen van een apparaat. Dat bespreken we tijdens de pilots.","The payment pause and taking a device back. We will discuss that during the pilots.")].map(x=>'<li>'+x+'</li>').join("")+'</ol>';
@@ -3163,7 +3200,7 @@ function applyAll(){
   { const st=document.querySelector('[data-t="subtitle"]'); if(st){ const m=st.textContent.match(/^([^:]+): (.)(.*)$/s); if(m){ st.textContent=""; const b=document.createElement("b"); b.textContent=m[1]+"."; st.appendChild(b); st.appendChild(document.createTextNode(" "+m[2].toUpperCase()+m[3])); } } }
   { const mh=document.querySelector('[data-t="meansH"]'); if(mh&&roles.includes("john")&&lang!=="tw") mh.textContent=t("meansJ"); }
   
-  document.getElementById("rules").innerHTML=rulesHTML(); document.getElementById("modelstamp").textContent=t("stamp")+modelStamp; try{ buildAsk(); }catch(e){}
+  document.getElementById("rules").innerHTML=rulesHTML(); document.getElementById("modelstamp").textContent=t("stamp")+(NL()?modelStamp.replace("(version ","(versie "):modelStamp); try{ buildAsk(); }catch(e){}
   ["en","es","fr","nl","su","sw","tw"].forEach(l=>document.getElementById("lang-"+l).setAttribute("aria-pressed",String(uiLang===l)));
   paintCity(); paintCur(); buildRoles(); buildGhTip(); buildKnobs(); update();
 }
@@ -3532,8 +3569,8 @@ var Q=[
 [152,'helper','Hoeveel broers, neven of andere familie van 18 jaar of ouder willen helpen bouwen?','How many brothers, cousins or other family members aged 18 or older want to help build?',[L('Geen','None'),L('1','1'),L('2','2'),L('3 of meer','3 or more'),L('Zelf invullen, aantal','Fill in yourself, number')]],
 [153,'helper','Kijk naar het plaatje van de teller. Welk getal staat erop?','Look at the picture of the counter. Which number is on it?',[L('47','47'),L('74','74'),L('407','407'),L('470','470'),L('Zelf invullen, getal','Fill in yourself, number')],{img:1,mix:1}],
 [154,'helper','Gisteren stond de teller op 120. Nu staat hij op 127. Hoeveel teilen zijn er vandaag gewassen?','Yesterday the counter showed 120. Now it shows 127. How many tubs were washed today?',[L('7','7'),L('17','17'),L('27','27'),L('247','247'),L('Zelf invullen, aantal','Fill in yourself, number')]],
-[155,'helper','Je krijgt een vergoeding via mobiel geld. In de proef van 8 weken is dat € 6,54 (GH₵ 85) per maand, met € 0,77 (GH₵ 10) voor data erbij. Dit is geen vaste baan en we beloven geen werk voor later. Vind je dit goed?','You receive a fee via mobile money. In the 8-week trial this is € 6.54 (GH₵ 85) per month, plus € 0.77 (GH₵ 10) for data. This is not a permanent job and we do not promise work for later. Do you agree?',GOED],
-[156,'helper','Verdient de wasmachine genoeg, dan gaat je vergoeding omhoog: na vier goede weken (€ 14,62 of GH₵ 190 per week binnen) krijg je € 9,23 (GH₵ 120) per maand, na acht goede weken (€ 17,31 of GH₵ 225 per week binnen) € 12,31 (GH₵ 160) per maand. Verdient de machine minder, dan gaat het weer omlaag. Na de proef kunnen de bedragen veranderen. Begrijp je dit?','If the washing machine earns enough, your fee goes up: after four good weeks (€ 14.62 or GH₵ 190 per week coming in) you get € 9.23 (GH₵ 120) per month, after eight good weeks (€ 17.31 or GH₵ 225 per week coming in) € 12.31 (GH₵ 160) per month. If the machine earns less, it goes down again. After the trial the amounts can change. Do you understand this?',BEGRIJP],
+[155,'helper','Je krijgt een vergoeding via mobiel geld. In de proef van 8 weken is dat € 6,54 per maand, met € 0,77 voor data erbij. Dit is geen vaste baan en we beloven geen werk voor later. Vind je dit goed?','You receive a fee via mobile money. In the 8-week trial this is € 6.54 per month, plus € 0.77 for data. This is not a permanent job and we do not promise work for later. Do you agree?',GOED],
+[156,'helper','Verdient de wasmachine genoeg, dan gaat je vergoeding omhoog: na vier goede weken (€ 14,62 per week binnen) krijg je € 9,23 per maand, na acht goede weken (€ 17,31 per week binnen) € 12,31 per maand. Verdient de machine minder, dan gaat het weer omlaag. Na de proef kunnen de bedragen veranderen. Begrijp je dit?','If the washing machine earns enough, your fee goes up: after four good weeks (€ 14.62 per week coming in) you get € 9.23 per month, after eight good weeks (€ 17.31 per week coming in) € 12.31 per month. If the machine earns less, it goes down again. After the trial the amounts can change. Do you understand this?',BEGRIJP],
 [157,'helper','Op hoeveel dagen was je vorige week tussen 9 uur \'s morgens en 3 uur \'s middags thuis?','On how many days last week were you at home between 9 in the morning and 3 in the afternoon?',GEEN,{k:1}],
 [158,'helper','Bedankt voor je aanmelding! Er is niets toegezegd: de partnerorganisatie kiest later samen met de Mama\'s welke erven meedoen.','Thank you for signing up! Nothing has been promised: the local organisation will later choose, together with the Mamas, which erven take part.',[L('Klaar','Done')],{go:function(){return 0}}],
 
@@ -3562,7 +3599,7 @@ var Q=[
 [180,'wassen','Hoeveel verschillende klanten brachten vorige week was?','How many different customers brought laundry last week?',KL,{k:1}],
 [181,'wassen','Stel je voor: je wast met een wasmachine die op zonne-energie werkt. Zou je dat willen?','Imagine: you wash with a washing machine that runs on solar energy. Would you like that?',WIL,{v:1}],
 [182,'wassen','Stel je voor: je deelt de wasmachine met een andere wasvrouw. Jullie wassen om de beurt, elk drie dagen per week. Zou je dat willen?','Imagine: you share the washing machine with another washerwoman. You take turns, each three days a week. Would you like that?',WIL,{v:1}],
-[183,'wassen','Stel je voor: je betaalt € 0,65 (GH₵ 8,45) per teil voor de wasmachine. Wringen en ophangen doe je zelf. Zou je dat willen?','Imagine: you pay € 0.65 (GH₵ 8.45) per tub for the washing machine. You do the wringing and hanging yourself. Would you like that?',[JA,L('Ja, als er meer klanten komen','Yes, if more customers come'),L('Ik twijfel',"I'm not sure"),NEE,AN],{v:1}],
+[183,'wassen','Stel je voor: je betaalt € 0,65 per teil voor de wasmachine. Wringen en ophangen doe je zelf. Zou je dat willen?','Imagine: you pay € 0.65 per tub for the washing machine. You do the wringing and hanging yourself. Would you like that?',[JA,L('Ja, als er meer klanten komen','Yes, if more customers come'),L('Ik twijfel',"I'm not sure"),NEE,AN],{v:1}],
 [184,'wassen','Stel je voor: je wast met de machine en hebt tijd over. Dan zoek je zelf nieuwe klanten, ook bij een gastenhuis, kapper of kliniek in de buurt. Zou je dat doen?','Imagine: you wash with the machine and have time left. Then you look for new customers yourself, also at a guesthouse, hairdresser or clinic nearby. Would you do that?',[JA,L('Ja, als de Mama het goed vindt','Yes, if the Mama agrees'),L('Ik twijfel',"I'm not sure"),NEE,AN],{v:1,go:function(){return 0}}],
 
 /* --- Wie wast bij jullie?: rij 194 t/m 202 --- */
@@ -3574,7 +3611,7 @@ var Q=[
 [199,'wiewast','Welke kleren laat je liever niet door een ander wassen? Tik alles aan.','Which clothes would you rather not have washed by someone else? Tap everything that applies.',[L('Ondergoed','Underwear'),L('Babykleren','Baby clothes'),L('Dure of nette kleren','Expensive or smart clothes'),L('Geen, alles mag','None, everything is fine'),DK,AN],{m:1}],
 [200,'wiewast','Hoeveel teilen zijn er vorige week bij jullie gewassen, door jou of door een ander?','How many tubs were washed at your home last week, by you or by someone else?',[L('1','1'),L('2','2'),L('3 of 4','3 or 4'),L('5 of meer','5 or more'),L('Zelf invullen, aantal','Fill in yourself, number')],{k:1}],
 [201,'wiewast','Stel je voor: een wasvrouw op jullie erf wast met een machine op zonne-energie, voor dezelfde prijs als nu. Zou je je was naar haar brengen?','Imagine: a washerwoman on your compound washes with a solar-powered machine, for the same price as now. Would you bring your laundry to her?',WIL,{v:1}],
-[202,'wiewast','Stel je voor: op één vaste dag per week mag je zelf de wasmachine gebruiken. Je betaalt € 0,65 (GH₵ 8,45) per teil. Zou je dat doen?','Imagine: on one fixed day a week you may use the washing machine yourself. You pay € 0.65 (GH₵ 8.45) per tub. Would you do that?',WIL,{v:1,go:function(){return 0}}],
+[202,'wiewast','Stel je voor: op één vaste dag per week mag je zelf de wasmachine gebruiken. Je betaalt € 0,65 per teil. Zou je dat doen?','Imagine: on one fixed day a week you may use the washing machine yourself. You pay € 0.65 per tub. Would you do that?',WIL,{v:1,go:function(){return 0}}],
 
 /* --- Data Collector: keuze uit rij 244, daarna rij 267 t/m 279 --- */
 [244,'scout','Wat wil je doen?','What do you want to do?',[L('Een erf bekijken','Look at a compound'),L('Een bedrijf vragen naar was','Ask a business about laundry')],{go:function(i){return i===0?267:275}}],
@@ -5247,7 +5284,7 @@ window.__johnJump=function(mode){
     var bW = document.createElement("button");
     bW.type = "button"; bW.className = "r2btn"; bW.id = "r2werk";
     bW.style.cssText = "width:100%;background:#CDE7FF;font-weight:700";
-    bW.textContent = nl ? "💼 Geld verdienen per taak in Kumasi (Werk met ons)" : "💼 Earn money per task in Kumasi (Work with us)";
+    bW.textContent = nl ? "Geld verdienen per taak (Werk met ons)" : "Earn money per task (Work with us)";
     bW.onclick = function(){ var b=document.getElementById("bb-werk"); if(!b) return; if(b.getAttribute("aria-expanded")!=="true") b.click(); setTimeout(function(){ try{ b.scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){} },60); };
     bar.appendChild(bW);
   }
