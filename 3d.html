@@ -4,28 +4,34 @@
 <style>
 *{box-sizing:border-box}body{margin:0;font:15.5px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d2433;background:#f6f3ec}
 header{padding:12px 14px 4px}h1{font-size:1.2rem;margin:0 0 4px}h2{font-size:1.05rem;margin:6px 14px 2px}p{margin:4px 0}
-#nav,.bar{display:flex;flex-wrap:wrap;gap:8px;padding:8px 14px;align-items:center}
-#view{width:100%;height:58vh;min-height:330px;touch-action:none;border-top:2px solid #2a3a8f;border-bottom:2px solid #2a3a8f}
+#navwrap{margin:6px 14px 8px;border:2px solid #2a3a8f;border-radius:12px;background:#fff;padding:6px 10px}
+#navwrap summary{font-weight:700;cursor:pointer;min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none}
+#navwrap summary::-webkit-details-marker{display:none}
+#navwrap summary::after{content:"▾";font-size:16px;color:#2a3a8f;margin-left:auto}
+#navwrap[open] summary::after{content:"▴"}
+#nav{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 4px;align-items:center}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:6px 14px;align-items:center}
+#view{width:100%;height:58vh;min-height:340px;touch-action:none;border-top:2px solid #2a3a8f;border-bottom:2px solid #2a3a8f;margin-top:4px}
 button{min-height:44px;padding:6px 12px;border:2px solid #2a3a8f;border-radius:10px;background:#fff;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#2a3a8f;color:#fff}[hidden]{display:none!important}
-label{display:flex;gap:6px;align-items:center}input[type=range]{width:200px}
-#info,#controle{margin:0 14px 10px;padding:10px;border:2px solid #2a3a8f;border-radius:10px;background:#eef0fb;min-height:48px}#controle ul{margin:4px 0 0;padding-left:1.2em}
+label{display:flex;gap:6px;align-items:center}input[type=range]{width:180px}
+#info,#controle{margin:0 14px 8px;padding:10px 12px;border:2px solid #2a3a8f;border-radius:12px;background:#eef0fb;min-height:46px;font-size:14.5px}#controle ul{margin:4px 0 0;padding-left:1.2em}
 #tekst{padding:0 14px}.sm{font-size:14px;color:#4a5164;padding:0 14px 16px}
 
-#partlistwrap{margin:0 14px 10px;border:2px solid #2a3a8f;border-radius:10px;background:#fff;padding:8px 10px}
-#partlistwrap summary{font-weight:700;cursor:pointer;min-height:36px;display:flex;align-items:center}
-#partlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-height:220px;overflow-y:auto}
+#partlistwrap{margin:0 14px 8px;border:2px solid #2a3a8f;border-radius:12px;background:#fff;padding:6px 10px}
+#partlistwrap summary{font-weight:700;cursor:pointer;min-height:38px;display:flex;align-items:center}
+#partlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-height:200px;overflow-y:auto}
 #partlist button{min-height:38px;padding:4px 10px;font-size:13.5px;border:1.5px solid #2a3a8f;border-radius:8px;background:#f6f8ff;text-align:left}
 #partlist button.active{background:#2a3a8f;color:#fff}
 </style></head><body>
 <div id="d3homebar" hidden style="padding:8px 14px;background:#eef2ff;border-bottom:1px solid #9aa7b8"><a id="d3homelink" href="index.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid #1e293b;border-radius:12px;background:#fff;color:#1e293b;font-weight:700;text-decoration:none">◀ Terug naar startscherm</a></div>
 <script>(function(){try{if(window.self===window.top){var b=document.getElementById('d3homebar'),a=document.getElementById('d3homelink');if(b){b.hidden=false;var p=new URLSearchParams(location.search);if(p.get('lang')==='en'&&a)a.textContent='◀ Back to home screen';}}}catch(_){}})();</script>
-<header><h1>Onze machines in 3D</h1><p>Kies een machine. Draai met één vinger, knijp om in te zoomen, verschuif met twee vingers (of met de knop Verschuiven), tik op een onderdeel voor de naam en de maat.</p></header>
-<div id="nav" role="group" aria-label="Kies een machine"></div>
+<header><h1 id="d3h1">Onze machines in 3D</h1><p id="d3sub">Draai met één vinger, knijp om in te zoomen, verschuif met twee vingers (of met de knop Verschuiven) en tik op een onderdeel voor de naam en de maat.</p></header>
+<details id="navwrap"><summary id="navsum">Kies een machine</summary><div id="nav" role="group" aria-label="Kies een machine"></div></details>
+<div id="info">Tik op een onderdeel voor de naam en de maat.</div>
+<details id="partlistwrap"><summary id="partlistsum">Onderdelenlijst (tik op een onderdeel om in te zoomen)</summary><div style="margin-top:6px"><button type="button" id="zoomall" style="min-height:38px;font-size:13.5px">Hele machine tonen</button></div><div id="partlist"></div></details>
+<div class="bar"><button type="button" id="midden">Terug naar startstand</button><button type="button" id="schuif" aria-pressed="false">Verschuiven</button><label><input type="checkbox" id="maten"> <span id="matenlbl">Namen tonen</span></label></div>
+<div class="bar" id="persbar"><label><span id="persarmlbl">Persarm</span> <input type="range" id="hoek" min="-6" max="24" step="0.5" value="21" aria-label="Hoek van de persarm"></label><span id="hoekout"></span></div>
 <div id="view" aria-label="Draaibare 3D-tekening"></div>
-<div class="bar"><button type="button" data-view="3d">3D</button><button type="button" data-view="zij">Zijaanzicht</button><button type="button" data-view="voor">Vooraanzicht</button><button type="button" data-view="boven">Bovenaanzicht</button><button type="button" id="schuif" aria-pressed="false">Verschuiven</button><button type="button" id="midden">Terug naar het midden</button><label><input type="checkbox" id="maten" checked> Namen tonen</label></div>
-<div class="bar" id="persbar"><label>Persarm <input type="range" id="hoek" min="-6" max="24" step="0.5" value="21" aria-label="Hoek van de persarm"></label><span id="hoekout"></span></div>
-<div id="info">Tik op een onderdeel voor de naam, de maat, de bron en hoe zeker het is.</div>
-<details id="partlistwrap"><summary>Onderdelenlijst (tik op een onderdeel om in te zoomen)</summary><div style="margin-top:6px"><button type="button" id="zoomall" style="min-height:38px;font-size:13.5px">Hele machine tonen</button></div><div id="partlist"></div></details>
 <h2 id="titel" hidden></h2><p id="tekst" hidden></p>
 <div id="controle" hidden></div>
 <p class="sm" hidden>Alle maten komen uit één maatlijst (stand 21-11-2026). De pers en de wasmachine volgen de zaaglijsten; bij de kookapparaten zijn veel maten nog een aanname. Eenvoudige tekeningen om het idee te zien, geen bouwtekeningen.</p>
@@ -7880,29 +7886,59 @@ function enPart(s){
  ];
  let out=s; rep.forEach(([re,to])=>{ out=out.replace(re,to); }); return out;
 }
-function schoon(n){ const nl=n.replace(/;\s*in BOM\*[^)]*/,"").replace(/\s*\([^)]*(besluit|aanname|plek|tekening|BOM|DR\d|stuks)[^)]*\)/g,"").replace(/\s+/g," ").trim(); return isEN3()?enPart(nl):nl; }
-function maat(r){ const en=isEN3(); if(r.vorm==="kabel") return en?"cable / line":"kabel"; if(r.vorm==="hoek"){ const d=[+r.lx,+r.ly,+r.lz], L=Math.max(d[0],d[1],d[2]), sm=d.filter((x,i)=>i!==d.indexOf(L)); return (en?"angle iron ":"hoekijzer ")+Math.round(sm[0])+" × "+Math.round(sm[1])+" × 3 mm, "+(en?"length ":"lengte ")+Math.round(L)+" mm"; } if(r.vorm==="schijfgat") return "Ø "+Math.round(r.lx)+" mm, "+(en?"hole ":"gat ")+"Ø "+Math.round(r.lz)+" mm, "+(en?"thickness ":"dikte ")+Math.round(r.ly)+" mm"; if(r.vorm==="ovaal") return Math.round(r.lx)+" × "+Math.round(r.lz)+" mm, "+(en?"length ":"lengte ")+Math.round(r.ly)+" mm"; if(r.vorm==="balk"||r.vorm==="wig") return Math.round(r.lx)+" × "+Math.round(r.ly)+" × "+Math.round(r.lz)+" mm"; return "Ø "+Math.round(r.lx)+(r.d2?(en?" (bottom Ø ":" (onder Ø ")+Math.round(r.d2)+")":"")+" × "+Math.round(r.ly)+" mm"; }
-const TITEL={pers:"Natte Kleding Pers",was:"Wasmachine op het erf",besch:"Alles-Beschermer",start:"Alles-Koker Start",prem:"Alles-Koker Premium",kist:"ZonKist",tap:"ZonTap"};
+function fmtCm(v){ const n=Number(v); if(!isFinite(n)) return ''; const en=isEN3(); if(Math.abs(n)<20){ const r=Math.round(n*10)/10; return (en?String(r):String(r).replace('.',','))+' mm'; } const c=Math.round(n)/10; const s=Math.abs(c-Math.round(c))<0.05?String(Math.round(c)):(en?c.toFixed(1):c.toFixed(1).replace('.',',')); return s+' cm'; }
+function mmToCmTxt(s){
+ const en=isEN3();
+ const fmtNum=v=>{ const c=Math.round(v)/10; return Math.abs(c-Math.round(c))<0.05?String(Math.round(c)):(en?c.toFixed(1):c.toFixed(1).replace('.',',')); };
+ /* 3D dim triples like 100 × 100 × 40 mm -> 10 × 10 × 4 cm (keep if any dim < 20 mm, e.g. 40 × 40 × 3 mm stays 4 × 4 cm, 3 mm thick) */
+ s=s.replace(/(\d+(?:[.,]\d+)?)\s*×\s*(\d+(?:[.,]\d+)?)\s*×\s*(\d+(?:[.,]\d+)?)\s*mm/gi,(_,a,b,c)=>{
+  const na=parseFloat(a.replace(',','.')),nb=parseFloat(b.replace(',','.')),nc=parseFloat(c.replace(',','.'));
+  if(na>=20&&nb>=20&&nc>=20) return fmtNum(na)+' × '+fmtNum(nb)+' × '+fmtNum(nc)+' cm';
+  if(na>=20&&nb>=20&&nc<20) return fmtNum(na)+' × '+fmtNum(nb)+' cm ('+c+' mm)';
+  return _ ;
+ });
+ /* 2D dim pairs like 100 × 100 mm -> 10 × 10 cm */
+ s=s.replace(/(\d+(?:[.,]\d+)?)\s*×\s*(\d+(?:[.,]\d+)?)\s*mm/gi,(_,a,b)=>{
+  const na=parseFloat(a.replace(',','.')),nb=parseFloat(b.replace(',','.'));
+  if(na>=20&&nb>=20) return fmtNum(na)+' × '+fmtNum(nb)+' cm';
+  return _;
+ });
+ /* single lengths/diameters >= 20 mm -> cm (keep < 20 mm like 2,0 mm wall or 4 mm plywood in mm) */
+ s=s.replace(/(\d+(?:[.,]\d+)?)\s*mm\b/gi,(_,a)=>{
+  const na=parseFloat(a.replace(',','.'));
+  return na>=20 ? fmtNum(na)+' cm' : _;
+ });
+ return s;
+}
+function schoon(n){ const nl=n.replace(/;\s*in BOM\*[^)]*/,"").replace(/\s*\([^)]*(besluit|aanname|plek|tekening|BOM|DR\d|stuks)[^)]*\)/g,"").replace(/\s+/g," ").trim(); return mmToCmTxt(isEN3()?enPart(nl):nl); }
+function maat(r){ const en=isEN3(); if(r.vorm==="kabel") return en?"cable / line":"kabel"; if(r.vorm==="hoek"){ const d=[+r.lx,+r.ly,+r.lz], L=Math.max(d[0],d[1],d[2]), sm=d.filter((x,i)=>i!==d.indexOf(L)); return (en?"angle iron ":"hoekijzer ")+fmtCm(sm[0])+" × "+fmtCm(sm[1])+" (3 mm), "+(en?"length ":"lengte ")+fmtCm(L); } if(r.vorm==="schijfgat") return "Ø "+fmtCm(r.lx)+", "+(en?"hole ":"gat ")+"Ø "+fmtCm(r.lz)+", "+(en?"thickness ":"dikte ")+fmtCm(r.ly); if(r.vorm==="ovaal") return fmtCm(r.lx)+" × "+fmtCm(r.lz)+", "+(en?"length ":"lengte ")+fmtCm(r.ly); if(r.vorm==="balk"||r.vorm==="wig") return fmtCm(r.lx)+" × "+fmtCm(r.ly)+" × "+fmtCm(r.lz); return "Ø "+fmtCm(r.lx)+(r.d2?(en?" (bottom Ø ":" (onder Ø ")+fmtCm(r.d2)+")":"")+" × "+fmtCm(r.ly); }
+const TITEL={pers:"Natte Kleding Pers",was:"Wasmachine op de binnenplaats",besch:"Alles-Beschermer",start:"Alles-Koker Start",prem:"Alles-Koker Premium",kist:"ZonKist",tap:"ZonTap"};
 const TITEL_EN={pers:"Wet Laundry Press",was:"Solar Washing Machine in the Compound",besch:"All-Protector",start:"All-Cooker Start",prem:"All-Cooker Premium",kist:"Sun-Cooker",tap:"SunTap"};
 const TEKST_EN={pers:"Simple low-level press next to a washing line: the tall outer pipe of the press is also one washing-line pole, braced by the shorter inner press pipe (so no separate brace is needed on this side). The outer washing-line pole has 1 steel brace. Both poles have a red-painted 2-inch angle-iron cross-bar on top with 6 holes for 60 m of washing line (6 lines of 10 m). The press disc (option 1) is a hardwood disc covered with smooth HDPE jerrycan plastic.",was:"Solar washing machine with tilting cradle and 120 L drum, 200 Wp solar panel on a fixed steel frame above, steel control box, 4 soaking tubs, wet laundry press sharing one pole with the 10 m washing line (short press pipe on the inside, 1 brace on the outer pole), water point and soakaway pit.",besch:"Box with power regulator knob, residual-current protection (RCD) and fuse so a family's own kettle runs safely at 450 W.",start:"Cooking table with power knob, energy meter and RCD plug for the family's own rice cooker.",prem:"Same as Start, for two rice cookers at once, with a timer.",kist:"Solar hotplate inside an insulated heat-retention box with a 5 L pot. Solar panel on the roof.",tap:"Insulated hot-water tank with tap on a stand for filling the family's thermos flask. Solar panel on the roof."};
-const TEKST={pers:"De eenvoudige lage pers naast een waslijn: de hoge buitenpaal van de pers is ook een paal van de waslijn, en de kortere binnenpaal staat aan de kant van de waslijn (zo steunt hij de lange paal tegen zware was en is aan deze kant geen extra schoor nodig; alleen de buitenste waslijnpaal krijgt 1 schoor). Daartussen zit de arm op één pen (3 gaten voor de hoogte). Alle palen staan 0,9 m in de aangestampte grond; daardoor zijn er geen onderbalken of dwarsvoeten nodig. De vrouw staat op de grond en pakt een ovale greep; na elke slag een tussenblok erbij. Op de bovenkant van elke paal (de zaagkant) rust een rood geverfd hoekprofiel (een stalen strip met een L-vormige doorsnede) van 2 inch (5 cm) met 6 gaten, met de rechtopstaande kant aan de buitenkant van de paal; daartussen lopen 6 waslijnen van 10 m (één T-shirt en één Ghanese jurk, naast elkaar aan dezelfde lijn, met knijpers), genoeg droogruimte ook voor beddengoed. De stamper onder de arm (de stok waar de arm op steunt) staat rechtop en is bovenin schuin afgezaagd, zodat de arm er vlak op rust; er is geen tafeltje meer: de emmer staat op de grond.",was:"De wasmachine met wieg (de houder waarin de ton draait) en ton (de trommel waarin de was zit), het zonnepaneel op een eigen vast frame boven de machine, de voedingskast (de kast met de elektronica en de stroomaansluiting), 4 bakken om kleding voor te weken, de pers die een waslijnpaal deelt met de waslijn, zes waslijnen van 10 m tussen twee palen met hoekprofielen (stalen L-profielen) van 2 inch (5 cm) op de bovenkant (de opening van de ton wijst naar de waslijn); de machine staat schuin tegenover de pers, in de andere hoek van het erf, dat zo breed is als de waslijn (10 m), een waterpunt met slang om de ton te vullen en de afvoerput in de grond.",besch:"Een doos met vermogensregelaar (een draaiknop die de stroom begrenst), aardlek (schakelt uit als er stroom weglekt, bijvoorbeeld door een mens heen; beschermt tegen een schok) en zekering (smelt door bij te veel stroom); de eigen waterkoker van het gezin werkt er veilig op 450 watt.",start:"Een houten kooktafeltje met regelaar (draaiknop voor het vermogen), energiemeter (schermpje dat het stroomverbruik laat zien) en een stekker die uitschakelt bij lekstroom (aardlek: beschermt tegen een schok); de eigen rijstkoker staat erop.",prem:"Zoals de Start, voor twee rijstkokers tegelijk, met een tijdschakelaar (die het apparaat na de ingestelde tijd vanzelf uitzet).",kist:"Een kookplaat op zonnestroom in een kist die de warmte vasthoudt (met isolatie), met een pan van 5 liter. Het zonnepaneel ligt op het dak van de woning.",tap:"Een heetwatervat met kraan op een standaard; de thermoskan van het gezin staat eronder, met de kraan en de kan naar de gebruiker toe; het vat zit in een isolatielaag (een laag die de warmte vasthoudt). Het zonnepaneel ligt op het dak van de woning."};
+const TEKST={pers:"De eenvoudige lage pers naast een waslijn: de hoge buitenpaal van de pers is ook een paal van de waslijn, en de kortere binnenpaal staat aan de kant van de waslijn (zo steunt hij de lange paal tegen zware was en is aan deze kant geen extra schoor nodig; alleen de buitenste waslijnpaal krijgt 1 schoor). Daartussen zit de arm op één pen (3 gaten voor de hoogte). Alle palen staan 0,9 m in de aangestampte grond; daardoor zijn er geen onderbalken of dwarsvoeten nodig. De vrouw staat op de grond en pakt een ovale greep; na elke slag een tussenblok erbij. Op de bovenkant van elke paal (de zaagkant) rust een rood geverfd hoekprofiel (een stalen strip met een L-vormige doorsnede) van 2 inch (5 cm) met 6 gaten, met de rechtopstaande kant aan de buitenkant van de paal; daartussen lopen 6 waslijnen van 10 m (één T-shirt en één Ghanese jurk, naast elkaar aan dezelfde lijn, met knijpers), genoeg droogruimte ook voor beddengoed. De stamper onder de arm (de stok waar de arm op steunt) staat rechtop en is bovenin schuin afgezaagd, zodat de arm er vlak op rust; er is geen tafeltje meer: de emmer staat op de grond.",was:"De wasmachine met wieg (de houder waarin de ton draait) en ton (de trommel waarin de was zit), het zonnepaneel op een eigen vast frame boven de machine, de voedingskast (de kast met de elektronica en de stroomaansluiting), 4 bakken om kleding voor te weken, de pers die een waslijnpaal deelt met de waslijn, zes waslijnen van 10 m tussen twee palen met hoekprofielen (stalen L-profielen) van 2 inch (5 cm) op de bovenkant (de opening van de ton wijst naar de waslijn); de machine staat schuin tegenover de pers, in de andere hoek van de binnenplaats, die zo breed is als de waslijn (10 m), een waterpunt met slang om de ton te vullen en de afvoerput in de grond.",besch:"Een doos met vermogensregelaar (een draaiknop die de stroom begrenst), aardlek (schakelt uit als er stroom weglekt, bijvoorbeeld door een mens heen; beschermt tegen een schok) en zekering (smelt door bij te veel stroom); de eigen waterkoker van het gezin werkt er veilig op 450 watt.",start:"Een houten kooktafeltje met regelaar (draaiknop voor het vermogen), energiemeter (schermpje dat het stroomverbruik laat zien) en een stekker die uitschakelt bij lekstroom (aardlek: beschermt tegen een schok); de eigen rijstkoker staat erop.",prem:"Zoals de Start, voor twee rijstkokers tegelijk, met een tijdschakelaar (die het apparaat na de ingestelde tijd vanzelf uitzet).",kist:"Een kookplaat op zonnestroom in een kist die de warmte vasthoudt (met isolatie), met een pan van 5 liter. Het zonnepaneel ligt op het dak van de woning.",tap:"Een heetwatervat met kraan op een standaard; de thermoskan van het gezin staat eronder, met de kraan en de kan naar de gebruiker toe; het vat zit in een isolatielaag (een laag die de warmte vasthoudt). Het zonnepaneel ligt op het dak van de woning."};
 function mkGrid(gx,gz){ const p=[]; for(let i=0;i<=gx/100;i++){ const x=-gx/2+i*100; p.push(x,0,-gz/2,x,0,gz/2); } for(let j=0;j<=gz/100;j++){ const z=-gz/2+j*100; p.push(-gx/2,0,z,gx/2,0,z); } const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(p,3)); return new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0xd6cfbd})); }
 let th=-0.9, ph=1.05, R=3200; const tgt=new THREE.Vector3();
 function load(k){ if(G) scene.remove(G); if(LAB) scene.remove(LAB); PARTS=[]; ANIM=null; G=new THREE.Group(); LAB=new THREE.Group(); scene.add(G); scene.add(LAB);
  const rows=MATEN.filter(r=>r.m===k); rows.forEach(r=>{ const o=maak(r); G.add(o); PARTS.push(o); });
  BOX.setFromObject(G); const c=BOX.getCenter(new THREE.Vector3()), s=BOX.getSize(new THREE.Vector3()); /* V75 (30-11-2026): open ingezoomd op de machine zelf; huis, dak, waslijn, kleding, vrouw en (bij de wasmachine) de pers tellen niet mee voor het eerste beeld */ const CTX=/^(Woning|Dak van golfplaat|Gevel|Strook|Kabelclip op het dak|Kabelclip op de muur|Montagerail|Zonnepaneel 410|Aansluitdoos|Zonnekabel van het dak|Paal voor de waslijn|Beton rond de buis|Hoekprofiel|Bout M10|Bout M8 × 80 door het hoekprofiel|Bout M8 × 90 klasse 8.8 door de schoor|Waslijn|Ghanese jurk|Wasknijper|T-shirt|Mouw|Schoor van de waslijnpaal|Beton rond de voet van de schoor|Vrouw|Eigen wasteil)/; const CTXW=/^(Staander van de pers|Beton rond de twee buizen|Afstandsbus tussen|Bout vork|Opvangbak|Emmer met gaatjes|Natte was|Persschijf|Losse ronde kop|Tussenblok|Stamper|Schuine kop|Persarm|Handgreep|Afvoerput|Waterpunt|Kraan|Slang|Voorweekbak|Deksel$|Emmer 10 L|Pluiszeefje)/; const FB=new THREE.Box3(); rows.forEach((r,i)=>{ const nm=String(r.nm||''); if(CTX.test(nm)) return; if(k==='was'&&CTXW.test(nm)) return; FB.expandByObject(PARTS[i]); }); if(!/^(pers|was|kist|tap)$/.test(k)) FB.makeEmpty(); const fc=FB.isEmpty()?c:FB.getCenter(new THREE.Vector3()), fs=FB.isEmpty()?s:FB.getSize(new THREE.Vector3()), big=Math.max(fs.x,fs.y*1.3,fs.z);
- tgt.copy(fc); window.__c0=fc.clone(); R=FB.isEmpty()?big*1.35:big*({pers:1.45,was:1.3,kist:2.3,tap:2.3}[k]||1.35); window.__R0=R; th=(k==='kist'?-0.4:-0.85); ph=1.08; { const vis=grid.visible; scene.remove(grid); const gx=Math.ceil((s.x+300)/200)*200, gz=Math.ceil((s.z+300)/200)*200; grid=mkGrid(gx,gz); grid.visible=vis; scene.add(grid); } grid.position.set(c.x,0,c.z); const lk=big/2600;
- let li=0; const LM=new THREE.LineBasicMaterial({color:0x2a3a8f,depthTest:false}); /* 20-11-2026: elk label met een lijn naar wat het aanwijst */
- rows.forEach((r,i)=>{ if(!r.label) return; const o=PARTS[i]; const b=new THREE.Box3().setFromObject(o); const cc=b.getCenter(new THREE.Vector3()); const k=Math.max(.45,lk);
-  const an=new THREE.Vector3(cc.x,b.max.y,cc.z), lp=new THREE.Vector3(cc.x,b.max.y+(260+(li%3)*170)*k,cc.z); li++;
-  r._lab=label(r.label,lp.x,lp.y,lp.z,k); r._an=an; const g=new THREE.BufferGeometry().setFromPoints([an,new THREE.Vector3(lp.x,lp.y-36*k,lp.z)]); const ln=new THREE.Line(g,LM); ln.renderOrder=8; LAB.add(ln); r._ln=ln;
-  const dot=new THREE.Mesh(new THREE.SphereGeometry(14*k,10,8),new THREE.MeshBasicMaterial({color:0x2a3a8f,depthTest:false})); dot.position.copy(an); dot.renderOrder=8; LAB.add(dot); r._dot=dot; });
+ tgt.copy(fc); window.__c0=fc.clone(); R=FB.isEmpty()?big*1.35:big*({pers:1.45,was:1.3,kist:2.3,tap:2.3}[k]||1.35); window.__R0=R; th=(k==='kist'?-0.4:-0.85); ph=1.08; window.__th0=th; window.__ph0=ph; { const vis=grid.visible; scene.remove(grid); const gx=Math.ceil((s.x+300)/200)*200, gz=Math.ceil((s.z+300)/200)*200; grid=mkGrid(gx,gz); grid.visible=vis; scene.add(grid); } grid.position.set(c.x,0,c.z); const lk=big/2600;
+ let li=0; const LM=new THREE.LineBasicMaterial({color:0x2a3a8f,depthTest:false}); /* 1.00: labels ruim buiten de machine plaatsen zodat ze geen onderdelen afdekken */
+ const topY=(FB.isEmpty()?BOX.max.y:FB.max.y);
+ const outR=Math.max(fs.x,fs.z)*0.62+180*Math.max(.45,lk);
+ rows.forEach((r,i)=>{ if(!r.label) return; const o=PARTS[i]; const b=new THREE.Box3().setFromObject(o); const cc=b.getCenter(new THREE.Vector3()); const lk2=Math.max(.45,lk);
+  const an=new THREE.Vector3(cc.x,b.max.y,cc.z);
+  let dx=cc.x-fc.x, dz=cc.z-fc.z; const dLen=Math.hypot(dx,dz);
+  if(dLen<40){ const ang=(li*2.39996); dx=Math.cos(ang); dz=Math.sin(ang); } else { dx/=dLen; dz/=dLen; }
+  const lp=new THREE.Vector3(fc.x+dx*outR, Math.max(b.max.y+220*lk2, topY+(140+(li%3)*170)*lk2), fc.z+dz*outR); li++;
+  r._lab=label(mmToCmTxt(r.label),lp.x,lp.y,lp.z,lk2); r._an=an; const g=new THREE.BufferGeometry().setFromPoints([an,new THREE.Vector3(lp.x,lp.y-36*lk2,lp.z)]); const ln=new THREE.Line(g,LM); ln.renderOrder=8; LAB.add(ln); r._ln=ln;
+  const dot=new THREE.Mesh(new THREE.SphereGeometry(12*lk2,10,8),new THREE.MeshBasicMaterial({color:0x2a3a8f,depthTest:false})); dot.position.copy(an); dot.renderOrder=8; LAB.add(dot); r._dot=dot; });
  if(k==="pers") persAnim(rows);
  const lb=document.getElementById("maten"); if(lb) LAB.visible=lb.checked;
  const tt=document.getElementById("titel"), tx=document.getElementById("tekst"); if(tt) tt.textContent=(isEN3()&&TITEL_EN[k])?TITEL_EN[k]:TITEL[k]; if(tx) tx.textContent=(isEN3()&&TEKST_EN[k])?TEKST_EN[k]:TEKST[k];
+ const ns=document.getElementById("navsum"); if(ns){ const nmC=(isEN3()&&TITEL_EN[k])?TITEL_EN[k].replace(" in the Compound",""):TITEL[k].replace(" op de binnenplaats",""); ns.textContent=(isEN3()?"Machine: ":"Machine: ")+nmC+(isEN3()?" (tap to switch)":" (tik om te wisselen)"); }
  const pb=document.getElementById("persbar"); if(pb) pb.hidden=!ANIM; if(ANIM&&pb){ document.getElementById("hoekout").textContent=ANIM(parseFloat(document.getElementById("hoek").value)); }
  document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===k)));
- const cb=document.getElementById("controle"); if(cb){ const f=CONTROLE[k]||[]; cb.innerHTML=(isEN3()?'<b>Automatic check:</b> ':'<b>Automatische controle:</b> ')+(f.length?f.length+(isEN3()?' point'+(f.length>1?'s':'')+' to check':' aandachtspunt'+(f.length>1?'en':''))+'<ul>'+f.map(x=>'<li>'+x[1]+'</li>').join("")+'</ul>':(isEN3()?'no overlapping parts, nothing floating, all cables connected.':'geen onderdelen in elkaar, niets zweeft, alle kabels zitten vast.'))+(CONTROLE[k+"_breedte"]?(isEN3()?' Machine width: ':' Breedte van de machine: ')+CONTROLE[k+"_breedte"]+' mm.':''); }
+ const cb=document.getElementById("controle"); if(cb){ const f=CONTROLE[k]||[]; cb.innerHTML=(isEN3()?'<b>Automatic check:</b> ':'<b>Automatische controle:</b> ')+(f.length?f.length+(isEN3()?' point'+(f.length>1?'s':'')+' to check':' aandachtspunt'+(f.length>1?'en':''))+'<ul>'+f.map(x=>'<li>'+x[1]+'</li>').join("")+'</ul>':(isEN3()?'no overlapping parts, nothing floating, all cables connected.':'geen onderdelen in elkaar, niets zweeft, alle kabels zitten vast.'))+(CONTROLE[k+"_breedte"]?(isEN3()?' Machine width: ':' Breedte van de machine: ')+fmtCm(CONTROLE[k+"_breedte"])+'.':''); }
  const inf=document.getElementById("info"); if(inf) inf.innerHTML=isEN3()?"Tap a part for its name and size.":"Tik op een onderdeel voor de naam en de maat.";
  const pl=document.getElementById("partlist");
  if(pl){
@@ -7934,19 +7970,18 @@ function persAnim(rows){ const f=n=>PARTS[rows.findIndex(r=>r.nm.startsWith(n))]
   if(gr){ gr.rotation.z=t-Math.PI/2; gr.position.set(PX+990*Math.cos(t),PY+990*Math.sin(t),0); }
   const ab=PY+(D+(t>=0?-50:50))*Math.tan(t)-50/Math.cos(t); if(tb) tb.position.y=ab-TB/2; const kb=ab-TB; kop.position.y=kb-20; st.position.y=kb-110; const sb=kb-210; sch.position.y=sb+15; const wh=Math.max(5,sb-181);
   was.scale.y=wh/wr.ly; was.position.y=181+wh/2; const hx=PX+1140*Math.cos(t), hy=PY+1140*Math.sin(t); if(lab){ lab.position.set(hx,hy+350,0); if(ar._ln){ ar._ln.geometry.setFromPoints([new THREE.Vector3(hx,hy+50,0),new THREE.Vector3(hx,hy+310,0)]); } if(ar._dot) ar._dot.position.set(hx,hy+50,0); }
-  return (isEN3()?(deg>0?"arm up":"arm down")+" · hands at "+Math.round(hy)+" mm height · laundry "+Math.round(wh)+" mm":(deg>0?"arm omhoog":"arm omlaag")+" · handen op "+Math.round(hy)+" mm hoog · was "+Math.round(wh)+" mm"); }; }
+  return (isEN3()?(deg>0?"arm up":"arm down")+" · hands at "+fmtCm(hy)+" height · laundry "+fmtCm(wh):(deg>0?"arm omhoog":"arm omlaag")+" · handen op "+fmtCm(hy)+" hoog · was "+fmtCm(wh)); }; }
 function place(){ cam.position.set(tgt.x+R*Math.sin(ph)*Math.sin(th),tgt.y+R*Math.cos(ph),tgt.z+R*Math.sin(ph)*Math.cos(th)); cam.lookAt(tgt); }
 function resize(){ const w=view.clientWidth,h=view.clientHeight; ren.setSize(w,h); cam.aspect=w/h; cam.updateProjectionMatrix(); }
 const ORDER=["pers","was","besch","start","prem","kist","tap"];
 if(!SHOT){
- const nav=document.getElementById("nav"); nav.innerHTML=ORDER.map(o=>'<button type="button" data-m="'+o+'">'+TITEL[o].replace(" op het erf","")+'</button>').join(""); nav.onclick=e=>{ const b=e.target.closest("[data-m]"); if(b){ load(b.dataset.m); history.replaceState(null,"","#"+b.dataset.m); } };
+ const nav=document.getElementById("nav"); nav.innerHTML=ORDER.map(o=>'<button type="button" data-m="'+o+'">'+TITEL[o].replace(" op de binnenplaats","")+'</button>').join(""); nav.onclick=e=>{ const b=e.target.closest("[data-m]"); if(b){ load(b.dataset.m); history.replaceState(null,"","#"+b.dataset.m); const nw=document.getElementById("navwrap"); if(nw) nw.open=false; } };
  document.getElementById("hoek").oninput=e=>{ if(ANIM) document.getElementById("hoekout").textContent=ANIM(parseFloat(e.target.value)); };
  document.getElementById("maten").onchange=e=>{ LAB.visible=e.target.checked; };
- document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{ const v=b.dataset.view; if(v==="zij"){th=0;ph=Math.PI/2;} else if(v==="boven"){th=0;ph=0.06;} else if(v==="voor"){th=-Math.PI/2;ph=Math.PI/2;} else {th=-0.85;ph=1.08;} });
  const el=ren.domElement; let P={}, pinch=0, down=null;
  el.addEventListener("pointerdown",e=>{ el.setPointerCapture(e.pointerId); P[e.pointerId]={x:e.clientX,y:e.clientY}; down={x:e.clientX,y:e.clientY}; });
  let SCH=false, mid=null; const sb=document.getElementById("schuif"); sb.onclick=()=>{ SCH=!SCH; sb.setAttribute("aria-pressed",SCH); sb.classList.toggle("on",SCH); };
- document.getElementById("midden").onclick=()=>{ if(window.__c0) tgt.copy(window.__c0); };
+ document.getElementById("midden").onclick=()=>{ if(window.__c0) tgt.copy(window.__c0); if(window.__R0) R=window.__R0; if(window.__th0!==undefined) th=window.__th0; if(window.__ph0!==undefined) ph=window.__ph0; };
  el.addEventListener("contextmenu",e=>e.preventDefault());
  /* verschuiven: knop Verschuiven + 1 vinger, 2 vingers slepen, rechtermuisknop of shift + slepen */
  function pan(dx,dy){ cam.updateMatrixWorld(); const k=R*0.0011, r=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,0), u=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,1); tgt.addScaledVector(r,-dx*k).addScaledVector(u,dy*k); }
@@ -7974,14 +8009,13 @@ if(SHOT){ LAB.visible=Q.get("lab")==="1"; grid.visible=false; const v=Q.get("v")
   if(!isEN) return;
   document.documentElement.lang = 'en';
   document.title = 'Our machines in 3D';
-  var h1 = document.querySelector('header h1'); if(h1) h1.textContent = 'Our machines in 3D';
-  var hp = document.querySelector('header p'); if(hp) hp.textContent = 'Choose a machine. Turn with one finger, pinch to zoom, move with two fingers (or with the Move button), tap a part for its name and size.';
-  var viewMap = {'3d':'3D','zij':'Side view','voor':'Front view','boven':'Top view'};
-  document.querySelectorAll('[data-view]').forEach(function(b){ if(viewMap[b.dataset.view]) b.textContent = viewMap[b.dataset.view]; });
+  var h1 = document.getElementById('d3h1'); if(h1) h1.textContent = 'Our machines in 3D';
+  var hp = document.getElementById('d3sub'); if(hp) hp.textContent = 'Turn with one finger, pinch to zoom, move with two fingers (or with the Move button), and tap a part for its name and size.';
   var sch = document.getElementById('schuif'); if(sch) sch.textContent = 'Move';
-  var mid = document.getElementById('midden'); if(mid) mid.textContent = 'Back to center';
-  var mat = document.getElementById('maten'); if(mat && mat.parentNode && mat.parentNode.lastChild) mat.parentNode.lastChild.textContent = ' Show names';
-  var sum = document.querySelector('#partlistwrap summary'); if(sum) sum.textContent = 'Parts list (tap a part to zoom in)';
+  var mid = document.getElementById('midden'); if(mid) mid.textContent = 'Back to start view';
+  var matl = document.getElementById('matenlbl'); if(matl) matl.textContent = 'Show names';
+  var pal = document.getElementById('persarmlbl'); if(pal) pal.textContent = 'Press arm';
+  var sum = document.getElementById('partlistsum'); if(sum) sum.textContent = 'Parts list (tap a part to zoom in)';
   var za = document.getElementById('zoomall'); if(za) za.textContent = 'Show whole machine';
   var inf = document.getElementById('info'); if(inf) inf.textContent = 'Tap a part for its name and size.';
   var navMap = {pers:'Wet laundry press',was:'Solar washing machine',besch:'All-Protector',start:'All-Cooker Start',prem:'All-Cooker Premium',kist:'Sun-Cooker',tap:'SunTap'};

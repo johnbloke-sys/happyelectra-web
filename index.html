@@ -158,7 +158,7 @@ header h1{margin:28px 0 20px;font-size:24.1px!important;line-height:1.2;overflow
 header .seg button{font-size:11px!important;line-height:1.2}
 header .seg.lang button{padding-left:2px!important;padding-right:2px!important;letter-spacing:0}
 header .seg{min-height:60px}
-header h1{font-size:29px!important;text-align:left;display:block}header h1,header h1 span{white-space:normal!important;overflow-wrap:anywhere;max-width:100%}
+header h1{font-size:clamp(21px,5.4vw,30px)!important;text-align:center!important;display:block;line-height:1.18!important;text-wrap:balance}header h1,header h1 span{white-space:normal!important;overflow-wrap:anywhere;max-width:100%}
 #tourbtn:not([hidden]){display:block;margin:6px auto 22px;width:auto;max-width:100%;text-align:center}
 /* 27-11-2026: Snelle materiaal-prijzenlijst, Klaar-als regel, Oefencheck & vakwoord-uitleg */
 .dcdonebanner{margin:0 0 10px;padding:8px 12px;border-left:4px solid #2a3a8f;background:#eef2ff;border-radius:6px;font-size:13.5px;line-height:1.4;color:#1d2433}
@@ -1012,7 +1012,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
   if(on && !['knobswrap','johnview','ghtipwrap','entwrap','interviewwrap','iv73wrap'].some(function(id){ var x=document.getElementById(id); return x&&!x.hidden&&getComputedStyle(x).display!=='none'; })) on=false;
   if(B.classList.contains('kfocus')!==on){ B.classList.toggle('kfocus',on); if(on){ try{ window.scrollTo(0,0); }catch(e){} } } /* 0.85: begin bovenaan (Alle details en Doneren sprongen naar het midden) */
   var t=document.getElementById('kfocustxt'), k=document.getElementById('kfocusback');
-  if(t){ var a=nl()?'Focus-stand (rustig scherm)':'Focus mode (calm screen)'; if(t.textContent!==a) t.textContent=a; }
+  if(t){ if(t.textContent!=='') t.textContent=''; }
   if(k){ var c=nl()?'◀ Terug naar startscherm':'◀ Back to home screen'; if(k.textContent!==c) k.textContent=c; }
  }
  document.addEventListener('click',function(e){
@@ -1057,7 +1057,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
    var t=L[k][nl()?0:1]; if(b.textContent!==t)b.textContent=t;
    var on=open===k; b.setAttribute('aria-expanded',String(on)); if(pn.hidden===on)pn.hidden=!on;
    if(!on)return;
-   var x=''; if(k==='spel'){ var _sc=(document.querySelector('#cityseg button[aria-pressed="true"]')&&document.querySelector('#cityseg button[aria-pressed="true"]').dataset.c)||window.__workCity||'kumasi'; var _cp=((window.__DCSTAD&&window.__DCSTAD[_sc])||{pay:'MoMo'}).pay; x+='<p><b>'+(nl()?'Er is niets toegezegd. Alles op deze pagina is een voorbeeld of een vraag aan jou.':'Nothing has been promised. Everything on this page is an example or a question to you.')+'</b></p><section class="rbox" style="background:#fff8e1;border:1.5px solid #f0d68a"><h3>'+window.__dcRulesKop(nl())+'</h3><ol style="margin:6px 0 0 18px;padding:0">'+window.__dcRulesLi(nl(),_cp)+'</ol></section>'; }
+   var x=''; if(k==='spel'){ var _sc=(document.querySelector('#cityseg button[aria-pressed="true"]')&&document.querySelector('#cityseg button[aria-pressed="true"]').dataset.c)||window.__workCity||'kumasi'; var _cp=((window.__DCSTAD&&window.__DCSTAD[_sc])||{pay:'MoMo'}).pay; x+='<section class="rbox rb2" style="margin-top:6px"><p><b>'+(nl()?'We zijn nog volop aan het onderzoeken en voorbereiden. Alles op deze pagina is bedoeld om met jou mee te denken — er is niets toegezegd.':'We are still busy researching and preparing. Everything on this page is meant to think along with you — nothing has been promised.')+'</b></p></section><section class="rbox"><h3>'+window.__dcRulesKop(nl())+'</h3><ol style="margin:6px 0 0 18px;padding:0">'+window.__dcRulesLi(nl(),_cp)+'</ol></section>'; }
    if(k==='part') x+=partnerHTML(nl());
    if(k!=='werk'&&k!=='part'){ try{ x+=window.rulesPart?window.rulesPart(SEG[k]):''; }catch(e){} }
    if(k==='werk') x+='<div class="wshort" id="wshort"></div>';
@@ -1106,14 +1106,14 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
   function wL(v){ return isEur ? ('€ '+(Math.round((v/C.ex)*100)/100).toLocaleString(N?'nl-NL':'en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})) : (C.sym+' '+Number(v).toLocaleString(N?'nl-NL':'en-GB')); }
   var isKum=(wCity==='kumasi');
   function wB(v){ return isKum ? wGhs(v) : (N?'bedrag volgt na de marktmetingen in '+cKort:'amount follows after the market checks in '+cKort); }
-  html+='<div class="rbox" style="margin-top:6px;background:#f0fdfa;border:1.5px solid #5eead4">';
+  html+='<section class="rbox" style="margin-top:6px">';
   html+='<h3 style="margin-top:0;color:#0f766e">'+cNaam+(N?': wat je per taak verdient':': what you earn per task')+'</h3>';
   html+='<table class="pricetab fit" style="margin:6px 0 10px"><tr><td><b>'+(N?'Data Collector: 12 losse taken':'Data Collector: 12 separate tasks')+'</b></td><td><b>'+(N?'samen tot ':'together up to ')+wL(C.tot)+'</b>'+(N?', plus een vergoeding per erf-tip':', plus a fee per compound tip')+'</td></tr><tr><td><b>'+(N?'Bijvoorbeeld: 5 Gesprekken met jonge wasvrouwen':'For example: 5 Conversations with young washerwomen')+'</b></td><td><b>'+wL(C.fee['DC-T1a'])+(N?', telefoondata inbegrepen':', phone data included')+'</b></td></tr><tr><td><b>'+(N?'Meebouwen aan de zonne-wasmachine: frame, ton, pers en elektra':'Building the solar washing machine: frame, drum, press and wiring')+'</b></td><td><b>'+(N?'per goedgekeurde taak':'per approved task')+'</b></td></tr></table>';
   html+='<p style="margin:6px 0">'+(N?"Elke klus in dit project is een losse taak: prijzen opvragen, teksten nakijken, zagen, bouwen of keuren. Elke taak heeft een vaste vergoeding via "+C.pay+" en een paar korte afspraken.<br><br>Je hebt <b>geen contract</b> nodig: je <b>kiest een open taak</b>, maakt hem af en krijgt betaald.":"Every job in this project is a separate task: asking prices, checking texts, cutting, building or inspecting. Each task has a fixed fee via "+C.pay+" and a few short agreements.<br><br>You do <b>not need a contract</b>: you <b>pick an open task</b>, finish it and get paid.")+'</p>';
   html+='<div class="tstatbar"><span><b>'+(N?'Op deze telefoon:':'On this phone:')+'</b> '+totalDone+(N?' taken gedaan, ':' tasks done, ')+Math.max(0,totalAvail-totalDone)+(N?' klaar om te beginnen.':' ready to start.')+'</span><span>'+(N?'In het hele project zijn er meer dan 100 taken.':'The whole project has more than 100 tasks.')+'</span></div>';
-  html+='</div>';
+  html+='</section>';
 
-  html+='<h4 style="margin:12px 0 6px">'+(N?'Wie kan wat verdienen met de eerste zonne-wasmachine?':'Who can earn what with the first solar washing machine?')+'</h4>';
+  html+='<section class="rbox rb1"><h3 style="margin-top:0">'+(N?'Wie kan wat verdienen met de eerste zonne-wasmachine?':'Who can earn what with the first solar washing machine?')+'</h3>';
   html+='<div class="tsumgrid">';
   var sums=N?[
    ['Data Collectors in '+cKort,'12 Taken, samen tot '+wL(C.tot)+', plus een vergoeding per erf-tip','Je praat met vrouwen in je buurt en vraagt prijzen in winkels en op de markt.'],
@@ -1133,11 +1133,11 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
   sums.forEach(function(s){
    html+='<div class="tsumcard"><b>'+s[0]+'</b><div class="tsumval">'+s[1]+'</div><small>'+s[2]+'</small></div>';
   });
-  html+='</div>';
+  html+='</div></section>';
 
-  html+='<h4 style="margin:12px 0 6px">'+(N?'Begin meteen met een open taak':'Start right away with an open task')+'</h4>';
+  html+='<section class="rbox rb2"><h3 style="margin-top:0">'+(N?'Begin meteen met een open taak':'Start right away with an open task')+'</h3>';
   html+='<details class="tfoot" style="margin:0 0 10px;padding:8px 10px;border-radius:8px;background:#fff8e1;border:1px solid #f0d68a"><summary><span><b>'+window.__dcRulesKop(N)+'</b> '+(N?'(tik om te lezen)':'(tap to read)')+'</span></summary><ol style="margin:6px 0 0 18px;padding:0">'+window.__dcRulesLi(N,C.pay)+'</ol></details>';
-  html+='<div class="tboard" id="wticketboard"></div>';
+  html+='<div class="tboard" id="wticketboard"></div></section>';
   w.innerHTML=html;
   w.querySelectorAll('[data-wcity]').forEach(function(b){ b.onclick=function(){ window.__workCity=b.dataset.wcity; shortcuts(); }; });
 
@@ -1287,7 +1287,7 @@ const PRESET = {
   hh_mix:{hkGroot:0,hkKlein:4,hkZakje:0,gasMaat:3,gasKeer:1,gasBedrag:62,hkRest:20,gasRest:50}};
 const seenN=new Set(); const BASE0 = Object.assign({}, BASE); /* vaste testwaarden voor de Rekencontrole: gedeelde instellingen uit de database mogen die niet veranderen */
 let S = Object.assign({}, BASE);
-let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ /* 0.95 */ /* 0.96 */ /* 0.97 */ modelStamp="02-12-2026 14:00 (version 0.99)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
+let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ /* 0.95 */ /* 0.96 */ /* 0.97 */ modelStamp="02-12-2026 15:00 (version 1.00)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
 window.__cur=function(){return curPref};
 
 /* ---------- Rollen ---------- */
@@ -5373,7 +5373,7 @@ function render(){
  wrap.hidden=false; document.body.classList.add('washon'); wrap.innerHTML='';
  syncFocus();
  var fbar=el('div','focusbar');
- var fbT=el('span',''); if(st.fromDC){ var nmT=DC_NAAM[st.fromDC]; fbT.innerHTML=(nmT?(NL()?nmT[0]:nmT[1]):(NL()?'Taak':'Task'))+' <small class="tcode">· '+st.fromDC+'</small>'; } else fbT.textContent=NL()?'Focus-stand (rustig scherm)':'Focus mode (calm screen)'; fbar.appendChild(fbT);
+ var fbT=el('span',''); if(st.fromDC){ var nmT=DC_NAAM[st.fromDC]; fbT.innerHTML=(nmT?(NL()?nmT[0]:nmT[1]):(NL()?'Taak':'Task'))+' <small class="tcode">· '+st.fromDC+'</small>'; } else fbT.textContent=''; fbar.appendChild(fbT);
  if(st.fromDC){
   var bBackDC=el('button','btn primary',NL()?'◀ Terug naar mijn Taaktickets':'◀ Back to my Task Tickets');
   bBackDC.type='button';
@@ -5849,7 +5849,7 @@ window.__johnJump=function(mode){
       /* 0.84: nog geen stad gekozen: eerst een rustig scherm 'Kies jouw stad' (zelfde stap als bij 'Ik woon in Afrika') */
       var nl=isNL(), ov=document.getElementById('earncity'); if(ov) ov.remove();
       ov=document.createElement('div'); ov.id='earncity';
-      ov.innerHTML='<div class="focusbar"><span>'+(nl?'Focus-stand (rustig scherm)':'Focus mode (calm screen)')+'</span><button type="button" class="btn" id="earncityback">'+(nl?'◀ Terug naar startscherm':'◀ Back to home screen')+'</button></div>'
+      ov.innerHTML='<div class="focusbar"><span></span><button type="button" class="btn" id="earncityback">'+(nl?'◀ Terug naar startscherm':'◀ Back to home screen')+'</button></div>'
         +'<div class="ecbox"><h3>'+(nl?'Geld verdienen per taak':'Earn money per task')+'</h3><p>'+(nl?'In welke stad woon je?':'Which city do you live in?')+'</p>'
         +'<div class="ecopts">'
         +[['kumasi','Kumasi (Ghana)'],['kitale','Kitale (Kenya)'],['conakry','Conakry (Guinea)']].map(function(c){ return '<button type="button" class="btn" data-earncity="'+c[0]+'">'+c[1]+'</button>'; }).join('')+'</div></div>'; /* 0.91 (verzoek John): zelfde lichte, bekaderde stijl als de andere schermen */
@@ -5935,9 +5935,9 @@ window.__johnJump=function(mode){
     if(!OPEN7){ box.dataset.k=""; return; }
     /* 0.99: niet opnieuw tekenen bij elke tik, anders verdwijnt een selectie */
     if(box.dataset.k===(nl?"nl":"en")&&box.innerHTML) return; box.dataset.k=(nl?"nl":"en");
-    var h='<div class="s7col"><div class="focusbar s7focus"><span>'+(nl?"Focus-stand (rustig scherm)":"Focus mode (calm screen)")+'</span><button type="button" class="btn" id="s7close1">'+(nl?"◀ Terug naar startscherm":"◀ Back to home screen")+'</button></div><h3>'+(nl?"Ons verhaal in 7 minuten":"Our story in 7 minutes")+'</h3>';
-    (nl?SECS:SECS_EN).forEach(function(s){
-      h+='<div class="s7sec"><h4>'+s.title+'</h4>'+s.paras.map(function(p){ return '<p>'+p+'</p>'; }).join('')+'</div>';
+    var h='<div class="s7col"><div class="focusbar s7focus"><span></span><button type="button" class="btn" id="s7close1">'+(nl?"◀ Terug naar startscherm":"◀ Back to home screen")+'</button></div><h3>'+(nl?"Ons verhaal in 7 minuten":"Our story in 7 minutes")+'</h3>';
+    (nl?SECS:SECS_EN).forEach(function(s,idx){
+      h+='<section class="s7sec rbox'+(idx%4?' rb'+(idx%4):'')+'"><h3>'+s.title+'</h3>'+s.paras.map(function(p){ return '<p>'+p+'</p>'; }).join('')+'</section>';
     });
     h+='<div style="margin-top:18px"><button type="button" class="btn" id="s7close2">'+(nl?"◀ Terug naar startscherm":"◀ Back to home screen")+'</button></div></div>';
     box.innerHTML=h;
@@ -6020,7 +6020,7 @@ function bars(rows,unit){ const mx=Math.max(...rows.map(r=>Math.abs(r[1])))||1;
 function meer(items){ return '<details class="admeer"><summary>Meer</summary><div class="admeerb">'+items.map(it=>'<div class="adrow"><b>'+it[0]+'</b>'+(it[2]?' <span class="adamt">'+it[2]+'</span>':'')+'<br>'+it[1]+(it[3]?'<br><small>Zekerheid: '+it[3]+'</small>':'')+'</div>').join("")+'</div></details>'; }
 function knob(id,lab,min,max,step,val,fmt){ return '<label class="adkn"><span>'+lab+': <b id="adv-'+id+'">'+fmt(val)+'</b></span><input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'" data-ad="'+id+'" aria-label="'+lab+'"></label>'; }
 function hand(waarom,wat){ return '<p class="adhand"><b>Waarom dit hoofdstuk?</b> '+waarom+'<br><b>Wat jij hier kunt doen:</b> '+wat+'</p>'; }
-function blok(nr,titel,kern,body){ return '<details class="grp adblok" data-nr="'+nr+'"><summary><span>Hoofdstuk '+nr+'. '+titel+'<br><small class="adkern">'+kern+'</small></span></summary><div class="grp-body">'+body+'</div></details>'; }
+function blok(nr,titel,kern,body){ return '<details class="grp adblok rbox'+((nr-1)%4?' rb'+((nr-1)%4):'')+'" data-nr="'+nr+'"><summary><span>Hoofdstuk '+nr+'. '+titel+'<br><small class="adkern">'+kern+'</small></span></summary><div class="grp-body">'+body+'</div></details>'; }
 function fig(k,alt){ return '<figure class="adfig"><a href="3d.html#'+k+'" target="_blank" rel="noopener"><img src="img/'+k+'.webp" alt="'+alt+'" loading="lazy" decoding="async"></a><figcaption>'+alt+'. Tik op de afbeelding om hem in 3D te draaien.</figcaption></figure>'; }
 function ul(a){ return '<ul class="bl">'+a.map(x=>'<li>'+x+'</li>').join("")+'</ul>'; }
 function wasWordt(a,b,fmt,hogerBeter=true){ if(Math.abs(a-b)<0.005) return '<span class="adww">'+fmt(b)+'</span>'; const beter=hogerBeter?b>a:b<a; return '<span class="adww '+(beter?"adgood":"adbad")+'">was '+fmt(a)+' → wordt '+fmt(b)+' ('+(beter?"beter":"slechter")+')</span>'; }
@@ -6222,7 +6222,7 @@ const DIAS=nl=>[ /* 0.99: onze stijl: korte blokken, vet voor kernwoorden, lijst
   p:nl?["We beginnen met <b>Data Collectors</b> uit de buurt.","Elke volgende machine komt pas als de vorige zich <b>in de praktijk bewezen</b> heeft, één tegelijk.","<b>Kies hieronder wie jij bent</b>, dan vertellen we wat dit voor jou betekent."]
       :["We start with <b>Data Collectors</b> from the neighbourhood.","Each next machine only comes once the previous one has <b>proven itself in practice</b>, one at a time.","<b>Choose below who you are</b>, and we tell you what this means for you."]}];
 function css(){ if(document.getElementById("tourcss")) return; const st=document.createElement("style"); st.id="tourcss";
- st.textContent='body.touron .cityrow,body.touron #rolegroups,body.touron #skbtn,body.touron #citynote,body.touron #intro{display:none!important}#tour{margin:10px auto 14px;max-width:720px;width:100%;padding:14px;border:3px solid var(--indigo,#2a3a8f);border-radius:12px;background:var(--indigo-soft,#eef0fb);display:flex;flex-direction:column;min-height:480px;box-sizing:border-box}#tour .tvis{height:215px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:8px}#tour .tvis svg{max-height:205px;max-width:100%;height:auto}#tour h3{margin:4px 0 8px;font-size:1.15rem}#tour .tic{font-size:2.6rem;line-height:1;color:var(--sun)}#tour p{margin:6px 0;font-size:15.5px;line-height:1.5}#tour .tnav{display:flex;gap:8px;flex-wrap:nowrap;align-items:center;margin-top:auto;padding-top:14px}#tour .tnav button{min-height:44px}#tour .tdots{display:flex;gap:6px;margin-left:auto}#tour .tdots i{width:10px;height:10px;border-radius:50%;background:#c5c9dd;display:inline-block}#tour .tdots i.on{background:var(--indigo,#2a3a8f)}#tour .tskip{background:none;border:0;text-decoration:underline;cursor:pointer;font:inherit;padding:0 4px}#tourbtn{display:block;margin:6px 0 10px}#tour .timg{display:block;text-align:center;text-decoration:none;color:inherit}#tour .timg img{max-width:100%;max-height:230px;height:auto}#tour .timg span{display:block;font-size:13px;text-decoration:underline}'+
+ st.textContent='body.touron .cityrow,body.touron #rolegroups,body.touron #skbtn,body.touron #citynote,body.touron #intro{display:none!important}#tour{margin:10px auto 14px;max-width:720px;width:100%;padding:14px;border:3px solid var(--indigo,#2a3a8f);border-radius:12px;background:var(--indigo-soft,#eef0fb);display:flex;flex-direction:column;min-height:480px;box-sizing:border-box}#tour .tvis{height:215px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:8px}#tour .tvis svg{max-height:205px;max-width:100%;height:auto}#tour h3{margin:4px 0 8px;font-size:1.15rem}#tour .tic{font-size:2.6rem;line-height:1;color:var(--sun)}#tour p{margin:6px 0;font-size:15.5px;line-height:1.5}#tour .tnav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:14px}#tour .tnav button{min-height:44px}#tour .tdots{display:flex;gap:8px;flex-basis:100%;justify-content:center;margin:4px 0 0}#tour .tdots i{width:10px;height:10px;border-radius:50%;background:#c5c9dd;display:inline-block}#tour .tdots i.on{background:var(--indigo,#2a3a8f)}#tour .tskip{background:none;border:0;text-decoration:underline;cursor:pointer;font:inherit;padding:0 4px}#tourbtn{display:block;margin:6px 0 10px}#tour .timg{display:block;text-align:center;text-decoration:none;color:inherit}#tour .timg img{max-width:100%;max-height:230px;height:auto}#tour .timg span{display:block;font-size:13px;text-decoration:underline}'+
  '#roledia{margin:10px 0 14px;padding:14px;border:3px solid var(--indigo,#2a3a8f);border-radius:12px;background:var(--indigo-soft,#eef0fb)}#roledia h3{margin:2px 0 8px}#roledia p{margin:6px 0;font-size:15.5px;line-height:1.5}#roledia button,#roledia .btn{min-height:44px;margin-top:8px}#roledia .skopts{display:flex;flex-direction:column;gap:6px}#roledia .skopts .btn[aria-pressed=true]{background:var(--indigo,#2a3a8f);color:#fff}#roledia .skown input{font:inherit;padding:6px;min-height:40px;flex:1}#roledia .skown{display:flex;gap:6px;align-items:center}body.rdon #knobswrap,body.rdon #washwrap,body.rdon #askwrap,body.rdon #meanswrap,body.rdon #storywrap,body.rdon #nextwrap{display:none!important}';
  document.head.appendChild(st); }
 function host(){ const cr=document.querySelector(".cityrow"); return cr&&cr.parentNode?cr:null; }
@@ -6240,7 +6240,7 @@ function draw(){ css(); const cr=host(); if(!cr) return; const nl=isNL();
  document.body.classList.toggle("touron",ON); t.hidden=!ON; b.hidden=ON;
  b.textContent=nl?"▶ Ons verhaal in 1 minuut":"▶ Our story in 1 minute";
  if(!ON) return; const D=DIAS(nl), d=D[I], last=I===D.length-1;
- t.innerHTML='<div class="focusbar"><span>'+(nl?"Focus-stand (rustig scherm)":"Focus mode (calm screen)")+'</span><button type="button" class="btn" data-tv="skip">'+(nl?"◀ Terug naar startscherm":"◀ Back to home screen")+'</button></div><div class="tvis">'+(d.img?'<a class="timg" href="3d.html#'+d.img+'" target="_blank" rel="noopener"><img src="img/'+d.img+'.webp" alt="'+d.t.replace(/^\d+\. /,"")+'" loading="lazy" decoding="async" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'block\'">'+(DIA_SVG[d.img]?'<div class="diasvg" style="display:none">'+DIA_SVG[d.img]+'</div>':'')+'<span class="hicb hicb-3d">'+(nl?"Tik om hem in 3D te draaien":"Tap to turn it in 3D")+'</span></a>':(d.svg==="acteurs"?ACTEURS_SVG[nl?"nl":"en"]:(d.svg==="geld"?GELD_SVG[nl?"nl":"en"]:(d.svg==="stap"?STAP_SVG[nl?"nl":"en"]:'<div class="tic" aria-hidden="true">'+d.ic+'</div>'))))+'</div><h3>'+d.t+'</h3>'+d.p.map(x=>/^<ul/.test(x)?x:'<p>'+x+'</p>').join("")+
+ t.innerHTML='<div class="focusbar"><span></span><button type="button" class="btn" data-tv="skip">'+(nl?"◀ Terug naar startscherm":"◀ Back to home screen")+'</button></div><div class="tvis">'+(d.img?'<a class="timg" href="3d.html#'+d.img+'" target="_blank" rel="noopener"><img src="img/'+d.img+'.webp" alt="'+d.t.replace(/^\d+\. /,"")+'" loading="lazy" decoding="async" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'block\'">'+(DIA_SVG[d.img]?'<div class="diasvg" style="display:none">'+DIA_SVG[d.img]+'</div>':'')+'<span class="hicb hicb-3d">'+(nl?"Tik om hem in 3D te draaien":"Tap to turn it in 3D")+'</span></a>':(d.svg==="acteurs"?ACTEURS_SVG[nl?"nl":"en"]:(d.svg==="geld"?GELD_SVG[nl?"nl":"en"]:(d.svg==="stap"?STAP_SVG[nl?"nl":"en"]:'<div class="tic" aria-hidden="true">'+d.ic+'</div>'))))+'</div><h3>'+d.t+'</h3>'+d.p.map(x=>/^<ul/.test(x)?x:'<p>'+x+'</p>').join("")+
   '<div class="tnav"><button type="button" class="btn" data-tv="-1" style="min-width:84px'+(I>0?'':';visibility:hidden;pointer-events:none')+'">'+(nl?"Vorige":"Back")+'</button><button type="button" class="btn primary" data-tv="1" style="min-width:110px">'+(last?(nl?"Kies wie jij bent":"Choose who you are"):(nl?"Volgende":"Next"))+'</button><button type="button" class="tskip" data-tv="skip" style="'+(last?'visibility:hidden;pointer-events:none':'')+'">'+(nl?"Overslaan":"Skip")+'</button><span class="tdots" aria-label="'+(I+1)+' / '+D.length+'">'+D.map((_,k)=>'<i class="'+(k===I?"on":"")+'"></i>').join("")+'</span></div>';
 }
 document.addEventListener("click",e=>{ const x=e.target.closest&&e.target.closest("#tour [data-tv]"); if(!x) return; const v=x.dataset.tv, n=DIAS(isNL()).length;
@@ -6284,7 +6284,7 @@ function roleDia(){ css(); if(window.__skipRoleDia){ const d0=document.getElemen
  const nl=isNL(), _cb=document.querySelector('#cityseg button[aria-pressed="true"]'), _C=(window.__DCSTAD&&window.__DCSTAD[(_cb&&_cb.dataset.c)||'kumasi'])||{sym:'GH₵',pay:'MoMo'}, x=RD[r][nl?"nl":"en"].map(function(t){return String(t).replace(/GH₵/g,_C.sym).replace(/MoMo/g,_C.pay)}), L=nl?["Wat betekent dit voor jou?","Wie?","Wat?","Waarom?","Wanneer?","Verder naar de vragen"]:["What does this mean for you?","Who?","What?","Why?","When?","On to the questions"];
  d.hidden=false; document.body.classList.add("rdon"); CUR=r;
  const key=r+"|"+nl+"|"+_C.sym+"|"+(r==="sketchup"&&["Ik begin net","Ik heb al een paar tekeningen gemaakt","Ik teken regelmatig","Ik teken voor mijn werk","I am just starting","I have made a few drawings","I draw regularly","I draw for my work"].includes(SKA)?SKA:"");
- if(d.dataset.k!==key){ d.dataset.k=key; d.innerHTML=('<div class="focusbar"><span>'+(nl?'Focus-stand (rustig scherm)':'Focus mode (calm screen)')+'</span><button type="button" class="btn" id="rdback">'+(nl?'◀ Terug naar startscherm':'◀ Back to home screen')+'</button></div>')+'<h3>'+L[0]+'</h3><p><b>'+x[0]+'</b></p>'+rdMd(x[1])+(r==="sketchup"?skForm(nl):'<button type="button" class="btn primary" id="rdgo">'+L[5]+'</button>'); }
+ if(d.dataset.k!==key){ d.dataset.k=key; d.innerHTML=('<div class="focusbar"><span></span><button type="button" class="btn" id="rdback">'+(nl?'◀ Terug naar startscherm':'◀ Back to home screen')+'</button></div>')+'<h3>'+L[0]+'</h3><p><b>'+x[0]+'</b></p>'+rdMd(x[1])+(r==="sketchup"?skForm(nl):'<button type="button" class="btn primary" id="rdgo">'+L[5]+'</button>'); }
 }
 document.addEventListener("click",e=>{ if(e.target.closest&&e.target.closest("#rdback")){ const r0=CUR; try{ if(window.__wash&&window.__wash.state().role) window.__wash.close(); }catch(_){} const b0=r0==="sketchup"?document.getElementById("skbtn"):document.querySelector('#rolegroups [data-r="'+r0+'"][aria-pressed="true"], #johnslot [data-r="'+r0+'"][aria-pressed="true"]'); if(b0&&(r0!=="sketchup"||b0.getAttribute("aria-pressed")==="true")) b0.click(); LASTR=""; const d0=document.getElementById("roledia"); if(d0) d0.hidden=true; document.body.classList.remove("rdon"); window.scrollTo({top:0,behavior:"smooth"}); return; }
  const sa=e.target.closest&&e.target.closest("[data-ska]"); if(sa){ SKA=sa.dataset.ska; roleDia(); return; } if(e.target.closest&&e.target.closest("#skclose")){ const b=document.getElementById("skbtn"); if(b) b.setAttribute("aria-pressed","false"); LASTR=""; roleDia(); return; }
