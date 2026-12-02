@@ -25,13 +25,13 @@ label{display:flex;gap:6px;align-items:center}input[type=range]{width:180px}
 </style></head><body>
 <div id="d3homebar" hidden style="padding:8px 14px;background:#eef2ff;border-bottom:1px solid #9aa7b8"><a id="d3homelink" href="index.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid #1e293b;border-radius:12px;background:#fff;color:#1e293b;font-weight:700;text-decoration:none">◀ Terug naar startscherm</a></div>
 <script>(function(){try{if(window.self===window.top){var b=document.getElementById('d3homebar'),a=document.getElementById('d3homelink');if(b){b.hidden=false;var p=new URLSearchParams(location.search);if(p.get('lang')==='en'&&a)a.textContent='◀ Back to home screen';}}}catch(_){}})();</script>
-<header><h1 id="d3h1">Onze machines in 3D</h1><p id="d3sub">Draai met één vinger, knijp om in te zoomen, verschuif met twee vingers (of met de knop Verschuiven) en tik op een onderdeel voor de naam en de maat.</p></header>
+<header style="padding:8px 14px 2px"><h1 id="d3h1">Onze machines in 3D</h1><p id="d3sub" style="font-size:13.5px;margin:2px 0 4px">Draai met één vinger, knijp om in te zoomen, verschuif met twee vingers (of met de knop Verschuiven) en tik op een onderdeel voor de naam en de maat.</p></header>
 <details id="navwrap"><summary id="navsum">Kies een machine</summary><div id="nav" role="group" aria-label="Kies een machine"></div></details>
-<div id="info">Tik op een onderdeel voor de naam en de maat.</div>
-<details id="partlistwrap"><summary id="partlistsum">Onderdelenlijst (tik op een onderdeel om in te zoomen)</summary><div style="margin-top:6px"><button type="button" id="zoomall" style="min-height:38px;font-size:13.5px">Hele machine tonen</button></div><div id="partlist"></div></details>
+<div id="view" aria-label="Draaibare 3D-tekening"></div>
+<div id="info" style="margin-top:8px">Tik op een onderdeel voor de naam en de maat.</div>
 <div class="bar"><button type="button" id="midden">Terug naar startstand</button><button type="button" id="schuif" aria-pressed="false">Verschuiven</button><label><input type="checkbox" id="maten"> <span id="matenlbl">Namen tonen</span></label></div>
 <div class="bar" id="persbar"><label><span id="persarmlbl">Persarm</span> <input type="range" id="hoek" min="-6" max="24" step="0.5" value="21" aria-label="Hoek van de persarm"></label><span id="hoekout"></span></div>
-<div id="view" aria-label="Draaibare 3D-tekening"></div>
+<details id="partlistwrap"><summary id="partlistsum">Onderdelenlijst (tik op een onderdeel om in te zoomen)</summary><div style="margin-top:6px"><button type="button" id="zoomall" style="min-height:38px;font-size:13.5px">Hele machine tonen</button></div><div id="partlist"></div></details>
 <h2 id="titel" hidden></h2><p id="tekst" hidden></p>
 <div id="controle" hidden></div>
 <p class="sm" hidden>Alle maten komen uit één maatlijst (stand 21-11-2026). De pers en de wasmachine volgen de zaaglijsten; bij de kookapparaten zijn veel maten nog een aanname. Eenvoudige tekeningen om het idee te zien, geen bouwtekeningen.</p>
@@ -7995,7 +7995,7 @@ if(!SHOT){
  el.addEventListener("wheel",e=>{ e.preventDefault(); R=Math.min(40000,Math.max(400,R*(1+Math.sign(e.deltaY)*0.1))); },{passive:false});
  window.addEventListener("resize",resize);
 }
-resize(); const start=SHOT||(ORDER.includes(location.hash.slice(1))?location.hash.slice(1):"pers"); load(start);
+resize(); const _h=(window.__H||location.hash.slice(1)); const start=SHOT||(ORDER.includes(_h)?_h:"pers"); load(start);
 if(SHOT){ LAB.visible=Q.get("lab")==="1"; grid.visible=false; const v=Q.get("v"); if(v==="zij"){th=0;ph=Math.PI/2;} else if(v==="boven"){th=0;ph=0.06;} else if(v==="voor"){th=-Math.PI/2;ph=Math.PI/2;} }
 (function loop(){ place(); ren.render(scene,cam); if(!SHOT) requestAnimationFrame(loop); else window.__done=true; })();
 })();
