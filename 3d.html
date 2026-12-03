@@ -31,7 +31,7 @@ label{display:flex;gap:6px;align-items:center}input[type=range]{width:180px}
 }
 </style></head><body>
 <div id="d3homebar" hidden style="padding:8px 14px;background:#eef2ff;border-bottom:1px solid #9aa7b8"><a id="d3homelink" href="index.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid #1e293b;border-radius:12px;background:#fff;color:#1e293b;font-weight:700;text-decoration:none">◀ Terug naar startscherm</a></div>
-<script>(function(){try{if(window.self===window.top){var b=document.getElementById('d3homebar'),a=document.getElementById('d3homelink');if(b){b.hidden=false;var p=new URLSearchParams(location.search);if(p.get('lang')==='en'&&a)a.textContent='◀ Back to home screen';}}}catch(_){}})();</script>
+<script>(function(){try{if(window.self===window.top){var b=document.getElementById('d3homebar'),a=document.getElementById('d3homelink');if(b){b.hidden=false;var p=new URLSearchParams(location.search);var lg=p.get('lang');if(a){if(lg==='en')a.textContent='◀ Back to home screen';else if(lg==='fr')a.textContent='◀ Retour à l’accueil';}}}}catch(_){}})();</script>
 <header style="padding:8px 14px 2px"><h1 id="d3h1">Onze machines in 3D</h1><p id="d3sub" style="font-size:13.5px;margin:2px 0 4px">Draai met één vinger, knijp om in te zoomen, verschuif met twee vingers (of met de knop Verschuiven) en tik op een onderdeel voor de naam en de maat.</p></header>
 <details id="navwrap"><summary id="navsum">Kies een machine</summary><div id="nav" role="group" aria-label="Kies een machine"></div></details>
 <div id="view" aria-label="Draaibare 3D-tekening"></div>
@@ -8114,25 +8114,31 @@ if(SHOT){ LAB.visible=Q.get("lab")==="1"; grid.visible=false; const v=Q.get("v")
 </script>
 
 <script>
-/* 26-11-2026: Engelse interface voor 3d.html (Nederlands is leidend; activeert bij ?lang=en of window.__LANG==='en') */
+/* 03-12-2026 (v0.120): Engelse en Franse interface voor 3d.html (Nederlands is leidend; activeert bij ?lang=en|fr of window.__LANG) */
 (function(){
   var q = new URLSearchParams(location.search);
-  var isEN = (window.__LANG === 'en') || (q.get('lang') === 'en');
-  if(!isEN) return;
-  document.documentElement.lang = 'en';
-  document.title = 'Our machines in 3D';
-  var h1 = document.getElementById('d3h1'); if(h1) h1.textContent = 'Our machines in 3D';
-  var hp = document.getElementById('d3sub'); if(hp) hp.textContent = 'Turn with one finger, pinch to zoom, move with two fingers (or with the Move button), and tap a part for its name and size.';
-  var sch = document.getElementById('schuif'); if(sch) sch.textContent = 'Move';
-  var mid = document.getElementById('midden'); if(mid) mid.textContent = 'Back to start view';
-  var matl = document.getElementById('matenlbl'); if(matl) matl.textContent = 'Show names';
-  var pal = document.getElementById('persarmlbl'); if(pal) pal.textContent = 'Press arm';
-  var sum = document.getElementById('partlistsum'); if(sum) sum.textContent = 'Parts list (tap a part to zoom in)';
-  var za = document.getElementById('zoomall'); if(za) za.textContent = 'Show whole machine';
-  var inf = document.getElementById('info'); if(inf) inf.textContent = 'Tap a part for its name and size.';
-  var navMap = {pers:'Wet laundry press',was:'Solar washing machine',besch:'All-Protector',start:'All-Cooker Start',prem:'All-Cooker Premium',kist:'Sun-Cooker',tap:'SunTap'};
+  var lg = window.__LANG || q.get('lang') || 'nl';
+  var isFR = (lg === 'fr');
+  var isEN = (lg === 'en') || (!isFR && lg !== 'nl');
+  if(!isEN && !isFR) return;
+  document.documentElement.lang = isFR ? 'fr' : 'en';
+  document.title = isFR ? 'Nos machines en 3D' : 'Our machines in 3D';
+  var h1 = document.getElementById('d3h1'); if(h1) h1.textContent = isFR ? 'Nos machines en 3D' : 'Our machines in 3D';
+  var hp = document.getElementById('d3sub'); if(hp) hp.textContent = isFR ? 'Tournez avec un doigt, pincez pour zoomer, déplacez avec deux doigts (ou avec le bouton Déplacer) et touchez une pièce pour voir son nom et sa taille.' : 'Turn with one finger, pinch to zoom, move with two fingers (or with the Move button), and tap a part for its name and size.';
+  var sch = document.getElementById('schuif'); if(sch) sch.textContent = isFR ? 'Déplacer' : 'Move';
+  var mid = document.getElementById('midden'); if(mid) mid.textContent = isFR ? 'Retour à la vue de départ' : 'Back to start view';
+  var matl = document.getElementById('matenlbl'); if(matl) matl.textContent = isFR ? 'Afficher les noms' : 'Show names';
+  var pal = document.getElementById('persarmlbl'); if(pal) pal.textContent = isFR ? 'Bras de presse' : 'Press arm';
+  var sum = document.getElementById('partlistsum'); if(sum) sum.textContent = isFR ? 'Liste des pièces (touchez une pièce pour zoomer)' : 'Parts list (tap a part to zoom in)';
+  var za = document.getElementById('zoomall'); if(za) za.textContent = isFR ? 'Afficher toute la machine' : 'Show whole machine';
+  var inf = document.getElementById('info'); if(inf) inf.textContent = isFR ? 'Touchez une pièce pour voir son nom et sa taille.' : 'Tap a part for its name and size.';
+  var navMap = isFR
+    ? {pers:'Presse à linge humide',was:'Machine à laver solaire',besch:'Tout-Protecteur',start:'Tout-Cuiseur Start',prem:'Tout-Cuiseur Premium',kist:'Cuiseur solaire',tap:'Robinet solaire'}
+    : {pers:'Wet Clothes Press',was:'Solar washing machine',besch:'All-Protector',start:'All-Cooker Start',prem:'All-Cooker Premium',kist:'Sun-Cooker',tap:'SunTap'};
   var fixNav = function(){
     document.querySelectorAll('#nav [data-m]').forEach(function(b){ if(navMap[b.dataset.m]) b.textContent = navMap[b.dataset.m]; });
+    var ns = document.getElementById('navsum');
+    if(isFR && ns){ ns.textContent = ns.textContent.replace('(tik om te wisselen)','(touchez pour changer)').replace('(tap to switch)','(touchez pour changer)'); }
   };
   setTimeout(fixNav, 50); setTimeout(fixNav, 300);
 })();
