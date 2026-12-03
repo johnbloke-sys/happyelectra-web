@@ -1,0 +1,38 @@
+# Antwoorden automatisch naar Google Sheets (4 korte stappen)
+
+Met deze setup gaan ingevulde vragenlijsten automatisch van de telefoon naar `happyelectra.africa/wash/ontvang.php`, en vandaar direct als nieuwe rij in jouw Google Sheet **Antwoorden**.
+
+## Stap 1 — Google Sheet maken
+1. Maak in Google Drive een nieuwe Google Sheet, bijvoorbeeld **Antwoorden Hi Happy Electra**.
+2. Open in het menu: **Uitbreidingen → Apps Script**.
+3. Vervang de standaardcode door de inhoud van `wash/google-script.gs`.
+4. Kies bovenaan in het script een eigen geheime sleutel bij `SCRIPT_SLEUTEL` (bijv. 20 willekeurige letters en cijfers) en sla op.
+
+## Stap 2 — Script publiceren als web-app
+1. Klik rechtsboven op **Implementeren → Nieuwe implementatie**.
+2. Kies bij type (tandwiel): **Web-app**.
+3. Zet:
+   - Uitvoeren als: **Ik**
+   - Wie heeft toegang: **Iedereen**
+4. Klik op **Implementeren**, geef toestemming, en kopieer het **Web-app-adres** (eindigt op `/exec`).
+
+## Stap 3 — 1 bestand op de Hetzner-server zetten
+Log in op de Hetzner-server en maak de map + het configuratiebestand aan (buiten `/var/www/html`, zodat de automatische git-sync het nooit overschrijft):
+
+```sh
+mkdir -p /etc/happyelectra /var/lib/happyelectra
+chown www-data:www-data /var/lib/happyelectra
+cp /var/www/html/wash/config.voorbeeld.php /etc/happyelectra/wash-config.php
+chmod 640 /etc/happyelectra/wash-config.php
+chown root:www-data /etc/happyelectra/wash-config.php
+nano /etc/happyelectra/wash-config.php
+```
+
+Vul in `/etc/happyelectra/wash-config.php` twee dingen in:
+- `$GOOGLE_SCRIPT_URL`: het `/exec`-adres uit stap 2
+- `$SCRIPT_SLEUTEL`: dezelfde geheime sleutel als in stap 1
+
+*(Controleer ook even of PHP en php-curl op de server aan staan: `php -v` en `php -m | grep curl`.)*
+
+## Stap 4 — Testen
+Vul op je telefoon op `happyelectra.africa` één vragenlijst in. Binnen een paar seconden verschijnt er vanzelf een nieuw tabblad **Antwoorden** met de ingevulde rij in jouw Google Sheet (en een reservekopie in `/var/lib/happyelectra/antwoorden.jsonl` op de server).
