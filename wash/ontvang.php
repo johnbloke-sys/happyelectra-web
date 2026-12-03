@@ -11,16 +11,33 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
   exit;
 }
 
+// 0.122: alleen de configuratie buiten de webmap (geen terugval naar de webmap)
 $cfgPath = '/etc/happyelectra/wash-config.php';
-if (!is_readable($cfgPath)) {
-  $cfgPath = __DIR__ . '/config.php';
-}
 if (!is_readable($cfgPath)) {
   http_response_code(503);
   echo json_encode(['ok' => false, 'fout' => 'Configuratie ontbreekt op server']);
   exit;
 }
 require $cfgPath; // definieert $GOOGLE_SCRIPT_URL, $WASH_SLEUTEL (optioneel), $BACKUP_FILE (optioneel)
+
+// 0.122: maximaal 30 berichten per 10 minuten per IP-adres
+$ip = isset($_SERVER['REMOTE_ADDR']) ? (string)$_SERVER['REMOTE_ADDR'] : 'onbekend';
+$rlDir = sys_get_temp_dir() . '/he_wash_rl';
+if (!is_dir($rlDir)) { @mkdir($rlDir, 0700, true); }
+$rlFile = $rlDir . '/' . hash('sha256', $ip) . '.txt';
+$nu = time(); $venster = 600; $max = 30; $stamps = [];
+if (is_readable($rlFile)) {
+  foreach (explode("\n", (string)@file_get_contents($rlFile)) as $t) {
+    if ($t !== '' && ($nu - (int)$t) < $venster) { $stamps[] = (int)$t; }
+  }
+}
+if (count($stamps) >= $max) {
+  http_response_code(429);
+  echo json_encode(['ok' => false, 'fout' => 'Te veel berichten, probeer het later opnieuw']);
+  exit;
+}
+$stamps[] = $nu;
+@file_put_contents($rlFile, implode("\n", $stamps), LOCK_EX);
 
 $raw = file_get_contents('php://input');
 if (!$raw || strlen($raw) > 512000) {
@@ -45,8 +62,22 @@ if (!empty($WASH_SLEUTEL)) {
   }
 }
 
-$items = array_slice($data['items'], 0, 50);
-$bron = isset($data['bron']) ? (string)$data['bron'] : 'web';
+// 0.122: elk veld maximaal 2000 tekens; formules (= + - @) worden gewone tekst
+function he_schoon($v, $diepte = 0) {
+  if ($diepte > 5) { return null; }
+  if (is_array($v)) {
+    $uit = [];
+    foreach (array_slice($v, 0, 200, true) as $k => $w) { $uit[mb_substr((string)$k, 0, 100)] = he_schoon($w, $diepte + 1); }
+    return $uit;
+  }
+  if (is_string($v)) {
+    $v = mb_substr($v, 0, 2000);
+    if ($v !== '' && strpos("=+-@\t\r", $v[0]) !== false) { $v = "'" . $v; }
+  }
+  return $v;
+}
+$items = he_schoon(array_slice($data['items'], 0, 50));
+$bron = mb_substr(isset($data['bron']) ? (string)$data['bron'] : 'web', 0, 40);
 $ontvangen = gmdate('c');
 
 // 1. Reservekopie op de server (als map/bestand schrijfbaar is)
@@ -87,12 +118,11 @@ curl_setopt_array($ch, [
 ]);
 $resp = curl_exec($ch);
 $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-$err = curl_error($ch);
 curl_close($ch);
 
 if ($resp === false || $code < 200 || $code >= 300) {
   http_response_code(502);
-  echo json_encode(['ok' => false, 'fout' => 'Doorsturen naar Sheet mislukt', 'code' => $code, 'err' => $err]);
+  echo json_encode(['ok' => false, 'fout' => 'Doorsturen naar Sheet mislukt']);
   exit;
 }
 

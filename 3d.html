@@ -28,7 +28,10 @@ label{display:flex;gap:6px;align-items:center}input[type=range]{width:180px}
   #view{grid-column:1;grid-row:3/span 8;height:calc(100vh - 125px);min-height:480px;margin:0 0 0 14px;border:2px solid #2a3a8f;border-radius:12px}
   #navwrap,#info,.bar,#partlistwrap,#titel,#tekst,#controle,.sm{grid-column:2;margin-left:0;margin-right:14px}
   #partlist{max-height:280px}
+  body{align-items:start;grid-template-rows:auto auto repeat(7,auto) 1fr!important} /* 0.122: geen grote lege vakken op laptop */
+  #info:empty,#controle:empty,#tekst:empty{display:none}
 }
+#partlistwrap summary,#partlist button,#zoomall,#navwrap summary{min-height:44px!important}
 </style></head><body>
 <div id="d3homebar" hidden style="padding:8px 14px;background:#eef2ff;border-bottom:1px solid #9aa7b8"><a id="d3homelink" href="index.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid #1e293b;border-radius:12px;background:#fff;color:#1e293b;font-weight:700;text-decoration:none">◀ Terug naar startscherm</a></div>
 <script>(function(){try{if(window.self===window.top){var b=document.getElementById('d3homebar'),a=document.getElementById('d3homelink');if(b){b.hidden=false;var p=new URLSearchParams(location.search);var lg=p.get('lang');if(a){if(lg==='en')a.textContent='◀ Back to home screen';else if(lg==='fr')a.textContent='◀ Retour à l’accueil';}}}}catch(_){}})();</script>
@@ -7789,7 +7792,26 @@ const D2R=Math.PI/180;
  (GESP? (q("been","cil",110,530,110,305,-145,"","huid",0,0,16.4), q("been","cil",110,530,110,305,145,"","huid",0,0,-16.4), q("voet","balk",230,50,100,25,-250,"","huid",90,0), q("voet","balk",230,50,100,25,250,"","huid",90,0)) : (q("been","cil",110,510,110,305,-80), q("been","cil",110,510,110,305,80), q("voet","balk",230,50,100,25,-80,"","huid",0,-60), q("voet","balk",230,50,100,25,80,"","huid",0,-60))); q("rok","cil",300,480,440,790,0,440,"kleding"); q("bovenlijf","cil",330,330,290,1195,0,290,"kleding2");
  q("arm","cil",80,560,80,1080,-200); q("arm","cil",80,560,80,1080,200); q("hals","cil",90,60,90,1375); q("hoofd","bol",210,210,210,1495); }); MATEN.length=0; out.forEach(r=>MATEN.push(r)); })(); let G=null, LAB=null, PARTS=[], ANIM=null, BOX=new THREE.Box3();
 const LAB_EN={'2 draaiknoppen':'2 control knobs','4 bakken om kleding voor te weken':'4 soaking tubs','Alles-Beschermer, ca. 20 × 15 × 10 cm':'All-Protector, approx. 20 × 15 × 10 cm','aarde':'earth','draaiknop':'control knob','eigen waterkoker':'own kettle','emmer voor de pluizen, naast de machine':'lint bucket','handen op 114 cm':'hands at 114 cm','heetwatervat 5,7 liter met kraan':'hot water tank 5.7 litres with tap','opvangbak':'catch tray','palen waslijn = staanders pers':'washing line posts = press uprights','pan van 5 liter in de kist':'5 litre pot in the box','put onder de machine, 0,7 m diep':'pit, 0.7 m deep','regelaar en energiemeter':'controller and energy meter','regelaar met tijdschakelaar':'controller with timer','thermoskan 2 liter':'2 litre flask','ton 120 liter':'120 litre drum','waterpunt':'water point','zonnepaneel 200 Wp':'solar panel 200 Wp','zonnepaneel 410 Wp op het dak':'solar panel 410 Wp on the roof'};
-function isEN3(){ try{ return (window.__LANG==='en')||(new URLSearchParams(location.search).get('lang')==='en'); }catch(e){ return false; } }
+function LG3(){ try{ return window.__LANG||new URLSearchParams(location.search).get('lang')||'nl'; }catch(e){ return 'nl'; } }
+/* 0.122: FR en ES gebruiken Engels als terugval (nooit Nederlands) en hebben eigen titels en uitleg */
+function isEN3(){ return /^(en|fr|es)$/.test(LG3()); }
+const D3L={fr:{titel:{pers:"Presse à linge humide",was:"Machine à laver solaire dans la concession",besch:"Tout-Protecteur",start:"Tout-Cuiseur Start",prem:"Tout-Cuiseur Premium",kist:"Cuiseur solaire",tap:"Robinet solaire"},
+tekst:{pers:"Presse simple et basse à côté d’une corde à linge : le grand tube extérieur de la presse est aussi un poteau de la corde à linge, soutenu par le tube intérieur plus court (donc pas besoin d’un renfort séparé de ce côté). Le poteau extérieur a 1 renfort en acier. Les deux poteaux ont en haut une traverse en cornière de 2 pouces peinte en rouge avec 6 trous pour 60 m de corde à linge (6 cordes de 10 m). Le disque de la presse (option 1) est un disque en bois dur couvert de plastique lisse de bidon (HDPE).",
+was:"Machine à laver solaire avec berceau basculant et tambour de 120 L, panneau solaire de 200 Wc sur un cadre en acier fixe au-dessus, boîtier de commande en acier, 4 bacs de trempage, presse à linge humide qui partage un poteau avec la corde à linge de 10 m (tube court de la presse à l’intérieur, 1 renfort sur le poteau extérieur), point d’eau et puisard.",
+besch:"Boîtier avec bouton de réglage de puissance, protection différentielle et fusible, pour que la bouilloire de la famille fonctionne en sécurité à 450 W.",
+start:"Table de cuisson avec bouton de puissance, compteur d’énergie et prise protégée pour le cuiseur à riz de la famille.",
+prem:"Comme Start, pour deux cuiseurs à riz à la fois, avec une minuterie.",
+kist:"Plaque solaire dans une boîte isolée qui garde la chaleur, avec une marmite de 5 L. Panneau solaire sur le toit.",
+tap:"Réservoir d’eau chaude isolé avec robinet sur un support, pour remplir le thermos de la famille. Panneau solaire sur le toit."}},
+es:{titel:{pers:"Prensa de ropa mojada",was:"Lavadora solar en el compound",besch:"Todo-Protector",start:"Todo-Cocina Start",prem:"Todo-Cocina Premium",kist:"Cocina solar",tap:"Grifo solar"},
+tekst:{pers:"Prensa sencilla y baja junto a un tendedero: el tubo exterior alto de la prensa es también un poste del tendedero, apoyado por el tubo interior más corto (así no hace falta un refuerzo aparte de este lado). El poste exterior tiene 1 refuerzo de acero. Los dos postes tienen arriba un travesaño de angular de 2 pulgadas pintado de rojo con 6 agujeros para 60 m de cuerda (6 cuerdas de 10 m). El disco de la prensa (opción 1) es un disco de madera dura cubierto con plástico liso de bidón (HDPE).",
+was:"Lavadora solar con cuna basculante y tambor de 120 L, panel solar de 200 Wp sobre un marco de acero fijo encima, caja de control de acero, 4 tinas de remojo, prensa de ropa mojada que comparte un poste con el tendedero de 10 m (tubo corto de la prensa por dentro, 1 refuerzo en el poste exterior), punto de agua y pozo de drenaje.",
+besch:"Caja con botón regulador de potencia, protección diferencial y fusible, para que el hervidor de la familia funcione con seguridad a 450 W.",
+start:"Mesa de cocina con botón de potencia, contador de energía y enchufe protegido para la arrocera de la familia.",
+prem:"Igual que Start, para dos arroceras a la vez, con temporizador.",
+kist:"Placa solar dentro de una caja aislada que guarda el calor, con una olla de 5 L. Panel solar en el techo.",
+tap:"Depósito de agua caliente aislado con grifo sobre un soporte, para llenar el termo de la familia. Panel solar en el techo."}}};
+function LX3(w,k){ const d=D3L[LG3()]; return d&&d[w]&&d[w][k]||null; }
 function label(txt,x,y,z,k){ if(isEN3()&&LAB_EN[txt]) txt=LAB_EN[txt]; const c=document.createElement("canvas"), g=c.getContext("2d"); g.font="bold 44px system-ui,sans-serif"; const w=g.measureText(txt).width+40; c.width=w; c.height=72; g.font="bold 44px system-ui,sans-serif"; g.fillStyle="rgba(255,255,255,0.93)"; g.fillRect(0,0,w,72); g.strokeStyle="#2a3a8f"; g.lineWidth=4; g.strokeRect(2,2,w-4,68); g.fillStyle="#1d2433"; g.fillText(txt,20,50);
  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false})); sp.scale.set(w*1.1*k,79*k,1); sp.position.set(x,y,z); sp.renderOrder=9; LAB.add(sp); return sp; }
 function hoekGeom(r){ const d=[+r.lx,+r.ly,+r.lz], L=Math.max(d[0],d[1],d[2]), ax=d.indexOf(L), o=[0,1,2].filter(i=>i!==ax), sa=d[o[0]], sb=d[o[1]], t=3;
@@ -8046,7 +8068,7 @@ function load(k){ if(G) scene.remove(G); if(LAB) scene.remove(LAB); PARTS=[]; AN
   const dot=new THREE.Mesh(new THREE.SphereGeometry(12*lk2,10,8),new THREE.MeshBasicMaterial({color:0x2a3a8f,depthTest:false})); dot.position.copy(an); dot.renderOrder=8; LAB.add(dot); r._dot=dot; });
  if(k==="pers") persAnim(rows);
  const lb=document.getElementById("maten"); if(lb) LAB.visible=lb.checked;
- const tt=document.getElementById("titel"), tx=document.getElementById("tekst"); if(tt) tt.textContent=(isEN3()&&TITEL_EN[k])?TITEL_EN[k]:TITEL[k]; if(tx) tx.textContent=(isEN3()&&TEKST_EN[k])?TEKST_EN[k]:TEKST[k];
+ const tt=document.getElementById("titel"), tx=document.getElementById("tekst"); if(tt) tt.textContent=LX3("titel",k)||((isEN3()&&TITEL_EN[k])?TITEL_EN[k]:TITEL[k]); if(tx) tx.textContent=LX3("tekst",k)||((isEN3()&&TEKST_EN[k])?TEKST_EN[k]:TEKST[k]);
  const ns=document.getElementById("navsum"); if(ns){ const nmC=(isEN3()&&TITEL_EN[k])?TITEL_EN[k].replace(" in the Compound",""):TITEL[k].replace(" op de binnenplaats",""); ns.textContent=(isEN3()?"Machine: ":"Machine: ")+nmC+(isEN3()?" (tap to switch)":" (tik om te wisselen)"); }
  const pb=document.getElementById("persbar"); if(pb) pb.hidden=!ANIM; if(ANIM&&pb){ document.getElementById("hoekout").textContent=ANIM(parseFloat(document.getElementById("hoek").value)); }
  document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===k)));
@@ -8114,34 +8136,45 @@ if(SHOT){ LAB.visible=Q.get("lab")==="1"; grid.visible=false; const v=Q.get("v")
 </script>
 
 <script>
-/* 03-12-2026 (v0.120): Engelse en Franse interface voor 3d.html (Nederlands is leidend; activeert bij ?lang=en|fr of window.__LANG) */
+/* 0.122: Engelse, Franse en Spaanse interface voor 3d.html (Nederlands is leidend; activeert bij ?lang=en|fr|es of window.__LANG) */
 (function(){
   var q = new URLSearchParams(location.search);
   var lg = window.__LANG || q.get('lang') || 'nl';
-  var isFR = (lg === 'fr');
-  var isEN = (lg === 'en') || (!isFR && lg !== 'nl');
-  if(!isEN && !isFR) return;
-  document.documentElement.lang = isFR ? 'fr' : 'en';
-  document.title = isFR ? 'Nos machines en 3D' : 'Our machines in 3D';
-  var h1 = document.getElementById('d3h1'); if(h1) h1.textContent = isFR ? 'Nos machines en 3D' : 'Our machines in 3D';
-  var hp = document.getElementById('d3sub'); if(hp) hp.textContent = isFR ? 'Tournez avec un doigt, pincez pour zoomer, déplacez avec deux doigts (ou avec le bouton Déplacer) et touchez une pièce pour voir son nom et sa taille.' : 'Turn with one finger, pinch to zoom, move with two fingers (or with the Move button), and tap a part for its name and size.';
-  var sch = document.getElementById('schuif'); if(sch) sch.textContent = isFR ? 'Déplacer' : 'Move';
-  var mid = document.getElementById('midden'); if(mid) mid.textContent = isFR ? 'Retour à la vue de départ' : 'Back to start view';
-  var matl = document.getElementById('matenlbl'); if(matl) matl.textContent = isFR ? 'Afficher les noms' : 'Show names';
-  var pal = document.getElementById('persarmlbl'); if(pal) pal.textContent = isFR ? 'Bras de presse' : 'Press arm';
-  var sum = document.getElementById('partlistsum'); if(sum) sum.textContent = isFR ? 'Liste des pièces (touchez une pièce pour zoomer)' : 'Parts list (tap a part to zoom in)';
-  var za = document.getElementById('zoomall'); if(za) za.textContent = isFR ? 'Afficher toute la machine' : 'Show whole machine';
-  var inf = document.getElementById('info'); if(inf) inf.textContent = isFR ? 'Touchez une pièce pour voir son nom et sa taille.' : 'Tap a part for its name and size.';
-  var navMap = isFR
-    ? {pers:'Presse à linge humide',was:'Machine à laver solaire',besch:'Tout-Protecteur',start:'Tout-Cuiseur Start',prem:'Tout-Cuiseur Premium',kist:'Cuiseur solaire',tap:'Robinet solaire'}
-    : {pers:'Wet Clothes Press',was:'Solar washing machine',besch:'All-Protector',start:'All-Cooker Start',prem:'All-Cooker Premium',kist:'Sun-Cooker',tap:'SunTap'};
+  if(lg === 'nl') return;
+  var L = (lg === 'fr' || lg === 'es') ? lg : 'en';
+  var T = {
+    en:{title:'Our machines in 3D',sub:'Turn with one finger, pinch to zoom, move with two fingers (or with the Move button), and tap a part for its name and size.',move:'Move',mid:'Back to start view',names:'Show names',arm:'Press arm',sum:'Parts list (tap a part to zoom in)',all:'Show whole machine',info:'Tap a part for its name and size.',sw:'(tap to switch)',mach:'Machine: ',
+        nav:{pers:'Wet Clothes Press',was:'Solar washing machine',besch:'All-Protector',start:'All-Cooker Start',prem:'All-Cooker Premium',kist:'Sun-Cooker',tap:'SunTap'}},
+    fr:{title:'Nos machines en 3D',sub:'Tournez avec un doigt, pincez pour zoomer, déplacez avec deux doigts (ou avec le bouton Déplacer) et touchez une pièce pour voir son nom et sa taille.',move:'Déplacer',mid:'Retour à la vue de départ',names:'Afficher les noms',arm:'Bras de presse',sum:'Liste des pièces (touchez une pièce pour zoomer)',all:'Afficher toute la machine',info:'Touchez une pièce pour voir son nom et sa taille.',sw:'(touchez pour changer)',mach:'Machine : ',
+        nav:{pers:'Presse à linge humide',was:'Machine à laver solaire',besch:'Tout-Protecteur',start:'Tout-Cuiseur Start',prem:'Tout-Cuiseur Premium',kist:'Cuiseur solaire',tap:'Robinet solaire'}},
+    es:{title:'Nuestras máquinas en 3D',sub:'Gira con un dedo, pellizca para hacer zoom, mueve con dos dedos (o con el botón Mover) y toca una pieza para ver su nombre y su tamaño.',move:'Mover',mid:'Volver a la vista inicial',names:'Mostrar nombres',arm:'Brazo de la prensa',sum:'Lista de piezas (toca una pieza para acercarte)',all:'Mostrar toda la máquina',info:'Toca una pieza para ver su nombre y su tamaño.',sw:'(toca para cambiar)',mach:'Máquina: ',
+        nav:{pers:'Prensa de ropa mojada',was:'Lavadora solar',besch:'Todo-Protector',start:'Todo-Cocina Start',prem:'Todo-Cocina Premium',kist:'Cocina solar',tap:'Grifo solar'}}
+  }[L];
+  var NLN = {pers:'Natte Kleding Pers',was:'Wasmachine',besch:'Alles-Beschermer',start:'Alles-Koker Start',prem:'Alles-Koker Premium',kist:'Zonnekist',tap:'ZonTap'};
+  var ENN = T.nav;
+  document.documentElement.lang = L;
+  document.title = T.title;
+  var set = function(id, t){ var e = document.getElementById(id); if(e) e.textContent = t; };
+  set('d3h1', T.title); set('d3sub', T.sub); set('schuif', T.move); set('midden', T.mid); set('matenlbl', T.names);
+  set('persarmlbl', T.arm); set('partlistsum', T.sum); set('zoomall', T.all); set('info', T.info);
+  var busy = false;
   var fixNav = function(){
-    document.querySelectorAll('#nav [data-m]').forEach(function(b){ if(navMap[b.dataset.m]) b.textContent = navMap[b.dataset.m]; });
+    if(busy) return; busy = true;
+    document.querySelectorAll('#nav [data-m]').forEach(function(b){ var t = T.nav[b.dataset.m]; if(t && b.textContent !== t) b.textContent = t; });
+    var inf = document.getElementById('info'); if(inf && L !== 'en' && /^Tap a part for its name and size\.?$/.test(inf.textContent.trim())) inf.textContent = T.info;
+    var hl = document.getElementById('d3homelink'); var ht = {en:'◀ Back to home screen',fr:'◀ Retour à l’accueil',es:'◀ Volver al inicio'}[L]; if(hl && hl.textContent !== ht) hl.textContent = ht;
     var ns = document.getElementById('navsum');
-    if(isFR && ns){ ns.textContent = ns.textContent.replace('(tik om te wisselen)','(touchez pour changer)').replace('(tap to switch)','(touchez pour changer)'); }
+    if(ns && L !== 'en'){
+      var act = document.querySelector('#nav [data-m][aria-pressed="true"], #nav [data-m].active, #nav [data-m].on');
+      var k = act ? act.dataset.m : null;
+      if(!k){ Object.keys(NLN).forEach(function(x){ if(ns.textContent.indexOf(NLN[x]) >= 0 || ns.textContent.indexOf(['Clothes Press','Washing machine'][['pers','was'].indexOf(x)]||'@@') >= 0) k = k || x; }); }
+      var nt = T.mach + (k && T.nav[k] ? T.nav[k] : '') + ' ' + T.sw;
+      if(k && ns.textContent !== nt) ns.textContent = nt;
+    }
+    busy = false;
   };
   setTimeout(fixNav, 50); setTimeout(fixNav, 300);
-})();
-</script>
+  try{ new MutationObserver(function(){ setTimeout(fixNav, 0); }).observe(document.body, {childList:true, subtree:true, characterData:true}); }catch(e){}
+})();</script>
 
 </body></html>

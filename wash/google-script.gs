@@ -54,7 +54,7 @@ function doPost(e) {
     }
 
     const ontvangen = data.ontvangen || new Date().toISOString();
-    const nieuweRijen = [];
+    let nieuweRijen = [];
     for (let i = 0; i < items.length; i++) {
       const rec = items[i] || {};
       const id = String(rec.id || ('ID-' + Date.now() + '-' + i));
@@ -76,6 +76,14 @@ function doPost(e) {
       ]);
     }
 
+    /* 0.122: tekst die met = + - @ begint wordt gewone tekst (geen formule), en maximaal 5000 tekens */
+    nieuweRijen = nieuweRijen.map(function (rij) {
+      return rij.map(function (w) {
+        var t = String(w == null ? '' : w).slice(0, 5000);
+        return /^[=+\-@\t\r]/.test(t) ? "'" + t : t;
+      });
+    });
+
     if (nieuweRijen.length) {
       sheet.getRange(sheet.getLastRow() + 1, 1, nieuweRijen.length, nieuweRijen[0].length)
         .setValues(nieuweRijen);
@@ -83,7 +91,7 @@ function doPost(e) {
 
     return jsonUit({ ok: true, toegevoegd: nieuweRijen.length });
   } catch (err) {
-    return jsonUit({ ok: false, fout: String(err) });
+    return jsonUit({ ok: false, fout: 'Opslaan mislukt' });
   }
 }
 
