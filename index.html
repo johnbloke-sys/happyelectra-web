@@ -1132,12 +1132,21 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
   function wGhs(v){ return isEur ? ('€ '+(Math.round((v/13)*100)/100).toLocaleString(N?'nl-NL':'en-GB',{minimumFractionDigits:v%13?2:0,maximumFractionDigits:2})) : ('GH₵ '+v.toLocaleString(N?'nl-NL':'en-GB')); }
   var wCity=window.__workCity||'';
   if(!wCity){ try{ var cb=document.querySelector('#cityseg button[aria-pressed="true"]'); if(cb&&cb.dataset.c) wCity=cb.dataset.c; }catch(e){} }
+  var _lg=ul();
+  function T4(nl,en,fr,es){ return _lg==='nl'?nl:_lg==='fr'?fr:_lg==='es'?es:en; }
+  var locFmt=_lg==='nl'?'nl-NL':_lg==='fr'?'fr-FR':_lg==='es'?'es-ES':'en-GB';
+  var cityList=[
+    ['kumasi','Kumasi (Ghana)'],
+    ['kitale',T4('Kitale (Kenia)','Kitale (Kenya)','Kitale (Kenya)','Kitale (Kenia)')],
+    ['conakry',T4('Conakry (Guinee)','Conakry (Guinea)','Conakry (Guinée)','Conakry (Guinea)')],
+    ['dakar',T4('Dakar (Senegal)','Dakar (Senegal)','Dakar (Sénégal)','Dakar (Senegal)')]
+  ];
   var html='';
   html+='<div class="rbox" style="margin-top:6px;background:#fffbeb;border:1.5px solid #f59e0b">';
-  html+='<h3 style="margin:0 0 8px;color:#92400e">'+(N?'Kies eerst je stad':'First, choose your city')+'</h3>';
-  html+='<p style="margin:0 0 10px;font-size:14px">'+(N?'<b>Kies jouw stad</b>, dan zie je welke taken er voor je klaarliggen.':'<b>Choose your city</b> to see which tasks are waiting for you.')+'</p>';
+  html+='<h3 style="margin:0 0 8px;color:#92400e">'+T4('Kies eerst je stad','First, choose your city','D’abord, choisis ta ville','Primero, elige tu ciudad')+'</h3>';
+  html+='<p style="margin:0 0 10px;font-size:14px">'+T4('<b>Kies jouw stad</b>, dan zie je welke taken er voor je klaarliggen.','<b>Choose your city</b> to see which tasks are waiting for you.','<b>Choisis ta ville</b> pour voir quelles tâches t’attendent.','<b>Elige tu ciudad</b> para ver qué tareas te esperan.')+'</p>';
   html+='<div style="display:flex;flex-wrap:wrap;gap:8px" id="wcitypick">';
-  [['kumasi','Kumasi (Ghana)'],['kitale','Kitale (Kenya)'],['conakry','Conakry (Guinea)'],['dakar','Dakar (Senegal)']].forEach(function(c){
+  cityList.forEach(function(c){
     var on=wCity===c[0];
     html+='<button type="button" class="btn'+(on?' primary':'')+'" data-wcity="'+c[0]+'" style="min-height:44px;font-weight:700">'+c[1]+'</button>';
   });
@@ -1149,78 +1158,103 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
   }
   /* 0.86 (besluit John 01-12): Kitale en Conakry doen volwaardig mee, in hun eigen munt (DC Vergoedingen rij 53-74) */
   var C=(window.__DCSTAD&&window.__DCSTAD[wCity])||(window.__DCSTAD&&window.__DCSTAD.kumasi)||{sym:'GH₵',ex:13,tot:417,fee:{'DC-T1a':60},dS:5,dL:10,txt:12,pay:'MoMo',markt:'Suame/Adum'};
-  var cNaam={kumasi:'Kumasi (Ghana)',kitale:'Kitale (Kenya)',conakry:'Conakry (Guinea)',dakar:'Dakar (Senegal)'}[wCity]||'Kumasi (Ghana)', cKort=cNaam.split(' ')[0];
-  var cTaal={kumasi:N?'Twi, Engels of Nederlands':'Twi, English or Dutch',kitale:N?'Swahili of Engels':'Swahili or English',conakry:N?'Susu of Frans':'Susu or French',dakar:N?'Frans of Wolof':'French or Wolof'}[wCity];
-  function wL(v){ return isEur ? ('€ '+(Math.round((v/C.ex)*100)/100).toLocaleString(N?'nl-NL':'en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})) : (C.sym+' '+Number(v).toLocaleString(N?'nl-NL':'en-GB')); }
+  var cNaam=(cityList.filter(function(x){return x[0]===wCity;})[0]||cityList[0])[1], cKort=cNaam.split(' ')[0];
+  var cTaal={
+    kumasi:T4('Twi, Engels of Nederlands','Twi, English or Dutch','twi, anglais ou néerlandais','twi, inglés o neerlandés'),
+    kitale:T4('Swahili of Engels','Swahili or English','swahili ou anglais','suajili o inglés'),
+    conakry:T4('Susu of Frans','Susu or French','soussou ou français','susu o francés'),
+    dakar:T4('Frans of Wolof','French or Wolof','français ou wolof','francés o wolof')
+  }[wCity];
+  function wL(v){ return isEur ? ('€ '+(Math.round((v/C.ex)*100)/100).toLocaleString(locFmt,{minimumFractionDigits:2,maximumFractionDigits:2})) : (C.sym+' '+Number(v).toLocaleString(locFmt)); }
   var isKum=(wCity==='kumasi');
-  function wB(v){ return isKum ? wGhs(v) : (N?'bedrag volgt na de marktmetingen in '+cKort:'amount follows after the market checks in '+cKort); }
+  function wB(v){ return isKum ? wGhs(v) : T4('bedrag volgt na de marktmetingen in '+cKort,'amount follows after the market checks in '+cKort,'montant fixé après les relevés de marché à '+cKort,'importe definido tras las mediciones de mercado en '+cKort); }
   html+='<section class="rbox" style="margin-top:6px">';
-  html+='<h3 style="margin-top:0;color:#0f766e">'+cNaam+(N?': wat je per taak verdient':': what you earn per task')+'</h3>';
-  html+='<table class="pricetab fit" style="margin:6px 0 10px"><tr><td><b>'+(N?'Data Collector: 12 losse taken':'Data Collector: 12 separate tasks')+'</b></td><td><b>'+(N?'samen tot ':'together up to ')+wL(C.tot)+'</b>'+(N?', plus een vergoeding per erf-tip':', plus a fee per compound tip')+'</td></tr><tr><td><b>'+(N?'Bijvoorbeeld: 5 Gesprekken met jonge wasvrouwen':'For example: 5 Conversations with young washerwomen')+'</b></td><td><b>'+wL(C.fee['DC-T1a'])+(N?', telefoondata inbegrepen':', phone data included')+'</b></td></tr><tr><td><b>'+(N?'Meebouwen aan de zonne-wasmachine: frame, ton, pers en elektra':'Building the solar washing machine: frame, drum, press and wiring')+'</b></td><td><b>'+(N?'per goedgekeurde taak':'per approved task')+'</b></td></tr></table>';
-  html+='<p style="margin:6px 0">'+(N?"Elke klus in dit project is een losse taak: prijzen opvragen, teksten nakijken, zagen, bouwen of keuren. Elke taak heeft een vaste vergoeding via "+C.pay+" en een paar korte afspraken.<br><br>Je hebt <b>geen contract</b> nodig: je <b>kiest een open taak</b>, maakt hem af en krijgt betaald.":"Every job in this project is a separate task: asking prices, checking texts, cutting, building or inspecting. Each task has a fixed fee via "+C.pay+" and a few short agreements.<br><br>You do <b>not need a contract</b>: you <b>pick an open task</b>, finish it and get paid.")+'</p>';
-  html+='<div class="tstatbar"><span><b>'+(N?'Op deze telefoon:':'On this phone:')+'</b> '+totalDone+(N?' taken gedaan, ':' tasks done, ')+Math.max(0,totalAvail-totalDone)+(N?' klaar om te beginnen.':' ready to start.')+'</span><span>'+(N?'In het hele project zijn er meer dan 100 taken.':'The whole project has more than 100 tasks.')+'</span></div>';
+  html+='<h3 style="margin-top:0;color:#0f766e">'+cNaam+T4(': wat je per taak verdient',': what you earn per task',' : ce que tu gagnes par tâche',': lo que ganas por tarea')+'</h3>';
+  html+='<table class="pricetab fit" style="margin:6px 0 10px"><tr><td><b>'+T4('Data Collector: 12 losse taken','Data Collector: 12 separate tasks','Data Collector : 12 tâches séparées','Data Collector: 12 tareas separadas')+'</b></td><td><b>'+T4('samen tot ','together up to ','ensemble jusqu’à ','juntas hasta ')+wL(C.tot)+'</b>'+T4(', plus een vergoeding per erf-tip',', plus a fee per compound tip',', plus une indemnité par conseil de cour',', más un pago por cada sugerencia de patio')+'</td></tr><tr><td><b>'+T4('Bijvoorbeeld: 5 Gesprekken met jonge wasvrouwen','For example: 5 Conversations with young washerwomen','Par exemple : 5 conversations avec de jeunes laveuses','Por ejemplo: 5 conversaciones con jóvenes lavanderas')+'</b></td><td><b>'+wL(C.fee['DC-T1a'])+T4(', telefoondata inbegrepen',', phone data included',', données mobiles incluses',', datos móviles incluidos')+'</b></td></tr><tr><td><b>'+T4('Meebouwen aan de zonne-wasmachine: frame, ton, pers en elektra','Building the solar washing machine: frame, drum, press and wiring','Construire la machine à laver solaire : cadre, tambour, presse et câblage','Construir la lavadora solar: marco, tambor, prensa y cableado')+'</b></td><td><b>'+T4('per goedgekeurde taak','per approved task','par tâche approuvée','por tarea aprobada')+'</b></td></tr></table>';
+  html+='<p style="margin:6px 0">'+T4(
+    "Elke klus in dit project is een losse taak: prijzen opvragen, teksten nakijken, zagen, bouwen of keuren. Elke taak heeft een vaste vergoeding via "+C.pay+" en een paar korte afspraken.<br><br>Je hebt <b>geen contract</b> nodig: je <b>kiest een open taak</b>, maakt hem af en krijgt betaald.",
+    "Every job in this project is a separate task: asking prices, checking texts, cutting, building or inspecting. Each task has a fixed fee via "+C.pay+" and a few short agreements.<br><br>You do <b>not need a contract</b>: you <b>pick an open task</b>, finish it and get paid.",
+    "Chaque mission de ce projet est une tâche séparée : demander des prix, relire des textes, scier, construire ou contrôler. Chaque tâche a une indemnité fixe via "+C.pay+" et quelques règles simples.<br><br>Tu n’as <b>pas besoin de contrat</b> : tu <b>choisis une tâche ouverte</b>, tu la termines et tu es payé.",
+    "Cada trabajo en este proyecto es una tarea separada: preguntar precios, revisar textos, cortar, construir o inspeccionar. Cada tarea tiene un pago fijo por "+C.pay+" y unas pocas reglas simples.<br><br>No <b>necesitas contrato</b>: <b>eliges una tarea abierta</b>, la terminas y cobras."
+  )+'</p>';
+  html+='<div class="tstatbar"><span><b>'+T4('Op deze telefoon:','On this phone:','Sur ce téléphone :','En este teléfono:')+'</b> '+totalDone+T4(' taken gedaan, ',' tasks done, ',' tâches faites, ',' tareas hechas, ')+Math.max(0,totalAvail-totalDone)+T4(' klaar om te beginnen.',' ready to start.',' prêtes à démarrer.',' listas para empezar.')+'</span><span>'+T4('In het hele project zijn er meer dan 100 taken.','The whole project has more than 100 tasks.','Le projet compte plus de 100 tâches au total.','Todo el proyecto tiene más de 100 tareas.')+'</span></div>';
   html+='</section>';
 
-  html+='<section class="rbox rb1"><h3 style="margin-top:0">'+(N?'Wie kan wat verdienen met de eerste zonne-wasmachine?':'Who can earn what with the first solar washing machine?')+'</h3>';
+  html+='<section class="rbox rb1"><h3 style="margin-top:0">'+T4('Wie kan wat verdienen met de eerste zonne-wasmachine?','Who can earn what with the first solar washing machine?','Qui peut gagner quoi avec la première machine à laver solaire ?','¿Quién puede ganar qué con la primera lavadora solar?')+'</h3>';
   html+='<div class="tsumgrid">';
-  var sums=N?[
-   ['Data Collectors in '+cKort,'12 Taken, samen tot '+wL(C.tot)+', plus een vergoeding per erf-tip','Je praat met vrouwen in je buurt en vraagt prijzen in winkels en op de markt.'],
-   ['Teksten nakijken (vanuit huis)',wL(C.txt)+' per ronde','Lees onze teksten in het '+cTaal+' en zeg wat vreemd klinkt. Incl. '+wL(C.dS)+' telefoondata.'],
-   ['Bouwers ('+cKort+', met z\u2019n tweeën)','Alle bouwtaken samen: '+wB(5597),'Bouw de zonne-wasmachine en de pers: staal zagen en boren, frame, ton, elektra, plaatsen en testen.'],
-   ['Mama van de binnenplaats en haar dochter','21 Taken, samen '+wB(1378),'Zorgen voor de machine op de binnenplaats: opbergen, elke week controleren en gebruikers helpen.'],
-   ['Vakmensen en eerste testwasvrouwen','10 Taken, samen '+wB(310),'Een automonteur en een elektricien keuren de veiligheid; vrouwen doen de eerste proefwas.'],
-   ['Tekenen en techniek (op afstand)','Bedrag vooraf afgesproken','3D-tekeningen en software voor de machines.']
-  ]:[
-   ['Data Collectors in '+cKort,'12 Tasks, together up to '+wL(C.tot)+', plus a fee per compound tip','You talk with women in your area and ask for prices in shops and at the market.'],
-   ['Text checkers (from home)',wL(C.txt)+' per round','Read our texts in '+cTaal+' and say what sounds strange. Incl. '+wL(C.dS)+' phone data.'],
-   ['Builders ('+cKort+', in pairs)','All building tasks together: '+wB(5597),'Build the solar washing machine and the press: cut and drill steel, frame, drum, wiring, install and test.'],
-   ['Mama of the compound and her daughter','21 Tasks, together '+wB(1378),'Look after the machine on the compound: store it, check it every week and help users.'],
-   ['Experts and first test washers','10 Tasks, together '+wB(310),'A car mechanic and an electrician check safety; women do the first test washes.'],
-   ['Drawing and tech (remote)','Fee agreed in advance','3D drawings and software for the machines.']
+  var sums=[
+   [T4('Data Collectors in '+cKort,'Data Collectors in '+cKort,'Data Collectors à '+cKort,'Data Collectors en '+cKort),
+    T4('12 Taken, samen tot '+wL(C.tot)+', plus een vergoeding per erf-tip','12 Tasks, together up to '+wL(C.tot)+', plus a fee per compound tip','12 tâches, jusqu’à '+wL(C.tot)+', plus une indemnité par conseil de cour','12 tareas, hasta '+wL(C.tot)+', más un pago por sugerencia de patio'),
+    T4('Je praat met vrouwen in je buurt en vraagt prijzen in winkels en op de markt.','You talk with women in your area and ask for prices in shops and at the market.','Tu parles avec des femmes de ton quartier et tu demandes les prix en boutique et au marché.','Hablas con mujeres de tu barrio y preguntas precios en tiendas y en el mercado.')],
+   [T4('Teksten nakijken (vanuit huis)','Text checkers (from home)','Relire des textes (depuis chez soi)','Revisar textos (desde casa)'),
+    wL(C.txt)+T4(' per ronde',' per round',' par tour',' por ronda'),
+    T4('Lees onze teksten in het '+cTaal+' en zeg wat vreemd klinkt. Incl. '+wL(C.dS)+' telefoondata.','Read our texts in '+cTaal+' and say what sounds strange. Incl. '+wL(C.dS)+' phone data.','Relis nos textes en '+cTaal+' et indique ce qui sonne étrangement. Incl. '+wL(C.dS)+' de données mobiles.','Lee nuestros textos en '+cTaal+' y señala qué suena raro. Incl. '+wL(C.dS)+' de datos móviles.')],
+   [T4('Bouwers ('+cKort+', met z’n tweeën)','Builders ('+cKort+', in pairs)','Constructeurs ('+cKort+', en binôme)','Constructores ('+cKort+', en pareja)'),
+    T4('Alle bouwtaken samen: ','All building tasks together: ','Toutes les tâches de construction : ','Todas las tareas de construcción: ')+wB(5597),
+    T4('Bouw de zonne-wasmachine en de pers: staal zagen en boren, frame, ton, elektra, plaatsen en testen.','Build the solar washing machine and the press: cut and drill steel, frame, drum, wiring, install and test.','Construis la machine à laver solaire et la presse : couper et percer l’acier, cadre, tambour, câblage, pose et test.','Construye la lavadora solar y la prensa: cortar y perforar acero, marco, tambor, cableado, instalar y probar.')],
+   [T4('Mama van de binnenplaats en haar dochter','Mama of the compound and her daughter','Mama de la cour et sa fille','Mama del patio y su hija'),
+    T4('21 Taken, samen ','21 Tasks, together ','21 tâches, ensemble ','21 tareas, juntas ')+wB(1378),
+    T4('Zorgen voor de machine op de binnenplaats: opbergen, elke week controleren en gebruikers helpen.','Look after the machine on the compound: store it, check it every week and help users.','Prendre soin de la machine dans la cour : la ranger, la vérifier chaque semaine et aider les utilisatrices.','Cuidar la máquina en el patio: guardarla, revisarla cada semana y ayudar a las usuarias.')],
+   [T4('Vakmensen en eerste testwasvrouwen','Experts and first test washers','Artisans et premières laveuses testeuses','Técnicos y primeras lavanderas de prueba'),
+    T4('10 Taken, samen ','10 Tasks, together ','10 tâches, ensemble ','10 tareas, juntas ')+wB(310),
+    T4('Een automonteur en een elektricien keuren de veiligheid; vrouwen doen de eerste proefwas.','A car mechanic and an electrician check safety; women do the first test washes.','Un mécanicien auto et un électricien contrôlent la sécurité ; des femmes font les premiers lavages d’essai.','Un mecánico y un electricista revisan la seguridad; mujeres hacen los primeros lavados de prueba.')],
+   [T4('Tekenen en techniek (op afstand)','Drawing and tech (remote)','Dessin et technique (à distance)','Dibujo y técnica (a distancia)'),
+    T4('Bedrag vooraf afgesproken','Fee agreed in advance','Montant convenu à l’avance','Importe acordado de antemano'),
+    T4('3D-tekeningen en software voor de machines.','3D drawings and software for the machines.','Plans 3D et logiciel pour les machines.','Planos 3D y software para las máquinas.')]
   ];
   sums.forEach(function(s){
    html+='<div class="tsumcard"><b>'+s[0]+'</b><div class="tsumval">'+s[1]+'</div><small>'+s[2]+'</small></div>';
   });
   html+='</div></section>';
 
-  html+='<section class="rbox rb2"><h3 style="margin-top:0">'+(N?'Begin meteen met een open taak':'Start right away with an open task')+'</h3>';
-  html+='<details class="tfoot" style="margin:0 0 10px;padding:8px 10px;border-radius:8px;background:#fff8e1;border:1px solid #f0d68a"><summary><span><b>'+window.__dcRulesKop(N)+'</b> '+(N?'(tik om te lezen)':'(tap to read)')+'</span></summary><ol style="margin:6px 0 0 18px;padding:0">'+window.__dcRulesLi(N,C.pay)+'</ol></details>';
-  html+='<div class="tboard" id="wticketboard"></div><div class="rbox kblauw" style="margin-top:12px"><p style="margin:0 0 8px"><b>'+(N?'Contact met John: het liefst via Telegram':'Contact John: preferably via Telegram')+'</b><br>'+(N?'Voor Data Collectors, bouwers en dochters van de Mama werken we het liefst via <b>Telegram (John Loke)</b>: daar hebben we geen beperkingen van WhatsApp en kunnen onze slimme AI-chatbots je meteen helpen met vragen en foto’s. WhatsApp of e-mail kan natuurlijk ook.':'For Data Collectors, builders and Mama’s daughters we prefer <b>Telegram (John Loke)</b>: it has fewer restrictions than WhatsApp and our helpful AI chatbots can assist you directly with questions and photos. WhatsApp or email works too.')+'</p><div class="eindact"><a class="btn primary" href="https://t.me/JohnLokeHiHappyElectraAfrica" target="_blank" rel="noopener" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none"><span class="hico hico-ballon" aria-hidden="true"></span>Telegram</a><a class="btn" href="https://wa.me/31623164839" target="_blank" rel="noopener" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none"><span class="hico hico-ballon" aria-hidden="true"></span>WhatsApp</a><a class="btn" href="mailto:happy.electra.africa@gmail.com" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none"><span class="hico hico-envelop" aria-hidden="true"></span>'+(N?'E-mail':'Email')+'</a></div></div></section>';
+  html+='<section class="rbox rb2"><h3 style="margin-top:0">'+T4('Begin meteen met een open taak','Start right away with an open task','Commence tout de suite une tâche ouverte','Empieza ahora con una tarea abierta')+'</h3>';
+  html+='<details class="tfoot" style="margin:0 0 10px;padding:8px 10px;border-radius:8px;background:#fff8e1;border:1px solid #f0d68a"><summary><span><b>'+window.__dcRulesKop(N)+'</b> '+T4('(tik om te lezen)','(tap to read)','(touche pour lire)','(toca para leer)')+'</span></summary><ol style="margin:6px 0 0 18px;padding:0">'+window.__dcRulesLi(N,C.pay)+'</ol></details>';
+  html+='<div class="tboard" id="wticketboard"></div><div class="rbox kblauw" style="margin-top:12px"><p style="margin:0 0 8px"><b>'+T4('Contact met John: het liefst via Telegram','Contact John: preferably via Telegram','Contacter John : de préférence via Telegram','Contactar a John: preferiblemente por Telegram')+'</b><br>'+T4(
+    'Voor Data Collectors, bouwers en dochters van de Mama werken we het liefst via <b>Telegram</b>: daar hebben we geen beperkingen van WhatsApp en kunnen onze slimme AI-chatbots je meteen helpen met vragen en foto’s. WhatsApp of e-mail kan natuurlijk ook.',
+    'For Data Collectors, builders and Mama’s daughters we prefer <b>Telegram</b>: it has fewer restrictions than WhatsApp and our helpful AI chatbots can assist you directly with questions and photos. WhatsApp or email works too.',
+    'Pour les Data Collectors, constructeurs et filles de la Mama, nous préférons <b>Telegram</b> : il y a moins de limites que sur WhatsApp et nos chatbots IA peuvent t’aider directement avec tes questions et tes photos. WhatsApp ou e-mail fonctionnent aussi.',
+    'Para Data Collectors, constructores e hijas de la Mama preferimos <b>Telegram</b>: tiene menos límites que WhatsApp y nuestros chatbots de IA te ayudan al instante con dudas y fotos. WhatsApp o correo también sirven.'
+  )+'</p><div class="eindact"><a class="btn primary" href="https://t.me/JohnLokeHiHappyElectraAfrica" target="_blank" rel="noopener" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none"><span class="hico hico-ballon" aria-hidden="true"></span>Telegram</a><a class="btn" href="https://wa.me/31623164839" target="_blank" rel="noopener" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none"><span class="hico hico-ballon" aria-hidden="true"></span>WhatsApp</a><a class="btn" href="mailto:happy.electra.africa@gmail.com" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none"><span class="hico hico-envelop" aria-hidden="true"></span>'+T4('E-mail','Email','E-mail','Correo')+'</a></div></div></section>';
   w.innerHTML=html;
   w.querySelectorAll('[data-wcity]').forEach(function(b){ b.onclick=function(){ window.__workCity=b.dataset.wcity; shortcuts(); }; });
 
   var tb=document.getElementById('wticketboard'); if(!tb) return;
   var cards=[
-   {id:'aanmeld',num:'',cls:'',amt:(N?'Tot ':'Up to ')+wL(C.tot),meta:N?C.pay+' · elk ticket incl. telefoondata ('+wL(C.dS)+'–'+wL(C.dL)+')':C.pay+' · every ticket incl. phone data ('+wL(C.dS)+'–'+wL(C.dL)+')',
-    t:'Data Collector in '+cKort+' <small class="tcode">· DC-T0 – DC-T7</small>',
-    d:N?"<p>Je <b>kiest zelf</b> welke taken je doet en wanneer, ook met pauzes ertussen.</p><p><b>Eerst</b> zoek je samen met ons geschikte binnenplaatsen. <b>Daarna volgen:</b></p><ul><li><b>Gesprekken</b> over wassen, koken en ondernemen</li><li><b>Prijzen opvragen</b> in winkels in je buurt, via telefoon en WhatsApp, op "+C.markt+" en online op AliExpress</li></ul>":"<p>You <b>choose</b> which tasks you do and when, with breaks in between if you like.</p><p><b>First</b> we look together for suitable compounds. <b>After that come:</b></p><ul><li><b>Talks</b> about washing, cooking and running a business</li><li><b>Asking for prices</b> in shops near you, by phone and WhatsApp, at "+C.markt+" and online on AliExpress</li></ul>",
+   {id:'aanmeld',num:'',cls:'',amt:T4('Tot ','Up to ','Jusqu’à ','Hasta ')+wL(C.tot),meta:C.pay+T4(' · elk ticket incl. telefoondata ('+wL(C.dS)+'–'+wL(C.dL)+')',' · every ticket incl. phone data ('+wL(C.dS)+'–'+wL(C.dL)+')',' · chaque tâche inclut les données mobiles ('+wL(C.dS)+'–'+wL(C.dL)+')',' · cada tarea incluye datos móviles ('+wL(C.dS)+'–'+wL(C.dL)+')'),
+    t:T4('Data Collector in ','Data Collector in ','Data Collector à ','Data Collector en ')+cKort+' <small class="tcode">· DC-T0 – DC-T7</small>',
+    d:T4(
+      "<p>Je <b>kiest zelf</b> welke taken je doet en wanneer, ook met pauzes ertussen.</p><p><b>Eerst</b> zoek je samen met ons geschikte binnenplaatsen. <b>Daarna volgen:</b></p><ul><li><b>Gesprekken</b> over wassen, koken en ondernemen</li><li><b>Prijzen opvragen</b> in winkels in je buurt, via telefoon en WhatsApp, op "+C.markt+" en online op AliExpress</li></ul>",
+      "<p>You <b>choose</b> which tasks you do and when, with breaks in between if you like.</p><p><b>First</b> we look together for suitable compounds. <b>After that come:</b></p><ul><li><b>Talks</b> about washing, cooking and running a business</li><li><b>Asking for prices</b> in shops near you, by phone and WhatsApp, at "+C.markt+" and online on AliExpress</li></ul>",
+      "<p>Tu <b>choisis toi-même</b> quelles tâches tu fais et quand, avec des pauses si tu veux.</p><p><b>D’abord</b>, nous cherchons ensemble des cours adaptées. <b>Ensuite viennent :</b></p><ul><li><b>Des entretiens</b> sur la lessive, la cuisine et l’entrepreneuriat</li><li><b>Des relevés de prix</b> dans les boutiques de ton quartier, par téléphone et WhatsApp, à "+C.markt+" et en ligne sur AliExpress</li></ul>",
+      "<p>Tú <b>eliges</b> qué tareas haces y cuándo, con pausas si quieres.</p><p><b>Primero</b> buscamos juntos patios adecuados. <b>Después vienen:</b></p><ul><li><b>Conversaciones</b> sobre lavar, cocinar y emprender</li><li><b>Consultar precios</b> en tiendas cercanas, por teléfono y WhatsApp, en "+C.markt+" y en línea en AliExpress</li></ul>"
+    ),
     prog:dcDone+'/9',pct:Math.round((dcDone/9)*100),done:dcDone>=9,
-    btn:N?'Aanmelden of de taken bekijken ▶':'Sign up or see the tasks ▶'},
-   {id:'taal_ticket',num:'TEXT-T1 | Text Ticket 1',cls:'remote',amt:wL(C.txt),meta:N?C.pay+' · thuis op afstand · incl. '+wL(C.dS)+' telefoondata':C.pay+' · remote from home · incl. '+wL(C.dS)+' phone data',
-    t:N?'Teksten nakijken ('+cTaal+')':'Check the texts ('+cTaal+')',
-    d:N?'Lees de vragen en teksten op deze pagina na en geef aan welke zinnen niet natuurlijk klinken of beter kunnen. Losse taak, helemaal apart van Data Collection.':'Read through the questions and texts on this page and point out sentences that do not sound natural or can be improved. Separate task, unrelated to Data Collection.',
-    prog:txtDone?(N?'✓ Gedaan':'✓ Done'):(N?'Open (0/1)':'Open (0/1)'),pct:txtDone?100:0,done:txtDone,
-    btn:'Start TEXT-T1 ▶'},
-   {id:'sketchup',num:'SKETCH-T1',cls:'remote',amt:N?'Vaktarief × tijd':'Craft rate × time',meta:N?'Op afstand · vooraf afgesproken':'Remote · agreed in advance',
-    t:N?'SketchUp Tekenaar (3D-machines)':'SketchUp Drawer (3D machines)',
-    d:N?'Teken de pers, wasmachine en kookapparaten netjes in SketchUp. Alle maten en 3D-voorbeelden staan al klaar.':'Draw the press, washing machine and cooking devices neatly in SketchUp. All measurements and 3D examples are ready.',
-    prog:N?'Open':'Open',pct:0,done:false,
-    btn:N?'Bekijk SketchUp-ticket ▶':'View SketchUp ticket ▶'},
-   {id:'jong_gh',num:'BUILD-T1',cls:'market',amt:(N?'Alle bouwtaken: ':'All building tasks: ')+wB(5597),meta:N?cKort+' · '+C.pay+' per afgerond ticket':cKort+' · '+C.pay+' per completed ticket',
-    t:N?'Meebouwen aan de zonne-wasmachine en de pers ('+cKort+')':'Build the solar washing machine and the press ('+cKort+')',
-    d:N?'Bouw in tweetallen aan het stalen frame (bouten, niet lassen), de ton, de pers en de elektra — stap voor stap per goedgekeurd ticket.':'Build in pairs on the steel frame (bolted, no welding), drum, press and wiring — step by step per approved ticket.',
-    prog:N?'Start na marktmetingen':'Starts after market checks',pct:0,done:false,
-    btn:N?'Meer over meebouwen ▶':'More about building ▶'},
-   {id:'ondernemer',num:'ENTRE-T1',cls:'',amt:N?'21+ tickets · beheer':'21+ tickets · management',meta:N?cKort+' · vergoeding per taak':cKort+' · fee per task',
-    t:N?'Sociaal ondernemen in je buurt':'Social entrepreneurship in your area',
-    d:N?'Plaats en beheer apparaten op binnenplaatsen in je eigen wijk en verdien per afgeronde beheer- of begeleidingstaak.':'Place and manage devices in compounds in your own area and earn per completed management or support task.',
-    prog:N?'Start na eerste proef':'Starts after first trial',pct:0,done:false,
-    btn:N?'Bekijk ondernemersrol ▶':'View entrepreneur role ▶'},
-   {id:'jong_nl',num:'NL-T1',cls:'remote',amt:N?'Vrijwillig / op afspraak':'Voluntary / by agreement',meta:N?'Nederland · op afstand':'Netherlands · remote',
-    t:N?'Meedenken & meebouwen (Nederland)':'Think & build along (Netherlands)',
-    d:N?'Help mee met tijd, tekeningen, software of slimme oplossingen vanuit Nederland.':'Help out with time, drawings, software or smart solutions from the Netherlands.',
-    prog:N?'Open':'Open',pct:0,done:false,
-    btn:N?'Doe mee vanuit NL ▶':'Join from NL ▶'}
+    btn:T4('Aanmelden of de taken bekijken ▶','Sign up or see the tasks ▶','S’inscrire ou voir les tâches ▶','Inscribirse o ver las tareas ▶')},
+   {id:'taal_ticket',num:'TEXT-T1 | Text Ticket 1',cls:'remote',amt:wL(C.txt),meta:C.pay+T4(' · thuis op afstand · incl. '+wL(C.dS)+' telefoondata',' · remote from home · incl. '+wL(C.dS)+' phone data',' · depuis chez soi · incl. '+wL(C.dS)+' données mobiles',' · desde casa · incl. '+wL(C.dS)+' datos móviles'),
+    t:T4('Teksten nakijken ('+cTaal+')','Check the texts ('+cTaal+')','Relire les textes ('+cTaal+')','Revisar los textos ('+cTaal+')'),
+    d:T4('Lees de vragen en teksten op deze pagina na en geef aan welke zinnen niet natuurlijk klinken of beter kunnen. Losse taak, helemaal apart van Data Collection.','Read through the questions and texts on this page and point out sentences that do not sound natural or can be improved. Separate task, unrelated to Data Collection.','Relis les questions et les textes de cette page et signale les phrases qui ne sonnent pas naturel ou peuvent être améliorées. Tâche séparée, indépendante de la collecte de données.','Revisa las preguntas y textos de esta página e indica qué frases no suenan naturales o pueden mejorar. Tarea separada de la recolección de datos.'),
+    prog:txtDone?T4('✓ Gedaan','✓ Done','✓ Fait','✓ Hecho'):T4('Open (0/1)','Open (0/1)','Ouvert (0/1)','Abierta (0/1)'),pct:txtDone?100:0,done:txtDone,
+    btn:T4('Start TEXT-T1 ▶','Start TEXT-T1 ▶','Démarrer TEXT-T1 ▶','Iniciar TEXT-T1 ▶')},
+   {id:'sketchup',num:'SKETCH-T1',cls:'remote',amt:T4('Vaktarief × tijd','Craft rate × time','Tarif métier × temps','Tarifa de oficio × tiempo'),meta:T4('Op afstand · vooraf afgesproken','Remote · agreed in advance','À distance · convenu à l’avance','A distancia · acordado antes'),
+    t:T4('SketchUp Tekenaar (3D-machines)','SketchUp Drawer (3D machines)','Dessinateur SketchUp (machines 3D)','Dibujante SketchUp (máquinas 3D)'),
+    d:T4('Teken de pers, wasmachine en kookapparaten netjes in SketchUp. Alle maten en 3D-voorbeelden staan al klaar.','Draw the press, washing machine and cooking devices neatly in SketchUp. All measurements and 3D examples are ready.','Dessine proprement la presse, la machine à laver et les appareils de cuisine dans SketchUp. Toutes les mesures et les modèles 3D sont prêts.','Dibuja la prensa, la lavadora y los equipos de cocina en SketchUp. Todas las medidas y ejemplos 3D están listos.'),
+    prog:T4('Open','Open','Ouvert','Abierta'),pct:0,done:false,
+    btn:T4('Bekijk SketchUp-ticket ▶','View SketchUp ticket ▶','Voir la tâche SketchUp ▶','Ver tarea SketchUp ▶')},
+   {id:'jong_gh',num:'BUILD-T1',cls:'market',amt:T4('Alle bouwtaken: ','All building tasks: ','Toutes les tâches de construction : ','Todas las tareas de construcción: ')+wB(5597),meta:cKort+' · '+C.pay+T4(' per afgerond ticket',' per completed ticket',' par tâche terminée',' por tarea completada'),
+    t:T4('Meebouwen aan de zonne-wasmachine en de pers ('+cKort+')','Build the solar washing machine and the press ('+cKort+')','Construire la machine à laver solaire et la presse ('+cKort+')','Construir la lavadora solar y la prensa ('+cKort+')'),
+    d:T4('Bouw in tweetallen aan het stalen frame (bouten, niet lassen), de ton, de pers en de elektra — stap voor stap per goedgekeurd ticket.','Build in pairs on the steel frame (bolted, no welding), drum, press and wiring — step by step per approved ticket.','Construis en binôme le cadre en acier (boulonné, sans soudure), le tambour, la presse et le câblage — étape par étape par tâche approuvée.','Construye en pareja el marco de acero (atornillado, sin soldar), el tambor, la prensa y el cableado — paso a paso por tarea aprobada.'),
+    prog:T4('Start na marktmetingen','Starts after market checks','Démarre après les relevés de marché','Empieza tras los relevamientos de mercado'),pct:0,done:false,
+    btn:T4('Meer over meebouwen ▶','More about building ▶','En savoir plus sur la construction ▶','Más sobre construir ▶')},
+   {id:'ondernemer',num:'ENTRE-T1',cls:'',amt:T4('21+ tickets · beheer','21+ tickets · management','21+ tâches · gestion','21+ tareas · gestión'),meta:cKort+T4(' · vergoeding per taak',' · fee per task',' · indemnité par tâche',' · pago por tarea'),
+    t:T4('Sociaal ondernemen in je buurt','Social entrepreneurship in your area','Entrepreneuriat social dans ton quartier','Emprendimiento social en tu barrio'),
+    d:T4('Plaats en beheer apparaten op binnenplaatsen in je eigen wijk en verdien per afgeronde beheer- of begeleidingstaak.','Place and manage devices in compounds in your own area and earn per completed management or support task.','Installe et gère des appareils dans les cours de ton quartier et gagne une indemnité par tâche de gestion ou d’accompagnement terminée.','Instala y gestiona equipos en patios de tu barrio y cobra por cada tarea de gestión o apoyo completada.'),
+    prog:T4('Start na eerste proef','Starts after first trial','Démarre après le premier essai','Empieza tras la primera prueba'),pct:0,done:false,
+    btn:T4('Bekijk ondernemersrol ▶','View entrepreneur role ▶','Voir le rôle d’entrepreneur ▶','Ver rol de emprendedor ▶')},
+   {id:'jong_nl',num:'NL-T1',cls:'remote',amt:T4('Vrijwillig / op afspraak','Voluntary / by agreement','Bénévole / sur accord','Voluntario / por acuerdo'),meta:T4('Nederland · op afstand','Netherlands · remote','Pays-Bas · à distance','Países Bajos · a distancia'),
+    t:T4('Meedenken & meebouwen (Nederland)','Think & build along (Netherlands)','Réfléchir et construire ensemble (Pays-Bas)','Pensar y construir juntos (Países Bajos)'),
+    d:T4('Help mee met tijd, tekeningen, software of slimme oplossingen vanuit Nederland.','Help out with time, drawings, software or smart solutions from the Netherlands.','Aide avec ton temps, des dessins, du logiciel ou des solutions malines depuis les Pays-Bas.','Ayuda con tu tiempo, dibujos, software o soluciones desde los Países Bajos.'),
+    prog:T4('Open','Open','Ouvert','Abierta'),pct:0,done:false,
+    btn:T4('Doe mee vanuit NL ▶','Join from NL ▶','Participer depuis les Pays-Bas ▶','Participar desde Países Bajos ▶')}
   ];
   var rulesSmall=N?'Spelregels ticket: geen vast dienstverband · uitbetaling via MoMo binnen 2 dagen nadat John je werk heeft goedgekeurd (ticketcode = betaalreferentie; MoMo-kosten betalen wij) · geen namen/gezichten op foto\u2019s · eerlijk en zorgvuldig werken.':'Ticket rules: no permanent employment · MoMo payout within 2 days after John has approved your work (ticket code = payment reference; we pay the MoMo fee) · no names/faces in photos · honest, careful work.';
   cards.forEach(function(c){
@@ -1342,7 +1376,7 @@ const PRESET = {
   hh_mix:{hkGroot:0,hkKlein:4,hkZakje:0,gasMaat:3,gasKeer:1,gasBedrag:62,hkRest:20,gasRest:50}};
 const seenN=new Set(); const BASE0 = Object.assign({}, BASE); /* vaste testwaarden voor de Rekencontrole: gedeelde instellingen uit de database mogen die niet veranderen */
 let S = Object.assign({}, BASE);
-let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ /* 0.95 */ /* 0.96 */ /* 0.97 */ modelStamp="03-12-2026 21:22 (version 0.124)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
+let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ /* 0.95 */ /* 0.96 */ /* 0.97 */ modelStamp="03-12-2026 21:35 (version 0.125)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
 window.__cur=function(){return curPref};
 
 /* ---------- Rollen ---------- */
@@ -1393,7 +1427,7 @@ const RNX={
  fr:{hh_charcoal:"Je veux cuisiner moins cher et meilleur",hh_gas:"Je cuisine au gaz",hh_mix:"Je cuisine au charbon, au gaz ou à l'électricité",mama:"Je suis la Mama de notre cour",jong_gh:"Je veux construire avec vous !",interview:"Je parle avec une voisine",wasvrouw:"Je veux laver plus de linge",bwo_worker:"Je travaille dans une organisation partenaire",tech:"Je suis technicien(ne)",giver_gh:"Je veux faire un don ou être bénévole",giver:"Je veux faire un don ou être bénévole",buddy:"Je suis binôme dans un projet",gh_nl:"Je suis africain(e)",jong_nl:"Je veux construire avec vous !",tfz:"Je suis bénévole à l'atelier",bwo_visitor:"Je visite l'organisation partenaire",ondernemer:"Je veux entreprendre avec un impact social",john:"Tous les détails !"},
  su:{},
  sw:{hh_charcoal:"Napika kwa mkaa",hh_mix:"Napika kwa mkaa, gesi au umeme",mama:"Mimi ni Mama wa boma letu (compound)",jong_gh:"Nina hamu kubwa ya kujenga!",wasvrouw:"Ninafua nguo ili kupata pesa",giver_gh:"Nataka kuchangia au kujitolea",giver:"Nataka kuchangia au kujitolea",gh_nl:"Mimi ni Mghana",jong_nl:"Nina hamu kubwa ya kujenga!",john:"Maelezo yote!"}};
-const LANGNOTE={es:"Traducción en preparación: el sitio se está revisando. Por ahora, la mayor parte del texto sigue en inglés.",fr:"Traduction en préparation : le site est en cours de relecture. Pour l'instant, la plupart du texte est encore en anglais.",su:"Susu: translation in preparation, the site is being reviewed. For now most of the text is in English.",sw:"Tafsiri inaandaliwa: tovuti inakaguliwa. Kwa sasa maandishi mengi bado ni kwa Kiingereza."};
+const LANGNOTE={es:"Traducción en revisión: avísanos si alguna frase suena rara.",fr:"Traduction en cours de relecture : signale-nous volontiers si une phrase sonne étrangement.",su:"Susu: translation in preparation, the site is being reviewed. For now most of the text is in English.",sw:"Tafsiri inaandaliwa: tovuti inakaguliwa. Kwa sasa maandishi mengi bado ni kwa Kiingereza."};
 function locS(x){ if(city==="kumasi"||typeof x!=="string") return x; const c=cityCfg(); return x.replace(/Kumasi/g,c.n).replace(/\bGhana\b(?! type)/g,cName()).replace(/mobile money/gi,c.mm); }
 function localizeDOM(){ if(city==="kumasi") return; const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>(/Kumasi|Ghana|obile [Mm]oney/.test(n.nodeValue)&&n.parentNode&&!n.parentNode.closest("script,style,textarea,#piewrap,#johnview,#cityseg"))?1:3}); const L=[]; while(w.nextNode()) L.push(w.currentNode); L.forEach(n=>{ n.nodeValue=locS(n.nodeValue); }); }
 function paintCity(){ const Q={nl:"Waar woon je?",en:"Where do you live?",fr:"Où habitez-vous ?",es:"¿Dónde vives?",tw:"Wo te he?",sw:"Unaishi wapi?"}; document.getElementById("citylab").textContent=cityLbl(); /* 18-11-2026: "Waar woon je?" weg; de kop "Ik woon in Afrika/Kumasi" staat nu boven de steden */
@@ -2944,7 +2978,7 @@ function draftHead(){ const nl=lang==="nl", em=(document.getElementById("myemail
   const sj=nl?"Reactie op het Hi Happy Electra Verhaal":"Reply to the Hi Happy Electra Story"; document.getElementById("subjv").textContent=sj;
   document.getElementById("sendmail").textContent=nl?"Verstuur naar Happy Electra":"Send to Happy Electra"; /* PAUZE 30-10-2026: emoji envelop weg */ return sj; }
 function fitSegs(){ document.querySelectorAll("header .seg").forEach(sg=>{ const bs=sg.querySelectorAll("button"); bs.forEach(b=>{ b.style.fontSize=""; b.style.padding=""; }); const w=sg.parentElement.clientWidth; let f=16, g=0; while((sg.scrollWidth>sg.clientWidth+1||[...bs].some(x=>x.scrollWidth>x.clientWidth+1))&&f>7&&g++<40){ f-=0.5; bs.forEach(b=>{ b.style.fontSize=f+"px"; b.style.padding="10px "+Math.max(3,Math.round(f*0.55))+"px"; }); } }); }
-window.addEventListener("resize",fitSegs); window.addEventListener("load",()=>{ setTimeout(fitSegs,150); setTimeout(fitSegs,700); }); try{ document.fonts&&document.fonts.ready.then(()=>{ fitSegs(); fitTitle(); }); }catch(e){}
+window.addEventListener("resize",fitSegs); window.addEventListener("load",()=>{ setTimeout(fitSegs,150); setTimeout(fitSegs,700); }); (function(){ var _trT=null; new MutationObserver(function(){ if(uiLang==="nl"||uiLang==="en"||!TRL[uiLang]) return; clearTimeout(_trT); _trT=setTimeout(function(){ try{ trDOM(); }catch(e){} }, 50); }).observe(document.body,{childList:true,subtree:true}); })(); try{ document.fonts&&document.fonts.ready.then(()=>{ fitSegs(); fitTitle(); }); }catch(e){}
 function fitTitle(){ const h=document.querySelector("header h1"); if(!h) return; h.style.fontSize=""; let px=parseFloat(getComputedStyle(h).fontSize); const w=h.parentElement.clientWidth; let g=0; while(h.scrollWidth>w&&px>12&&g++<60){ px-=1; h.style.fontSize=px+"px"; } }
 window.addEventListener("resize",fitTitle);
 const ghCtry=()=>cityPicked?cName():Xl("Afrika","Africa");
@@ -6788,10 +6822,9 @@ setTimeout(draw,400);
     const b = document.querySelector('.seg.lang button[aria-pressed="true"]');
     return (b ? b.id.replace('lang-', '') : 'en') || 'en';
   }
-  function curLang(useUI){
+  function curLang(){
     const id = uiCode();
-    if (useUI && LANG_MAP[id]) return id;
-    return id === 'nl' ? 'nl' : 'en';
+    return LANG_MAP[id] ? id : 'en';
   }
 
   function pickVoice(useUI){
