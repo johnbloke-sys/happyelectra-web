@@ -1014,6 +1014,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
 <details class="rules"><summary data-t="rulesH" class="hicb hicb-boek"></summary><div id="rules"></div></details>
 </div>
 </section>
+<div id="workwrap"></div>
 <div id="bbar" role="group" aria-label="Meer / More">
  <div class="bitem" id="bi-kennis"></div>
  <div class="bitem" id="bi-3d"><button type="button" class="btn bbtn" id="bb-3d"></button></div>
@@ -1377,7 +1378,7 @@ const PRESET = {
   hh_mix:{hkGroot:0,hkKlein:4,hkZakje:0,gasMaat:3,gasKeer:1,gasBedrag:62,hkRest:20,gasRest:50}};
 const seenN=new Set(); const BASE0 = Object.assign({}, BASE); /* vaste testwaarden voor de Rekencontrole: gedeelde instellingen uit de database mogen die niet veranderen */
 let S = Object.assign({}, BASE);
-let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ /* 0.95 */ /* 0.96 */ /* 0.97 */ modelStamp="04-12-2026 09:05 (version 0.133)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
+let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ /* 0.95 */ /* 0.96 */ /* 0.97 */ modelStamp="04-12-2026 11:15 (version 0.134)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
 window.__cur=function(){return curPref};
 
 /* ---------- Rollen ---------- */
@@ -1526,7 +1527,7 @@ const TRL={}, TRLOAD={}, TRDONE=new Set();
 const trKey=s=>String(s).replace(/<[^>]*>/g,"").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim().replace(/(GH₵|GNF|KSh|€)/g,"¤").replace(/\d+(?:[.,]\d+)*/g,"#");
 const trFill=(tpl,src)=>{ const s=String(src).replace(/<[^>]*>/g,""), cur=s.match(/GH₵|GNF|KSh|€/g)||[], nums=s.match(/\d+(?:[.,]\d+)*/g)||[]; let ci=0,ni=0; return tpl.replace(/¤|#/g,m=>m==="¤"?(cur[ci++]||""):(nums[ni++]||"")); };
 const TRX=(src,l)=>{ if(!l||!TRL[l]||typeof src!=="string"||!src) return null; if(/<(li|ul|ol|table|tr|td|div|h3)\b/i.test(src)) return null; const e=TRL[l][trKey(src)]; return e?trFill(e,src):null; };
-function ensureTR(){ ["tw","sw","su","es","fr"].forEach(l=>{ if((uiLang===l||lang===l)&&!TRL[l]&&!TRLOAD[l]){ TRLOAD[l]=1; const s=document.createElement("script"); s.src="tr_"+l+".js?v=0.133"; s.onload=()=>{ try{ TRL[l]=(window.__TRL||{})[l]||{}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=true; ln.textContent=""; } applyAll(); }catch(e){} }; s.onerror=()=>{ TRL[l]={}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=false; ln.textContent="Translation file could not load offline (tr_"+l+".js). Reconnect once to cache it."; } }; document.head.appendChild(s); } }); }
+function ensureTR(){ ["tw","sw","su","es","fr"].forEach(l=>{ if((uiLang===l||lang===l)&&!TRL[l]&&!TRLOAD[l]){ TRLOAD[l]=1; const s=document.createElement("script"); s.src="tr_"+l+".js?v=0.134"; s.onload=()=>{ try{ TRL[l]=(window.__TRL||{})[l]||{}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=true; ln.textContent=""; } applyAll(); }catch(e){} }; s.onerror=()=>{ TRL[l]={}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=false; ln.textContent="Translation file could not load offline (tr_"+l+".js). Reconnect once to cache it."; } }; document.head.appendChild(s); } }); }
 function trDOM(){ TRDONE.forEach(n=>{ if(n.__o!==undefined&&n.isConnected&&n.nodeValue===n.__t) n.nodeValue=n.__o; }); TRDONE.clear(); const l=uiLang; if(!TRL[l]||l==="en"||l==="nl") return; const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const v=n.nodeValue; if(!v||v.trim().length<3) return NodeFilter.FILTER_REJECT; const p=n.parentNode; if(!p||/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(p.tagName)) return NodeFilter.FILTER_REJECT; return NodeFilter.FILTER_ACCEPT; }}); const list=[]; let n; while((n=w.nextNode())) list.push(n); list.forEach(n=>{ const v=n.nodeValue, lead=v.match(/^\s*/)[0], trail=v.match(/\s*$/)[0], core=v.trim(); let r=TRX(core,l); /* 19-11-2026: was const: de zin-voor-zin vertaling gaf een fout en brak alle vertalingen af */ if(!r&&core.length>18){ /* 30-10-2026: gemengde tekstknoop (deels vertaald, deels Engels): per zin vertalen */ const ps=core.split(/(?<=[.!?])(?=[A-ZÁÉÍÓÚÑÀÂÊÔÇ¡¿])|(?<=[.!?])\s+/); if(ps.length>1){ let ch=false; const o=ps.map(p=>{ const q=TRX(p.trim(),l); if(q){ ch=true; return q; } return p; }); if(ch) r=o.join(" "); } } if(r&&r!==core){ n.__o=v; n.nodeValue=lead+r+trail; n.__t=n.nodeValue; TRDONE.add(n); } }); document.querySelectorAll("[aria-label],[title],[placeholder]").forEach(el=>{ ["aria-label","title","placeholder"].forEach(at=>{ const cur=el.getAttribute(at); if(!cur||cur.trim().length<3) return; const ok="__oa_"+at; if(el[ok]===undefined) el[ok]=cur; const r=TRX(el[ok].trim(),l); if(r&&r!==cur) el.setAttribute(at,r); }); }); }
 const t = k => { if(TX[uiLang]&&TX[uiLang][k]!==undefined) return TX[uiLang][k]; if(lang==="tw"){ const x=TRX(T.en[k],"tw"); if(x) return x; if(T.tw[k]!==undefined) return T.tw[k]; twMiss("t:"+k); return T.en[k]||k; } if(lang==='en'&&uiLang!=='en'){ const x=TRX(T.en[k],uiLang); if(x) return x; } return (T[lang] && T[lang][k]) || T.nl[k] || k; };
 const Xl=(a,b,c)=>lang==="nl"?a:(lang==="tw"?(TRX(b,"tw")||((c===undefined||c==="")?(twMiss(a),b):c)):(TRX(b,uiLang)||b)); /* 30-10-2026: vertaalbestanden eerst; lege Twi-tekst valt terug op Engels */
@@ -3527,6 +3528,7 @@ function applyAll(){
   try{ if(window.__onLangRefresh) window.__onLangRefresh(); }catch(e){}
   try{ if(window.__draw7) window.__draw7(); }catch(e){}
   try{ if(window.__drawTour) window.__drawTour(); }catch(e){}
+  try{ if(window.__drawWorkMode) window.__drawWorkMode(); }catch(e){}
 }
 document.getElementById("wa").addEventListener("click",()=>{ track("whatsapp"); flushTrack(); });
 
@@ -7216,6 +7218,256 @@ setTimeout(draw,400);
   /* pas na de eerste tik van de bezoeker een extra stap in de geschiedenis zetten (anders negeren telefoons hem) */
   document.addEventListener('click',function(){ setTimeout(arm,0); },true);
   window.__heBackBtn=backBtn;
+})();
+</script>
+<style>
+#workwrap{max-width:760px;margin:20px auto 10px;display:flex;flex-direction:column;gap:12px}
+#workwrap .wtogrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#worktoggle{min-height:48px;padding:10px 16px;border-radius:12px;border:2px solid var(--line,#cbd5e1);background:var(--panel,#fff);color:var(--ink,#1d2433);font:700 15.5px/1.25 var(--f-body,system-ui,sans-serif);display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:background .15s,border-color .15s}
+#worktoggle[aria-pressed="true"]{background:var(--indigo,#2a3a8f);border-color:var(--indigo,#2a3a8f);color:#fff}
+#workwrap .wshowbtn{min-height:44px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--line,#cbd5e1);background:var(--panel,#fff);color:var(--ink,#1d2433);font:600 14px/1.2 var(--f-body,system-ui,sans-serif);cursor:pointer}
+#workwrap .wbox h3{margin:0 0 8px;display:flex;align-items:center;gap:8px;font-size:1.1rem}
+#workwrap .wbox p{margin:0 0 8px;line-height:1.5}
+#workwrap .wbox ul{margin:4px 0 10px;padding-left:20px}
+#workwrap .wbox li{margin:4px 0;line-height:1.45}
+#workwrap .wacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+#workwrap .wacts button{min-height:44px;padding:8px 14px;border-radius:10px;font-size:14.5px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+#workwrap .wstats{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}
+#workwrap .wpill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:var(--panel,#fff);border:1px solid var(--line,#cbd5e1);font-size:13.5px;font-weight:600}
+:root[data-theme="dark"] #worktoggle[aria-pressed="false"],:root[data-theme="dark"] #workwrap .wshowbtn,:root[data-theme="dark"] #workwrap .wpill{background:#1e293b;color:#f1f5f9;border-color:#475569}
+</style>
+<script>
+/* 04-12-2026 (v0.134): Open werkplek ("Samen werken" aan/uit) — standaard Uit, direct 7-talig (Stijlgids Hfd. 11 & 12.6) */
+(function(){
+  const K_ON = 'he_workmode', K_HIDE = 'he_workmode_hide';
+  const I18N = {
+    nl: {
+      btn: 'Samen werken',
+      title: 'Eén open werkplek',
+      lead: 'Hier werk je met ons mee op dezelfde pagina als iedereen. Je ziet precies welke afspraken vaststaan, welke cijfers we nog testen en welke taken nu openstaan.',
+      how: 'Zo werken we samen:',
+      b1: '<b>Eén plek:</b> geen losse bestanden en minder misverstanden in losse chatberichten, want iedereen leest dezelfde tekst.',
+      b2: '<b>Eerst meten:</b> we kijken op de binnenplaats wat echt werkt, en jij helpt om schattingen te verbeteren.',
+      b3: '<b>Samen testen:</b> je kiest zelf wat je doet en je mag altijd stoppen. Er is niets toegezegd.',
+      foot: 'Tik nog een keer op Samen werken als je weer rustig alleen het verhaal wilt lezen.',
+      listen: 'Luister', stop: 'Stop', hide: 'Verberg uitleg', show: 'Toon uitleg',
+      ovTitle: 'Jouw overzicht',
+      ovLead: 'Geen oordeel, alleen een rustig beeld van wat jij op deze telefoon hebt bekeken of opgeslagen.',
+      codeLbl: 'Jouw code', codeNone: 'komt bij eerste vraag',
+      navLbl: 'Menu bekeken', adLbl: 'Details bekeken', qLbl: 'Vragenlijsten',
+      openTasks: 'Bekijk open taken ▶'
+    },
+    en: {
+      btn: 'Work together',
+      title: 'One open workspace',
+      lead: 'Here you work with us on the same page as everyone else. You see which agreements are set, which numbers we are still testing and which tasks are open now.',
+      how: 'How we work together:',
+      b1: '<b>One place:</b> no loose files and fewer misunderstandings in separate chat messages, because everyone reads the same text.',
+      b2: '<b>Measure first:</b> we check in the compound what really works, and you help improve our estimates.',
+      b3: '<b>Test together:</b> you choose what you do and you can always stop. Nothing is promised.',
+      foot: 'Tap Work together again if you want to calmly read only the story.',
+      listen: 'Listen', stop: 'Stop', hide: 'Hide explanation', show: 'Show explanation',
+      ovTitle: 'Your overview',
+      ovLead: 'No judgement, just a calm view of what you have viewed or saved on this phone.',
+      codeLbl: 'Your code', codeNone: 'created at first question',
+      navLbl: 'Menu viewed', adLbl: 'Details viewed', qLbl: 'Questionnaires',
+      openTasks: 'View open tasks ▶'
+    },
+    fr: {
+      btn: 'Travailler ensemble',
+      title: 'Un seul espace ouvert',
+      lead: 'Ici tu travailles avec nous sur la même page que tout le monde. Tu vois exactement quels accords sont fixés, quels chiffres nous testons encore et quelles tâches sont ouvertes.',
+      how: 'Comment nous travaillons ensemble :',
+      b1: '<b>Un seul endroit :</b> pas de fichiers séparés et moins de malentendus dans des messages isolés, car tout le monde lit le même texte.',
+      b2: '<b>Mesurer d’abord :</b> nous vérifions dans la concession ce qui marche vraiment, et tu aides à améliorer nos estimations.',
+      b3: '<b>Tester ensemble :</b> tu choisis toi-même ce que tu fais et tu peux toujours arrêter. Rien n’est promis.',
+      foot: 'Touche encore une fois Travailler ensemble si tu veux relire calmement seulement l’histoire.',
+      listen: 'Écouter', stop: 'Arrêter', hide: 'Masquer l’explication', show: 'Afficher l’explication',
+      ovTitle: 'Ton aperçu',
+      ovLead: 'Aucun jugement, juste une vue simple de ce que tu as consulté ou enregistré sur ce téléphone.',
+      codeLbl: 'Ton code', codeNone: 'créé à la 1re question',
+      navLbl: 'Menu consulté', adLbl: 'Détails consultés', qLbl: 'Questionnaires',
+      openTasks: 'Voir les tâches ouvertes ▶'
+    },
+    es: {
+      btn: 'Trabajar juntos',
+      title: 'Un solo espacio abierto',
+      lead: 'Aquí trabajas con nosotros en la misma página que todos. Ves qué acuerdos están fijados, qué cifras seguimos probando y qué tareas están abiertas ahora.',
+      how: 'Cómo trabajamos juntos:',
+      b1: '<b>Un solo lugar:</b> sin archivos sueltos y menos malentendidos en mensajes separados, porque todos leen el mismo texto.',
+      b2: '<b>Medir primero:</b> comprobamos en el patio qué funciona de verdad, y tú ayudas a mejorar las estimaciones.',
+      b3: '<b>Probar juntos:</b> tú eliges qué haces y siempre puedes parar. No se promete nada.',
+      foot: 'Toca otra vez Trabajar juntos si quieres leer con calma solo la historia.',
+      listen: 'Escuchar', stop: 'Parar', hide: 'Ocultar explicación', show: 'Mostrar explicación',
+      ovTitle: 'Tu resumen',
+      ovLead: 'Sin juicios, solo una vista sencilla de lo que has visto o guardado en este teléfono.',
+      codeLbl: 'Tu código', codeNone: 'se crea en la 1.ª pregunta',
+      navLbl: 'Menú visto', adLbl: 'Detalles vistos', qLbl: 'Cuestionarios',
+      openTasks: 'Ver tareas abiertas ▶'
+    },
+    sw: {
+      btn: 'Fanya kazi pamoja',
+      title: 'Eneo moja la wazi',
+      lead: 'Hapa unafanya kazi nasi kwenye ukurasa uleule kama kila mtu. Unaona ni makubaliano yapi yako wazi, ni namba zipi bado tunajaribu na ni kazi zipi ziko wazi sasa.',
+      how: 'Jinsi tunavyofanya kazi pamoja:',
+      b1: '<b>Sehemu moja:</b> hakuna faili tofauti na hakuna mkanganyiko kwenye ujumbe wa simu, kwa sababu kila mtu anasoma maandishi yaleyale.',
+      b2: '<b>Pima kwanza:</b> tunaangalia katika boma kile kinachofanya kazi kweli, na wewe unasaidia kuboresha makadirio yetu.',
+      b3: '<b>Jaribu pamoja:</b> unachagua mwenyewe unachofanya na unaweza kuacha wakati wowote. Hakuna kilichoahidiwa.',
+      foot: 'Gusa tena Fanya kazi pamoja kama unataka kusoma hadithi pekee kwa utulivu.',
+      listen: 'Sikiliza', stop: 'Simamisha', hide: 'Ficha maelezo', show: 'Onyesha maelezo',
+      ovTitle: 'Muhtasari wako',
+      ovLead: 'Hakuna hukumu, ni picha tulivu tu ya ulichotazama au kuhifadhi kwenye simu hii.',
+      codeLbl: 'Msimbo wako', codeNone: 'unatengenezwa swali la 1',
+      navLbl: 'Menyu zilizotazamwa', adLbl: 'Maelezo yaliyotazamwa', qLbl: 'Dodoso',
+      openTasks: 'Tazama kazi zilizo wazi ▶'
+    },
+    tw: {
+      btn: 'Yɛ adwuma bom',
+      title: 'Adwumayɛbea baako a ɛda hɔ',
+      lead: 'Ɛha na wo ne yɛn yɛ adwuma wɔ kratafa koro no ara so te sɛ obiara. Wohu nhyehyɛe a ɛtim, nkontaa a yɛda so resɔ ahwɛ ne nnwuma a ɛda hɔ seesei.',
+      how: 'Sɛnea yɛbom yɛ adwuma:',
+      b1: '<b>Baabi baako:</b> krataa foforo biara nni hɔ na nkrasɛm mu mfomso so tew, efisɛ obiara kenkan asɛm koro no ara.',
+      b2: '<b>Susuw di kan:</b> yɛhwɛ wɔ fie kɛse no mu nea ɛyɛ adwuma ankasa, na woboa ma yɛn nsusuwii yɛ yiye.',
+      b3: '<b>Sɔ hwɛ bom:</b> wo ara paw nea wopɛ sɛ woyɛ na wubetumi agyae bere biara. Yɛnhyɛɛ bɔ biara.',
+      foot: 'Mia Yɛ adwuma bom so bio sɛ wopɛ sɛ wokenkan asɛm no nko ara dwoodwoo.',
+      listen: 'Tie', stop: 'Gyae', hide: 'Fa nkyerɛkyerɛmu sie', show: 'Kyerɛ nkyerɛkyerɛmu',
+      ovTitle: 'Wo nsɛm mua',
+      ovLead: 'Atemmu biara nni mu, na mmom nea woahwɛ anaa woasie wɔ telefon yi so nko ara.',
+      codeLbl: 'Wo koodu', codeNone: 'ɛba wɔ asɛmmisa 1 so',
+      navLbl: 'Mɛnu a woahwɛ', adLbl: 'Nsɛm mua a woahwɛ', qLbl: 'Nsɛmmisa',
+      openTasks: 'Hwɛ nnwuma a ɛda hɔ ▶'
+    },
+    su: {
+      btn: 'Wali kɔɔra',
+      title: 'Wali-yire keren naxan rabixi',
+      lead: 'Be i walima muxu ra kɛɛnɛ keren na ma alo mixi birin. I a toma bɛɛ naxee tɛngɛxi, kɔntɛ naxee muxu a matofe nun wali naxee rabixi yakɔsi.',
+      how: 'Won walima kɔɔra ki naxɛ:',
+      b1: '<b>Yire keren:</b> kɛɛnɛ gbɛtɛ mu na, mesazi gbegbe mu mixi rabaama, barima mixi birin sɛbɛli keren xaranma.',
+      b2: '<b>Mankɛ fɔlɔ:</b> muxu a matoma banxi kui naxan walima nɔndi ra, i malima kɔntɛe masarafe.',
+      b3: '<b>Mato kɔɔra:</b> i yɛtɛ sugandima i naxan rabafe i nɔma a radanfe waxati birin. Fe yo mu yɛtɛ sɛbɛxi.',
+      foot: 'Wali kɔɔra makɔrɛ sɔnɔn xa i waxi xaabi keren xaranfe xanuntanyi ra.',
+      listen: 'A mɛ', stop: 'A radan', hide: 'Falaa rabaa', show: 'Falaa masen',
+      ovTitle: 'I xa matofe',
+      ovLead: 'Kiiti mu na a kui, a i xa matofe nun ratangafe keren masenma yi telefɔn ma.',
+      codeLbl: 'I xa kodi', codeNone: 'a fɔlɔma maxɔrinyi 1 ma',
+      navLbl: 'Mɛnu matoxi', adLbl: 'Fe birin matoxi', qLbl: 'Maxɔrinyie',
+      openTasks: 'Wali rabixie mato ▶'
+    }
+  };
+  const TTS_LOC = {nl:'nl-NL', en:'en-GB', fr:'fr-FR', es:'es-ES', sw:'sw-KE'};
+  let speaking = false;
+  function lsG(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lsS(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function lsR(k){ try{ localStorage.removeItem(k); }catch(e){} }
+  function getCount(k){ try{ var a=JSON.parse(lsG(k)||'[]'); return Array.isArray(a)?a.length:0; }catch(e){ return 0; } }
+  function getCode(){
+    try{
+      var c = lsG('wash_code') || lsG('he_code');
+      if(c) return c;
+      var st = JSON.parse(lsG('wash_st')||'{}');
+      if(st && st.code) return st.code;
+    }catch(e){}
+    return '';
+  }
+  function curLg(){
+    return (window.curUILang ? window.curUILang() : 'nl') || 'nl';
+  }
+  function stopSpeak(){
+    speaking = false;
+    try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+  }
+  function speakBox(txt, lg, btnEl, L){
+    if(!window.speechSynthesis || !TTS_LOC[lg]) return;
+    if(speaking){ stopSpeak(); if(btnEl) btnEl.innerHTML='<span class="hico hico-geluid" aria-hidden="true"></span>'+L.listen; return; }
+    stopSpeak();
+    speaking = true;
+    if(btnEl) btnEl.innerHTML='<span class="hico hico-geluid" aria-hidden="true"></span>'+L.stop;
+    var chunks = txt.match(/[^.!?]+[.!?]*/g) || [txt];
+    var flat = [];
+    chunks.forEach(function(c){
+      c = c.trim();
+      while(c.length > 180){ var sp = c.lastIndexOf(' ', 180); if(sp < 40) sp = 180; flat.push(c.slice(0,sp).trim()); c = c.slice(sp).trim(); }
+      if(c) flat.push(c);
+    });
+    var idx = 0;
+    function next(){
+      if(!speaking || idx >= flat.length){ speaking = false; if(btnEl) btnEl.innerHTML='<span class="hico hico-geluid" aria-hidden="true"></span>'+L.listen; return; }
+      var u = new SpeechSynthesisUtterance(flat[idx++]);
+      u.lang = TTS_LOC[lg];
+      u.onend = next; u.onerror = next;
+      try{ window.speechSynthesis.speak(u); }catch(e){ speaking = false; }
+    }
+    setTimeout(next, 45);
+  }
+  function drawWorkMode(){
+    var wrap = document.getElementById('workwrap');
+    if(!wrap) return;
+    var lg = curLg();
+    var L = I18N[lg] || I18N.en;
+    var isOn = lsG(K_ON) === '1';
+    var isHide = lsG(K_HIDE) === '1';
+    var h = '<div class="wtogrow"><button type="button" id="worktoggle" aria-pressed="'+String(isOn)+'">'
+      + (isOn ? '<span aria-hidden="true">✓</span>' : '<span class="hico hico-samen" aria-hidden="true"></span>')
+      + '<span>'+L.btn+'</span></button>';
+    if(isOn && isHide){
+      h += '<button type="button" class="wshowbtn" id="workshow">'+L.show+'</button>';
+    }
+    h += '</div>';
+    if(isOn){
+      if(!isHide){
+        var hasVoice = !!(window.speechSynthesis && TTS_LOC[lg]);
+        h += '<section class="rbox kblauw wbox" id="workphil">'
+          + '<h3><span class="hico hico-boek" aria-hidden="true"></span>'+L.title+'</h3>'
+          + '<p>'+L.lead+'</p>'
+          + '<p><b>'+L.how+'</b></p>'
+          + '<ul><li>'+L.b1+'</li><li>'+L.b2+'</li><li>'+L.b3+'</li></ul>'
+          + '<p><small>'+L.foot+'</small></p>'
+          + '<div class="wacts">'
+          + (hasVoice ? '<button type="button" class="btn" id="worklisten"><span class="hico hico-geluid" aria-hidden="true"></span>'+L.listen+'</button>' : '')
+          + '<button type="button" class="btn" id="workhide">'+L.hide+'</button>'
+          + '</div></section>';
+      }
+      var code = getCode();
+      var navC = getCount('he_seen_nav'), adC = getCount('he_seen_ad'), qC = getCount('wash_q');
+      h += '<section class="rbox kblauw wbox" id="workov">'
+        + '<h3><span class="hico hico-lijst" aria-hidden="true"></span>'+L.ovTitle+'</h3>'
+        + '<p>'+L.ovLead+'</p>'
+        + '<div class="wstats">'
+        + '<span class="wpill">'+L.codeLbl+': <b>'+(code || L.codeNone)+'</b></span>'
+        + '<span class="wpill">'+L.navLbl+': <b>'+navC+' / 8</b></span>'
+        + '<span class="wpill">'+L.adLbl+': <b>'+adC+' / 12</b></span>'
+        + '<span class="wpill">'+L.qLbl+': <b>'+qC+'</b></span>'
+        + '</div>'
+        + '<div class="wacts"><button type="button" class="btn primary" id="workgotasks">'+L.openTasks+'</button></div>'
+        + '</section>';
+    }
+    wrap.innerHTML = h;
+    var tog = document.getElementById('worktoggle');
+    if(tog) tog.onclick = function(){ stopSpeak(); lsS(K_ON, isOn ? '0' : '1'); drawWorkMode(); };
+    var hd = document.getElementById('workhide');
+    if(hd) hd.onclick = function(){ stopSpeak(); lsS(K_HIDE, '1'); drawWorkMode(); };
+    var sh = document.getElementById('workshow');
+    if(sh) sh.onclick = function(){ lsS(K_HIDE, '0'); drawWorkMode(); };
+    var lt = document.getElementById('worklisten');
+    if(lt) lt.onclick = function(){
+      var box = document.getElementById('workphil');
+      var plain = L.title+'. '+L.lead+' '+L.how+' '+(box ? Array.from(box.querySelectorAll('li')).map(function(x){return x.textContent;}).join(' ') : '');
+      speakBox(plain, lg, lt, L);
+    };
+    var gt = document.getElementById('workgotasks');
+    if(gt) gt.onclick = function(){
+      var wb = document.querySelector('#bi-werk button');
+      if(wb) wb.click();
+    };
+  }
+  window.__drawWorkMode = drawWorkMode;
+  document.addEventListener('click', function(e){
+    if(e.target && e.target.closest && e.target.closest('#reset, #bi-reset')){
+      stopSpeak(); lsR(K_ON); lsR(K_HIDE); setTimeout(drawWorkMode, 50);
+    }
+  });
+  window.addEventListener('load', function(){ setTimeout(drawWorkMode, 120); });
+  setTimeout(drawWorkMode, 250);
 })();
 </script>
 </body></html>
