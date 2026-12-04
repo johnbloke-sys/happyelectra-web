@@ -46,6 +46,13 @@ require $cfgPath; // definieert $GOOGLE_SCRIPT_URL, $WASH_SLEUTEL (optioneel), $
 
 // 0.122: maximaal 30 berichten per 10 minuten per IP-adres
 $ip = isset($_SERVER['REMOTE_ADDR']) ? (string)$_SERVER['REMOTE_ADDR'] : 'onbekend';
+// 0.138: de site draait achter traefik (docker); dan is REMOTE_ADDR altijd traefik.
+// Neem dan het laatste adres uit X-Forwarded-For (dat zet traefik zelf; niet te vervalsen).
+if (!filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) && !empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
+  $xff = array_map('trim', explode(',', (string)$_SERVER['HTTP_X_FORWARDED_FOR']));
+  $laatste = end($xff);
+  if (filter_var($laatste, FILTER_VALIDATE_IP)) { $ip = $laatste; }
+}
 $rlDir = sys_get_temp_dir() . '/he_wash_rl';
 if (!is_dir($rlDir)) { @mkdir($rlDir, 0700, true); }
 $rlFile = $rlDir . '/' . hash('sha256', $ip) . '.txt';

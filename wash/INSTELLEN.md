@@ -8,7 +8,8 @@ Open op je telefoon: `https://happyelectra.africa/wash/ontvang.php?controle=1`
 - Zie je een korte regel die begint met `{"php_draait":true`? Dan draait PHP. De andere waarden laten zien wat nog ontbreekt (er staat nooit een adres of sleutel in).
 - Downloadt je telefoon een bestand, of zie je PHP-code? Dan voert de server PHP nog niet uit. Typ dan in de console van de Hetzner-server (als root) één regel (nieuw in 0.137):
   `sh /opt/happyelectra-web/wash/php-aanzetten.sh`
-  Het script kijkt welke webserver draait (nginx of apache2), installeert PHP met curl en mbstring, zet PHP alleen aan voor de map `/wash/`, maakt eerst een reservekopie van de instelling (en zet die terug als de test faalt), maakt de mappen van stap 3 klaar en toont aan het eind het controle-adres. Er staan geen sleutels in.
+  Op onze server draait de site in docker-container `happyelectra-web` (nginx:alpine achter traefik), zonder PHP. Het script (0.138) zet daarom een kleine tweede container `happyelectra-php` (php-fpm, met curl en mbstring) in hetzelfde netwerk, die de webmap alleen kan lezen, en voegt in de nginx-container één blok toe: alleen `/wash/<naam>.php` gaat naar PHP. Eerst een reservekopie (in `/root/happyelectra-reservekopie/`), dan een test; faalt die, dan gaat de oude instelling terug. Het maakt ook de mappen van stap 3 klaar en toont aan het eind het controle-adres. Er staan geen sleutels in. Zonder docker werkt het ook (gewone nginx of apache2).
+  Let op: wordt de container `happyelectra-web` ooit opnieuw aangemaakt (niet alleen herstart), draai het script dan nog een keer; de aangepaste instelling staat ook in `/etc/happyelectra/nginx-default.conf`.
   Werkt het script niet? Stuur de laatste regels van de uitvoer naar Claude (zonder wachtwoorden).
 
 ## Stap 1 — Google Sheet maken
