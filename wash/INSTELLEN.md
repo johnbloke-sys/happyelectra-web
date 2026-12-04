@@ -12,37 +12,22 @@ Open op je telefoon: `https://happyelectra.africa/wash/ontvang.php?controle=1`
   Let op: wordt de container `happyelectra-web` ooit opnieuw aangemaakt (niet alleen herstart), draai het script dan nog een keer; de aangepaste instelling staat ook in `/etc/happyelectra/nginx-default.conf`.
   Werkt het script niet? Stuur de laatste regels van de uitvoer naar Claude (zonder wachtwoorden).
 
-## Stap 1 — Google Sheet maken
-1. Maak in Google Drive een nieuwe Google Sheet, bijvoorbeeld **Antwoorden Hi Happy Electra**.
-2. Open in het menu: **Uitbreidingen → Apps Script**.
-3. Vervang de standaardcode door de inhoud van `wash/google-script.gs`.
-4. Kies bovenaan in het script een eigen geheime sleutel bij `SCRIPT_SLEUTEL` (bijv. 20 willekeurige letters en cijfers) en sla op.
+## Stap 1 — Sleutel maken en Apps Script plakken
+1. De Google Sheet **Antwoorden Hi Happy Electra** bestaat al (aangemaakt door Claude op 04-12, in de Drive van happy.electra.africa). Open hem.
+2. Typ op de server: `sh /opt/happyelectra-web/wash/sleutel-instellen.sh` — die maakt een geheime sleutel en toont hem. Deel de sleutel met niemand, ook niet in een chat.
+3. Open in de Sheet: **Uitbreidingen → Apps Script**. Vervang alle code door de inhoud van `wash/google-script.gs` (op github: johnbloke-sys/happyelectra-web, map wash, knop Raw).
+4. Plak de sleutel op regel 8: `const SCRIPT_SLEUTEL = 'hier de sleutel';` en sla op.
 
 ## Stap 2 — Script publiceren als web-app
 1. Klik rechtsboven op **Implementeren → Nieuwe implementatie**.
 2. Kies bij type (tandwiel): **Web-app**.
-3. Zet:
-   - Uitvoeren als: **Ik**
-   - Wie heeft toegang: **Iedereen**
+3. Zet: Uitvoeren als **Ik**; Wie heeft toegang **Iedereen**.
 4. Klik op **Implementeren**, geef toestemming, en kopieer het **Web-app-adres** (eindigt op `/exec`).
 
-## Stap 3 — 1 bestand op de Hetzner-server zetten
-Log in op de Hetzner-server en maak de map + het configuratiebestand aan (buiten `/var/www/html`, zodat de automatische git-sync het nooit overschrijft):
-
-```sh
-mkdir -p /etc/happyelectra /var/lib/happyelectra
-chown www-data:www-data /var/lib/happyelectra
-cp /var/www/html/wash/config.voorbeeld.php /etc/happyelectra/wash-config.php
-chmod 640 /etc/happyelectra/wash-config.php
-chown root:www-data /etc/happyelectra/wash-config.php
-nano /etc/happyelectra/wash-config.php
-```
-
-Vul in `/etc/happyelectra/wash-config.php` twee dingen in:
-- `$GOOGLE_SCRIPT_URL`: het `/exec`-adres uit stap 2
-- `$SCRIPT_SLEUTEL`: dezelfde geheime sleutel als in stap 1
-
-*(Controleer ook even of PHP en php-curl op de server aan staan: `php -v` en `php -m | grep curl`.)*
+## Stap 3 — Adres op de server zetten
+Typ op de server (met jouw adres):
+`sh /opt/happyelectra-web/wash/sleutel-instellen.sh https://script.google.com/macros/s/.../exec`
+Het script zet het adres in `/etc/happyelectra/wash-config.php` (buiten de webmap, nooit in git) en toont meteen de controle. Alles `true`? Ga door.
 
 ## Stap 4 — Testen
 Open eerst weer `https://happyelectra.africa/wash/ontvang.php?controle=1`: alle waarden moeten `true` zijn.
