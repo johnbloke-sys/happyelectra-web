@@ -8179,11 +8179,11 @@ if(SHOT){ LAB.visible=Q.get("lab")==="1"; grid.visible=false; const v=Q.get("v")
     es:{title:'Nuestras máquinas en 3D',sub:'Gira con un dedo, pellizca para hacer zoom, mueve con dos dedos (o con el botón Mover) y toca una pieza para ver su nombre y su tamaño.',move:'Mover',mid:'Volver a la vista inicial',names:'Mostrar nombres',arm:'Brazo de la prensa',sum:'Lista de piezas (toca una pieza para acercarte)',all:'Mostrar toda la máquina',info:'Toca una pieza para ver su nombre y su tamaño.',sw:'(toca para cambiar)',mach:'Máquina: ',
         nav:{pers:'Prensa de ropa mojada',was:'Lavadora solar',besch:'Todo-Protector',start:'Todo-Cocina Start',prem:'Todo-Cocina Premium',kist:'Cocina solar',tap:'Grifo solar'}},
     sw:{title:'Mashine zetu katika 3D',sub:'Zungusha kwa kidole kimoja, bana ili kukuza, sogeza kwa vidole viwili (au kwa kitufe cha Sogeza), kisha gusa kipande ili kuona jina na kipimo chake.',move:'Sogeza',mid:'Rudi mwonekano wa mwanzo',names:'Onyesha majina',arm:'Mkono wa mashine',sum:'Orodha ya vipande (gusa kipande kukuza)',all:'Onyesha mashine yote',info:'Gusa kipande ili kuona jina na kipimo chake.',sw:'(gusa kubadilisha)',mach:'Mashine: ',
-        nav:{pers:'Kifaa cha Kukamua Nguo',was:'Mashine ya kufulia ya jua',besch:'All-Protector',start:'All-Cooker Start',prem:'All-Cooker Premium',kist:'Sun-Cooker',tap:'SunTap'}},
+        nav:{pers:'Kifaa cha Kukamua Nguo',was:'Fua-Jua (mashine ya kufulia ya jua)',besch:'Kinga-Yote',start:'Pika-Yote Start',prem:'Pika-Yote Premium',kist:'Jiko la Jua',tap:'Bomba la Jua'}},
     tw:{title:'Yɛn mfiri wɔ 3D mu',sub:'Fa nsateaa baako dan no, mia mu fa twa bɛn, fa nsateaa abien twa kɔ (anaa fa Twa kɔ bɔtin no), na mia ade bi so hwɛ ne din ne ne kɛse.',move:'Twa kɔ',mid:'San kɔ mfiase',names:'Kyerɛ din ahorow',arm:'Mia-afiri basa',sum:'Nneɛma din (mia biako so hwɛ no yiye)',all:'Kyerɛ afiri no nyinaa',info:'Mia ade bi so hwɛ ne din ne ne kɛse.',sw:'(mia so sesa)',mach:'Afiri: ',
-        nav:{pers:'Ntoma-Mia',was:'Owia ntoma-hohoro afiri',besch:'All-Protector',start:'All-Cooker Start',prem:'All-Cooker Premium',kist:'Sun-Cooker',tap:'SunTap'}},
+        nav:{pers:'Ntoma-Mia',was:'Owia Ntoma-Horo',besch:'Ahobammɔ-Nyinaa',start:'Aduannoa-Nyinaa Start',prem:'Aduannoa-Nyinaa Premium',kist:'Owia Aduannoa',tap:'Owia Pɔmpɔ'}},
     su:{title:'Muxu xa masinie 3D kui',sub:'Ragbilen suli keren ra, rabɛn a rafefe, rasiga suli firin ra (xa na mu Rasiga bɔtɔn ra), i sɛkɛ keren makɔrɛ a xili nun a mankɛ tofe.',move:'Rasiga',mid:'Gbilen fɔlɔ matofe ma',names:'Xilie masen',arm:'Mɔtɔ-sɛkɛ bɛlɛxɛ',sum:'Sɛkɛe lisi (sɛkɛ keren makɔrɛ a rafefe)',all:'Masini birin masen',info:'Sɛkɛ keren makɔrɛ a xili nun a mankɛ tofe.',sw:'(makɔrɛ a masarafe)',mach:'Masini: ',
-        nav:{pers:'Dugi-Mɔtɔ',was:'Soge dugi-xaxili masini',besch:'All-Protector',start:'All-Cooker Start',prem:'All-Cooker Premium',kist:'Sun-Cooker',tap:'SunTap'}}
+        nav:{pers:'Dugi-Mɔtɔ',was:'Soge Dugi Masini',besch:'Kuran Kantanyi',start:'Donse Masini Start',prem:'Donse Masini Premium',kist:'Soge Donse Masini',tap:'Soge Robine'}}
   }[L];
   var NLN = {pers:'Natte Kleding Pers',was:'Wasmachine',besch:'Alles-Beschermer',start:'Alles-Koker Start',prem:'Alles-Koker Premium',kist:'Zonnekist',tap:'ZonTap'};
   var ENN = T.nav;
@@ -8192,6 +8192,9 @@ if(SHOT){ LAB.visible=Q.get("lab")==="1"; grid.visible=false; const v=Q.get("v")
   var set = function(id, t){ var e = document.getElementById(id); if(e) e.textContent = t; };
   set('d3h1', T.title); set('d3sub', T.sub); set('schuif', T.move); set('midden', T.mid); set('matenlbl', T.names);
   set('persarmlbl', T.arm); set('partlistsum', T.sum); set('zoomall', T.all); set('info', T.info);
+  /* 0.135: ook de eerste kop en de schermlezer-labels in de taal van de bezoeker */
+  var PK={en:['Choose a machine','Rotatable 3D drawing','Angle of the press arm'],fr:['Choisis une machine','Dessin 3D à faire tourner','Angle du bras de presse'],es:['Elige una máquina','Dibujo 3D que puedes girar','Ángulo del brazo de la prensa'],sw:['Chagua mashine','Mchoro wa 3D unaozungushwa','Pembe ya mkono wa kukamua'],tw:['Paw afiri bi','3D mfonini a wotumi dan','Mia-afiri nsa no kyeaeɛ'],su:['Masini keren sugandi','3D sawura naxan nɔɛ ragbilenɛ','Mɔtɔ yii a fɛrɛ']}[L];
+  if(PK){ var nsx=document.getElementById('navsum'); if(nsx && /Kies een machine/.test(nsx.textContent)) nsx.textContent=PK[0]; var nvx=document.getElementById('nav'); if(nvx) nvx.setAttribute('aria-label',PK[0]); var vw=document.getElementById('view'); if(vw) vw.setAttribute('aria-label',PK[1]); var hk=document.getElementById('hoek'); if(hk) hk.setAttribute('aria-label',PK[2]); }
   var busy = false;
   var fixNav = function(){
     if(busy) return; busy = true;
@@ -8199,6 +8202,7 @@ if(SHOT){ LAB.visible=Q.get("lab")==="1"; grid.visible=false; const v=Q.get("v")
     var inf = document.getElementById('info'); if(inf && L !== 'en' && /^Tap a part for its name and size\.?$/.test(inf.textContent.trim())) inf.textContent = T.info;
     var hl = document.getElementById('d3homelink'); var ht = {en:'◀ Back to home screen',fr:'◀ Retour à l’accueil',es:'◀ Volver al inicio',sw:'◀ Rudi ukurasa wa mwanzo',tw:'◀ San kɔ mfiase kratafa',su:'◀ Gbilen fɔlɔse bɛɛlɛ ma'}[L]; if(hl && hl.textContent !== ht) hl.textContent = ht;
     var ns = document.getElementById('navsum');
+    if(PK && ns && /Kies een machine/.test(ns.textContent)) ns.textContent = PK[0];
     if(ns && L !== 'en'){
       var act = document.querySelector('#nav [data-m][aria-pressed="true"], #nav [data-m].active, #nav [data-m].on');
       var k = act ? act.dataset.m : null;
@@ -8212,4 +8216,14 @@ if(SHOT){ LAB.visible=Q.get("lab")==="1"; grid.visible=false; const v=Q.get("v")
   try{ new MutationObserver(function(){ setTimeout(fixNav, 0); }).observe(document.body, {childList:true, subtree:true, characterData:true}); }catch(e){}
 })();</script>
 
+<script>
+/* 0.135: productnamen in de taal van de bezoeker (besluit John 04-12, 2b) */
+(function(){ var PN={"fr": [["All-Cooker Premium", "Tout-Cuiseur Premium"], ["All-Cooker Start", "Tout-Cuiseur Start"], ["All-Cookers", "Tout-Cuiseurs"], ["All-Cooker", "Tout-Cuiseur"], ["All-Protectors", "Tout-Protecteurs"], ["All-Protector", "Tout-Protecteur"], ["Sun-Cookers", "Cuiseurs solaires"], ["Sun-Cooker", "Cuiseur solaire"], ["SunTaps", "Robinets solaires"], ["SunTap", "Robinet solaire"], ["SunSpin", "Lave-Soleil"]], "es": [["All-Cooker Premium", "Todo-Cocina Premium"], ["All-Cooker Start", "Todo-Cocina Start"], ["All-Cookers", "Todo-Cocinas"], ["All-Cooker", "Todo-Cocina"], ["All-Protectors", "Todo-Protectores"], ["All-Protector", "Todo-Protector"], ["Sun-Cookers", "Cocinas solares"], ["Sun-Cooker", "Cocina solar"], ["SunTaps", "Grifos solares"], ["SunTap", "Grifo solar"], ["SunSpin", "Lava-Sol"]], "sw": [["All-Cooker Premium", "Pika-Yote Premium"], ["All-Cooker Start", "Pika-Yote Start"], ["All-Cookers", "Pika-Yote"], ["All-Cooker", "Pika-Yote"], ["All-Protectors", "Kinga-Yote"], ["All-Protector", "Kinga-Yote"], ["Sun-Cookers", "Jiko la Jua"], ["Sun-Cooker", "Jiko la Jua"], ["SunTaps", "Bomba la Jua"], ["SunTap", "Bomba la Jua"], ["SunSpin", "Fua-Jua"]], "tw": [["All-Cooker Premium", "Aduannoa-Nyinaa Premium"], ["All-Cooker Start", "Aduannoa-Nyinaa Start"], ["All-Cookers", "Aduannoa-Nyinaa"], ["All-Cooker", "Aduannoa-Nyinaa"], ["All-Protectors", "Ahobammɔ-Nyinaa"], ["All-Protector", "Ahobammɔ-Nyinaa"], ["Sun-Cookers", "Owia Aduannoa"], ["Sun-Cooker", "Owia Aduannoa"], ["SunTaps", "Owia Pɔmpɔ"], ["SunTap", "Owia Pɔmpɔ"], ["SunSpin", "Owia Ntoma-Horo"]], "su": [["All-Cooker Premium", "Donse Masini Premium"], ["All-Cooker Start", "Donse Masini Start"], ["All-Cookers", "Donse Masini"], ["All-Cooker", "Donse Masini"], ["All-Protectors", "Kuran Kantanyi"], ["All-Protector", "Kuran Kantanyi"], ["Sun-Cookers", "Soge Donse Masini"], ["Sun-Cooker", "Soge Donse Masini"], ["SunTaps", "Soge Robine"], ["SunTap", "Soge Robine"], ["SunSpin", "Soge Dugi Masini"]]}; var l=(window.__LANG||new URLSearchParams(location.search).get('lang')||'nl'); if(!PN[l]) return;
+ var RX=PN[l].map(function(p){ return [new RegExp('\\b'+p[0].replace(/[-]/g,'\\-')+'\\b','g'),p[1]]; });
+ function fx(n){ var v=n.nodeValue; if(!v) return; var o=v; RX.forEach(function(r){ o=o.replace(r[0],r[1]); }); if(o!==v) n.nodeValue=o; }
+ function tree(r){ if(r.nodeType===3){ fx(r); return; } if(r.nodeType!==1) return; var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),t; while((t=w.nextNode())) fx(t); }
+ var busy=false; var mo=new MutationObserver(function(rs){ if(busy) return; busy=true; rs.forEach(function(x){ if(x.type==='characterData') fx(x.target); else x.addedNodes.forEach(tree); }); mo.takeRecords(); busy=false; });
+ function go(){ tree(document.body); mo.observe(document.body,{childList:true,subtree:true,characterData:true}); }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go(); })();
+</script>
 </body></html>

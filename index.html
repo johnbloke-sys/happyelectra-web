@@ -216,8 +216,10 @@ body.washon.focuson #washwrap{margin-top:4px!important}
 #washwrap .cbtn,#washwrap .citybtn,.citybtn,#washwrap button.btn{min-height:44px}
 .knob{grid-template-columns:minmax(0,1fr) minmax(0,auto)}.knob>*{min-width:0}.knob .val{white-space:normal!important;max-width:100%;overflow-wrap:anywhere}.opts{max-width:100%;min-width:0}.opts button{white-space:normal!important;max-width:100%;text-align:left}.opts .val,span.val{white-space:normal;overflow-wrap:anywhere}
 .advbtn,#adreset,.adfoot button,.adfoot a{min-height:44px!important;height:auto!important;box-sizing:border-box}
+details summary{min-height:44px;display:list-item;padding-top:10px;padding-bottom:10px;box-sizing:border-box} a.d3link,a[href*="3d.html"]{display:inline-block;min-height:44px;line-height:44px}
 .faq-link{display:inline-block;min-height:44px;min-width:44px;padding:10px 8px!important;vertical-align:middle}
 </style>
+<style>/* 0.135: knoppen minstens 44 px (Stijlgids 12.5) en stadknoppen passen op 390 px */.faq-q>summary,#adNL .adgrp>summary{min-height:44px!important}.tts-spd,.tts-spd.tts-sm{min-height:44px!important;min-width:44px!important}#cityseg{display:grid!important;grid-template-columns:1fr 1fr;gap:4px;border-radius:16px!important;width:100%}#cityseg button{border-radius:12px!important}</style>
 </head><body>
 <!-- VERBORGEN OPMERKING VOOR AI (van John). Regels bij elke wijziging aan deze pagina:
  1. Actualiseer altijd de tijd: zet in de variabele modelStamp de huidige datum en tijd, in de vorm "Bijgewerkt: 27-10-2026 08:03" (de pagina toont "Bijgewerkt: " + modelStamp).
@@ -1109,8 +1111,8 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
    var x=''; if(k==='spel'){ var _sc=(document.querySelector('#cityseg button[aria-pressed="true"]')&&document.querySelector('#cityseg button[aria-pressed="true"]').dataset.c)||window.__workCity||'kumasi'; var _cp=((window.__DCSTAD&&window.__DCSTAD[_sc])||{pay:'MoMo'}).pay; x+='<section class="rbox rb2" style="margin-top:6px"><p><b>'+(nl()?'We zijn nog volop aan het onderzoeken en voorbereiden. Alles op deze pagina is bedoeld om met jou mee te denken — er is niets toegezegd.':'We are still busy researching and preparing. Everything on this page is meant to think along with you — nothing has been promised.')+'</b></p></section><section class="rbox"><h3>'+window.__dcRulesKop(nl())+'</h3><ol style="margin:6px 0 0 18px;padding:0">'+window.__dcRulesLi(nl(),_cp)+'</ol></section>'; }
    if(k==='part') x+=partnerHTML(nl());
    if(k!=='werk'&&k!=='part'){ try{ x+=window.rulesPart?window.rulesPart(SEG[k]):''; }catch(e){} }
-   if(k==='werk') x+='<div class="wshort" id="wshort"></div>';
-   if(pn.dataset.x!==x){ pn.dataset.x=x; pn.innerHTML=x; if(k==='werk') shortcuts(); }
+   if(k==='werk') x+='<div class="wshort" id="wshort"></div><div id="w30"></div>';
+   if(pn.dataset.x!==x){ pn.dataset.x=x; pn.innerHTML=x; if(k==='werk'){ shortcuts(); try{ window.__w30&&window.__w30(); }catch(e){} } }
   });
  }
  function shortcuts(){
@@ -1134,7 +1136,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
   var wCity=window.__workCity||'';
   if(!wCity){ try{ var cb=document.querySelector('#cityseg button[aria-pressed="true"]'); if(cb&&cb.dataset.c) wCity=cb.dataset.c; }catch(e){} }
   var _lg=ul();
-  function T4(nl,en,fr,es){ if(_lg==='nl')return nl; if(_lg==='fr')return fr; if(_lg==='es')return es; if(_lg!=='en'&&window.__TRL&&window.__TRL[_lg]&&typeof window.TRX==='function'){ var x=window.TRX(en,_lg); if(x)return x; } return en; }
+  function T4(nl,en,fr,es){ if(_lg==='nl')return nl; if(_lg==='fr')return fr; if(_lg==='es')return es; if(_lg!=='en'&&window.__TRL&&window.__TRL[_lg]&&typeof window.TRX==='function'){ var x=window.TRX(en,_lg); if(x){ var a=(String(en).match(/^\s*/)||[''])[0], z=(String(en).match(/\s*$/)||[''])[0]; return a+x+z; } } return en; }
   var locFmt={nl:'nl-NL',fr:'fr-FR',es:'es-ES',sw:'sw-KE',tw:'en-GH',su:'fr-GN'}[_lg]||'en-GB';
   var cityList=[
     ['kumasi','Kumasi (Ghana)'],
@@ -1189,7 +1191,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
     T4('Je praat met vrouwen in je buurt en vraagt prijzen in winkels en op de markt.','You talk with women in your area and ask for prices in shops and at the market.','Tu parles avec des femmes de ton quartier et tu demandes les prix en boutique et au marché.','Hablas con mujeres de tu barrio y preguntas precios en tiendas y en el mercado.')],
    [T4('Teksten nakijken (vanuit huis)','Text checkers (from home)','Relire des textes (depuis chez soi)','Revisar textos (desde casa)'),
     wL(C.txt)+T4(' per ronde',' per round',' par tour',' por ronda'),
-    T4('Lees onze teksten in het '+cTaal+' en zeg wat vreemd klinkt. Incl. '+wL(C.dS)+' telefoondata.','Read our texts in '+cTaal+' and say what sounds strange. Incl. '+wL(C.dS)+' phone data.','Relis nos textes en '+cTaal+' et indique ce qui sonne étrangement. Incl. '+wL(C.dS)+' de données mobiles.','Lee nuestros textos en '+cTaal+' y señala qué suena raro. Incl. '+wL(C.dS)+' de datos móviles.')],
+    (({sw:'Soma maandishi yetu kwa '+cTaal+' na useme kinachosikika ajabu. Pamoja na '+wL(C.dS)+' ya data ya simu.',tw:'Kenkan yɛn nsɛm wɔ '+cTaal+' mu na ka nea ɛte nwonwa. Yɛka '+wL(C.dS)+' telefon data ho.',su:'Won ma sɛbɛli xaran '+cTaal+' kui, i a fala naxan mu fanyi tima. '+wL(C.dS)+' telefɔni data na a ra.'})[_lg]||T4('Lees onze teksten in het '+cTaal+' en zeg wat vreemd klinkt. Incl. '+wL(C.dS)+' telefoondata.','Read our texts in '+cTaal+' and say what sounds strange. Incl. '+wL(C.dS)+' phone data.','Relis nos textes en '+cTaal+' et indique ce qui sonne étrangement. Incl. '+wL(C.dS)+' de données mobiles.','Lee nuestros textos en '+cTaal+' y señala qué suena raro. Incl. '+wL(C.dS)+' de datos móviles.'))],
    [T4('Bouwers ('+cKort+', met z’n tweeën)','Builders ('+cKort+', in pairs)','Constructeurs ('+cKort+', en binôme)','Constructores ('+cKort+', en pareja)'),
     T4('Alle bouwtaken samen: ','All building tasks together: ','Toutes les tâches de construction : ','Todas las tareas de construcción: ')+wB(5597),
     T4('Bouw de zonne-wasmachine en de pers: staal zagen en boren, frame, ton, elektra, plaatsen en testen.','Build the solar washing machine and the press: cut and drill steel, frame, drum, wiring, install and test.','Construis la machine à laver solaire et la presse : couper et percer l’acier, cadre, tambour, câblage, pose et test.','Construye la lavadora solar y la prensa: cortar y perforar acero, marco, tambor, cableado, instalar y probar.')],
@@ -1378,7 +1380,7 @@ const PRESET = {
   hh_mix:{hkGroot:0,hkKlein:4,hkZakje:0,gasMaat:3,gasKeer:1,gasBedrag:62,hkRest:20,gasRest:50}};
 const seenN=new Set(); const BASE0 = Object.assign({}, BASE); /* vaste testwaarden voor de Rekencontrole: gedeelde instellingen uit de database mogen die niet veranderen */
 let S = Object.assign({}, BASE);
-let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ /* 0.95 */ /* 0.96 */ /* 0.97 */ modelStamp="04-12-2026 11:15 (version 0.134)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
+let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ /* 0.95 */ /* 0.96 */ /* 0.97 */ /* 0.134 */ modelStamp="04-12-2026 12:56 (version 0.135)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
 window.__cur=function(){return curPref};
 
 /* ---------- Rollen ---------- */
@@ -1430,7 +1432,7 @@ const RNX={
  su:{hh_charcoal:"N waxi tabe-fe ra sɔngɔ fanyi nun gbeera",hh_gas:"N tabema gazi ra",hh_mix:"N tabema kɛmɛ, gazi xa na mu kuran ra",mama:"N tan won banxi kui Mama nan a ra",jong_gh:"N waxi won xa ti kɔɔra!",interview:"N wɔyɛnfe n bɔxɔɲɔxɔ ra",wasvrouw:"N waxi dugi gbegbe xaxilife",bwo_worker:"N walima malanxui nde kui",tech:"N tan tɛkinisiyɛn nan a ra",giver_gh:"N waxi kɔbiri fife xa na mu wali fife",giver:"N waxi kɔbiri fife xa na mu wali fife",buddy:"N tan bɔrɛ nan a ra pɔrɔzɛ kui",gh_nl:"N tan Afirikika nan a ra",jong_nl:"N waxi won xa ti kɔɔra!",tfz:"N tan wali-fife mixi nan a ra karakana kui",bwo_visitor:"N malanxui matofe",ondernemer:"N waxi sɛrɛxɛ-wali tife mixie bɛ",john:"Fe birin!"},
  sw:{hh_charcoal:"Nataka kupika kwa bei nafuu na chakula kitamu",hh_gas:"Ninapika kwa gesi",hh_mix:"Ninapika kwa mkaa, gesi au umeme",mama:"Mimi ni Mama wa boma letu",jong_gh:"Nataka tujenge pamoja!",interview:"Ninazungumza na jirani",wasvrouw:"Nataka kufua nguo zaidi",bwo_worker:"Ninafanya kazi katika shirika",tech:"Mimi ni fundi",giver_gh:"Nataka kuchangia au kujitolea",giver:"Nataka kuchangia au kujitolea",buddy:"Mimi ni mwenza katika mradi",gh_nl:"Mimi ni Mwafrika",jong_nl:"Nataka tujenge pamoja!",tfz:"Mimi ni mfanyakazi wa kujitolea karakanani",bwo_visitor:"Ninatembelea shirika",ondernemer:"Nataka kuwa mjasiriamali wa kijamii",john:"Maelezo yote!"}};
 const LANGNOTE={};
-function locS(x){ if(city==="kumasi"||typeof x!=="string") return x; const c=cityCfg(); return x.replace(/Kumasi/g,c.n).replace(/\bGhana\b(?! type)/g,cName()).replace(/mobile money/gi,c.mm); }
+function locS(x){ if(city==="kumasi"||typeof x!=="string") return x; const c=cityCfg(); return x.replace(/Kumasi/g,c.n).replace(/\bGhana\b(?! type)(?!,\s*(?:en\s+)?Gu?in)/g,cName()) /* 0.135: niet in de landenknop 'Ghana, Guinea, Kenya of Senegal' */.replace(/mobile money/gi,c.mm); }
 function localizeDOM(){ if(city==="kumasi") return; const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>(/Kumasi|Ghana|obile [Mm]oney/.test(n.nodeValue)&&n.parentNode&&!n.parentNode.closest("script,style,textarea,#piewrap,#johnview,#cityseg"))?1:3}); const L=[]; while(w.nextNode()) L.push(w.currentNode); L.forEach(n=>{ n.nodeValue=locS(n.nodeValue); }); }
 function paintCity(){ const Q={nl:"Waar woon je?",en:"Where do you live?",fr:"Où habitez-vous ?",es:"¿Dónde vives?",tw:"Wo te he?",sw:"Unaishi wapi?"}; document.getElementById("citylab").textContent=cityLbl(); /* 18-11-2026: "Waar woon je?" weg; de kop "Ik woon in Afrika/Kumasi" staat nu boven de steden */
   document.querySelectorAll("#cityseg button").forEach(b=>{ const k=b.dataset.c; b.textContent=CITY[k].n+" ("+cName(k)+")"; b.setAttribute("aria-pressed",String(cityPicked&&city===k)); });
@@ -1527,8 +1529,8 @@ const TRL={}, TRLOAD={}, TRDONE=new Set();
 const trKey=s=>String(s).replace(/<[^>]*>/g,"").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim().replace(/(GH₵|GNF|KSh|€)/g,"¤").replace(/\d+(?:[.,]\d+)*/g,"#");
 const trFill=(tpl,src)=>{ const s=String(src).replace(/<[^>]*>/g,""), cur=s.match(/GH₵|GNF|KSh|€/g)||[], nums=s.match(/\d+(?:[.,]\d+)*/g)||[]; let ci=0,ni=0; return tpl.replace(/¤|#/g,m=>m==="¤"?(cur[ci++]||""):(nums[ni++]||"")); };
 const TRX=(src,l)=>{ if(!l||!TRL[l]||typeof src!=="string"||!src) return null; if(/<(li|ul|ol|table|tr|td|div|h3)\b/i.test(src)) return null; const e=TRL[l][trKey(src)]; return e?trFill(e,src):null; };
-function ensureTR(){ ["tw","sw","su","es","fr"].forEach(l=>{ if((uiLang===l||lang===l)&&!TRL[l]&&!TRLOAD[l]){ TRLOAD[l]=1; const s=document.createElement("script"); s.src="tr_"+l+".js?v=0.134"; s.onload=()=>{ try{ TRL[l]=(window.__TRL||{})[l]||{}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=true; ln.textContent=""; } applyAll(); }catch(e){} }; s.onerror=()=>{ TRL[l]={}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=false; ln.textContent="Translation file could not load offline (tr_"+l+".js). Reconnect once to cache it."; } }; document.head.appendChild(s); } }); }
-function trDOM(){ TRDONE.forEach(n=>{ if(n.__o!==undefined&&n.isConnected&&n.nodeValue===n.__t) n.nodeValue=n.__o; }); TRDONE.clear(); const l=uiLang; if(!TRL[l]||l==="en"||l==="nl") return; const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const v=n.nodeValue; if(!v||v.trim().length<3) return NodeFilter.FILTER_REJECT; const p=n.parentNode; if(!p||/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(p.tagName)) return NodeFilter.FILTER_REJECT; return NodeFilter.FILTER_ACCEPT; }}); const list=[]; let n; while((n=w.nextNode())) list.push(n); list.forEach(n=>{ const v=n.nodeValue, lead=v.match(/^\s*/)[0], trail=v.match(/\s*$/)[0], core=v.trim(); let r=TRX(core,l); /* 19-11-2026: was const: de zin-voor-zin vertaling gaf een fout en brak alle vertalingen af */ if(!r&&core.length>18){ /* 30-10-2026: gemengde tekstknoop (deels vertaald, deels Engels): per zin vertalen */ const ps=core.split(/(?<=[.!?])(?=[A-ZÁÉÍÓÚÑÀÂÊÔÇ¡¿])|(?<=[.!?])\s+/); if(ps.length>1){ let ch=false; const o=ps.map(p=>{ const q=TRX(p.trim(),l); if(q){ ch=true; return q; } return p; }); if(ch) r=o.join(" "); } } if(r&&r!==core){ n.__o=v; n.nodeValue=lead+r+trail; n.__t=n.nodeValue; TRDONE.add(n); } }); document.querySelectorAll("[aria-label],[title],[placeholder]").forEach(el=>{ ["aria-label","title","placeholder"].forEach(at=>{ const cur=el.getAttribute(at); if(!cur||cur.trim().length<3) return; const ok="__oa_"+at; if(el[ok]===undefined) el[ok]=cur; const r=TRX(el[ok].trim(),l); if(r&&r!==cur) el.setAttribute(at,r); }); }); }
+function ensureTR(){ ["tw","sw","su","es","fr"].forEach(l=>{ if((uiLang===l||lang===l)&&!TRL[l]&&!TRLOAD[l]){ TRLOAD[l]=1; const s=document.createElement("script"); s.src="tr_"+l+".js?v=0.135"; s.onload=()=>{ try{ TRL[l]=(window.__TRL||{})[l]||{}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=true; ln.textContent=""; } applyAll(); }catch(e){} }; s.onerror=()=>{ TRL[l]={}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=false; ln.textContent=({fr:"La traduction n’a pas pu se charger sans internet. Connecte-toi une fois pour la garder sur ton téléphone.",es:"La traducción no se pudo cargar sin internet. Conéctate una vez para guardarla en tu teléfono.",sw:"Tafsiri haikuweza kupakia bila intaneti. Unganisha mara moja ili ihifadhiwe kwenye simu yako.",tw:"Nkyerɛaseɛ no antumi amma a intanɛt nni hɔ. Fa wo ho bɔ intanɛt mpɛn baako na ɛbɛtena wo telefon so.",su:"Xui maliga mu nɔxi faade internɛti mu na. Internɛti sɔtɔ sanya keren alako a xa lu i xa telefɔni ma."})[l]||"Translation file could not load offline. Reconnect once to keep it on your phone."; } }; document.head.appendChild(s); } }); }
+function trDOM(){ TRDONE.forEach(n=>{ if(n.__o!==undefined&&n.isConnected&&n.nodeValue===n.__t) n.nodeValue=n.__o; }); TRDONE.clear(); const l=uiLang; if(!TRL[l]||l==="en"||l==="nl") return; const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const v=n.nodeValue; if(!v||v.trim().length<3) return NodeFilter.FILTER_REJECT; const p=n.parentNode; if(!p||/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(p.tagName)) return NodeFilter.FILTER_REJECT; if(p.closest&&p.closest('.notr')) return NodeFilter.FILTER_REJECT; return NodeFilter.FILTER_ACCEPT; }}); const list=[]; let n; while((n=w.nextNode())) list.push(n); list.forEach(n=>{ const v=n.nodeValue, lead=v.match(/^\s*/)[0], trail=v.match(/\s*$/)[0], core=v.trim(); let r=TRX(core,l); /* 19-11-2026: was const: de zin-voor-zin vertaling gaf een fout en brak alle vertalingen af */ if(!r&&core.length>18){ /* 30-10-2026: gemengde tekstknoop (deels vertaald, deels Engels): per zin vertalen */ const ps=core.split(/(?<=[.!?])(?=[A-ZÁÉÍÓÚÑÀÂÊÔÇ¡¿])|(?<=[.!?])\s+/); if(ps.length>1){ let ch=false; const o=ps.map(p=>{ const q=TRX(p.trim(),l); if(q){ ch=true; return q; } return p; }); if(ch) r=o.join(" "); } } if(r&&r!==core){ n.__o=v; n.nodeValue=lead+r+trail; n.__t=n.nodeValue; TRDONE.add(n); } }); document.querySelectorAll("[aria-label],[title],[placeholder]").forEach(el=>{ ["aria-label","title","placeholder"].forEach(at=>{ const cur=el.getAttribute(at); if(!cur||cur.trim().length<3) return; const ok="__oa_"+at; if(el[ok]===undefined) el[ok]=cur; const r=TRX(el[ok].trim(),l); if(r&&r!==cur) el.setAttribute(at,r); }); }); }
 const t = k => { if(TX[uiLang]&&TX[uiLang][k]!==undefined) return TX[uiLang][k]; if(lang==="tw"){ const x=TRX(T.en[k],"tw"); if(x) return x; if(T.tw[k]!==undefined) return T.tw[k]; twMiss("t:"+k); return T.en[k]||k; } if(lang==='en'&&uiLang!=='en'){ const x=TRX(T.en[k],uiLang); if(x) return x; } return (T[lang] && T[lang][k]) || T.nl[k] || k; };
 const Xl=(a,b,c)=>lang==="nl"?a:(lang==="tw"?(TRX(b,"tw")||((c===undefined||c==="")?(twMiss(a),b):c)):(TRX(b,uiLang)||b)); /* 30-10-2026: vertaalbestanden eerst; lege Twi-tekst valt terug op Engels */
 window.UI_STATES={
@@ -2731,7 +2733,7 @@ const KL=[["arbeid","Vergoeding voor werk","Labour","#1baf7a"],["zon","Zonnepane
 const PIES=[
  {nl:"Natte Kleding Pers + startpakket",en:"Wet Clothes Press + starter kit",k:{overig:154,arbeid:3},top:[["Waslijn, 2 palen met rode hoekprofielen en 4 voorweekbakken met deksel (startpakket binnenplaats)",109,"L"],["Staal, bouten, ringen, moeren, spijkers en hardhout voor stamper (Natte Kleding Pers)",28,"L"],["Emmer met gaatjes en ronde stalen persschijf met HDPE (roest niet)",9,"L"],["Busje, touw, stuk autoband en lage opvangbak voor uitgeperst water",8,"L"]],arb:[["Bouwer: pers in elkaar zetten en op maat maken (€ 48 losse pers, met het werk)",3]]}, /* 25-11-2026: pakket per binnenplaats uit Html-tekst Deel 18 (€ 130 = materiaal + € 3 vergoeding) */
  {nl:"ZonTon",en:"SunSpin",k:{zon:131.38,elektro:168.77,veilig:46.69,arbeid:217.77,vervoer:18.62,overig:555.77},top:[["Vergoedingen voor bouwen en keuren",217.77,"L"],["Overige BOM-onderdelen en marge",172.69,"L"],["Frame van metaal (hoekijzer: staal in de vorm van een L; alles met bouten vastgezet)",133.23,"L"],["Zonnepaneel 200 Wp met frame",131.38,"L"],["Veiligheid, kasten en Twi-kaart",46.69,"L"],["Twee motoren 24 V, tweedehands, met koeling en spatkap",66.92,"L"],["Huur gereedschap en opslag",66.46,"L"],["Ton van 120 liter",36.31,"L"],["Aandrijving zonder riem",37.31,"L"],["Laadregelaar, relais en dioden",34.0,"L"],["Voedingskast met slot",41.0,"L"],["Waterleiding naar de machine",33.23,"L"],["Thermostaat en tijdklok",26.62,"L"],["Bouten, ringen en moeren voor het frame",26.92,"L"],["Vervoer",18.62,"L"],["Accu's",18.46,"L"],["Tellers",16.0,"L"],["Afvoerput met pluiszeef",8.62,"L"],["Laadstroombegrenzer",6.77,"L"]],arb:[["Bouwer 1: meten, voedingskast, drukwiel, spatkap, proefwassen begeleiden, waslijnen en leiding, overdragen",33.69],["Bouwer 2: meten, ton, kast en elektra, afvoer en put, Twi-kaart, overdragen",32.92],["Bouwer 1 en 2 samen: metaalpakket zagen, boren en vijlen, frame en wieg monteren, binnenribben, paneelframe, vervoer",54.62],["Keuring door de Auto-Monteur en de elektricien, test-wasvrouwen, dochter van de mama, Mama Manager en pot voor eerlijk gemelde fouten",96.54]]}, /* 25-11-2026: uit Html-tekst Deel 18 (BOM blokken, totaal GH₵ 12.562 = € 966); frame van metaal, geen hout */
- {nl:"Alles-Beschermer",en:"All-Protector",k:{elektro:16.91,veilig:15.39,arbeid:1.79,overig:12.46},top:[["Aardlekschakelaar 30 mA (beschermt tegen een schok)",11.54,"L"],["Vermogensregelaar 4000 W, vast op 450 W",9.23,"L"],["Spatwaterdichte doos",6.92,"L"],["Zekering 6 A (schakelt af als de regelaar doorslaat)",3.85,"L"],["Kleinmateriaal en koelplaatje",3.08,"L"],["Stekker 13 A",2.69,"L"],["Snoer 3 × 1,5 mm², 2 m",2.69,"L"],["Stopcontact voor de eigen waterkoker",1.92,"L"],["Kabelwartels, 2 stuks",1.54,"L"],["Gebruikerskaart met plaatjes",0.92,"L"],["Beveiliging tegen spanningspieken",0.38,"L"]],arb:[["Bouwhulp: 40 minuten (doos boren, monteren, snoer en stekker)",0.51],["Elektricien: 50 minuten (bedraden, afregelen op 450 W, veiligheidstest)",1.28]]}, /* 20-11-2026: onderdelenlijst Gemini, basis; schatting, nog nameten in Kumasi */
+ {nl:"Alles-Beschermer",en:"All-Protector",k:{elektro:9.61,veilig:3.85,arbeid:1.79,overig:12.46},top:[["Vermogensregelaar 4000 W, vast op 450 W",9.23,"L"],["Spatwaterdichte doos",6.92,"L"],["Zekering 6 A (schakelt af als de regelaar doorslaat)",3.85,"L"],["Kleinmateriaal en koelplaatje",3.08,"L"],["Kabelwartels, 2 stuks",1.54,"L"],["Gebruikerskaart met plaatjes",0.92,"L"],["Beveiliging tegen spanningspieken",0.38,"L"]],arb:[["Bouwhulp: 40 minuten (doos boren, monteren, snoer en stekker)",0.51],["Elektricien: 50 minuten (bedraden, afregelen op 450 W, veiligheidstest)",1.28]]}, /* 04-12-2026 (0.135): Alles-Beschermer BOM in bestand 2 (3): alleen de 1e keuze telt (aardlekschakelaar, stekker, stopcontact en snoer zijn optioneel); basis GH₵ 360 = € 28 incl. vergoeding. Was € 46,55. */ /* 20-11-2026: onderdelenlijst Gemini, basis; schatting, nog nameten in Kumasi */
  {nl:"Alles-Koker Start",en:"All-Cooker Start",k:{zon:0,elektro:18.5,veilig:14.5,arbeid:8.85,vervoer:8,overig:17.23},top:[["Stekker die uitschakelt bij lekstroom (aardlek)",12,"L"],["Energiemeter met display en stroomring",9,"L"],["Verlengsnoer 3 × 1,5 mm², 5 m",6.15,"L"],["Vermogensregelaar (draaiknop)",5,"L"],["Houten kooktafeltje",4.62,"L"],["Kunststof doos",2,"L"],["Snoer 3 × 1,5 mm²",1.92,"L"],["Zekering 6,3 A traag met houder",1.5,"L"],["Interne bedrading en hulzen",1.5,"L"],["Ingang en contrastekker",1.5,"L"],["Stopcontact met randaarde",1.5,"L"],["Stekker Ghana type G",1.15,"L"],["Beveiliging tegen oververhitting van de regelaar",1,"L"],["Triplex frontpaneel (gelaserd)",1,"L"],["Anti-draaiblokjes",0.38,"L"]]},
  {nl:"Alles-Koker Premium",en:"All-Cooker Premium",k:{zon:0,elektro:28.5,veilig:14.5,arbeid:12.38,vervoer:10,overig:24.38},top:[["Stekker die uitschakelt bij lekstroom (aardlek)",12,"L"],["Verlengsnoer 3 × 2,5 mm², 5 m",9.23,"L"],["Grote vermogensregelaar voor 2 rijstkokers",9,"L"],["Energiemeter met display",9,"L"],["Groter kooktafeltje",6.92,"L"],["Tijdschakelaar 0–60 minuten",5,"L"],["Grotere doos en frontpaneel",4,"L"],["Snoer 3 × 2,5 mm²",3.08,"L"],["Twee stopcontacten met randaarde",3,"L"],["Interne bedrading 2,5 mm²",2.5,"L"],["Zekering 10 ampère traag met houder",1.5,"L"],["Stekker Ghana type G, 13 A",1.15,"L"],["Beveiliging tegen oververhitting van de regelaar",1,"L"]]},
  {nl:"ZonKist",en:"Sun-Cooker",k:{zon:104.54,elektro:101.03,veilig:30.04,arbeid:11.15,vervoer:0,overig:54.61},top:[["Zonnepaneel 410 Wp",80.69,"L"],["roestvrij staal kookpan 5 L met deksel",23.08,"L"],["Veiligheidsschakelaar voor zonnestroom (16 A)",22,"L"],["Kleine voeding voor de besturing (36 naar 12 V)",19,"A"],["Gegoten aluminium verwarmingsplaat 36 V",15,"A"],["Zonnekabel 2 × 10 m",9.54,"L"],["Elektronische schakelaar zonder slijtage (2×)",8,"A"],["Dubbele USB-lader met 12 V-uitgang",7.79,"A"],["Meter voor stroom en energie (PZEM)",7,"A"],["Multiplex 9 mm, plaat 8×4 ft",6.42,"L"],["Flexibel grafietfolie",6,"A"],["Zekering die smelt bij te grote hitte (2×)",5,"L"],["Kant-en-klare zonneschakelaar (geen programmeren)",5,"A"],["Dakframe en montagerails (geen hardhout)",5,"L"],["Waterdichte kabeldoorvoeren (4×)",4.85,"L"]]},
@@ -3505,7 +3507,7 @@ function update(){ if(tijdDag>0) S.tijdUren=Math.round(tijdDag*6*10)/10; /* 30-1
   syncPressed(); renderActSum(); updateMsg(); showCheck(R); syncNext(); revealKnobs(); try{ buildEnt(); }catch(e){ console.error("ent",e); } localizeDOM(); try{ ensureTR(); trDOM(); }catch(e){}
 }
 /* 0.122/0.123: ook teksten die later verschijnen (taken, uitklappers, panelen) worden meteen vertaald in FR/ES/SW/SU/TW, vóór het scherm ververst (geen flits van Engels) */ window.__trDOM=()=>{ try{ ensureTR(); trDOM(); }catch(e){} };
-function trOne(n,l){ const v=n.nodeValue; if(!v||v.trim().length<3) return; const p=n.parentNode; if(!p||/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(p.tagName)) return; if(n.__t!==undefined&&v===n.__t) return; const lead=v.match(/^\s*/)[0], trail=v.match(/\s*$/)[0], core=v.trim(); let r=TRX(core,l); if(!r&&core.length>18){ const ps=core.split(/(?<=[.!?])(?=[A-ZÁÉÍÓÚÑÀÂÊÔÇ¡¿])|(?<=[.!?])\s+/); if(ps.length>1){ let ch=false; const o=ps.map(q0=>{ const q=TRX(q0.trim(),l); if(q){ ch=true; return q; } return q0; }); if(ch) r=o.join(" "); } } if(r&&r!==core){ n.__o=v; n.nodeValue=lead+r+trail; n.__t=n.nodeValue; TRDONE.add(n); } }
+function trOne(n,l){ const v=n.nodeValue; if(!v||v.trim().length<3) return; const p=n.parentNode; if(!p||/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(p.tagName)) return; if(p.closest&&p.closest('.notr')) return; if(n.__t!==undefined&&v===n.__t) return; const lead=v.match(/^\s*/)[0], trail=v.match(/\s*$/)[0], core=v.trim(); let r=TRX(core,l); if(!r&&core.length>18){ const ps=core.split(/(?<=[.!?])(?=[A-ZÁÉÍÓÚÑÀÂÊÔÇ¡¿])|(?<=[.!?])\s+/); if(ps.length>1){ let ch=false; const o=ps.map(q0=>{ const q=TRX(q0.trim(),l); if(q){ ch=true; return q; } return q0; }); if(ch) r=o.join(" "); } } if(r&&r!==core){ n.__o=v; n.nodeValue=lead+r+trail; n.__t=n.nodeValue; TRDONE.add(n); } }
 (function(){ if(!document.body) return; let busy=false; const mo=new MutationObserver(recs=>{ if(busy) return; const l=uiLang; if(!/^(fr|es|sw|su|tw)$/.test(l)||!TRL[l]) return; busy=true; try{ recs.forEach(r=>{ if(r.type==='characterData'){ trOne(r.target,l); return; } r.addedNodes.forEach(nd=>{ if(nd.nodeType===3){ trOne(nd,l); return; } if(nd.nodeType!==1) return; const w=document.createTreeWalker(nd,NodeFilter.SHOW_TEXT); let t; while((t=w.nextNode())) trOne(t,l); }); }); }catch(e){} mo.takeRecords(); busy=false; }); mo.observe(document.body,{childList:true,subtree:true,characterData:true}); })();
 function koersFill(R){ const h=document.getElementById("koersH"), p=document.getElementById("koerstxt"); if(!h||!p) return; const nl=NL(), T=18;
   if(city!=="kumasi"){ h.textContent=Xl("Wisselkoers","Exchange rate"); p.textContent=Xl("Voor "+cityName()+" rekenen we met "+SYM()+" "+nf(LR(),0)+" per euro (indicatief, 29-10-2026). Het model rekent intern nog met de GH₵; de lokale prijzen zijn voor deze stad nog omgerekend uit Ghana en moeten nagekeken worden.","For "+cityName()+" we use "+SYM()+" "+nf(LR(),0)+" per euro (indicative, 29-10-2026). The model still calculates internally with the cedi; local prices for this city are still converted from Ghana and need checking."); return; }
@@ -4583,7 +4585,7 @@ var DCSTAD={
  kumasi:{sym:'GH₵',pay:'MoMo',markt:'Suame/Adum',markt1:'Suame',vv:'trotro',fac:1,ex:13,dS:5,dL:10,tr:16,txt:12,tot:481,fee:{'DC-T0':5,'DC-T1a':60,'DC-T1b':60,'DC-T1c':27,'DC-T2':25,'DC-T3':20,'DC-T4':25,'DC-T5':220,'DC-T5a':75,'DC-T5b':75,'DC-T5c':70,'DC-T6':29,'DC-T7':15},doos:250,stuk:3},
  kitale:{sym:'KSh',pay:'M-Pesa',markt:'Kitale Municipal Market',markt1:'Kitale Municipal Market',vv:'boda boda/matatu',fac:20.4,ex:143.05,dS:50,dL:100,tr:200,txt:200,tot:9040,fee:{'DC-T0':100,'DC-T1a':1170,'DC-T1b':1170,'DC-T1c':500,'DC-T2':460,'DC-T3':350,'DC-T4':400,'DC-T5':4200,'DC-T5a':1400,'DC-T5b':1400,'DC-T5c':1400,'DC-T6':530,'DC-T7':260},doos:2800,stuk:28},
  conakry:{sym:'GNF',pay:'Orange Money',markt:'Marché Madina',markt1:'Marché Madina',vv:'taxi',fac:730,ex:9738,dS:5000,dL:10000,tr:20000,txt:11000,tot:383000,fee:{'DC-T0':4000,'DC-T1a':45000,'DC-T1b':45000,'DC-T1c':21000,'DC-T2':20000,'DC-T3':16000,'DC-T4':21000,'DC-T5':180000,'DC-T5a':60000,'DC-T5b':60000,'DC-T5c':60000,'DC-T6':22000,'DC-T7':13000},doos:190000,stuk:1900},
- dakar:{sym:'FCFA',pay:'Wave / Orange Money',markt:'Marché Sandaga (straatmarkt) / Pikine',markt1:'Marché Sandaga (straatmarkt)',vv:'car rapide / taxi',fac:50,ex:656,dS:300,dL:600,tr:1000,txt:700,tot:25500,fee:{'DC-T0':300,'DC-T1a':3000,'DC-T1b':3000,'DC-T1c':1500,'DC-T2':1500,'DC-T3':1000,'DC-T4':1500,'DC-T5':11500,'DC-T5a':4000,'DC-T5b':4000,'DC-T5c':3500,'DC-T6':1500,'DC-T7':1000},doos:12500,stuk:150}};
+ dakar:{sym:'FCFA',pay:'Wave / Orange Money',markt:'Marché Sandaga / Pikine',markt1:'Marché Sandaga',vv:'car rapide / taxi',fac:50,ex:656,dS:300,dL:600,tr:1000,txt:700,tot:25500,fee:{'DC-T0':300,'DC-T1a':3000,'DC-T1b':3000,'DC-T1c':1500,'DC-T2':1500,'DC-T3':1000,'DC-T4':1500,'DC-T5':11500,'DC-T5a':4000,'DC-T5b':4000,'DC-T5c':3500,'DC-T6':1500,'DC-T7':1000},doos:12500,stuk:150}};
 window.__DCSTAD=DCSTAD;
 function dcS(){return DCSTAD[stad()]||DCSTAD.kumasi}
 function dcN(v){var c=dcS(),eu=euroKeuze();if(eu){var ev=Math.round((Number(v)/c.ex)*100)/100;return '€ '+ev.toLocaleString(NL()?'nl-NL':'en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}return c.sym+' '+Number(v).toLocaleString(NL()?'nl-NL':'en-GB')}
@@ -6772,9 +6774,19 @@ const RD={ /* 20-11-2026: vloeiende tekst (besluit John) */
  giver:{nl:["Doneren of vrijwilligen","Heb jij een warm hart voor Afrika?\n\nMet jouw gift of inleg help je sterke lokale wasvrouwen met vaste klanten die door gewone banken worden overgeslagen. Je betaalt een dag werk, een pers of een wasmachine op een binnenplaats.\n\n• **Rustig en eerlijk opbouwen:** geen snelle winst, maar stap voor stap per binnenplaats bouwen aan blijvende impact.\n• **Eerlijk over risico:** een proef in de praktijk kan ook tegenvallen. Geef of leg alleen een bedrag in dat je kunt missen.\n\nWe beginnen pas zodra de eerste binnenplaatsen en prijzen gemeten zijn. Je betaalt hier nog niets: je kiest alleen een voorbeeldbedrag."],
         en:["Donate or volunteer","Do you have a warm heart for Africa?\n\nWith your gift or contribution you back strong local washerwomen who already have regular customers, yet are overlooked by regular banks. You pay for a day of work, a press or a washing machine in a compound.\n\n• **Building calmly and fairly:** no quick profit, but building lasting impact step by step, one compound at a time.\n• **Honest about risk:** a real-life trial can also fall short. Only give or contribute an amount you can afford to miss.\n\nWe only start once the first compounds and prices have been measured. You pay nothing here yet: you only choose an example amount."]},
  gh_nl:{nl:["Afrikaan in Nederland","Woon je in Nederland en heb je familie of vrienden in Afrika?\n\nDan ben jij een belangrijke brug: jij kent de **lokale praktijk van twee kanten**.\n\n• **Sterke mensen aandragen:** misschien ken je een betrouwbare mama of organisatie die gewone banken over het hoofd zien.\n• **Meedenken namens je familie:** je kunt de vragen ook invullen voor het huishouden van je familie.\n\nDat kan nu al, tijdens de voorbereiding."],
-        en:["African in the Netherlands","Do you live in the Netherlands with family or friends in Africa?\n\nThen you are an important bridge: you know **local reality from both sides**.\n\n• **Suggest strong people:** maybe you know a reliable mama or organisation that regular banks overlook.\n• **Think along for your family:** you can also answer the questions on behalf of your family’s household.\n\nThat is possible now, during the preparation."]},
+        en:["African in the Netherlands","Do you live in the Netherlands with family or friends in Africa?\n\nThen you are an important bridge: you know **local reality from both sides**.\n\n• **Suggest strong people:** maybe you know a reliable mama or organisation that regular banks overlook.\n• **Think along for your family:** you can also answer the questions on behalf of your family’s household.\n\nThat is possible now, during the preparation."],
+        fr:["Africain aux Pays-Bas", "Tu vis aux Pays-Bas et tu as de la famille ou des amis en Afrique ?\n\nAlors tu es un pont important : tu connais **la réalité locale des deux côtés**.\n\n• **Proposer des personnes solides :** tu connais peut-être une mama ou une organisation fiable que les banques ordinaires ne voient pas.\n• **Réfléchir pour ta famille :** tu peux aussi répondre aux questions pour le foyer de ta famille.\n\nC’est déjà possible maintenant, pendant la préparation."],
+        es:["Africano en los Países Bajos", "¿Vives en los Países Bajos y tienes familia o amigos en África?\n\nEntonces eres un puente importante: conoces **la realidad local de ambos lados**.\n\n• **Proponer personas fuertes:** quizá conoces a una mama o una organización de confianza que los bancos normales no ven.\n• **Pensar por tu familia:** también puedes responder las preguntas por el hogar de tu familia.\n\nEso ya es posible ahora, durante la preparación."],
+        sw:["Mwafrika nchini Uholanzi", "Je, unaishi Uholanzi na una familia au marafiki Afrika?\n\nBasi wewe ni daraja muhimu: unajua **hali halisi ya pande zote mbili**.\n\n• **Pendekeza watu imara:** labda unamjua mama au shirika la kuaminika ambalo benki za kawaida hazilioni.\n• **Fikiri kwa niaba ya familia yako:** unaweza pia kujibu maswali kwa ajili ya kaya ya familia yako.\n\nHilo linawezekana sasa, wakati wa maandalizi."],
+        tw:["Afrikani wɔ Netherlands", "Wote Netherlands na wowɔ abusuafoɔ anaa nnamfo wɔ Afrika?\n\nƐno de, woyɛ twene titiriw: wunim **sɛnea nneɛma te wɔ afã abien no nyinaa**.\n\n• **Kyerɛ nnipa a wɔyɛ den:** ebia wunim mama anaa ahyehyɛde a wotumi de wo ho to so a sikakorabea ahodoɔ nhu wɔn.\n• **Dwene ma w’abusua:** wobɛtumi nso abua nsɛmmisa no ama w’abusua fie.\n\nƐno betumi ayɛ seesei ara, bere a yɛresiesie yɛn ho yi."],
+        su:["Afirikika Hollandi", "I sabatixi Hollandi, i ngaxakerane xa na mu i xɔyɛe na Afiriki ba?\n\nNa kui i findixi bɔxɔ fe gbo nde ra: i **dɛnnaxɛ kolon firin birin ma**.\n\n• **Mixi sɛnbɛmae masen:** waxatina nde i mama xa na mu malanxui lannaxi nde kolon, banki yɛtɛ mu naxan toma.\n• **Miri i xa denbaya xa fe ma:** i nɔma maxɔrinyie yabide i xa denbaya xa banxi fan bɛ.\n\nNa nɔma rabade iki, yailanyi waxatini ito."]},
  jong_nl:{nl:["Meebouwen","Wil je meedenken en meebouwen?\n\nWe bouwen geen dure hightech, maar **eenvoudige, stevige apparaten** die lokaal gemaakt en gerepareerd kunnen worden.\n\nJe helpt met je tijd en ideeën: tekeningen, software of een praktische verbetering. Dat kan nu al, tijdens de voorbereiding.\n\nEerst stellen we een paar korte vragen over je tijd en je talent."],
-          en:["Build along","Do you want to think and build along?\n\nWe do not build expensive high-tech, but **simple, sturdy devices** that can be made and repaired locally.\n\nYou help with your time and ideas: drawings, software or a practical improvement. That is possible now, during the preparation.\n\nFirst we ask a few short questions about your time and talent."]},
+          en:["Build along","Do you want to think and build along?\n\nWe do not build expensive high-tech, but **simple, sturdy devices** that can be made and repaired locally.\n\nYou help with your time and ideas: drawings, software or a practical improvement. That is possible now, during the preparation.\n\nFirst we ask a few short questions about your time and talent."],
+        fr:["Construire avec nous", "Tu veux réfléchir et construire avec nous ?\n\nNous ne construisons pas de haute technologie chère, mais **des appareils simples et solides** qui peuvent être fabriqués et réparés sur place.\n\nTu aides avec ton temps et tes idées : des dessins, un logiciel ou une amélioration pratique. C’est déjà possible maintenant, pendant la préparation.\n\nD’abord, nous te posons quelques questions courtes sur ton temps et ton talent."],
+        es:["Construir juntos", "¿Quieres pensar y construir con nosotros?\n\nNo construimos alta tecnología cara, sino **aparatos sencillos y resistentes** que se pueden fabricar y reparar en el lugar.\n\nAyudas con tu tiempo y tus ideas: dibujos, software o una mejora práctica. Eso ya es posible ahora, durante la preparación.\n\nPrimero te hacemos unas preguntas cortas sobre tu tiempo y tu talento."],
+        sw:["Jenga pamoja nasi", "Je, unataka kufikiri na kujenga pamoja nasi?\n\nHatujengi teknolojia ghali ya hali ya juu, bali **vifaa rahisi na imara** vinavyoweza kutengenezwa na kurekebishwa hapohapo.\n\nUnasaidia kwa muda na mawazo yako: michoro, programu au uboreshaji wa vitendo. Hilo linawezekana sasa, wakati wa maandalizi.\n\nKwanza tunakuuliza maswali machache mafupi kuhusu muda na kipaji chako."],
+        tw:["Si ka yɛn ho", "Wopɛ sɛ wo ne yɛn dwene na yɛsi bom?\n\nYɛnsi mfiridwuma a ne bo yɛ den, na mmom **nneɛma a ɛyɛ mmerɛw na ɛyɛ den** a wobetumi ayɛ na wɔasiesie wɔ ha ara.\n\nWode wo bere ne w’adwene boa: mfonini, kɔmputa nhyehyɛe anaa nsakrae pa bi. Ɛno betumi ayɛ seesei ara, bere a yɛresiesie yɛn ho yi.\n\nDi kan no, yɛbɛbisa wo nsɛmmisa tiaa kakra fa wo bere ne wo talɛnt ho."],
+        su:["Ti won xɔn", "I waxi miride nun tide won xɔn ba?\n\nMuxu mu tɛknoloji xɔrɔxɔ sare gbo tima, koni **sɛɛ dɔnxɔɛ sɛnbɛmae** naxee nɔma rafalade nun yailande be.\n\nI malima i xa waxati nun i xa miriyae ra: sawuranyie, lɔgisiyɛli xa na mu yailanyi fanyi nde. Na nɔma rabade iki, yailanyi waxatini ito.\n\nA fɔlɔ, muxu maxɔrinyi dɔnxɔɛ ndee tima i ma i xa waxati nun i xa fe kolonyi xa fe ma."]},
  sketchup:{nl:["Tekenen in SketchUp, tegen betaling","We zoeken mensen die onze machines netjes in SketchUp tekenen: de pers, de wasmachine en de kookapparaten.\n\n• **Alle maten staan al klaar:** in onze maatlijst en in de draaibare 3D-tekening.\n• **Vaste vergoeding vooraf:** de tijd van een vakman maal het uurtarief, vooraf samen afgesproken.\n\nEerst willen we weten hoeveel ervaring je hebt."],
           en:["Drawing in SketchUp, paid","We are looking for people who neatly draw our machines in SketchUp: the press, the washing machine and the cooking devices.\n\n• **All sizes are ready:** in our measurement list and in the rotatable 3D drawing.\n• **Fixed fee agreed in advance:** a craftsman’s time times the hourly rate, agreed together upfront.\n\nFirst we want to know how much experience you have."]}};
 RD.giver_gh=RD.giver;
@@ -6794,9 +6806,9 @@ function roleDia(){ css(); if(window.__skipRoleDia){ const d0=document.getElemen
  if(!r||!RD[r]||SEEN[r]){ if(d) d.hidden=true; document.body.classList.remove("rdon"); return; }
  if(!cr) return; if(!d){ d=document.createElement("section"); d.id="roledia"; d.setAttribute("aria-live","polite"); }
  const sec=cr.parentNode; if(d.previousElementSibling!==sec) sec.parentNode.insertBefore(d,sec.nextSibling);
- const nl=isNL(), _cb=document.querySelector('#cityseg button[aria-pressed="true"]'), _C=(window.__DCSTAD&&window.__DCSTAD[(_cb&&_cb.dataset.c)||'kumasi'])||{sym:'GH₵',pay:'MoMo'}, _sy=(nl||(window.__cur&&window.__cur()==='eur'))?'€':_C.sym, x=RD[r][nl?"nl":"en"].map(function(t){return String(t).replace(/GH₵/g,_sy).replace(/MoMo/g,_C.pay)}), L=nl?["Wat betekent dit voor jou?","Wie?","Wat?","Waarom?","Wanneer?","Verder naar de vragen"]:["What does this mean for you?","Who?","What?","Why?","When?","On to the questions"];
+ const nl=isNL(), _cb=document.querySelector('#cityseg button[aria-pressed="true"]'), _C=(window.__DCSTAD&&window.__DCSTAD[(_cb&&_cb.dataset.c)||'kumasi'])||{sym:'GH₵',pay:'MoMo'}, _sy=(nl||(window.__cur&&window.__cur()==='eur'))?'€':_C.sym, x=RD[r][nl?"nl":((window.curUILang&&RD[r][window.curUILang()])?window.curUILang():"en")].map(function(t){return String(t).replace(/GH₵/g,_sy).replace(/MoMo/g,_C.pay)}), L=nl?["Wat betekent dit voor jou?","Wie?","Wat?","Waarom?","Wanneer?","Verder naar de vragen"]:["What does this mean for you?","Who?","What?","Why?","When?","On to the questions"];
  d.hidden=false; document.body.classList.add("rdon"); CUR=r;
- const key=r+"|"+nl+"|"+_C.sym+"|"+(r==="sketchup"&&["Ik begin net","Ik heb al een paar tekeningen gemaakt","Ik teken regelmatig","Ik teken voor mijn werk","I am just starting","I have made a few drawings","I draw regularly","I draw for my work"].includes(SKA)?SKA:"");
+ const key=r+"|"+nl+"|"+(window.curUILang?window.curUILang():"")+"|"+_C.sym+"|"+(r==="sketchup"&&["Ik begin net","Ik heb al een paar tekeningen gemaakt","Ik teken regelmatig","Ik teken voor mijn werk","I am just starting","I have made a few drawings","I draw regularly","I draw for my work"].includes(SKA)?SKA:"");
  if(d.dataset.k!==key){ d.dataset.k=key; d.innerHTML=('<div class="focusbar"><span></span><button type="button" class="btn" id="rdback">'+(nl?'◀ Terug naar startscherm':'◀ Back to home screen')+'</button></div>')+'<h3>'+L[0]+'</h3><p><b>'+x[0]+'</b></p>'+rdMd(x[1])+(r==="sketchup"?skForm(nl):'<button type="button" class="btn primary" id="rdgo">'+L[5]+'</button>'); }
 }
 window.__roleIntro=function(){ if(CUR){ delete SEEN[CUR]; document.body.classList.remove("kfocus"); roleDia(); window.scrollTo(0,0); } }; /* 0.112: Vorige vraag bij doneren gaat terug naar het introscherm */
@@ -7232,6 +7244,7 @@ setTimeout(draw,400);
 #workwrap .wbox li{margin:4px 0;line-height:1.45}
 #workwrap .wacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
 #workwrap .wacts button{min-height:44px;padding:8px 14px;border-radius:10px;font-size:14.5px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+#workwrap .wlist{margin:6px 0 10px;padding-left:20px}#workwrap .wlist li{margin:6px 0;line-height:1.45}#workwrap .wlist small{color:var(--muted,#55606e)}
 #workwrap .wstats{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}
 #workwrap .wpill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:var(--panel,#fff);border:1px solid var(--line,#cbd5e1);font-size:13.5px;font-weight:600}
 :root[data-theme="dark"] #worktoggle[aria-pressed="false"],:root[data-theme="dark"] #workwrap .wshowbtn,:root[data-theme="dark"] #workwrap .wpill{background:#1e293b;color:#f1f5f9;border-color:#475569}
@@ -7391,7 +7404,7 @@ setTimeout(draw,400);
     });
     var idx = 0;
     function next(){
-      if(!speaking || idx >= flat.length){ speaking = false; if(btnEl) btnEl.innerHTML='<span class="hico hico-geluid" aria-hidden="true"></span>'+L.listen; return; }
+      if(!speaking || idx >= flat.length){ speaking = false; if(btnEl) btnEl.innerHTML='<span class="hico hico-geluid" aria-hidden="true"></span>'+L.listen; var pz0=document.getElementById('workpause'); if(pz0) pz0.hidden=true; return; }
       var u = new SpeechSynthesisUtterance(flat[idx++]);
       u.lang = TTS_LOC[lg];
       u.onend = next; u.onerror = next;
@@ -7399,15 +7412,89 @@ setTimeout(draw,400);
     }
     setTimeout(next, 45);
   }
+  /* 0.135: uitleg per regel in Jouw overzicht, vaste code uit wash_visitor_code, tellers verversen vanzelf, Pauze/Verder bij Luister (besluit John 04-12) */
+  const X2 = {
+    nl:{codeT:'Jouw code', codeE:'Je vaste code op deze telefoon, zonder naam. Noem hem als je ons iets wilt vragen of iets wilt laten weghalen.', codeNone:'Je krijgt hem bij je eerste vraag.',
+        navT:'Startmenu', navV:function(a,b){return a+' van de '+b+' onderdelen bekeken';}, navE:'De knoppen onder Samen werken die je al eens opende.',
+        adT:'Alle details!', adV:function(a,b){return a+' van de '+b+' hoofdstukken geopend';}, adE:'Hoeveel hoofdstukken van Alle details! je al las.',
+        qT:'Opgeslagen antwoorden', qE0:'Nog niets opgeslagen.', qEall:'Alles is verstuurd.', qEwait:function(n){return n+' '+(n===1?'wacht':'wachten')+' nog op internet en '+(n===1?'gaat':'gaan')+' vanzelf weg zodra je online bent.';},
+        busy:'Je bent nog bezig met een vragenlijst: tik op ▶ Terug naar je vragen bovenaan.', pause:'Pauze', resume:'Verder'},
+    en:{codeT:'Your code', codeE:'Your personal code on this phone, with no name. Mention it if you want to ask us something or have something removed.', codeNone:'You get it at your first question.',
+        navT:'Home menu', navV:function(a,b){return a+' of the '+b+' parts viewed';}, navE:'The buttons below Work together that you have opened.',
+        adT:'All details!', adV:function(a,b){return a+' of the '+b+' chapters opened';}, adE:'How many chapters of All details! you have read.',
+        qT:'Saved answers', qE0:'Nothing saved yet.', qEall:'Everything has been sent.', qEwait:function(n){return n+' still '+(n===1?'waits':'wait')+' for internet and will be sent by itself once you are online.';},
+        busy:'You are still busy with a questionnaire: tap ▶ Back to your questions at the top.', pause:'Pause', resume:'Resume'},
+    fr:{codeT:'Ton code', codeE:'Ton code fixe sur ce téléphone, sans nom. Donne-le si tu veux nous demander quelque chose ou faire effacer quelque chose.', codeNone:'Tu le reçois à ta première question.',
+        navT:'Menu d’accueil', navV:function(a,b){return a+' des '+b+' parties consultées';}, navE:'Les boutons sous Travailler ensemble que tu as déjà ouverts.',
+        adT:'Tous les détails !', adV:function(a,b){return a+' des '+b+' chapitres ouverts';}, adE:'Combien de chapitres de Tous les détails ! tu as déjà lus.',
+        qT:'Réponses enregistrées', qE0:'Rien d’enregistré pour l’instant.', qEall:'Tout a été envoyé.', qEwait:function(n){return n+' '+(n===1?'attend':'attendent')+' encore internet et '+(n===1?'partira':'partiront')+' tout seul(s) dès que tu es en ligne.';},
+        busy:'Tu as encore un questionnaire en cours : touche ▶ Retour à tes questions en haut.', pause:'Pause', resume:'Reprendre'},
+    es:{codeT:'Tu código', codeE:'Tu código fijo en este teléfono, sin nombre. Dilo si quieres preguntarnos algo o que borremos algo.', codeNone:'Lo recibes en tu primera pregunta.',
+        navT:'Menú de inicio', navV:function(a,b){return a+' de las '+b+' partes vistas';}, navE:'Los botones bajo Trabajar juntos que ya abriste.',
+        adT:'¡Todos los detalles!', adV:function(a,b){return a+' de los '+b+' capítulos abiertos';}, adE:'Cuántos capítulos de ¡Todos los detalles! ya leíste.',
+        qT:'Respuestas guardadas', qE0:'Todavía no hay nada guardado.', qEall:'Todo se ha enviado.', qEwait:function(n){return n+' '+(n===1?'espera':'esperan')+' todavía internet y se '+(n===1?'envía':'envían')+' solas en cuanto estés en línea.';},
+        busy:'Todavía tienes un cuestionario a medias: toca ▶ Volver a tus preguntas arriba.', pause:'Pausa', resume:'Seguir'},
+    sw:{codeT:'Msimbo wako', codeE:'Msimbo wako wa kudumu kwenye simu hii, bila jina. Utaje ukitaka kutuuliza kitu au kufutiwa kitu.', codeNone:'Utaupata kwenye swali lako la kwanza.',
+        navT:'Menyu ya mwanzo', navV:function(a,b){return a+' kati ya sehemu '+b+' zimetazamwa';}, navE:'Vitufe vilivyo chini ya Fanya kazi pamoja ambavyo umeshafungua.',
+        adT:'Maelezo yote!', adV:function(a,b){return a+' kati ya sura '+b+' zimefunguliwa';}, adE:'Ni sura ngapi za Maelezo yote! umeshasoma.',
+        qT:'Majibu yaliyohifadhiwa', qE0:'Bado hakuna kilichohifadhiwa.', qEall:'Kila kitu kimetumwa.', qEwait:function(n){return n+' bado yanasubiri intaneti na yatatumwa yenyewe ukiwa mtandaoni.';},
+        busy:'Bado unajaza dodoso: gusa ▶ Rudi kwenye maswali yako juu.', pause:'Simamisha kidogo', resume:'Endelea'},
+    tw:{codeT:'Wo koodu', codeE:'Wo koodu a ɛntumi nsesa wɔ telefon yi so, a din biara nni ho. Ka kyerɛ yɛn sɛ wopɛ sɛ wobisa biribi anaa wopɛ sɛ yɛyi biribi fi hɔ.', codeNone:'Wobɛnya no wɔ w’asɛmmisa a edi kan no so.',
+        navT:'Mfiase mɛnu', navV:function(a,b){return a+' wɔ afã '+b+' mu na woahwɛ';}, navE:'Nkyerɛwee a ɛwɔ Yɛ adwuma bom ase a woabue pɛn.',
+        adT:'Nsɛm nyinaa mu nkyerɛkyerɛmu!', adV:function(a,b){return a+' wɔ ti '+b+' mu na woabue';}, adE:'Ti dodoɔ a woakenkan wɔ Nsɛm nyinaa mu nkyerɛkyerɛmu! mu.',
+        qT:'Mmuaeɛ a woasie', qE0:'Biribiara nni hɔ a woasie.', qEall:'Wɔde ne nyinaa akɔ.', qEwait:function(n){return n+' da so retwɛn intanɛt, na ɛbɛkɔ ankasa bere a wobɛnya intanɛt.';},
+        busy:'Wonnyaa nsɛmmisa bi nwiee: mia ▶ San kɔ wo nsɛmmisa no so wɔ soro.', pause:'Gyina kakra', resume:'Toa so'},
+    su:{codeT:'I xa kɔdi', codeE:'I xa kɔdi naxan mu masarama yi telefɔni ma, xili mu na a ra. A fala muxu bɛ xa i waxi fe nde maxɔrinfe xa na mu i waxi fe nde bafe a ra.', codeNone:'I a sɔtɔma i xa maxɔrinyi singe ra.',
+        navT:'Fɔlɔ mɛnu', navV:function(a,b){return a+' '+b+' kui matoxi';}, navE:'Butɔn naxee na Wali kɔɔra bun, i bara naxee rabi.',
+        adT:'Fe birin!', adV:function(a,b){return a+' '+b+' kui rabixi';}, adE:'Fe birin! xa sɛbɛli dɔxɔde naxee i bara xaran.',
+        qT:'Yabi ramaraxie', qE0:'Fe yo mu ramaraxi fɔlɔ.', qEall:'Birin bara xɛɛ.', qEwait:function(n){return n+' mamɛma internɛti ra, e xɛɛma e yɛtɛ ma i na internɛti sɔtɔ waxatin naxan yi.';},
+        busy:'I mu maxɔrinyie raba fɔlɔ: ▶ Gbilen i maxɔrinɛɛ ma bɛlɛxɛ dɔxɔ a ma xun ma.', pause:'Ti dɔnxɔɛ', resume:'Siga a ra'}
+  };
+  function getCode2(){
+    try{ var v = lsG('wash_visitor_code'); if(v){ try{ v = JSON.parse(v); }catch(e){} if(v) return String(v); } }catch(e){}
+    return getCode();
+  }
+  function qStats(){
+    var q=[]; try{ q = JSON.parse(lsG('wash_q')||'[]')||[]; }catch(e){}
+    var wait = q.filter(function(x){ return x && !x.hetzner && !x.synced; }).length;
+    var busy=false; try{ var st=JSON.parse(lsG('wash_st')||'{}')||{}; busy = !!(st.role && st.a && Object.keys(st.a).length && !st.saved); }catch(e){}
+    return {n:q.length, wait:wait, busy:busy};
+  }
+  function hasVoiceFor(lg){
+    try{ if(!window.speechSynthesis || !TTS_LOC[lg]) return false; var vs = speechSynthesis.getVoices()||[]; if(!vs.length) return false; var p = TTS_LOC[lg].slice(0,2).toLowerCase(); return vs.some(function(v){ return String(v.lang||'').toLowerCase().slice(0,2)===p; }); }catch(e){ return false; }
+  }
+  function ovHTML(L, X){
+    var code = getCode2(), navC = getCount('he_seen_nav'), adC = getCount('he_seen_ad'), qs = qStats();
+    var li = function(t,v,e){ return '<li><b>'+t+':</b> '+v+'<br><small>'+e+'</small></li>'; };
+    return '<h3><span class="hico hico-document" aria-hidden="true"></span>'+L.ovTitle+'</h3>'
+      + '<p>'+L.ovLead+'</p>'
+      + '<ul class="wlist">'
+      + li(X.codeT, code ? '<b>'+code+'</b>' : X.codeNone, X.codeE)
+      + li(X.navT, X.navV(Math.min(navC,8),8), X.navE)
+      + li(X.adT, X.adV(Math.min(adC,12),12), X.adE)
+      + li(X.qT, String(qs.n), qs.n===0 ? X.qE0 : (qs.wait ? X.qEwait(qs.wait) : X.qEall))
+      + '</ul>'
+      + (qs.busy ? '<p><small>'+X.busy+'</small></p>' : '')
+      + '<div class="wacts"><button type="button" class="btn primary" id="workgotasks">'+L.openTasks+'</button></div>';
+  }
+  var lastSig = '';
+  function sigNow(){ var qs=qStats(); return [getCode2(),getCount('he_seen_nav'),getCount('he_seen_ad'),qs.n,qs.wait,qs.busy,curLg()].join('|'); }
+  function bindGo(){ var gt = document.getElementById('workgotasks'); if(gt) gt.onclick = function(){ var wb = document.querySelector('#bi-werk button'); if(wb) wb.click(); }; }
+  function refreshOv(){
+    var ov = document.getElementById('workov'); if(!ov) return; var s2 = sigNow(); if(s2===lastSig) return; lastSig = s2;
+    var lg = curLg(); ov.innerHTML = ovHTML(I18N[lg]||I18N.en, X2[lg]||X2.en); bindGo();
+  }
+  setInterval(refreshOv, 1500);
+  try{ if(window.speechSynthesis) speechSynthesis.addEventListener('voiceschanged', function(){ drawWorkMode(); }); }catch(e){}
   function drawWorkMode(){
     var wrap = document.getElementById('workwrap');
     if(!wrap) return;
     var lg = curLg();
-    var L = I18N[lg] || I18N.en;
+    var L = I18N[lg] || I18N.en, X = X2[lg] || X2.en;
     var isOn = lsG(K_ON) === '1';
     var isHide = lsG(K_HIDE) === '1';
     var h = '<div class="wtogrow"><button type="button" id="worktoggle" aria-pressed="'+String(isOn)+'">'
-      + (isOn ? '<span aria-hidden="true">✓</span>' : '<span class="hico hico-samen" aria-hidden="true"></span>')
+      + '<span class="hico hico-samen" aria-hidden="true"></span>'
       + '<span>'+L.btn+'</span></button>';
     if(isOn && isHide){
       h += '<button type="button" class="wshowbtn" id="workshow">'+L.show+'</button>';
@@ -7415,7 +7502,7 @@ setTimeout(draw,400);
     h += '</div>';
     if(isOn){
       if(!isHide){
-        var hasVoice = !!(window.speechSynthesis && TTS_LOC[lg]);
+        var hasVoice = hasVoiceFor(lg);
         h += '<section class="rbox kblauw wbox" id="workphil">'
           + '<h3><span class="hico hico-boek" aria-hidden="true"></span>'+L.title+'</h3>'
           + '<p>'+L.lead+'</p>'
@@ -7423,23 +7510,12 @@ setTimeout(draw,400);
           + '<ul><li>'+L.b1+'</li><li>'+L.b2+'</li><li>'+L.b3+'</li></ul>'
           + '<p><small>'+L.foot+'</small></p>'
           + '<div class="wacts">'
-          + (hasVoice ? '<button type="button" class="btn" id="worklisten"><span class="hico hico-geluid" aria-hidden="true"></span>'+L.listen+'</button>' : '')
+          + (hasVoice ? '<button type="button" class="btn" id="worklisten"><span class="hico hico-geluid" aria-hidden="true"></span>'+L.listen+'</button><button type="button" class="btn" id="workpause" hidden>'+X.pause+'</button>' : '')
           + '<button type="button" class="btn" id="workhide">'+L.hide+'</button>'
           + '</div></section>';
       }
-      var code = getCode();
-      var navC = getCount('he_seen_nav'), adC = getCount('he_seen_ad'), qC = getCount('wash_q');
-      h += '<section class="rbox kblauw wbox" id="workov">'
-        + '<h3><span class="hico hico-lijst" aria-hidden="true"></span>'+L.ovTitle+'</h3>'
-        + '<p>'+L.ovLead+'</p>'
-        + '<div class="wstats">'
-        + '<span class="wpill">'+L.codeLbl+': <b>'+(code || L.codeNone)+'</b></span>'
-        + '<span class="wpill">'+L.navLbl+': <b>'+navC+' / 8</b></span>'
-        + '<span class="wpill">'+L.adLbl+': <b>'+adC+' / 12</b></span>'
-        + '<span class="wpill">'+L.qLbl+': <b>'+qC+'</b></span>'
-        + '</div>'
-        + '<div class="wacts"><button type="button" class="btn primary" id="workgotasks">'+L.openTasks+'</button></div>'
-        + '</section>';
+      h += '<section class="rbox kblauw wbox" id="workov">' + ovHTML(L, X) + '</section>';
+      lastSig = sigNow();
     }
     wrap.innerHTML = h;
     var tog = document.getElementById('worktoggle');
@@ -7448,17 +7524,15 @@ setTimeout(draw,400);
     if(hd) hd.onclick = function(){ stopSpeak(); lsS(K_HIDE, '1'); drawWorkMode(); };
     var sh = document.getElementById('workshow');
     if(sh) sh.onclick = function(){ lsS(K_HIDE, '0'); drawWorkMode(); };
-    var lt = document.getElementById('worklisten');
+    var lt = document.getElementById('worklisten'), pz = document.getElementById('workpause');
     if(lt) lt.onclick = function(){
       var box = document.getElementById('workphil');
       var plain = L.title+'. '+L.lead+' '+L.how+' '+(box ? Array.from(box.querySelectorAll('li')).map(function(x){return x.textContent;}).join(' ') : '');
       speakBox(plain, lg, lt, L);
+      if(pz){ pz.hidden = !speaking; pz.textContent = X.pause; }
     };
-    var gt = document.getElementById('workgotasks');
-    if(gt) gt.onclick = function(){
-      var wb = document.querySelector('#bi-werk button');
-      if(wb) wb.click();
-    };
+    if(pz) pz.onclick = function(){ try{ if(speechSynthesis.paused){ speechSynthesis.resume(); pz.textContent = X.pause; } else { speechSynthesis.pause(); pz.textContent = X.resume; } }catch(e){} };
+    bindGo();
   }
   window.__drawWorkMode = drawWorkMode;
   document.addEventListener('click', function(e){
@@ -7470,4 +7544,86 @@ setTimeout(draw,400);
   setTimeout(drawWorkMode, 250);
 })();
 </script>
+<script>
+/* 0.135 (besluit John 04-12, 2b): productnamen in de taal van de bezoeker — laagdrempelig, geen vreemde merknamen. AI-concept voor SW/TW/SU, nakijken via de 30-woordenlijst. */
+window.HE_PN={"fr": [["All-Cooker Premium", "Tout-Cuiseur Premium"], ["All-Cooker Start", "Tout-Cuiseur Start"], ["All-Cookers", "Tout-Cuiseurs"], ["All-Cooker", "Tout-Cuiseur"], ["All-Protectors", "Tout-Protecteurs"], ["All-Protector", "Tout-Protecteur"], ["Sun-Cookers", "Cuiseurs solaires"], ["Sun-Cooker", "Cuiseur solaire"], ["SunTaps", "Robinets solaires"], ["SunTap", "Robinet solaire"], ["SunSpin", "Lave-Soleil"]], "es": [["All-Cooker Premium", "Todo-Cocina Premium"], ["All-Cooker Start", "Todo-Cocina Start"], ["All-Cookers", "Todo-Cocinas"], ["All-Cooker", "Todo-Cocina"], ["All-Protectors", "Todo-Protectores"], ["All-Protector", "Todo-Protector"], ["Sun-Cookers", "Cocinas solares"], ["Sun-Cooker", "Cocina solar"], ["SunTaps", "Grifos solares"], ["SunTap", "Grifo solar"], ["SunSpin", "Lava-Sol"]], "sw": [["All-Cooker Premium", "Pika-Yote Premium"], ["All-Cooker Start", "Pika-Yote Start"], ["All-Cookers", "Pika-Yote"], ["All-Cooker", "Pika-Yote"], ["All-Protectors", "Kinga-Yote"], ["All-Protector", "Kinga-Yote"], ["Sun-Cookers", "Jiko la Jua"], ["Sun-Cooker", "Jiko la Jua"], ["SunTaps", "Bomba la Jua"], ["SunTap", "Bomba la Jua"], ["SunSpin", "Fua-Jua"]], "tw": [["All-Cooker Premium", "Aduannoa-Nyinaa Premium"], ["All-Cooker Start", "Aduannoa-Nyinaa Start"], ["All-Cookers", "Aduannoa-Nyinaa"], ["All-Cooker", "Aduannoa-Nyinaa"], ["All-Protectors", "Ahobammɔ-Nyinaa"], ["All-Protector", "Ahobammɔ-Nyinaa"], ["Sun-Cookers", "Owia Aduannoa"], ["Sun-Cooker", "Owia Aduannoa"], ["SunTaps", "Owia Pɔmpɔ"], ["SunTap", "Owia Pɔmpɔ"], ["SunSpin", "Owia Ntoma-Horo"]], "su": [["All-Cooker Premium", "Donse Masini Premium"], ["All-Cooker Start", "Donse Masini Start"], ["All-Cookers", "Donse Masini"], ["All-Cooker", "Donse Masini"], ["All-Protectors", "Kuran Kantanyi"], ["All-Protector", "Kuran Kantanyi"], ["Sun-Cookers", "Soge Donse Masini"], ["Sun-Cooker", "Soge Donse Masini"], ["SunTaps", "Soge Robine"], ["SunTap", "Soge Robine"], ["SunSpin", "Soge Dugi Masini"]]};
+(function(){
+  function lg(){ try{ return (window.curUILang&&window.curUILang())||'en'; }catch(e){ return 'en'; } }
+  var RX={}; Object.keys(window.HE_PN).forEach(function(l){ RX[l]=window.HE_PN[l].map(function(p){ return [new RegExp('\\b'+p[0].replace(/[-]/g,'\\-')+'\\b','g'),p[1]]; }); });
+  function fixNode(n,l){ if(n.parentNode&&n.parentNode.closest&&n.parentNode.closest('.notr')) return; var v=n.nodeValue; if(!v||v.indexOf('S')<0&&v.indexOf('A')<0) return; var o=v; RX[l].forEach(function(r){ o=o.replace(r[0],r[1]); }); if(o!==v) n.nodeValue=o; }
+  function fixTree(root){ var l=lg(); if(!RX[l]||!root) return; if(root.nodeType===3){ fixNode(root,l); return; } if(root.nodeType!==1) return; if(root.closest&&root.closest('script,style,textarea')) return; var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); var t; while((t=w.nextNode())){ if(t.parentNode&&/^(SCRIPT|STYLE|TEXTAREA)$/.test(t.parentNode.tagName)) continue; fixNode(t,l); } }
+  window.__heFixPN=function(root){ try{ fixTree(root||document.body); }catch(e){} };
+  var busy=false; var mo=new MutationObserver(function(recs){ if(busy) return; var l=lg(); if(!RX[l]) return; busy=true; try{ recs.forEach(function(r){ if(r.type==='characterData'){ fixNode(r.target,l); return; } r.addedNodes.forEach(function(nd){ fixTree(nd); }); }); }catch(e){} mo.takeRecords(); busy=false; });
+  function start(){ if(document.body){ mo.observe(document.body,{childList:true,subtree:true,characterData:true}); window.__heFixPN(); } }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+  document.addEventListener('click',function(e){ if(e.target&&e.target.closest&&e.target.closest('.seg.lang,[id^=lang-]')) setTimeout(function(){ window.__heFixPN(); },400); },true);
+})();
+</script>
+<script>
+/* 0.135 (besluit John 04-12, 1a): 30 belangrijke woorden en zinnen die bezoekers die een taak willen doen snel kunnen nakijken en verbeteren. Toont steeds de vertaling die nu live staat. Antwoorden: bewaard op de telefoon, verstuurd met de andere antwoorden en eventueel via WhatsApp naar John. */
+(function(){
+  var ITEMS=[
+    ['m','#bb-prijs','Price list'],['m','#bb-werk','Work with us'],['m','#bb-spel','Rules'],['m','#bb-faq','Frequently asked questions'],['m','#reset','Start again'],
+    ['m','#johnslot button','All details!'],['m','#kennisbtn','Get to know John and Hi Happy Electra'],['m','#story7btn','Our story in 7 minutes'],['m','#worktoggle','Work together'],
+    ['p','SunSpin','SunSpin (solar washing machine)'],['p','All-Protector','All-Protector (protects your own kettle)'],['p','All-Cooker','All-Cooker (for your own rice cooker)'],['p','Sun-Cooker','Sun-Cooker'],['p','SunTap','SunTap (hot water tap)'],
+    ['k','Wet Clothes Press'],['k','solar washing machine'],['k','fixed fee'],['k','What does a subscription cost?'],['k','Do I have to pay a deposit or take a loan?'],['k','What if the machine breaks down?'],
+    ['k','Washing on your compound'],['k','How many families live on your compound?'],['k','Washerwomen'],['k','Builder & young adult'],['k','Nothing has been promised:'],['k','Each task shows the amount in advance.'],
+    ['k','◀ Previous question'],['k','Next question ▶'],['k','Other, namely …'],['k','I do not know']
+  ];
+  var U={
+    nl:{t:'30 belangrijke woorden: klopt de vertaling?',l:'Wil je een taak doen? Kijk eerst deze 30 woorden en zinnen na in jouw eigen taal. Tik op Goed, of schrijf een beter woord. Het duurt ongeveer 10 minuten.',pick:'Kies bovenaan je eigen taal (Français, Español, Kiswahili, Twi of Susu). Dan zie je hier de 30 woorden in die taal.',ok:'✓ Goed',bt:'Beter…',ph:'Jouw betere woord of zin',cnt:function(a){return a+' van de 30 nagekeken';},send:'Stuur naar John via WhatsApp',saved:'Bewaard op deze telefoon. Het gaat ook vanzelf mee met je andere antwoorden.',none:'nog niet vertaald'},
+    en:{t:'30 key words: is the translation right?',l:'Do you want to do a task? First check these 30 words and sentences in your own language. Tap Good, or write a better word. It takes about 10 minutes.',pick:'Choose your own language at the top (Français, Español, Kiswahili, Twi or Susu). Then you see the 30 words in that language here.',ok:'✓ Good',bt:'Better…',ph:'Your better word or sentence',cnt:function(a){return a+' of the 30 checked';},send:'Send to John via WhatsApp',saved:'Saved on this phone. It is also sent automatically with your other answers.',none:'not translated yet'},
+    fr:{t:'30 mots importants : la traduction est-elle juste ?',l:'Tu veux faire une tâche ? Vérifie d’abord ces 30 mots et phrases dans ta langue. Touche Bien, ou écris un meilleur mot. Cela prend environ 10 minutes.',ok:'✓ Bien',bt:'Mieux…',ph:'Ton meilleur mot ou ta meilleure phrase',cnt:function(a){return a+' sur 30 vérifiés';},send:'Envoyer à John par WhatsApp',saved:'Enregistré sur ce téléphone. Cela part aussi tout seul avec tes autres réponses.',none:'pas encore traduit'},
+    es:{t:'30 palabras importantes: ¿está bien la traducción?',l:'¿Quieres hacer una tarea? Primero revisa estas 30 palabras y frases en tu idioma. Toca Bien, o escribe una palabra mejor. Tarda unos 10 minutos.',ok:'✓ Bien',bt:'Mejor…',ph:'Tu palabra o frase mejor',cnt:function(a){return a+' de 30 revisadas';},send:'Enviar a John por WhatsApp',saved:'Guardado en este teléfono. También se envía solo con tus otras respuestas.',none:'todavía sin traducir'},
+    sw:{t:'Maneno 30 muhimu: je, tafsiri ni sahihi?',l:'Unataka kufanya kazi? Kwanza kagua maneno na sentensi hizi 30 kwa lugha yako. Gusa Sawa, au andika neno bora zaidi. Inachukua kama dakika 10.',ok:'✓ Sawa',bt:'Bora zaidi…',ph:'Neno au sentensi yako bora',cnt:function(a){return a+' kati ya 30 yamekaguliwa';},send:'Tuma kwa John kupitia WhatsApp',saved:'Imehifadhiwa kwenye simu hii. Pia inatumwa yenyewe pamoja na majibu yako mengine.',none:'bado haijatafsiriwa'},
+    tw:{t:'Nsɛmfua 30 a ɛho hia: nkyerɛaseɛ no yɛ pɛ?',l:'Wopɛ sɛ woyɛ adwuma bi? Di kan hwɛ nsɛmfua ne nsɛm 30 yi mu wɔ wo kasa mu. Mia Ɛyɛ, anaa kyerɛw asɛmfua a ɛyɛ sen saa. Ɛbɛgye bɛyɛ simma 10.',ok:'✓ Ɛyɛ',bt:'Ɛyɛ sen saa…',ph:'W’asɛmfua anaa w’asɛm a ɛyɛ sen saa',cnt:function(a){return a+' wɔ 30 mu na woahwɛ';},send:'Fa kɔma John wɔ WhatsApp so',saved:'Wɔasie wɔ telefon yi so. Ɛne wo mmuaeɛ a aka no bɛkɔ ankasa.',none:'wɔnkyerɛɛ aseɛ nnya'},
+    su:{t:'Xui 30 naxee nafan: maliga fanyi ba?',l:'I waxi wali nde rabafe ba? A fɔlɔ, xui nun masenyi 30 itoe mato i yɛtɛ xa xui kui. Fanyi bɛlɛxɛ dɔxɔ a ma, xa na mu xui fanyi gbɛtɛ sɛbɛ. A miniti 10 nan tima.',ok:'✓ Fanyi',bt:'A fisa…',ph:'I xa xui fanyi xa na mu masenyi fanyi',cnt:function(a){return a+' 30 kui matoxi';},send:'A xɛɛ John ma WhatsApp ra',saved:'A ramaraxi yi telefɔni ma. A fan xɛɛma a yɛtɛ ma i xa yabi gbɛtɛe xɔn.',none:'a mu maligaxi fɔlɔ'}
+  };
+  function lg(){ try{ return (window.curUILang&&window.curUILang())||'en'; }catch(e){ return 'en'; } }
+  function code(){ try{ var v=localStorage.getItem('wash_visitor_code'); try{ v=JSON.parse(v); }catch(e){} return v||''; }catch(e){ return ''; } }
+  function val(it,l){
+    if(it[0]==='m'){ var e=document.querySelector(it[1]); var t=e?(e.innerText||e.textContent||'').trim():''; return t||null; }
+    if(it[0]==='p'){ var P=(window.HE_PN||{})[l]||[]; for(var i=0;i<P.length;i++){ if(P[i][0]===it[1]) return P[i][1]; } return null; }
+    try{ return window.TRX?window.TRX(it[1],l):null; }catch(e){ return null; }
+  }
+  function load(l){ try{ return JSON.parse(localStorage.getItem('he_w30_'+l)||'{}')||{}; }catch(e){ return {}; } }
+  function save(l,o){ try{ localStorage.setItem('he_w30_'+l,JSON.stringify(o)); }catch(e){} }
+  function queueIt(l,o,rows){
+    try{ var q=JSON.parse(localStorage.getItem('wash_q')||'[]')||[]; var id='W30-'+(code()||'XXXX')+'-'+l;
+      q=q.filter(function(x){ return !(x&&x.rec&&x.rec.id===id&&!x.hetzner); });
+      q.push({rec:{id:id,onderdeel:'woordenlijst',taal:l,code:code(),tijd:new Date().toISOString(),status:'nieuw',antwoorden:rows},synced:false});
+      localStorage.setItem('wash_q',JSON.stringify(q)); }catch(e){}
+  }
+  function render(){
+    var box=document.getElementById('w30'); if(!box) return; var l=lg(), T=U[l]||U.en;
+    var h='<section class="rbox kblauw"><h3><span class="hico hico-vraag" aria-hidden="true"></span>'+T.t+'</h3><p>'+T.l+'</p>';
+    if(!/^(fr|es|sw|tw|su)$/.test(l)){ box.innerHTML=h+'<p><b>'+T.pick+'</b></p></section>'; return; }
+    var st=load(l), done=0;
+    h+='<ol class="w30list">';
+    ITEMS.forEach(function(it,i){
+      var v=val(it,l), en=it[2]||it[1], s=st[i]||{};
+      if(s.ok||s.better) done++;
+      h+='<li data-i="'+i+'"><small class="notr" translate="no">'+en.replace(/</g,'&lt;')+'</small><br><b>'+(v?String(v).replace(/</g,'&lt;'):'<i>'+T.none+'</i>')+'</b>'
+        +'<div class="w30acts"><button type="button" class="btn w30ok" aria-pressed="'+(!!s.ok)+'">'+T.ok+'</button><button type="button" class="btn w30bt" aria-pressed="'+(!!s.better)+'">'+T.bt+'</button></div>'
+        +'<input type="text" class="w30in" placeholder="'+T.ph+'" aria-label="'+T.ph+'" value="'+(s.better?String(s.better).replace(/"/g,'&quot;'):'')+'"'+(s.better||s.open?'':' hidden')+'></li>';
+    });
+    h+='</ol><p><b>'+T.cnt(done)+'</b></p><p><small>'+T.saved+'</small></p><div class="w30acts"><button type="button" class="btn primary" id="w30send">'+T.send+'</button></div></section>';
+    box.innerHTML=h;
+    function rows(){ var st2=load(l); return ITEMS.map(function(it,i){ var s=st2[i]||{}; return {nr:i+1,bron:it[2]||it[1],nu:val(it,l)||'',goed:!!s.ok,beter:s.better||''}; }); }
+    box.querySelectorAll('li[data-i]').forEach(function(li){
+      var i=+li.dataset.i, inp=li.querySelector('.w30in');
+      li.querySelector('.w30ok').onclick=function(){ var o=load(l); o[i]=o[i]&&o[i].ok?{}:{ok:true}; save(l,o); queueIt(l,o,rows()); render(); };
+      li.querySelector('.w30bt').onclick=function(){ var o=load(l); o[i]=Object.assign({},o[i]||{},{open:true,ok:false}); save(l,o); inp.hidden=false; inp.focus(); };
+      inp.onchange=function(){ var o=load(l); var t=inp.value.trim(); o[i]=t?{better:t}:{}; save(l,o); queueIt(l,o,rows()); render(); };
+    });
+    var sb=document.getElementById('w30send'); if(sb) sb.onclick=function(){
+      var r=rows(), txt='30 woorden / words · '+l.toUpperCase()+' · code '+(code()||'-')+'\n'+r.filter(function(x){return x.goed||x.beter;}).map(function(x){ return x.nr+'. '+x.bron+' → '+x.nu+(x.beter?' → '+x.beter:' ✓'); }).join('\n');
+      try{ window.open('https://wa.me/31623164839?text='+encodeURIComponent(txt),'_blank'); }catch(e){}
+    };
+  }
+  window.__w30=render;
+  document.addEventListener('click',function(e){ if(e.target&&e.target.closest&&e.target.closest('.seg.lang,[id^=lang-]')) setTimeout(render,600); },true);
+})();
+</script>
+<style>#w30{margin-top:14px} .w30list{padding-left:24px} .w30list li{margin:10px 0;line-height:1.4} .w30list small{color:var(--muted,#55606e)} .w30acts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0} .w30acts .btn{min-height:44px} .w30in{width:100%;box-sizing:border-box;min-height:44px;font:inherit;padding:8px;margin-top:4px}</style>
 </body></html>
