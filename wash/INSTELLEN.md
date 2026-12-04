@@ -6,8 +6,10 @@ Met deze setup gaan ingevulde vragenlijsten automatisch van de telefoon naar `ha
 Open op je telefoon: `https://happyelectra.africa/wash/ontvang.php?controle=1`
 
 - Zie je een korte regel die begint met `{"php_draait":true`? Dan draait PHP. De andere waarden laten zien wat nog ontbreekt (er staat nooit een adres of sleutel in).
-- Downloadt je telefoon een bestand, of zie je PHP-code? Dan voert de server PHP nog niet uit. Laat dan eerst PHP installeren:
-  `apt install php-fpm php-curl php-mbstring` en zet in de webserver-instelling dat `.php`-bestanden door PHP worden uitgevoerd.
+- Downloadt je telefoon een bestand, of zie je PHP-code? Dan voert de server PHP nog niet uit. Typ dan in de console van de Hetzner-server (als root) één regel (nieuw in 0.137):
+  `sh /opt/happyelectra-web/wash/php-aanzetten.sh`
+  Het script kijkt welke webserver draait (nginx of apache2), installeert PHP met curl en mbstring, zet PHP alleen aan voor de map `/wash/`, maakt eerst een reservekopie van de instelling (en zet die terug als de test faalt), maakt de mappen van stap 3 klaar en toont aan het eind het controle-adres. Er staan geen sleutels in.
+  Werkt het script niet? Stuur de laatste regels van de uitvoer naar Claude (zonder wachtwoorden).
 
 ## Stap 1 — Google Sheet maken
 1. Maak in Google Drive een nieuwe Google Sheet, bijvoorbeeld **Antwoorden Hi Happy Electra**.
