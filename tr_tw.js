@@ -1387,5 +1387,14 @@ window.__TRL=window.__TRL||{};window.__TRL.tw={
 "Join a workshop or spend an afternoon building together with John": "Ka adesua bi ho anaa fa awia baako ne John nsi nneɛma",
 "Test and improve this page, or check the Twi texts": "Sɔ kratafa yi hwɛ na ma ɛnyɛ yiye, anaa hwɛ Twi nsɛm no",
 "Take photos or make a short film": "Twa mfonini anaa yɛ sini tiawa",
-"Watch the endurance test for a day, or try a Ghanaian dish in the Sun-Cooker": "Hwɛ ahoɔden nsɔhwɛ no da koro, anaa sɔ Ghana aduane bi a wɔnoaa wɔ Sun-Cooker mu hwɛ"
+"Watch the endurance test for a day, or try a Ghanaian dish in the Sun-Cooker": "Hwɛ ahoɔden nsɔhwɛ no da koro, anaa sɔ Ghana aduane bi a wɔnoaa wɔ Sun-Cooker mu hwɛ",
+"Safety always comes first: every device has a fuse and is checked by an electrician.": "Ahobammɔ di kan berɛ biara: afiri biara wɔ fiusi, na anyinam ho ɔbenfo hwɛ mu.",
+"Earth-leakage switch per device (optional)": "Anyinam-ahobammɔ swiiki ma afiri biara (sɛ wopɛ a)",
+"Step by step, remotely": "Anammɔn biara, firi akyiri",
+"Working remotely": "Adwuma a wɔyɛ firi akyiri",
+"Without expensive travel": "A akwantu a ɛho yɛ den nni mu",
+"Data Collectors measure in their own city; John helps by phone.": "Data Collectors susuw wɔ wɔn ankasa kurow mu; John boa wɔ telefon so.",
+"The endurance test runs long enough, without shortening it.": "Ahoɔden nsɔhwɛ no kɔ so kyɛ sɛnea ɛfata, a wɔntwa so.",
+"The budget fits, ¤ # is reserve. We work remotely: Data Collectors measure in their own city and John helps by phone. That way the system works anywhere, without expensive travel.": "Sika a yɛahyehyɛ no dɔɔso, ¤ # yɛ sie. Yɛyɛ adwuma firi akyiri: Data Collectors susuw wɔ wɔn ankasa kurow mu na John boa wɔ telefon so. Saa na nhyehyɛe no yɛ adwuma baabiara, a akwantu a ɛho yɛ den nni mu.",
+"A separate stainless-steel pot for your own rice cooker, instead of the non-stick pot that wears out quickly. No electronics and no maintenance; it lasts about # years. One pot with the All-Cooker Start, two pots with the All-Cooker Premium. The rice cooker stays yours; you only rent the pot.": "Dade-kuruwa a ɛnnwo a ɛyɛ soronko ma wo ankasa ɛmo-noa-ade, sen kuruwa a ɛtɔ ntɛm. Ɛnni ɛlɛktrik biara na ɛnhia nsiesie; ɛtena hɔ bɛyɛ mfeɛ #. Kuruwa # ka All-Cooker Start ho, nkuruwa # ka All-Cooker Premium ho. Ɛmo-noa-ade no yɛ wo dea; kuruwa no nko ara na wohyɛ."
 };

@@ -5,6 +5,30 @@
  */
 header('Content-Type: application/json; charset=utf-8');
 
+// 0.136: controle zonder geheimen. Open in de browser: /wash/ontvang.php?controle=1
+// Laat alleen zien of PHP draait en of de onderdelen klaarstaan; toont nooit een adres of sleutel.
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['controle'])) {
+  $cfg = '/etc/happyelectra/wash-config.php';
+  $heeftCfg = is_readable($cfg);
+  $urlIngevuld = false; $sleutelIngevuld = false; $backupOk = false;
+  if ($heeftCfg) {
+    require $cfg;
+    $urlIngevuld = !empty($GOOGLE_SCRIPT_URL) && strpos((string)$GOOGLE_SCRIPT_URL, 'VUL_HIER') === false;
+    $sleutelIngevuld = !empty($SCRIPT_SLEUTEL) && strpos((string)$SCRIPT_SLEUTEL, 'VUL_HIER') === false;
+    $backupOk = !empty($BACKUP_FILE) && is_dir(dirname($BACKUP_FILE)) && is_writable(dirname($BACKUP_FILE));
+  }
+  echo json_encode([
+    'php_draait' => true,
+    'curl' => function_exists('curl_init'),
+    'mbstring' => function_exists('mb_substr'),
+    'configuratie_gevonden' => $heeftCfg,
+    'google_adres_ingevuld' => $urlIngevuld,
+    'sleutel_ingevuld' => $sleutelIngevuld,
+    'reservekopie_schrijfbaar' => $backupOk,
+  ]);
+  exit;
+}
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
   http_response_code(405);
   echo json_encode(['ok' => false, 'fout' => 'Alleen POST toegestaan']);

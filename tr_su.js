@@ -1391,5 +1391,17 @@ window.__TRL=window.__TRL||{};window.__TRL.su={
 "# Tasks, together up to ¤ # #, plus a fee per compound tip": "Wali #, a birin han ¤ # #, e sara banxi kui keren keren yitaxi ma",
 "Orange Money · every ticket incl. phone data (¤ # #–¤ # #)": "Orange Money · wali birin telefɔni data na a ra (¤ # #–¤ # #)",
 "Orange Money · remote from home · incl. ¤ # # phone data": "Orange Money · i xɔnyi ra · telefɔni data ¤ # # na a ra",
-"# Tasks, together up to FCFA # #, plus a fee per compound tip": "Wali #, a birin han FCFA # #, e sara banxi kui keren keren yitaxi ma"
+"# Tasks, together up to FCFA # #, plus a fee per compound tip": "Wali #, a birin han FCFA # #, e sara banxi kui keren keren yitaxi ma",
+"Safety always comes first: every device has a fuse and is checked by an electrician.": "Lakanyi nan fɔlɔma waxati birin: fiyusi na masini birin ma, kuran fasari nan a matoma.",
+"Earth-leakage switch per device (optional)": "Kuran lakanyi butɔn masini keren bɛ (i waxi a xɔn na)",
+"Step by step, remotely": "Sanyi sanyi, a makuya",
+"Working remotely": "Wali makuya",
+"Without expensive travel": "Siga sare xɔrɔxɔ mu na",
+"Data Collectors measure in their own city; John helps by phone.": "Data Collector e maliga e yɛtɛ xa taa kui; John e malima telefɔni ra.",
+"The endurance test runs long enough, without shortening it.": "Sɛnbɛ matofe bukuma a fanyi ra, a mu raxurunma.",
+"The budget fits, ¤ # is reserve. We work remotely: Data Collectors measure in their own city and John helps by phone. That way the system works anywhere, without expensive travel.": "Gbeti fanyi a ra, ¤ # nan luxi. Won walima makuya: Data Collector e maliga e yɛtɛ xa taa kui, John e malima telefɔni ra. Na ma, sistɛmu walima yire birin, siga sare xɔrɔxɔ mu na.",
+"Stainless-steel inner pot (option)": "Tɛnsɛ kui findixi fiyenyi (i waxi a xɔn na)",
+"A separate stainless-steel pot for your own rice cooker, instead of the non-stick pot that wears out quickly. No electronics and no maintenance; it lasts about # years. One pot with the All-Cooker Start, two pots with the All-Cooker Premium. The rice cooker stays yours; you only rent the pot.": "Tɛnsɛ kui findixi fiyenyi naxan mu xun xɔrɔxɔ, i yɛtɛ xa malo ganse xa. Kuran se mu a kui, a mu wali xɔrɔxɔ fe; a nɔɛ bukuɛ ɲɛɛ #. Tɛnsɛ keren All-Cooker Start xa, tɛnsɛ firin All-Cooker Premium xa. Malo ganse lu i gbe nan na; i tɛnsɛ nan tun sarama.",
+"(# pot)": "(tɛnsɛ #)",
+"(# pots)": "(tɛnsɛ #)"
 };

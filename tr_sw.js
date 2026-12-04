@@ -1387,5 +1387,17 @@ window.__TRL=window.__TRL||{};window.__TRL.sw={
 "Join a workshop or spend an afternoon building together with John": "Shiriki warsha au tumia mchana kujenga pamoja na John",
 "Test and improve this page, or check the Twi texts": "Jaribu na boresha ukurasa huu, au kagua maandishi ya Kitwi",
 "Take photos or make a short film": "Piga picha au tengeneza filamu fupi",
-"Watch the endurance test for a day, or try a Ghanaian dish in the Sun-Cooker": "Fuatilia jaribio la uvumilivu kwa siku moja, au onja chakula cha Ghana kutoka Sun-Cooker"
+"Watch the endurance test for a day, or try a Ghanaian dish in the Sun-Cooker": "Fuatilia jaribio la uvumilivu kwa siku moja, au onja chakula cha Ghana kutoka Sun-Cooker",
+"Safety always comes first: every device has a fuse and is checked by an electrician.": "Usalama huja kwanza kila wakati: kila kifaa kina fyuzi na hukaguliwa na fundi umeme.",
+"Earth-leakage switch per device (optional)": "Swichi ya kuzuia shoti kwa kila kifaa (hiari)",
+"Step by step, remotely": "Hatua kwa hatua, kwa mbali",
+"Working remotely": "Kufanya kazi kwa mbali",
+"Without expensive travel": "Bila safari za gharama",
+"Data Collectors measure in their own city; John helps by phone.": "Data Collectors hupima katika mji wao wenyewe; John husaidia kwa simu.",
+"The endurance test runs long enough, without shortening it.": "Jaribio la uvumilivu linaendelea vya kutosha, bila kulifupisha.",
+"The budget fits, ¤ # is reserve. We work remotely: Data Collectors measure in their own city and John helps by phone. That way the system works anywhere, without expensive travel.": "Bajeti inatosha, ¤ # ni akiba. Tunafanya kazi kwa mbali: Data Collectors hupima katika mji wao wenyewe na John husaidia kwa simu. Hivyo mfumo hufanya kazi popote, bila safari za gharama.",
+"Stainless-steel inner pot (option)": "Sufuria ya ndani ya chuma cha pua (hiari)",
+"A separate stainless-steel pot for your own rice cooker, instead of the non-stick pot that wears out quickly. No electronics and no maintenance; it lasts about # years. One pot with the All-Cooker Start, two pots with the All-Cooker Premium. The rice cooker stays yours; you only rent the pot.": "Sufuria tofauti ya chuma cha pua kwa jiko lako la wali, badala ya sufuria isiyoshika ambayo huchakaa haraka. Hakuna vifaa vya umeme na hakuna matengenezo; hudumu takriban miaka #. Sufuria moja na All-Cooker Start, sufuria mbili na All-Cooker Premium. Jiko la wali linabaki lako; unakodi sufuria tu.",
+"(# pot)": "(sufuria #)",
+"(# pots)": "(sufuria #)"
 };

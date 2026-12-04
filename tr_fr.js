@@ -1262,5 +1262,17 @@ window.__TRL=window.__TRL||{};window.__TRL.fr={
 "Join a workshop or spend an afternoon building together with John": "Participer à un atelier ou passer un après-midi à construire avec John",
 "Test and improve this page, or check the Twi texts": "Tester et améliorer cette page, ou vérifier les textes en twi",
 "Take photos or make a short film": "Prendre des photos ou faire un petit film",
-"Watch the endurance test for a day, or try a Ghanaian dish in the Sun-Cooker": "Suivre le test d’endurance pendant une journée, ou goûter un plat ghanéen du Sun-Cooker"
+"Watch the endurance test for a day, or try a Ghanaian dish in the Sun-Cooker": "Suivre le test d’endurance pendant une journée, ou goûter un plat ghanéen du Sun-Cooker",
+"Safety always comes first: every device has a fuse and is checked by an electrician.": "La sécurité passe toujours en premier : chaque appareil a un fusible et est contrôlé par un électricien.",
+"Earth-leakage switch per device (optional)": "Disjoncteur différentiel par appareil (en option)",
+"Step by step, remotely": "Pas à pas, à distance",
+"Working remotely": "Travailler à distance",
+"Without expensive travel": "Sans voyages coûteux",
+"Data Collectors measure in their own city; John helps by phone.": "Les enquêteurs mesurent dans leur propre ville ; John aide par téléphone.",
+"The endurance test runs long enough, without shortening it.": "Le test d’endurance dure assez longtemps, sans le raccourcir.",
+"The budget fits, ¤ # is reserve. We work remotely: Data Collectors measure in their own city and John helps by phone. That way the system works anywhere, without expensive travel.": "Le budget convient, ¤ # reste en réserve. Nous travaillons à distance : les enquêteurs mesurent dans leur propre ville et John aide par téléphone. Ainsi le système fonctionne partout, sans voyages coûteux.",
+"Stainless-steel inner pot (option)": "Casserole intérieure en inox (option)",
+"A separate stainless-steel pot for your own rice cooker, instead of the non-stick pot that wears out quickly. No electronics and no maintenance; it lasts about # years. One pot with the All-Cooker Start, two pots with the All-Cooker Premium. The rice cooker stays yours; you only rent the pot.": "Une casserole séparée en inox pour ton propre cuiseur à riz, à la place de la casserole antiadhésive qui s’use vite. Pas d’électronique et pas d’entretien ; elle dure environ # ans. Une casserole avec le All-Cooker Start, deux casseroles avec le All-Cooker Premium. Le cuiseur à riz reste à toi ; tu loues seulement la casserole.",
+"(# pot)": "(# casserole)",
+"(# pots)": "(# casseroles)"
 };

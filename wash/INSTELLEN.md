@@ -2,6 +2,13 @@
 
 Met deze setup gaan ingevulde vragenlijsten automatisch van de telefoon naar `happyelectra.africa/wash/ontvang.php`, en vandaar direct als nieuwe rij in jouw Google Sheet **Antwoorden**.
 
+## Stap 0 — Controleren of de server PHP uitvoert (nieuw in 0.136)
+Open op je telefoon: `https://happyelectra.africa/wash/ontvang.php?controle=1`
+
+- Zie je een korte regel die begint met `{"php_draait":true`? Dan draait PHP. De andere waarden laten zien wat nog ontbreekt (er staat nooit een adres of sleutel in).
+- Downloadt je telefoon een bestand, of zie je PHP-code? Dan voert de server PHP nog niet uit. Laat dan eerst PHP installeren:
+  `apt install php-fpm php-curl php-mbstring` en zet in de webserver-instelling dat `.php`-bestanden door PHP worden uitgevoerd.
+
 ## Stap 1 — Google Sheet maken
 1. Maak in Google Drive een nieuwe Google Sheet, bijvoorbeeld **Antwoorden Hi Happy Electra**.
 2. Open in het menu: **Uitbreidingen → Apps Script**.
@@ -35,4 +42,6 @@ Vul in `/etc/happyelectra/wash-config.php` twee dingen in:
 *(Controleer ook even of PHP en php-curl op de server aan staan: `php -v` en `php -m | grep curl`.)*
 
 ## Stap 4 — Testen
+Open eerst weer `https://happyelectra.africa/wash/ontvang.php?controle=1`: alle waarden moeten `true` zijn.
+
 Vul op je telefoon op `happyelectra.africa` één vragenlijst in. Binnen een paar seconden verschijnt er vanzelf een nieuw tabblad **Antwoorden** met de ingevulde rij in jouw Google Sheet (en een reservekopie in `/var/lib/happyelectra/antwoorden.jsonl` op de server).

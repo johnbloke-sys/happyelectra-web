@@ -1263,5 +1263,17 @@ window.__TRL=window.__TRL||{};window.__TRL.es={
 "Join a workshop or spend an afternoon building together with John": "Participar en un taller o pasar una tarde construyendo con John",
 "Test and improve this page, or check the Twi texts": "Probar y mejorar esta página, o revisar los textos en twi",
 "Take photos or make a short film": "Hacer fotos o un vídeo corto",
-"Watch the endurance test for a day, or try a Ghanaian dish in the Sun-Cooker": "Ver la prueba de resistencia durante un día, o probar un plato ghanés del Sun-Cooker"
+"Watch the endurance test for a day, or try a Ghanaian dish in the Sun-Cooker": "Ver la prueba de resistencia durante un día, o probar un plato ghanés del Sun-Cooker",
+"Safety always comes first: every device has a fuse and is checked by an electrician.": "La seguridad va siempre primero: cada aparato tiene un fusible y lo revisa un electricista.",
+"Earth-leakage switch per device (optional)": "Interruptor diferencial por aparato (opcional)",
+"Step by step, remotely": "Paso a paso, a distancia",
+"Working remotely": "Trabajar a distancia",
+"Without expensive travel": "Sin viajes caros",
+"Data Collectors measure in their own city; John helps by phone.": "Los Data Collectors miden en su propia ciudad; John ayuda por teléfono.",
+"The endurance test runs long enough, without shortening it.": "La prueba de resistencia dura lo suficiente, sin acortarla.",
+"The budget fits, ¤ # is reserve. We work remotely: Data Collectors measure in their own city and John helps by phone. That way the system works anywhere, without expensive travel.": "El presupuesto alcanza, ¤ # queda de reserva. Trabajamos a distancia: los Data Collectors miden en su propia ciudad y John ayuda por teléfono. Así el sistema funciona en cualquier lugar, sin viajes caros.",
+"Stainless-steel inner pot (option)": "Olla interior de acero inoxidable (opción)",
+"A separate stainless-steel pot for your own rice cooker, instead of the non-stick pot that wears out quickly. No electronics and no maintenance; it lasts about # years. One pot with the All-Cooker Start, two pots with the All-Cooker Premium. The rice cooker stays yours; you only rent the pot.": "Una olla aparte de acero inoxidable para tu propia arrocera, en lugar de la olla antiadherente que se desgasta rápido. Sin electrónica y sin mantenimiento; dura unos # años. Una olla con el All-Cooker Start, dos ollas con el All-Cooker Premium. La arrocera sigue siendo tuya; solo alquilas la olla.",
+"(# pot)": "(# olla)",
+"(# pots)": "(# ollas)"
 };
