@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zonton-pwa-v2-0146';
+const CACHE_NAME = 'zonton-pwa-v2-0147';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -6,11 +6,11 @@ const CORE_ASSETS = [
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
-  './tr_fr.js?v=0.146',
-  './tr_es.js?v=0.146',
-  './tr_sw.js?v=0.146',
-  './tr_tw.js?v=0.146',
-  './tr_su.js?v=0.146'
+  './tr_fr.js?v=0.147',
+  './tr_es.js?v=0.147',
+  './tr_sw.js?v=0.147',
+  './tr_tw.js?v=0.147',
+  './tr_su.js?v=0.147'
 ];
 
 self.addEventListener('install', (event) => {
