@@ -1387,7 +1387,7 @@ const PRESET = {
   hh_mix:{hkGroot:0,hkKlein:4,hkZakje:0,gasMaat:3,gasKeer:1,gasBedrag:62,hkRest:20,gasRest:50}};
 const seenN=new Set(); const BASE0 = Object.assign({}, BASE); /* vaste testwaarden voor de Rekencontrole: gedeelde instellingen uit de database mogen die niet veranderen */
 let S = Object.assign({}, BASE);
-let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ /* 0.95 */ /* 0.96 */ /* 0.97 */ /* 0.134 */ /* 0.135 */ modelStamp="06-12-2026 10:30 (version 0.152)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
+let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ /* 0.95 */ /* 0.96 */ /* 0.97 */ /* 0.134 */ /* 0.135 */ modelStamp="06-12-2026 11:30 (version 0.153)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
 window.__cur=function(){return curPref};
 
 /* ---------- Rollen ---------- */
@@ -1536,7 +1536,7 @@ const TRL={}, TRLOAD={}, TRDONE=new Set();
 const trKey=s=>String(s).replace(/<[^>]*>/g,"").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim().replace(/(GH₵|GNF|KSh|€)/g,"¤").replace(/\d+(?:[.,]\d+)*/g,"#");
 const trFill=(tpl,src)=>{ const s=String(src).replace(/<[^>]*>/g,""), cur=s.match(/GH₵|GNF|KSh|€/g)||[], nums=s.match(/\d+(?:[.,]\d+)*/g)||[]; let ci=0,ni=0; return tpl.replace(/¤|#/g,m=>m==="¤"?(cur[ci++]||""):(nums[ni++]||"")); };
 const TRX=(src,l)=>{ if(!l||!TRL[l]||typeof src!=="string"||!src) return null; if(/<(li|ul|ol|table|tr|td|div|h3)\b/i.test(src)) return null; const e=TRL[l][trKey(src)]; return e?trFill(e,src):null; };
-function ensureTR(){ ["tw","sw","su","es","fr"].forEach(l=>{ if((uiLang===l||lang===l)&&!TRL[l]&&!TRLOAD[l]){ TRLOAD[l]=1; const s=document.createElement("script"); s.src="tr_"+l+".js?v=0.152"; s.onload=()=>{ try{ TRL[l]=(window.__TRL||{})[l]||{}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=true; ln.textContent=""; } applyAll(); }catch(e){} }; s.onerror=()=>{ TRL[l]={}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=false; ln.textContent=({fr:"La traduction n’a pas pu se charger sans internet. Connecte-vous une fois pour la garder sur votre téléphone.",es:"La traducción no se pudo cargar sin internet. Conéctate una vez para guardarla en tu teléfono.",sw:"Tafsiri haikuweza kupakia bila intaneti. Unganisha mara moja ili ihifadhiwe kwenye simu yako.",tw:"Nkyerɛaseɛ no antumi amma a intanɛt nni hɔ. Fa wo ho bɔ intanɛt mpɛn baako na ɛbɛtena wo telefon so.",su:"Xui maliga mu nɔxi faade internɛti mu na. Internɛti sɔtɔ sanya keren alako a xa lu i xa telefɔni ma."})[l]||"Translation file could not load offline. Reconnect once to keep it on your phone."; } }; document.head.appendChild(s); } }); }
+function ensureTR(){ ["tw","sw","su","es","fr"].forEach(l=>{ if((uiLang===l||lang===l)&&!TRL[l]&&!TRLOAD[l]){ TRLOAD[l]=1; const s=document.createElement("script"); s.src="tr_"+l+".js?v=0.153"; s.onload=()=>{ try{ TRL[l]=(window.__TRL||{})[l]||{}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=true; ln.textContent=""; } applyAll(); }catch(e){} }; s.onerror=()=>{ TRL[l]={}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=false; ln.textContent=({fr:"La traduction n’a pas pu se charger sans internet. Connecte-vous une fois pour la garder sur votre téléphone.",es:"La traducción no se pudo cargar sin internet. Conéctate una vez para guardarla en tu teléfono.",sw:"Tafsiri haikuweza kupakia bila intaneti. Unganisha mara moja ili ihifadhiwe kwenye simu yako.",tw:"Nkyerɛaseɛ no antumi amma a intanɛt nni hɔ. Fa wo ho bɔ intanɛt mpɛn baako na ɛbɛtena wo telefon so.",su:"Xui maliga mu nɔxi faade internɛti mu na. Internɛti sɔtɔ sanya keren alako a xa lu i xa telefɔni ma."})[l]||"Translation file could not load offline. Reconnect once to keep it on your phone."; } }; document.head.appendChild(s); } }); }
 function trDOM(){ TRDONE.forEach(n=>{ if(n.__o!==undefined&&n.isConnected&&n.nodeValue===n.__t) n.nodeValue=n.__o; }); TRDONE.clear(); const l=uiLang; if(!TRL[l]||l==="en"||l==="nl") return; const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const v=n.nodeValue; if(!v||v.trim().length<3) return NodeFilter.FILTER_REJECT; const p=n.parentNode; if(!p||/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(p.tagName)) return NodeFilter.FILTER_REJECT; if(p.closest&&p.closest('.notr')) return NodeFilter.FILTER_REJECT; return NodeFilter.FILTER_ACCEPT; }}); const list=[]; let n; while((n=w.nextNode())) list.push(n); list.forEach(n=>{ const v=n.nodeValue, lead=v.match(/^\s*/)[0], trail=v.match(/\s*$/)[0], core=v.trim(); let r=TRX(core,l); /* 19-11-2026: was const: de zin-voor-zin vertaling gaf een fout en brak alle vertalingen af */ if(!r&&core.length>18){ /* 30-10-2026: gemengde tekstknoop (deels vertaald, deels Engels): per zin vertalen */ const ps=core.split(/(?<=[.!?])(?=[A-ZÁÉÍÓÚÑÀÂÊÔÇ¡¿])|(?<=[.!?])\s+/); if(ps.length>1){ let ch=false; const o=ps.map(p=>{ const q=TRX(p.trim(),l); if(q){ ch=true; return q; } return p; }); if(ch) r=o.join(" "); } } if(r&&r!==core){ n.__o=v; n.nodeValue=lead+r+trail; n.__t=n.nodeValue; TRDONE.add(n); } }); document.querySelectorAll("[aria-label],[title],[placeholder]").forEach(el=>{ ["aria-label","title","placeholder"].forEach(at=>{ const cur=el.getAttribute(at); if(!cur||cur.trim().length<3) return; const ok="__oa_"+at; if(el[ok]===undefined) el[ok]=cur; const r=TRX(el[ok].trim(),l); if(r&&r!==cur) el.setAttribute(at,r); }); }); }
 const t = k => { if(TX[uiLang]&&TX[uiLang][k]!==undefined) return TX[uiLang][k]; if(lang==="tw"){ const x=TRX(T.en[k],"tw"); if(x) return x; if(T.tw[k]!==undefined) return T.tw[k]; twMiss("t:"+k); return T.en[k]||k; } if(lang==='en'&&uiLang!=='en'){ const x=TRX(T.en[k],uiLang); if(x) return x; } return (T[lang] && T[lang][k]) || T.nl[k] || k; };
 const Xl=(a,b,c)=>lang==="nl"?a:(lang==="tw"?(TRX(b,"tw")||((c===undefined||c==="")?(twMiss(a),b):c)):(TRX(b,uiLang)||b)); /* 30-10-2026: vertaalbestanden eerst; lege Twi-tekst valt terug op Engels */
@@ -7870,11 +7870,22 @@ body.watfocus .watb h3 .watsub2{font-size:.5em}
 .watv .watdots{justify-content:center;justify-self:center;width:100%;display:flex}
 .watlon{font-size:13.5px;font-weight:600;line-height:1.35}
 .watuitk{margin:12px 0 6px}.watuitk details{margin:6px 0}.watuitk summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.watlead{font-size:15px;font-weight:600;margin:2px 0 8px;line-height:1.4}
+.watcard{display:flex;flex-direction:column;gap:6px}
+.watc4{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+@media (max-width:420px){.watc4{grid-template-columns:repeat(2,1fr)}}
+.watc{background:rgba(255,255,255,.75);border-radius:10px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+:root[data-theme="dark"] .watc{background:rgba(0,0,0,.25)}
+.watc span{font-size:13.5px;font-weight:700}.watc b{font-size:17px;line-height:1.2}.watc small{font-size:12px;line-height:1.25}
+.watc.wok{box-shadow:inset 0 0 0 2px #1b8f6a}.watc.wnok{box-shadow:inset 0 0 0 2px #d98e04}.watc.wgroei{box-shadow:inset 0 0 0 2px #e0a019}
+.watmach{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px}
+.watmach .watbtn{min-width:44px;justify-content:center;font-size:20px;padding:4px 10px}
 body.watfocus .book > *:not(#watals){display:none!important}
 body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,body.washadv #watals,body.washstory #watals,body.washent #watals{display:none!important}
 </style>
 <script>
 /* 0.140 (besluiten John 04-12): bord 'Wat als…?' op het startscherm. Bord 1 = wassen.
+   0.153 (toets Neon bord akkoord 06-12, keuzes John 1a en 2a; alleen NL): kaart met 4 partners bovenaan, vaste weekvergoeding Mama en dochter + kleiner deel per teil, databundel GH₵ 8, vakjes Mama/dochter/handwas, wasmachines met +/- in de kop, werk op afstand niet vanzelf mee omhoog, zware week beschermt de wasvrouw, stappenplan naar akkoord, deelknop 'Bespreek deze stand op de binnenplaats'.
    0.152 (verzoeken John 06-12, zevende ronde; alleen NL): geen pijltjes, per jaar voor het hele bord, standaard aantal wasmachines = kleinste lonende aantal, vakje 'wasvrouw verdient meer', een vijfde van wat over is naar ontwerpen en testen, uitklapbare uitleg (akkoord, taken Mama en dochter, vertrouwen, groeipot, ontwerpen, John).
    0.151 (verzoeken John 05-12 17:53, zesde ronde; alleen NL): werk op afstand = wat Mama's en dochters verdienen (4 gelijke delen), databundel, keuring, vervoer en verzekering (schattingen), groeipot 3/4 wassen en 1/4 koken, vaste presentatie per persoon → totaal, alle balken tegelijk open, vakjes volgen per week/jaar, {zon}-icoon.
    0.150 (verzoeken John 05-12, vijfde ronde; alleen NL): klantprijs als breed 10e vakje (rij 915), drie balken (Binnenplaats, Op afstand, Groeipot) met sub-posten, fondswerving niet uit de abonnementen, vakjes op invloed gesorteerd, weekknop volgt de stand.
@@ -7990,7 +8001,7 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
     d_data:{'nl': 'Data analyses'},
     d_web:{'nl': 'Web-avond op dinsdag, iedereen welkom'},
     d_ai:{'nl': 'Communicatie via internet, kosten AI en server'},
-    d_terug:{'nl': 'Vast deel voor de {zon}-wasmachine op jouw binnenplaats (vooraf betaald door gevers)'},
+    d_terug:{'nl': 'Vast deel voor de {zon}-wasmachine op jouw binnenplaats: gevers betaalden het startgeld, dit geld gaat terug in de pot voor andere binnenplaatsen in jouw wijk'},
     d_nieuw:{'nl': 'Nieuwe {zon}-wasmachines in jouw wijk'},
     w_bin2:{'nl': 'Dit geld gaat naar de mobiel-geldrekening van de wasvrouwen, Mama’s en dochters.'},
     w_org2:{'nl': 'Dit geld gaat naar de mobiel-geldrekening van Hi Happy Electra in de regio.'},
@@ -7998,16 +8009,16 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
     pjr:{'nl': ' per jaar'},
     r_vrouw:{'nl': 'Elke wasvrouw verdient {a}{p}, {n} wasvrouwen'},
     r_zeep:{'nl': 'Zeep en water samen {a} per teil, {n} teilen'},
-    r_mama:{'nl': 'Elke Mama verdient {a}{p}, {n} Mama’s'},
-    r_doch:{'nl': 'Elke dochter verdient {a}{p}, {n} dochters'},
+    r_mama:{'nl': 'Elke Mama verdient {a}{p} (vast plus GH₵ 0,50 per teil), {n} Mama’s'},
+    r_doch:{'nl': 'Elke dochter verdient {a}{p} (vast plus GH₵ 0,25 per teil), {n} dochters'},
     r_data:{'nl': 'Elke dochter krijgt een databundel van {a}{p}, {n} dochters'},
     r_pot:{'nl': 'Onderhoudspot en reservepot, gespaard door Mama en dochter {a}{p}, {n} binnenplaatsen'},
     i_keur:{'nl': 'Jaarlijkse keuring door een elektricien'},
     i_vervoer:{'nl': 'Vervoer van onderdelen'},
-    i_verz:{'nl': 'Verzekering of diefstal'},
+    i_verz:{'nl': 'Spaarpot voor schade of verlies'},
     i_rest:{'nl': 'Overige onderdelen: wielen, waterleiding, pluiszeef en meer'},
     i_vrij:{'nl': 'Vrij voor kleine reparaties op de binnenplaats'},
-    r_afst:{'nl': 'Even veel als {n} Mama’s en {n} dochters samen verdienen'},
+    r_afst:{'nl': 'Werk op afstand: nooit meer dan wat {n} Mama’s en {n} dochters samen verdienen'},
     d_ontw:{'nl': 'Ontwerpen en testen van nieuwe technieken'},
     d_kook:{'nl': 'Nieuwe {zon}-kookapparaten op jouw binnenplaats en in jouw wijk'},
     pw0:{'nl': 'per week'},
@@ -8023,18 +8034,36 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
     a1t:{'nl': 'Zo komen we samen tot een akkoord'},
     a1b:{'nl': 'Dit bord is bedoeld om samen te praten: de Mama, haar dochter, de wasvrouwen en Hi Happy Electra. Iedereen kan op de vakjes tikken en zien wat een keuze voor de anderen betekent. Zo praten we over dezelfde getallen en voorkomen we misverstanden.|Een akkoord is pas goed als iedereen er blij mee is, en het ook na een jaar nog wil. Alles staat of valt met partners die duurzaam blij met elkaar zijn.|Vind jij een stand eerlijk? Deel hem, dan bespreken we hem samen.'},
     a2t:{'nl': 'Wat doen de Mama en haar dochter elke week?'},
-    a2b:{'nl': '**De Mama, ongeveer 50 minuten per week:** de voedingskast ’s avonds binnenzetten en ’s ochtends terugzetten, en elke zaterdag een foto (35 minuten); elke zaterdag de put controleren, een foto maken en het logboek meetekenen (15 minuten); de opslagruimte afsluiten en controleren.|**De dochter, ongeveer 42 minuten per week:** de zaterdag-check: een foto, de accu meten, de tellers aflezen, het telformulier invullen en doorsturen (25 minuten); elke dinsdag een spraakbericht en een kort gesprek met John (17 minuten).|**Meer dan minuten:** de machine staat op hun binnenplaats, zij bewaren het geld van de onderhoudspot en de reservepot en zij zijn het aanspreekpunt voor de wasvrouwen. Die verantwoordelijkheid telt ook.|Met de stand van nu verdient de Mama {mu} per uur en haar dochter {du} per uur. Het wettelijke minimum in Ghana is GH₵ 21,77 per dag (2026; GH₵ 25,04 vanaf 2027).'},
+    a2b:{'nl': '**De Mama, ongeveer 50 minuten per week:** de voedingskast ’s avonds binnenzetten en ’s ochtends terugzetten; één keer per week een foto, de put controleren en het logboek meetekenen, op een dag die past (bijvoorbeeld vrijdag of zaterdag); de opslagruimte afsluiten en controleren.|**De dochter, ongeveer 42 minuten per week:** één keer per week de controle: een foto, de accu meten, de tellers aflezen, het telformulier invullen en doorsturen; één keer per week een kort spraakbericht of gesprek met John, op een moment dat past.|**Meer dan minuten:** de machine staat op hun binnenplaats, zij bewaren het geld van de onderhoudspot en de reservepot en zij zijn het aanspreekpunt voor de wasvrouwen. Daarom krijgen ze een vaste vergoeding, ook in een week met regen.|Met de stand van nu verdient de Mama ongeveer {mw} per week en haar dochter ongeveer {dw} per week, plus een databundel.'},
     a3t:{'nl': 'Waarom de onderhoudspot en reservepot bij de binnenplaats staan'},
     a3b:{'nl': 'Het geld voor onderhoud en vervanging blijft bij de Mama en haar dochter. Zo laten we zien dat we hen vertrouwen.|Dat vertrouwen groeit eerst in de startfase met de waslijnen en de Natte Kleding Pers. Dan leren we elkaar kennen en ontdekken we samen of iedereen de spelregels volgt. Daarom blijven ook bij de wasmachine de twee handtekeningen en het kasboekje.'},
     a4t:{'nl': 'Meer over de groeipot'},
-    a4b:{'nl': 'De groeipot is geld voor morgen. Eerst gaat er een vast deel naar de {zon}-wasmachine op jouw binnenplaats: die is vooraf betaald door gevers, en dit geld gaat terug in de pot voor de volgende binnenplaats.|Van wat daarna over is, gaat een vijfde naar middelen om nieuwe technieken te ontwerpen en te testen. Van de rest gaat drie kwart naar nieuwe {zon}-wasmachines in de wijk en een kwart naar {zon}-kookapparaten.|Zo betaalt elke wasmachine mee aan de volgende, zonder lening en zonder rente.'},
+    a4b:{'nl': 'Gevers betalen het startgeld, zodat jouw binnenplaats als eerste kan beginnen. Elke week gaat een vast deel terug in de pot, zodat ook andere binnenplaatsen in jouw wijk een {zon}-wasmachine krijgen. Geen lening en geen rente.|Van wat daarna over is, gaat een vijfde naar middelen om nieuwe technieken te ontwerpen en te testen. Van de rest gaat drie kwart naar nieuwe {zon}-wasmachines in de wijk en een kwart naar {zon}-kookapparaten.'},
     a5t:{'nl': 'Ontwerpen en testen: tijd én middelen'},
     a5b:{'nl': 'Nieuwe technieken bedenken en testen kost tijd en middelen. **De tijd** (ontwerpen, rekenen, overleggen) staat bij het werk op afstand, als een kwart daarvan. **De middelen** (onderdelen, proefmodellen, verzending) komen uit de groeipot: een vijfde van wat over is.'},
     a6t:{'nl': 'Wat verdient John?'},
-    a6b:{'nl': 'John is blij met werkende machines, blije partners en nieuwe gevers. Hij legt geen eigen geld in.|Van nieuw geld van gevers gaat bijvoorbeeld een tiende naar John, zodat hij dit werk kan blijven doen. Voor het werk op afstand vraagt Hi Happy Electra niet meer dan wat de Mama’s en dochters samen verdienen.|Niemand werkt gratis: iedereen verdient respect.'},
+    a6b:{'nl': 'John is blij met werkende machines, blije partners en nieuwe gevers. Hij legt geen eigen geld in.|Van nieuw geld van gevers gaat bijvoorbeeld een tiende naar John, zodat hij dit werk kan blijven doen. Voor het werk op afstand vraagt Hi Happy Electra nooit meer dan wat de Mama’s en dochters samen verdienen. Gaat hun vergoeding omhoog, dan gaat het werk op afstand niet vanzelf mee omhoog.|Niemand werkt gratis: iedereen verdient respect.'},
+    k_vrouw:{'nl': 'Elke wasvrouw'},
+    k_vrouwS:{'nl': 'meer dan met de hand'},
+    k_vrouwN:{'nl': 'minder dan met de hand'},
+    k_mama:{'nl': 'Elke Mama'},
+    k_doch:{'nl': 'Elke dochter'},
+    k_dochS:{'nl': 'plus databundel'},
+    k_groei:{'nl': 'Groeipot wijk'},
+    k_mach:{'nl': 'met {n} {zon}-wasmachines in jouw wijk'},
+    v11:{'nl': 'Vaste vergoeding Mama {p}'},
+    v12:{'nl': 'Vaste vergoeding dochter {p}'},
+    v13:{'nl': 'Teilen per wasvrouw met de hand nu {p}'},
+    ex11:{'nl': 'Een vast bedrag voor de zorg voor de machine en het geld, ook in een week met regen. Daarbovenop krijgt de Mama GH₵ 0,50 per teil.'},
+    ex12:{'nl': 'Een vast bedrag voor de wekelijkse controle en het contact, ook in een week met regen. Daarbovenop krijgt de dochter GH₵ 0,25 per teil en een databundel.'},
+    ex13:{'nl': 'Hoeveel teilen één wasvrouw nu per week met de hand wast. Daarmee vergelijken we wat ze met de machine verdient.'},
+    a7t:{'nl': 'Van stand naar akkoord in 7 stappen'},
+    a7b:{'nl': '**1. Voorbereiden:** de dochter laat het bord aan de Mama zien. Samen tikken ze op wat voor hen eerlijk voelt, zonder druk.|**2. Samen zitten:** op de binnenplaats met de wasvrouwen, iedereen kijkt naar hetzelfde scherm, ook naar een zware week. Als iedereen zich gehoord voelt, gaat de gezamenlijke stand naar John.|**3. Gesprek met John:** John luistert eerst en kijkt of de machine lang kan blijven draaien. Samen kies je een stand om mee te proberen, op een dag die past.|**4. Klein beginnen:** eerst met waslijnen en de Natte Kleding Pers. Zo merk je of de twee handtekeningen, het kasboekje en mobiel geld goed werken.|**5. Vier weken meten met de wasmachine:** echte teilen, echte zonnige dagen en de echte tijd van Mama en dochter in het kasboekje. Daarna kijkt iedereen opnieuw naar het bord.|**6. Akkoord op één bladzijde:** in het kasboekje: wie welke vergoeding krijgt, welke rustdag, hoe we een zware week opvangen en hoe iemand zonder schuld kan stoppen. Twee handtekeningen op de binnenplaats, bevestigd door John.|**7. Samen terugkijken:** elk half jaar, of eerder als iemand dat wil: is iedereen nog blij? Zo nodig stellen we samen bij.'},
+    bespreek:{'nl': 'Bespreek deze stand op de binnenplaats'},
+    bespreekX:{'nl': 'Eerst samen praten, daarna een proef van vier weken.'},
     title:{'nl': 'Wat als we…?', 'en': 'What if we…?', 'fr': 'Et si nous… ?', 'es': '¿Y si…?', 'sw': 'Je, tukifanya…?', 'tw': 'Sɛ yɛyɛ…?', 'su': 'Xa won…?'},
     sub:{'nl': 'Kleding wassen met {zon}-elektriciteit', 'en': 'Washing clothes with solar electricity.', 'fr': 'Laver le linge à l’électricité solaire.', 'es': 'Lavar ropa con electricidad solar.', 'sw': 'Kufua nguo kwa umeme wa jua.', 'tw': 'Ntoma hohoro wɔ owia anyinam ahoɔden so.', 'su': 'Dugi maxa soge yɛlɛnyi ra.'},
-    lead:{nl:'Tik op een vakje en kijk wat er bovenaan verandert.',en:'Tap a square and see what changes at the top.',fr:'Touchez une case et regardez ce qui change en haut.',es:'Toca una casilla y mira lo que cambia arriba.',sw:'Gusa kisanduku na uone kinachobadilika juu.',tw:'Mia ahinanan baako so na hwɛ nea ɛsesa wɔ soro hɔ.',su:'Kaze nde bɔnbɔ, i a mato naxan masarama xuntagi.'},
+    lead:{'nl': 'Een voorstel om samen te bespreken: tik op een vakje en zie wat er voor iedereen verandert.', 'en': 'Tap a square and see what changes at the top.', 'fr': 'Touchez une case et regardez ce qui change en haut.', 'es': 'Toca una casilla y mira lo que cambia arriba.', 'sw': 'Gusa kisanduku na uone kinachobadilika juu.', 'tw': 'Mia ahinanan baako so na hwɛ nea ɛsesa wɔ soro hɔ.', 'su': 'Kaze nde bɔnbɔ, i a mato naxan masarama xuntagi.'},
     o1:{nl:'Over per wasmachine per jaar',en:'Left per washing machine per year',fr:'Reste par machine à laver par an',es:'Sobra por lavadora al año',sw:'Kinachobaki kwa kila mashine ya kufua kwa mwaka',tw:'Nea ɛka wɔ ntoma hohoro mfiri biara ho afe biara',su:'Naxan luma dugi maxa masinɛ keren ma nɛɛ yo nɛɛ'},
     tekort:{nl:'Tekort',en:'Shortfall',fr:'Manque',es:'Falta',sw:'Upungufu',tw:'Nea ɛho hia',su:'Naxan dasaxi'},
     o2:{nl:'Rond vanaf',en:'Covered from',fr:'Équilibré à partir de',es:'Cuadra a partir de',sw:'Inatosha kuanzia',tw:'Ɛbɛso fi',su:'A kafuma kelima'},
@@ -8056,10 +8085,10 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
     gewoon:{nl:'Gewone week',en:'Ordinary week',fr:'Semaine ordinaire',es:'Semana normal',sw:'Wiki ya kawaida',tw:'Nnawɔtwe a ɛyɛ daa',su:'Sande fɔɔrɛ'},
     zwaar:{nl:'Zware week',en:'Hard week',fr:'Semaine difficile',es:'Semana difícil',sw:'Wiki ngumu',tw:'Nnawɔtwe a ɛyɛ den',su:'Sande xɔrɛxɔɛ'},
     goed:{nl:'Goede week',en:'Good week',fr:'Bonne semaine',es:'Buena semana',sw:'Wiki nzuri',tw:'Nnawɔtwe pa',su:'Sande fanyi'},
-    zwaarMsg:{nl:'Zo vangen we dit samen op: de onderhoudspot vangt een tekort op, de Mama spreekt met de gezinnen af wie later betaalt, en de organisatie legt bij tot het weer rond is, zoals vooraf samen afgesproken.',en:'This is how we handle it together: the maintenance pot covers a shortfall, the Mama agrees with the families who pays later, and the organisation adds money until it is covered again, as agreed together in advance.',fr:'Voici comment nous y faisons face ensemble : la caisse d’entretien couvre un manque, la Mama convient avec les familles de qui paie plus tard, et l’organisation complète jusqu’à ce que ce soit de nouveau équilibré, comme convenu ensemble à l’avance.',es:'Así lo afrontamos juntos: el fondo de mantenimiento cubre una falta, la Mama acuerda con las familias quién paga más tarde, y la organización pone lo que falta hasta que vuelva a cuadrar, como se acordó juntos de antemano.',sw:'Hivi ndivyo tunavyokabiliana nayo pamoja: mfuko wa matengenezo unafidia upungufu, Mama anakubaliana na familia nani atalipa baadaye, na shirika linaongeza hadi itoshe tena, kama tulivyokubaliana pamoja mapema.',tw:'Sɛnea yɛbɛyɛ ho adwuma bom ni: nsiesie sika kotoku no tua nea ɛho hia, Mama ne mmusua no hyehyɛ obi a ɔbɛtua akyire yi, na ahyehyɛde no de sika ka ho kosi sɛ ɛbɛso bio, sɛnea yɛhyehyɛɛ bom kane no.',su:'Won a sɔtɔma ki naxan yi e bode xɔn: yailanyi kɔntiyɛ naxan dasaxi a fima, Mama nun denbayane lanma naxan sarema xanbi ra, malanxui fan a sama han a kafu, alo won lan nɔn a ma singe ki naxɛ.'},
-    goedMsg:{nl:'Een goede week: de onderhoudspot groeit, voor een volgende wasmachine.',en:'A good week: the maintenance pot grows, for a next washing machine.',fr:'Une bonne semaine : la caisse d’entretien grandit, pour une prochaine machine à laver.',es:'Una buena semana: el fondo de mantenimiento crece, para una próxima lavadora.',sw:'Wiki nzuri: mfuko wa matengenezo unakua, kwa mashine nyingine ya kufua.',tw:'Nnawɔtwe pa: nsiesie sika kotoku no nyin, ma ntoma hohoro mfiri foforɔ.',su:'Sande fanyi: yailanyi kɔntiyɛ gboma, dugi maxa masinɛ gbɛtɛ xa.'},
-    share:{nl:'Deel met John',en:'Share with John',fr:'Partager avec John',es:'Compartir con John',sw:'Shiriki na John',tw:'Fa kɔma John',su:'A yita John na'},
-    shareFam:{nl:'Deel met de Mama of familie',en:'Share with the Mama or family',fr:'Partager avec la Mama ou la famille',es:'Compartir con la Mama o la familia',sw:'Shiriki na Mama au familia',tw:'Fa kɔma Mama anaa abusua',su:'A yita Mama ra hanma denbaya'},
+    zwaarMsg:{'nl': 'Zo vangen we dit samen op: de wasvrouw betaalt alleen voor de teilen die ze echt wast, er is geen vaste huur. Blijft het lang regenen, dan kunnen we samen de machinehuur tijdelijk verlagen. De Mama en haar dochter krijgen hun vaste vergoeding ook in deze week. De onderhoudspot vangt een tekort op, en de Mama spreekt met de klanten af wie later betaalt.', 'en': 'This is how we handle it together: the maintenance pot covers a shortfall, the Mama agrees with the families who pays later, and the organisation adds money until it is covered again, as agreed together in advance.', 'fr': 'Voici comment nous y faisons face ensemble : la caisse d’entretien couvre un manque, la Mama convient avec les familles de qui paie plus tard, et l’organisation complète jusqu’à ce que ce soit de nouveau équilibré, comme convenu ensemble à l’avance.', 'es': 'Así lo afrontamos juntos: el fondo de mantenimiento cubre una falta, la Mama acuerda con las familias quién paga más tarde, y la organización pone lo que falta hasta que vuelva a cuadrar, como se acordó juntos de antemano.', 'sw': 'Hivi ndivyo tunavyokabiliana nayo pamoja: mfuko wa matengenezo unafidia upungufu, Mama anakubaliana na familia nani atalipa baadaye, na shirika linaongeza hadi itoshe tena, kama tulivyokubaliana pamoja mapema.', 'tw': 'Sɛnea yɛbɛyɛ ho adwuma bom ni: nsiesie sika kotoku no tua nea ɛho hia, Mama ne mmusua no hyehyɛ obi a ɔbɛtua akyire yi, na ahyehyɛde no de sika ka ho kosi sɛ ɛbɛso bio, sɛnea yɛhyehyɛɛ bom kane no.', 'su': 'Won a sɔtɔma ki naxan yi e bode xɔn: yailanyi kɔntiyɛ naxan dasaxi a fima, Mama nun denbayane lanma naxan sarema xanbi ra, malanxui fan a sama han a kafu, alo won lan nɔn a ma singe ki naxɛ.'},
+    goedMsg:{'nl': 'Een goede week: de onderhoudspot is goed gevuld en de groeipot voor een volgende wasmachine in de wijk groeit.', 'en': 'A good week: the maintenance pot grows, for a next washing machine.', 'fr': 'Une bonne semaine : la caisse d’entretien grandit, pour une prochaine machine à laver.', 'es': 'Una buena semana: el fondo de mantenimiento crece, para una próxima lavadora.', 'sw': 'Wiki nzuri: mfuko wa matengenezo unakua, kwa mashine nyingine ya kufua.', 'tw': 'Nnawɔtwe pa: nsiesie sika kotoku no nyin, ma ntoma hohoro mfiri foforɔ.', 'su': 'Sande fanyi: yailanyi kɔntiyɛ gboma, dugi maxa masinɛ gbɛtɛ xa.'},
+    share:{'nl': 'Stuur ons gezamenlijke voorstel naar John', 'en': 'Share with John', 'fr': 'Partager avec John', 'es': 'Compartir con John', 'sw': 'Shiriki na John', 'tw': 'Fa kɔma John', 'su': 'A yita John na'},
+    shareFam:{'nl': 'Stuur naar de Mama en wasvrouwen', 'en': 'Share with the Mama or family', 'fr': 'Partager avec la Mama ou la famille', 'es': 'Compartir con la Mama o la familia', 'sw': 'Shiriki na Mama au familia', 'tw': 'Fa kɔma Mama anaa abusua', 'su': 'A yita Mama ra hanma denbaya'},
     listen:{nl:'Luister',en:'Listen',fr:'Écouter',es:'Escuchar',sw:'Sikiliza',tw:'Tie',su:'A tuli mati'},
     more:{nl:'Meer uitleg in Alle details!',en:'More explanation in All details!',fr:'Plus d’explications dans Tous les détails !',es:'Más explicación en ¡Todos los detalles!',sw:'Maelezo zaidi katika Maelezo yote!',tw:'Nkyerɛkyerɛmu pii wɔ Nsɛm nyinaa!',su:'Fe gbɛtɛ birin!'},
     legend:{'nl': 'Paars = onze keuze. Blauw = het leven buiten. Tik = volgende stand. Lang indrukken = terug.', 'en': 'Purple = our choice. Blue = life outside. Tap = next setting. Press and hold = back.', 'fr': 'Violet = notre choix. Bleu = la vie au dehors. Touchez = réglage suivant. Appuyez longtemps = retour.', 'es': 'Morado = nuestra elección. Azul = la vida de fuera. Toca = siguiente posición. Mantén pulsado = volver.', 'sw': 'Zambarau = chaguo letu. Bluu = maisha ya nje. Gusa = hali inayofuata. Bonyeza kwa muda = rudi.', 'tw': 'Afasebiri = yɛn apɛdeɛ. Bruu = abɔnten asetena. Mia = nea ɛdi so. Mia so kyɛ = san.', 'su': 'Bulu = won ma sugandi. Bɛbɛ = tande dunuɲa. Kaze = naxan birama. A bu kaze = xɛtɛ.'},
@@ -8093,18 +8122,21 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
     {k:'v7',d:0,o:[1,2,3,4,5],i:2,f:function(v){return String(v);}},
     {k:'v8',d:0,o:[0.5,0.75,1,1.25,1.5],i:2,f:function(v,l){var E=econ(calc(st)); return geld(per(v*E.basisAfst*E.m),l)+tt(PER==='w'?'pwk':'pjr',l);}},
     {k:'v9',d:0,o:[7,8,9,10,11],i:1,f:function(v,l){return prijs(v,l);}},
-    {k:'v10',d:1,o:[30,33,35,38,40],i:3,f:function(v,l){return prijs(v,l);}}
+    {k:'v10',d:1,o:[30,33,35,38,40],i:3,f:function(v,l){return prijs(v,l);}},
+    {k:'v11',d:0,o:[15,20,25,30,35],i:2,f:function(v,l){return geld(per(v*52/KK()),l)+tt(PER==='w'?'pwk':'pjr',l);}},
+    {k:'v12',d:0,o:[10,15,20,25,30],i:2,f:function(v,l){return geld(per(v*52/KK()),l)+tt(PER==='w'?'pwk':'pjr',l);}},
+    {k:'v13',d:1,o:[6,9,12,15,18],i:2,f:function(v,l){return num(Math.round(PER==='w'?v:v*41.6),l,0);}}
   ];
   var DEF=V.map(function(x){return x.i;}); /* 0.152: DEF[6] wordt bij het laden het kleinste lonende aantal wasmachines (minLonend) */
   var CV=loadCV(); /* 0.147: Jouw waarden (null = stand van de bolletjes) */
-  function loadCV(){ try{ var a=JSON.parse(localStorage.getItem('he_watcv3')||'null'); if(Array.isArray(a)&&a.length===10) return a; }catch(e){} return [null,null,null,null,null,null,null,null,null,null]; }
-  function saveCV(){ try{ localStorage.setItem('he_watcv3',JSON.stringify(CV)); }catch(e){} }
+  function loadCV(){ try{ var a=JSON.parse(localStorage.getItem('he_watcv4')||'null'); if(Array.isArray(a)&&a.length===13) return a; }catch(e){} return V.map(function(){ return null; }); }
+  function saveCV(){ try{ localStorage.setItem('he_watcv4',JSON.stringify(CV)); }catch(e){} }
   function val(i,s2){ return (s2===st&&CV[i]!=null)?CV[i]:V[i].o[s2[i]]; }
   function prijs(v,l){ var m=munt(l), e=v/((window.HE_WAS&&window.HE_WAS.K)||13), x=e*m.ex; if(m.sym==='€') return '€ '+(Math.round(x*100)/100).toLocaleString(loc(l),{minimumFractionDigits:2,maximumFractionDigits:2}); if(m.sym==='GH₵') return 'GH₵ '+num(Math.ceil(v-1e-9),l,0); return m.sym+' '+num(m.r(x),l,0); }
-  var ZWAAR=[1,1,1,2,3,2,2,2,1,3], GOED=[3,1,4,4,1,2,2,2,1,3];
+  var ZWAAR=[1,1,1,2,3,2,2,2,1,3,2,2,2], GOED=[3,1,4,4,1,2,2,2,1,3,2,2,2];
   var st=load(), last=null, msg='';
-  function load(){ try{ var a=JSON.parse(localStorage.getItem('he_watals6')||'null'); if(Array.isArray(a)&&a.length===V.length) return a; }catch(e){} return DEF.slice(); }
-  function save(){ try{ localStorage.setItem('he_watals6',JSON.stringify(st)); }catch(e){} }
+  function load(){ try{ var a=JSON.parse(localStorage.getItem('he_watals7')||'null'); if(Array.isArray(a)&&a.length===V.length) return a; }catch(e){} return DEF.slice(); }
+  function save(){ try{ localStorage.setItem('he_watals7',JSON.stringify(st)); }catch(e){} }
   function lg(){ var l=(window.curUILang&&window.curUILang())||'en'; return LANGS.indexOf(l)>=0?l:'en'; }
   function tt(k,l){ var x=T[k]; return (x&&(x[l]||x.en||x.nl))||''; } /* 0.150: nieuwe teksten eerst alleen NL (besluit John 05-12) */
   function loc(l){ return {nl:'nl-NL',en:'en-GB',fr:'fr-FR',es:'es-ES',sw:'sw-KE',tw:'en-GH',su:'fr-FR'}[l]||'en-GB'; }
@@ -8128,7 +8160,7 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
     var cap=(330/Math.max(10,g(5)))*dagen*(44.8/48); /* 0.148: zonne-tijd 9:30 tot 15:00 = 330 minuten per dag; bezetting zoals in Rendement (44,8 van 48 bij 41 minuten) */
     var teil=Math.min(vraag,cap);
     CAPINFO=vraag>cap+0.05?{m:g(5),d:dagen,c:Math.floor(cap)}:null;
-    var fac=Math.max(0,(g(8)-2)/6.5); /* afdracht per teil = tarief min GH₵ 2 erf-aandelen; model: GH₵ 8,50 - 2 = 6,50 */
+    var fac=Math.max(0,(g(8)-ERF)/6.5); /* 0.153: erf-aandelen per teil GH₵ 1,25 */ /* afdracht per teil = tarief min GH₵ 2 erf-aandelen; model: GH₵ 8,50 - 2 = 6,50 */
     var R=W.calc({tpw:teil*fac,niet:(10-g(2))*10,accu:1.8,zon:100,mach:g(6),jaren:8,rend:0,oh:g(4),ro:0,jo:0}); /* 0.151: werk op afstand = wat Mama's en dochters verdienen (× vakje 8), apart berekend in econ() */ /* 0.150: fondswerving wordt betaald uit nieuwe fondsen, niet uit de abonnementen (besluit John 05-12) */
     R.teil=teil; R.ladingen=1861.44*teil/44.8; R.vrouwen=g(1); R.klant=g(9); R.huur=g(8); /* ladingen per jaar per wasmachine (Geldstroom*) */
     return R;
@@ -8138,13 +8170,14 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
   var lastI=null;
   function KK(){ return (window.HE_WAS&&window.HE_WAS.K)||13; }
   function accuDeel(R,i){ var B=window.HE_WAS.B, L=B.ACCUL; return B.ACCU*Math.max(0,Math.ceil(B.LOOPTIJD/L)-1)/B.LOOPTIJD/KK(); }
-  var DATA=3, KEUR=150, VERVOER=120, VERZ=300; /* GH₵: databundel per dochter per week (hoofdstuk 3); keuring, vervoer en verzekering per wasmachine per jaar: schattingen Claude 05-12, John bevestigt */
+  var DATA=8, KEUR=150, VERVOER=120, VERZ=300, ERF=1.25, MAMA_T=0.5, DOCH_T=0.25, POT_T=0.5; /* 0.153 (toets Neon 06-12): databundel GH₵ 8 per week; per teil Mama 0,50, dochter 0,25, onderhoudspot 0,50 */ /* GH₵: databundel per dochter per week (hoofdstuk 3); keuring, vervoer en verzekering per wasmachine per jaar: schattingen Claude 05-12, John bevestigt */
   function econ(R){
     var K=KK(), L=R.ladingen, m=val(6,st), ro=val(7,st);
-    var e={m:m, vrouw:Math.max(0,R.klant-R.huur-ZEEP)*L/K, zeep:ZEEP*L/K, mama:L/K, doch:0.5*L/K, data:DATA*52/K, keur:KEUR/K, vervoer:VERVOER/K, verz:VERZ/K};
-    e.vrij=0.5*L/K; e.basisAfst=e.mama+e.doch; e.afst=ro*e.basisAfst;
+    var e={m:m, vrouw:Math.max(0,R.klant-R.huur-ZEEP)*L/K, zeep:ZEEP*L/K, mamaV:val(10,st)*52/K, dochV:val(11,st)*52/K, data:DATA*52/K, keur:KEUR/K, vervoer:VERVOER/K, verz:VERZ/K};
+    e.mama=e.mamaV+MAMA_T*L/K; e.doch=e.dochV+DOCH_T*L/K;
+    e.vrij=POT_T*L/K; e.basisAfst=Math.min(1.5*L/K, e.mama+e.doch); e.afst=ro*e.basisAfst; /* nooit meer dan Mama en dochter samen; gaat niet vanzelf mee omhoog */
     e.pot=e.vrij+R.deel.verv+R.deel.onderh+e.keur+e.vervoer+e.verz;
-    e.gp=R.perEur+R.deel.inleg-e.afst-e.data-e.keur-e.vervoer-e.verz; /* per wasmachine per jaar, in euro */
+    e.gp=R.perEur+R.deel.inleg-e.afst-e.data-e.keur-e.vervoer-e.verz-e.mamaV-e.dochV; /* vaste vergoedingen uit het deel van de organisatie */ /* per wasmachine per jaar, in euro */
     e.inleg=R.deel.inleg; e.over=e.gp-e.inleg;
     return e;
   }
@@ -8163,6 +8196,7 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
     var B=window.HE_WAS.B, mu=munt(l), sym=mu.sym;
     if(i===4) return [sym+tt(PER==='w'?'pwk':'pjr',l), function(v){ return Math.round(per(v*B.ONDERH/KK())*mu.ex*100)/100; }, function(x){ return x/mu.ex/per(B.ONDERH/KK()); }];
     if(i===7){ var E=econ(calc(st)), bs=per(E.basisAfst*E.m); return [sym+tt(PER==='w'?'pwk':'pjr',l), function(v){ return Math.round(v*bs*mu.ex); }, function(x){ return x/mu.ex/bs; }]; }
+    if(i===10||i===11){ return [sym+tt(PER==='w'?'pwk':'pjr',l), function(v){ return Math.round(per(v*52/KK())*mu.ex); }, function(x){ return x/mu.ex/per(52/KK()); }]; }
     if(i===8||i===9) return [sym, function(v){ return Math.round(v/KK()*mu.ex*100)/100; }, function(x){ return x/mu.ex*KK(); }];
     return ['', function(v){ return v; }, function(x){ return x; }];
   }
@@ -8172,22 +8206,23 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
   }
   window.addEventListener('popstate',function(){ if(FOCUS){ FOCUS=false; document.body.classList.remove('watfocus'); draw(); } });
   var UITL=false, SCMSG='', DELTA=null, BOPEN=false, DEFSET=false; /* 0.151: één tik op een balk opent alle balken */
-  var ORD=[6,8,3,1,0,2,7,5,4]; /* 0.150: volgorde van de vakjes op invloed op de groeipot, grootste eerst */
+  var ORD=[8,3,1,0,2,10,11,12,7]; /* 0.153: aantal wasmachines naar de kop; onderhoud en minuten van het bord (blijven in het model); vergoeding Mama, dochter en handwas erbij (toets Neon 06-12) */ /* 0.150: volgorde van de vakjes op invloed op de groeipot, grootste eerst */
   var ZEEP=3.96, HAND=12; /* Rendement: zeep en water GH₵ 3,96 per teil met de machine (4,50 met de hand); met de hand 4 teilen per dag, 3 dagen per week */
   function geldC(v,l){ var mu=munt(l); if(v>0&&Math.abs(v*mu.ex)<1&&mu.sym==='€') return '€ '+(Math.round(v*100)/100).toLocaleString(loc(l),{minimumFractionDigits:2,maximumFractionDigits:2}); return geld(v,l); }
   function scNu(){ if(CV.some(function(x){ return x!=null; })) return null; for(var k=0;k<3;k++){ var a=[DEF,ZWAAR,GOED][k]; if(a.every(function(v,i){ return st[i]===v; })) return k; } return null; }
+  function deel6(ex,hand){ if(hand<=0) return ''; var r=Math.abs(ex)/hand; var w=r<0.07?'iets':r<0.14?'ongeveer een tiende':r<0.18?'ongeveer een zesde':r<0.23?'ongeveer een vijfde':r<0.29?'ongeveer een kwart':r<0.4?'ongeveer een derde':r<0.6?'ongeveer de helft':'veel'; return w; }
   function wv(R){ /* verdienste per wasvrouw per week (GH₵): met de machine en met de hand */
     var per=R.ladingen/52/Math.max(1,R.vrouwen);
-    return {mach:per*Math.max(0,R.klant-R.huur-ZEEP), hand:HAND*Math.max(0,R.klant-4.5)};
+    return {mach:per*Math.max(0,R.klant-R.huur-ZEEP), hand:val(12,st)*Math.max(0,R.klant-4.5)};
   }
   function verschil(l){
-    var out=[]; V.forEach(function(x,i){ var nu=(CV[i]!=null)?CV[i]:x.o[st[i]], d=x.o[DEF[i]]; if(Math.abs(nu-d)>1e-9){ var fs=function(v){ return (i>=8)?prijs(v,l):x.f(v,l,0); }; out.push(tt(x.k,l)+': '+fs(d)+' → '+fs(nu)); } }); return out;
+    var out=[]; V.forEach(function(x,i){ var nu=(CV[i]!=null)?CV[i]:x.o[st[i]], d=x.o[DEF[i]]; if(Math.abs(nu-d)>1e-9){ var fs=function(v){ return (i===8||i===9)?prijs(v,l):x.f(v,l,0); }; out.push(tt(x.k,l)+': '+fs(d)+' → '+fs(nu)); } }); return out;
   }
   function lab(i,l){ return tt(V[i].k,l).replace('{p}',tt(PER==='w'?'pw0':'pj0',l)); }
   function tegel(i,l){
     var x=V[i], dots=''; for(var k=0;k<x.o.length;k++) dots+='<i class="'+(k===st[i]&&CV[i]==null?'on':'')+'"></i>';
     var anders=(st[i]!==DEF[i]||CV[i]!=null)?' wanders':'', breed=(i===9?' watbreed':'');
-    var shown=CV[i]!=null?((i>=8)?prijs(CV[i],l):x.f(CV[i],l,0)):x.f(x.o[st[i]],l,st[i]);
+    var shown=CV[i]!=null?((i===8||i===9)?prijs(CV[i],l):x.f(CV[i],l,0)):x.f(x.o[st[i]],l,st[i]);
     if(EDIT){
       var u=edU(i,l), cur=u[1](val(i,st));
       return '<div class="watv watedit '+(x.d?'wblauw':'wpaars')+anders+breed+'"><span class="watn">'+lab(i,l)+'</span><label><input type="number" inputmode="decimal" step="any" min="0" data-wi="'+i+'" value="'+cur+'" aria-label="'+lab(i,l)+'"> <small>'+u[0]+'</small></label></div>';
@@ -8198,7 +8233,7 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
     var w=document.getElementById('watals'); if(!w) return;
     var l=lg(), R=calc(st); if(!R){ w.innerHTML=''; return; }
     SC=scNu();
-    if(!DEFSET){ DEFSET=true; var had=false; try{ had=!!localStorage.getItem('he_watals6'); }catch(e){}
+    if(!DEFSET){ DEFSET=true; var had=false; try{ had=!!localStorage.getItem('he_watals7'); }catch(e){}
       var keep=st.slice(); st=DEF.slice(); var n0=minLonend(); if(n0){ var ix=V[6].o.indexOf(n0); DEF[6]=ix; ZWAAR[6]=ix; GOED[6]=ix; } st=had?keep:DEF.slice(); R=calc(st); }
     var LON=minLonend();
     var K=KK(), m=val(6,st), E=econ(R), gpJ=E.gp*m, gp=per(gpJ), W=wv(R), werkt=W.mach>W.hand, rond=gp>=-0.5&&werkt;
@@ -8212,13 +8247,20 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
     var h='<section class="rbox kgroen watb" lang="'+l+'">'
       +(FOCUS?'<div class="watbtns"><button type="button" class="watbtn" id="watback">'+tt('terug',l)+'</button></div>':'')
       +'<h3 class="watkop"><span><span class="hico hico-doel" aria-hidden="true"></span>'+tt('title',l)+'</span><span class="watsub2">'+Z(tt('sub',l))+'</span></h3><span id="wattts"></span>'
-      +'<div class="watgp" style="'+gpStyle+'"><span>'+(gp>=-0.5?tt('gp',l):tt('gpTek',l))+'</span><b>'+Z((gp>=-0.5?tt(PER==='w'?'perw':'perj',l).replace('{x}',geld(gp,l)):tt(PER==='w'?'perwTek':'perjTek',l).replace('{x}',geld(-gp,l))).replace('{n}',num(m,l,1)))+'</b>'
-      +(DELTA!=null&&Math.abs(DELTA)>=0.5?'<span class="watdelta">'+(DELTA>0?'▲ '+tt('meerB',l):'▼ '+tt('minderB',l)).replace('{x}',geld(Math.abs(DELTA),l))+'</span>':'')
-      +'<small class="watlon">'+(LON?tt('lonend',l).replace('{n}',LON).replace('wasmachine(s)',LON===1?'wasmachine':'wasmachines'):tt('lonendNee',l))+'</small>'
-      +(CAPINFO?'<small class="watcap">'+tt('cap',l).replace('{m}',CAPINFO.m).replace('{d}',CAPINFO.d).replace('{c}',CAPINFO.c)+'</small>':'')
-      +'<span class="watper" role="group"><button type="button" class="watbtn watsm" data-per="w" aria-pressed="'+(PER==='w')+'">'+tt('pw',l)+'</button><button type="button" class="watbtn watsm" data-per="j" aria-pressed="'+(PER==='j')+'">'+tt('pj',l)+'</button></span></div>';
-    var extra=W.mach-W.hand, pc=W.hand>0?Math.round(extra/W.hand*100):0;
-    h+='<div class="watklant"><div class="watklrow">'+tegel(9,l)+'<div class="watv watres '+(extra>0?'wok':'wnok')+'"><span class="watn">'+tt('wvT',l)+'</span><b>'+(extra>=0?'+ ':'− ')+geld(per(Math.abs(extra)/K*52),l)+'</b><span class="watpc">'+(extra>=0?tt('wvMeer',l).replace('{x}',''):tt('wvMin',l).replace('{x}','')).replace('{p}',tt(PER==='w'?'pwk':'pjr',l)).replace('{q}',pc+'%').trim()+'</span></div></div><p class="watkl"><b>'+tt('v10b',l)+'</b> '+tt('v10w',l).replace('{a}',geld(per(W.mach/K*52),l)).replace('{b}',geld(per(W.hand/K*52),l)).replace(/\{p\}/g,tt(PER==='w'?'pwk':'pjr',l))+'</p>'+(werkt?'':'<p class="watkl watwarn">'+tt('v10x',l)+'</p>')+'</div>';
+      +'<p class="watlead">'+tt('lead',l)+'</p>'
+      +(function(){ var ex=W.mach-W.hand, wk=function(v){ return geld(per(v),l)+tt(PER==='w'?'pwk':'pjr',l); };
+        var c='<div class="watcard watgp" style="'+gpStyle+'"><div class="watc4">'
+          +'<div class="watc '+(ex>=0?'wok':'wnok')+'"><span>'+tt('k_vrouw',l)+'</span><b>'+(ex>=0?'+ ':'− ')+wk(Math.abs(ex)/K*52)+'</b><small>'+(ex>=0?tt('k_vrouwS',l):tt('k_vrouwN',l))+' ('+deel6(ex,W.hand)+')</small></div>'
+          +'<div class="watc"><span>'+tt('k_mama',l)+'</span><b>'+wk(E.mama)+'</b></div>'
+          +'<div class="watc"><span>'+tt('k_doch',l)+'</span><b>'+wk(E.doch)+'</b><small>'+tt('k_dochS',l)+'</small></div>'
+          +'<div class="watc wgroei"><span>'+tt('k_groei',l)+'</span><b>'+(gp>=-0.5?wk(gpJ):'− '+wk(-gpJ))+'</b></div></div>'
+          +'<div class="watmach"><button type="button" class="watbtn watsm" data-mach="-1" aria-label="minder wasmachines">−</button><span>'+Z(tt('k_mach',l)).replace('{n}',m).replace(m===1?'-wasmachines':'@@','-wasmachine')+'</span><button type="button" class="watbtn watsm" data-mach="1" aria-label="meer wasmachines">+</button></div>'
+          +(DELTA!=null&&Math.abs(DELTA)>=0.5?'<span class="watdelta">'+(DELTA>0?'▲ '+tt('meerB',l):'▼ '+tt('minderB',l)).replace('{x}',geld(Math.abs(DELTA),l))+'</span>':'')
+          +'<small class="watlon">'+(LON?tt('lonend',l).replace('{n}',LON).replace('wasmachine(s)',LON===1?'wasmachine':'wasmachines'):tt('lonendNee',l))+'</small>'
+          +(CAPINFO?'<small class="watcap">'+tt('cap',l).replace('{m}',CAPINFO.m).replace('{d}',CAPINFO.d).replace('{c}',CAPINFO.c)+'</small>':'')
+          +'<span class="watper" role="group"><button type="button" class="watbtn watsm" data-per="w" aria-pressed="'+(PER==='w')+'">'+tt('pw',l)+'</button><button type="button" class="watbtn watsm" data-per="j" aria-pressed="'+(PER==='j')+'">'+tt('pj',l)+'</button></span></div>';
+        return c; })();
+    h+='<div class="watklant">'+tegel(9,l)+'<p class="watkl"><b>'+tt('v10b',l)+'</b> '+tt('v10w',l).replace('{a}',geld(per(W.mach/K*52),l)).replace('{b}',geld(per(W.hand/K*52),l)).replace(/\{p\}/g,tt(PER==='w'?'pwk':'pjr',l))+'</p>'+(werkt?'':'<p class="watkl watwarn">'+tt('v10x',l)+'</p>')+'</div>';
     h+='<div class="watgrid">'+ORD.map(function(i){ return tegel(i,l); }).join('')+'</div>';
     if(EDIT) h+='<p class="watx">'+tt('jouwUit',l)+'</p>';
     if(OPEN){
@@ -8262,20 +8304,21 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
         +(lastI!=null?'<li><b>'+tt(V[lastI].k,l)+':</b> '+tt('ex'+(lastI+1),l)+'</li>':'')
         +'</ul></div>';
     }
-    (function(){ var KX=KK(), mu='GH₵ '+Math.ceil(econ(R).mama*KX/52/(50/60)), du='GH₵ '+Math.ceil(econ(R).doch*KX/52/(42/60));
-      h+='<div class="watuitk">'+['a1','a2','a3','a4','a5','a6'].map(function(k){ var body=tt(k+'b',l).replace('{mu}',mu).replace('{du}',du); return '<details class="watwhy"><summary>'+tt(k+'t',l)+'</summary>'+body.split('|').map(function(p){ return '<p>'+Z(p).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')+'</p>'; }).join('')+'</details>'; }).join('')+'</div>';
+    (function(){ var KX=KK(), mu='', du='', mw=geld(econ(R).mama/52,l), dw=geld(econ(R).doch/52,l);
+      h+='<div class="watuitk">'+['a1','a7','a2','a3','a4','a5','a6'].map(function(k){ var body=tt(k+'b',l).replace('{mu}',mu).replace('{du}',du).replace('{mw}',mw).replace('{dw}',dw); return '<details class="watwhy"><summary>'+tt(k+'t',l)+'</summary>'+body.split('|').map(function(p){ return '<p>'+Z(p).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')+'</p>'; }).join('')+'</details>'; }).join('')+'</div>';
     })();
-    if(OPEN) h+='<div class="watbtns watmid"><button type="button" class="watbtn" id="watask" aria-pressed="'+ASK+'">'+tt('ask',l)+'</button></div>';
-    if(OPEN&&ASK){
+    h+='<div class="watbtns watmid"><button type="button" class="watbtn" id="watask" aria-pressed="'+ASK+'">'+tt('bespreek',l)+'</button></div>';
+    if(ASK){
+      h+='<p class="watkl"><b>'+tt('bespreekX',l)+'</b></p>';
       var vs=verschil(l);
       h+='<div class="watkleur"><p><b>'+(vs.length?tt('jouwH',l):tt('jouwGeen',l))+'</b></p>'+(vs.length?'<ul>'+vs.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>':'')+'</div>'
-      +'<div class="watbtns watmid"><button type="button" class="watbtn" id="watshare"><span class="hico hico-ballon" aria-hidden="true"></span>'+tt('share',l)+'</button>'
-      +'<button type="button" class="watbtn" id="watfam"><span class="hico hico-ballon" aria-hidden="true"></span>'+tt('shareFam',l)+'</button>'
+      +'<div class="watbtns watmid"><button type="button" class="watbtn" id="watfam"><span class="hico hico-ballon" aria-hidden="true"></span>'+tt('shareFam',l)+'</button>'
+      +'<button type="button" class="watbtn" id="watshare"><span class="hico hico-ballon" aria-hidden="true"></span>'+tt('share',l)+'</button>'
       +'<button type="button" class="watbtn" id="watmore"><span class="hico hico-boek" aria-hidden="true"></span>'+tt('more',l)+'</button></div>'
       +'<details class="watwhy"><summary>'+tt('whyH',l)+'</summary><p>'+tt('whyTxt',l)+'</p></details>';
     }
     h+='</section>';
-    if(m===1) h=h.replace(/-wasmachines/g,'-wasmachine').replace(/ 1 Mama’s/g,' 1 Mama').replace(/ 1 dochters/g,' 1 dochter').replace(/ 1 binnenplaatsen/g,' 1 binnenplaats').replace(/met 1 wasmachines/g,'met 1 wasmachine').replace(/ 1 wasmachines/g,' 1 wasmachine');
+    if(m===1) h=h.replace(/ 1 Mama’s/g,' 1 Mama').replace(/ 1 dochters/g,' 1 dochter').replace(/ 1 binnenplaatsen/g,' 1 binnenplaats').replace(/ 1 wasmachines/g,' 1 wasmachine');
     w.innerHTML=h; w.dataset.l=l; wire(w,l);
     try{ var ts=document.getElementById('wattts'); if(ts&&window.__ttsMake){ ts.appendChild(window.__ttsMake(function(){ return tt('intro',lg()); })); } }catch(e){}
   }
@@ -8293,6 +8336,7 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
     Array.prototype.forEach.call(w.querySelectorAll('[data-wsc]'),function(b){ b.onclick=function(){ scen(+b.getAttribute('data-wsc')); }; });
     Array.prototype.forEach.call(w.querySelectorAll('[data-per]'),function(b){ b.onclick=function(){ PER=b.getAttribute('data-per'); last=''; DELTA=null; draw(); }; });
     Array.prototype.forEach.call(w.querySelectorAll('[data-row]'),function(b){ b.onclick=function(){ BOPEN=!BOPEN; draw(); }; });
+    Array.prototype.forEach.call(w.querySelectorAll('[data-mach]'),function(b){ b.onclick=function(){ var d=+b.getAttribute('data-mach'), n=Math.max(0,Math.min(V[6].o.length-1,st[6]+d)); if(n!==st[6]){ CV[6]=null; saveCV(); zet(6,n); } }; });
     var ed=document.getElementById('watedit'); if(ed) ed.onclick=function(){ EDIT=!EDIT; draw(); };
     var ui=document.getElementById('watuitl'); if(ui) ui.onclick=function(){ UITL=!UITL; draw(); };
     var ak=document.getElementById('watask'); if(ak) ak.onclick=function(){ ASK=!ASK; draw(); var x=document.getElementById(ASK?'watshare':'watask'); if(x) x.focus(); };
@@ -8309,7 +8353,7 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
   function scen(k){
     var l=lg();
     if(scNu()===k&&k!==0){ scen(0); return; } /* tweede tik: terug naar gewone week, er is altijd één weekknop blauw zolang de stand een week is */ /* knop loslaten: tweede tik zet hem uit, de stand blijft */
-    var a=gpNu(); st=[DEF,ZWAAR,GOED][k].slice(); CV=[null,null,null,null,null,null,null,null,null,null]; saveCV(); save(); var b=gpNu(); lastI=null; SC=k;
+    var a=gpNu(); st=[DEF,ZWAAR,GOED][k].slice(); CV=V.map(function(){ return null; }); saveCV(); save(); var b=gpNu(); lastI=null; SC=k;
     last=''; DELTA=b-a; SCMSG='';
     msg=k===1?tt('zwaarMsg',l):(k===2?tt('goedMsg',l):''); draw();
   }
@@ -8326,7 +8370,7 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
       var b=document.querySelector('#cityseg button[aria-pressed="true"]');
       var q=JSON.parse(localStorage.getItem('wash_q')||'[]')||[];
       q.push({rec:{id:'WA1-'+c+'-'+String(Date.now()).slice(-6),versie:'wash-v2',blok:'watals',rol:'watals',onderdeel:'bord1-wassen',code:c,stad:(b&&b.dataset.c)||'',taal:l,start:now,einde:now,status:'nieuw',
-        antwoorden:V.map(function(x,i){ return {rij:(i===9?915:(i===8?910:(i===5?914:901+i))),antwoord:(CV[i]!=null?('eigen waarde '+String(Math.round(CV[i]*100)/100)):x.f(x.o[st[i]],'nl',st[i])),nr:CV[i]!=null?0:st[i]+1,tijd:now}; })},synced:false});
+        antwoorden:V.map(function(x,i){ return {rij:(i>=10?906+i:(i===9?915:(i===8?910:(i===5?914:901+i)))),antwoord:(CV[i]!=null?('eigen waarde '+String(Math.round(CV[i]*100)/100)):x.f(x.o[st[i]],'nl',st[i])),nr:CV[i]!=null?0:st[i]+1,tijd:now}; })},synced:false});
       localStorage.setItem('wash_q',JSON.stringify(q));
     }catch(e){}
     msg=tt('saved',l); draw();
