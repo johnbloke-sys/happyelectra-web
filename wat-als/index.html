@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="google" content="notranslate">
-<title>Wat als we…? DJ Electra en DJ Giro, Mengpaneel Festival v5.6 (Hi Happy Electra)</title>
+<title>Wat als we…? DJ Electra en DJ Giro, Mengpaneel Festival v5.6.1 (Hi Happy Electra)</title>
 <meta name="claude:search" content="Een muzikaal verhaal met een mengpaneel over een zonne-wasmachine op een binnenplaats. Je kijkt eerst een korte show met DJ Electra en DJ Giro, zin voor zin voorgelezen, en schuift later zelf aan prijs, huur en vergoedingen om te zien wat wasvrouwen, Mama en dochter en de groeipot overhouden. Dansende figuurtjes, schuiven, sterren en stappen naar een akkoord. Ook te zien als festival, rekenbord of mengpaneel.">
 <style>
 /* v5 (08-12-2026): geen tekst onder 14 px voor bezoekers; knoppen en pijltjes minstens 44 px; geen rood voor bezoekers (alleen in de reviewstand). */
@@ -3416,7 +3416,19 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
   var seq = null, spTok = 0, sTimers = [];
   function ST(ms, fn){ var id = setTimeout(fn, ms); sTimers.push(id); return id; }
   function clearSTimers(){ sTimers.forEach(clearTimeout); sTimers = []; }
-  function canVoice(){ if(allMuted || !window.speechSynthesis) return false; nlVoice = nlVoice || findNlVoice(); return !!nlVoice; }
+  /* v5.6b: ook als de telefoon (nog) geen lijst met stemmen geeft, toch spreken in het Nederlands (de telefoon kiest zelf de stem) */
+  var NO_VOICE_LIST = false;
+  function canVoice(){ if(allMuted || !window.speechSynthesis) return false; nlVoice = nlVoice || findNlVoice(); if(nlVoice) return true;
+    var all = []; try{ all = window.speechSynthesis.getVoices() || []; }catch(e){}
+    NO_VOICE_LIST = all.length === 0; return NO_VOICE_LIST; }
+  /* iPhone en sommige Androids spreken alleen als de eerste uitspraak direct na een tik start */
+  var speechUnlocked = false, noVoiceTold = false;
+  function unlockSpeech(){
+    if(speechUnlocked || !window.speechSynthesis) return; speechUnlocked = true;
+    try{ var u = new SpeechSynthesisUtterance(" "); u.volume = 0; u.lang = "nl-NL"; window.speechSynthesis.cancel(); window.speechSynthesis.speak(u); window.speechSynthesis.getVoices(); }catch(e){}
+  }
+  document.addEventListener("click", unlockSpeech, true);
+  document.addEventListener("touchend", unlockSpeech, true);
   function cancelSpeech(){
     spTok++; clearSTimers();
     try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
@@ -3429,7 +3441,7 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     try{
       var u = new SpeechSynthesisUtterance(cleanForTTS(txt));
       var isGiro = spk === "giro";
-      u.voice = (isGiro && voiceM) ? voiceM : nlVoice; u.lang = u.voice.lang || "nl-NL"; u.rate = 0.93;
+      var vv = (isGiro && voiceM) ? voiceM : nlVoice; if(vv) u.voice = vv; u.lang = (vv && vv.lang) || "nl-NL"; u.rate = 0.93;
       u.pitch = isGiro ? (voiceM ? 1 : 0.86) : 1.08; if(isGiro) u.rate = 0.97; /* v5.5: geen robotstem meer voor Giro */
       u.onend = fin;
       u.onerror = function(){ if(fired || my !== spTok) return; ST(Math.max(800, sentMs(txt) - 1500), fin); };
@@ -3538,6 +3550,7 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
   function barMs(){ return 4 * 60000 / liveBPM(); }
 
   function playScene(idx, startAt){
+    if(!noVoiceTold && !allMuted && window.speechSynthesis && !canVoice()){ noVoiceTold = true; setTimeout(function(){ setTip("Dit apparaat heeft geen Nederlandse stem. Je leest gewoon mee.", "info", false, 7000); }, 900); }
     stopVoice();
     curIdx = clamp(idx, 0, SCENES.length - 1);
     startAt = startAt || 0;
