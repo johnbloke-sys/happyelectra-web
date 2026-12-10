@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-192.png">
-<title>Wat als we…? DJ Electra en DJ Giro, Mengpaneel Festival v6.0 (Hi Happy Electra)</title>
+<title>Wat als we…? DJ Electra en DJ Giro, Mengpaneel Festival v6.1 (Hi Happy Electra)</title>
 <meta name="claude:search" content="Een muzikaal verhaal met een mengpaneel over een zonne-wasmachine op een binnenplaats. Je kijkt eerst een korte show met DJ Electra en DJ Giro, zin voor zin voorgelezen, en schuift later zelf aan prijs, huur en vergoedingen om te zien wat wasvrouwen, Mama en dochter en de groeipot overhouden. Dansende figuurtjes, schuiven, sterren en stappen naar een akkoord. Ook te zien als festival, rekenbord of mengpaneel.">
 <style>
 /* v5 (08-12-2026): geen tekst onder 14 px voor bezoekers; knoppen en pijltjes minstens 44 px; geen rood voor bezoekers (alleen in de reviewstand). */
@@ -3315,14 +3315,14 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
      FINALE (bezoek 2): één ding tegelijk. Elke stap begint met een korte gesproken zin
      (besluit John 08-12 17:55). Het mengpaneel staat alleen in de stap 'Zelf mixen'.
      ========================================================================= */
-  var FIN = ["gevoel", "wv943", "wv944", "wv945", "wv947", "wv946", "voorstel", "vrijblijvend", "delen"];
+  var FIN = ["gevoel", "wv943", "wv944", "wv945", "wv947_946", "slot"];
   var WV_NOTE = "Vraag voor de wasvrouwen (met hulp van wie de telefoon vasthoudt)";
   var Q = {
-    951:{ q:"Wat betekent een zonne-wasmachine op jullie binnenplaats voor jou?", o:function(){ return ["Minder zwaar werk voor rug en handen", "Meer klanten en meer geld", "Trots: wij hebben nu ook een wasmachine", "Meer tijd voor andere dingen"]; } },
-    943:{ wv:1, q:"Stel: je houdt per teil evenveel over als met de hand. Zou je dan met Giro wassen?", o:function(){ return ["Ja, want mijn rug en handen worden gespaard", "Ja, als ik er klanten bij krijg", "Misschien: eerst een paar weken proberen", "Nee, met de hand is goed voor mij"]; } },
-    944:{ wv:1, q:"Wat is het je per teil waard dat je rug en handen worden gespaard?", o:function(){ return [price(0) + " extra", price(1) + " per teil", price(2) + " per teil", price(3) + " of meer per teil"]; } },
-    945:{ wv:1, q:"Hoeveel wasvrouwen kunnen volgens jullie samen één Giro delen?", o:function(){ return ["Eén wasvrouw", "Twee wasvrouwen", "Drie wasvrouwen", "Vier of meer"]; } },
-    952:{ q:"Begrijp je dat dit voorstel alleen een eerste idee is, dat niemand ergens aan vastzit, en dat we pas starten als iedereen later samen ja zegt?", o:function(){ return ["Ja, dat is helemaal duidelijk", "Ik wil daar eerst nog over praten"]; } }
+    951:{ multi:1, q:"Wat spreekt jou het meest aan aan Giro op jullie binnenplaats?", o:function(){ return ["Minder zwaar werk voor rug en handen", "Meer klanten en meer geld", "Trots op een eigen wasmachine", "Meer tijd voor andere dingen"]; } },
+    943:{ wv:1, multi:1, excl4:1, q:"Stel dat je per teil evenveel overhoudt als met de hand: was je dan liever met Giro?", o:function(){ return ["Ja, dat spaart mijn rug en handen", "Ja, als er extra klanten komen", "Misschien: eerst een paar weken proberen", "Nee, met de hand is goed voor mij"]; } },
+    944:{ wv:1, q:"Wat mag het per teil kosten om je rug en handen te sparen?", o:function(){ return [price(0) + " extra", price(1) + " per teil", price(2) + " per teil", price(3) + " of meer per teil"]; } },
+    945:{ wv:1, q:"Hoeveel wasvrouwen kunnen samen één Giro delen?", o:function(){ return ["Eén wasvrouw", "Twee wasvrouwen", "Drie wasvrouwen", "Vier of meer"]; } },
+    952:{ q:"Dit is alleen een eerste idee: niemand zit ergens aan vast. We starten pas als iedereen later samen ja zegt.", o:function(){ return ["Ja, dat is duidelijk", "Ik wil er eerst nog over praten"]; } }
   };
   var STARS = {
     941:"Hoe vonden jullie de show? Was het duidelijk en leuk?",
@@ -3330,20 +3330,14 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     946:"Hoeveel sterren geven jullie als wasvrouwen aan dit voorstel?"
   };
   var andersOpen = {};
-  /* v6.0: de stem leest alleen de vraag voor, nooit de antwoorden */
+  /* v6.1: korte spreekzinnen; geen voorgelezen bedragenlijsten; wasvrouwen-intro één keer bij stap 2; nooit antwoorden voorlezen */
   function finSay(k){
-    var R = calcWeek(seasonOv("gewoon"));
-    var nWv = Math.round(own("vrouw"));
-    var wvLbl = nWv === 1 ? "één wasvrouw" : (nWv + " wasvrouwen");
     if(k === "gevoel") return [S(Q[951].q)];
-    if(k === "wv943") return [S("Vraag voor de wasvrouwen, met hulp van wie de telefoon vasthoudt."), S(Q[943].q)];
-    if(k === "wv944") return [S("Vraag voor de wasvrouwen."), S(Q[944].q)];
-    if(k === "wv945") return [S("Vraag voor de wasvrouwen."), S(Q[945].q)];
-    if(k === "wv947") return [S("Vraag voor de wasvrouwen: vinden jullie een klantprijs van " + price(own("klant")) + ", een machinehuur van " + price(own("huur")) + " per teil, " + price(Math.min(own("huurR"), own("huur"))) + " in een regenweek, en " + wvLbl + " eerlijk? Dan houdt een wasvrouw ongeveer " + money(Math.max(0, R.ex)) + " extra per week over.")];
-    if(k === "wv946") return [S("Vraag voor de wasvrouwen."), S(STARS[946])];
-    if(k === "voorstel") return [S("Hoe blij zijn jullie met dit hele voorstel: " + money(own("vast")) + " per week voor Mama en dochter samen, en ongeveer " + money(Math.max(0, R.gp)) + " per week in de groeipot?")];
-    if(k === "vrijblijvend") return [S(Q[952].q)];
-    if(k === "delen") return [S("Willen jullie dit voorstel nu bewaren en delen met John en Viviana?")];
+    if(k === "wv943") return [S("Nu een paar korte vragen voor de wasvrouwen, met hulp van wie de telefoon vasthoudt."), S(Q[943].q)];
+    if(k === "wv944") return [S(Q[944].q)];
+    if(k === "wv945") return [S(Q[945].q)];
+    if(k === "wv947_946") return [S("Kijk naar de bedragen uit het mengpaneel op het scherm."), S("Vinden jullie dit eerlijk, en hoeveel sterren geven jullie?")];
+    if(k === "slot") return [S("Kijk naar jullie hele voorstel op het scherm."), S("Hoe blij zijn jullie ermee, en willen jullie het nu delen met John en Viviana?")];
     return [];
   }
   function starRow(rij, noLabel){
@@ -3352,43 +3346,68 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     for(var s = 1; s <= 5; s++) b += '<button type="button" class="starbtn' + (s <= cur ? ' on' : '') + '" data-star="' + rij + '" data-sv="' + s + '" aria-pressed="' + (s <= cur) + '" aria-label="' + s + ' van 5 sterren"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">' + path + '</svg></button>';
     return '<div class="q-block">' + (noLabel ? '' : '<p class="star-lbl">' + STARS[rij] + '</p>') + '<div class="stars">' + b + '</div>' + (cur ? '<p class="done-line">' + cur + ' van 5 sterren</p>' : '') + '</div>';
   }
-  function qBlock(rij){
+  function multiHas(a, nr){ return !!(a && (Array.isArray(a.nrs) ? a.nrs.indexOf(nr) >= 0 : a.nr === nr)); }
+  function qBlock(rij, hideAnders){
     var d = Q[rij], o = d.o(), a = ANS[rij];
-    var h = (d.wv ? '<p class="wv-badge">' + WV_NOTE + '</p>' : '') + '<div class="q-block"><div class="q-opts">';
-    o.forEach(function(t, k){ h += '<button type="button" class="btn" data-q="' + rij + '" data-nr="' + (k + 1) + '" aria-pressed="' + (!!a && a.nr === k + 1) + '">' + esc(t) + '</button>'; });
-    h += '<button type="button" class="btn" data-q="' + rij + '" data-nr="5" aria-pressed="' + (!!a && a.nr === 5) + '">Anders, namelijk …</button></div>';
-    if(andersOpen[rij] || (a && a.nr === 5)) h += '<div class="q-anders"><input type="text" maxlength="300" data-qin="' + rij + '" value="' + esc(a && a.nr === 5 ? a.txt.replace(/^Anders: /, "") : "") + '" aria-label="Jouw eigen antwoord"><button type="button" class="btn primary" data-qok="' + rij + '">OK</button></div>';
+    var h = (d.wv ? '<p class="wv-badge">' + WV_NOTE + '</p>' : '')
+      + (d.multi ? '<p class="data-note" style="text-align:left;margin:0 0 6px">Je mag meerdere antwoorden kiezen.</p>' : '')
+      + '<div class="q-block"><div class="q-opts">';
+    o.forEach(function(t, k){
+      var on = d.multi ? multiHas(a, k + 1) : (!!a && a.nr === k + 1);
+      h += '<button type="button" class="btn" data-q="' + rij + '" data-nr="' + (k + 1) + '" aria-pressed="' + on + '">' + esc(t) + '</button>';
+    });
+    if(!hideAnders){
+      var onA = d.multi ? multiHas(a, 5) : (!!a && a.nr === 5);
+      h += '<button type="button" class="btn" data-q="' + rij + '" data-nr="5" aria-pressed="' + onA + '">Anders, namelijk …</button>';
+    }
+    h += '</div>';
+    var aTxt = a && a.andersTxt ? a.andersTxt : (a && a.nr === 5 ? a.txt.replace(/^Anders: /, "") : "");
+    if(!hideAnders && (andersOpen[rij] || (d.multi ? multiHas(a, 5) : (a && a.nr === 5)))){
+      h += '<div class="q-anders"><input type="text" maxlength="300" data-qin="' + rij + '" value="' + esc(aTxt) + '" aria-label="Jouw eigen antwoord"><button type="button" class="btn primary" data-qok="' + rij + '">OK</button></div>';
+    }
     return h + '</div>';
   }
-  function kerngetallen(){
+  function kpiWv(){
     var R = calcWeek(seasonOv("gewoon"));
+    var nWv = Math.round(own("vrouw"));
     return '<div class="kpi">'
       + '<div><span>Klantprijs</span><b>' + price(own("klant")) + '</b></div>'
       + '<div><span>Huur</span><b>' + price(own("huur")) + '</b></div>'
       + '<div><span>Regenhuur</span><b>' + price(Math.min(own("huurR"), own("huur"))) + '</b></div>'
-      + '<div><span>Vast per week</span><b>' + money(own("vast")) + '</b></div>'
+      + '<div><span>Wasvrouwen</span><b>' + nWv + '</b></div>'
+      + '<div><span>Extra per week</span><b>' + (R.hand === 0 ? money(R.ex) : moneySigned(R.ex)) + '</b></div>'
+      + '</div>';
+  }
+  function kpiSlot(){
+    var R = calcWeek(seasonOv("gewoon"));
+    return '<div class="kpi">'
+      + '<div><span>Vast Mama en dochter</span><b>' + money(own("vast")) + '</b></div>'
+      + '<div><span>Groeipot per week</span><b>' + money(R.gp) + '</b></div>'
       + '</div>';
   }
   function buildFinCard(k){
     if(k === "gevoel") return '<div class="fcard plain">' + qBlock(951) + '</div>';
     if(k === "wv943" || k === "wv944" || k === "wv945") return '<div class="fcard plain">' + qBlock(+k.slice(2)) + '</div>';
-    if(k === "wv947"){
+    if(k === "wv947_946"){
       var ok = ANS[947] ? ANS[947].nr : 0, a947 = ANS[947];
-      var h947 = '<div class="fcard plain"><p class="wv-badge">' + WV_NOTE + '</p>' + kerngetallen() + '<div class="footacts">'
-        + '<button type="button" class="btn" data-ok947="1" aria-pressed="' + (ok === 1) + '" style="' + (ok === 1 ? 'background:var(--green);border-color:var(--green);color:#fff' : 'border-color:rgba(27,143,106,.55)') + '">Ja, dat vinden we eerlijk</button>'
+      var h = '<div class="fcard plain"><p class="wv-badge">' + WV_NOTE + '</p>' + kpiWv()
+        + '<div class="footacts">'
+        + '<button type="button" class="btn" data-ok947="1" aria-pressed="' + (ok === 1) + '" style="' + (ok === 1 ? 'background:var(--green);border-color:var(--green);color:#fff' : 'border-color:rgba(27,143,106,.55)') + '">Ja, eerlijk</button>'
         + '<button type="button" class="btn" data-ok947="2" aria-pressed="' + (ok === 2) + '" style="' + (ok === 2 ? 'background:var(--amber);border-color:#b37200;color:#fff' : 'border-color:rgba(217,142,4,.65)') + '">Eerst samen bespreken</button>'
         + '<button type="button" class="btn" data-ok947="5" aria-pressed="' + (ok === 5) + '">Anders, namelijk …</button></div>';
-      if(andersOpen[947] || ok === 5) h947 += '<div class="q-anders"><input type="text" maxlength="300" data-qin="947" value="' + esc(a947 && ok === 5 ? a947.txt.replace(/^Anders: /, "") : "") + '" aria-label="Jouw eigen antwoord"><button type="button" class="btn primary" data-qok="947">OK</button></div>';
-      return h947 + '</div>';
+      if(andersOpen[947] || ok === 5) h += '<div class="q-anders"><input type="text" maxlength="300" data-qin="947" value="' + esc(a947 && ok === 5 ? a947.txt.replace(/^Anders: /, "") : "") + '" aria-label="Jouw eigen antwoord"><button type="button" class="btn primary" data-qok="947">OK</button></div>';
+      h += '<div style="margin-top:10px">' + starRow(946, true) + '</div></div>';
+      return h;
     }
-    if(k === "wv946") return '<div class="fcard plain"><p class="wv-badge">' + WV_NOTE + '</p>' + starRow(946, true) + '</div>';
-    if(k === "voorstel") return '<div class="fcard plain">' + kerngetallen() + starRow(942, true) + '</div>';
-    if(k === "vrijblijvend") return '<div class="fcard plain">' + qBlock(952) + '</div>';
-    if(k === "delen"){
+    if(k === "slot"){
       var lines = shareLines();
-      var st2 = !sentInfo ? "" : (sentInfo.server ? "Verstuurd naar John en Viviana. Jullie code is " + sentInfo.code + "." : (onSite() ? "Bewaard op deze telefoon. Het gaat vanzelf naar ons zodra er internet is. Jullie code is " + sentInfo.code + "." : "Bewaard op deze telefoon. Stuur het ook met WhatsApp, dan komt het zeker aan. Jullie code is " + sentInfo.code + "."));
-      return '<div class="fcard plain"><div class="share-txt">' + esc(lines.join("\n")) + '</div>'
-        + '<div class="footacts"><button type="button" class="btn primary" id="fin-send">Bewaar en verstuur ons voorstel</button></div>'
+      var st2 = !sentInfo ? "" : (sentInfo.server ? "Verstuurd naar John en Viviana. Dank jullie wel!" : "Bewaard op deze telefoon. Het gaat vanzelf naar ons zodra er internet is.");
+      return '<div class="fcard plain">' + kpiSlot()
+        + '<div style="margin:8px 0">' + starRow(942, true) + '</div>'
+        + '<div class="share-txt">' + esc(lines.join("\n")) + '</div>'
+        + '<p class="data-note" style="margin:8px 0 6px;color:var(--ink);font-weight:600">' + esc(Q[952].q) + '</p>'
+        + qBlock(952, true)
+        + '<div class="footacts" style="margin-top:8px"><button type="button" class="btn primary" id="fin-send">Bewaar en verstuur ons voorstel</button></div>'
         + '<p class="data-note">Je antwoorden gaan zonder jouw naam automatisch naar John en Viviana.</p>'
         + (st2 ? '<p class="done-line">' + esc(st2) + '</p>' : '')
         + '<div class="footacts"><a class="btn" id="sh-fam" href="' + esc(waUrl(false)) + '" target="_blank" rel="noopener">WhatsApp naar de Mama en wasvrouwen</a><a class="btn" id="sh-john" href="' + esc(waUrl(true)) + '" target="_blank" rel="noopener">WhatsApp naar John en Viviana</a></div>'
@@ -3428,20 +3447,55 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     try{ window.scrollTo(0, 0); }catch(e){}
   }
   function setAns(rij, nr, txt){ ANS[rij] = { nr:nr, txt:txt }; saveState(); }
-  /* v6.0: na het kiezen van een antwoord gaat Chill niet vanzelf door; de bezoeker tikt zelf op Volgende vraag */
+  function saveMultiAns(rij, nrs, andersTxt){
+    var opts = Q[rij].o(), parts = [];
+    nrs.forEach(function(n){
+      if(n === 5){ if(andersTxt) parts.push("Anders: " + andersTxt); }
+      else if(opts[n - 1]) parts.push(opts[n - 1]);
+    });
+    if(!parts.length){ delete ANS[rij]; }
+    else { ANS[rij] = { nr:nrs[0] || 0, nrs:nrs.slice(), andersTxt:andersTxt || "", txt:parts.join(" | ") }; }
+    saveState();
+  }
+  /* v6.1: na het kiezen van een antwoord gaat Chill niet vanzelf door; meerdere keuzes mogelijk bij vraag 1 en 2 */
   function bindFin(box){
     box.querySelectorAll("[data-star]").forEach(function(b){ b.onclick = function(){
       initAudio(); var r = +b.getAttribute("data-star"), s = +b.getAttribute("data-sv");
       setAns(r, s, s + " van 5 sterren"); playFaderPing(IX.vast, clamp(s - 1, 0, 4), false); renderFin();
     }; });
     box.querySelectorAll("[data-q]").forEach(function(b){ b.onclick = function(){
-      initAudio(); var r = +b.getAttribute("data-q"), nr = +b.getAttribute("data-nr");
-      if(nr === 5){ andersOpen[r] = true; renderFin(); var inp = box.querySelector('[data-qin="' + r + '"]'); if(inp) try{ inp.focus(); }catch(e){} return; }
+      initAudio(); var r = +b.getAttribute("data-q"), nr = +b.getAttribute("data-nr"), d = Q[r];
+      if(d && d.multi){
+        var cur = ANS[r] && Array.isArray(ANS[r].nrs) ? ANS[r].nrs.slice() : (ANS[r] && ANS[r].nr ? [ANS[r].nr] : []);
+        var atxt = ANS[r] && ANS[r].andersTxt ? ANS[r].andersTxt : "";
+        if(nr === 5){
+          andersOpen[r] = !andersOpen[r];
+          if(!andersOpen[r]){ cur = cur.filter(function(x){ return x !== 5; }); saveMultiAns(r, cur, ""); }
+          renderFin();
+          if(andersOpen[r]){ var inp = box.querySelector('[data-qin="' + r + '"]'); if(inp) try{ inp.focus(); }catch(e){} }
+          return;
+        }
+        var idx = cur.indexOf(nr);
+        if(idx >= 0) cur.splice(idx, 1);
+        else {
+          if(d.excl4 && nr === 4) cur = cur.filter(function(x){ return x === 5; });
+          else if(d.excl4 && nr !== 4) cur = cur.filter(function(x){ return x !== 4; });
+          cur.push(nr);
+        }
+        saveMultiAns(r, cur, atxt); playFaderPing(IX.vast, nr, false); renderFin();
+        return;
+      }
+      if(nr === 5){ andersOpen[r] = true; renderFin(); var inp2 = box.querySelector('[data-qin="' + r + '"]'); if(inp2) try{ inp2.focus(); }catch(e){} return; }
       andersOpen[r] = false; setAns(r, nr, Q[r].o()[nr - 1]); playFaderPing(IX.vast, nr, false); renderFin();
     }; });
     box.querySelectorAll("[data-qok]").forEach(function(b){ b.onclick = function(){
       var r = +b.getAttribute("data-qok"), inp = box.querySelector('[data-qin="' + r + '"]'), t = inp ? String(inp.value).trim() : "";
       if(!t){ if(inp) inp.focus(); return; }
+      if(Q[r] && Q[r].multi){
+        var cur = ANS[r] && Array.isArray(ANS[r].nrs) ? ANS[r].nrs.slice() : (ANS[r] && ANS[r].nr ? [ANS[r].nr] : []);
+        if(cur.indexOf(5) < 0) cur.push(5);
+        saveMultiAns(r, cur, t.slice(0, 300)); renderFin(); return;
+      }
       setAns(r, 5, "Anders: " + t.slice(0, 300)); renderFin();
     }; });
     box.querySelectorAll("[data-ok947]").forEach(function(b){ b.onclick = function(){
@@ -3501,13 +3555,11 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
   function onSite(){ try{ return /(^|\.)happyelectra\.africa$/i.test(location.hostname); }catch(e){ return false; } }
   function shareLines(){
     var R = calcWeek(seasonOv("gewoon"));
-    var gC = stepState.filter(function(x){ return x === "green"; }).length, oC = stepState.filter(function(x){ return x === "orange"; }).length;
     function st(r){ return ANS[r] ? ANS[r].nr : "open"; }
     return [
       "Ons voorstel: klant " + price(own("klant")) + " per teil, huur " + price(own("huur")) + " (regenweek " + price(Math.min(own("huurR"), own("huur"))) + "), Mama en dochter samen " + money(own("vast")) + " per week vast.",
-      "Per week: wasvrouw " + (R.hand === 0 ? money(R.ex) : moneySigned(R.ex)) + " boven handwas, Mama en dochter samen " + money(R.samen) + ", John en Viviana " + money(R.afst) + ", groeipot " + money(R.gp) + ".",
-      "Akkoord: " + gC + " akkoord en " + oC + " eerst bespreken; sterren show " + st(941) + ", voorstel " + st(942) + ", wasvrouw " + st(946) + ".",
-      "Code: " + code()
+      "Per week: wasvrouw " + (R.hand === 0 ? money(R.ex) : moneySigned(R.ex)) + " extra boven handwas, Mama en dochter samen " + money(R.samen) + ", John en Viviana " + money(R.afst) + ", groeipot " + money(R.gp) + ".",
+      "Sterren: show " + st(941) + ", wasvrouwen " + st(946) + ", voorstel " + st(942) + "."
     ];
   }
   function stadId(){ return { ghs:"kumasi", kes:"kitale", gnf:"conakry", xof:"dakar" }[curObj().id] || ""; }
@@ -3515,9 +3567,9 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     var now = new Date().toISOString(), c = code(), A = [];
     function add(rij, antwoord, nr){ A.push({ rij:rij, antwoord:antwoord, nr:nr || 0, tijd:now }); }
     [941, 942, 943, 944, 945, 946, 947, 951, 952].forEach(function(r){ if(ANS[r]) add(r, ANS[r].txt, ANS[r].nr); });
-    add(949, shareLines().slice(0, 3).join(" | "), 0);
+    add(949, shareLines().join(" | "), 0);
     add(950, "Smaak: " + (FLAVOR === "nerd" ? "Nerd" : "Ontspannen meegaan") + "; muziek: " + curStyle().lbl + "; munt: " + curObj().sym, 0);
-    return { id:"FV6-" + c + "-" + String(Date.now()).slice(-6), versie:"wash-v2", blok:"festival", rol:"festival", onderdeel:"festival-v6.0" + (isTestPath() ? "-test" : ""), code:c, stad:stadId(), munt:curObj().sym, taal:"Nederlands", start:startedAt, einde:now, status:"nieuw", antwoorden:A };
+    return { id:"FV6-" + c + "-" + String(Date.now()).slice(-6), versie:"wash-v2", blok:"festival", rol:"festival", onderdeel:"festival-v6.1" + (isTestPath() ? "-test" : ""), code:c, stad:stadId(), munt:curObj().sym, taal:"Nederlands", start:startedAt, einde:now, status:"nieuw", antwoorden:A };
   }
   function sendAnswers(){
     var rec = buildRec(), q = [];
@@ -3530,14 +3582,14 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
       try{
         fetch("/wash/ontvang.php", { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ sleutel:"", bron:"festival-v5", items:[rec] }) })
           .then(function(r){ return r.ok ? r.json() : null; })
-          .then(function(j){ if(j && j.ok){ try{ var q2 = JSON.parse(localStorage.getItem("wash_q") || "[]") || []; q2.forEach(function(x){ if(x.rec && x.rec.id === rec.id) x.hetzner = true; }); localStorage.setItem("wash_q", JSON.stringify(q2)); }catch(e){} sentInfo.server = true; saveState(); if(FIN[finStep] === "delen") renderFin(); } })
+          .then(function(j){ if(j && j.ok){ try{ var q2 = JSON.parse(localStorage.getItem("wash_q") || "[]") || []; q2.forEach(function(x){ if(x.rec && x.rec.id === rec.id) x.hetzner = true; }); localStorage.setItem("wash_q", JSON.stringify(q2)); }catch(e){} sentInfo.server = true; saveState(); if(FIN[finStep] === "slot") renderFin(); } })
           .catch(function(){});
       }catch(e){}
     }
   }
-  /* WhatsApp als gewone link (window.open werkt niet overal) */
+  /* WhatsApp als gewone link (code gaat alleen mee naar John en Viviana, niet zichtbaar op scherm voor bezoeker) */
   function waUrl(toJohn){
-    var txt = (toJohn ? "Hoi John en Viviana,\n" : "") + "Wat als we…? Ons festival-voorstel\n" + shareLines().join("\n");
+    var txt = (toJohn ? "Hoi John en Viviana,\n" : "") + "Wat als we…? Ons festival-voorstel\n" + shareLines().join("\n") + (toJohn ? "\nCode: " + code() : "");
     return toJohn ? "https://wa.me/31623164839?text=" + encodeURIComponent(txt) : "https://wa.me/?text=" + encodeURIComponent(txt);
   }
 
