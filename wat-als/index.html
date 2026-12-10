@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-192.png">
-<title>Wat als we…? DJ Electra en DJ Giro, Mengpaneel Festival v6.1 (Hi Happy Electra)</title>
+<title>Wat als we…? DJ Electra en DJ Giro, Mengpaneel Festival v6.2 (Hi Happy Electra)</title>
 <meta name="claude:search" content="Een muzikaal verhaal met een mengpaneel over een zonne-wasmachine op een binnenplaats. Je kijkt eerst een korte show met DJ Electra en DJ Giro, zin voor zin voorgelezen, en schuift later zelf aan prijs, huur en vergoedingen om te zien wat wasvrouwen, Mama en dochter en de groeipot overhouden. Dansende figuurtjes, schuiven, sterren en stappen naar een akkoord. Ook te zien als festival, rekenbord of mengpaneel.">
 <style>
 /* v5 (08-12-2026): geen tekst onder 14 px voor bezoekers; knoppen en pijltjes minstens 44 px; geen rood voor bezoekers (alleen in de reviewstand). */
@@ -617,8 +617,8 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
 #y-groei[data-g="3"] #y-fall{opacity:0}
 #y-crack,#y-kook{opacity:0;transform-box:fill-box;transform-origin:50% 100%;transform:scale(.2);transition:transform .6s cubic-bezier(.3,1.5,.6,1),opacity .3s}
 #y-groei[data-g="3"] #y-crack,#y-groei[data-g="3"] #y-kook{opacity:1;transform:scale(1)}
-/* pers: de poes drukt de hendel omlaag; scharnier blijft altijd op de verticale paal (136, 150) */
-#y-hendel,#d-hendel{transform-box:view-box;transform-origin:136px 150px;transition:transform .18s ease-out}
+/* pers: de poes drukt de hendel omlaag; scharnier blijft altijd op de verticale paal (152, 150) */
+#y-hendel,#d-hendel{transform-box:view-box;transform-origin:152px 150px;transition:transform .18s ease-out}
 #y-hendel.pressed{transform:rotate(9deg)}
 #y-phone{transform-box:fill-box;transform-origin:50% 65%;transition:transform .55s cubic-bezier(.22,.9,.35,1.1)}
 #y-phone.pop{transform:scale(1.42)}
@@ -754,6 +754,20 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
 #v-main.in-fin #c-back,#v-main.in-fin #c-verder{width:auto;padding:0 10px;gap:4px}
 #v-main.in-fin .minbar{flex-wrap:wrap;gap:6px}
 .wv-badge{display:inline-block;background:var(--blue-soft);color:var(--indigo);font-size:14px;font-weight:700;padding:4px 9px;border-radius:8px;margin:0 0 8px;line-height:1.25}
+/* v6.2: benut de hele schermhoogte voor een grotere binnenplaats + Nerd invoer-hint + duidelijk verzendvenster */
+html,body{height:100%}
+.wrap{min-height:100dvh;display:flex;flex-direction:column;padding:3px 3px 4px}
+#v-main:not([hidden]){flex:1 1 auto;display:flex;flex-direction:column}
+#v-main:not(.in-fin) .stage-box:not(.asking):not(.tipping):not(.nerd){flex:1 1 auto;display:flex;flex-direction:column;min-height:196px}
+#v-main:not(.in-fin) .stage-box:not(.asking):not(.tipping):not(.nerd) #stage-slot{flex:1 1 auto!important;height:auto!important;min-height:175px;max-height:330px}
+@media (min-width:600px){#v-main:not(.in-fin) .stage-box:not(.asking):not(.tipping):not(.nerd) #stage-slot{min-height:212px;max-height:360px}}
+.page-foot{margin:3px 0 1px;font-size:13px;line-height:1.2}
+#v-main.nerd-on .fader-slot.lit .f-val,#v-main.nerd-on .h-slot:not(.off) .h-val{text-decoration:underline dotted var(--indigo);text-underline-offset:2px}
+.send-preview{border:2px solid var(--indigo);border-radius:14px;background:#f4f7ff;padding:10px 11px;margin:8px 0;display:flex;flex-direction:column;gap:8px}
+.send-preview-hdr{font-size:14px;font-weight:800;color:var(--indigo);margin:0;line-height:1.25}
+.send-preview .kpi{margin:0}
+.send-preview .share-txt{background:#fff;border:1px solid #cdd6ee;border-radius:10px;padding:8px 10px;font-size:15px;line-height:1.45}
+.send-preview .send-note{margin:0;font-size:14px;font-weight:600;color:var(--ink);line-height:1.35}
 </style>
 </head>
 <body>
@@ -1035,7 +1049,7 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
   var VARS = [
     { id:"klant", row:1, cls:"blauw", short:"Prijs",    lbl:"Wat de klant per teil betaalt, inclusief water en zeep", opts:DEFAULT_KLANT_OPTS.slice(), def:3, kind:"prijs",  ico:"munt" },
     { id:"bet",   row:1, cls:"blauw", short:"Betalen",  lbl:"Klanten van de 10 die deze week betalen",                opts:[6,7,8,9,10],      def:3, kind:"betaal", ico:"hand" },
-    { id:"teil",  row:1, cls:"blauw", short:"was/dag", lbl:"Teilen per wasvrouw op een Giro-dag",                  opts:[4,5,6.4,7,8],     def:2, kind:"teil",   ico:"teil" },
+    { id:"teil",  row:1, cls:"blauw", short:"teilen/dag", lbl:"Teilen per wasvrouw op een Giro-dag",                  opts:[4,5,6.4,7,8],     def:2, kind:"teil",   ico:"teil" },
     { id:"vrouw", row:1, cls:"blauw", short:"Vrouwen",  lbl:"Wasvrouwen bij onze Giro",                               opts:[1,2,3,4,5],       def:1, kind:"vrouw",  ico:"vrouw" },
     { id:"dagen", row:1, cls:"blauw", short:"Dagen",    lbl:"Dagen dat Giro draait; de zevende dag is voor de huisvrouwen", opts:[2,3,4,5,6,7], def:5, kind:"dagen",  ico:"wasmach" },
     { id:"hand",  row:2, cls:"blauw", short:"Handwas",  lbl:"Teilen per wasvrouw op een handwasdag (0 betekent: nieuw werk)", opts:[0,2,3,4,5,6], def:3, kind:"teil",  ico:"emmer" },
@@ -1406,10 +1420,10 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
         fxBus.connect(dly); dly.connect(lp); lp.connect(fb); fb.connect(dly); lp.connect(beatMaster);
 
         giroCh = {
-          vat:     makeGiroBus("lowpass",  520, 1.3, 0.92),
-          teil:    makeGiroBus("bandpass", 920, 0.8, 0.85),
-          borstel: makeGiroBus("highpass", 4400, 0.9, 0.72),
-          uke:     makeGiroBus("lowpass",  2600, 0.7, 0.56)
+          vat:     makeGiroBus("lowpass",  560, 1.2, 1.38),
+          teil:    makeGiroBus("bandpass", 920, 0.75, 1.32),
+          borstel: makeGiroBus("highpass", 4100, 0.85, 1.18),
+          uke:     makeGiroBus("lowpass",  2600, 0.7, 0.86)
         };
         updateGiroFilters();
 
@@ -1433,7 +1447,8 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     try{
       var t = actx.currentTime;
       var inQ = typeof SCENES !== "undefined" && SCENES[curIdx] && SCENES[curIdx].finale;
-      var tgt = (!isBeatAudioOn() || grooveMode === "silent") ? 0.0001 : (inQ ? (isDucked ? 0.03 : 0.06) : (isDucked ? 0.18 : 0.74));
+      var isGiro = grooveMode === "giro";
+      var tgt = (!isBeatAudioOn() || grooveMode === "silent") ? 0.0001 : (inQ ? (isDucked ? 0.03 : 0.06) : (isGiro ? (isDucked ? 0.36 : 0.96) : (isDucked ? 0.18 : 0.74)));
       beatMaster.gain.cancelScheduledValues(t);
       beatMaster.gain.setTargetAtTime(tgt, t, (ramp || 0.18) * 0.35);
     }catch(e){}
@@ -1662,30 +1677,30 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
       var layers = grooveMode === "giro" ? activeLayers : 4;
       if(layers >= 1){
         if(st%4 === 0){
-          trigVat(t, st===0 ? 0.44 : 0.36, st===0||st===8);
+          trigVat(t, st===0 ? 0.68 : 0.58, st===0||st===8);
           scheduleMusicianHit("vat", t);
         } else if(bar===1 && st===14 && layers>=2){
-          trigVat(t, 0.24, false);
+          trigVat(t, 0.40, false);
           scheduleMusicianHit("vat", t);
         }
-        if(st===2 || st===10) trigWashPulse(t, 0.085);
+        if(st===2 || st===10) trigWashPulse(t, 0.16);
       }
       if(layers >= 2){
         if(st===4 || st===12){
-          trigTeil(t, 0.29, false);
+          trigTeil(t, 0.48, false);
           scheduleMusicianHit("teil", t);
         } else if(!payDrop && (st===7 || st===10 || (bar===1 && st===15))){
-          trigTeil(t, 0.22, true);
+          trigTeil(t, 0.38, true);
           scheduleMusicianHit("teil", t);
         }
       }
       if(layers >= 3){
         var isFill = (bar === 1 && st >= 12);
         if(isFill){
-          trigBorstel(t, 0.18 + (st - 12) * 0.03, st===15, st%2===1);
+          trigBorstel(t, 0.28 + (st - 12) * 0.04, st===15, st%2===1);
           if(st%2===0) scheduleMusicianHit("brush", t);
         } else if(st%2 === 1){
-          trigBorstel(t, st%4===3 ? 0.16 : 0.10, st===11, false);
+          trigBorstel(t, st%4===3 ? 0.25 : 0.17, st===11, false);
           if(st%4===3) scheduleMusicianHit("brush", t);
         }
       }
@@ -1693,7 +1708,7 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
         if(st===0||st===3||st===6||st===8||st===11||st===14){
           var ui = (Math.floor(st32/2) + iH) % UKE_SEQ.length;
           var uf = UKE_SEQ[ui] * (isRain ? 0.89 : 1.0) * keyMul;
-          trigUke(t, uf, 0.13);
+          trigUke(t, uf, 0.22);
         }
       }
     } else {
@@ -2293,7 +2308,7 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
       }, 155);
     }
 
-    function actFor(role, defLayers){ if(jumpAll) return activeLayers >= 1; if(JUMP) return !!JUMP[role] && activeLayers >= 1; return activeLayers >= defLayers; }
+    function actFor(role, defLayers){ if(jumpAll || (SCENES[curIdx] && SCENES[curIdx].v === 2)) return activeLayers >= 1; if(JUMP) return !!JUMP[role] && activeLayers >= 1; return activeLayers >= defLayers; }
     var vPx = clamp(Math.round(5 + exGhs / 26), 5, 16);
     var vDip = (R.hand > 0) && (R.vrouwExEur < -0.005);
     document.querySelectorAll(".d-vrouw-item").forEach(function(el, k){
@@ -2306,6 +2321,7 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     var famPx = clamp(Math.round(4 + (erfWk - 40) * 0.16), 5, 15);
     animatePerson(document.getElementById("d-mama"), famPx, actFor("fam", 3), false, 1, 2);
     animatePerson(document.getElementById("d-doch"), famPx, actFor("fam", 3), false, 1, 3);
+    animatePerson(document.getElementById("d-phone"), Math.min(famPx, 8), actFor("jv", 3), false, 0, 4);
     animatePerson(document.getElementById("d-vivi"), famPx, actFor("jv", 3), false, 0, 4);
     animatePerson(document.getElementById("d-john"), famPx, actFor("jv", 3), false, 0, 5);
 
@@ -2515,7 +2531,7 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     y = at(xs[3]); c.push('<rect x="' + (xs[3] - 5.5) + '" y="' + y + '" width="11" height="14" rx="1.5" fill="#e6effb" stroke="#2a3a8f" stroke-width="1.3"/>');
     var h = c.map(function(s, k){ return '<g class="y-el y-cl cloth-sway' + (k % 2 ? ' s2' : '') + '" data-cl="' + (k + 1) + '">' + s + '</g>'; }).join("");
     /* het T-shirt (nummer 5) hangt boven de pers: daar springt de poes in. Het hangt stil (v5.5) */
-    var sx = 148, sy = at(148) - 1;
+    var sx = 164, sy = at(164) - 1;
     var shirt = '<path d="M' + (sx - 9) + ' ' + sy + ' h18 l5 6 -4 3.5 -2.5 -1.5 v13 h-15 v-13 l-2.5 1.5 -4 -3.5 z" fill="#dff5ec" stroke="#1b8f6a" stroke-width="1.4" stroke-linejoin="round"/>';
     var catFace = '<g class="y-catface"><path d="M' + (sx - 4.6) + ' ' + (sy + 11) + ' Q' + (sx - 4.4) + ' ' + (sy + 7.4) + ' ' + (sx - 1.7) + ' ' + (sy + 9.3) + '" fill="#ffe1a3" stroke="#5a4220" stroke-width="1"/>'
       + '<path d="M' + (sx + 4.6) + ' ' + (sy + 11) + ' Q' + (sx + 4.4) + ' ' + (sy + 7.4) + ' ' + (sx + 1.7) + ' ' + (sy + 9.3) + '" fill="#ffe1a3" stroke="#5a4220" stroke-width="1"/>'
@@ -2526,7 +2542,7 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
   }
   /* v5.5: de Natte Kleding Pers staat naast Giro en verschijnt onderdeel voor onderdeel (bak, paal, plaat, hendel); hij beweegt niet */
   function yPers(){
-    var x = 138;
+    var x = 154;
     return '<g id="y-pers">'
       + '<g class="y-el y-pp" data-pp="1"><rect x="' + (x + 2) + '" y="170" width="22" height="18" rx="2.5" fill="#f3eeff" stroke="#7c4dff" stroke-width="2"/><path d="M' + (x + 6) + ' 183 h14" stroke="#2a78d6" stroke-width="1.4" stroke-linecap="round" opacity=".7"/></g>'
       + '<g class="y-el y-pp" data-pp="2"><path d="M' + (x - 2) + ' 188 V146" stroke="#7c4dff" stroke-width="2.8" stroke-linecap="round"/></g>'
@@ -2547,7 +2563,7 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
       + '<circle cx="9.6" cy="-10.5" r=".8" fill="#1d2433"/></g></g>';
   }
   function yGiro(){
-    var x = 100;
+    var x = 116;
     return '<g id="d-giro" class="dancer">'
       + '<g id="y-g-frame" class="y-el" fill="none" stroke="#2a3a8f" stroke-width="2.4" stroke-linecap="round"><path d="M' + (x - 18) + ' 188 V150 M' + (x + 18) + ' 188 V153 M' + (x - 18) + ' 178 H' + (x + 18) + '"/></g>'
       + '<g id="y-g-panel" class="y-el"><path d="M' + (x - 18) + ' 150 V121 M' + (x + 18) + ' 153 V124" stroke="#2a3a8f" stroke-width="1.8" stroke-linecap="round"/><polygon class="y-panel" points="' + (x - 26) + ',114 ' + (x + 26) + ',120 ' + (x + 24) + ',127 ' + (x - 28) + ',121" stroke="#2a3a8f" stroke-width="2" stroke-linejoin="round"/></g>'
@@ -2562,11 +2578,12 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
       + '<g id="d-kruk" class="dancer"><rect x="-3" y="174" width="14" height="3.6" rx="1.4" fill="#efd8a8" stroke="#8a5a00" stroke-width="1.4"/><path d="M-.5 177.6 L-2 188 M8.5 177.6 L10 188" stroke="#8a5a00" stroke-width="1.6" stroke-linecap="round"/></g></g>';
   }
   function yFamily(){
-    /* v6.0: Mama en dochter precies in het midden boven 'Mama en dochter + John en Viviana'; telefoon zit in d-doch zodat ze samen dansen */
-    return '<g id="y-fam" class="y-el"><g id="d-mama" class="dancer">' + person(180, 146, "#7c4dff") + '</g>'
-      + '<g id="d-doch" class="dancer">' + person(244, 146, "#7c4dff") + yPhone() + '</g></g>';
+    /* v6.2: Mama en dochter iets meer naar rechts; telefoon met John en Viviana hangt los in de lucht zonder arm */
+    return '<g id="y-fam" class="y-el"><g id="d-mama" class="dancer">' + person(196, 146, "#7c4dff") + '</g>'
+      + '<g id="d-doch" class="dancer">' + person(260, 146, "#7c4dff") + '</g>'
+      + '<g id="d-phone" class="dancer">' + yPhone() + '</g></g>';
   }
-  /* v6.0: bovenarm + onderarm van dochter houden de langwerpige smartphone vast; telefoon danst mee met dochter */
+  /* v6.2: langwerpige smartphone met John en Viviana hangt los in de lucht tussen Mama en dochter */
   function yPhone(){
     function mini(x, y, skin, laptop){
       return '<circle cx="' + x + '" cy="' + y + '" r="3.9" fill="' + skin + '" stroke="#2a3a8f" stroke-width="1"/>'
@@ -2576,14 +2593,12 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
         + (laptop ? '<rect x="' + (x - 3.6) + '" y="' + (y + 7.2) + '" width="7.2" height="3.8" rx=".7" fill="#fff" stroke="#2a3a8f" stroke-width=".85"/>' : '');
     }
     return '<g id="y-phone">'
-      /* bovenarm van schouder (244,158) naar elleboog (234,165) en onderarm naar hand bij telefoon (225,152) */
-      + '<path d="M244 158 L234 165 L225 152" fill="none" stroke="#1d2433" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
-      + '<rect x="203" y="121" width="22" height="41" rx="4" fill="#1d2433"/>'
-      + '<rect x="205.2" y="125" width="17.6" height="32" rx="1.8" fill="#eaf3ff"/>'
-      + '<rect x="211" y="122.6" width="6" height="1.1" rx=".5" fill="#6b7280"/>'
-      + '<g id="y-jv" class="y-el"><g id="d-john" class="dancer">' + mini(214, 131, "#f1d3be", false) + '</g><g id="d-vivi" class="dancer">' + mini(214, 145.5, "#d6a47e", true) + '</g></g>'
-      + '<rect x="210.5" y="159" width="7" height="1.3" rx=".6" fill="#8d95a8"/>'
-      + '<g id="y-stars"><path d="M205 116 l1 2.4 2.4 1 -2.4 1 -1 2.4 -1 -2.4 -2.4 -1 2.4 -1 z M217 114 l1 2.4 2.4 1 -2.4 1 -1 2.4 -1 -2.4 -2.4 -1 2.4 -1 z M226 118 l.8 1.8 1.8 .8 -1.8 .8 -.8 1.8 -.8 -1.8 -1.8 -.8 1.8 -.8 z" fill="#ffd75e" stroke="#d98e04" stroke-width=".7"/></g></g>';
+      + '<rect x="219" y="112" width="22" height="41" rx="4" fill="#1d2433"/>'
+      + '<rect x="221.2" y="116" width="17.6" height="32" rx="1.8" fill="#eaf3ff"/>'
+      + '<rect x="227" y="113.6" width="6" height="1.1" rx=".5" fill="#6b7280"/>'
+      + '<g id="y-jv" class="y-el"><g id="d-john" class="dancer">' + mini(230, 122, "#f1d3be", false) + '</g><g id="d-vivi" class="dancer">' + mini(230, 136.5, "#d6a47e", true) + '</g></g>'
+      + '<rect x="226.5" y="150" width="7" height="1.3" rx=".6" fill="#8d95a8"/>'
+      + '<g id="y-stars"><path d="M221 107 l1 2.4 2.4 1 -2.4 1 -1 2.4 -1 -2.4 -2.4 -1 2.4 -1 z M233 105 l1 2.4 2.4 1 -2.4 1 -1 2.4 -1 -2.4 -2.4 -1 2.4 -1 z M242 109 l.8 1.8 1.8 .8 -1.8 .8 -.8 1.8 -.8 -1.8 -1.8 -.8 1.8 -.8 z" fill="#ffd75e" stroke="#d98e04" stroke-width=".7"/></g></g>';
   }
   /* v5.9: palmboom en e-kooktoestel rechts op de binnenplaats, recht boven 'Groeipot' */
   function yGroei(){
@@ -2622,7 +2637,7 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
       + '<g id="y-money"></g>' + yCat() + '</svg>';
   }
   /* v5.5: inzoomen op het onderdeel waar het verhaal over gaat; de tekening vult altijd het hele podium (breder of hoger) */
-  var ZBOX = { all:[-24, 68, 392, 124], wv:[-8, 126, 170, 66], pers:[76, 124, 180, 68], giro:[44, 124, 180, 68] };
+  var ZBOX = { all:[-24, 68, 392, 124], wv:[-8, 126, 170, 66], pers:[92, 124, 180, 68], giro:[60, 124, 180, 68] };
   var zoomNow = null, zoomName = "", zoomAnim = 0;
   function fitBox(b){
     var sl = $("stage-slot"), w = sl ? sl.clientWidth : 0, h = sl ? sl.clientHeight : 0;
@@ -2716,10 +2731,10 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     if(fast || reducedMotion){ press(false); c.style.opacity = "0"; applyYard(mergeY(yardNow || YDEF, { cat:"shirt" })); return; }
     yWillBe({ cat:"shirt" });
     c.style.transition = "none"; c.style.opacity = "1"; c.style.transform = "translate(400px,188px)";
-    AT(60, function(){ c.style.transition = "transform 2.6s linear"; c.style.transform = "translate(180px,188px)"; });
-    AT(2750, function(){ c.style.transition = "transform .5s cubic-bezier(.3,1.4,.6,1)"; c.style.transform = "translate(166px,148px)"; });
-    AT(3200, function(){ press(true); c.style.transition = "transform .25s ease-in"; c.style.transform = "translate(166px,151px)"; playFaderPing(6, 2, false); });
-    AT(4700, function(){ press(false); c.style.transition = "transform .5s ease-out"; c.style.transform = "translate(152px,124px)"; });
+    AT(60, function(){ c.style.transition = "transform 2.6s linear"; c.style.transform = "translate(196px,188px)"; });
+    AT(2750, function(){ c.style.transition = "transform .5s cubic-bezier(.3,1.4,.6,1)"; c.style.transform = "translate(182px,148px)"; });
+    AT(3200, function(){ press(true); c.style.transition = "transform .25s ease-in"; c.style.transform = "translate(182px,151px)"; playFaderPing(6, 2, false); });
+    AT(4700, function(){ press(false); c.style.transition = "transform .5s ease-out"; c.style.transform = "translate(168px,124px)"; });
     AT(5250, function(){ c.style.opacity = "0"; applyYard(mergeY(yardNow || YDEF, { cat:"shirt" })); });
   }
   /* v5.6: de palm groeit, er komen kokosnoten, één valt en breekt open: het kookstel */
@@ -2983,10 +2998,19 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     else { var fs = $("fin-say"); if(fs && fs.parentNode) fs.parentNode.insertBefore(tb, fs.nextSibling); }
     if(autoHideMs) tipTimer = setTimeout(function(){ setTip("", "", false); }, autoHideMs);
   }
-  /* v5.5: tik in het midden van een toets: langere uitleg */
+  /* v6.2: tik in het midden van een toets: uitleg, en in Nerd-stand ook direct handmatig een eigen getal invullen */
   function faderInfo(i){
     var x = VARS[i], v = g(x.id);
+    selectedVar = i;
     playFaderPing(i, oi(x.id), false);
+    if(FLAVOR === "nerd"){
+      var cb = $("custombar"); cb.hidden = false;
+      syncCustomBar();
+      renderRack(SCENES[curIdx], i);
+      setTip(x.lbl + ". Vul hieronder je eigen getal in of tik ▲ / ▼.", "info", false, 6500);
+      try{ $("custom-in").focus(); $("custom-in").select(); }catch(e){}
+      return;
+    }
     setTip(x.lbl + ". Nu: " + fmtLong(v, x) + ". Tik ▲ voor hoger, ▼ voor lager.", "info", false, 6500);
   }
 
@@ -3316,7 +3340,7 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
      (besluit John 08-12 17:55). Het mengpaneel staat alleen in de stap 'Zelf mixen'.
      ========================================================================= */
   var FIN = ["gevoel", "wv943", "wv944", "wv945", "wv947_946", "slot"];
-  var WV_NOTE = "Vraag voor de wasvrouwen (met hulp van wie de telefoon vasthoudt)";
+  var WV_NOTE = "Vraag voor de wasvrouwen";
   var Q = {
     951:{ multi:1, q:"Wat spreekt jou het meest aan aan Giro op jullie binnenplaats?", o:function(){ return ["Minder zwaar werk voor rug en handen", "Meer klanten en meer geld", "Trots op een eigen wasmachine", "Meer tijd voor andere dingen"]; } },
     943:{ wv:1, multi:1, excl4:1, q:"Stel dat je per teil evenveel overhoudt als met de hand: was je dan liever met Giro?", o:function(){ return ["Ja, dat spaart mijn rug en handen", "Ja, als er extra klanten komen", "Misschien: eerst een paar weken proberen", "Nee, met de hand is goed voor mij"]; } },
@@ -3330,10 +3354,10 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     946:"Hoeveel sterren geven jullie als wasvrouwen aan dit voorstel?"
   };
   var andersOpen = {};
-  /* v6.1: korte spreekzinnen; geen voorgelezen bedragenlijsten; wasvrouwen-intro één keer bij stap 2; nooit antwoorden voorlezen */
+  /* v6.2: korte spreekzinnen; geen voorgelezen bedragenlijsten; wasvrouwen-intro één keer bij stap 2; nooit antwoorden voorlezen */
   function finSay(k){
     if(k === "gevoel") return [S(Q[951].q)];
-    if(k === "wv943") return [S("Nu een paar korte vragen voor de wasvrouwen, met hulp van wie de telefoon vasthoudt."), S(Q[943].q)];
+    if(k === "wv943") return [S("Nu een paar korte vragen voor de wasvrouwen."), S(Q[943].q)];
     if(k === "wv944") return [S(Q[944].q)];
     if(k === "wv945") return [S(Q[945].q)];
     if(k === "wv947_946") return [S("Kijk naar de bedragen uit het mengpaneel op het scherm."), S("Vinden jullie dit eerlijk, en hoeveel sterren geven jullie?")];
@@ -3402,10 +3426,14 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     if(k === "slot"){
       var lines = shareLines();
       var st2 = !sentInfo ? "" : (sentInfo.server ? "Verstuurd naar John en Viviana. Dank jullie wel!" : "Bewaard op deze telefoon. Het gaat vanzelf naar ons zodra er internet is.");
-      return '<div class="fcard plain">' + kpiSlot()
-        + '<div style="margin:8px 0">' + starRow(942, true) + '</div>'
+      return '<div class="fcard plain">'
+        + '<div class="send-preview" aria-label="Informatie die wordt verzonden">'
+        + '<p class="send-preview-hdr">Dit is de informatie die wordt verzonden:</p>'
+        + kpiSlot()
+        + '<div style="margin:2px 0">' + starRow(942, true) + '</div>'
         + '<div class="share-txt">' + esc(lines.join("\n")) + '</div>'
-        + '<p class="data-note" style="margin:8px 0 6px;color:var(--ink);font-weight:600">' + esc(Q[952].q) + '</p>'
+        + '<p class="send-note">' + esc(Q[952].q) + '</p>'
+        + '</div>'
         + qBlock(952, true)
         + '<div class="footacts" style="margin-top:8px"><button type="button" class="btn primary" id="fin-send">Bewaar en verstuur ons voorstel</button></div>'
         + '<p class="data-note">Je antwoorden gaan zonder jouw naam automatisch naar John en Viviana.</p>'
@@ -3795,7 +3823,8 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     if(sc && sc.interactive === "setup"){
       w.hidden = false;
       if(setupIdx < 0) b.textContent = "Begin met schuif 1 van 12 ▶";
-      else if(setupIdx < VARS.length - 1) b.textContent = "Klopt voor onze binnenplaats: volgende schuif (" + (setupIdx + 1) + " van 12) ▶";
+      else if(setupIdx === 0) b.textContent = "Klopt voor onze binnenplaats: volgende schuif (1 van 12) ▶";
+      else if(setupIdx < VARS.length - 1) b.textContent = "Klopt voor onze binnenplaats: volgende schuif ▶";
       else b.textContent = "Klaar: bewaar onze binnenplaats en ga naar Chill ▶";
       return;
     }
@@ -4018,12 +4047,18 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
   function syncFlavor(){
     $("fl-easy").setAttribute("aria-pressed", String(FLAVOR === "easy")); $("fl-nerd").setAttribute("aria-pressed", String(FLAVOR === "nerd"));
     $("f-edit").hidden = FLAVOR !== "nerd";
+    var vm = $("v-main"); if(vm) vm.classList.toggle("nerd-on", FLAVOR === "nerd");
     if(FLAVOR !== "nerd") $("custombar").hidden = true;
   }
   function setFlavor(f){
     FLAVOR = f; syncFlavor(); syncNerdBtn(); saveState();
     var sc = SCENES[curIdx]; if($("v-main").hidden) return;
     renderOutputs(sc, false);
+    if(FLAVOR === "nerd" && !$("rack-wrap").hidden && curLit.length){
+      if(curLit.indexOf(selectedVar) < 0) selectedVar = curLit[0];
+      $("custombar").hidden = false; syncCustomBar();
+      setTip("Nerd: tik op het midden van een schuif om zelf een getal in te vullen.", "info", false, 5500);
+    }
     if(sc.finale) renderFin();
   }
   function prepareRestart(){
@@ -4185,10 +4220,10 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     var sc = SCENES[curIdx], R = calcActive(), dg = buildDiagnosis(R);
     if(!dg.warn) snapshotGoodIfHealthy();
     playFaderPing(selectedVar, 2, dg.warn); renderOutputs(sc, true); renderRack(sc, selectedVar);
-    sayTap(lines, selectedVar >= 9 ? "giro" : "both");
     if(dg.warn) setTip(dg.txt, "warn", true); else setTip("", "", false);
     if(sc.finale) renderFin();
   };
+  $("custom-in").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); $("custom-ok").click(); } });
   $("fin-prev").onclick = function(){ initAudio(); if(finStep > 0) goFin(finStep - 1); else playScene(FIN_IDX - 1); /* v5.5: ook terug naar het verhaal */ };
   $("fin-next").onclick = function(){ initAudio(); if(finStep < FIN.length - 1) goFin(finStep + 1); };
 
