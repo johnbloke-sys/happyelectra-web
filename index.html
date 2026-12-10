@@ -6369,8 +6369,8 @@ window.__johnJump=function(mode){
     }
     var bTry=document.getElementById("tryoutbtn");
     if(!bTry){
-      bTry=document.createElement("a"); bTry.id="tryoutbtn"; bTry.href="wat-als/index.html"; bTry.className="advbtn";
-      bTry.style.display="inline-flex"; bTry.style.alignItems="center"; bTry.style.justifyContent="center"; bTry.style.textDecoration="none"; bTry.style.margin="6px auto 10px";
+      bTry=document.createElement("a"); bTry.id="tryoutbtn"; bTry.href="wat-als/index.html"; bTry.className="r2btn";
+      bTry.style.display="flex"; bTry.style.alignItems="center"; bTry.style.justifyContent="center"; bTry.style.textDecoration="none"; bTry.style.margin="6px auto 12px"; bTry.style.maxWidth="340px"; bTry.style.width="100%"; bTry.style.background="#CDE7FF"; bTry.style.fontWeight="700";
       bTry.textContent="Try-out Show, yeah, our secret test gig";
     }
     // Lock fixed DOM order: #tourbtn -> #tour -> #story7btn -> #story7 -> #r2werk -> #tryoutbtn
@@ -8456,13 +8456,9 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
     try{ window.open(url,'_blank','noopener'); }catch(e){}
   }
   function place(){
-    var w=document.getElementById('watals');
-    var ir=document.getElementById('intro'); var ref=(ir&&ir.offsetParent&&ir.innerHTML)?ir:(document.getElementById('r2werk')||document.getElementById('story7'));
-    if(!ref||!ref.parentNode) return false;
-    if(!w){ w=document.createElement('div'); w.id='watals'; }
-    if(w.previousSibling!==ref) ref.parentNode.insertBefore(w,ref.nextSibling);
-    if(w.dataset.l!==lg()||!w.innerHTML) draw();
-    return true;
+    /* PAUZE (besluit John 10-12): oude 'Wat als we…? Kleding wassen met zon-elektriciteit' bord op pauze; vervangen door Try-out Show */
+    var w=document.getElementById('watals'); if(w) w.hidden=true;
+    return false;
   }
   document.addEventListener('click',function(e){ if(e.target&&e.target.closest&&e.target.closest('.seg.lang button, #cityseg button')) setTimeout(draw,60); },true);
   var tries=0; (function tick(){ place(); if(++tries<40) setTimeout(tick,500); else setInterval(place,2000); })();
