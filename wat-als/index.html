@@ -4023,12 +4023,20 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
       }
     }catch(e){}
   }
-  if($("c-exit")) $("c-exit").onclick = function(){
+  function exitToHome(){
     try{ if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function(){}); }catch(e){}
     try{ stopVoice(); }catch(e){}
     try{ if(actx && actx.state === "running") actx.suspend(); }catch(e){}
+    if(window.parent && window.parent !== window){
+      try{ window.parent.postMessage("close-tryout", "*"); return; }catch(e){}
+    }
     window.location.href = "../index.html";
-  };
+  }
+  if($("c-exit")) $("c-exit").onclick = exitToHome;
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href="../index.html"]') : null;
+    if(a && window.parent && window.parent !== window){ e.preventDefault(); exitToHome(); }
+  });
   function hideTitle(){ try{ window.scrollTo(0, 0); }catch(e){} } /* v5.4: de bovenbalk met titel en knoppen blijft altijd zichtbaar */
   $("btn-play").onclick = function(){ tryFullscreen(); initAudio(); pushFestHistory(); prepareRestart(); playScene(0); hideTitle(); };
   $("btn-keep").onclick = function(){ tryFullscreen(); initAudio(); pushFestHistory(); prepareRestart(); welcomeBack = true; playScene(finSeen ? FIN_IDX : V2_START); hideTitle(); };
