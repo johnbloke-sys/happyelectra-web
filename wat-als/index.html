@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="google" content="notranslate">
 <link rel="icon" href="/icon-192.png">
-<title>Wat als we…? DJ Electra en DJ Giro, Mengpaneel Festival v5.7 (Hi Happy Electra)</title>
+<title>Wat als we…? DJ Electra en DJ Giro, Mengpaneel Festival v5.8 (Hi Happy Electra)</title>
 <meta name="claude:search" content="Een muzikaal verhaal met een mengpaneel over een zonne-wasmachine op een binnenplaats. Je kijkt eerst een korte show met DJ Electra en DJ Giro, zin voor zin voorgelezen, en schuift later zelf aan prijs, huur en vergoedingen om te zien wat wasvrouwen, Mama en dochter en de groeipot overhouden. Dansende figuurtjes, schuiven, sterren en stappen naar een akkoord. Ook te zien als festival, rekenbord of mengpaneel.">
 <style>
 /* v5 (08-12-2026): geen tekst onder 14 px voor bezoekers; knoppen en pijltjes minstens 44 px; geen rood voor bezoekers (alleen in de reviewstand). */
@@ -628,7 +628,7 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
 .fader-slot .f-mid{top:15px}
 .h-mid{padding:4px 15px!important}
 .h-val{font-size:15px;letter-spacing:-.3px}
-/* ===== v5.7 (Toets Neon festival v5.6 + keuzes John 10-12) ===== */
+/* ===== v5.8 (verbeteringen John 10-12) ===== */
 .stage-box{position:relative!important;top:auto!important;z-index:2!important}
 .week-pill{left:7px!important;right:auto!important;top:6px}
 .subbox{height:auto!important;min-height:54px;overflow:visible}
@@ -637,37 +637,67 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
 .stage-box.nerd{height:auto!important;min-height:var(--stageBoxH,227px)}
 .stage-box.nerd > .out-strip{max-height:240px}
 .out-strip:not(.nerd){grid-template-columns:minmax(0,1.16fr) minmax(0,1.48fr) minmax(0,0.86fr)!important;gap:3px}
-.out-strip:not(.nerd) .onum.o3{padding:3px 2px}
+.out-strip:not(.nerd) .onum.o3{padding:3px 2px;display:flex;flex-direction:column;justify-content:flex-start;align-items:center}
 .out-strip:not(.nerd) .onum.o3 b{white-space:nowrap!important;overflow-wrap:normal!important;word-break:keep-all!important;font-size:15px;line-height:1.18}
-.out-strip:not(.nerd) .onum.o3 span{white-space:nowrap;font-size:14px;line-height:1.15}
-.out-strip:not(.nerd) .onum.o3 small{display:block;white-space:nowrap;font-size:14px;line-height:1.1;color:var(--muted);letter-spacing:-.45px}
-.fader-slot{min-height:114px}
+.out-strip:not(.nerd) .onum.o3.groei-box b{margin-top:auto;padding-bottom:3px}
+.out-strip:not(.nerd) .onum.o3 span{white-space:normal;text-align:center;font-size:14px;line-height:1.12}
+.out-strip:not(.nerd) .onum.o3 small{display:block;white-space:normal;font-size:14px;line-height:1.06;color:var(--muted);letter-spacing:-.45px;text-align:center}
+/* schuiven: uit = icoon vult hele schuif; aan = groot icoon gecentreerd, tekst lager en gecentreerd */
+.fader-slot{min-height:128px}
 .fader-slot .f-half.up{height:34%}
 .fader-slot .f-half.dn{height:34%}
 .fader-slot .f-info{top:34%;height:32%}
-.fader-slot .f-mid{top:15px;bottom:15px;justify-content:center;gap:1px}
-.fader-slot .f-ico{width:26px!important;height:22px!important;margin-bottom:1px}
-.fader-slot .f-val{font-size:14px;line-height:1.1;white-space:nowrap;overflow-wrap:normal;word-break:keep-all}
-.fader-slot .f-short{font-size:14px;line-height:1.08;letter-spacing:-.45px}
+.fader-slot .f-arrow{height:12px!important}
+.fader-slot .f-arrow svg{width:14px!important;height:10px!important}
+.fader-slot .f-half.up .f-arrow{top:2px}
+.fader-slot .f-half.dn .f-arrow{bottom:2px}
+.fader-slot .f-mid{top:15px!important;bottom:16px!important;left:0;right:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;gap:1px;padding:1px 0!important}
+.fader-slot.off .f-mid{top:6px!important;bottom:6px!important;justify-content:center}
+.fader-slot.off .f-ico{width:84%!important;height:84%!important;max-width:68px;max-height:92px;opacity:.22;margin:auto}
+.fader-slot:not(.off) .f-ico{width:42px!important;height:38px!important;opacity:.55;margin:1px auto 0}
+.fader-slot .f-txt{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:100%;margin-top:auto;text-align:center;gap:0}
+.fader-slot .f-val{font-size:14px;line-height:1.08;white-space:nowrap;overflow-wrap:normal;word-break:keep-all;text-align:center;width:100%}
+.fader-slot .f-short{font-size:14px;line-height:1.05;letter-spacing:-.5px;text-align:center;width:100%}
+/* Giro-overlay alleen boven de 9 bovenste schuiven, nooit over Water/Zeep/Minuten */
+.electra-rack{position:relative;display:flex;flex-direction:column;gap:6px}
+#giro-over{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;pointer-events:none;background:rgba(255,253,247,.72);border-radius:10px;padding:2px}
+#giro-over svg{width:100%;height:100%;max-height:100%}
 .h-half{width:32%!important}
 .h-info-btn{position:absolute;left:32%;width:36%;top:0;bottom:0;z-index:3;background:transparent;border:0;padding:0;cursor:help;touch-action:manipulation}
 .h-svg{opacity:.13!important}
+/* bezoek 1 sterren: groot over de hele breedte + grote primaire doorga-knop */
+#v1-card .stars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;width:100%}
+#v1-card .starbtn{width:100%;height:64px;border-radius:12px}
+#v1-card .starbtn svg{width:38px;height:38px}
+#v1-card .footacts{flex-direction:column;align-items:stretch;gap:8px;width:100%}
+#v1-go{width:100%;min-height:56px;font-size:19px;font-weight:800;border-radius:14px;box-shadow:0 4px 14px rgba(42,58,143,.22)}
+#v1-link{width:100%}
+/* duidelijke doorga-knop tijdens Jij bent de DJ en realiteit-instellen */
+.mix-next-wrap{display:flex;flex-direction:column;gap:6px;margin:2px 0}
+.mix-next-btn{width:100%;min-height:48px;font-size:16px;font-weight:800;border-radius:13px}
+/* tijdlijn met 4 delen */
+.tl-seg{height:auto!important;min-height:30px;display:flex;align-items:center;justify-content:center;padding:2px}
+.tl-seg.c3 .tl-fill{background:#9be2c4}
+.tl-seg .tl-lbl{font-size:14px;line-height:1.12;white-space:normal;padding:0 1px}
 .fin-step-cnt{font-size:14px;font-weight:700;color:var(--muted);margin:0 0 2px}
 .data-note{margin:4px 0 0;font-size:14px;color:var(--muted);text-align:center;line-height:1.3}
-.more-list a{display:block;color:var(--indigo);text-decoration:none;font-weight:700;min-height:44px;display:flex;align-items:center;padding:4px 6px}
+.more-list a{display:flex;align-items:center;color:var(--indigo);text-decoration:none;font-weight:700;min-height:44px;padding:4px 6px}
 .more-list a:hover,.more-list a:focus-visible{text-decoration:underline}
 .more-list li{padding:2px 6px;border:1px solid var(--line)}
-@media (max-width:384px){
+@media (max-width:420px){
   .wrap{padding:4px 4px 20px}
   .card{padding:6px}
   .stage-box{padding:4px}
   .out-strip:not(.nerd){grid-template-columns:minmax(0,1.16fr) minmax(0,1.48fr) minmax(0,0.86fr)!important;gap:2px}
   .out-strip:not(.nerd) .onum.o3{padding:2px 1px}
-  .out-strip:not(.nerd) .onum.o3 span{font-size:14px;font-weight:600;letter-spacing:-.6px}
+  .out-strip:not(.nerd) .onum.o3 span{font-size:14px;font-weight:600;letter-spacing:-.5px}
   .out-strip:not(.nerd) .onum.o3 b{font-size:14px;letter-spacing:-.5px}
-  .out-strip:not(.nerd) .onum.o3 small{font-size:14px;letter-spacing:-.75px}
-  .fader-slot .f-val{font-size:14px;font-weight:700;letter-spacing:-.75px}
-  .fader-slot .f-short{font-size:14px;font-weight:700;letter-spacing:-.75px}
+  .out-strip:not(.nerd) .onum.o3 small{font-size:14px;letter-spacing:-.65px}
+  .fader-slot:not(.off) .f-ico{width:38px!important;height:34px!important}
+  .fader-slot .f-val{font-size:14px;font-weight:700;letter-spacing:-.95px}
+  .fader-slot .f-short{font-size:14px;font-weight:600;letter-spacing:-1.1px}
+  .tl-seg.c0{flex:.92}.tl-seg.c1{flex:.78}.tl-seg.c2{flex:1.15}.tl-seg.c3{flex:1.15}
+  .tl-seg .tl-lbl{font-weight:700;letter-spacing:-.65px}
   .rack-row{gap:2px}
   .shell{gap:5px}
 }
@@ -764,17 +794,23 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     <!-- 3. Mengpaneel -->
     <div class="rack-wrap" id="rack-wrap" hidden aria-label="Mengpaneel met 12 toetsen">
       <p class="note-line" id="wacht-note" hidden style="color:#6c3e00;background:var(--amber-soft)"></p>
-      <div class="rack-row r5" id="rack-r1"></div>
-      <div class="rack-row r4" id="rack-r2"></div>
+      <div class="electra-rack" id="electra-rack">
+        <div class="rack-row r5" id="rack-r1"></div>
+        <div class="rack-row r4" id="rack-r2"></div>
+      </div>
       <div class="giro-tag" id="giro-tag" hidden></div>
       <div class="giro-rack" id="rack-giro" hidden></div>
+    </div>
+
+    <div class="mix-next-wrap" id="mix-next-wrap" hidden>
+      <button type="button" class="btn primary mix-next-btn" id="btn-mix-next"></button>
     </div>
 
     <!-- 4. Regelaars in de finale -->
     <div class="finalbar" id="finalbar" hidden>
       <button type="button" class="btn beat-on" id="f-beat" aria-pressed="true" aria-label="Wissel muziekstijl of zet de beat uit">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/></svg>
-        <span id="f-beat-lbl">Beat: Highlife</span>
+        <span id="f-beat-lbl">Beat: Marimba</span>
       </button>
       <button type="button" class="btn" id="f-cur" aria-label="Wissel munteenheid">GH₵</button>
       <button type="button" class="btn" id="f-per" aria-label="Wissel week of jaar">Per week</button>
@@ -814,7 +850,7 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
         </div>
         <div class="soundgrp">
           <button type="button" class="btn icon snd" id="c-mute" aria-label="Stem uit" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" id="mute-svg"></svg></button>
-          <button type="button" class="btn snd music-btn" id="c-music" aria-label="Muziek: tik voor een andere beat" aria-pressed="true"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.6" fill="currentColor"/><circle cx="17.5" cy="16" r="2.6" fill="currentColor"/></svg><span class="music-lbl" id="c-music-lbl">Highlife</span></button>
+          <button type="button" class="btn snd music-btn" id="c-music" aria-label="Muziek: tik voor een andere beat" aria-pressed="true"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.6" fill="currentColor"/><circle cx="17.5" cy="16" r="2.6" fill="currentColor"/></svg><span class="music-lbl" id="c-music-lbl">Marimba</span></button>
         </div>
       </div>
     </div>
@@ -823,9 +859,9 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     <div class="fin" id="final-bot" hidden>
       <div class="fin-nav">
         <button type="button" class="btn icon" id="fin-prev" aria-label="Vorige stap"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M16 5 7 12l9 7z" fill="currentColor"/></svg></button>
-        <span class="fin-cnt" id="fin-cnt">1 van 13</span>
+        <span class="fin-cnt" id="fin-cnt">1 van 12</span>
         <button type="button" class="btn icon snd" id="fin-mute" aria-label="Stem uit" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" id="fin-mute-svg"></svg></button>
-        <button type="button" class="btn snd music-btn" id="fin-music" aria-label="Muziek: tik voor een andere beat" aria-pressed="true"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.6" fill="currentColor"/><circle cx="17.5" cy="16" r="2.6" fill="currentColor"/></svg><span class="music-lbl" id="fin-music-lbl">Highlife</span></button>
+        <button type="button" class="btn snd music-btn" id="fin-music" aria-label="Muziek: tik voor een andere beat" aria-pressed="true"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.6" fill="currentColor"/><circle cx="17.5" cy="16" r="2.6" fill="currentColor"/></svg><span class="music-lbl" id="fin-music-lbl">Marimba</span></button>
         <button type="button" class="btn icon primary" id="fin-next" aria-label="Volgende stap"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5l9 7-9 7z" fill="currentColor"/></svg></button>
       </div>
       <div class="fin-say" id="fin-say" aria-live="polite"><p class="fin-step-cnt" id="fin-step-cnt"></p><p class="subprev" id="fin-prev-s"></p><p class="subtxt" id="fin-cur-s"></p></div>
@@ -971,6 +1007,8 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
   var ANS = {};          /* antwoorden voor Antwoorden bezoekers, per rij */
   var finStep = 0;
   var finSeen = false;   /* v5.1: bezoek 2 al eens bereikt */
+  var realityDone = false; /* v5.8: pas na alle 12 schuiven op realiteit instellen wordt de stand bewaard en gedeeld */
+  var setupIdx = -1;     /* v5.8: 0..11 tijdens schuif-voor-schuif realiteit instellen */
   var sentInfo = null;
   var lastGood = null;
 
@@ -1101,7 +1139,7 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
       var v = {}, c = {};
       VARS.forEach(function(x, i){ v[x.id] = idxState[i]; c[x.id] = customVal[i]; });
       localStorage.setItem(STATE_KEY, JSON.stringify({ versie:5, v:v, c:c, klantOpts:VARS[0].opts, userKlant:userKlantGhs,
-        cur:CURRENCIES[curCurIdx].id, per:PER, flavor:FLAVOR, style:styleIdx, steps:stepState, ans:ANS, fin:finStep, fseen:finSeen, sent:sentInfo, rv:rvAns }));
+        cur:CURRENCIES[curCurIdx].id, per:PER, flavor:FLAVOR, style:styleIdx, steps:stepState, ans:ANS, fin:finStep, fseen:finSeen, rdone:realityDone, sent:sentInfo, rv:rvAns }));
     }catch(e){}
   }
   function loadState(){
@@ -1122,11 +1160,12 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
       CURRENCIES.forEach(function(c, i){ if(c.id === s.cur) curCurIdx = i; });
       if(s.per === "w" || s.per === "j" || s.per === "d") PER = s.per;
       if(s.flavor === "easy" || s.flavor === "nerd") FLAVOR = s.flavor;
-      if(typeof s.style === "number" && s.style >= 0 && s.style <= 4) styleIdx = Math.floor(s.style);
+      if(typeof s.style === "number" && s.style >= 0 && s.style <= 5) styleIdx = Math.floor(s.style);
       if(Array.isArray(s.steps) && s.steps.length === 7) stepState = s.steps.map(function(x){ return (x === "green" || x === "orange") ? x : ""; });
       if(s.ans && typeof s.ans === "object") ANS = s.ans;
-      if(typeof s.fin === "number") finStep = clamp(Math.round(s.fin), 0, 12);
+      if(typeof s.fin === "number") finStep = clamp(Math.round(s.fin), 0, 11);
       if(s.fseen === true) finSeen = true;
+      if(s.rdone === true) realityDone = true;
       if(s.sent && typeof s.sent === "object") sentInfo = s.sent;
       if(s.rv && typeof s.rv === "object") rvAns = s.rv;
       return true;
@@ -1243,14 +1282,15 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
      MUZIEK (Web Audio, geen externe bestanden; overgenomen uit v4, Giro rustiger)
      ========================================================================= */
   var STYLES = [
+    { id:"marimba",   lbl:"Beat: Marimba",     kind:"geavanceerd", bpmBase:102, swing:0.16 },
     { id:"highlife",  lbl:"Beat: Highlife",    kind:"geavanceerd", bpmBase:104, swing:0.18 },
     { id:"afrobeats", lbl:"Beat: Afrobeats",   kind:"geavanceerd", bpmBase:108, swing:0.14 },
     { id:"amapiano",  lbl:"Beat: Amapiano",    kind:"geavanceerd", bpmBase:98,  swing:0.24 },
     { id:"giro",      lbl:"Beat: Giro Techno", kind:"primitief",   bpmBase:94,  swing:0.04 },
     { id:"off",       lbl:"Beat uit",          kind:"stil",        bpmBase:104, swing:0.16 }
   ];
-  function curStyle(){ return STYLES[styleIdx]; }
-  function isBeatAudioOn(){ return styleIdx !== 4; }
+  function curStyle(){ return STYLES[styleIdx] || STYLES[0]; }
+  function isBeatAudioOn(){ return styleIdx !== 5; }
   function isSwayStyle(){ return grooveMode === "giro" || curStyle().id === "giro"; }
 
   var actx = null, beatMaster = null, fxBus = null, satCurve = null, noiseBuf = null;
@@ -1342,7 +1382,8 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     if(!actx || !beatMaster) return;
     try{
       var t = actx.currentTime;
-      var tgt = (!isBeatAudioOn() || grooveMode === "silent") ? 0.0001 : (isDucked ? 0.18 : 0.74);
+      var inQ = typeof SCENES !== "undefined" && SCENES[curIdx] && SCENES[curIdx].finale;
+      var tgt = (!isBeatAudioOn() || grooveMode === "silent") ? 0.0001 : (inQ ? (isDucked ? 0.03 : 0.06) : (isDucked ? 0.18 : 0.74));
       beatMaster.gain.cancelScheduledValues(t);
       beatMaster.gain.setTargetAtTime(tgt, t, (ramp || 0.18) * 0.35);
     }catch(e){}
@@ -1420,6 +1461,16 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     o1.connect(g); o2.connect(g2); g2.connect(beatMaster); g.connect(beatMaster);
     if(sendFx && fxBus) g.connect(fxBus);
     o1.start(t); o2.start(t); o1.stop(t + 0.38); o2.stop(t + 0.055);
+  }
+  function trigMarimba(t, f0, v, sendFx){
+    var o1 = actx.createOscillator(), o2 = actx.createOscillator(), g = actx.createGain(), g2 = actx.createGain();
+    o1.type = "sine"; o2.type = "sine";
+    o1.frequency.setValueAtTime(f0, t); o2.frequency.setValueAtTime(f0 * 4, t);
+    g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(v, t + 0.003); g.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+    g2.gain.setValueAtTime(v * 0.22, t); g2.gain.exponentialRampToValueAtTime(0.001, t + 0.032);
+    o1.connect(g); o2.connect(g2); g2.connect(beatMaster); g.connect(beatMaster);
+    if(sendFx && fxBus) g.connect(fxBus);
+    o1.start(t); o2.start(t); o1.stop(t + 0.34); o2.stop(t + 0.04);
   }
   function trigPad(t, freqs, v, dur){
     freqs.forEach(function(f){
@@ -1517,12 +1568,13 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
       if(varIdx === IX.water){ trigVat(t, 0.42, true); return; }
       if(varIdx === IX.zeep){ trigTeil(t, 0.34, optIdx >= 3); return; }
       if(varIdx === IX.min){ trigBorstel(t, 0.28, true, true); trigBorstel(t + 0.08, 0.22, false, false); return; }
+      var sid = curStyle().id;
       var pm = Math.pow(2, (optIdx - 2) * 2 / 12);
-      if(varIdx === 0) trigBass(t, 116 * pm, 0.24, optIdx, styleIdx === 0);
+      if(varIdx === 0) trigBass(t, 116 * pm, 0.24, optIdx, sid === "highlife" || sid === "marimba");
       else if(varIdx === 1){ trigRim(t, 0.21); if(optIdx >= 2) trigRim(t + 0.075, 0.18); if(optIdx >= 4) trigClap(t + 0.15, 0.2, 3); }
-      else if(varIdx === 2){ trigKick(t, 0.26, styleIdx === 2); trigLog(t + 0.065, 145 + optIdx * 22, 0.23, styleIdx === 2); }
+      else if(varIdx === 2){ trigKick(t, 0.26, sid === "amapiano"); trigLog(t + 0.065, 145 + optIdx * 22, 0.23, sid === "amapiano"); }
       else if(varIdx === 3) trigClap(t, 0.26, optIdx + 1);
-      else if(varIdx <= 5) trigLog(t, 130 + optIdx * 24, 0.25, styleIdx === 2);
+      else if(varIdx <= 5) trigLog(t, 130 + optIdx * 24, 0.25, sid === "amapiano");
       else {
         var n = PENTA[clamp(optIdx, 0, PENTA.length - 1)];
         trigPluck(t, n, 0.21, true); trigPluck(t + 0.038, n * 1.25, 0.13, true);
@@ -1599,7 +1651,29 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
       var bNote = (isRain ? BASS_MIN[chordIx] : BASS_MAJ[chordIx]) * keyMul;
       var riff = isRain ? RIFF_MIN : RIFF_MAJ;
 
-      if(sty === "highlife"){
+      if(sty === "marimba"){
+        if(activeLayers >= 1){
+          if(st===0||st===4||st===8||st===12) trigKick(t, st%8===0?0.26:0.18, true);
+          if(!payDrop && (st===0||st===3||st===6||st===8||st===10||st===14)){
+            var mb = (st===6||st===14)?1.5:(st===3||st===10?1.25:1.0);
+            trigMarimba(t, bNote * 2 * mb, 0.25, true);
+          }
+        }
+        if(activeLayers >= 2){
+          if(st%2===0) trigShaker(t, st%4===2, isRain);
+          if(st===0||st===6||st===10) trigRim(t, 0.12);
+          if((st===4||st===12) && (!payDrop||st===4)) trigClap(t, 0.12 + iV*0.018, iV+1);
+          if(st===6||st===14) trigLog(t, bNote*1.25, 0.18, false);
+        }
+        if(activeLayers >= 3){
+          if(!payDrop && (st===0||st===2||st===4||st===6||st===8||st===10||st===12||st===14)){
+            var mi = (Math.floor(st32/2) + iH) % riff.length;
+            var mf = riff[mi] * keyMul;
+            trigMarimba(t, mf, 0.21, true);
+            if(st===0||st===6||st===12) trigMarimba(t + 0.012, mf * (isRain ? 1.189 : 1.259), 0.13, true);
+          }
+        }
+      } else if(sty === "highlife"){
         if(activeLayers >= 1){
           if(st===0||st===4||st===8||st===12) trigKick(t, st%8===0?0.32:0.21, false);
           if(!payDrop && (st===0||st===3||st===6||st===8||st===11||(iT>=3&&st===14))){
@@ -1767,8 +1841,10 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
       + '<rect x="'+(x-15)+'" y="'+(y+8)+'" width="30" height="20" rx="5.5" fill="#e1efff" stroke="'+col+'" stroke-width="2.2"/>'
       + '<path d="M'+(x-8)+' '+(y+8)+' v20 M'+(x+8)+' '+(y+8)+' v20" stroke="'+col+'" stroke-width="1.1" opacity=".55"/>'
       + '</g>'
-      + '<g class="giro-drum'+(silentDrum?' paused-drum':'')+'" stroke="'+col+'" stroke-width="2"><circle cx="'+x+'" cy="'+(y+18)+'" r="6" stroke-dasharray="7 5"/></g>'
-      + (withFace ? '<circle cx="'+(x-4)+'" cy="'+(y+34)+'" r="1.2" fill="#1d2433" stroke="none"/><circle cx="'+(x+4)+'" cy="'+(y+34)+'" r="1.2" fill="#1d2433" stroke="none"/><path d="M'+(x-3)+' '+(y+37)+' q3 2.2 6 0" stroke="#1d2433" stroke-width="1.3"/>' : '')
+      + '<g class="giro-drum'+(silentDrum?' paused-drum':'')+'" stroke="'+col+'" stroke-width="1.8">'
+      + '<circle cx="'+x+'" cy="'+(y+18)+'" r="7.5" fill="#f4f9ff" stroke-dasharray="7 4"/>'
+      + (withFace ? '<circle cx="'+(x-2.8)+'" cy="'+(y+16.5)+'" r="1.1" fill="#1d2433" stroke="none"/><circle cx="'+(x+2.8)+'" cy="'+(y+16.5)+'" r="1.1" fill="#1d2433" stroke="none"/><path d="M'+(x-2.8)+' '+(y+20)+' q2.8 2.2 5.6 0" stroke="#1d2433" stroke-width="1.3"/>' : '')
+      + '</g>'
       + '</g>';
     if(s === 1) return g;
     return '<g transform="translate('+x+' '+(y+40)+') scale('+s+') translate('+(-x)+' '+(-(y+40))+')">'+g+'</g>';
@@ -1897,13 +1973,13 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
       + '<g id="gr-brush" class="g-ripple" stroke="#e0a019"><path d="M189 90 l-4-4 M187 96 h-5 M189 102 l-4 4"/></g>'
       + '</g>';
 
-    return '<svg class="stage-svg" viewBox="0 0 364 134" aria-hidden="true">'
+    return '<svg class="stage-svg" viewBox="10 12 344 118" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'
       + lineSvg
       + '<path d="M10 126 H354" stroke="#9fb7bc" stroke-width="2" stroke-linecap="round"/>'
       + '<ellipse cx="192" cy="126" rx="88" ry="4.5" fill="rgba(15,122,138,.16)"/>'
       + crowdSvg
-      + '<g id="d-giro" class="dancer sway-mode">' + giroWasher(168, 82, "#1868b2", 1.06, true, true) + '</g>'
-      + stoolAndBasin(242, 126, 1.04)
+      + '<g id="d-giro" class="dancer sway-mode">' + giroWasher(168, 82, "#1868b2", 1.14, true, true) + '</g>'
+      + stoolAndBasin(242, 126, 1.08)
       + pVat + pBrush + pTeil + ripples
       + '</svg>';
   }
@@ -2187,7 +2263,24 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     animatePerson(document.getElementById("d-kruk"), 4, giroDance, false, 1, 6);
     animatePerson(document.getElementById("d-hendel"), 3, giroDance, false, 0, 7);
     var dt = document.getElementById("d-teil");
-    if(dt){ if(giroDance){ var big = bi % 2 === 0; dt.style.transform = big ? "translate(" + (bi % 4 === 0 ? 20 : 6) + "px," + (bi % 4 === 0 ? -16 : -11) + "px) rotate(" + (bi % 4 === 0 ? 14 : -12) + "deg)" : "translateY(-3px)"; setTimeout(function(){ if(dt && !isSwayStyle()) dt.style.transform = (bi % 4 === 0) ? "translate(20px,-3.6px)" : "translate(0,0)"; }, 170); } else dt.style.transform = "translate(0,0)"; }
+    if(dt){
+      if(giroDance){
+        var phT = bi % 4;
+        if(phT === 0){
+          dt.style.transform = "translate(20px,-24px) rotate(10deg)";
+          setTimeout(function(){ if(dt && !isSwayStyle()) dt.style.transform = "translate(20px,-14px)"; }, 165);
+        } else if(phT === 1){
+          dt.style.transform = "translate(20px,-19px) rotate(-4deg)";
+          setTimeout(function(){ if(dt && !isSwayStyle()) dt.style.transform = "translate(20px,-14px)"; }, 155);
+        } else if(phT === 2){
+          dt.style.transform = "translate(9px,-20px) rotate(-10deg)";
+          setTimeout(function(){ if(dt && !isSwayStyle()) dt.style.transform = "translate(0,0)"; }, 165);
+        } else {
+          dt.style.transform = "translate(0,-6px)";
+          setTimeout(function(){ if(dt && !isSwayStyle()) dt.style.transform = "translate(0,0)"; }, 155);
+        }
+      } else dt.style.transform = "translate(0,0)";
+    }
     var ys = document.getElementById("y-stars");
     if(ys){ var jvOn = actFor("jv", 3) && !sway && famPx >= 6 && (bi % 2 === 0); ys.classList.remove("on"); if(jvOn){ void ys.getBoundingClientRect(); ys.classList.add("on"); } }
     var gr = document.getElementById("d-groei");
@@ -2629,9 +2722,24 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
   function S(t, c){ return { t:t, c:c || null }; }
   /* v5.5 (John 09-12 13:21): niet alles wat de stem zegt wordt opgeschreven. W = deze zin (of een korte versie) komt in beeld,
      omdat hij belangrijk of moeilijk is. Met de stem uit komt elke zin in beeld. */
-  function W(t, c, short){ var o = S(t, c); o.w = short || true; return o; }
+  function W(t, c, short, lang){ var o = S(t, c); o.w = short || true; if(lang) o.lang = lang; return o; }
   var L02 = [0,1,2], L03 = [0,1,2,3], L04 = [0,1,2,3,4], L05 = [0,1,2,3,4,5], L06 = [0,1,2,3,4,5,6], L07 = [0,1,2,3,4,5,6,7];
   var L09 = [0,1,2,3,4,5,6,7,8], L011 = [0,1,2,3,4,5,6,7,8,9,10,11];
+  /* v5.8: schuif-voor-schuif uitleg voor het instellen van de echte situatie op de binnenplaats */
+  var SETUP_TXT = [
+    "Schuif 1 van 12 — Prijs: wat betaalt een klant op jullie binnenplaats echt per teil was, inclusief water en zeep? Zet de schuif op het echte bedrag in jullie wijk.",
+    "Schuif 2 van 12 — Betalen: hoeveel van de tien klanten betalen in een gewone week echt op tijd? Stel dit eerlijk in zoals het in jullie buurt gaat.",
+    "Schuif 3 van 12 — Giro-dag: hoeveel teilen kan één wasvrouw op een zonnige dag echt wassen als de klanten komen?",
+    "Schuif 4 van 12 — Vrouwen: hoeveel wasvrouwen gaan er samen met deze ene Giro op jullie binnenplaats werken?",
+    "Schuif 5 van 12 — Dagen: op hoeveel dagen per week draait Giro op jullie binnenplaats? De zevende dag is voor de huisvrouwen van de binnenplaats.",
+    "Schuif 6 van 12 — Handwas: hoeveel teilen wast een wasvrouw nu op één dag met de hand? Kies nul als zij nu nog niet voor klanten wast.",
+    "Schuif 7 van 12 — Huur: welke machinehuur per teil voelt eerlijk voor zowel de wasvrouw als Mama en dochter?",
+    "Schuif 8 van 12 — Regenhuur: welke lagere machinehuur per teil past in een regenweek waarin Giro hooguit vier dagen draait?",
+    "Schuif 9 van 12 — Vast per week: welke vaste vergoeding per week past voor Mama en dochter samen voor de zorg voor Giro en het geld?",
+    "Schuif 10 van 12 — Water: hoeveel kost het water per teil nu met de hand op jullie binnenplaats? Kies niets bij een eigen put of regenwater.",
+    "Schuif 11 van 12 — Zeep: hoeveel kost de zeep per teil op jullie binnenplaats? Kies klant als de klant zelf zeep meebrengt.",
+    "Schuif 12 van 12 — Minuten: hoeveel minuten rekenen jullie gemiddeld per wasbeurt in Giro, inclusief vullen en legen?"
+  ];
   var SCENES = [
     /* ---------- BEZOEK 1: DE SHOW (één binnenplaats die stap voor stap groeit; de camera zoomt in op wat nieuw is) ---------- */
     { id:"welkom", v:1, speaker:"electra", mode:"silent", layers:0, stage:"dj", rack:0,
@@ -2655,7 +2763,7 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
            W("Schijnt de zon, dan draait Giro.", { y:{ spin:1, zoom:"all" } }, "Zon = Giro draait.")] },
     { id:"mama", v:1, speaker:"electra", mode:"groove", layers:1, stage:"yard", rack:0,
       say:[W("Mama en dochter zorgen voor Giro en voor het geld.", { y:{ fam:1 } }),
-           W("Op de telefoon van dochter: John en zijn dochter Viviana.", { y:{ jv:"faint" } }, "Op de telefoon: John en Viviana."), S("Zij bouwden op afstand mee aan de pers en aan Giro.")] },
+           W("Op het telefoonscherm van de dochter zie je John en zijn dochter Viviana.", { y:{ jv:"faint" } }, "Op het scherm: John en zijn dochter Viviana."), S("Zij bouwden op afstand mee aan de pers en aan Giro.")] },
     { id:"kl_prijs", v:1, speaker:"electra", mode:"groove", layers:1, stage:"yard", rack:"electra",
       say:[W("Op ons mengpaneel zie je een voorzichtige schatting van wat iedereen verdient.", { out:[0] }, "Een voorzichtige schatting (eerst 4 weken meten)."), W("De eerste schuif: wat een klant per teil betaalt.", { lit:[0] }, "Schuif 1: wat een klant per teil betaalt."),
            S("Kijk wat er gebeurt als ik hem omhoog en omlaag schuif.", { demo:"klant" }),
@@ -2686,7 +2794,7 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
 
     /* DJ GIRO: Techno with the Washing Machine. Elke scène: 2 maten alleen het instrument, dan de toets, dan de zinnen, dan 2 maten groove */
     { id:"giro_stilte", v:1, speaker:"giro", giroSolo:1, mode:"silent", layers:0, stage:"giro", rack:0, c0:{ k:"split", sway:0 },
-      say:[S("Sst…"), S("Iedereen op de binnenplaats gaat even opzij."), W("Mijn naam is Giro, en ik ben ook DJ."), W("Techno with the Washing Machine!")] },
+      say:[S("Sst…"), S("Iedereen op de binnenplaats gaat even opzij."), W("Mijn naam is Giro, en ik ben ook DJ."), W("Techno with the Washing Machine!", null, null, "en-US")] },
     { id:"giro_vat", v:1, speaker:"giro", giroSolo:1, mode:"giro", layers:1, stage:"giro", rack:"giro", lit:[], out:[0],
       pre:{ k:"vat", sway:0 }, key:{ k:"vat", lit:[9], sway:1, ping:9 },
       say:[S("Spoor één: mijn plastic vat!"), W("Toets één is water.", null, "Toets 1: water")] },
@@ -2696,26 +2804,31 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     { id:"giro_frame", v:1, speaker:"giro", giroSolo:1, mode:"giro", layers:3, stage:"giro", rack:"giro", lit:[9,10], out:[0,1,2,3],
       pre:{ k:"frame", sway:5 }, key:{ k:"frame", lit:[9,10,11], sway:6, ping:11 },
       say:[S("Spoor drie: de borstel op mijn ijzeren frame!"), W("Toets drie: minuten per wasbeurt.", null, "Toets 3: minuten per wasbeurt")] },
-    { id:"giro_terug", v:1, speaker:"giro", giroSolo:1, mode:"giro", layers:4, stage:"giro", rack:"all", lit:L011, out:[0,1,2,3],
+    /* v5.8: vóór 'Kom maar terug' verdwijnt de Giro-voorstelling zodat alle 9 schuiven onbedekt verschijnen */
+    { id:"giro_terug", v:1, speaker:"giro", giroSolo:1, mode:"giro", layers:4, stage:"yard", rack:"all", lit:L011, out:[0,1,2,3],
       pre:{ k:"frame", sway:6, wave:[] }, key:{ k:"full", sway:6, waveStep:500 },
       say:[S("Kom maar terug op de binnenplaats!"), W("Twaalf toetsen samen, en iedereen danst!", null, "12 toetsen samen: iedereen danst!")] },
-    { id:"show_einde", v:1, speaker:"both", endCard:1, full:1, mode:"groove", layers:3, stage:"yard", rack:0, out:[0,1,2,3],
+    /* v5.8: alle 12 schuiven blijven zichtbaar tijdens het slot en de sterren */
+    { id:"show_einde", v:1, speaker:"both", endCard:1, full:1, mode:"groove", layers:3, stage:"yard", rack:"all", lit:L011, out:[0,1,2,3],
       say:[S("Ons festival swingt, met DJ Electra en DJ Giro!"), W("Hoe vonden jullie de show? Geef jullie sterren.", { card:1 })] },
 
-    /* ---------- BEZOEK 2: ZELF MIXEN ---------- */
+    /* ---------- DEEL 3: JIJ BENT DE DJ ---------- */
     { id:"mix_start", v:2, speaker:"electra", interactive:"price", mode:"groove", layers:1, stage:"yard", rack:"electra", lit:[0], out:[0],
-      say:[S("Welkom terug, DJ's! Nu mixen jullie zelf."), S("Eerst het allerbelangrijkste getal."),
+      say:[S("Welkom terug, DJ's! Nu ben jij de DJ."), S("Eerst het allerbelangrijkste getal."),
            W("Wat betaalt een klant in jullie wijk per teil, inclusief water en zeep?", { price:1 })] },
-    { id:"tune_kl", v:2, speaker:"electra", interactive:"tune1", mode:"groove", layers:1, stage:"yard", rack:"electra", lit:L02, tap:L02, out:[0],
+    { id:"tune_kl", v:2, speaker:"electra", interactive:"tune1", nextLbl:"Ga verder met het 2e spoor ▶", mode:"groove", layers:1, stage:"yard", rack:"electra", lit:L02, tap:L02, out:[0],
       say:[W("Tik op het bovenste driehoekje om te verhogen, op het onderste om te verlagen. In het midden: uitleg.", null, "▲ hoger · ▼ lager · midden: uitleg"), W("Springt iedereen op het podium? Dan gaat het goed.", null, "Iedereen springt = goed."),
            W("Zakt iemand door de knieën? Dan wringt er iets.", null, "Iemand zakt door de knieën = daar wringt iets."), S("Probeer de prijs en de twee klant-schuiven maar eens.")] },
-    { id:"tune_wv", v:2, speaker:"electra", interactive:"tune2", mode:"groove", layers:2, stage:"yard", rack:"electra", lit:L05, tap:L05, out:[0],
+    { id:"tune_wv", v:2, speaker:"electra", interactive:"tune2", nextLbl:"Ga verder met alle sporen ▶", mode:"groove", layers:2, stage:"yard", rack:"electra", lit:L05, tap:L05, out:[0],
       say:[S("Het tweede spoor klapt erbij!"), W("Mix nu ook de wasvrouwen, de dagen en de handwas, tot iedereen vrolijk springt.")] },
-    { id:"tune_all", v:2, speaker:"electra", interactive:"tune3", mode:"groove", layers:3, stage:"yard", rack:"all", lit:L011, tap:L011, out:[0,1,2,3],
+    { id:"tune_all", v:2, speaker:"electra", interactive:"tune3", nextLbl:"Ga verder naar de zon-test ▶", mode:"groove", layers:3, stage:"yard", rack:"all", lit:L011, tap:L011, out:[0,1,2,3],
       say:[S("Alle sporen swingen, ook die van Giro!"), W("Mix alles tot iedereen danst.")] },
-    { id:"sun_test", v:2, speaker:"electra", interactive:"sun", mode:"groove", layers:3, stage:"yard", rack:"all", lit:L011, tap:L011, out:[0,1,2,3], showSun:1,
+    { id:"sun_test", v:2, speaker:"electra", interactive:"sun", nextLbl:"Stel nu jullie echte binnenplaats in ▶", mode:"groove", layers:3, stage:"yard", rack:"all", lit:L011, tap:L011, out:[0,1,2,3], showSun:1,
       say:[W("Tik nu eens op de zon rechtsboven!"), S("Kijk en luister wat er gebeurt in een regenweek en een topweek."), S("Jullie eigen keuzes blijven gewoon bewaard.")] },
-    { id:"finale", v:2, speaker:"both", finale:1, mode:"groove", layers:3, stage:"yard", rack:"all", lit:L011, tap:L011, out:[0,1,2,3], showSun:1, say:[] }
+    { id:"realiteit", v:2, speaker:"both", interactive:"setup", mode:"groove", layers:3, stage:"yard", rack:"all", lit:L011, tap:L011, out:[0,1,2,3], showSun:1,
+      say:[W("Nu zetten we alle twaalf schuiven eerst helemaal omlaag."), W("Stel ze één voor één in op de echte werkelijkheid van jullie binnenplaats als we samen een wasmachine plaatsen."), W("Pas als alle twaalf schuiven kloppen, bewaren en delen we jullie stand.")] },
+    /* ---------- DEEL 4: VRAGENLIJST ---------- */
+    { id:"finale", v:2, speaker:"both", finale:1, mode:"groove", layers:3, stage:"yard", rack:0, lit:L011, tap:L011, out:[0,1,2,3], showSun:1, say:[] }
   ];
   /* v5.3: toestand van de binnenplaats aan het begin van elke scène (alles wat al verscheen blijft) */
   var YSTART = [];
@@ -2845,7 +2958,7 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     if(sc.stage === "giro"){
       /* v5.6: tijdens de uitleg van DJ Giro: de binnenplaats blijft klein bovenaan; groot op de toetsen spelen de mensen op de wasmachine, de teil en de borstel */
       ensureYard(sc, R, force);
-      if(!gov){ gov = document.createElement("div"); gov.id = "giro-over"; gov.setAttribute("aria-hidden", "true"); $("rack-wrap").appendChild(gov); }
+      if(!gov){ gov = document.createElement("div"); gov.id = "giro-over"; gov.setAttribute("aria-hidden", "true"); ($("electra-rack") || $("rack-wrap")).appendChild(gov); }
       if(!gov.firstChild || force || gov.getAttribute("data-on") !== "1"){ gov.innerHTML = buildGiroStageHTML(R); gov.setAttribute("data-on", "1"); }
       gov.hidden = false;
       updateGiroStage(curCue, giroSwayCount);
@@ -2920,11 +3033,11 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
         : "Naar Hi Happy Electra: werk op afstand " + money(R.afst) + " en groeipot " + money(R.gp) + ". In de groeipot: " + money(R.inleg) + " inleg terug en " + money(overAmt) + " wat over is.")
         + (yr ? " Een jaar is 20 regenweken, 20 gewone weken, 8 topweken en 4 stille weken (aanname)." : "");
       var pair = show.indexOf(2) >= 0;
-      var wvSub = R.hand === 0 ? "nieuw inkomen" : (R.ex >= 0 ? "boven handwas" : "onder handwas");
+      var wvSub = R.hand === 0 ? "nieuw inkomen" : (R.ex >= 0 ? "extra boven handwas" : "onder handwas");
       if(FLAVOR !== "nerd") strip.innerHTML =
         '<div class="onum o3' + (show.indexOf(0) < 0 ? ' off' : (vDip ? ' dip' : '')) + hit(0) + '"><span>Wasvrouw</span><b>' + c1 + '</b><small>' + wvSub + '</small></div>'
         + '<div class="onum o3 mid' + (show.indexOf(1) < 0 ? ' off' : '') + (hit(1) || hit(2)) + '"><span>Mama en dochter</span>' + (pair ? '<span>+ John en Viviana</span>' : '') + '<b>' + vNow[1] + (pair ? ' + ' + vNow[2].replace(/^[^0-9-]*/, "") : '') + '</b></div>'
-        + '<div class="onum o3' + (show.indexOf(3) < 0 ? ' off' : (gpDip ? ' dip' : '')) + hit(3) + '"><span>Groeipot</span><b>' + vNow[3] + '</b></div>';
+        + '<div class="onum o3 groei-box' + (show.indexOf(3) < 0 ? ' off' : (gpDip ? ' dip' : '')) + hit(3) + '"><span>Groeipot</span><b>' + vNow[3] + '</b></div>';
       else strip.innerHTML =
         '<div class="onum' + (show.indexOf(0) < 0 ? ' off' : (vDip ? ' dip' : '')) + hit(0) + '"><span>Wasvrouw</span><b>' + c1 + '</b><small>' + s1 + '</small><div class="od">' + d1 + '</div></div>'
         + '<div class="onum' + (show.indexOf(1) < 0 ? ' off' : '') + hit(1) + '"><span>Mama en dochter</span><b>' + vNow[1] + '</b><small>samen</small><div class="od">' + d2 + '</div></div>'
@@ -3021,7 +3134,7 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
       + '<span class="f-bg" aria-hidden="true"><span class="f-bgfill" style="height:' + (isLit ? pct : 0) + '%"></span></span>'
       + '<button type="button" class="f-info" data-fi="' + i + '"' + (isLit ? '' : ' disabled tabindex="-1"') + ' aria-label="' + esc(x.lbl) + ': uitleg"></button>'
       + '<div class="f-mid" aria-hidden="true"><span class="f-ico">' + faderIcon(x.ico) + '</span>'
-      + '<span class="f-val">' + (isLit ? (function(s){ return s.length > 7 ? s.replace(/ /g, " ") : s; })(fmtShort(v, x)) : "") + '</span><span class="f-short">' + (isLit ? shortLbl(x, v) : "") + '</span></div>'
+      + (isLit ? '<div class="f-txt"><span class="f-val">' + fmtShort(v, x) + '</span><span class="f-short">' + shortLbl(x, v) + '</span></div>' : '') + '</div>'
       + '<button type="button" class="f-half dn" data-fi="' + i + '" data-dir="-1"' + ((canTap && !atMin) ? '' : ' disabled tabindex="-1"') + ' aria-label="' + esc(x.lbl) + ': lager. Nu: ' + esc(long) + '"><span class="f-arrow">' + dnSvg + '</span></button>'
       + '</div>';
   }
@@ -3088,7 +3201,8 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     selectedVar = i;
     var res = stepFader(i, dir);
     if(!res){ if(wasOverlay){ renderOutputs(sc, true); renderRack(sc, i); } return; }
-    updateGiroFilters(); saveState();
+    updateGiroFilters();
+    if(sc.interactive !== "setup") saveState();
     var Rnow = calcActive(), diag = buildDiagnosis(Rnow);
     if(!diag.warn) snapshotGoodIfHealthy();
     if(!diag.warn && dir > 0 && idxState[i] >= VARS[i].opts.length - 2) cheerBoostUntil = Date.now() + 2000;
@@ -3115,7 +3229,7 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
      FINALE (bezoek 2): één ding tegelijk. Elke stap begint met een korte gesproken zin
      (besluit John 08-12 17:55). Het mengpaneel staat alleen in de stap 'Zelf mixen'.
      ========================================================================= */
-  var FIN = ["mix", "gevoel", "wv943", "wv944", "wv945", "wv947", "wv946", "eerlijk", "akkoord", "voorstel", "delen", "webavond", "lezen"];
+  var FIN = ["gevoel", "wv943", "wv944", "wv945", "wv947", "wv946", "eerlijk", "akkoord", "voorstel", "delen", "webavond", "lezen"];
   var STEPS = [
     { t:"Voorbereiden", x:"De dochter laat dit aan de Mama zien. Samen tikken ze aan wat eerlijk voelt, zonder druk." },
     { t:"Samen zitten", x:"Op de binnenplaats met de wasvrouwen, ook over een zware week. Mama en dochter spreken af hoe zij hun deel verdelen." },
@@ -3135,7 +3249,6 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
   var andersOpen = {};
   function akkoordCur(){ for(var i = 0; i < 7; i++){ if(!stepState[i]) return i; } return 7; }
   function finSay(k){
-    if(k === "mix") return [S("Nu zijn jullie de DJ."), W("Tik op het bovenste driehoekje om te verhogen, op het onderste om te verlagen. In het midden: uitleg.", null, "▲ hoger · ▼ lager · midden: uitleg")];
     if(k === "gevoel") return [S("Niet alleen geld telt."), S(Q[951].q)];
     if(k === "wv943") return [S("Geef de telefoon nu aan de wasvrouw. Dit deel is voor haar."), S(Q[943].q)];
     if(k === "wv944") return [S(Q[944].q)];
@@ -3150,7 +3263,7 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     if(k === "voorstel") return [S(STARS[942])];
     if(k === "delen") return [S("Deel jullie voorstel."), S("Eerst samen praten, daarna misschien een proef van vier weken."), S("Er is niets toegezegd.")];
     if(k === "webavond") return [S("Elke dinsdagavond is er een web-avond met John en Viviana."), S("Stel vragen of maak rustig kennis. Iedereen is welkom, het is vrijblijvend."), S("Komt het niet uit? Stuur gerust een spraakbericht.")];
-    if(k === "lezen") return [S("Wil je meer weten? Kijk op happyelectra.africa."), S("Lees na een nachtje slapen samen de Spelregels.")];
+    if(k === "lezen") return [S("Wil je meer weten? Kijk op happyelectra.africa."), S("Lees samen de Spelregels.")];
     return [];
   }
   function akkoordSay(i){
@@ -3215,7 +3328,6 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     return "Dinsdag in " + city[0] + ": " + hm(s) + " tot " + hm(s + 3) + " uur";
   }
   function buildFinCard(k){
-    if(k === "mix") return '<div class="fcard plain"><div class="footacts"><button type="button" class="btn soft" id="b-defaults">Beginstand</button></div>' + (FLAVOR === "nerd" ? rekensom() : '') + '</div>';
     if(k === "gevoel") return '<div class="fcard plain">' + qBlock(951) + '</div>';
     if(k === "wv943" || k === "wv944" || k === "wv945") return '<div class="fcard plain">' + qBlock(+k.slice(2)) + '</div>';
     if(k === "wv947"){
@@ -3249,6 +3361,10 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     }
     if(k === "voorstel") return '<div class="fcard plain">' + starRow(942, true) + '</div>';
     if(k === "delen"){
+      if(!realityDone){
+        return '<div class="fcard oranje"><p>Stel eerst alle twaalf schuiven in op de echte werkelijkheid van jullie binnenplaats. Daarna kun je jullie stand bewaren en delen.</p>'
+          + '<div class="footacts"><button type="button" class="btn primary" id="fin-go-setup">Stel de 12 schuiven nu in ▶</button></div></div>';
+      }
       var lines = shareLines();
       var st2 = !sentInfo ? "" : (sentInfo.server ? "Verstuurd naar John en Viviana. Jullie code is " + sentInfo.code + "." : (onSite() ? "Bewaard op deze telefoon. Het gaat vanzelf naar ons zodra er internet is. Jullie code is " + sentInfo.code + "." : "Bewaard op deze telefoon. Op happyelectra.africa gaat het vanzelf naar ons. Stuur het ook met WhatsApp, dan komt het zeker aan. Jullie code is " + sentInfo.code + "."));
       return '<div class="fcard plain"><div class="share-txt">' + esc(lines.join("\n")) + '</div>'
@@ -3270,7 +3386,7 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
   }
   function renderFin(){
     var box = $("fin-card");
-    var stepLbl = "Stap " + (finStep + 1) + " van " + FIN.length;
+    var stepLbl = "Vraag " + (finStep + 1) + " van " + FIN.length;
     $("fin-cnt").textContent = (finStep + 1) + " van " + FIN.length;
     var scnt = $("fin-step-cnt"); if(scnt) scnt.textContent = stepLbl;
     $("fin-prev").disabled = false;
@@ -3283,37 +3399,49 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     renderReviewScene(SCENES[curIdx]);
   }
   function showFinStep(speakIt){
-    var sc = SCENES[curIdx], k = FIN[finStep], mix = k === "mix";
+    var sc = SCENES[curIdx], k = FIN[finStep];
     renderTimeline();
-    $("stage-box").hidden = !mix; $("subbox").hidden = !mix; $("finalbar").hidden = !mix; $("fin-say").hidden = mix;
-    if(!mix){ $("custombar").hidden = true; setTip("", "", false); }
+    $("stage-box").hidden = true; $("subbox").hidden = true; $("finalbar").hidden = true; $("fin-say").hidden = false;
+    $("custombar").hidden = true; setTip("", "", false);
+    $("mix-next-wrap").hidden = true;
     syncFlavor();
     renderOutputs(sc, false); renderRack(sc, -1, -1); renderFin(); syncMini();
-    if(mix){ var dg = buildDiagnosis(calcActive()); if(dg.warn) setTip(dg.txt, "warn", true); }
-    var items = withWelcome(finSay(k)), tgt = mix ? TGT_SUB : TGT_FIN;
-    if(items.length) showLine(tgt, sayText(items[0]), "", "both", items[0]);
-    if(speakIt && !paused) sayAll(items, "both", null, tgt);
+    applyGain(0.3);
+    var items = withWelcome(finSay(k));
+    if(items.length) showLine(TGT_FIN, sayText(items[0]), "", "both", items[0]);
+    if(speakIt && !paused) sayAll(items, "both", null, TGT_FIN);
   }
   function goFin(n){
     finStep = clamp(n, 0, FIN.length - 1); saveState(); showFinStep(true);
     try{ window.scrollTo(0, 0); }catch(e){}
+  }
+  function autoNextFin(delayMs){
+    var curS = finStep, tok = sceneTok;
+    T(delayMs || 650, function(){ if(tok === sceneTok && SCENES[curIdx] && SCENES[curIdx].finale && finStep === curS && finStep < FIN.length - 1) goFin(finStep + 1); });
   }
   function setAns(rij, nr, txt){ ANS[rij] = { nr:nr, txt:txt }; saveState(); }
   function bindFin(box){
     box.querySelectorAll("[data-star]").forEach(function(b){ b.onclick = function(){
       initAudio(); var r = +b.getAttribute("data-star"), s = +b.getAttribute("data-sv"), first = !ANS[r];
       setAns(r, s, s + " van 5 sterren"); playFaderPing(IX.vast, clamp(s - 1, 0, 4), false); renderFin();
-      if(r === 946 && first) sayAll([S("Dank je wel!"), S("Geef de telefoon nu terug aan de dochter of de Mama.")], "both", null, TGT_FIN);
+      if(r === 946 && first){
+        var curS = finStep, tok = sceneTok;
+        sayAll([S("Dank je wel!"), S("Geef de telefoon nu terug aan de dochter of de Mama.")], "both", function(){
+          T(500, function(){ if(tok === sceneTok && finStep === curS && finStep < FIN.length - 1) goFin(finStep + 1); });
+        }, TGT_FIN);
+      } else { autoNextFin(650); }
     }; });
     box.querySelectorAll("[data-q]").forEach(function(b){ b.onclick = function(){
       initAudio(); var r = +b.getAttribute("data-q"), nr = +b.getAttribute("data-nr");
       if(nr === 5){ andersOpen[r] = true; renderFin(); var inp = box.querySelector('[data-qin="' + r + '"]'); if(inp) try{ inp.focus(); }catch(e){} return; }
       andersOpen[r] = false; setAns(r, nr, Q[r].o()[nr - 1]); playFaderPing(IX.vast, nr, false); renderFin();
+      autoNextFin(650);
     }; });
     box.querySelectorAll("[data-qok]").forEach(function(b){ b.onclick = function(){
       var r = +b.getAttribute("data-qok"), inp = box.querySelector('[data-qin="' + r + '"]'), t = inp ? String(inp.value).trim() : "";
       if(!t){ if(inp) inp.focus(); return; }
       setAns(r, 5, "Anders: " + t.slice(0, 300)); renderFin();
+      autoNextFin(650);
     }; });
     box.querySelectorAll("[data-ok947]").forEach(function(b){ b.onclick = function(){
       initAudio(); var nr = +b.getAttribute("data-ok947");
@@ -3321,6 +3449,7 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
       andersOpen[947] = false;
       setAns(947, nr, (nr === 1 ? "Akkoord met " : "Eerst bespreken: ") + "huur " + price(own("huur")) + ", regenhuur " + price(Math.min(own("huurR"), own("huur"))) + ", " + Math.round(own("vrouw")) + " wasvrouwen");
       playFaderPing(IX.vast, nr === 1 ? 4 : 1, false); renderFin();
+      autoNextFin(650);
     }; });
     box.querySelectorAll("[data-st]").forEach(function(b){ b.onclick = function(){
       initAudio(); var i = +b.getAttribute("data-st"), col = b.getAttribute("data-col"), before = akkoordCur();
@@ -3328,20 +3457,22 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
       if(!stepState[i]) for(var k = i + 1; k < 7; k++) stepState[k] = "";
       saveState(); playFaderPing(IX.vast, col === "green" ? Math.min(4, i) : 1, false); renderFin();
       var now = akkoordCur();
-      if(now !== before) sayAll(akkoordSay(now), "both", null, TGT_FIN);
+      if(now !== before){
+        sayAll(akkoordSay(now), "both", now >= 7 ? function(){ autoNextFin(700); } : null, TGT_FIN);
+      }
     }; });
+    var gs = $("fin-go-setup"); if(gs) gs.onclick = function(){ initAudio(); playScene(sceneIx("realiteit")); };
     var u = $("fin-undo"); if(u) u.onclick = function(){ $("btn-undo").onclick(); renderFin(); };
     var s = $("fin-send"); if(s) s.onclick = sendAnswers;
     var rp = $("b-replay"); if(rp) rp.onclick = function(){ initAudio(); saveState(); prepareRestart(); playScene(0); window.scrollTo(0, 0); };
-    var df = $("b-defaults"); if(df) df.onclick = function(){ initAudio(); resetChoices(); saveState(); updateGiroFilters(); var sc = SCENES[curIdx]; renderOutputs(sc, true); renderRack(sc, -1, -1); renderFin(); setTip("", "", false); sayAll([S("Alle twaalf toetsen staan weer op de beginstand."), S("Antwoorden, vinkjes en sterren blijven staan.")], "both", null, isMixStep(sc) ? TGT_SUB : TGT_FIN); };
   }
 
-  /* ---------- Einde van bezoek 1: sterren voor de show, dan rustig stoppen ---------- */
+  /* ---------- Einde van bezoek 1: sterren voor de show, dan grote knop naar Jij bent de DJ ---------- */
   function isTestPath(){ try{ return /\/wat-als(\/|$)/i.test(location.pathname); }catch(e){ return false; } }
   /* v5.2 (John 08-12 19:01, keuze a): sterren en code gaan direct na bezoek 1 mee (rij 941), niet pas bij Delen */
   function sendV1Stars(){
     var now = new Date().toISOString(), c = code(), q = [];
-    var rec = { id:"FV5-" + c + "-" + String(Date.now()).slice(-6) + "-B1", versie:"wash-v2", blok:"festival", rol:"festival", onderdeel:"festival-v5.7-bezoek1" + (isTestPath() ? "-test" : ""), code:c, stad:stadId(), munt:curObj().sym, taal:"Nederlands", start:startedAt, einde:now, status:"nieuw",
+    var rec = { id:"FV5-" + c + "-" + String(Date.now()).slice(-6) + "-B1", versie:"wash-v2", blok:"festival", rol:"festival", onderdeel:"festival-v5.8-bezoek1" + (isTestPath() ? "-test" : ""), code:c, stad:stadId(), munt:curObj().sym, taal:"Nederlands", start:startedAt, einde:now, status:"nieuw",
       antwoorden:[{ rij:941, antwoord:ANS[941].txt, nr:ANS[941].nr, tijd:now }] };
     try{ q = JSON.parse(localStorage.getItem("wash_q") || "[]") || []; }catch(e){}
     q.push({ rec:rec, synced:false });
@@ -3361,13 +3492,13 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
   function renderV1Card(){
     var box = $("v1-card"); box.hidden = false;
     var h = starRow(941, true) + '<p class="data-note">Je sterren gaan zonder naam naar John en Viviana.</p>';
-    if(ANS[941]) h += '<div class="footacts"><a class="btn" id="v1-link" href="' + esc(selfLinkUrl()) + '" target="_blank" rel="noopener">Stuur de link naar jezelf</a><button type="button" class="btn soft" id="v1-go">Toch nu verder: zelf mixen</button></div>';
+    if(ANS[941]) h += '<div class="footacts"><button type="button" class="btn primary" id="v1-go">Verder: Jij bent de DJ! ▶</button><a class="btn soft" id="v1-link" href="' + esc(selfLinkUrl()) + '" target="_blank" rel="noopener">Stuur de link naar jezelf</a></div>';
     box.innerHTML = h;
     box.querySelectorAll("[data-star]").forEach(function(b){ b.onclick = function(){
       initAudio(); var s = +b.getAttribute("data-sv"), first = !ANS[941];
       setAns(941, s, s + " van 5 sterren"); playFaderPing(IX.vast, clamp(s - 1, 0, 4), false); renderV1Card();
       if(first) sendV1Stars();
-      if(first) sayAll([S("Dank je wel!"), S("Slaap er een nachtje over."), S("Later samen mixen? Open deze pagina gewoon opnieuw."), S("Jullie keuzes blijven bewaard. Niets hoeft en niets is beloofd.")], "both");
+      if(first) sayAll([S("Dank je wel!"), S("Nu is het jouw beurt: jij bent de DJ."), S("Tik op de grote blauwe knop om verder te gaan.")], "both");
     }; });
     var go = $("v1-go"); if(go) go.onclick = function(){ initAudio(); playScene(V2_START); try{ window.scrollTo(0, 0); }catch(e){} };
   }
@@ -3399,7 +3530,7 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     add(948, STEPS.map(function(st, i){ return (i + 1) + " " + (stepState[i] === "green" ? "groen" : (stepState[i] === "orange" ? "oranje" : "open")); }).join(", "), 0);
     add(949, shareLines().slice(0, 3).join(" | "), 0);
     add(950, "Smaak: " + (FLAVOR === "nerd" ? "Nerd" : "Ontspannen meegaan") + "; muziek: " + curStyle().lbl + "; munt: " + curObj().sym, 0);
-    return { id:"FV5-" + c + "-" + String(Date.now()).slice(-6), versie:"wash-v2", blok:"festival", rol:"festival", onderdeel:"festival-v5.7" + (isTestPath() ? "-test" : ""), code:c, stad:stadId(), munt:curObj().sym, taal:"Nederlands", start:startedAt, einde:now, status:"nieuw", antwoorden:A };
+    return { id:"FV5-" + c + "-" + String(Date.now()).slice(-6), versie:"wash-v2", blok:"festival", rol:"festival", onderdeel:"festival-v5.8" + (isTestPath() ? "-test" : ""), code:c, stad:stadId(), munt:curObj().sym, taal:"Nederlands", start:startedAt, einde:now, status:"nieuw", antwoorden:A };
   }
   function sendAnswers(){
     var rec = buildRec(), q = [];
@@ -3506,15 +3637,32 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     noVoiceTold = true;
     setTip("Dit apparaat heeft geen Nederlandse stem. Je leest gewoon mee.", "info", false, 7000);
   }
-  function speakOne(txt, done, spk){
+  function findEnVoice(preferMale){
+    try{
+      if(!window.speechSynthesis) return null;
+      var vs = (window.speechSynthesis.getVoices() || []).filter(function(v){ return String(v.lang || "").toLowerCase().replace("_", "-").indexOf("en") === 0; });
+      if(!vs.length) return null;
+      if(preferMale){
+        var ms = vs.filter(function(v){ var n = (v.name || "") + " " + (v.voiceURI || ""); return MALE_RE.test(n) && !FEMALE_RE.test(n); });
+        if(ms.length) return ms[0];
+      }
+      return vs[0];
+    }catch(e){}
+    return null;
+  }
+  function speakOne(txt, done, spk, lang){
     var my = ++spTok, fired = false;
     function fin(){ if(fired || my !== spTok) return; fired = true; clearSTimers(); setDuck(false); done(); }
     if(!canVoice()){ ST(sentMs(txt), fin); return; }
     try{
-      var u = new SpeechSynthesisUtterance(cleanForTTS(txt));
+      var isEn = lang && String(lang).toLowerCase().indexOf("en") === 0;
+      var u = new SpeechSynthesisUtterance(isEn ? txt : cleanForTTS(txt));
       var isGiro = spk === "giro";
-      var vv = (isGiro && voiceM) ? voiceM : nlVoice; if(vv) u.voice = vv; u.lang = (vv && vv.lang) || "nl-NL"; u.rate = 0.93;
-      u.pitch = isGiro ? (voiceM ? 1 : 0.86) : 1.08; if(isGiro) u.rate = 0.97; /* v5.5: geen robotstem meer voor Giro */
+      var vv = isEn ? findEnVoice(isGiro) : ((isGiro && voiceM) ? voiceM : nlVoice);
+      if(vv) u.voice = vv;
+      u.lang = isEn ? ((vv && vv.lang) || "en-US") : ((vv && vv.lang) || "nl-NL");
+      u.rate = 0.93;
+      u.pitch = isGiro ? ((isEn ? 0.9 : (voiceM ? 1 : 0.86))) : 1.08; if(isGiro) u.rate = 0.97; /* v5.5: geen robotstem meer voor Giro */
       u.onstart = function(){ if(my !== spTok) return; voiceConfirmed = true; };
       u.onend = fin;
       u.onerror = function(){ if(fired || my !== spTok) return; if(!voiceConfirmed){ voiceFailed = true; tellNoVoice(); } ST(Math.max(800, sentMs(txt) - 1500), fin); };
@@ -3542,11 +3690,12 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     var it = s.items[s.i]; if(typeof it === "string") it = { t:it };
     var txt = sayText(it);
     s.cur = txt;
+    s.curLang = it.lang || "";
     if(it.c){ var hm = applyCue(SCENES[curIdx], it.c, s.tok); if(hm) s.hold = Date.now() + hm; }
     if(!txt){ window.__sayNow = ""; showLine(s.tgt, "", "", s.speaker, it); ST(200, function(){ afterSentence(s); }); return; }
     showLine(s.tgt, txt, "", s.speaker, it);
     window.__sayNow = txt;
-    speakOne(txt, function(){ afterSentence(s); }, s.speaker);
+    speakOne(txt, function(){ afterSentence(s); }, s.speaker, s.curLang);
   }
   /* na een zin: even wachten; duurt een demo, de poes of de opbouw van Giro langer, dan wacht de volgende zin daarop */
   function afterSentence(s){
@@ -3557,6 +3706,7 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
   /* v5.3: een stukje terug of verder = een zin terug of verder (een zin duurt ongeveer 3 tot 6 seconden) */
   function stepBack(){
     var sc = SCENES[curIdx]; if(!sc || sc.finale) return;
+    if(sc.interactive === "setup" && setupIdx > 0){ enterSetupStep(setupIdx - 1); return; }
     finishAnims();
     var n = (sc.say || []).length, i = seq ? seq.i : (sceneSaid ? n : 0);
     if(sc.giroSolo && sc.key){ playScene(curIdx); return; }
@@ -3567,6 +3717,11 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
   }
   function stepFwd(){
     var sc = SCENES[curIdx]; if(!sc || sc.finale) return;
+    if(sc.interactive === "setup"){
+      if(setupIdx < 0){ enterSetupStep(0); return; }
+      if(setupIdx < VARS.length - 1){ enterSetupStep(setupIdx + 1); return; }
+      realityDone = true; saveState(); playScene(FIN_IDX); return;
+    }
     finishAnims();
     if(seq && !(sc.giroSolo && sc.key) && seq.i < seq.items.length - 1){
       timers.forEach(clearTimeout); timers = []; cancelSpeech();
@@ -3574,22 +3729,54 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     }
     playScene(curIdx + 1); /* v5.5: ook na de sterren kun je verder */
   }
-  /* v5.2: echte pauze. Doorgaan begint bij de zin waar je was, niet bij het begin van de scène */
+  /* v5.8: echte pauze en vooruit doorgaan — Play gaat nooit terug naar het begin van een scène of zin */
   var sceneSaid = false;
   function resumeScene(){
     var sc = SCENES[curIdx], s = seq;
-    if(s){ s.tok = sceneTok; if(s.gap){ s.gap = false; nextSentence(s); } else resaySentence(); return; }
-    if(sceneSaid){ if(sc.interactive || sc.endCard || sc.finale) return; T(500, function(){ if(!paused) playScene(curIdx + 1); }); return; }
-    playScene(curIdx);
+    if(s){
+      s.tok = sceneTok;
+      if(s.gap){ s.gap = false; nextSentence(s); return; }
+      s.i++; nextSentence(s); return;
+    }
+    if(sceneSaid){ if(sc.interactive || sc.endCard || sc.finale) return; T(300, function(){ if(!paused) playScene(curIdx + 1); }); return; }
+    if(sc.giroSolo && sc.key){ runGiroScene(sc, sceneTok); return; }
+    playScene(curIdx + 1);
   }
   /* geluid aan of uit: alleen de huidige zin opnieuw, de scène loopt gewoon door */
-  function resaySentence(){ var s = seq; if(!s) return; cancelSpeech(); speakOne(s.cur, function(){ afterSentence(s); }, s.speaker); }
+  function resaySentence(){ var s = seq; if(!s) return; cancelSpeech(); speakOne(s.cur, function(){ afterSentence(s); }, s.speaker, s.curLang); }
   function stopVoice(){ yPending = null; timers.forEach(clearTimeout); timers = []; clearTimeout(tapSayTimer); seq = null; cancelSpeech(); atimers.forEach(clearTimeout); atimers = []; var ml = $("y-money"); if(ml) ml.innerHTML = ""; restoreDemo(); }
   function lockScreen(on){
     try{
       if(on && navigator.wakeLock && !wakeLock) navigator.wakeLock.request("screen").then(function(l){ wakeLock = l; }).catch(function(){});
       else if(!on && wakeLock){ wakeLock.release().catch(function(){}); wakeLock = null; }
     }catch(e){}
+  }
+  function syncMixNext(sc){
+    var w = $("mix-next-wrap"), b = $("btn-mix-next"); if(!w || !b) return;
+    if(sc && sc.interactive === "setup"){
+      w.hidden = false;
+      if(setupIdx < 0) b.textContent = "Begin met schuif 1 van 12 ▶";
+      else if(setupIdx < VARS.length - 1) b.textContent = "Klopt voor onze binnenplaats: volgende schuif (" + (setupIdx + 1) + " van 12) ▶";
+      else b.textContent = "Klaar: bewaar onze binnenplaats en ga naar de vragenlijst ▶";
+      return;
+    }
+    if(sc && sc.nextLbl){
+      w.hidden = false;
+      b.textContent = sc.nextLbl;
+      return;
+    }
+    w.hidden = true;
+  }
+  function enterSetupStep(k){
+    var sc = SCENES[curIdx]; if(!sc || sc.interactive !== "setup") return;
+    setupIdx = clamp(k, 0, VARS.length - 1);
+    curTap = [setupIdx];
+    selectedVar = setupIdx;
+    renderOutputs(sc, false);
+    renderRack(sc, setupIdx, setupIdx);
+    syncMixNext(sc);
+    var txt = SETUP_TXT[setupIdx];
+    sayAll([W(txt)], "both", null, TGT_SUB);
   }
   function applyCue(sc, cu, tok, fast){
     if(tok !== sceneTok) return 0;
@@ -3646,8 +3833,15 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     var tok = ++sceneTok;
     sceneStartedAt = Date.now(); paused = false; syncPauseIcon();
     var sc = SCENES[curIdx];
-    if(sc.id === "mix_start" || curIdx < GIRO_START_IDX){ if(isBeatAudioOn()) styleIdx = 0; }
-    else if(sc.giroSolo && sc.mode === "giro"){ if(isBeatAudioOn()) styleIdx = 3; }
+    setupIdx = -1;
+    if(sc.interactive === "setup"){
+      /* v5.8: alle 12 schuiven op de laagste stand voor het schuif-voor-schuif instellen van de realiteit */
+      VARS.forEach(function(x, i){ idxState[i] = 0; customVal[i] = null; });
+      WV = 0; realityDone = false;
+      updateGiroFilters();
+    }
+    if(sc.id === "mix_start" || curIdx < GIRO_START_IDX){ if(isBeatAudioOn() && styleIdx === 4) styleIdx = 0; }
+    else if(sc.giroSolo && sc.mode === "giro"){ if(isBeatAudioOn()) styleIdx = 4; }
     syncBeatBtn();
     $("v-start").hidden = true; $("v-main").hidden = false;
     var isFin = !!sc.finale;
@@ -3656,10 +3850,12 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     if(!isFin) setTimeout(fitStage, 30);
     if(!isFin){ setTimeout(function(){ var m = $("v-main"); if(m && !m.hidden && $("final-bot").hidden){ var hh = Math.min(m.offsetHeight, Math.max(320, window.innerHeight - 16)); if(hh > 300) document.documentElement.style.setProperty("--mainH", hh + "px"); } }, 60); }
     $("v-main").classList.toggle("in-fin", isFin);
-    $("story-ctrl").hidden = false; $("final-bot").hidden = !isFin; /* v5.6: dezelfde knoppen ook in de stappen */
-    $("c-verder").hidden = isFin && finStep === FIN.length - 1; /* v5.7: vooruitknop blijft ook in stap 1 t/m 12 zichtbaar */
+    $("story-ctrl").hidden = false; $("final-bot").hidden = !isFin;
+    $("c-pause").hidden = isFin; /* v5.8: in deel 4 (Vragenlijst) is de knop Play/Pauze weg */
+    $("c-verder").hidden = isFin && finStep === FIN.length - 1;
     sceneSaid = false;
     syncMusicBtn();
+    syncMixNext(sc);
     $("v1-card").hidden = true; $("v1-card").innerHTML = "";
     $("stage-box").hidden = false; $("subbox").hidden = false; $("finalbar").hidden = true; $("fin-say").hidden = true;
     $("custombar").hidden = true;
@@ -3703,7 +3899,8 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     sayAll(items, sc.speaker, function(){
       if(tok !== sceneTok || paused) return;
       sceneSaid = true;
-      if(sc.interactive){ $("c-verder").hidden = false; return; }
+      if(sc.interactive === "setup"){ enterSetupStep(0); return; }
+      if(sc.interactive){ $("c-verder").hidden = false; syncMixNext(sc); return; }
       if(sc.endCard) return;
       var hold = Math.max(0, 4500 - (Date.now() - sceneStartedAt));
       T(hold + 700, function(){ if(tok === sceneTok && !paused) playScene(curIdx + 1); });
@@ -3759,7 +3956,7 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
   /* v5.2: aparte muziekknop, alleen zichtbaar als er in deze scène muziek is */
   var lastStyle = 0;
   /* v5.3: één muziekknop: groen als de muziek aan staat; elke tik geeft een andere beat, de laatste is Uit */
-  var BEAT_LBL = { highlife:"Highlife", afrobeats:"Afrobeats", amapiano:"Amapiano", giro:"Techno", off:"Uit" };
+  var BEAT_LBL = { marimba:"Marimba", highlife:"Highlife", afrobeats:"Afrobeats", amapiano:"Amapiano", giro:"Techno", off:"Uit" };
   function syncMusicBtn(){
     var sc = SCENES[curIdx] || {}, on = isBeatAudioOn(), lbl = BEAT_LBL[curStyle().id] || "";
     [["c-music", "c-music-lbl"], ["fin-music", "fin-music-lbl"]].forEach(function(p){
@@ -3793,7 +3990,7 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
   function prepareRestart(){
     stopVoice();
     prevOut = null; changedMask = [false,false,false,false]; giroSwayCount = 0; curWave = null; lastStageSig = ""; WV = 0; priceChosen = false; priceAnders = false; priceShown = false;
-    syncPerBtn(); $("custombar").hidden = true; $("price-card").hidden = true; $("v1-card").hidden = true;
+    syncPerBtn(); $("custombar").hidden = true; $("price-card").hidden = true; $("v1-card").hidden = true; $("mix-next-wrap").hidden = true;
     syncBeatBtn(); syncMuteIcon(); syncCurBtns(); syncFlavor(); updateGiroFilters(); applyGain(0.15);
   }
   function cycleCurrency(){
@@ -3806,7 +4003,7 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
   }
 
   var hadSaved = loadState();
-  if(styleIdx === 4) styleIdx = 0; /* v5.2: muziek staat bij elk bezoek weer aan */
+  if(styleIdx === 5) styleIdx = 0; /* v5.8: muziek (Marimba) staat bij elk bezoek weer aan */
   syncCurBtns(); syncBeatBtn(); syncPerBtn(); syncFlavor(); syncNerdBtn(); syncMuteIcon();
   var seenBefore = false; try{ seenBefore = localStorage.getItem(SEEN_KEY) === "1"; }catch(e){}
   if(hadSaved || seenBefore){ $("start-choice").hidden = false; $("btn-play").hidden = true; $("start-first").hidden = true; }
@@ -3834,13 +4031,23 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
   $("btn-play").onclick = function(){ initAudio(); pushFestHistory(); prepareRestart(); playScene(0); hideTitle(); };
   $("btn-keep").onclick = function(){ initAudio(); pushFestHistory(); prepareRestart(); welcomeBack = true; playScene(finSeen ? FIN_IDX : V2_START); hideTitle(); };
   $("btn-again").onclick = function(){ initAudio(); pushFestHistory(); prepareRestart(); playScene(0); hideTitle(); };
-  $("btn-fresh").onclick = function(){ initAudio(); pushFestHistory(); resetChoices(); finStep = 0; finSeen = false; saveState(); prepareRestart(); playScene(0); };
+  $("btn-fresh").onclick = function(){ initAudio(); pushFestHistory(); resetChoices(); finStep = 0; finSeen = false; realityDone = false; saveState(); prepareRestart(); playScene(0); };
+  $("btn-mix-next").onclick = function(){
+    initAudio();
+    var sc = SCENES[curIdx]; if(!sc) return;
+    if(sc.interactive === "setup"){
+      if(setupIdx < 0){ enterSetupStep(0); return; }
+      if(setupIdx < VARS.length - 1){ enterSetupStep(setupIdx + 1); return; }
+      realityDone = true; saveState(); playScene(FIN_IDX); return;
+    }
+    playScene(curIdx + 1);
+  };
   $("c-verder").onclick = function(){ initAudio(); if(SCENES[curIdx].finale){ if(paused){ paused = false; syncPauseIcon(); } if(finStep < FIN.length - 1) goFin(finStep + 1); return; } if(paused){ paused = false; syncPauseIcon(); grooveMode = SCENES[curIdx].mode; applyGain(0.2); } stepFwd(); };
   $("c-back").onclick = function(){ initAudio(); if(SCENES[curIdx].finale){ if(paused){ paused = false; syncPauseIcon(); } if(finStep > 0) goFin(finStep - 1); else playScene(FIN_IDX - 1); return; } if(paused){ paused = false; syncPauseIcon(); grooveMode = SCENES[curIdx].mode; applyGain(0.2); } stepBack(); };
   $("c-pause").onclick = function(){
     initAudio();
     if(!paused){ paused = true; timers.forEach(clearTimeout); timers = []; cancelSpeech(); grooveMode = "silent"; applyGain(0.15); stillDancers(); lockScreen(false); syncPauseIcon(); }
-    else { paused = false; syncPauseIcon(); grooveMode = SCENES[curIdx].mode; applyGain(0.2); if(SCENES[curIdx].finale){ goFin(finStep); return; } renderOutputs(SCENES[curIdx], false); lockScreen(true); resumeScene(); }
+    else { paused = false; syncPauseIcon(); grooveMode = SCENES[curIdx].mode; applyGain(0.2); renderOutputs(SCENES[curIdx], false); lockScreen(true); resumeScene(); }
   };
   $("c-music").onclick = cycleBeat; $("fin-music").onclick = cycleBeat;
   /* muziek-waakhond: na de stem of als de telefoon het geluid even pauzeerde, gaat de muziek weer verder */
@@ -3891,7 +4098,7 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     initAudio(); styleIdx = (styleIdx + 1) % STYLES.length; syncBeatBtn(); syncMusicBtn(); saveState(); applyGain(0.16); startVisLoop();
     document.querySelectorAll(".dancer").forEach(function(e){ if(!e.classList.contains("down")) e.style.transform = "none"; });
     renderOutputs(SCENES[curIdx], false);
-    var info = { highlife:"Highlife, de beat van Electra: warm en zonnig, iedereen springt.", afrobeats:"Afrobeats, de beat van Electra: stevige kick, handclaps en een strakke bas.", amapiano:"Amapiano, de beat van Electra: diepe log-drum en een rustige shaker.", giro:"Giro Techno: het plastic vat, de teil naast het krukje en de borstel. Iedereen wiegt.", off:"De beat staat uit. Iedereen beweegt gewoon door." }[curStyle().id];
+    var info = { marimba:"Marimba: warm en houtachtig, iedereen springt mee.", highlife:"Highlife, de beat van Electra: warm en zonnig, iedereen springt.", afrobeats:"Afrobeats, de beat van Electra: stevige kick, handclaps en een strakke bas.", amapiano:"Amapiano, de beat van Electra: diepe log-drum en een rustige shaker.", giro:"Giro Techno: het plastic vat, de teil naast het krukje en de borstel. Iedereen wiegt.", off:"De beat staat uit. Iedereen beweegt gewoon door." }[curStyle().id];
     sayTap([S(info)], "both");
   };
   $("c-per").onclick = function(){ $("f-per").onclick(); };
@@ -3932,20 +4139,25 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
     try{ var mo = new MutationObserver(syncAsk); ["v1-card", "price-card"].forEach(function(id){ mo.observe($(id), { attributes:true, attributeFilter:["hidden"] }); }); }catch(e){}
     syncAsk();
   })();
-  /* v5.5: de tijdlijn van het festival: drie optredens, altijd zichtbaar, ook in de stappen; tik om ergens heen te gaan */
-  var TL = [ { lbl:"DJ Electra", a:0, b:GIRO_START_IDX - 1 }, { lbl:"DJ Giro", a:GIRO_START_IDX, b:V1_END }, { lbl:"Zelf mixen", a:V2_START, b:FIN_IDX } ];
+  /* v5.8: vier delen op de tijdlijn: DJ Electra, DJ Giro, Jij bent de DJ, Vragenlijst */
+  var TL = [
+    { lbl:"DJ Electra", a:0, b:GIRO_START_IDX - 1 },
+    { lbl:"DJ Giro", a:GIRO_START_IDX, b:V1_END },
+    { lbl:"Jij bent de DJ", a:V2_START, b:FIN_IDX - 1 },
+    { lbl:"Vragenlijst", a:FIN_IDX, b:FIN_IDX }
+  ];
   /* v5.7: de eerste keer verschijnt een optreden pas als het begint; fest_tl_seen wordt pas aan het einde van bezoek 1 gezet */
   var TL_ALL = false, TL_MAX = 0;
   try{ TL_ALL = localStorage.getItem("fest_tl_seen") === "1"; }catch(e){}
-  function tlUnits(k){ var s = TL[k]; return k === 2 ? (FIN_IDX - V2_START) + FIN.length : (s.b - s.a + 1); }
+  function tlUnits(k){ var s = TL[k]; return k === 3 ? FIN.length : (s.b - s.a + 1); }
   function tlPos(){
     var sc = SCENES[curIdx];
-    for(var k = 0; k < 3; k++){ var s = TL[k]; if(curIdx >= s.a && curIdx <= s.b){ return { k:k, u:(sc.finale ? (FIN_IDX - V2_START) + finStep : curIdx - s.a) }; } }
+    for(var k = 0; k < TL.length; k++){ var s = TL[k]; if(curIdx >= s.a && curIdx <= s.b){ return { k:k, u:(sc.finale ? finStep : curIdx - s.a) }; } }
     return { k:0, u:0 };
   }
   function renderTimeline(){
     var tl = $("tl"); if(!tl) return;
-    var p = tlPos(), fin = !!SCENES[curIdx].finale;
+    var p = tlPos();
     TL_MAX = Math.max(TL_MAX, p.k);
     var nav = $("story-ctrl");
     if(nav && nav.parentNode && tl.nextSibling !== nav) nav.parentNode.insertBefore(tl, nav);
@@ -3958,7 +4170,7 @@ body.review .rv-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;
   function tlGo(k, frac){
     initAudio();
     var s = TL[k], u = Math.min(tlUnits(k) - 1, Math.max(0, Math.floor(frac * tlUnits(k))));
-    if(k === 2 && u >= FIN_IDX - V2_START){ var n = u - (FIN_IDX - V2_START); if(SCENES[curIdx].finale) goFin(n); else { finStep = n; playScene(FIN_IDX); } return; }
+    if(k === 3){ if(SCENES[curIdx].finale) goFin(u); else { finStep = u; playScene(FIN_IDX); } return; }
     playScene(s.a + u);
   }
   (function(){
