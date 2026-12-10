@@ -6367,13 +6367,20 @@ window.__johnJump=function(mode){
       bW=document.createElement("button"); bW.id="r2werk"; bW.type="button"; bW.className="r2btn";
       bW.onclick=function(){ if(window.__earnDC) window.__earnDC(); };
     }
-    // Lock fixed DOM order: #tourbtn -> #tour -> #story7btn -> #story7 -> #r2werk
+    var bTry=document.getElementById("tryoutbtn");
+    if(!bTry){
+      bTry=document.createElement("a"); bTry.id="tryoutbtn"; bTry.href="wat-als/index.html"; bTry.className="advbtn";
+      bTry.style.display="inline-flex"; bTry.style.alignItems="center"; bTry.style.justifyContent="center"; bTry.style.textDecoration="none"; bTry.style.margin="6px auto 10px";
+      bTry.textContent="Try-out Show, yeah, our secret test gig";
+    }
+    // Lock fixed DOM order: #tourbtn -> #tour -> #story7btn -> #story7 -> #r2werk -> #tryoutbtn
     var ref=t||tb;
     if(ref&&ref.parentNode){
       if(tb&&t&&tb.nextSibling!==t) t.parentNode.insertBefore(tb, t);
       if(btn.previousSibling!==ref) ref.parentNode.insertBefore(btn, ref.nextSibling);
       if(box.previousSibling!==btn) ref.parentNode.insertBefore(box, btn.nextSibling);
       if(bW.previousSibling!==box) ref.parentNode.insertBefore(bW, box.nextSibling);
+      if(bTry.previousSibling!==bW) ref.parentNode.insertBefore(bTry, bW.nextSibling);
     }
     var nl=isNL();
     var _u7=((document.querySelector(".seg.lang button[aria-pressed=\"true\"]")||{}).id||"").replace("lang-","")||(nl?"nl":"en");
