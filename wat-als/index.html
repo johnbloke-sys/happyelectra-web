@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-192.png">
-<title>Wat als we…? DJ Electra en DJ Giro, Mengpaneel Festival v6.3 (Hi Happy Electra)</title>
+<title>Wat als we…? DJ Electra en DJ Giro, Mengpaneel Festival v6.4 (Hi Happy Electra)</title>
 <meta name="claude:search" content="Een muzikaal verhaal met een mengpaneel over een zonne-wasmachine op een binnenplaats. Je kijkt eerst een korte show met DJ Electra en DJ Giro, zin voor zin voorgelezen, en schuift later zelf aan prijs, huur en vergoedingen om te zien wat wasvrouwen, Mama en dochter en de groeipot overhouden. Dansende figuurtjes, schuiven, sterren en stappen naar een akkoord. Ook te zien als festival, rekenbord of mengpaneel.">
 <style>
 /* v5 (08-12-2026): geen tekst onder 14 px voor bezoekers; knoppen en pijltjes minstens 44 px; geen rood voor bezoekers (alleen in de reviewstand). */
@@ -777,6 +777,9 @@ html,body{height:100%}
 @keyframes vatPour{0%,76%,92%,100%{opacity:0;transform:translateY(-2px)}81%,88%{opacity:.9;transform:translateY(3px)}}
 .dank-box{text-align:center;padding:16px 12px;display:flex;flex-direction:column;gap:12px;align-items:center}
 .dank-msg{font-size:18px;font-weight:700;color:var(--indigo);margin:0;line-height:1.4}
+.topline{flex-wrap:wrap!important;row-gap:3px!important}
+.top-btns{flex-wrap:wrap;justify-content:flex-end}
+.exit-btn{font-size:13px!important;white-space:nowrap;padding:2px 8px!important}
 </style>
 </head>
 <body>
@@ -826,7 +829,7 @@ html,body{height:100%}
         <button type="button" class="btn cur-btn" id="c-cur" aria-label="Wissel munteenheid">GH₵</button>
         <button type="button" class="btn cur-btn" id="c-per" aria-label="Bedragen per week. Tik voor dag, week of jaar">Week</button>
         <button type="button" class="btn cur-btn nerd-btn" id="c-nerd" aria-pressed="false" aria-label="Nerd: meer uitleg in de vakjes">Nerd</button>
-        <button type="button" class="btn exit-btn" id="c-exit" aria-label="Sluit volledig scherm of terug naar happyelectra.africa">✕</button>
+        <button type="button" class="btn exit-btn" id="c-exit" aria-label="Terug naar Startscherm">◀ Terug naar Startscherm</button>
       </div>
     </div>
 
@@ -2846,44 +2849,45 @@ html,body{height:100%}
   var SCENES = [
     /* ---------- BEZOEK 1: DE SHOW (één binnenplaats die stap voor stap groeit; de camera zoomt in op wat nieuw is) ---------- */
     { id:"welkom", v:1, speaker:"electra", mode:"silent", layers:0, stage:"dj", rack:0,
-      say:[S("Leun achterover en zet je geluid aan."), W("Welkom op het Binnenplaats Mengpaneel Festival!")] },
+      say:[S("Leun achterover en zet je geluid aan."), W("Welkom op het Binnenplaats Mengpaneel Festival!"),
+           W("In drie minuten zie je hoe een zonne-wasmachine minder zwaar werk en extra geld op jullie erf brengt.", null, "In 3 minuten: minder zwaar werk en extra geld.")] },
     { id:"droom", v:1, speaker:"electra", mode:"silent", layers:0, stage:"droom", rack:0,
-      say:[S("Geld verdienen terwijl we slapen? Mooi bedacht."), S("Maar op onze binnenplaats moet er echt gewassen worden.")] },
+      say:[S("Geld verdienen terwijl we slapen? Mooi bedacht.", { hold:900 }), S("Maar op ons erf wassen mensen gewoon met hun eigen handen.")] },
     { id:"erf", v:1, speaker:"electra", mode:"heart", layers:0, stage:"yard", rack:0, y0:{ wv1:"scrub", jump:{}, zoom:"wv" },
-      say:[S("Dit is onze binnenplaats."), S("Een wasvrouw schrobt de was met de hand, op een laag krukje."), W("Zwaar werk voor rug en handen.")] },
+      say:[S("Kijk maar mee op het erf."), S("Een wasvrouw schrobt de kleren op een laag krukje."), W("Zwaar werk voor rug en handen.")] },
     { id:"drogen", v:1, speaker:"electra", mode:"heart", layers:0, stage:"yard", rack:0,
-      say:[S("Dan wringt ze alles uit.", { y:{ wv1:"wring" } }), S("Er komt een waslijn.", { y:{ line:1, zoom:"all" } }),
-           S("Ze hangt de was op.", { y:{ wv1:"hang" }, clothes:1 }), S("En de zon gaat schijnen.", { y:{ sun:1 } })] },
+      say:[S("Daarna wringt ze alles uit.", { y:{ wv1:"wring" } }),
+           S("En ze hangt de kleren aan de lijn, lekker in de zon.", { y:{ line:1, zoom:"all", wv1:"hang", sun:1 }, clothes:1 })] },
     { id:"klanten", v:1, speaker:"electra", mode:"groove", layers:1, stage:"yard", rack:0,
-      say:[S("Klanten brengen hun vieze was.", { y:{ kl:1, wv1:"stand", nwv:1, jump:{ wv:1 } } }),
+      say:[S("Klanten brengen hun vieze kleren.", { y:{ kl:1, wv1:"stand", nwv:1, jump:{ wv:1 } } }),
            W("Ze betalen de wasvrouw per teil, met munten of met mobiel geld.", { money:["kl", "wv"] }, "Klanten betalen de wasvrouw per teil: munten of mobiel geld.")] },
     { id:"pers", v:1, speaker:"electra", mode:"groove", layers:1, stage:"yard", rack:0,
       say:[W("Nu komt er iets nieuws: de Natte Kleding Pers.", { y:{ zoom:"pers" }, persBuild:1 }, "De Natte Kleding Pers"),
-           W("Die perst het water uit de was, zonder wringen.", null, "Perst het water uit de was, zonder wringen."),
+           W("Die drukt het water zo uit de kleren, zonder zwaar wringen.", null, "Drukt het water uit de kleren, zonder wringen."),
            S("", { y:{ zoom:"all" }, cat:1 })] },
     { id:"giro", v:1, speaker:"electra", mode:"tick", layers:1, stage:"yard", rack:0,
       say:[W("Maak kennis met mijn maatje Giro, onze zonne-wasmachine!", { y:{ zoom:"giro" }, giroBuild:1 }, "Giro, de zonne-wasmachine"),
-           W("Schijnt de zon, dan draait Giro.", { y:{ spin:1, zoom:"all" } }, "Zon = Giro draait.")] },
+           W("Schijnt de zon, dan draait hij.", { y:{ spin:1, zoom:"all" } }, "Zon = Giro draait.")] },
     { id:"mama", v:1, speaker:"electra", mode:"groove", layers:1, stage:"yard", rack:0,
-      say:[W("Mama en dochter zorgen voor Giro en voor het geld.", { y:{ fam:1, zoom:"all" } }),
-           W("Op het telefoonscherm van de dochter zie je John en zijn dochter Viviana.", { y:{ jv:"faint", phonePop:1, zoom:"all" } }, "Op het scherm: John en zijn dochter Viviana."), S("Zij bouwden op afstand mee aan de pers en aan Giro.")] },
+      say:[W("Mama en dochter zorgen voor de machine en voor het geld.", { y:{ fam:1, zoom:"all" } }),
+           W("Op het schermpje zie je John en zijn dochter Viviana.", { y:{ jv:"faint", phonePop:1, zoom:"all" } }, "Op het scherm: John en zijn dochter Viviana."), S("Zij bouwden op afstand mee aan de pers en aan Giro.")] },
     { id:"kl_prijs", v:1, speaker:"electra", mode:"groove", layers:1, stage:"yard", rack:"electra",
-      say:[W("Op ons mengpaneel zie je een voorzichtige schatting van wat iedereen verdient.", { out:[0], y:{ phonePop:0 } }, "Een voorzichtige schatting (eerst 4 weken meten)."), W("De eerste schuif: wat een klant per teil betaalt.", { lit:[0] }, "Schuif 1: wat een klant per teil betaalt."),
-           S("Kijk wat er gebeurt als ik hem omhoog en omlaag schuif.", { demo:"klant" }),
+      say:[W("Op ons mengpaneel zie je een voorzichtige schatting van wat iedereen verdient.", { out:[0], y:{ phonePop:0 } }, "Een voorzichtige schatting (eerst 4 weken meten)."), W("De eerste knop: wat een klant per teil betaalt.", { lit:[0] }, "Knop 1: wat een klant per teil betaalt."),
+           S("Zie je wat er gebeurt als ik hem hoger en lager zet?", { demo:"klant" }),
            W(function(){ return "Stel: een klant betaalt " + price(own("klant")) + " per teil."; })] },
     { id:"kl_knoppen", v:1, speaker:"electra", mode:"groove", layers:1, stage:"yard", rack:"electra", lit:[0], out:[0],
-      say:[W("Hoeveel klanten deze week betalen.", { lit:[0,1] }, "Schuif 2: hoeveel klanten betalen."), W("En hoeveel teilen een wasvrouw op een Giro-dag wast.", { lit:L02 }, "Schuif 3: teilen per wasvrouw op een Giro-dag.")] },
+      say:[W("Daarna: hoeveel klanten deze week betalen.", { lit:[0,1] }, "Knop 2: hoeveel klanten betalen."), W("En hoeveel teilen een wasvrouw op een Giro-dag wast.", { lit:L02 }, "Knop 3: teilen per wasvrouw op een Giro-dag.")] },
     { id:"wv_knoppen", v:1, speaker:"electra", mode:"groove", layers:1, stage:"yard", rack:"electra", lit:L02, out:[0],
-      say:[S("Hoor je het tweede spoor? De houten log-drum en de handclaps!", { layers:2, y:{ nwv:2 } }),
-           W("Hoeveel wasvrouwen er bij Giro werken.", { lit:L03 }, "Schuif 4: hoeveel wasvrouwen."), W("Op hoeveel dagen Giro draait.", { lit:L04 }, "Schuif 5: op hoeveel dagen Giro draait."),
-           S("Kijk: veel dagen, iedereen springt. Minder dagen. Nog minder.", { demo:"dagen" }),
-           W("En hoeveel teilen ze nu met de hand wassen.", { lit:L05 }, "Schuif 6: teilen met de hand.")] },
+      say:[S("Hoor je het tweede spoor? De houten trommel en de handclaps!", { layers:2, y:{ nwv:2 } }),
+           W("Met hoeveel wasvrouwen delen jullie Giro?", { lit:L03 }, "Knop 4: hoeveel wasvrouwen."), W("Hoeveel dagen draait hij?", { lit:L04 }, "Knop 5: hoeveel dagen Giro draait."),
+           S("Zie je? Veel dagen, iedereen springt. Minder dagen. Nog minder.", { demo:"dagen" }),
+           W("En hoeveel teilen wassen ze nu nog met de hand?", { lit:L05 }, "Knop 6: teilen met de hand.")] },
     { id:"paars", v:1, speaker:"electra", mode:"groove", layers:2, stage:"yard", rack:"electra", lit:L05, out:[0],
-      say:[S("Nu de drie paarse schuiven."),
-           W("De machinehuur: per teil betaalt de wasvrouw een kleine huur aan Mama en dochter.", { lit:L06, money:["wv", "fam"] }, "Huur: per teil, van de wasvrouw aan Mama en dochter."),
-           W("De regenhuur: in een regenweek draait Giro hooguit vier dagen.", { lit:L07, rainFlash:1 }, "Regenhuur: in een regenweek draait Giro hooguit 4 dagen."),
-           W("Dan betaalt de wasvrouw minder huur, en vaste vergoedingen lopen door uit de reservepot.", null, "Minder huur; vaste vergoedingen lopen door uit de reservepot."),
-           W("En de vaste vergoeding voor Mama en dochter samen.", { lit:L09, out:[0,1], rainFlash:0, y:{ jump:{ wv:1, fam:1 } } }, "Vast: de vergoeding voor Mama en dochter samen."),
+      say:[S("Nu de drie paarse knoppen."),
+           W("Eerst de machinehuur: een klein bedrag per teil voor Mama en dochter.", { lit:L06, money:["wv", "fam"] }, "Huur: per teil, van de wasvrouw aan Mama en dochter."),
+           W("Daarna de regenhuur: in een regenweek draait Giro minder dagen.", { lit:L07, rainFlash:1 }, "Regenhuur: in een regenweek draait Giro hooguit 4 dagen."),
+           W("Dan zakt dat bedrag mee, terwijl de vaste vergoedingen gewoon doorlopen uit het potje.", null, "Minder huur; vaste vergoedingen lopen door uit het potje."),
+           W("Tot slot de vaste vergoeding voor Mama en dochter samen.", { lit:L09, out:[0,1], rainFlash:0, y:{ jump:{ wv:1, fam:1 } } }, "Vast: de vergoeding voor Mama en dochter samen."),
            S("Hoe ze dat verdelen, bepalen ze zelf.")] },
     { id:"jv", v:1, speaker:"electra", mode:"groove", layers:3, stage:"yard", rack:"electra", lit:L09, out:[0,1],
       say:[W("John en Viviana werken mee op afstand: ontwerpen verbeteren, geld zoeken en met jullie overleggen.", { y:{ jv:1, phonePop:1, zoom:"all" } }),
@@ -2891,26 +2895,26 @@ html,body{height:100%}
            W("Wat overblijft, gaat in de groeipot.", { y:{ groei:1, phonePop:0 }, money:["fam", "groei"], out:[0,1,2,3] }),
            W("Voor meer wasmachines, en later koken op zonnestroom.", { palm:1 })] },
     { id:"electra_klaar", v:1, speaker:"electra", mode:"groove", layers:3, stage:"yard", rack:"electra", lit:L09, out:[0,1,2,3],
-      say:[S("Zo, mijn set is klaar! Iedereen danst. Bedankt allemaal…", { y:{ jump:{ wv:1, kl:1, fam:1, jv:1 } }, hold:4200 }),
+      say:[S("Zo, mijn set is klaar! Het hele erf danst! Bedankt allemaal…", { y:{ jump:{ wv:1, kl:1, fam:1, jv:1 } }, hold:4200 }),
            S("", { stopMusic:1, hold:2600 }),
            S("Hé, wacht eens. Waarom stopt de muziek?")] },
 
     /* DJ GIRO: Techno with the Washing Machine. Elke scène: 2 maten alleen het instrument, dan de toets, dan de zinnen, dan 2 maten groove */
     { id:"giro_stilte", v:1, speaker:"giro", giroSolo:1, mode:"silent", layers:0, stage:"giro", rack:0, c0:{ k:"split", sway:0 },
-      say:[S("Sst…"), S("Iedereen op de binnenplaats gaat even opzij."), W("Mijn naam is Giro, en ik ben ook DJ."), W("Techno with the Washing Machine!", null, null, "en-US")] },
+      say:[S("Sst…", { hold:650 }), S("Even ruimte maken allemaal."), W("Mijn naam is Giro, en ik ben ook DJ."), W("Techno with the Washing Machine!", null, null, "en-US")] },
     { id:"giro_vat", v:1, speaker:"giro", giroSolo:1, mode:"giro", layers:1, stage:"giro", rack:"giro", lit:[], out:[0],
       pre:{ k:"vat", sway:0 }, key:{ k:"vat", lit:[9], sway:1, ping:9 },
-      say:[S("Spoor één: mijn plastic vat!"), W("Toets één is water.", null, "Toets 1: water")] },
+      say:[S("Spoor één: mijn plastic vat — daarmee regel je het water!", { hold:600 }), W("Toets één: water.", null, "Toets 1: water")] },
     { id:"giro_teil", v:1, speaker:"giro", giroSolo:1, mode:"giro", layers:2, stage:"giro", rack:"giro", lit:[9], out:[0],
       pre:{ k:"teil", sway:1 }, key:{ k:"teil", lit:[9,10], sway:2, ping:10 }, after:[{ dt:2500, sway:3 }, { dt:5000, sway:4 }, { dt:7500, sway:5 }],
-      say:[S("Spoor twee: mijn plastic teil!"), W("Toets twee is zeep.", null, "Toets 2: zeep")] },
+      say:[S("Spoor twee: mijn teil — voor de zeep!", { hold:600 }), W("Toets twee: zeep.", null, "Toets 2: zeep")] },
     { id:"giro_frame", v:1, speaker:"giro", giroSolo:1, mode:"giro", layers:3, stage:"giro", rack:"giro", lit:[9,10], out:[0,1,2,3],
       pre:{ k:"frame", sway:5 }, key:{ k:"frame", lit:[9,10,11], sway:6, ping:11 },
-      say:[S("Spoor drie: de borstel op mijn ijzeren frame!"), W("Toets drie: minuten per wasbeurt.", null, "Toets 3: minuten per wasbeurt")] },
+      say:[S("En spoor drie: de borstel op het frame — hoe lang een wasbeurt duurt!", { hold:600 }), W("Toets drie: minuten per wasbeurt.", null, "Toets 3: minuten per wasbeurt")] },
     /* v5.8: vóór 'Kom maar terug' verdwijnt de Giro-voorstelling zodat alle 9 schuiven onbedekt verschijnen */
     { id:"giro_terug", v:1, speaker:"giro", giroSolo:1, mode:"giro", layers:4, stage:"yard", rack:"all", lit:L011, out:[0,1,2,3],
       pre:{ k:"frame", sway:6, wave:[] }, key:{ k:"full", sway:6, waveStep:500 },
-      say:[S("Kom maar terug op de binnenplaats!"), W("Twaalf toetsen samen, en iedereen danst!", null, "12 toetsen samen: iedereen danst!")] },
+      say:[S("Kom maar terug op het erf!"), W("Alle twaalf toetsen samen — en los gaan!", null, "12 toetsen samen: iedereen danst!")] },
     /* v5.8: alle 12 schuiven blijven zichtbaar tijdens het slot en de sterren */
     { id:"show_einde", v:1, speaker:"both", endCard:1, full:1, mode:"groove", layers:3, stage:"yard", rack:"all", lit:L011, out:[0,1,2,3],
       say:[S("Ons festival swingt, met DJ Electra en DJ Giro!"), W("Hoe vonden jullie de show? Geef jullie sterren.", { card:1 })] },
@@ -2920,7 +2924,8 @@ html,body{height:100%}
       say:[S("Welkom terug, DJ's! Nu ben jij de DJ."), S("Eerst het allerbelangrijkste getal."),
            W("Wat betaalt een klant in jullie wijk per teil, inclusief water en zeep?", { price:1 })] },
     { id:"tune_kl", v:2, speaker:"electra", interactive:"tune1", nextLbl:"Ga verder met het 2e spoor ▶", mode:"groove", layers:1, stage:"yard", rack:"electra", lit:L02, tap:L02, out:[0],
-      say:[W("Tik op het bovenste driehoekje om te verhogen, op het onderste om te verlagen. In het midden: uitleg.", null, "▲ hoger · ▼ lager · midden: uitleg"), W("Springt iedereen op het podium? Dan gaat het goed.", null, "Iedereen springt = goed."),
+      say:[W("Tik boven voor meer, onder voor minder.", null, "▲ meer · ▼ minder"), W("En in het midden voor uitleg.", null, "midden: uitleg"),
+           W("Springt iedereen op het podium? Dan gaat het goed.", null, "Iedereen springt = goed."),
            W("Zakt iemand door de knieën? Dan wringt er iets.", null, "Iemand zakt door de knieën = daar wringt iets."), S("Probeer de prijs en de twee klant-schuiven maar eens.")] },
     { id:"tune_wv", v:2, speaker:"electra", interactive:"tune2", nextLbl:"Ga verder met alle sporen ▶", mode:"groove", layers:2, stage:"yard", rack:"electra", lit:L05, tap:L05, out:[0],
       say:[S("Het tweede spoor klapt erbij!"), W("Mix nu ook de wasvrouwen, de dagen en de handwas, tot iedereen vrolijk springt.")] },
@@ -2930,9 +2935,9 @@ html,body{height:100%}
            W("En tik bovenaan op Nerd als je alle cijfers en details wilt zien.", null, "Knop Nerd: alle cijfers en details"),
            W("Mix alles tot iedereen danst.")] },
     { id:"sun_test", v:2, speaker:"electra", interactive:"sun", nextLbl:"Stel nu jullie echte binnenplaats in ▶", mode:"groove", layers:3, stage:"yard", rack:"all", lit:L011, tap:L011, out:[0,1,2,3], showSun:1,
-      say:[W("Tik nu eens op de zon rechtsboven!"), S("Kijk en luister wat er gebeurt in een regenweek en een topweek."), S("Jullie eigen keuzes blijven gewoon bewaard.")] },
+      say:[W("Tik nu eens op de zon rechtsboven!"), S("Zelfs als de regen valt of het bereik even hapert, kijk je hoe het potje overeind blijft."), S("Jullie eigen keuzes blijven gewoon bewaard.")] },
     { id:"realiteit", v:2, speaker:"both", interactive:"setup", mode:"groove", layers:3, stage:"yard", rack:"all", lit:L011, tap:L011, out:[0,1,2,3], showSun:1,
-      say:[W("Nu zetten we alle twaalf schuiven eerst helemaal omlaag."), W("Stel ze één voor één in op de echte werkelijkheid van jullie binnenplaats als we samen een wasmachine plaatsen."), W("Pas als alle twaalf schuiven kloppen, bewaren en delen we jullie stand.")] },
+      say:[W("Nu maken we hem echt van jullie erf: schuif voor schuif."), W("Eerst gaan alle twaalf schuiven helemaal omlaag."), W("Zet elke schuif precies zoals het echt is op jullie erf."), W("Tot slot bewaren en delen we jullie stand.")] },
     /* ---------- DEEL 4: CHILL ---------- */
     { id:"finale", v:2, speaker:"both", finale:1, mode:"groove", layers:3, stage:"yard", rack:0, lit:L011, tap:L011, out:[0,1,2,3], showSun:1, say:[] }
   ];
@@ -3372,8 +3377,8 @@ html,body{height:100%}
     if(k === "wv943") return [S("Nu een paar korte vragen voor de wasvrouwen."), S(Q[943].q)];
     if(k === "wv944") return [S(Q[944].q)];
     if(k === "wv945") return [S(Q[945].q)];
-    if(k === "wv947_946") return [S("Kijk naar de bedragen uit het mengpaneel op het scherm."), S("Vinden jullie dit eerlijk, en hoeveel sterren geven jullie?")];
-    if(k === "slot") return [S("Kijk naar jullie hele voorstel op het scherm."), S("Hoe blij zijn jullie ermee?")];
+    if(k === "wv947_946") return [S("Kijk rustig naar de bedragen op het scherm."), S("Vinden jullie dit eerlijk?"), S("En hoeveel sterren geven jullie?")];
+    if(k === "slot") return [S("Kijk rustig naar het overzicht op het scherm."), S("Hoe blij zijn jullie ermee?"), S("Daarna delen we het anoniem met John en Viviana.")];
     if(k === "dank") return [S("Dank jullie wel voor jullie bezoek aan het Festival!"), S("Jullie antwoorden zijn anoniem met John en Viviana gedeeld.")];
     return [];
   }
