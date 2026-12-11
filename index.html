@@ -1395,7 +1395,7 @@ const PRESET = {
   hh_mix:{hkGroot:0,hkKlein:4,hkZakje:0,gasMaat:3,gasKeer:1,gasBedrag:62,hkRest:20,gasRest:50}};
 const seenN=new Set(); const BASE0 = Object.assign({}, BASE); /* vaste testwaarden voor de Rekencontrole: gedeelde instellingen uit de database mogen die niet veranderen */
 let S = Object.assign({}, BASE);
-let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ /* 0.95 */ /* 0.96 */ /* 0.97 */ /* 0.134 */ /* 0.135 */ modelStamp="11-12-2026 17:01 (version 0.168)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
+let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ /* 0.95 */ /* 0.96 */ /* 0.97 */ /* 0.134 */ /* 0.135 */ modelStamp="11-12-2026 17:26 (version 0.169)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
 window.__cur=function(){return curPref};
 
 /* ---------- Rollen ---------- */
@@ -6525,7 +6525,7 @@ window.__johnJump=function(mode){
 })();
 </script>
 
-<script src="rekenhart.js?v=0.168"></script>
+<script src="rekenhart.js?v=0.169"></script>
 <script>
 /* ALLE DETAILS (Nederlands, proef) — sinds 0.168 (11-12-2026) rekent dit met het nieuwe model: dezelfde som als het festival (Try-out Show),
    met de getallen uit het tabblad 'Rekenhart (leidend)' van de Google Sheet (via rekenhart.js). Als dat bestand niet laadt, rekent het met de reserve hieronder. */
@@ -6744,7 +6744,7 @@ function update(){ const R=calc(ST);
     set("ad2res",'<p>Bouwen kost dan '+wasWordt(1139,pr,v=>eur(v),false)+'. De eerste stap (3 pakketten met pers en de eerste wasmachine) wordt '+eur(471+pr)+'. Er zit geen reis in: we werken op afstand.</p>'); }
   { const tw=ST.tpw/2, uur=Math.max(0,(EX.hand-EX.mmin)*tw/60); set("adv-hand",EX.hand+" min"); set("adv-mmin",EX.mmin+" min");
     set("ad4res",'<p>Als het zo uitkomt, wint een wasvrouw ongeveer <b>'+n1(uur)+' uur per week</b> (bij '+n1(tw)+' teilen per week per wasvrouw). Dit is een gok; we meten het in week 0 tot en met 8.</p>'); }
-  { const pc=157+985, ek=3*46.6+3*67.1+89.8; set("adv-comp",EX.comp);
+  { const pc=157+985, ek=3*27.71+3*67.08+89.76; /* 0.169: Alles-Beschermer € 27,71 zoals in het taartdiagram (besluit John 11-12) */ set("adv-comp",EX.comp);
     set("ad6res",'<p>Voor '+EX.comp+' '+(EX.comp>1?'binnenplaatsen':'binnenplaats')+': pers en wasmachine '+eur(pc*EX.comp)+'. Later, als de wasmachine 3 maanden goed draait, e-koken (3 Alles-Beschermers, 3 Alles-Koker Start en 1 Premium per binnenplaats): nog '+eur(ek*EX.comp)+'.</p>'); }
   { const d=[["half maart 2027"],["eind maart 2027"],["half mei 2027"]][EX.tempo]; set("adv-tempo",["snel","zoals gepland","traag"][EX.tempo]);
     set("ad8res",'<p>Dan draait de eerste wasmachine rond <b>'+d[0]+'</b> 3 weken goed. Het blijft een richtdatum, geen deadline.</p>'); }
