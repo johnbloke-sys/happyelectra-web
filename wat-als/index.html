@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-192.png">
-<title>Wat als we…? DJ Electra en DJ Giro, Mengpaneel Festival 0.167 (Hi Happy Electra)</title>
+<title>Wat als we…? DJ Electra en DJ Giro, Mengpaneel Festival 0.168 (Hi Happy Electra)</title>
 <meta name="claude:search" content="Een muzikaal verhaal met een mengpaneel over een zonne-wasmachine op een binnenplaats. Je kijkt eerst een korte show met DJ Electra en DJ Giro, zin voor zin voorgelezen, en schuift later zelf aan prijs, huur en vergoedingen om te zien wat wasvrouwen, Mama en dochter en de groeipot overhouden. Dansende figuurtjes, schuiven, sterren en stappen naar een akkoord. Ook te zien als festival, rekenbord of mengpaneel.">
 <style>
 /* v5 (08-12-2026): geen tekst onder 14 px voor bezoekers; knoppen en pijltjes minstens 44 px; geen rood voor bezoekers (alleen in de reviewstand). */
@@ -973,9 +973,10 @@ html,body{height:100%}
       <div class="rv-list" id="rv-list"></div>
     </div>
   </section>
-  <p class="foot page-foot"><a href="https://happyelectra.africa/" target="_blank" rel="noopener">https://happyelectra.africa/</a> · versie 0.167</p>
+  <p class="foot page-foot"><a href="https://happyelectra.africa/" target="_blank" rel="noopener">https://happyelectra.africa/</a> · versie 0.168</p>
 </div>
 
+<script src="../rekenhart.js?v=0.168"></script>
 <script>
 (function(){
   "use strict";
@@ -1079,21 +1080,44 @@ html,body{height:100%}
   var ZEEP_STD = 2.80, WATER_STD = 1.70;
   var DATA = 8, KEUR = 150, VERVOER = 120, VERZ = 300, ONDERH = 241, VERV = 1144;
   var INLEG_EUR = 3223.12, JAREN = 8, MACH = 7;
+  var SEASON = { regen:20, gewoon:20, top:8, stil:4 }; /* aanname; sluit aan op Rendement (41,6 effectieve weken) */
+  var SEASON_STAD = {};
+  /* 0.168: knoppenbereik per getal: laag, tussenstap, basis, tussenstap, hoog (basis = de middelste knop) */
+  var BAND = { klant:[25,38,50], huur:[5,9,13], huurR:[4,6,8], vast:[30,50,70] };
+  /* 0.168 (besluit John 11-12): alle getallen komen uit het tabblad 'Rekenhart (leidend)' via ../rekenhart.js.
+     De getallen hierboven zijn de reserve als dat bestand niet laadt (bijvoorbeeld offline). */
+  (function(){
+    var H = window.HE_REKENHART, W = H && H.wassen;
+    if(!W) return;
+    function b(k, d){ var x = W[k]; return (x && typeof x.basis === "number" && isFinite(x.basis)) ? x.basis : d; }
+    function band(k, d){ var x = W[k]; return (x && isFinite(x.laag) && isFinite(x.basis) && isFinite(x.hoog) && x.laag < x.basis && x.basis < x.hoog) ? [x.laag, x.basis, x.hoog] : d; }
+    if(isFinite(H.koers) && H.koers > 0) K = H.koers;
+    SAMEN_T = b("samen_t", SAMEN_T); POT_T = b("pot_t", POT_T); ERF = b("erf", SAMEN_T + POT_T);
+    DATA = b("data", DATA); KEUR = b("keur", KEUR); VERVOER = b("vervoer", VERVOER); VERZ = b("verz", VERZ);
+    ONDERH = b("onderh", ONDERH); VERV = b("verv", VERV); ZEEP_STD = b("zeep", ZEEP_STD); WATER_STD = b("water", WATER_STD);
+    KLANT_DEF_GHS = b("klant", KLANT_DEF_GHS);
+    BAND.klant = band("klant", BAND.klant); BAND.huur = band("huur", BAND.huur); BAND.huurR = band("regenhuur", BAND.huurR); BAND.vast = band("vast", BAND.vast);
+    if(H.jaar){ Object.keys(H.jaar).forEach(function(st){ var j = H.jaar[st]; if(j && (j.regen + j.gewoon + j.top + j.stil) === 52) SEASON_STAD[st] = j; }); }
+    if(SEASON_STAD.Kumasi) SEASON = SEASON_STAD.Kumasi;
+  })();
+  /* het jaar van de stad bij de gekozen munt (andere steden gelijk aan Kumasi tot er eigen data is) */
+  function seasonNu(){ var st = { ghs:"Kumasi", kes:"Kitale", gnf:"Conakry", xof:"Dakar" }[curObj().id]; return SEASON_STAD[st] || SEASON; }
+  function bandOpts(t){ var lo = t[0], ba = t[1], hi = t[2]; function m(a, c){ var v = (a + c) / 2; return Math.abs(v - Math.round(v)) < 1e-9 ? v : Math.ceil(v); }
+    return [lo, m(lo, ba), ba, m(ba, hi), hi]; }
   var RESERVE_WK = (ONDERH + VERV + KEUR + VERVOER + VERZ) / 52;
   var INLEG_WK = (INLEG_EUR / JAREN) * K / MACH / 52;
-  var SEASON = { regen:20, gewoon:20, top:8, stil:4 }; /* aanname; sluit aan op Rendement (41,6 effectieve weken) */
-  var DEFAULT_KLANT_OPTS = [30, 33, 35, 38, 40];
+  var DEFAULT_KLANT_OPTS = bandOpts(BAND.klant);
 
   var VARS = [
-    { id:"klant", row:1, cls:"blauw", short:"Prijs",    lbl:"Wat de klant per teil betaalt, inclusief water en zeep", opts:DEFAULT_KLANT_OPTS.slice(), def:3, kind:"prijs",  ico:"munt" },
+    { id:"klant", row:1, cls:"blauw", short:"Prijs",    lbl:"Wat de klant per teil betaalt, inclusief water en zeep", opts:DEFAULT_KLANT_OPTS.slice(), def:2, kind:"prijs",  ico:"munt" },
     { id:"bet",   row:1, cls:"blauw", short:"Betalen",  lbl:"Klanten van de 10 die deze week betalen",                opts:[6,7,8,9,10],      def:3, kind:"betaal", ico:"hand" },
     { id:"teil",  row:1, cls:"blauw", short:"teilen/dag", lbl:"Teilen per wasvrouw op een Giro-dag",                  opts:[4,5,6.4,7,8],     def:2, kind:"teil",   ico:"teil" },
     { id:"vrouw", row:1, cls:"blauw", short:"Vrouwen",  lbl:"Wasvrouwen bij onze Giro",                               opts:[1,2,3,4,5],       def:1, kind:"vrouw",  ico:"vrouw" },
     { id:"dagen", row:1, cls:"blauw", short:"Dagen",    lbl:"Dagen dat Giro draait; de zevende dag is voor de huisvrouwen", opts:[2,3,4,5,6,7], def:5, kind:"dagen",  ico:"wasmach" },
     { id:"hand",  row:2, cls:"blauw", short:"Handwas",  lbl:"Teilen per wasvrouw op een handwasdag (0 betekent: nieuw werk)", opts:[0,2,3,4,5,6], def:3, kind:"teil",  ico:"emmer" },
-    { id:"huur",  row:2, cls:"paars", short:"Huur",     lbl:"Machinehuur per teil, de wasvrouw betaalt aan Mama en dochter", opts:[7,8,9,10,11], def:2, kind:"prijs", ico:"trommel" },
-    { id:"huurR", row:2, cls:"paars", short:"Regenhuur", lbl:"Machinehuur per teil in een regenweek (Giro draait 4 dagen of minder)", opts:[4,5,6,7,8], def:2, kind:"prijs", ico:"wolk" },
-    { id:"vast",  row:2, cls:"paars", short:"Vast",     lbl:"Vaste vergoeding per week voor Mama en dochter samen",   opts:[30,40,50,60,70],  def:2, kind:"vast",   ico:"boek" },
+    { id:"huur",  row:2, cls:"paars", short:"Huur",     lbl:"Machinehuur per teil, de wasvrouw betaalt aan Mama en dochter", opts:bandOpts(BAND.huur), def:2, kind:"prijs", ico:"trommel" },
+    { id:"huurR", row:2, cls:"paars", short:"Regenhuur", lbl:"Machinehuur per teil in een regenweek (Giro draait 4 dagen of minder)", opts:bandOpts(BAND.huurR), def:2, kind:"prijs", ico:"wolk" },
+    { id:"vast",  row:2, cls:"paars", short:"Vast",     lbl:"Vaste vergoeding per week voor Mama en dochter samen",   opts:bandOpts(BAND.vast),  def:2, kind:"vast",   ico:"boek" },
     { id:"water", row:3, cls:"giro", shape:"vat",   short:"Water",   lbl:"Water per teil met de hand; voor Giro schatten we een derde minder (eerst samen meten)", opts:[0,1,1.7,2.5,3.5], def:2, kind:"prijs", ico:"vat" },
     { id:"zeep",  row:3, cls:"giro", shape:"teil",  short:"Zeep",    lbl:"Zeep per teil, gelijk bij Giro en met de hand",            opts:[0,2,2.8,3.5,4.5],  def:2, kind:"prijs", ico:"teilg" },
     { id:"min",   row:3, cls:"giro", shape:"frame", short:"Minuten", lbl:"Minuten per wasbeurt in Giro",                             opts:[30,35,40,50,60],   def:2, kind:"min",   ico:"frame" }
@@ -1194,7 +1218,7 @@ html,body{height:100%}
     var wR = calcWeek(seasonOv("regen")), wG = calcWeek(seasonOv("gewoon")), wT = calcWeek(seasonOv("top")), wS = calcWeek(seasonOv("gewoon"), true);
     var Y = { isYear:true, wR:wR, wG:wG, wT:wT, wS:wS };
     var keys = ["ex","vrouwHand","vrouwMach","zwaarMinder","machTeilen","T","P","samen","samenT","afst","gp","afdr","potT","pot","over","data","reserve","inleg"];
-    keys.forEach(function(k){ Y[k] = SEASON.regen * wR[k] + SEASON.gewoon * wG[k] + SEASON.top * wT[k] + SEASON.stil * wS[k]; });
+    var SN = seasonNu(); keys.forEach(function(k){ Y[k] = SN.regen * wR[k] + SN.gewoon * wG[k] + SN.top * wT[k] + SN.stil * wS[k]; });
     Y.vast = wG.vast * 52; Y.hand = wG.hand; Y.vrouwen = wG.vrouwen; Y.capInfo = wG.capInfo; Y.capHit = wG.capHit; Y.idle = wG.idle;
     Y.mdPer = wG.mdPer; Y.hdPer = wG.hdPer; Y.marginMach = wG.marginMach; Y.regen = false; Y.huurE = wG.huurE; Y.regenClip = wG.regenClip;
     Y.machDay = wG.machDay; Y.handDay = wG.handDay; Y.teilWk = wG.T; Y.weeks = 52;
@@ -1243,7 +1267,7 @@ html,body{height:100%}
     try{
       var v = {}, c = {};
       VARS.forEach(function(x, i){ v[x.id] = idxState[i]; c[x.id] = customVal[i]; });
-      localStorage.setItem(STATE_KEY, JSON.stringify({ versie:5, v:v, c:c, klantOpts:VARS[0].opts, userKlant:userKlantGhs,
+      localStorage.setItem(STATE_KEY, JSON.stringify({ versie:6, v:v, c:c, klantOpts:VARS[0].opts, userKlant:userKlantGhs,
         cur:CURRENCIES[curCurIdx].id, per:PER, flavor:FLAVOR, style:styleIdx, steps:stepState, ans:ANS, fin:finStep, fseen:finSeen, rdone:realityDone, scene:curIdx, sent:sentInfo, rv:rvAns }));
     }catch(e){}
   }
@@ -1258,6 +1282,9 @@ html,body{height:100%}
       if(typeof s.userKlant === "number" && isFinite(s.userKlant)) userKlantGhs = clamp(s.userKlant, KLANT_MIN_GHS, KLANT_MAX_GHS);
       VARS.forEach(function(x, i){
         var k = Math.round(Number(s.v[x.id]));
+        /* 0.168: oude stand (versie 5) had machinehuur 7 tot 11; zoek dezelfde huur op de nieuwe knoppen */
+        if((s.versie || 5) < 6 && x.id === "huur" && isFinite(k) && k >= 0 && k < 5){
+          var oud = [7,8,9,10,11][k], bi = 0; x.opts.forEach(function(o, j){ if(Math.abs(o - oud) < Math.abs(x.opts[bi] - oud)) bi = j; }); k = bi; }
         if(isFinite(k) && k >= 0 && k < x.opts.length) idxState[i] = k;
         var cv = s.c ? s.c[x.id] : null;
         customVal[i] = (typeof cv === "number" && isFinite(cv) && cv >= 0) ? cv : null;
