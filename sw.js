@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zonton-pwa-v2-0165';
+const CACHE_NAME = 'zonton-pwa-v2-0166';
 /* 0.163: alleen wat nodig is om de site te openen; de 3D-pagina en de vertalingen worden pas geladen als iemand ze kiest.
    0.165 (besluit John 11-12): de startpagina maar één keer opslaan, en de Try-out Show pas als iemand hem opent (dan bewaart de offline-opslag hem vanzelf). */
 const CORE_ASSETS = [
