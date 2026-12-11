@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-192.png">
-<title>Wat als we…? DJ Electra en DJ Giro, Mengpaneel Festival v6.4 (Hi Happy Electra)</title>
+<title>Wat als we…? DJ Electra en DJ Giro, Mengpaneel Festival v6.5 (Hi Happy Electra)</title>
 <meta name="claude:search" content="Een muzikaal verhaal met een mengpaneel over een zonne-wasmachine op een binnenplaats. Je kijkt eerst een korte show met DJ Electra en DJ Giro, zin voor zin voorgelezen, en schuift later zelf aan prijs, huur en vergoedingen om te zien wat wasvrouwen, Mama en dochter en de groeipot overhouden. Dansende figuurtjes, schuiven, sterren en stappen naar een akkoord. Ook te zien als festival, rekenbord of mengpaneel.">
 <style>
 /* v5 (08-12-2026): geen tekst onder 14 px voor bezoekers; knoppen en pijltjes minstens 44 px; geen rood voor bezoekers (alleen in de reviewstand). */
@@ -780,6 +780,18 @@ html,body{height:100%}
 .topline{flex-wrap:wrap!important;row-gap:3px!important}
 .top-btns{flex-wrap:wrap;justify-content:flex-end}
 .exit-btn{font-size:13px!important;white-space:nowrap;padding:2px 8px!important}
+/* ===== v6.5 (akkoord John 11-12) ===== */
+#v-main:not(.in-fin) .stage-box:not(.asking):not(.tipping):not(.nerd) #stage-slot{min-height:var(--slotMin,175px);height:var(--slotFix,auto)!important}
+@media (min-width:600px){#v-main:not(.in-fin) .stage-box:not(.asking):not(.tipping):not(.nerd) #stage-slot{min-height:var(--slotMin,212px)}}
+.fader-slot{min-height:var(--faderH,126px)}
+.stage-box.asking,.stage-box.tipping{min-height:var(--stageNormH,var(--stageBoxH,170px))!important}
+.start-benefit{margin:8px 0 0;font-size:17px;font-weight:800;color:var(--indigo);text-align:center}
+.start-choice .again-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;font-size:17px;font-weight:700;border:2px solid var(--indigo);background:#eef1fb;color:var(--indigo);text-decoration:none}
+.c-fam{color:#6a3fe0;font-style:normal}.c-jv{color:#1f6fd1;font-style:normal}
+.send-short{list-style:none;margin:4px 0 6px;padding:0;display:flex;flex-direction:column;gap:4px;font-size:15px;line-height:1.25}
+.send-short .ss{color:#d6d0c2;font-size:18px}.send-short .ss.on{color:#e0a019}
+.send-more summary{cursor:pointer;font-weight:700;color:var(--indigo);min-height:36px;display:flex;align-items:center}
+.page-foot{font-size:14px}
 </style>
 </head>
 <body>
@@ -799,7 +811,7 @@ html,body{height:100%}
         </g>
       </svg>
     </div>
-    <h1 id="s-title"><svg class="title-ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="var(--indigo)"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="#fff" stroke-width="1.9"/></svg>Wat als we…?</h1>
+    <h1 id="s-title"><svg class="title-ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#e0a019"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="#fff" stroke-width="1.9"/></svg>Wat als we…?</h1>
     <button type="button" class="btn primary playbig" id="btn-play">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor"/></svg>
       Mixen!
@@ -809,13 +821,14 @@ html,body{height:100%}
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor"/></svg>
         Verder
       </button>
-      <button type="button" class="btn ghost" id="btn-again">Show opnieuw beleven</button>
+      <button type="button" class="btn soft again-btn" id="btn-again"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 4.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4 4v6h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Show opnieuw beleven</button>
       <button type="button" class="btn ghost" id="btn-fresh" hidden>Begin opnieuw</button>
     </div>
     <div class="type-wrap" aria-live="polite">
       <p class="type-l1" id="type1"></p>
       <p class="type-l2" id="type2"></p>
     </div>
+    <p class="start-benefit" id="start-benefit">Minder zwaar werk en extra geld op jullie erf.</p>
     <p class="start-p" id="start-first">Eerst leunen we achterover en kijken we. Daarna mixen we zelf.</p>
     <p class="start-p" id="start-msg" hidden></p>
     <div class="rv" id="rv-start">Reviewstand staat aan. Rode tekst met een nummer is een voorstel van Claude. Gewone bezoekers zien dit nooit. Onderaan de finale staat de lijst met ja en nee.</div>
@@ -824,7 +837,7 @@ html,body{height:100%}
   <!-- FESTIVAL EN MENGPANEEL -->
   <section class="card shell" id="v-main" hidden>
     <div class="topline" id="topline">
-      <p class="topline-title" id="m-title"><svg class="title-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="var(--indigo)"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="#fff" stroke-width="1.9"/></svg>Wat als we…?</p>
+      <p class="topline-title" id="m-title"><svg class="title-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#e0a019"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="#fff" stroke-width="1.9"/></svg>Wat als we…?</p>
       <div class="top-btns">
         <button type="button" class="btn cur-btn" id="c-cur" aria-label="Wissel munteenheid">GH₵</button>
         <button type="button" class="btn cur-btn" id="c-per" aria-label="Bedragen per week. Tik voor dag, week of jaar">Week</button>
@@ -947,7 +960,7 @@ html,body{height:100%}
       <div class="rv-list" id="rv-list"></div>
     </div>
   </section>
-  <p class="foot page-foot"><a href="https://happyelectra.africa/" target="_blank" rel="noopener">https://happyelectra.africa/</a></p>
+  <p class="foot page-foot"><a href="https://happyelectra.africa/" target="_blank" rel="noopener">https://happyelectra.africa/</a> · versie 6.5 · bijgewerkt 11-12-2026 10:03</p>
 </div>
 
 <script>
@@ -1462,7 +1475,7 @@ html,body{height:100%}
       var t = actx.currentTime;
       var inQ = typeof SCENES !== "undefined" && SCENES[curIdx] && SCENES[curIdx].finale;
       var isGiro = grooveMode === "giro";
-      var tgt = (!isBeatAudioOn() || grooveMode === "silent") ? 0.0001 : (inQ ? (isDucked ? 0.03 : 0.06) : (isGiro ? (isDucked ? 0.36 : 0.96) : (isDucked ? 0.18 : 0.74)));
+      var tgt = (!isBeatAudioOn() || grooveMode === "silent") ? 0.0001 : (inQ ? (isDucked ? 0.03 : 0.06) : (isGiro ? (isDucked ? 0.18 : 0.96) : (isDucked ? 0.18 : 0.74)));
       beatMaster.gain.cancelScheduledValues(t);
       beatMaster.gain.setTargetAtTime(tgt, t, (ramp || 0.18) * 0.35);
     }catch(e){}
@@ -2849,8 +2862,7 @@ html,body{height:100%}
   var SCENES = [
     /* ---------- BEZOEK 1: DE SHOW (één binnenplaats die stap voor stap groeit; de camera zoomt in op wat nieuw is) ---------- */
     { id:"welkom", v:1, speaker:"electra", mode:"silent", layers:0, stage:"dj", rack:0,
-      say:[S("Leun achterover en zet je geluid aan."), W("Welkom op het Binnenplaats Mengpaneel Festival!"),
-           W("In drie minuten zie je hoe een zonne-wasmachine minder zwaar werk en extra geld op jullie erf brengt.", null, "In 3 minuten: minder zwaar werk en extra geld.")] },
+      say:[W("Met een zonne-wasmachine: minder zwaar werk en extra geld op jullie erf.", null, "Minder zwaar werk en extra geld."), S("Welkom op het Binnenplaats Mengpaneel Festival!"), S("Leun achterover en zet je geluid aan.")] },
     { id:"droom", v:1, speaker:"electra", mode:"silent", layers:0, stage:"droom", rack:0,
       say:[S("Geld verdienen terwijl we slapen? Mooi bedacht.", { hold:900 }), S("Maar op ons erf wassen mensen gewoon met hun eigen handen.")] },
     { id:"erf", v:1, speaker:"electra", mode:"heart", layers:0, stage:"yard", rack:0, y0:{ wv1:"scrub", jump:{}, zoom:"wv" },
@@ -2904,17 +2916,17 @@ html,body{height:100%}
       say:[S("Sst…", { hold:650 }), S("Even ruimte maken allemaal."), W("Mijn naam is Giro, en ik ben ook DJ."), W("Techno with the Washing Machine!", null, null, "en-US")] },
     { id:"giro_vat", v:1, speaker:"giro", giroSolo:1, mode:"giro", layers:1, stage:"giro", rack:"giro", lit:[], out:[0],
       pre:{ k:"vat", sway:0 }, key:{ k:"vat", lit:[9], sway:1, ping:9 },
-      say:[S("Spoor één: mijn plastic vat — daarmee regel je het water!", { hold:600 }), W("Toets één: water.", null, "Toets 1: water")] },
+      say:[S("Spoor één: mijn plastic vat — daarmee regel je het water!", { hold:600 }), W("Knop één: water.", null, "Knop 1: water")] },
     { id:"giro_teil", v:1, speaker:"giro", giroSolo:1, mode:"giro", layers:2, stage:"giro", rack:"giro", lit:[9], out:[0],
       pre:{ k:"teil", sway:1 }, key:{ k:"teil", lit:[9,10], sway:2, ping:10 }, after:[{ dt:2500, sway:3 }, { dt:5000, sway:4 }, { dt:7500, sway:5 }],
-      say:[S("Spoor twee: mijn teil — voor de zeep!", { hold:600 }), W("Toets twee: zeep.", null, "Toets 2: zeep")] },
+      say:[S("Spoor twee: mijn teil — voor de zeep!", { hold:600 }), W("Knop twee: zeep.", null, "Knop 2: zeep")] },
     { id:"giro_frame", v:1, speaker:"giro", giroSolo:1, mode:"giro", layers:3, stage:"giro", rack:"giro", lit:[9,10], out:[0,1,2,3],
       pre:{ k:"frame", sway:5 }, key:{ k:"frame", lit:[9,10,11], sway:6, ping:11 },
-      say:[S("En spoor drie: de borstel op het frame — hoe lang een wasbeurt duurt!", { hold:600 }), W("Toets drie: minuten per wasbeurt.", null, "Toets 3: minuten per wasbeurt")] },
+      say:[S("En spoor drie: de borstel op het frame — hoe lang een wasbeurt duurt!", { hold:600 }), W("Knop drie: minuten per wasbeurt.", null, "Knop 3: minuten per wasbeurt")] },
     /* v5.8: vóór 'Kom maar terug' verdwijnt de Giro-voorstelling zodat alle 9 schuiven onbedekt verschijnen */
     { id:"giro_terug", v:1, speaker:"giro", giroSolo:1, mode:"giro", layers:4, stage:"yard", rack:"all", lit:L011, out:[0,1,2,3],
       pre:{ k:"frame", sway:6, wave:[] }, key:{ k:"full", sway:6, waveStep:500 },
-      say:[S("Kom maar terug op het erf!"), W("Alle twaalf toetsen samen — en los gaan!", null, "12 toetsen samen: iedereen danst!")] },
+      say:[S("Kom maar terug op het erf!"), W("Alle twaalf knoppen samen — en los gaan!", null, "12 toetsen samen: iedereen danst!")] },
     /* v5.8: alle 12 schuiven blijven zichtbaar tijdens het slot en de sterren */
     { id:"show_einde", v:1, speaker:"both", endCard:1, full:1, mode:"groove", layers:3, stage:"yard", rack:"all", lit:L011, out:[0,1,2,3],
       say:[S("Ons festival swingt, met DJ Electra en DJ Giro!"), W("Hoe vonden jullie de show? Geef jullie sterren.", { card:1 })] },
@@ -2926,7 +2938,7 @@ html,body{height:100%}
     { id:"tune_kl", v:2, speaker:"electra", interactive:"tune1", nextLbl:"Ga verder met het 2e spoor ▶", mode:"groove", layers:1, stage:"yard", rack:"electra", lit:L02, tap:L02, out:[0],
       say:[W("Tik boven voor meer, onder voor minder.", null, "▲ meer · ▼ minder"), W("En in het midden voor uitleg.", null, "midden: uitleg"),
            W("Springt iedereen op het podium? Dan gaat het goed.", null, "Iedereen springt = goed."),
-           W("Zakt iemand door de knieën? Dan wringt er iets.", null, "Iemand zakt door de knieën = daar wringt iets."), S("Probeer de prijs en de twee klant-schuiven maar eens.")] },
+           W("Zakt iemand door de knieën? Dan wringt er iets.", null, "Iemand zakt door de knieën = daar wringt iets."), S("Probeer de prijs en de twee klant-knoppen maar eens.")] },
     { id:"tune_wv", v:2, speaker:"electra", interactive:"tune2", nextLbl:"Ga verder met alle sporen ▶", mode:"groove", layers:2, stage:"yard", rack:"electra", lit:L05, tap:L05, out:[0],
       say:[S("Het tweede spoor klapt erbij!"), W("Mix nu ook de wasvrouwen, de dagen en de handwas, tot iedereen vrolijk springt.")] },
     { id:"tune_all", v:2, speaker:"electra", interactive:"tune3", nextLbl:"Ga verder naar de zon-test ▶", mode:"groove", layers:3, stage:"yard", rack:"all", lit:L011, tap:L011, out:[0,1,2,3],
@@ -2937,7 +2949,7 @@ html,body{height:100%}
     { id:"sun_test", v:2, speaker:"electra", interactive:"sun", nextLbl:"Stel nu jullie echte binnenplaats in ▶", mode:"groove", layers:3, stage:"yard", rack:"all", lit:L011, tap:L011, out:[0,1,2,3], showSun:1,
       say:[W("Tik nu eens op de zon rechtsboven!"), S("Zelfs als de regen valt of het bereik even hapert, kijk je hoe het potje overeind blijft."), S("Jullie eigen keuzes blijven gewoon bewaard.")] },
     { id:"realiteit", v:2, speaker:"both", interactive:"setup", mode:"groove", layers:3, stage:"yard", rack:"all", lit:L011, tap:L011, out:[0,1,2,3], showSun:1,
-      say:[W("Nu maken we hem echt van jullie erf: schuif voor schuif."), W("Eerst gaan alle twaalf schuiven helemaal omlaag."), W("Zet elke schuif precies zoals het echt is op jullie erf."), W("Tot slot bewaren en delen we jullie stand.")] },
+      say:[W("Nu maken we hem echt van jullie erf: knop voor knop."), W("Eerst gaan alle twaalf knoppen helemaal omlaag."), W("Zet elke knop precies zoals het echt is op jullie erf."), W("Tot slot bewaren en delen we jullie stand.")] },
     /* ---------- DEEL 4: CHILL ---------- */
     { id:"finale", v:2, speaker:"both", finale:1, mode:"groove", layers:3, stage:"yard", rack:0, lit:L011, tap:L011, out:[0,1,2,3], showSun:1, say:[] }
   ];
@@ -3138,7 +3150,7 @@ html,body{height:100%}
     if(show.length > 0){
       var rainCover = R.regen && R.gp < -0.5;
       var c1 = R.hand === 0 ? money(Math.max(0, R.ex)) : moneySigned(R.ex);
-      var s1 = R.hand === 0 ? "extra inkomen" : (R.ex >= 0 ? "meer dan met de hand" : "minder dan met de hand");
+      var s1 = R.ex >= 0 || R.hand === 0 ? "extra inkomen" : "minder inkomen";
       var gpTxt = rainCover ? money(0) : money(R.gp);
       var s4 = R.gp >= -0.5 ? "voor de binnenplaats" : (rainCover ? "reservepot vult " + money(-R.gp) + " aan" : "nog niet rond");
       var vNow = [c1, money(R.samen), money(R.afst), gpTxt];
@@ -3159,11 +3171,11 @@ html,body{height:100%}
         : "Naar Hi Happy Electra: werk op afstand " + money(R.afst) + " en groeipot " + money(R.gp) + ". In de groeipot: " + money(R.inleg) + " inleg terug en " + money(overAmt) + " wat over is.")
         + (yr ? " Een jaar is 20 regenweken, 20 gewone weken, 8 topweken en 4 stille weken (aanname)." : "");
       var pair = show.indexOf(2) >= 0;
-      var wvSub = R.hand === 0 ? "extra inkomen" : (R.ex >= 0 ? "extra boven handwas" : "onder handwas");
+      var wvSub = R.ex >= 0 || R.hand === 0 ? "extra inkomen" : "minder inkomen";
       if(FLAVOR !== "nerd") strip.innerHTML =
         '<div class="onum o3' + (show.indexOf(0) < 0 ? ' off' : (vDip ? ' dip' : '')) + hit(0) + '"><span>Wasvrouw</span><b>' + c1 + '</b><small>' + wvSub + '</small></div>'
-        + '<div class="onum o3 mid' + (show.indexOf(1) < 0 ? ' off' : '') + (hit(1) || hit(2)) + '"><span>Mama en dochter</span>' + (pair ? '<span>+ John en Viviana</span>' : '') + '<b>' + vNow[1] + (pair ? ' + ' + vNow[2].replace(/^[^0-9-]*/, "") : '') + '</b></div>'
-        + '<div class="onum o3 groei-box' + (show.indexOf(3) < 0 ? ' off' : (gpDip ? ' dip' : '')) + hit(3) + '"><span>Groeipot</span><b>' + vNow[3] + '</b></div>';
+        + '<div class="onum o3 mid' + (show.indexOf(1) < 0 ? ' off' : '') + (hit(1) || hit(2)) + '"><span class="c-fam">Mama en dochter</span>' + (pair ? '<span class="c-jv">+ John en Viviana</span>' : '') + '<b><i class="c-fam">' + vNow[1] + '</i>' + (pair ? ' + <i class="c-jv">' + vNow[2].replace(/^[^0-9-]*/, "") + '</i>' : '') + '</b></div>'
+        + '<div class="onum o3 groei-box' + (show.indexOf(3) < 0 ? ' off' : (gpDip ? ' dip' : '')) + hit(3) + '"><span>Groeipot</span><b>' + vNow[3] + '</b>' + (rainCover || (R.regen && R.gp <= 0.5) ? '<small>reservepot vangt op</small>' : '') + '</div>';
       else strip.innerHTML =
         '<div class="onum' + (show.indexOf(0) < 0 ? ' off' : (vDip ? ' dip' : '')) + hit(0) + '"><span>Wasvrouw</span><b>' + c1 + '</b><small>' + s1 + '</small><div class="od">' + d1 + '</div></div>'
         + '<div class="onum' + (show.indexOf(1) < 0 ? ' off' : '') + hit(1) + '"><span>Mama en dochter</span><b>' + vNow[1] + '</b><small>samen</small><div class="od">' + d2 + '</div></div>'
@@ -3377,8 +3389,8 @@ html,body{height:100%}
     if(k === "wv943") return [S("Nu een paar korte vragen voor de wasvrouwen."), S(Q[943].q)];
     if(k === "wv944") return [S(Q[944].q)];
     if(k === "wv945") return [S(Q[945].q)];
-    if(k === "wv947_946") return [S("Kijk rustig naar de bedragen op het scherm."), S("Vinden jullie dit eerlijk?"), S("En hoeveel sterren geven jullie?")];
-    if(k === "slot") return [S("Kijk rustig naar het overzicht op het scherm."), S("Hoe blij zijn jullie ermee?"), S("Daarna delen we het anoniem met John en Viviana.")];
+    if(k === "wv947_946") return [S("Kijk rustig naar de bedragen op het scherm."), S("Vinden jullie dit eerlijk?")];
+    if(k === "slot") return [S("Dit sturen we anoniem naar John en Viviana."), S("Klopt het zo?")];
     if(k === "dank") return [S("Dank jullie wel voor jullie bezoek aan het Festival!"), S("Jullie antwoorden zijn anoniem met John en Viviana gedeeld.")];
     return [];
   }
@@ -3420,6 +3432,16 @@ html,body{height:100%}
       + '<div><span>Extra per week</span><b>' + (R.hand === 0 ? money(R.ex) : moneySigned(R.ex)) + '</b></div>'
       + '</div>';
   }
+  /* v6.5: kort verzendvenster: drie regels en de sterren die jullie na de show gaven */
+  function shortSend(){
+    var R = calcWeek(seasonOv("gewoon")), s = ANS[941] ? ANS[941].nr : 0, st = "";
+    for(var i = 1; i <= 5; i++) st += '<span class="ss' + (i <= s ? ' on' : '') + '" aria-hidden="true">★</span>';
+    return '<ul class="send-short">'
+      + '<li><b>Wasvrouw</b> ' + (R.hand === 0 ? money(Math.max(0, R.ex)) : moneySigned(R.ex)) + ' extra inkomen per week</li>'
+      + '<li><b class="c-fam">Mama en dochter</b> ' + money(R.samen) + ' · <b class="c-jv">John en Viviana</b> ' + money(R.afst) + '</li>'
+      + '<li><b>Groeipot</b> ' + money(R.gp) + ' per week</li>'
+      + '<li><b>Sterren voor de show</b> <span class="ss-row">' + st + '</span>' + (s ? ' ' + s + ' van 5' : ' nog niet gegeven') + '</li></ul>';
+  }
   function kpiSlot(){
     var R = calcWeek(seasonOv("gewoon"));
     return '<div class="kpi">'
@@ -3438,7 +3460,7 @@ html,body{height:100%}
         + '<button type="button" class="btn" data-ok947="2" aria-pressed="' + (ok === 2) + '" style="' + (ok === 2 ? 'background:var(--amber);border-color:#b37200;color:#fff' : 'border-color:rgba(217,142,4,.65)') + '">Eerst samen bespreken</button>'
         + '<button type="button" class="btn" data-ok947="5" aria-pressed="' + (ok === 5) + '">Anders, namelijk …</button></div>';
       if(andersOpen[947] || ok === 5) h += '<div class="q-anders"><input type="text" maxlength="300" data-qin="947" value="' + esc(a947 && ok === 5 ? a947.txt.replace(/^Anders: /, "") : "") + '" aria-label="Jouw eigen antwoord"><button type="button" class="btn primary" data-qok="947">OK</button></div>';
-      h += '<div style="margin-top:10px">' + starRow(946, true) + '</div></div>';
+      h += '</div>';
       return h;
     }
     if(k === "slot"){
@@ -3446,9 +3468,8 @@ html,body{height:100%}
       return '<div class="fcard plain">'
         + '<div class="send-preview" aria-label="Informatie die wordt verzonden">'
         + '<p class="send-preview-hdr">Dit is de informatie die wordt verzonden:</p>'
-        + kpiSlot()
-        + '<div style="margin:2px 0">' + starRow(942, true) + '</div>'
-        + '<div class="share-txt">' + esc(lines.join("\n")) + '</div>'
+        + shortSend()
+        + '<details class="send-more"><summary>Meer</summary><div class="share-txt">' + esc(lines.join("\n")) + '</div></details>'
         + '<p class="send-note">' + esc(Q[952].q) + '</p>'
         + '</div>'
         + qBlock(952, true)
@@ -3609,7 +3630,7 @@ html,body{height:100%}
     function st(r){ return ANS[r] ? ANS[r].nr : "open"; }
     return [
       "Ons voorstel: klant " + price(own("klant")) + " per teil, huur " + price(own("huur")) + " (regenweek " + price(Math.min(own("huurR"), own("huur"))) + "), Mama en dochter samen " + money(own("vast")) + " per week vast.",
-      "Per week: wasvrouw " + (R.hand === 0 ? money(R.ex) : moneySigned(R.ex)) + " extra boven handwas, Mama en dochter samen " + money(R.samen) + ", John en Viviana " + money(R.afst) + ", groeipot " + money(R.gp) + ".",
+      "Per week: wasvrouw " + (R.hand === 0 ? money(R.ex) : moneySigned(R.ex)) + " extra inkomen, Mama en dochter samen " + money(R.samen) + ", John en Viviana " + money(R.afst) + ", groeipot " + money(R.gp) + ".",
       "Sterren: show " + st(941) + ", wasvrouwen " + st(946) + ", voorstel " + st(942) + "."
     ];
   }
@@ -4314,9 +4335,36 @@ html,body{height:100%}
     cap = Math.min(cap, Math.round((box.clientWidth - 16) * 0.40) + sh + 18);
     var h = Math.max(170, Math.min(cap, Math.round(avail)));
     document.documentElement.style.setProperty("--stageBoxH", h + "px");
+    /* v6.5: hoogte van het podium onthouden, zodat het bij de sterren of een vraag even hoog blijft */
+    if(!box.classList.contains("asking") && !box.classList.contains("tipping") && !box.classList.contains("nerd")) document.documentElement.style.setProperty("--stageNormH", box.offsetHeight + "px");
+    /* v6.5: alleen op schermen waar de knoppen anders onder het scherm vallen: binnenplaats en knoppen iets lager, tot alles past */
+    var root = document.documentElement.style;
+    /* zonder iets weg te halen eerst meten: hoeveel valt er onder het scherm (of is er weer ruimte)? */
+    var over = ctrl.getBoundingClientRect().bottom + (window.scrollY || 0) - window.innerHeight + 6;
+    var sl = $("stage-slot"), fixed = !!root.getPropertyValue("--slotFix");
+    /* bij een vraag in het podium (prijs, sterren): het podium mag dan korter, zodat de knoppen in beeld blijven */
+    if(over > 0 && (box.classList.contains("asking") || box.classList.contains("tipping"))){
+      var nh = parseFloat(root.getPropertyValue("--stageNormH")) || box.offsetHeight;
+      root.setProperty("--stageNormH", Math.max(120, Math.round(nh - over)) + "px");
+      over = ctrl.getBoundingClientRect().bottom + (window.scrollY || 0) - window.innerHeight + 6;
+    }
+    if(over > 0 || (fixed && over < -8)){
+      var curS = sl ? sl.offsetHeight : 175, curF = parseFloat(root.getPropertyValue("--faderH")) || 126;
+      var slot = Math.min(330, Math.max(112, Math.round(curS - over)));
+      var rest = over - (curS - slot), fad = curF;
+      if(rest > 0) fad = Math.max(100, curF - Math.ceil(rest / 2));
+      else if(rest < -8 && curF < 126) fad = Math.min(126, curF - Math.floor(rest / 2));
+      root.setProperty("--slotMin", Math.min(slot, 175) + "px"); root.setProperty("--slotFix", slot + "px");
+      if(sl){ sl.style.setProperty("height", slot + "px", "important"); sl.style.setProperty("min-height", slot + "px", "important"); sl.style.setProperty("max-height", slot + "px", "important"); sl.style.setProperty("flex", "0 0 " + slot + "px", "important"); }
+      if(fad < 126) root.setProperty("--faderH", fad + "px"); else root.removeProperty("--faderH");
+      if(!box.classList.contains("asking") && !box.classList.contains("tipping") && !box.classList.contains("nerd")) root.setProperty("--stageNormH", box.offsetHeight + "px");
+    }
+    if(sl && (box.classList.contains("asking") || box.classList.contains("tipping") || box.classList.contains("nerd") || !root.getPropertyValue("--slotFix"))){ ["height", "min-height", "max-height", "flex"].forEach(function(p){ sl.style.removeProperty(p); }); }
     if($("yard")) setVB(fitBox(ZBOX[zoomName] || ZBOX.all));
   }
   window.addEventListener("resize", function(){ setTimeout(fitStage, 80); });
+  /* v6.5: opnieuw passen als er iets bijkomt (bijvoorbeeld de knop 'Ga verder') */
+  try{ var fsT = 0, fsRO = new ResizeObserver(function(){ clearTimeout(fsT); fsT = setTimeout(fitStage, 60); }); ["mix-next-wrap", "rack-wrap", "subbox", "out-strip", "stage-box", "story-ctrl"].forEach(function(id){ var el = document.getElementById(id); if(el) fsRO.observe(el); }); }catch(e){}
   window.__fest = {
     go:function(i){ playScene(i); }, ids:function(){ return SCENES.map(function(s){ return s.id; }); }, count:function(){ return SCENES.length; },
     visit:function(i){ return SCENES[i].v; }, idx:function(id){ return sceneIx(id); }, V2:V2_START, FINIDX:FIN_IDX,

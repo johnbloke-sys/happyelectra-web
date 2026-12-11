@@ -1,16 +1,12 @@
-const CACHE_NAME = 'zonton-pwa-v2-0156';
+const CACHE_NAME = 'zonton-pwa-v2-0163';
+/* 0.163: alleen wat nodig is om de site en de Try-out Show te openen; de 3D-pagina en de vertalingen worden pas geladen als iemand ze kiest */
 const CORE_ASSETS = [
   './',
   './index.html',
-  './3d.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
-  './tr_fr.js?v=0.156',
-  './tr_es.js?v=0.156',
-  './tr_sw.js?v=0.156',
-  './tr_tw.js?v=0.156',
-  './tr_su.js?v=0.156'
+  './wat-als/index.html'
 ];
 
 self.addEventListener('install', (event) => {
