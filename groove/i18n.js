@@ -284,7 +284,7 @@ window.SOLAR_BEAT_I18N = (function () {
     { word: "KOOL", hint: "⚫ Zwarte brandstof die je niet meer hoeft te kopen.", cat: "kook" },
     { word: "GELD", hint: "💰 Bespaard door samen te wassen en koken.", cat: "samen" },
     { word: "TAAK", hint: "✅ Elke klus krijgt een eerlijke vergoeding.", cat: "samen" },
-    { word: "LOON", hint: "🤝 Eerlijke betaling per gewerkt uur.", cat: "samen" },
+    { word: "DEEL", hint: "🤝 Eerlijke vergoeding voor ieders aandeel.", cat: "samen" },
     { word: "PLAN", hint: "🗺️ Samen bedacht voor de hele buurt.", cat: "samen" },
     { word: "TEAM", hint: "🙌 Bouwers, Mama en helpers samen sterk.", cat: "samen" },
     { word: "MAMA", hint: "👩🏾 Beheert de machine op de binnenplaats.", cat: "was" },
@@ -303,7 +303,7 @@ window.SOLAR_BEAT_I18N = (function () {
     { word: "KOKEN", hint: "🍲 Schoon en snel vanuit de groeipot.", cat: "kook" },
     { word: "RIJST", hint: "🍚 Staat zo op tafel op zonnestroom.", cat: "kook" },
     { word: "DELEN", hint: "🤝 Samen betalen, samen profiteren.", cat: "samen" },
-    { word: "STOVE", hint: "🔌 Elektrisch kookstel op schone stroom.", cat: "kook" },
+    { word: "WARMT", hint: "🔥 Warmt rustig op met schone zonnestroom.", cat: "kook" },
     { word: "LADER", hint: "⚡ Vult de accu wanneer de zon schijnt.", cat: "was" },
     { word: "PLAAT", hint: "🍳 Kookoppervlak dat veilig warm wordt.", cat: "kook" },
     { word: "FRAME", hint: "🏗️ Stevig staal dat de waston draagt.", cat: "was" },
@@ -555,69 +555,66 @@ window.SOLAR_BEAT_I18N = (function () {
     return out;
   }
 
-  // 20 creatieve Hoera-tussenstanden (NL volledig + meertalige versies)
+  // 20 creatieve Hoera-tussenstanden (speels, zonder loze beloftes)
   const MILESTONES_NL = [
-    { icon: "☀️", title: "Zonlicht op het dak!", story: "De eerste 5 woorden zijn binnen! De zonnepanelen warmen op en de eerste waston begint zachtjes te draaien." },
-    { icon: "🫧", title: "Fris sop, geen rugpijn!", story: "10 rondes gehaald! Het watervat is gevuld en de was wordt zonder schrobben stralend schoon." },
-    { icon: "💪", title: "De Kledingpers juicht!", story: "15 woorden! Met één lichte druk op de hefboom drupt het katoen niet meer — tijd over voor muziek!" },
-    { icon: "🍲", title: "Eerste vonk voor E-Koken!", story: "20 rondes! De eerste besparing zit in de groeipot: de rookvrije kookpot komt al in zicht." },
-    { icon: "🔋", title: "Accu op volle kracht!", story: "25 woorden — een kwart van de reis! Zelfs als er een wolk langs schuift, draait jouw ritme gewoon door." },
-    { icon: "🌿", title: "Schone lucht in de keuken!", story: "30 rondes! Geen houtskool, geen prikkende ogen — alleen de geur van vers eten op zonnestroom." },
-    { icon: "🤝", title: "Eerlijk gedeeld in de buurt!", story: "35 woorden! Elke wasbeurt helpt de Mama, de helpers én de spaarpot van de binnenplaats vooruit." },
-    { icon: "🥁", title: "De binnenplaats danst!", story: "40 rondes gehaald! Het ritme van de waston en het pruttelen van de pan klinken samen als een feest." },
-    { icon: "📓", title: "Twee handtekeningen gezet!", story: "45 woorden! Alles staat netjes in het kasboek én op de telefoon — transparant en samen sterk." },
-    { icon: "🏆", title: "Halverwege: 50 rondes!", story: "HALVEWEGE! Van schone witte doeken tot dampende rijst zonder rook: jij bent een echte Solar Beat-held!" },
-    { icon: "🌴", title: "De Groeipot bloeit open!", story: "55 rondes! Uit de kokosnoot groeit nu genoeg spaargeld voor het eerste elektrische kookstel in de straat." },
-    { icon: "⚡", title: "Vierentwintig volt magie!", story: "60 woorden! Stil, krachtig en rechtstreeks van de zon — zo klinkt de toekomst van elke binnenplaats." },
-    { icon: "👕", title: "Zes manden stralend wit!", story: "65 rondes! De waslijnen hangen vol in de avondbries, en niemand heeft pijn in de rug." },
-    { icon: "🍛", title: "Feestmaal op zonnestroom!", story: "70 woorden! De soep en rijst zijn in recordtijd gaar, terwijl de buren samen meezingen." },
-    { icon: "🛠️", title: "Meester-bouwer van de buurt!", story: "75 rondes — driekwart klaar! Schema's, begrenzers en omvormers hebben geen geheimen meer voor jou." },
-    { icon: "🌬️", title: "Adem diep in: rookvrij!", story: "80 woorden! De hele straat merkt het verschil: frisse lucht bij het koken en rust bij het wassen." },
-    { icon: "🏦", title: "Reservepot gevuld!", story: "85 rondes! Slim vooruitgedacht: er is altijd budget voor onderhoud, zodat elke machine blijft draaien." },
-    { icon: "🎸", title: "Gitaar-solo op het dak!", story: "90 woorden! Nog maar tien rondes te gaan — de hele binnenplaats klapt mee op jouw groove!" },
-    { icon: "🌟", title: "Bijna bij de 100!", story: "95 rondes gehaald! E-wassen en e-koken lopen als een zonnetje. Klaar voor de grote finale?" },
-    { icon: "👑", title: "100 RONDES — SOLAR LEGENDE!", story: "Ongelooflijk! Je hebt alle 100 woorden uitgespeeld! Van het eerste zonnestraaltje tot een rookvrije, bloeiende binnenplaats: jij hebt het ritme veroverd!" }
+    { icon: "☀️", title: "Zonlicht op het ritme!", story: "De eerste 5 woorden zijn binnen! Jouw groove draait al net zo soepel als een proefrondje met de zonne-waston." },
+    { icon: "🫧", title: "Lichter wassen in gedachten!", story: "10 rondes gehaald! Stel je voor: minder zwaar handwerk bij het watervat en wat extra tijd voor muziek." },
+    { icon: "💪", title: "De Kledingpers klapt mee!", story: "15 woorden! Met een slimme hefboom proberen we het wringen lichter te maken — stap voor stap testen we wat werkt." },
+    { icon: "🍲", title: "Eerste vonk voor E-Koken!", story: "20 rondes! Wat als de ervaring met e-wassen later ook de weg opent naar schoner elektrisch koken?" },
+    { icon: "🔋", title: "Accu op ritme!", story: "25 woorden — een kwart van de reis! Ook als er een wolk langs schuift, houdt jouw beat het tempo vast." },
+    { icon: "🌿", title: "Dromen van frisse lucht!", story: "30 rondes! Minder rook in de keuken is een mooi doel waar we samen rustig naartoe meten en bouwen." },
+    { icon: "🤝", title: "Samen sterker in de buurt!", story: "35 woorden! Elke stap begint met luisteren naar de Mama, de helpers en iedereen op de binnenplaats." },
+    { icon: "🥁", title: "De binnenplaats jamt mee!", story: "40 rondes gehaald! Het ritme van het watervat en jouw letter-groove klinken samen als een feest." },
+    { icon: "📓", title: "Twee handtekeningen!", story: "45 woorden! Eerlijk bijhouden op papier én op de telefoon: zo weet iedereen waar hij aan toe is." },
+    { icon: "🏆", title: "Halverwege: 50 rondes!", story: "HALVERWEGE! Vijftig woorden vol zon, muziek en ideeën rond e-wassen en e-koken — lekker bezig!" },
+    { icon: "🌴", title: "De Groeipot als idee!", story: "55 rondes! Wat als een gezamenlijke spaarpot op termijn helpt om stap voor stap nieuwe apparaten te testen?" },
+    { icon: "⚡", title: "Vierentwintig volt groove!", story: "60 woorden! Eenvoudig, stevig en lokaal te repareren — precies zoals een goede beat in elkaar zit." },
+    { icon: "👕", title: "Witte doeken in de bries!", story: "65 rondes! Zes manden katoen in gedachten aan de lijn, terwijl jouw 4 muzieksporen volop meedraaien." },
+    { icon: "🍛", title: "Samen proeven en proberen!", story: "70 woorden! Of het nu om wassen of koken gaat: we beloven niets vooraf, we testen alles eerst in het echt." },
+    { icon: "🛠️", title: "Meester-bouwer in de dop!", story: "75 rondes — driekwart klaar! Schema's, begrenzers en omvormers hebben weinig geheimen meer voor jou." },
+    { icon: "🌬️", title: "Adem in, adem uit!", story: "80 woorden! Frisse lucht en minder gesjouw — daar blijven we nuchter en samen stap voor stap aan werken." },
+    { icon: "🏦", title: "Slim denken aan onderhoud!", story: "85 rondes! Een reservepotje voor slijtdelen en reparaties hoort bij elk eerlijk plan." },
+    { icon: "🎸", title: "Gitaar-solo op de binnenplaats!", story: "90 woorden! Nog maar tien rondes te gaan — laat alle 4 de sporen nog één keer knallen!" },
+    { icon: "🌟", title: "Bijna bij de 100!", story: "95 rondes gehaald! Van het eerste zonnestraaltje tot een complete mix. Klaar voor de laatste vijf?" },
+    { icon: "👑", title: "100 RONDES — SOLAR LEGENDE!", story: "Ongelooflijk! Je hebt alle 100 woorden uitgespeeld! Dank voor het meespelen en meedromen op het ritme van Solar Beat 9×6!" }
   ];
 
   const MILESTONE_TEMPLATES = {
     en: {
-      titles: ["Sunlight on the roof!", "Fresh wash, strong back!", "The Clothes Press cheers!", "First spark for E-Cooking!", "Solar Beat Milestone!"],
+      titles: ["Sunlight on the beat!", "Lighter wash, more music!", "The Clothes Press cheers!", "What if we e-cook too?", "Solar Beat Milestone!"],
       stories: [
-        (r) => r + " rounds complete! Solar panels warm up and the washing drum spins smoothly without heavy scrubbing.",
-        (r) => r + " rounds! Clean white cotton dries in the breeze while the growth pot saves for smoke-free e-cooking.",
-        (r) => r + " rounds! No charcoal, no stinging smoke — just fresh air, warm meals, and great rhythm!"
+        (r) => r + " rounds complete! Imagine lighter laundry days and extra time for music — we test every step in real life first.",
+        (r) => r + " rounds! Step by step, listening and measuring together toward cleaner washing and e-cooking, without empty promises."
       ]
     },
     es: {
-      titles: ["¡Sol sobre el techo!", "¡Ropa limpia sin dolor!", "¡Chispa para e-cocinar!", "¡Aire sano sin humo!", "¡Logro Solar Beat!"],
+      titles: ["¡Sol en el ritmo!", "¡Lavado más ligero!", "¿Y si también e-cocinamos?", "¡Aire limpio como meta!", "¡Logro Solar Beat!"],
       stories: [
-        (r) => "¡" + r + " rondas logradas! El panel solar carga el tambor y el lavado gira sin esfuerzo.",
-        (r) => "¡" + r + " rondas! El ahorro crece hacia una cocina eléctrica limpia y sin humo para toda la familia."
+        (r) => "¡" + r + " rondas logradas! Paso a paso probamos juntos ideas de lavado y cocina solar, sin promesas vacías."
       ]
     },
     fr: {
-      titles: ["Soleil sur le toit !", "Linge propre, dos léger !", "Cap sur l'e-cuisine !", "Air pur sans fumée !", "Étape Solar Beat !"],
+      titles: ["Soleil sur le rythme !", "Lessive plus légère !", "Et si on testait l'e-cuisine ?", "Cap sur un air plus pur !", "Étape Solar Beat !"],
       stories: [
-        (r) => r + " manches réussies ! Le tambour solaire tourne doucement et libère du temps pour la musique.",
-        (r) => r + " manches ! La cagnotte grandit vers une cuisine électrique propre, rapide et sans fumée."
+        (r) => r + " manches réussies ! Pas à pas, nous testons ensemble le lavage et la cuisson solaires, sans fausses promesses."
       ]
     },
     sw: {
-      titles: ["Jua juu ya paa!", "Nguo safi bila uchovu!", "Hatua ya jiko la umeme!", "Hewa safi bila moshi!", "Bingwa wa Solar Beat!"],
+      titles: ["Jua kwenye mdundo!", "Kufua kwa urahisi zaidi!", "Hatua ya kujaribu e-kupika!", "Ndoto ya hewa safi!", "Hatua ya Solar Beat!"],
       stories: [
-        (r) => "Raundi " + r + " zimekamilika! Kufua kwa jua kunaleta muda zaidi na akiba kwa jiko safi la umeme."
+        (r) => "Raundi " + r + " zimekamilika! Hatua kwa hatua tunajaribu na kupima pamoja bila ahadi tupu."
       ]
     },
     tw: {
-      titles: ["Owia wɔ dan atifi!", "Ntoma fitaa a akyi nyɛ yaw!", "Anyinam aduane noa!", "Mframa pa a wusie nni mu!", "Solar Beat nkonimdie!"],
+      titles: ["Owia wɔ dwom no mu!", "Ntoma horo a ɛyɛ mmerɛw!", "Yɛsɔ anyinam noa hwɛ!", "Mframa pa anidasoɔ!", "Solar Beat nkonimdie!"],
       stories: [
-        (r) => "Fã " + r + " awie! Owia ntoma horo ne anyinam aduane noa de mframa pa ne anigyeɛ ba fie!"
+        (r) => "Fã " + r + " awie! Yɛbom sɔ hwɛ nkakrankakra de hwehwɛ ɔkwan pa a bɔhyɛ hunu nni mu."
       ]
     },
     su: {
-      titles: ["Soge banxi fari!", "Dugi gbeengbeenma!", "E-gbee fɔlɔma!", "Foye fanyi tɛxuitare!", "Solar Beat sɛɛwa!"],
+      titles: ["Soge sigi kui!", "Dugi xaa nɔxun!", "E-gbee matɔxɔ!", "Foye fanyi yigi!", "Solar Beat sɛɛwa!"],
       stories: [
-        (r) => "Kɛrɛn " + r + " bara gbo! Soge dugi xaa nun e-gbee foye fanyi nun sɛɛwa xanima banxi kui!"
+        (r) => "Kɛrɛn " + r + " bara gbo! Muxu birin a matɔxɔma dɔndɔrɔti, layiri fuu mu na."
       ]
     }
   };

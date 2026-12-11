@@ -235,7 +235,7 @@ details summary{min-height:44px;display:list-item;padding-top:10px;padding-botto
 .s7star.on{color:#f2a900;background:#fff3cc}
 .s7ok{margin:12px 0 0;font-weight:600}
 </style>
-<script src="rekenhart.js?v=0.171"></script>
+<script src="rekenhart.js?v=0.172"></script>
 </head><body>
 <!-- VERBORGEN OPMERKING VOOR AI (van John). Regels bij elke wijziging aan deze pagina:
  1. Actualiseer altijd de tijd: zet in de variabele modelStamp de huidige datum en tijd, in de vorm "Bijgewerkt: 27-10-2026 08:03" (de pagina toont "Bijgewerkt: " + modelStamp).
@@ -1424,7 +1424,7 @@ const PRESET = {
   hh_mix:{hkGroot:0,hkKlein:4,hkZakje:0,gasMaat:3,gasKeer:1,gasBedrag:62,hkRest:20,gasRest:50}};
 const seenN=new Set(); const BASE0 = Object.assign({}, BASE); /* vaste testwaarden voor de Rekencontrole: gedeelde instellingen uit de database mogen die niet veranderen */
 let S = Object.assign({}, BASE);
-let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ /* 0.95 */ /* 0.96 */ /* 0.97 */ /* 0.134 */ /* 0.135 */ modelStamp="11-12-2026 17:53 (version 0.171)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
+let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ /* 0.95 */ /* 0.96 */ /* 0.97 */ /* 0.134 */ /* 0.135 */ modelStamp="11-12-2026 19:13 (version 0.172)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
 window.__cur=function(){return curPref};
 
 /* ---------- Rollen ---------- */
@@ -6455,7 +6455,9 @@ window.__johnJump=function(mode){
     }
     if(!window.__heGlobalAudioStopBound){
       window.__heGlobalAudioStopBound=true;
+      window.__heStopReaders=window.__heStopReaders||[];
       window.__heStopAllAudio=function(){
+        try{ (window.__heStopReaders||[]).forEach(function(fn){ try{ fn(); }catch(e){} }); }catch(e){}
         try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
         try{ document.querySelectorAll("audio,video").forEach(function(m){ try{ m.pause(); }catch(e){} }); }catch(e){}
         try{ document.querySelectorAll("iframe").forEach(function(fr){ try{ if(fr.contentWindow) fr.contentWindow.postMessage({type:"he-stop-audio"},"*"); }catch(e){} }); }catch(e){}
@@ -6465,30 +6467,29 @@ window.__johnJump=function(mode){
       window.addEventListener("beforeunload",window.__heStopAllAudio);
     }
     var bEsc=document.getElementById("escapebtn"), escBox=document.getElementById("escapebox"), bGroove=document.getElementById("groovebtn");
+    var escLbls={nl:"Laat de buitenwereld even verdwijnen",en:"Let the outside world disappear for a while",es:"Deja que el mundo exterior desaparezca un rato",fr:"Laisse le monde extérieur disparaître un instant",sw:"Acha dunia ya nje itoweke kwa muda",tw:"Ma abɔnten wiase no nyera kakra",su:"A lu duniɲa xa yɛtɛ dɔxɔ lɔxɔ fanyi"};
+    var grvLbls={nl:"Solar Beat 9×6 — Speel het Woord-Ritme",en:"Solar Beat 9×6 — Play the Word Rhythm",es:"Solar Beat 9×6 — Juega el Ritmo",fr:"Solar Beat 9×6 — Joue le Rythme",sw:"Solar Beat 9×6 — Cheza Mdundo",tw:"Solar Beat 9×6 — Di Nnyigyei Agorɔ",su:"Solar Beat 9×6 — Sigi Agorɔ"};
+    var syncEscAndGrooveLbl=function(){
+      var seen=false; try{ seen=localStorage.getItem("he_groove_seen")==="1"; }catch(e){}
+      var lg=((document.querySelector(".seg.lang button[aria-pressed=\"true\"]")||{}).id||"").replace("lang-","")||(isNL()?"nl":"en");
+      if(bEsc) bEsc.textContent=escLbls[lg]||escLbls.en;
+      if(bGroove){ bGroove.textContent=grvLbls[lg]||grvLbls.nl; bGroove.classList.toggle("he-seen",!!seen); }
+    };
     if(!bEsc){
       bEsc=document.createElement("button"); bEsc.id="escapebtn"; bEsc.type="button"; bEsc.className="r2btn";
       bEsc.setAttribute("aria-expanded","false");
       bEsc.setAttribute("aria-controls","escapebox");
-      bEsc.textContent="Let the outside world disappear for a while";
       escBox=document.createElement("div"); escBox.id="escapebox"; escBox.hidden=true;
       bGroove=document.createElement("button"); bGroove.id="groovebtn"; bGroove.type="button"; bGroove.className="r2btn";
-      var syncGrooveLbl=function(){
-        var seen=false; try{ seen=localStorage.getItem("he_groove_seen")==="1"; }catch(e){}
-        var lg=((document.querySelector(".seg.lang button[aria-pressed=\"true\"]")||{}).id||"").replace("lang-","")||(isNL()?"nl":"en");
-        var lbls={nl:"Solar Beat 9×6 — Speel het Woord-Ritme",en:"Solar Beat 9×6 — Play the Word Rhythm",es:"Solar Beat 9×6 — Juega el Ritmo",fr:"Solar Beat 9×6 — Joue le Rythme",sw:"Solar Beat 9×6 — Cheza Mdundo",tw:"Solar Beat 9×6 — Di Nnyigyei Agorɔ",su:"Solar Beat 9×6 — Sigi Agorɔ"};
-        bGroove.textContent=lbls[lg]||lbls.nl;
-        bGroove.classList.toggle("he-seen",!!seen);
-      };
-      syncGrooveLbl();
       bEsc.onclick=function(){
         var open=escBox.hidden;
         escBox.hidden=!open;
         bEsc.setAttribute("aria-expanded",String(open));
-        if(open){ syncGrooveLbl(); escBox.scrollIntoView({behavior:"smooth",block:"nearest"}); }
+        if(open){ syncEscAndGrooveLbl(); escBox.scrollIntoView({behavior:"smooth",block:"nearest"}); }
       };
       bGroove.onclick=function(){
         try{ localStorage.setItem("he_groove_seen","1"); }catch(e){}
-        syncGrooveLbl();
+        syncEscAndGrooveLbl();
         if(window.__heStopAllAudio) window.__heStopAllAudio();
         var curLang=((document.querySelector(".seg.lang button[aria-pressed=\"true\"]")||{}).id||"").replace("lang-","")||(isNL()?"nl":"en");
         var ov=document.getElementById("groove-overlay");
@@ -6520,6 +6521,7 @@ window.__johnJump=function(mode){
         });
       }
     }
+    syncEscAndGrooveLbl();
     // Lock fixed DOM order: #tourbtn -> #tour -> #story7btn -> #story7 -> #r2werk -> #tryoutbtn -> #escapebtn -> #escapebox
     var ref=t||tb;
     if(ref&&ref.parentNode){
@@ -7215,8 +7217,11 @@ setTimeout(draw,400);
     try { synth.cancel(); } catch(e){}
     resetState();
   }
+  window.__heStopReaders = window.__heStopReaders || [];
+  window.__heStopReaders.push(stopSpeak);
 
   function speakAt(idx, token){
+    if (document.hidden){ stopSpeak(); return; }
     if (token !== runToken || !curBtn) return;
     if (idx >= curChunks.length){ resetState(); return; }
     curIdx = idx;
@@ -7678,14 +7683,22 @@ setTimeout(draw,400);
   function curLg(){
     return (window.curUILang ? window.curUILang() : 'nl') || 'nl';
   }
+  var _workBtn = null, _workListenLbl = '', _workGen = 0;
   function stopSpeak(){
+    _workGen++;
     speaking = false;
     try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+    if(_workBtn && _workListenLbl){ _workBtn.innerHTML='<span class="hico hico-geluid" aria-hidden="true"></span>'+_workListenLbl; }
+    var pz0=document.getElementById('workpause'); if(pz0) pz0.hidden=true;
   }
+  window.__heStopReaders = window.__heStopReaders || [];
+  window.__heStopReaders.push(stopSpeak);
   function speakBox(txt, lg, btnEl, L){
     if(!window.speechSynthesis || !TTS_LOC[lg]) return;
     if(speaking){ stopSpeak(); if(btnEl) btnEl.innerHTML='<span class="hico hico-geluid" aria-hidden="true"></span>'+L.listen; return; }
     stopSpeak();
+    _workBtn = btnEl; _workListenLbl = L.listen;
+    var myGen = _workGen;
     speaking = true;
     if(btnEl) btnEl.innerHTML='<span class="hico hico-geluid" aria-hidden="true"></span>'+L.stop;
     var chunks = txt.match(/[^.!?]+[.!?]*/g) || [txt];
@@ -7697,7 +7710,10 @@ setTimeout(draw,400);
     });
     var idx = 0;
     function next(){
-      if(!speaking || idx >= flat.length){ speaking = false; if(btnEl) btnEl.innerHTML='<span class="hico hico-geluid" aria-hidden="true"></span>'+L.listen; var pz0=document.getElementById('workpause'); if(pz0) pz0.hidden=true; return; }
+      if(document.hidden || !speaking || myGen !== _workGen || idx >= flat.length){
+        if(myGen === _workGen){ speaking = false; if(btnEl) btnEl.innerHTML='<span class="hico hico-geluid" aria-hidden="true"></span>'+L.listen; var pz1=document.getElementById('workpause'); if(pz1) pz1.hidden=true; }
+        return;
+      }
       var u = new SpeechSynthesisUtterance(flat[idx++]);
       u.lang = TTS_LOC[lg];
       u.onend = next; u.onerror = next;
