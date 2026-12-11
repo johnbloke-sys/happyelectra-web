@@ -535,6 +535,55 @@
       font-weight: 800;
       cursor: pointer;
     }
+
+    .game-layout { display: block; }
+    .game-left, .game-right { min-width: 0; }
+
+    /* Tablet (600px - 959px) */
+    @media (min-width: 600px) {
+      body { padding: 18px; align-items: center; }
+      .console { max-width: 640px; padding: 18px; border-radius: 20px; }
+      .top-bar { margin-bottom: 12px; gap: 8px; }
+      .title { font-size: 1.15rem; }
+      .lang-select, .audio-btn, .back-btn { font-size: 0.84rem; padding: 6px 12px; max-width: none; }
+      .info-btn { width: 32px; height: 32px; font-size: 0.98rem; }
+      .meta-bar { font-size: 0.85rem; padding: 8px 12px; margin-bottom: 12px; }
+      .round-badge { font-size: 0.8rem; padding: 3px 10px; }
+      .hint-box { font-size: 0.96rem; padding: 10px 13px; margin-bottom: 14px; }
+      .level-tag { font-size: 0.78rem; padding: 3px 9px; }
+      .word-slots { gap: 7px; margin-bottom: 14px; min-height: 48px; }
+      .slot { width: 38px; height: 48px; font-size: 1.45rem; }
+      .slot.compact { width: 32px; height: 42px; font-size: 1.2rem; }
+      .layers-bar { gap: 8px; margin-bottom: 14px; }
+      .layer-pill { font-size: 0.8rem; padding: 8px 6px; border-radius: 9px; }
+      .grid-9x6 { gap: 6px; margin-bottom: 14px; }
+      .tile { font-size: 1.05rem; border-radius: 8px; }
+      .tile.pad { font-size: 1rem; }
+      .status-msg { font-size: 0.9rem; }
+      .next-btn { font-size: 0.88rem; padding: 10px 18px; }
+      .info-card { max-width: 440px; padding: 18px; }
+      .info-list { font-size: 0.88rem; gap: 9px; }
+    }
+
+    /* Laptop / Desktop (>= 960px) */
+    @media (min-width: 960px) {
+      body { padding: 24px; align-items: center; }
+      .console { max-width: 980px; padding: 22px 24px; }
+      .top-bar { margin-bottom: 16px; }
+      .game-layout {
+        display: grid;
+        grid-template-columns: minmax(310px, 1fr) minmax(440px, 1.25fr);
+        column-gap: 22px;
+        row-gap: 10px;
+        align-items: center;
+      }
+      .game-top { grid-column: 1; grid-row: 1; }
+      .game-grid { grid-column: 2; grid-row: 1 / 3; }
+      .game-layout > .footer-bar { grid-column: 1; grid-row: 2; margin-top: 0; }
+      .layers-bar { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 6px; }
+      .grid-9x6 { margin-bottom: 0; gap: 7px; }
+      .tile { font-size: 1.12rem; }
+    }
   </style>
 </head>
 <body>
@@ -557,33 +606,39 @@
       </div>
     </div>
 
-    <div class="meta-bar" aria-live="polite">
-      <span class="streak-pill" id="streakPill">🔥 0 dagen</span>
-      <span class="round-badge" id="roundBadge">Ronde 1 / 100</span>
-      <span class="letters-pill" id="lettersPill">🔤 10 letters</span>
-    </div>
+    <div class="game-layout">
+      <div class="game-top">
+        <div class="meta-bar" aria-live="polite">
+          <span class="streak-pill" id="streakPill">🔥 0 dagen</span>
+          <span class="round-badge" id="roundBadge">Ronde 1 / 100</span>
+          <span class="letters-pill" id="lettersPill">🔤 10 letters</span>
+        </div>
 
-    <div class="hint-box">
-      <span class="hint-text" id="hintBox">Hint wordt geladen...</span>
-      <span class="level-tag" id="levelTag">Makkelijk</span>
-    </div>
+        <div class="hint-box">
+          <span class="hint-text" id="hintBox">Hint wordt geladen...</span>
+          <span class="level-tag" id="levelTag">Makkelijk</span>
+        </div>
 
-    <div class="word-slots" id="wordSlots" aria-label="Geraden letters"></div>
+        <div class="word-slots" id="wordSlots" aria-label="Geraden letters"></div>
 
-    <!-- Klikbare sporen: tik op Zon-Bas om van ritme te wisselen, tik op andere sporen om te mixen -->
-    <div class="layers-bar" aria-label="Muzieksporen">
-      <button type="button" class="layer-pill unlocked bass-btn" id="layer0" title="Tik om van ritme te wisselen">🥁 Zon-Bas</button>
-      <button type="button" class="layer-pill" id="layer1" title="Tik om spoor aan/uit te zetten">🛢️ Watervat</button>
-      <button type="button" class="layer-pill" id="layer2" title="Tik om spoor aan/uit te zetten">🔔 Ritme-Bel</button>
-      <button type="button" class="layer-pill" id="layer3" title="Tik om spoor aan/uit te zetten">🎸 Gitaar</button>
-    </div>
+        <!-- Klikbare sporen: tik op Zon-Bas om van ritme te wisselen, tik op andere sporen om te mixen -->
+        <div class="layers-bar" aria-label="Muzieksporen">
+          <button type="button" class="layer-pill unlocked bass-btn" id="layer0" title="Tik om van ritme te wisselen">🥁 Zon-Bas</button>
+          <button type="button" class="layer-pill" id="layer1" title="Tik om spoor aan/uit te zetten">🛢️ Watervat</button>
+          <button type="button" class="layer-pill" id="layer2" title="Tik om spoor aan/uit te zetten">🔔 Ritme-Bel</button>
+          <button type="button" class="layer-pill" id="layer3" title="Tik om spoor aan/uit te zetten">🎸 Gitaar</button>
+        </div>
+      </div>
 
-    <!-- Exact 9 kolommen x 6 rijen = 54 vakjes -->
-    <div class="grid-9x6" id="grid9x6" role="grid" aria-label="9 bij 6 letter- en ritmegrid"></div>
+      <div class="game-grid">
+        <!-- Exact 9 kolommen x 6 rijen = 54 vakjes -->
+        <div class="grid-9x6" id="grid9x6" role="grid" aria-label="9 bij 6 letter- en ritmegrid"></div>
+      </div>
 
-    <div class="footer-bar">
-      <div class="status-msg" id="statusMsg" role="status" aria-live="polite">Tik op een letter en voel de beat!</div>
-      <button type="button" class="next-btn" id="nextWordBtn">Volgende ➔</button>
+      <div class="footer-bar">
+        <div class="status-msg" id="statusMsg" role="status" aria-live="polite">Tik op een letter en voel de beat!</div>
+        <button type="button" class="next-btn" id="nextWordBtn">Volgende ➔</button>
+      </div>
     </div>
 
     <!-- Hoera-tussenstand na elke 5 rondes -->

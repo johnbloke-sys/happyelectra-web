@@ -175,10 +175,14 @@ test("index.html, wat-als/index.html en groove/index.html stoppen geluid/spraak 
 
 /* --- 3. Tekst selecteerbaar & geen stadsnamen --- */
 
-test("Tekst in het spel is selecteerbaar en vrij van stadsnamen", () => {
+test("Tekst in het spel is selecteerbaar, vrij van stadsnamen en responsive (telefoon/tablet/laptop)", () => {
   assert.match(grooveHtml, /user-select:\s*text/);
   assert.doesNotMatch(grooveHtml, /kumasi/i);
   assert.doesNotMatch(i18nCode, /kumasi/i);
+  assert.match(grooveHtml, /@media\s*\(min-width:\s*600px\)/, "Tablet-breakpoint ontbreekt");
+  assert.match(grooveHtml, /@media\s*\(min-width:\s*960px\)/, "Laptop-breakpoint ontbreekt");
+  assert.match(indexHtml, /escBox\.hidden=true;/, "Binnenknop moet verborgen zijn tot op buitenknop geklikt wordt");
+  assert.match(indexHtml, /escBox\.appendChild\(bGroove\);/, "Spelknop moet binnen #escapebox zitten");
 });
 
 /* --- 4. 100 NL woorden, 54 vakjes & afwisselend aantal letters --- */
