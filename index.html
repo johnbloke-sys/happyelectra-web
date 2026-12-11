@@ -235,6 +235,7 @@ details summary{min-height:44px;display:list-item;padding-top:10px;padding-botto
 .s7star.on{color:#f2a900;background:#fff3cc}
 .s7ok{margin:12px 0 0;font-weight:600}
 </style>
+<script src="rekenhart.js?v=0.170"></script>
 </head><body>
 <!-- VERBORGEN OPMERKING VOOR AI (van John). Regels bij elke wijziging aan deze pagina:
  1. Actualiseer altijd de tijd: zet in de variabele modelStamp de huidige datum en tijd, in de vorm "Bijgewerkt: 27-10-2026 08:03" (de pagina toont "Bijgewerkt: " + modelStamp).
@@ -1389,13 +1390,41 @@ let BASE = {
   /* PAUZE 06-11-2026 (v72): rkRegelaar:56.5 */ rkRegelaar:100, rkKoker:31, heeftRK:-1, kBesch:-1, combiKorting:0, /* 30-10-2026 John: geen korting op alles-in-abonnement (was 15) */ /* PAUZE 06-11-2026 (v72): premiumExtra:2, stroomPrijs:1.8 */ premiumExtra:0.94, stroomPrijs:2.142, rkKwh:20, rkDeel:70,
   levB0:6, bench:7, beslis:7, levB1:3, bouw:7, cycli:200, cycliDag:3, reserveDagen:3, streef:"2027-04-20", b0datum:"2026-10-26"
 };
+/* 0.170 (akkoord John 11-12): kookmodel, heet water en prijslijst lezen hun getallen uit het Rekenhart (rekenhart.js, tabblad 'Rekenhart (leidend)').
+   Laadt dat bestand niet, dan blijven de getallen hierboven staan. Bedragen in het Rekenhart zijn GH₵; het kookmodel rekent in euro (koers 13). */
+(function(){
+  const H=window.HE_REKENHART; if(!H) return;
+  const k=(H.koers>0)?H.koers:13, KO=H.koken||{}, HE=H.heet||{}, PE=H.pers||{};
+  const b=(o,n)=>{ const x=o[n]; return (x&&typeof x.basis==="number"&&isFinite(x.basis))?x.basis:null; };
+  const set=(obj,key,v)=>{ if(v!=null&&isFinite(v)) obj[key]=v; };
+  set(BASE,"abon",b(KO,"abon_zonkist")!=null?b(KO,"abon_zonkist")/k:null);
+  set(BASE,"rkHuur",b(KO,"huur_alleskoker")!=null?b(KO,"huur_alleskoker")/k:null);
+  set(BASE,"betaalgraad",b(KO,"betaalgraad")!=null?Math.round(b(KO,"betaalgraad")*100):null);
+  set(BASE,"mama",b(KO,"mama")!=null?b(KO,"mama")/k:null);
+  set(BASE,"begeleiding",b(KO,"afstand")!=null?b(KO,"afstand")/k:null);
+  { const vsr=b(KO,"verv_schade_reserve"), som=BASE.vervanging+BASE.schade+BASE.overige+BASE.reserve;
+    if(vsr!=null&&som>0){ const f=(vsr/k)/som; ["vervanging","schade","overige","reserve"].forEach(q=>{ BASE[q]=BASE[q]*f; }); } }
+  set(BASE,"hkPrijsKeer",b(KO,"houtskool_keer")); set(BASE,"gasBedrag",b(KO,"gas_maand"));
+  set(BASE,"heetMaand",b(HE,"heet_maand")); set(BASE,"hhPerHub",b(HE,"gezinnen")); set(BASE,"vulDag",b(HE,"flessen_dag"));
+  set(BASE,"temp",b(HE,"temp")); set(BASE,"vulKg",b(HE,"kg_per_fles"));
+  set(BASE,"heetKook",b(HE,"minder_brandstof")!=null?Math.round(b(HE,"minder_brandstof")*100):null);
+  set(C,"bes",b(KO,"bouw_beschermer")!=null?b(KO,"bouw_beschermer")/k:null);
+  set(C,"akStart",b(KO,"bouw_ak_start")!=null?b(KO,"bouw_ak_start")/k:null);
+  set(C,"akPrem",b(KO,"bouw_ak_premium")!=null?b(KO,"bouw_ak_premium")/k:null);
+  set(C,"kookCost",b(KO,"bouw_zonkist")!=null?b(KO,"bouw_zonkist")/k:null);
+  set(C,"hubCost",b(HE,"bouw_zontap")!=null?b(HE,"bouw_zontap")/k:null);
+  set(C,"kp",b(PE,"materiaal")!=null?b(PE,"materiaal")/k:null);
+  set(C,"kpArb",b(PE,"vergoeding")!=null?b(PE,"vergoeding")/k:null);
+})();
+/* 0.170: bijdrage voor de pers per wasvrouw per week (GH₵), besluit John 11-12; reserve GH₵ 5 */
+const PERS_WEEK=(()=>{ const x=window.HE_REKENHART&&window.HE_REKENHART.pers&&window.HE_REKENHART.pers.bijdrage_week; return (x&&x.basis>0)?x.basis:5; })();
 const PRESET = {
   hh_charcoal:{hkGroot:0,hkKlein:6,hkZakje:0,gasMaat:3,gasKeer:0,hkRest:25,gasRest:0},
   hh_gas:{hkGroot:0,hkKlein:0,hkZakje:10,gasMaat:6,gasKeer:1,gasBedrag:124,hkRest:0,gasRest:40},
   hh_mix:{hkGroot:0,hkKlein:4,hkZakje:0,gasMaat:3,gasKeer:1,gasBedrag:62,hkRest:20,gasRest:50}};
 const seenN=new Set(); const BASE0 = Object.assign({}, BASE); /* vaste testwaarden voor de Rekencontrole: gedeelde instellingen uit de database mogen die niet veranderen */
 let S = Object.assign({}, BASE);
-let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ /* 0.95 */ /* 0.96 */ /* 0.97 */ /* 0.134 */ /* 0.135 */ modelStamp="11-12-2026 17:26 (version 0.169)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
+let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ /* 0.95 */ /* 0.96 */ /* 0.97 */ /* 0.134 */ /* 0.135 */ modelStamp="11-12-2026 17:41 (version 0.170)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
 window.__cur=function(){return curPref};
 
 /* ---------- Rollen ---------- */
@@ -2710,7 +2739,7 @@ function rulesHTML(){ const nl=NL(), tw=lang==="tw";
    +'<h3>'+Xl("Waarom vier steden?","Why four cities?")+'</h3><p>'+Xl("Dit lijkt ambitieus, maar om impact te maken hebben we juist deze aanpak nodig. Door aanpak en techniek in vier steden (Kumasi, Conakry, Kitale en Dakar) te verbeteren, ontdekken we kinderziektes snel. Zo voorkomen we ook dat we in een stad werken met apparaten en abonnementen die daar niet realistisch zijn vanwege cultuur, economie en gewoontes.","This looks ambitious, but to make an impact we need exactly this approach. By improving the approach and the technology in four cities (Kumasi, Conakry, Kitale and Dakar), we find teething problems quickly. It also stops us from working in a city with devices and subscriptions that are not realistic there because of culture, economy and habits.")+'</p>')
    +(docLang()?'<h3>'+Xl("Aannames en vertalingen","Assumptions and translations")+'</h3><p>'+Xl("Alle aannames en vertalingen staan in een openbaar document. Help ons ze te controleren.","All assumptions and translations are in an open document. Help us check them.")+'</p>'+docBtnHTML():'');
   const pl='<h3>'+Xl("Tarieven","Rates","Boɔ")+'</h3><p>'+Xl("Gezinnen betalen hun abonnement voor de kookapparaten elke week achteraf met de telefoon (mobiel betalen). Bij het wassen betaalt de wasvrouw achteraf per teil aan de Mama en haar dochter; wanneer precies, spreken zij samen af. Vind je mobiel betalen veel gedoe? Dan mag je vrijwillig vooruit betalen. Onderhoud, reparatie en hulp van de Mama van de binnenplaats zijn bij elk abonnement inbegrepen.",/* PAUZE 28-10-2026 (oude zin): "Je betaalt altijd achteraf via mobiel geld. Onderhoud, reparatie en hulp van de Mama van de binnenplaats zitten in elk abonnement in." */"Families pay their subscription for the cooking devices afterwards every week by phone (mobile money). For washing, the washerwoman pays afterwards per tub to the Mama and her daughter; they agree together when exactly. Is mobile payment a lot of hassle? Then you may pay in advance, voluntarily. Maintenance, repairs and the help of the Mama of the compound are included in every subscription.","Wotua wo nkyekyɛmu dapɛn biara akyire wɔ wo telefon so (mobile money). Ɔhohoro-ntoma no tua da biara a ɔhohoro ntama akyire. Sɛ mobile money yɛ den ma wo a, wubetumi atua kan; ɛyɛ wo pɛ so. Nsiesie ne Compound maame mmoa ka ho wɔ abonnement biara mu.")+'</p><table class="pricetab fit">'
-    +row(Xl("Natte Kleding Pers","Wet Clothes Press","Wet Clothes Press"),Xl("Apart abonnement: een opwaardering van de ZonTon. Het pakket voor de binnenplaats bestaat uit de pers, een waslijn met 6 touwen en 2 palen en 4 voorweekbakken. De natte kleren worden eerst uitgewrongen, dus ze drogen sneller. De pers komt eerst; daarna volgt de ZonTon.","Separate subscription: an upgrade of the SunSpin. The package for the compound is the press, a washing line with 6 ropes and 2 poles, and 4 pre-soak bins. The wet clothes are wrung out first, so they dry faster. The press comes first; the solar washing machine follows later.","Nkyekyɛmu foforo: SunSpin no nkɔso. Wɔpam nsuo firi ntoma a ɛfɔw no mu kane, enti ɛwo ntɛm. Ɛne SunSpin nko ara na ɛbom yɛ adwuma."),money(sS.zonMangel/Math.max(1,sS.wasDagen))+' '+Xl("per wasdag","per washing day","da a wohohoro ntama"))
+    +row(Xl("Natte Kleding Pers","Wet Clothes Press","Wet Clothes Press"),Xl("Apart abonnement: een opwaardering van de ZonTon. Het pakket voor de binnenplaats bestaat uit de pers, een waslijn met 6 touwen en 2 palen en 4 voorweekbakken. De natte kleren worden eerst uitgewrongen, dus ze drogen sneller. De pers komt eerst; daarna volgt de ZonTon.","Separate subscription: an upgrade of the SunSpin. The package for the compound is the press, a washing line with 6 ropes and 2 poles, and 4 pre-soak bins. The wet clothes are wrung out first, so they dry faster. The press comes first; the solar washing machine follows later.","Nkyekyɛmu foforo: SunSpin no nkɔso. Wɔpam nsuo firi ntoma a ɛfɔw no mu kane, enti ɛwo ntɛm. Ɛne SunSpin nko ara na ɛbom yɛ adwuma."),/* 0.170 (besluit John 11-12): per wasvrouw per week, uit het Rekenhart; was: money(sS.zonMangel/Math.max(1,sS.wasDagen))+" per wasdag" */money(PERS_WEEK/13)+' '+Xl("per wasvrouw per week","per washerwoman per week","ɔhohoro-ntoma biara, dapɛn biara"))
     +row(Xl("ZonTon: wasmachine op zonnestroom","Solar washing machine (we call ours Sun­Spin)","SunSpin"),/* PAUZE 28-10-2026 (staat nu boven de prijslijst bij alle apparaten): Xl("Wasmachine op zonnestroom: 7-daagse weekpas, achteraf betaald met mobiel geld, onderhoud en reparaties inbegrepen.","Washing machine on solar power: 7-day weekly pass, paid afterwards by mobile money, maintenance and repairs included.","Ntoma-hohoro-mfiri a owia ma no tumi: nna 7 nkyekyɛmu, wotua akyire wɔ mobile money so, nsiesie ka ho.") */Xl("Wasmachine op zonnestroom, met een eigen zonnepaneel. Capaciteit: ongeveer 6 teilen per zonnige dag, met voorweken tot 8 (eerste schatting, we meten dit in de proef). Je betaalt alleen voor de teilen die je wast, achteraf. De wasvrouwen, met de Mama van de binnenplaats als leider, bepalen zelf of ze ook in het weekend wassen.","Washing machine on solar power, with its own solar panel. Capacity: about 6 tubs per sunny day, with pre-soaking up to 8 (first estimate, we measure this in the trial). You only pay for the tubs you wash, afterwards. The washerwomen, led by the Mama of the compound, decide themselves whether to wash in the weekend too.","Ntoma-hohoro-mfiri a owia ma no tumi. Tumi: bɛyɛ "+nf(Math.round(sS.wasLading),0)+" ntoma-tɛtrɛ a ɛyɛ ma da biara a owia pue (susuw)."),ztWk)
     +row(Xl("Alles-Beschermer","All-Protector","All-Protector"),Xl("Een vermogensregelaar van 450 W voor een elektrische waterkoker, of voor een rijstkoker die je al hebt. Alleen met netstroom; je betaalt zelf je stroom. Richtprijs.","A 450 W power regulator for an electric kettle, or for a rice cooker you already have. Only with grid power; you pay your own electricity. Target price.","Ahoɔden-nhwɛfoɔ (450 W) ma ɛlɛktrik nsuo-hyɛ. Wowɔ ahoɔden (light) a ɛno nko ara."),mw(PL[2].p*BESCH_F))
     +row(nm(PL[2]),/* PAUZE 28-10-2026 (naam stond dubbel): nm(PL[2])+": "+ */Xl("Eén rijstkoker met een slimme, zuinige regelaar, voor gezinnen met netstroom die vooral in de avond moeten koken.","One rice cooker with a smart, economical controller, for families with grid power who mainly have to cook in the evening.","Ɛmo-noa-ade baako a ɛwɔ tumi-nhwɛfoɔ, ma mmusua a wɔwɔ ahoɔden (light).")+" "+Xl("Alleen met netstroom; je betaalt zelf je stroom.","Only with grid power; you pay your own electricity.","Wowɔ ahoɔden (light) a ɛno nko ara."),mw(PL[2].p))
@@ -2726,7 +2755,7 @@ function rulesHTML(){ const nl=NL(), tw=lang==="tw";
   const allH=prep+pl+test5+'<h3>'+Xl("Zo werken we samen","How we work together","Sɛnea yɛbom yɛ adwuma")+'</h3><ul>'+rules.map(r=>'<li>'+r+'</li>').join("")+'</ul>'; /* 0.112: kop boven deze lijst (verzoek John) */
   const _segs=allH.split('<h3>').filter(Boolean); rulesHTML.segs=_segs.map(s=>'<h3>'+s);
   return _segs.map((seg,i)=>'<section class="rbox rb'+(i%4)+'"><h3>'+seg+'</section>').join(""); }
-window.rulesHTML=rulesHTML;
+window.rulesHTML=rulesHTML; window.__kook={BASE:BASE,C:C,calc:function(x){ return calc(x||BASE); }}; /* 0.170: voor de toets (zoals __fest) */
 /* 21-11-2026: delen van de regels voor de onderste knoppen */
 window.rulesPart=function(keys){ try{rulesHTML();}catch(e){return '';} const K={waar:/^(Waar we nu staan|Where we are now|Où nous en sommes|Dónde estamos ahora|Tulipo sasa|Muxu na min\u025b|Baabi)/,drie:/^(Waarom (drie|vier) steden|Why (three|four) cities|Pourquoi quatre villes|¿?Por qué cuatro ciudades)/,doc:/^(Aannames|Assumptions|Hypothèses|Supuestos)/,tarief:/^(Tarieven|Rates|Tarifs|Tarifas|Viwango|Abo\u0254|Bo\u0254|S\u0254ng\u0254e)/,jong:/^(Werk voor jong|Work for young|Travail pour les jeunes|Trabajo para jóvenes|Adwuma ma mmabaawa)/,afspr:/^(Afspraken|Agreements|Accords|Acuerdos|Makubaliano|Nhyehy\u025be|B\u025b\u025be|Won walima|Mmara|Zo werken we samen|How we work together|Comment nous travaillons ensemble|Cómo trabajamos juntos|Jinsi tunavyofanya kazi pamoja|S\u025bnea y\u025bbom)/}; let i=0; return (rulesHTML.segs||[]).filter(s=>{const t=s.replace(/^<h3>/,''); return keys.some(k=>K[k].test(t));}).map(s=>'<section class="rbox rb'+(i++%4)+'">'+s+'</section>').join(""); };
 function confetti(){ /* 18-11-2026: confetti valt over de hele pagina (vast scherm), niet alleen in het kader van Electra */
@@ -6525,7 +6554,6 @@ window.__johnJump=function(mode){
 })();
 </script>
 
-<script src="rekenhart.js?v=0.169"></script>
 <script>
 /* ALLE DETAILS (Nederlands, proef) — sinds 0.168 (11-12-2026) rekent dit met het nieuwe model: dezelfde som als het festival (Try-out Show),
    met de getallen uit het tabblad 'Rekenhart (leidend)' van de Google Sheet (via rekenhart.js). Als dat bestand niet laadt, rekent het met de reserve hieronder. */
@@ -6534,6 +6562,7 @@ const HR=window.HE_REKENHART||null, HW=(HR&&HR.wassen)||{};
 const AD_DATUM=(HR&&HR.stand)||"11-12-2026";
 const JOHNZIN="Alles wat je hier ziet, wordt mogelijk gemaakt door gevers die graag meebouwen aan schone energie in Kumasi, Kitale, Conakry en Dakar. John stopt er zelf geen geld in. John en zijn dochter Viviana doen het werk op afstand; daarvoor krijgen ze uit de machinehuur precies evenveel als Mama en dochter samen.";
 const K=(HR&&HR.koers>0)?HR.koers:13; /* GH₵ per euro */
+function bv2(o,k,d){ const x=o[k]; return (x&&typeof x.basis==="number"&&isFinite(x.basis))?x.basis:d; }
 function bv(k,d){ const x=HW[k]; return (x&&typeof x.basis==="number"&&isFinite(x.basis))?x.basis:d; }
 /* P: basis uit het Rekenhart (GH₵), met de huidige getallen als reserve */
 const P={klant:bv("klant",38),huur:bv("huur",9),huurR:bv("regenhuur",6),samenT:bv("samen_t",0.8),potT:bv("pot_t",0.45),vast:bv("vast",50),
@@ -6548,7 +6577,8 @@ const B={ ACCU:240, ACCUL:1.8, LOOPTIJD:14, MACH:7, JAREN:8, REND:0, ZON:100,
 const ST={tpw:B.T0,niet:B.NIET,accu:B.ACCUL,zon:B.ZON,mach:B.MACH,jaren:B.JAREN,rend:B.REND};
 let OPEN=null, OORD=false;
 const VAKKEN=[["Bouwhulp of opperman",10],["Metselaar of schilder",17.5],["Automonteur of installateur",18.75],["Loodgieter, lasser of elektricien",20],["Technicus of opzichter",25],["Junior ingenieur",32.5]];
-const EX0={persw:5,persn:2,prijs:1,hand:45,mmin:15,comp:3,tempo:1,gift:1142,val:100,vak:1,min:120}; const EX=Object.assign({},EX0);
+const PW=(HR&&HR.pers)||{}; /* 0.170: pers uit het Rekenhart */
+const EX0={persw:bv2(PW,"bijdrage_week",5),persn:bv2(PW,"wasvrouwen",2),prijs:1,hand:45,mmin:15,comp:3,tempo:1,gift:1142,val:100,vak:1,min:120}; const EX=Object.assign({},EX0);
 const EXLAB={persw:"Bijdrage pers per wasvrouw per week (GH₵)",persn:"Wasvrouwen die de pers gebruiken",prijs:"Prijzen in Kumasi (0 laag, 1 basis, 2 hoog)",hand:"Minuten per teil met de hand",mmin:"Minuten per teil met de machine",comp:"Aantal binnenplaatsen",tempo:"Tempo (0 snel, 1 gepland, 2 traag)",gift:"Gift (€)",val:"Teilen ten opzichte van gepland (%)",vak:"Soort werk",min:"Minuten werk"};
 const eur=(v,d=0)=>(v<0?"−":"")+"€ "+Math.abs(v).toLocaleString("nl-NL",{minimumFractionDigits:d,maximumFractionDigits:d});
 const n1=v=>v.toLocaleString("nl-NL",{maximumFractionDigits:1});
@@ -6632,8 +6662,8 @@ function html(){ const R=calc(ST);
   const b1=blok(1,"Het begint klein: een Natte Kleding Pers","Op een binnenplaats in Kumasi wringen twee wasvrouwen de was met de hand. Een Natte Kleding Pers maakt dat lichter, en de was droogt sneller.",
     hand("We beginnen klein. De Natte Kleding Pers kost weinig, en we leren er samen mee werken, betalen en onderhouden.","Lees wie de pers gebruikt, hoe hij zich terugverdient en wat hij kost.")+fig("pers","De Natte Kleding Pers: een lage pers op de grond")+
     '<p class="adtxt"><b>Wie gebruikt hem?</b> De twee wasvrouwen van de binnenplaats. Ze leggen de natte was in een emmer met gaatjes en duwen met een lange arm het water eruit. De was droogt daardoor sneller, vooral in de natte maanden. De pers staat los naast de wasmachine, zodat twee vrouwen tegelijk kunnen werken.</p>'+
-    '<p class="adtxt"><b>Hoe betaalt hij zich terug?</b> De eerste week is gratis. Daarna betaalt een wasvrouw een klein bedrag per week, ongeveer '+eur(5/K,2)+'. Dat is bewust laag: we willen vooral leren of ze er iets voor over heeft.</p>'+
-    knob("persw","Bijdrage per wasvrouw per week (GH₵)",3,10,1,EX.persw,v=>"GH₵ "+v)+knob("persn","Hoeveel wasvrouwen gebruiken de pers",1,4,1,EX.persn,v=>v)+'<div id="ad1res" aria-live="polite"></div>'+
+    '<p class="adtxt"><b>Hoe betaalt hij zich terug?</b> De eerste week is gratis. Daarna betaalt een wasvrouw een klein bedrag per week, ongeveer '+eur(EX0.persw/K,2)+' (GH₵ '+EX0.persw+'). Dat is bewust laag: we willen vooral leren of ze er iets voor over heeft.</p>'+
+    knob("persw","Bijdrage per wasvrouw per week (GH₵)",(PW.bijdrage_week&&PW.bijdrage_week.laag)||3,(PW.bijdrage_week&&PW.bijdrage_week.hoog)||10,1,EX.persw,v=>"GH₵ "+v)+knob("persn","Hoeveel wasvrouwen gebruiken de pers",(PW.wasvrouwen&&PW.wasvrouwen.laag)||1,(PW.wasvrouwen&&PW.wasvrouwen.hoog)||4,1,EX.persn,v=>v)+'<div id="ad1res" aria-live="polite"></div>'+
     ul(["Volgens de onderdelenlijst kost de losse Natte Kleding Pers ongeveer <b>€ 48</b> (€ 45 materiaal en € 3 vergoeding voor de bouwer); het complete startpakket (met waslijnen en voorweekbakken) zie je in hoofdstuk 6.","Een bouwer zaagt, boort en vijlt het staal zelf en bouwt de pers op de binnenplaats. Alles zit vast met bouten; er wordt niets gelast.","Hij is goed als hij 20 keer achter elkaar perst zonder te haperen."])+
     meer([["Hoe hij eruitziet","Een lage Natte Kleding Pers op twee palen (buis van 2 inch) die in beton in de grond staan, met een arm van 1,2 m van vierkante buis. Alles zit vast met bouten; alleen waar de arm draait zit een pen.","€ 48 (met de vergoeding voor de bouwer)","schatting met online prijzen; we meten dit na in Kumasi"]]));
   const b2=blok(2,"Dan komt de wasmachine op de binnenplaats","Gaat het goed met de pers, dan bouwen twee jonge bouwers uit de buurt een wasmachine die op zonnestroom draait.",
@@ -6744,7 +6774,7 @@ function update(){ const R=calc(ST);
     set("ad2res",'<p>Bouwen kost dan '+wasWordt(1139,pr,v=>eur(v),false)+'. De eerste stap (3 pakketten met pers en de eerste wasmachine) wordt '+eur(471+pr)+'. Er zit geen reis in: we werken op afstand.</p>'); }
   { const tw=ST.tpw/2, uur=Math.max(0,(EX.hand-EX.mmin)*tw/60); set("adv-hand",EX.hand+" min"); set("adv-mmin",EX.mmin+" min");
     set("ad4res",'<p>Als het zo uitkomt, wint een wasvrouw ongeveer <b>'+n1(uur)+' uur per week</b> (bij '+n1(tw)+' teilen per week per wasvrouw). Dit is een gok; we meten het in week 0 tot en met 8.</p>'); }
-  { const pc=157+985, ek=3*27.71+3*67.08+89.76; /* 0.169: Alles-Beschermer € 27,71 zoals in het taartdiagram (besluit John 11-12) */ set("adv-comp",EX.comp);
+  { const pc=157+985, ek=(3*bv2(((HR&&HR.koken)||{}),"bouw_beschermer",360.23)+3*bv2(((HR&&HR.koken)||{}),"bouw_ak_start",872.04)+bv2(((HR&&HR.koken)||{}),"bouw_ak_premium",1166.88))/K; /* 0.170: bouwkosten uit het Rekenhart (Alles-Beschermer € 27,71, besluit John 11-12) */ set("adv-comp",EX.comp);
     set("ad6res",'<p>Voor '+EX.comp+' '+(EX.comp>1?'binnenplaatsen':'binnenplaats')+': pers en wasmachine '+eur(pc*EX.comp)+'. Later, als de wasmachine 3 maanden goed draait, e-koken (3 Alles-Beschermers, 3 Alles-Koker Start en 1 Premium per binnenplaats): nog '+eur(ek*EX.comp)+'.</p>'); }
   { const d=[["half maart 2027"],["eind maart 2027"],["half mei 2027"]][EX.tempo]; set("adv-tempo",["snel","zoals gepland","traag"][EX.tempo]);
     set("ad8res",'<p>Dan draait de eerste wasmachine rond <b>'+d[0]+'</b> 3 weken goed. Het blijft een richtdatum, geen deadline.</p>'); }
