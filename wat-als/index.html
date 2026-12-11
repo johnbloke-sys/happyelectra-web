@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-192.png">
-<title>Wat als we…? DJ Electra en DJ Giro, Mengpaneel Festival v6.2 (Hi Happy Electra)</title>
+<title>Wat als we…? DJ Electra en DJ Giro, Mengpaneel Festival v6.3 (Hi Happy Electra)</title>
 <meta name="claude:search" content="Een muzikaal verhaal met een mengpaneel over een zonne-wasmachine op een binnenplaats. Je kijkt eerst een korte show met DJ Electra en DJ Giro, zin voor zin voorgelezen, en schuift later zelf aan prijs, huur en vergoedingen om te zien wat wasvrouwen, Mama en dochter en de groeipot overhouden. Dansende figuurtjes, schuiven, sterren en stappen naar een akkoord. Ook te zien als festival, rekenbord of mengpaneel.">
 <style>
 /* v5 (08-12-2026): geen tekst onder 14 px voor bezoekers; knoppen en pijltjes minstens 44 px; geen rood voor bezoekers (alleen in de reviewstand). */
@@ -768,6 +768,15 @@ html,body{height:100%}
 .send-preview .kpi{margin:0}
 .send-preview .share-txt{background:#fff;border:1px solid #cdd6ee;border-radius:10px;padding:8px 10px;font-size:15px;line-height:1.45}
 .send-preview .send-note{margin:0;font-size:14px;font-weight:600;color:var(--ink);line-height:1.35}
+/* v6.3: neutrale klikbare voettekst-link, enkel driehoekje in Chill, blauw vat kantelt af en toe om water weg te laten lopen */
+.page-foot a{color:inherit!important;text-decoration:none!important;font-weight:600}
+#v-main.in-fin .tri2{display:none}
+.y-vat-tilt{transform-box:view-box;transform-origin:116px 166px;animation:vatDrain 9.5s ease-in-out infinite}
+@keyframes vatDrain{0%,72%,100%{transform:rotate(0deg)}79%,88%{transform:rotate(-58deg)}94%{transform:rotate(0deg)}}
+.y-vat-pour{opacity:0;animation:vatPour 9.5s ease-in-out infinite}
+@keyframes vatPour{0%,76%,92%,100%{opacity:0;transform:translateY(-2px)}81%,88%{opacity:.9;transform:translateY(3px)}}
+.dank-box{text-align:center;padding:16px 12px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.dank-msg{font-size:18px;font-weight:700;color:var(--indigo);margin:0;line-height:1.4}
 </style>
 </head>
 <body>
@@ -797,7 +806,7 @@ html,body{height:100%}
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor"/></svg>
         Verder
       </button>
-      <button type="button" class="btn ghost" id="btn-again">Show opnieuw kijken</button>
+      <button type="button" class="btn ghost" id="btn-again">Show opnieuw beleven</button>
       <button type="button" class="btn ghost" id="btn-fresh" hidden>Begin opnieuw</button>
     </div>
     <div class="type-wrap" aria-live="polite">
@@ -908,11 +917,11 @@ html,body{height:100%}
     <div id="story-ctrl" class="story-ctrl">
       <div class="minbar">
         <div class="playgrp">
-          <button type="button" class="btn icon" id="c-back" aria-label="Een stukje terug"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M11 6 3 12l8 6zM21 6l-8 6 8 6z" fill="currentColor"/></svg><span class="nav-qlbl">Vorige vraag</span></button>
+          <button type="button" class="btn icon" id="c-back" aria-label="Een stukje terug"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="tri1" d="M13 6 5 12l8 6z" fill="currentColor"/><path class="tri2" d="M21 6l-8 6 8 6z" fill="currentColor"/></svg><span class="nav-qlbl">Vorige vraag</span></button>
           <button type="button" class="btn primary playbtn" id="c-pause" aria-label="Pauze">
             <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" id="pause-svg"><path d="M7 5h4v14H7zm6 0h4v14h-4z" fill="currentColor"/></svg>
           </button>
-          <button type="button" class="btn icon" id="c-verder" aria-label="Een stukje verder"><span class="nav-qlbl">Volgende vraag</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M13 6l8 6-8 6zM3 6l8 6-8 6z" fill="currentColor"/></svg></button>
+          <button type="button" class="btn icon" id="c-verder" aria-label="Een stukje verder"><span class="nav-qlbl">Volgende vraag</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="tri2" d="M3 6l8 6-8 6z" fill="currentColor"/><path class="tri1" d="M11 6l8 6-8 6z" fill="currentColor"/></svg></button>
         </div>
         <div class="soundgrp">
           <button type="button" class="btn icon snd" id="c-mute" aria-label="Stem uit" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" id="mute-svg"></svg></button>
@@ -1200,12 +1209,13 @@ html,body{height:100%}
   }
 
   /* ---------- Bewaren per veldnaam (v5: nieuwe sleutel) ---------- */
+  var savedSceneIdx = -1;
   function saveState(){
     try{
       var v = {}, c = {};
       VARS.forEach(function(x, i){ v[x.id] = idxState[i]; c[x.id] = customVal[i]; });
       localStorage.setItem(STATE_KEY, JSON.stringify({ versie:5, v:v, c:c, klantOpts:VARS[0].opts, userKlant:userKlantGhs,
-        cur:CURRENCIES[curCurIdx].id, per:PER, flavor:FLAVOR, style:styleIdx, steps:stepState, ans:ANS, fin:finStep, fseen:finSeen, rdone:realityDone, sent:sentInfo, rv:rvAns }));
+        cur:CURRENCIES[curCurIdx].id, per:PER, flavor:FLAVOR, style:styleIdx, steps:stepState, ans:ANS, fin:finStep, fseen:finSeen, rdone:realityDone, scene:curIdx, sent:sentInfo, rv:rvAns }));
     }catch(e){}
   }
   function loadState(){
@@ -1232,6 +1242,7 @@ html,body{height:100%}
       if(typeof s.fin === "number") finStep = clamp(Math.round(s.fin), 0, 11);
       if(s.fseen === true) finSeen = true;
       if(s.rdone === true) realityDone = true;
+      if(typeof s.scene === "number" && isFinite(s.scene)) savedSceneIdx = Math.max(0, Math.round(s.scene));
       if(s.sent && typeof s.sent === "object") sentInfo = s.sent;
       if(s.rv && typeof s.rv === "object") rvAns = s.rv;
       return true;
@@ -2567,11 +2578,12 @@ html,body{height:100%}
     return '<g id="d-giro" class="dancer">'
       + '<g id="y-g-frame" class="y-el" fill="none" stroke="#2a3a8f" stroke-width="2.4" stroke-linecap="round"><path d="M' + (x - 18) + ' 188 V150 M' + (x + 18) + ' 188 V153 M' + (x - 18) + ' 178 H' + (x + 18) + '"/></g>'
       + '<g id="y-g-panel" class="y-el"><path d="M' + (x - 18) + ' 150 V121 M' + (x + 18) + ' 153 V124" stroke="#2a3a8f" stroke-width="1.8" stroke-linecap="round"/><polygon class="y-panel" points="' + (x - 26) + ',114 ' + (x + 26) + ',120 ' + (x + 24) + ',127 ' + (x - 28) + ',121" stroke="#2a3a8f" stroke-width="2" stroke-linejoin="round"/></g>'
-      + '<g id="y-g-vat" class="y-el"><g transform="rotate(-12 ' + x + ' 166)"><rect x="' + (x - 14) + '" y="157" width="28" height="19" rx="5" fill="#e1efff" stroke="#1868b2" stroke-width="2.2"/></g>'
+      + '<g id="y-g-vat" class="y-el"><g class="y-vat-tilt"><g transform="rotate(-12 ' + x + ' 166)"><rect x="' + (x - 14) + '" y="157" width="28" height="19" rx="5" fill="#e1efff" stroke="#1868b2" stroke-width="2.2"/></g>'
       /* het gezicht van Giro zit op de trommel en draait mee */
       + '<g class="y-drum"><circle cx="' + x + '" cy="166.5" r="8" fill="#f4f9ff" stroke="#1868b2" stroke-width="1.8" stroke-dasharray="6 4"/>'
       + '<circle cx="' + (x - 3) + '" cy="164.5" r="1.1" fill="#1d2433"/><circle cx="' + (x + 3) + '" cy="164.5" r="1.1" fill="#1d2433"/>'
       + '<path d="M' + (x - 3) + ' 168.5 q3 2.4 6 0" fill="none" stroke="#1d2433" stroke-width="1.3" stroke-linecap="round"/></g></g>'
+      + '<g class="y-vat-pour"><path d="M' + (x - 12) + ' 176 q-2 5 -1 10 M' + (x - 8) + ' 178 q-1 4 0 9" fill="none" stroke="#3b93e6" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="' + (x - 10) + '" cy="187.5" rx="6" ry="1.4" fill="#9bcfff"/></g></g>'
       + '</g>'
       /* v5.6: krukje en teil helemaal aan de kant (links); ze springen mee op de beat */
       + '<g id="y-g-teil" class="y-el"><g id="d-teil" class="dancer"><path d="M-21 177 h16 l-2 11 h-12 z" fill="#d7f2ee" stroke="#0f7a8a" stroke-width="1.7" stroke-linejoin="round"/><path d="M-22 177 h18" stroke="#0f7a8a" stroke-width="2" stroke-linecap="round"/></g>'
@@ -3121,7 +3133,7 @@ html,body{height:100%}
     if(show.length > 0){
       var rainCover = R.regen && R.gp < -0.5;
       var c1 = R.hand === 0 ? money(Math.max(0, R.ex)) : moneySigned(R.ex);
-      var s1 = R.hand === 0 ? "nieuw inkomen" : (R.ex >= 0 ? "meer dan met de hand" : "minder dan met de hand");
+      var s1 = R.hand === 0 ? "extra inkomen" : (R.ex >= 0 ? "meer dan met de hand" : "minder dan met de hand");
       var gpTxt = rainCover ? money(0) : money(R.gp);
       var s4 = R.gp >= -0.5 ? "voor de binnenplaats" : (rainCover ? "reservepot vult " + money(-R.gp) + " aan" : "nog niet rond");
       var vNow = [c1, money(R.samen), money(R.afst), gpTxt];
@@ -3142,7 +3154,7 @@ html,body{height:100%}
         : "Naar Hi Happy Electra: werk op afstand " + money(R.afst) + " en groeipot " + money(R.gp) + ". In de groeipot: " + money(R.inleg) + " inleg terug en " + money(overAmt) + " wat over is.")
         + (yr ? " Een jaar is 20 regenweken, 20 gewone weken, 8 topweken en 4 stille weken (aanname)." : "");
       var pair = show.indexOf(2) >= 0;
-      var wvSub = R.hand === 0 ? "nieuw inkomen" : (R.ex >= 0 ? "extra boven handwas" : "onder handwas");
+      var wvSub = R.hand === 0 ? "extra inkomen" : (R.ex >= 0 ? "extra boven handwas" : "onder handwas");
       if(FLAVOR !== "nerd") strip.innerHTML =
         '<div class="onum o3' + (show.indexOf(0) < 0 ? ' off' : (vDip ? ' dip' : '')) + hit(0) + '"><span>Wasvrouw</span><b>' + c1 + '</b><small>' + wvSub + '</small></div>'
         + '<div class="onum o3 mid' + (show.indexOf(1) < 0 ? ' off' : '') + (hit(1) || hit(2)) + '"><span>Mama en dochter</span>' + (pair ? '<span>+ John en Viviana</span>' : '') + '<b>' + vNow[1] + (pair ? ' + ' + vNow[2].replace(/^[^0-9-]*/, "") : '') + '</b></div>'
@@ -3339,7 +3351,7 @@ html,body{height:100%}
      FINALE (bezoek 2): één ding tegelijk. Elke stap begint met een korte gesproken zin
      (besluit John 08-12 17:55). Het mengpaneel staat alleen in de stap 'Zelf mixen'.
      ========================================================================= */
-  var FIN = ["gevoel", "wv943", "wv944", "wv945", "wv947_946", "slot"];
+  var FIN = ["gevoel", "wv943", "wv944", "wv945", "wv947_946", "slot", "dank"];
   var WV_NOTE = "Vraag voor de wasvrouwen";
   var Q = {
     951:{ multi:1, q:"Wat spreekt jou het meest aan aan Giro op jullie binnenplaats?", o:function(){ return ["Minder zwaar werk voor rug en handen", "Meer klanten en meer geld", "Trots op een eigen wasmachine", "Meer tijd voor andere dingen"]; } },
@@ -3354,14 +3366,15 @@ html,body{height:100%}
     946:"Hoeveel sterren geven jullie als wasvrouwen aan dit voorstel?"
   };
   var andersOpen = {};
-  /* v6.2: korte spreekzinnen; geen voorgelezen bedragenlijsten; wasvrouwen-intro één keer bij stap 2; nooit antwoorden voorlezen */
+  /* v6.3: korte spreekzinnen; apart bedankscherm aan het eind */
   function finSay(k){
     if(k === "gevoel") return [S(Q[951].q)];
     if(k === "wv943") return [S("Nu een paar korte vragen voor de wasvrouwen."), S(Q[943].q)];
     if(k === "wv944") return [S(Q[944].q)];
     if(k === "wv945") return [S(Q[945].q)];
     if(k === "wv947_946") return [S("Kijk naar de bedragen uit het mengpaneel op het scherm."), S("Vinden jullie dit eerlijk, en hoeveel sterren geven jullie?")];
-    if(k === "slot") return [S("Kijk naar jullie hele voorstel op het scherm."), S("Hoe blij zijn jullie ermee, en willen jullie het nu delen met John en Viviana?")];
+    if(k === "slot") return [S("Kijk naar jullie hele voorstel op het scherm."), S("Hoe blij zijn jullie ermee?")];
+    if(k === "dank") return [S("Dank jullie wel voor jullie bezoek aan het Festival!"), S("Jullie antwoorden zijn anoniem met John en Viviana gedeeld.")];
     return [];
   }
   function starRow(rij, noLabel){
@@ -3425,7 +3438,6 @@ html,body{height:100%}
     }
     if(k === "slot"){
       var lines = shareLines();
-      var st2 = !sentInfo ? "" : (sentInfo.server ? "Verstuurd naar John en Viviana. Dank jullie wel!" : "Bewaard op deze telefoon. Het gaat vanzelf naar ons zodra er internet is.");
       return '<div class="fcard plain">'
         + '<div class="send-preview" aria-label="Informatie die wordt verzonden">'
         + '<p class="send-preview-hdr">Dit is de informatie die wordt verzonden:</p>'
@@ -3435,18 +3447,22 @@ html,body{height:100%}
         + '<p class="send-note">' + esc(Q[952].q) + '</p>'
         + '</div>'
         + qBlock(952, true)
-        + '<div class="footacts" style="margin-top:8px"><button type="button" class="btn primary" id="fin-send">Bewaar en verstuur ons voorstel</button></div>'
-        + '<p class="data-note">Je antwoorden gaan zonder jouw naam automatisch naar John en Viviana.</p>'
-        + (st2 ? '<p class="done-line">' + esc(st2) + '</p>' : '')
-        + '<div class="footacts"><a class="btn" id="sh-fam" href="' + esc(waUrl(false)) + '" target="_blank" rel="noopener">WhatsApp naar de Mama en wasvrouwen</a><a class="btn" id="sh-john" href="' + esc(waUrl(true)) + '" target="_blank" rel="noopener">WhatsApp naar John en Viviana</a></div>'
-        + '<div class="footacts"><button type="button" class="btn soft" id="b-replay"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor"/></svg>Kijk de show opnieuw</button><a class="btn soft" href="../index.html">◀ Terug naar happyelectra.africa</a></div></div>';
+        + '<div class="footacts" style="margin-top:8px"><button type="button" class="btn primary" id="fin-finish">Afronden en delen ▶</button></div></div>';
+    }
+    if(k === "dank"){
+      return '<div class="fcard plain dank-box">'
+        + '<p class="dank-msg">Dank jullie wel voor jullie bezoek aan het Festival! Jullie antwoorden zijn anoniem met John en Viviana gedeeld.</p>'
+        + '<div class="footacts" style="width:100%;justify-content:center"><button type="button" class="btn primary" id="b-replay"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor"/></svg>Show opnieuw beleven</button>'
+        + '<a class="btn soft" href="../index.html">◀ Terug naar happyelectra.africa</a></div></div>';
     }
     return "";
   }
   function renderFin(){
     var box = $("fin-card");
-    var stepLbl = "Vraag " + (finStep + 1) + " van " + FIN.length;
-    $("fin-cnt").textContent = (finStep + 1) + " van " + FIN.length;
+    var isDank = FIN[finStep] === "dank";
+    var qTot = FIN.length - 1;
+    var stepLbl = isDank ? "Klaar" : ("Vraag " + (finStep + 1) + " van " + qTot);
+    $("fin-cnt").textContent = isDank ? "Klaar" : ((finStep + 1) + " van " + qTot);
     var scnt = $("fin-step-cnt"); if(scnt) scnt.textContent = stepLbl;
     $("fin-prev").disabled = false;
     $("fin-next").hidden = finStep === FIN.length - 1;
@@ -3459,6 +3475,7 @@ html,body{height:100%}
   }
   function showFinStep(speakIt){
     var sc = SCENES[curIdx], k = FIN[finStep];
+    if(k === "dank" && !sentInfo) sendAnswers();
     renderTimeline();
     $("stage-box").hidden = true; $("subbox").hidden = true; $("finalbar").hidden = true; $("fin-say").hidden = false;
     $("custombar").hidden = true; setTip("", "", false);
@@ -3534,6 +3551,7 @@ html,body{height:100%}
       playFaderPing(IX.vast, nr === 1 ? 4 : 1, false); renderFin();
     }; });
     var s = $("fin-send"); if(s) s.onclick = sendAnswers;
+    var ff = $("fin-finish"); if(ff) ff.onclick = function(){ initAudio(); goFin(FIN.indexOf("dank")); };
     var rp = $("b-replay"); if(rp) rp.onclick = function(){ initAudio(); saveState(); prepareRestart(); playScene(0); window.scrollTo(0, 0); };
   }
 
@@ -3951,6 +3969,7 @@ html,body{height:100%}
     clearLines(TGT_SUB);
     startVisLoop();
     if(isFin){ finSeen = true; saveState(); showFinStep(true); return; }
+    saveState();
     /* bij een stukje terug: de zinnen ervoor zonder animatie toepassen, zodat de binnenplaats klopt */
     if(startAt > 0 && !(sc.giroSolo && sc.key)){ yardInstant = true; for(var si = 0; si < startAt && si < (sc.say || []).length; si++){ var c = sc.say[si].c; if(c) applyCue(sc, c, tok, true); } yardInstant = false; }
     if(sc.giroSolo && sc.key) runGiroScene(sc, tok); else runSpeechScene(sc, tok, startAt);
@@ -4126,7 +4145,7 @@ html,body{height:100%}
   });
   function hideTitle(){ try{ window.scrollTo(0, 0); }catch(e){} } /* v5.4: de bovenbalk met titel en knoppen blijft altijd zichtbaar */
   $("btn-play").onclick = function(){ tryFullscreen(); initAudio(); pushFestHistory(); prepareRestart(); playScene(0); hideTitle(); };
-  $("btn-keep").onclick = function(){ tryFullscreen(); initAudio(); pushFestHistory(); prepareRestart(); welcomeBack = true; playScene(finSeen ? FIN_IDX : V2_START); hideTitle(); };
+  $("btn-keep").onclick = function(){ tryFullscreen(); initAudio(); pushFestHistory(); prepareRestart(); welcomeBack = true; var tgt = (savedSceneIdx >= 0 && savedSceneIdx < SCENES.length) ? savedSceneIdx : (finSeen ? FIN_IDX : V2_START); playScene(tgt); hideTitle(); };
   $("btn-again").onclick = function(){ tryFullscreen(); initAudio(); pushFestHistory(); prepareRestart(); playScene(0); hideTitle(); };
   $("btn-fresh").onclick = function(){ tryFullscreen(); initAudio(); pushFestHistory(); resetChoices(); finStep = 0; finSeen = false; realityDone = false; saveState(); prepareRestart(); playScene(0); };
   $("btn-mix-next").onclick = function(){
