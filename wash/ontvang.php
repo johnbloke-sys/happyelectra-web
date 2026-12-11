@@ -107,7 +107,18 @@ function he_schoon($v, $diepte = 0) {
   }
   return $v;
 }
-$items = he_schoon(array_slice($data['items'], 0, 50));
+// 0.165: lokveld tegen automatische spam (mensen zien dit veld niet; is het gevuld, dan doen we alsof het gelukt is)
+if (!empty($data['website'])) {
+  echo json_encode(['ok' => true, 'opgeslagen' => 0]);
+  exit;
+}
+// 0.165: maximaal 10 antwoorden per keer (de pagina's sturen er nooit meer)
+if (count($data['items']) > 10) {
+  http_response_code(413);
+  echo json_encode(['ok' => false, 'fout' => 'Te veel antwoorden tegelijk (maximaal 10)']);
+  exit;
+}
+$items = he_schoon(array_slice($data['items'], 0, 10));
 $bron = mb_substr(isset($data['bron']) ? (string)$data['bron'] : 'web', 0, 40);
 $ontvangen = gmdate('c');
 

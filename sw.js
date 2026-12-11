@@ -1,12 +1,10 @@
-const CACHE_NAME = 'zonton-pwa-v2-0164';
-/* 0.163: alleen wat nodig is om de site en de Try-out Show te openen; de 3D-pagina en de vertalingen worden pas geladen als iemand ze kiest */
+const CACHE_NAME = 'zonton-pwa-v2-0165';
+/* 0.163: alleen wat nodig is om de site te openen; de 3D-pagina en de vertalingen worden pas geladen als iemand ze kiest.
+   0.165 (besluit John 11-12): de startpagina maar één keer opslaan, en de Try-out Show pas als iemand hem opent (dan bewaart de offline-opslag hem vanzelf). */
 const CORE_ASSETS = [
   './',
-  './index.html',
   './manifest.json',
-  './icon-192.png',
-  './icon-512.png',
-  './wat-als/index.html'
+  './icon-192.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -45,10 +43,11 @@ self.addEventListener('fetch', (event) => {
         return res;
       })
       .catch(() =>
-        caches.match(req).then((cached) => {
+        caches.match(req, { ignoreSearch: req.mode === 'navigate' }).then((cached) => {
           if (cached) return cached;
           if (req.mode === 'navigate') {
-            return caches.match('./index.html');
+            // index.html en de startpagina zijn hetzelfde bestand: val terug op wat er is
+            return caches.match('./').then((r) => r || caches.match('./index.html'));
           }
           return new Response('Offline', { status: 503, statusText: 'Offline' });
         })

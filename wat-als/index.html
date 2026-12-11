@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-192.png">
-<title>Wat als we…? DJ Electra en DJ Giro, Mengpaneel Festival v6.6 (Hi Happy Electra)</title>
+<title>Wat als we…? DJ Electra en DJ Giro, Mengpaneel Festival v6.7 (Hi Happy Electra)</title>
 <meta name="claude:search" content="Een muzikaal verhaal met een mengpaneel over een zonne-wasmachine op een binnenplaats. Je kijkt eerst een korte show met DJ Electra en DJ Giro, zin voor zin voorgelezen, en schuift later zelf aan prijs, huur en vergoedingen om te zien wat wasvrouwen, Mama en dochter en de groeipot overhouden. Dansende figuurtjes, schuiven, sterren en stappen naar een akkoord. Ook te zien als festival, rekenbord of mengpaneel.">
 <style>
 /* v5 (08-12-2026): geen tekst onder 14 px voor bezoekers; knoppen en pijltjes minstens 44 px; geen rood voor bezoekers (alleen in de reviewstand). */
@@ -802,6 +802,7 @@ html,body{height:100%}
 #v-main.kijk .h-slot{min-height:34px!important}
 #v-main.kijk .h-slot .h-half,#v-main.kijk .h-slot .h-arrow,#v-main.kijk .h-info-btn{display:none!important}
 #v-main.kijk .rack-row,#v-main.kijk .electra-rack{gap:3px!important}
+.send-status{margin:6px 0 12px;font-size:15px;color:#6b4e00;background:#fff7e0;border-radius:10px;padding:8px 12px}.send-status.ok{color:#14532d;background:#e8f6ec}
 </style>
 </head>
 <body>
@@ -970,7 +971,7 @@ html,body{height:100%}
       <div class="rv-list" id="rv-list"></div>
     </div>
   </section>
-  <p class="foot page-foot"><a href="https://happyelectra.africa/" target="_blank" rel="noopener">https://happyelectra.africa/</a> · versie 6.6 · bijgewerkt 11-12-2026 10:26</p>
+  <p class="foot page-foot"><a href="https://happyelectra.africa/" target="_blank" rel="noopener">https://happyelectra.africa/</a> · versie 6.7 · bijgewerkt 11-12-2026 14:33</p>
 </div>
 
 <script>
@@ -3409,7 +3410,7 @@ html,body{height:100%}
     if(k === "wv945") return [S(Q[945].q)];
     if(k === "wv947_946") return [S("Kijk rustig naar de bedragen op het scherm."), S("Vinden jullie dit eerlijk?")];
     if(k === "slot") return [S("Dit sturen we anoniem naar John en Viviana."), S("Klopt het zo?")];
-    if(k === "dank") return [S("Dank jullie wel voor jullie bezoek aan het Festival!"), S("Jullie antwoorden zijn anoniem met John en Viviana gedeeld.")];
+    if(k === "dank") return [S("Dank jullie wel voor jullie bezoek aan het Festival!"), S("Jullie antwoorden gaan anoniem naar John en Viviana.")];
     return [];
   }
   function starRow(rij, noLabel){
@@ -3495,7 +3496,8 @@ html,body{height:100%}
     }
     if(k === "dank"){
       return '<div class="fcard plain dank-box">'
-        + '<p class="dank-msg">Dank jullie wel voor jullie bezoek aan het Festival! Jullie antwoorden zijn anoniem met John en Viviana gedeeld.</p>'
+        + '<p class="dank-msg">Dank jullie wel voor jullie bezoek aan het Festival!</p>'
+        + '<p class="send-status' + (sentInfo && sentInfo.server ? ' ok' : '') + '" role="status">' + (sentInfo && sentInfo.server ? 'Verstuurd: jullie antwoorden zijn anoniem bij John en Viviana.' : 'Wacht op internet, gaat vanzelf. Jullie antwoorden staan veilig op deze telefoon.') + '</p>'
         + '<div class="footacts" style="width:100%;justify-content:center"><button type="button" class="btn primary" id="b-replay"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor"/></svg>Show opnieuw beleven</button>'
         + '<a class="btn soft" href="../index.html">◀ Terug naar happyelectra.africa</a></div></div>';
     }
@@ -3623,7 +3625,7 @@ html,body{height:100%}
   function selfLinkUrl(){ return "https://wa.me/?text=" + encodeURIComponent("Wat als we…? Het festival van Hi Happy Electra. Later samen mixen: " + pageUrl()); }
   function renderV1Card(){
     var box = $("v1-card"); box.hidden = false;
-    var h = starRow(941, true) + '<p class="data-note">Je sterren gaan zonder jouw naam automatisch naar John en Viviana.</p>';
+    var h = starRow(941, true) + '<p class="data-note">Je sterren gaan zonder jouw naam naar John en Viviana, ook als het internet even weg is: ze wachten veilig op deze telefoon.</p>';
     if(ANS[941]) h += '<div class="footacts"><button type="button" class="btn primary" id="v1-go">Verder: Jij bent de DJ! ▶</button></div>';
     box.innerHTML = h;
     box.querySelectorAll("[data-star]").forEach(function(b){ b.onclick = function(){
@@ -3661,18 +3663,33 @@ html,body{height:100%}
     add(950, "Smaak: " + (FLAVOR === "nerd" ? "Nerd" : "Ontspannen meegaan") + "; muziek: " + curStyle().lbl + "; munt: " + curObj().sym, 0);
     return { id:"FV6-" + c + "-" + String(Date.now()).slice(-6), versie:"wash-v2", blok:"festival", rol:"festival", onderdeel:"festival-v6.1" + (isTestPath() ? "-test" : ""), code:c, stad:stadId(), munt:curObj().sym, taal:"Nederlands", start:startedAt, einde:now, status:"nieuw", antwoorden:A };
   }
+  /* v6.7: wachtende antwoorden opnieuw sturen zodra er internet is */
+  function retryQ(){
+    if(!onSite() || !navigator.onLine) return;
+    var q = []; try{ q = JSON.parse(localStorage.getItem("wash_q") || "[]") || []; }catch(e){}
+    var wait = q.filter(function(x){ return x.rec && x.rec.blok === "festival" && !x.hetzner; }).slice(0, 10);
+    if(!wait.length) return;
+    try{
+      fetch("/wash/ontvang.php", { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ sleutel:"", bron:"festival-v6.7-opnieuw", items:wait.map(function(x){ return x.rec; }) }) })
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(j){ if(j && j.ok){ var ids = {}; wait.forEach(function(x){ ids[x.rec.id] = 1; }); try{ var q2 = JSON.parse(localStorage.getItem("wash_q") || "[]") || []; q2.forEach(function(x){ if(x.rec && ids[x.rec.id]) x.hetzner = true; }); localStorage.setItem("wash_q", JSON.stringify(q2)); }catch(e){} if(sentInfo && ids[sentInfo.id]){ sentInfo.server = true; saveState(); if(FIN[finStep] === "dank") renderFin(); } } })
+        .catch(function(){});
+    }catch(e){}
+  }
+  window.addEventListener("online", retryQ); setTimeout(retryQ, 4000);
   function sendAnswers(){
     var rec = buildRec(), q = [];
     try{ q = JSON.parse(localStorage.getItem("wash_q") || "[]") || []; }catch(e){}
     q.push({ rec:rec, synced:false });
     try{ localStorage.setItem("wash_q", JSON.stringify(q)); }catch(e){}
     sentInfo = { id:rec.id, code:rec.code, at:rec.einde, server:false };
+    try{ localStorage.setItem("he_fest_done", "1"); }catch(e){} /* v6.7: ring om het vinkje op de startpagina */
     saveState(); renderFin();
     if(onSite() && navigator.onLine){
       try{
         fetch("/wash/ontvang.php", { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ sleutel:"", bron:"festival-v5", items:[rec] }) })
           .then(function(r){ return r.ok ? r.json() : null; })
-          .then(function(j){ if(j && j.ok){ try{ var q2 = JSON.parse(localStorage.getItem("wash_q") || "[]") || []; q2.forEach(function(x){ if(x.rec && x.rec.id === rec.id) x.hetzner = true; }); localStorage.setItem("wash_q", JSON.stringify(q2)); }catch(e){} sentInfo.server = true; saveState(); if(FIN[finStep] === "slot") renderFin(); } })
+          .then(function(j){ if(j && j.ok){ try{ var q2 = JSON.parse(localStorage.getItem("wash_q") || "[]") || []; q2.forEach(function(x){ if(x.rec && x.rec.id === rec.id) x.hetzner = true; }); localStorage.setItem("wash_q", JSON.stringify(q2)); }catch(e){} sentInfo.server = true; saveState(); if(FIN[finStep] === "slot" || FIN[finStep] === "dank") renderFin(); } })
           .catch(function(){});
       }catch(e){}
     }
