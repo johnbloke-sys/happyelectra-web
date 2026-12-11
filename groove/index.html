@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Solar Beat 9×6 — Happy Electra</title>
+  <style>
+    :root {
+      --bg: #07080e;
+      --panel: #111526;
+      --panel-soft: #0c1020;
+      --cyan: #00f3ff;
+      --pink: #ff007f;
+      --green: #39ff14;
+      --amber: #ffae00;
+      --purple: #b537f2;
+      --red: #ff2a55;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #263052;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top, #17123a 0%, var(--bg) 68%);
+      color: var(--text);
+      min-height: 100vh;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    body {
+      padding: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .console {
+      position: relative;
+      background: linear-gradient(180deg, #131730 0%, #0d1022 100%);
+      border: 2px solid var(--cyan);
+      border-radius: 16px;
+      padding: 10px;
+      width: 100%;
+      max-width: 380px; /* Geoptimaliseerd voor 360px telefoons */
+      box-shadow: 0 0 28px rgba(0, 243, 255, 0.25), inset 0 0 18px rgba(181, 55, 242, 0.16);
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+
+    .back-btn {
+      display: none;
+      background: #1a2038;
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .back-btn.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .title {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: var(--cyan);
+      text-shadow: 0 0 10px rgba(0, 243, 255, 0.8), 0 0 20px rgba(181, 55, 242, 0.5);
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .lang-select {
+      background: #0a0d18;
+      border: 1px solid var(--amber);
+      color: var(--amber);
+      border-radius: 999px;
+      padding: 4px 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      max-width: 92px;
+    }
+
+    .audio-btn {
+      background: #1a2038;
+      border: 1px solid var(--green);
+      color: var(--green);
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.08s, background 0.15s;
+    }
+
+    .audio-btn:active { transform: scale(0.95); }
+
+    .audio-btn.active {
+      background: var(--green);
+      color: #000;
+      box-shadow: 0 0 10px var(--green);
+    }
+
+    .info-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #1a2038;
+      border: 1.5px solid var(--cyan);
+      color: var(--cyan);
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 0.85rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      flex: none;
+      box-shadow: 0 0 8px rgba(0, 243, 255, 0.35);
+      transition: transform 0.08s, background 0.15s;
+    }
+
+    .info-btn:active { transform: scale(0.92); }
+    .info-btn[aria-expanded="true"] {
+      background: var(--cyan);
+      color: #000;
+      box-shadow: 0 0 12px var(--cyan);
+    }
+
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      background: var(--panel-soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 5px 8px;
+      margin-bottom: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .streak-pill { color: var(--amber); }
+
+    .round-badge {
+      background: rgba(255, 0, 127, 0.18);
+      border: 1px solid var(--pink);
+      color: #ff8cc6;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+
+    .letters-pill { color: var(--cyan); }
+
+    .hint-box {
+      background: rgba(181, 55, 242, 0.16);
+      border-left: 3px solid var(--purple);
+      padding: 7px 9px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      margin-bottom: 9px;
+      line-height: 1.35;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hint-text { flex: 1; }
+
+    .level-tag {
+      font-size: 0.66rem;
+      color: #d8b4fe;
+      font-weight: 800;
+      background: rgba(181, 55, 242, 0.28);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .word-slots {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 9px;
+      min-height: 38px;
+    }
+
+    .slot {
+      width: 28px;
+      height: 36px;
+      border-bottom: 3px solid var(--cyan);
+      background: rgba(0, 243, 255, 0.08);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--green);
+      text-shadow: 0 0 8px rgba(57, 255, 20, 0.8);
+      border-radius: 4px 4px 0 0;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .slot.compact {
+      width: 23px;
+      height: 33px;
+      font-size: 0.98rem;
+    }
+
+    .slot.filled {
+      border-bottom-color: var(--green);
+      background: rgba(57, 255, 20, 0.12);
+    }
+
+    .slot.celebrate {
+      transform: scale(1.07);
+      box-shadow: 0 0 12px rgba(57, 255, 20, 0.45);
+    }
+
+    /* Klikbare muziekspoor-mixer */
+    .layers-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin-bottom: 9px;
+    }
+
+    .layer-pill {
+      text-align: center;
+      font-size: 0.63rem;
+      padding: 5px 2px;
+      border-radius: 7px;
+      background: #181d33;
+      color: #64748b;
+      border: 1px solid #283152;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .layer-pill:active { transform: scale(0.94); }
+
+    .layer-pill.unlocked {
+      background: rgba(57, 255, 20, 0.16);
+      color: var(--green);
+      border-color: var(--green);
+      box-shadow: 0 0 8px rgba(57, 255, 20, 0.28);
+    }
+
+    .layer-pill.bass-btn {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(0, 243, 255, 0.14);
+      box-shadow: 0 0 8px rgba(0, 243, 255, 0.28);
+    }
+
+    .layer-pill.muted {
+      opacity: 0.45;
+      text-decoration: line-through;
+      box-shadow: none;
+    }
+
+    .layer-pill.hiccup {
+      border-color: var(--red);
+      color: #ff809b;
+    }
+
+    /* Exact 9 x 6 Grid (54 vakjes) */
+    .grid-9x6 {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 3px;
+      margin-bottom: 9px;
+    }
+
+    .tile {
+      aspect-ratio: 1;
+      background: #171c33;
+      border: 1px solid #2e385e;
+      border-radius: 6px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      padding: 0;
+      min-width: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.06s, background 0.15s, border-color 0.15s;
+    }
+
+    .tile:active { transform: scale(0.9); }
+
+    .tile.correct {
+      background: var(--green);
+      color: #000;
+      border-color: #fff;
+      box-shadow: 0 0 10px var(--green);
+    }
+
+    .tile.wrong {
+      background: rgba(255, 42, 85, 0.25);
+      border-color: var(--red);
+      color: #ff809b;
+      opacity: 0.65;
+    }
+
+    .tile.pad {
+      background: linear-gradient(145deg, #251745 0%, #171230 100%);
+      border-color: var(--purple);
+      color: var(--cyan);
+      font-size: 0.78rem;
+    }
+
+    .tile.pad.pulse {
+      background: var(--cyan);
+      color: #000;
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-msg {
+      font-size: 0.76rem;
+      color: var(--amber);
+      font-weight: 600;
+      line-height: 1.25;
+      flex: 1;
+    }
+
+    .next-btn {
+      background: var(--cyan);
+      color: #000;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-weight: 800;
+      font-size: 0.76rem;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(0, 243, 255, 0.55);
+      white-space: nowrap;
+      transition: transform 0.08s;
+    }
+
+    .next-btn:active { transform: scale(0.95); }
+
+    /* Overlays (Hoera-tussenstand + Tips & Tricks) */
+    .milestone-overlay, .info-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(7, 8, 14, 0.94);
+      border-radius: 14px;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 18px 14px;
+      z-index: 20;
+    }
+
+    .info-overlay { z-index: 25; }
+    .milestone-overlay.open, .info-overlay.open { display: flex; }
+
+    .milestone-icon {
+      font-size: 2.6rem;
+      margin-bottom: 6px;
+      filter: drop-shadow(0 0 12px rgba(57, 255, 20, 0.65));
+    }
+
+    .milestone-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 4px;
+    }
+
+    .milestone-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--cyan);
+      text-shadow: 0 0 10px rgba(0, 243, 255, 0.6);
+      margin: 0 0 8px;
+    }
+
+    .milestone-story {
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: var(--text);
+      margin: 0 0 12px;
+      max-width: 310px;
+    }
+
+    .milestone-stats {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .milestone-chip {
+      background: #161d36;
+      border: 1px solid var(--purple);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    .milestone-bar-wrap {
+      width: 100%;
+      max-width: 260px;
+      height: 8px;
+      background: #1a2240;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .milestone-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--green));
+      width: 5%;
+      transition: width 0.3s ease;
+    }
+
+    .milestone-btn {
+      background: linear-gradient(90deg, var(--green), var(--cyan));
+      color: #000;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(57, 255, 20, 0.55);
+    }
+
+    .info-card {
+      width: 100%;
+      max-width: 325px;
+      background: #12172c;
+      border: 1.5px solid var(--cyan);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 0 20px rgba(0, 243, 255, 0.25);
+      text-align: left;
+    }
+
+    .info-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--cyan);
+      margin: 0 0 10px;
+    }
+
+    .info-list {
+      list-style: none;
+      margin: 0 0 12px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.78rem;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .info-list li strong { color: var(--green); }
+
+    .info-close-btn {
+      width: 100%;
+      background: var(--cyan);
+      color: #000;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main class="console" aria-label="Solar Beat 9x6 Woord-Ritme">
+    <div class="top-bar">
+      <button type="button" id="backBtn" class="back-btn" aria-label="Terug naar startpagina">◀ Terug</button>
+      <div class="title" id="gameTitle">⚡ SOLAR BEAT 9×6</div>
+      <div class="top-controls">
+        <select id="langSelect" class="lang-select" aria-label="Taal kiezen">
+          <option value="nl">Nederlands</option>
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="su">Susu</option>
+          <option value="sw">Swahili</option>
+          <option value="tw">Twi</option>
+        </select>
+        <button type="button" id="beatToggle" class="audio-btn" aria-pressed="false">▶ Beat</button>
+        <button type="button" id="infoBtn" class="info-btn" aria-label="Tips en tricks" aria-expanded="false" aria-controls="infoOverlay" title="Tips & Tricks">i</button>
+      </div>
+    </div>
+
+    <div class="meta-bar" aria-live="polite">
+      <span class="streak-pill" id="streakPill">🔥 0 dagen</span>
+      <span class="round-badge" id="roundBadge">Ronde 1 / 100</span>
+      <span class="letters-pill" id="lettersPill">🔤 10 letters</span>
+    </div>
+
+    <div class="hint-box">
+      <span class="hint-text" id="hintBox">Hint wordt geladen...</span>
+      <span class="level-tag" id="levelTag">Makkelijk</span>
+    </div>
+
+    <div class="word-slots" id="wordSlots" aria-label="Geraden letters"></div>
+
+    <!-- Klikbare sporen: tik op Zon-Bas om van ritme te wisselen, tik op andere sporen om te mixen -->
+    <div class="layers-bar" aria-label="Muzieksporen">
+      <button type="button" class="layer-pill unlocked bass-btn" id="layer0" title="Tik om van ritme te wisselen">🥁 Zon-Bas</button>
+      <button type="button" class="layer-pill" id="layer1" title="Tik om spoor aan/uit te zetten">🛢️ Watervat</button>
+      <button type="button" class="layer-pill" id="layer2" title="Tik om spoor aan/uit te zetten">🔔 Ritme-Bel</button>
+      <button type="button" class="layer-pill" id="layer3" title="Tik om spoor aan/uit te zetten">🎸 Gitaar</button>
+    </div>
+
+    <!-- Exact 9 kolommen x 6 rijen = 54 vakjes -->
+    <div class="grid-9x6" id="grid9x6" role="grid" aria-label="9 bij 6 letter- en ritmegrid"></div>
+
+    <div class="footer-bar">
+      <div class="status-msg" id="statusMsg" role="status" aria-live="polite">Tik op een letter en voel de beat!</div>
+      <button type="button" class="next-btn" id="nextWordBtn">Volgende ➔</button>
+    </div>
+
+    <!-- Hoera-tussenstand na elke 5 rondes -->
+    <section class="milestone-overlay" id="milestoneOverlay" aria-live="assertive" aria-label="Tussenstand beloning">
+      <div class="milestone-icon" id="msIcon">🎉</div>
+      <div class="milestone-kicker" id="msKicker">HOERA! TUSSENSTAND</div>
+      <h2 class="milestone-title" id="msTitle">5 rondes gehaald!</h2>
+      <p class="milestone-story" id="msStory"></p>
+      <div class="milestone-bar-wrap"><div class="milestone-bar-fill" id="msBarFill"></div></div>
+      <div class="milestone-stats">
+        <span class="milestone-chip" id="msSolved">⭐ 5 / 100 opgelost</span>
+        <span class="milestone-chip" id="msStreak">🔥 1 dag streak</span>
+      </div>
+      <button type="button" class="milestone-btn" id="milestoneContinueBtn">Verder ➔</button>
+    </section>
+
+    <!-- Korte Tips & Tricks uitleg (knop 'i') -->
+    <section class="info-overlay" id="infoOverlay" role="dialog" aria-modal="true" aria-label="Tips en tricks">
+      <div class="info-card">
+        <h2 class="info-title" id="infoTitle">ℹ️ Tips &amp; Tricks</h2>
+        <ul class="info-list" id="infoList"></ul>
+        <button type="button" class="info-close-btn" id="infoCloseBtn">Begrepen — speel verder!</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="i18n.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const I18N = window.SOLAR_BEAT_I18N;
+      const STORAGE_KEY = "he_solar_beat_v3";
+      const ALL_LANGS = I18N.ALL_LANGS;
+      const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+      const PAD_SYMBOLS = ["♪", "⚡", "🥁", "🎸", "☀️", "🍲", "🧺", "✨", "★"];
+
+      // 4 kiesbare bas/ritme-stijlen wanneer je op spoor 1 (Zon-Bas) tikt
+      const BASS_PRESETS = [
+        { freq: 110, type: "sine",     pattern: [1, 0, 0, 1, 0, 0, 1, 0] }, // Zon-Bas (3-3-2 Highlife)
+        { freq: 138, type: "triangle", pattern: [1, 0, 1, 0, 0, 1, 1, 0] }, // Djembe
+        { freq: 98,  type: "sine",     pattern: [1, 0, 1, 0, 1, 0, 1, 0] }, // Afro-Pop
+        { freq: 82,  type: "sawtooth", pattern: [1, 1, 0, 1, 0, 1, 0, 1] }  // Electro
+      ];
+
+      const PATTERN = {
+        kick:   BASS_PRESETS[0].pattern,
+        perc:   [0, 1, 0, 0, 1, 0, 1, 1],
+        bell:   [1, 0, 1, 0, 1, 1, 0, 1],
+        guitar: [329.63, 0, 392.00, 440.00, 0, 392.00, 493.88, 392.00]
+      };
+
+      function getLetterCountForRound(roundIdx, word) {
+        const uniqueLen = new Set(word.split("")).size;
+        const base = 10 + Math.floor((roundIdx / 99) * 11);
+        const wave = [-2, 3, -3, 5, -1, 4, -4, 6, -2, 5][roundIdx % 10];
+        const minNeeded = Math.max(9, uniqueLen + 3);
+        return Math.max(minNeeded, Math.min(26, base + wave));
+      }
+
+      function buildGridForRound(roundIdx, word) {
+        const targetCount = getLetterCountForRound(roundIdx, word);
+        const chosen = new Set(word.split(""));
+        let seed = (roundIdx + 1) * 7919 + word.length * 131;
+        const pool = ALPHABET.filter(function (ch) { return !chosen.has(ch); });
+        while (chosen.size < targetCount && pool.length > 0) {
+          seed = (seed * 16807) % 2147483647;
+          chosen.add(pool.splice(seed % pool.length, 1)[0]);
+        }
+        const letters = Array.from(chosen).sort();
+        const tiles = letters.slice();
+        let padIdx = 0;
+        while (tiles.length < 54) {
+          tiles.push(PAD_SYMBOLS[(padIdx + roundIdx) % PAD_SYMBOLS.length]);
+          padIdx++;
+        }
+        return { tiles: tiles, letterCount: letters.length };
+      }
+
+      let currentLang = "nl";
+      let roundIndex = 0;
+      let guessedLetters = new Set();
+      let unlockedLayers = 1;
+      let bassStyleIdx = 0;
+      let mutedLayers = [false, false, false, false];
+      let wordSolved = false;
+      let pendingMilestone = null;
+      let hiccupSteps = 0;
+
+      let isPlaying = false;
+      let step = 0;
+      let timer = null;
+      let audioCtx = null;
+
+      function getWordsList() { return I18N.getWords(currentLang); }
+      function T() { return I18N.getUI(currentLang); }
+
+      function todayKey() {
+        const d = new Date();
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      }
+
+      function yesterdayKey() {
+        const d = new Date(Date.now() - 86400000);
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      }
+
+      function loadProgress() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            return {
+              streak: Number(p.streak) || 0,
+              lastDay: p.lastDay || "",
+              solvedIndices: Array.isArray(p.solvedIndices) ? p.solvedIndices : [],
+              roundIndex: Number.isInteger(p.roundIndex) ? (p.roundIndex % 100) : 0
+            };
+          }
+        } catch (e) {}
+        return { streak: 0, lastDay: "", solvedIndices: [], roundIndex: 0 };
+      }
+
+      function saveProgress() {
+        progress.roundIndex = roundIndex;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (e) {}
+      }
+
+      let progress = loadProgress();
+      roundIndex = progress.roundIndex;
+
+      // Volg de taal van de startpagina (?lang=nl|en|es|fr|su|sw|tw)
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const qLang = (params.get("lang") || "").toLowerCase();
+        if (ALL_LANGS.includes(qLang)) currentLang = qLang;
+      } catch (e) {}
+
+      let currentGrid = buildGridForRound(roundIndex, getWordsList()[roundIndex].word);
+
+      function initAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+      }
+
+      function playTone(freq, type, duration, vol) {
+        initAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type || "triangle";
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(vol || 0.3, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + (duration || 0.25));
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + (duration || 0.25));
+      }
+
+      function playHighlifeGuitar(freq) {
+        initAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(freq, now);
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(2200, now);
+        filter.frequency.exponentialRampToValueAtTime(420, now + 0.34);
+        gain.gain.setValueAtTime(0.24, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+        osc.connect(filter).connect(gain).connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.36);
+      }
+
+      function playCelebrationFanfare(big) {
+        const notes = big
+          ? [392.00, 493.88, 587.33, 659.25, 783.99, 987.77]
+          : [392.00, 493.88, 587.33, 783.99];
+        notes.forEach(function (note, idx) {
+          setTimeout(function () { if (!document.hidden) playHighlifeGuitar(note); }, idx * 90);
+        });
+      }
+
+      function tickBeat() {
+        if (document.hidden) { stopAllAudio(); return; }
+        if (hiccupSteps > 0) {
+          hiccupSteps--;
+          document.querySelectorAll(".layer-pill").forEach(function (el) { el.classList.add("hiccup"); });
+          setTimeout(function () {
+            document.querySelectorAll(".layer-pill").forEach(function (el) { el.classList.remove("hiccup"); });
+          }, 160);
+          return;
+        }
+
+        const preset = BASS_PRESETS[bassStyleIdx];
+        if (!mutedLayers[0] && preset.pattern[step]) playTone(preset.freq, preset.type, 0.18, preset.type === "sawtooth" ? 0.22 : 0.48);
+        if (unlockedLayers >= 2 && !mutedLayers[1] && PATTERN.perc[step]) playTone(220, "triangle", 0.12, 0.32);
+        if (unlockedLayers >= 3 && !mutedLayers[2] && PATTERN.bell[step]) playTone(587.33, "square", 0.08, 0.11);
+        if (unlockedLayers >= 4 && !mutedLayers[3] && PATTERN.guitar[step]) playHighlifeGuitar(PATTERN.guitar[step]);
+
+        const pads = document.querySelectorAll(".tile.pad");
+        pads.forEach(function (p) { p.classList.remove("pulse"); });
+        if (pads.length) {
+          const activePad = pads[(step * 3) % pads.length];
+          if (activePad) activePad.classList.add("pulse");
+        }
+
+        step = (step + 1) % 8;
+      }
+
+      function stopAllAudio() {
+        isPlaying = false;
+        if (timer) { clearInterval(timer); timer = null; }
+        try { if (audioCtx && audioCtx.state === "running") audioCtx.suspend(); } catch (e) {}
+        try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+        const btn = document.getElementById("beatToggle");
+        if (btn) {
+          btn.textContent = T().beatOff;
+          btn.classList.remove("active");
+          btn.setAttribute("aria-pressed", "false");
+        }
+      }
+
+      function toggleBeat(forceStart) {
+        initAudio();
+        const btn = document.getElementById("beatToggle");
+        if (isPlaying && !forceStart) {
+          stopAllAudio();
+        } else if (!isPlaying) {
+          isPlaying = true;
+          btn.textContent = T().beatOn;
+          btn.classList.add("active");
+          btn.setAttribute("aria-pressed", "true");
+          tickBeat();
+          timer = setInterval(tickBeat, 240);
+        }
+      }
+
+      function updateLayersUI() {
+        const ui = T();
+        const l0 = document.getElementById("layer0");
+        l0.textContent = ui.bassStyles[bassStyleIdx];
+        l0.classList.toggle("unlocked", true);
+        l0.classList.toggle("muted", mutedLayers[0]);
+
+        for (let i = 1; i < 4; i++) {
+          const el = document.getElementById("layer" + i);
+          el.textContent = ui.layers[i];
+          el.classList.toggle("unlocked", i < unlockedLayers);
+          el.classList.toggle("muted", mutedLayers[i]);
+        }
+      }
+
+      function renderTips() {
+        const ui = T();
+        document.getElementById("infoTitle").textContent = ui.infoTitle;
+        document.getElementById("infoCloseBtn").textContent = ui.infoClose;
+        const listEl = document.getElementById("infoList");
+        listEl.innerHTML = "";
+        ui.tips.forEach(function (pair) {
+          const li = document.createElement("li");
+          const strong = document.createElement("strong");
+          strong.textContent = pair[0] + " ";
+          li.appendChild(strong);
+          li.appendChild(document.createTextNode(pair[1]));
+          listEl.appendChild(li);
+        });
+      }
+
+      function syncStaticUI() {
+        const ui = T();
+        document.documentElement.lang = currentLang;
+        document.getElementById("backBtn").textContent = ui.back;
+        document.getElementById("beatToggle").textContent = isPlaying ? ui.beatOn : ui.beatOff;
+        document.getElementById("nextWordBtn").textContent = ui.next;
+        renderTips();
+        updateLayersUI();
+      }
+
+      function updateMetaUI() {
+        const ui = T();
+        const list = getWordsList();
+        const lvIdx = roundIndex < 20 ? 0 : roundIndex < 45 ? 1 : roundIndex < 70 ? 2 : roundIndex < 90 ? 3 : 4;
+        document.getElementById("streakPill").textContent = progress.streak === 1 ? ui.day1 : ui.days(progress.streak);
+        document.getElementById("roundBadge").textContent = ui.round(roundIndex + 1, list.length);
+        document.getElementById("lettersPill").textContent = ui.letters(currentGrid.letterCount);
+        document.getElementById("levelTag").textContent = ui.levels[lvIdx];
+      }
+
+      function recordSolvedRound(idx) {
+        const today = todayKey();
+        if (!progress.solvedIndices.includes(idx)) progress.solvedIndices.push(idx);
+        if (progress.lastDay !== today) {
+          progress.streak = progress.lastDay === yesterdayKey() ? (progress.streak || 0) + 1 : 1;
+          progress.lastDay = today;
+        }
+        saveProgress();
+        updateMetaUI();
+      }
+
+      function showMilestone(roundNumber) {
+        const ui = T();
+        const list = getWordsList();
+        const ms = I18N.getMilestone(currentLang, roundNumber);
+        pendingMilestone = roundNumber;
+
+        document.getElementById("msIcon").textContent = ms.icon;
+        document.getElementById("msKicker").textContent = ui.msKicker(roundNumber);
+        document.getElementById("msTitle").textContent = ms.title;
+        document.getElementById("msStory").textContent = ms.story;
+        document.getElementById("msBarFill").style.width = Math.min(100, roundNumber) + "%";
+        document.getElementById("msSolved").textContent = ui.msSolved(progress.solvedIndices.length, list.length);
+        document.getElementById("msStreak").textContent = progress.streak === 1 ? ui.msStreak1 : ui.msStreakN(progress.streak);
+        document.getElementById("milestoneContinueBtn").textContent =
+          roundNumber >= list.length ? ui.msRestart : ui.msContinue(roundNumber + 1);
+
+        document.getElementById("milestoneOverlay").classList.add("open");
+        playCelebrationFanfare(true);
+      }
+
+      function onWordSolved(word, cat, meta) {
+        if (typeof window.onWordSolved === "function" && window.onWordSolved !== onWordSolved) {
+          try { window.onWordSolved(word, cat, meta); } catch (e) {}
+        }
+        try {
+          window.dispatchEvent(new CustomEvent("he-groove-solved", { detail: Object.assign({ word: word, cat: cat }, meta) }));
+        } catch (e) {}
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: "he-groove-solved", word: word, cat: cat, meta: meta }, "*");
+          }
+        } catch (e) {}
+      }
+
+      function renderGame() {
+        const ui = T();
+        const list = getWordsList();
+        const entry = list[roundIndex];
+        document.getElementById("hintBox").textContent = entry.hint;
+        updateMetaUI();
+
+        const slotsEl = document.getElementById("wordSlots");
+        slotsEl.innerHTML = "";
+        let allFound = true;
+        const isLong = entry.word.length >= 9;
+        for (const char of entry.word) {
+          const slot = document.createElement("div");
+          slot.className = "slot" + (isLong ? " compact" : "");
+          if (guessedLetters.has(char)) {
+            slot.textContent = char;
+            slot.classList.add("filled");
+            if (wordSolved) slot.classList.add("celebrate");
+          } else {
+            allFound = false;
+          }
+          slotsEl.appendChild(slot);
+        }
+
+        const gridEl = document.getElementById("grid9x6");
+        gridEl.innerHTML = "";
+        currentGrid.tiles.forEach(function (symbol, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const isLetter = /^[A-ZƆƐ]$/.test(symbol);
+          btn.className = "tile" + (isLetter ? "" : " pad");
+          btn.textContent = symbol;
+          btn.setAttribute("aria-label", isLetter ? "Letter " + symbol : "Pad " + symbol);
+
+          if (isLetter && guessedLetters.has(symbol)) {
+            btn.classList.add(entry.word.includes(symbol) ? "correct" : "wrong");
+          }
+
+          btn.onclick = function () {
+            if (!isPlaying) toggleBeat(true);
+
+            if (!isLetter) {
+              const scale = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25];
+              playHighlifeGuitar(scale[idx % scale.length]);
+              btn.classList.add("pulse");
+              setTimeout(function () { btn.classList.remove("pulse"); }, 180);
+              return;
+            }
+
+            if (wordSolved || guessedLetters.has(symbol)) return;
+            guessedLetters.add(symbol);
+
+            if (entry.word.includes(symbol)) {
+              unlockedLayers = Math.min(4, unlockedLayers + 1);
+              updateLayersUI();
+              playHighlifeGuitar(523.25);
+              document.getElementById("statusMsg").textContent = ui.goodStatus;
+            } else {
+              hiccupSteps = 1;
+              playTone(130, "sawtooth", 0.12, 0.18);
+              document.getElementById("statusMsg").textContent = ui.wrongStatus;
+            }
+
+            renderGame();
+          };
+
+          gridEl.appendChild(btn);
+        });
+
+        if (allFound && !wordSolved) {
+          wordSolved = true;
+          unlockedLayers = 4;
+          updateLayersUI();
+          recordSolvedRound(roundIndex);
+          slotsEl.querySelectorAll(".slot").forEach(function (s) { s.classList.add("celebrate"); });
+
+          const roundNumber = roundIndex + 1;
+          document.getElementById("statusMsg").textContent = ui.solvedStatus;
+          onWordSolved(entry.word, entry.cat || "solar", {
+            round: roundNumber,
+            lang: currentLang,
+            streak: progress.streak,
+            totalSolved: progress.solvedIndices.length
+          });
+
+          if (roundNumber % 5 === 0) {
+            showMilestone(roundNumber);
+          } else {
+            playCelebrationFanfare(false);
+          }
+        }
+      }
+
+      function goToRound(nextIdx) {
+        const list = getWordsList();
+        roundIndex = ((nextIdx % list.length) + list.length) % list.length;
+        guessedLetters.clear();
+        unlockedLayers = 1;
+        wordSolved = false;
+        pendingMilestone = null;
+        hiccupSteps = 0;
+        currentGrid = buildGridForRound(roundIndex, list[roundIndex].word);
+        saveProgress();
+        updateLayersUI();
+        document.getElementById("statusMsg").textContent = T().roundStatus(roundIndex + 1);
+        renderGame();
+      }
+
+      function setLanguage(lang) {
+        currentLang = ALL_LANGS.includes(lang) ? lang : "nl";
+        langSelectEl.value = currentLang;
+        guessedLetters.clear();
+        wordSolved = false;
+        currentGrid = buildGridForRound(roundIndex, getWordsList()[roundIndex].word);
+        syncStaticUI();
+        document.getElementById("statusMsg").textContent = T().startStatus;
+        renderGame();
+      }
+
+      const langSelectEl = document.getElementById("langSelect");
+      langSelectEl.value = currentLang;
+      langSelectEl.onchange = function () { setLanguage(langSelectEl.value); };
+
+      // Klikbare sporen: laag 0 wisselt ritme-stijl; lagen 1..3 schakelen aan/uit in de mix
+      document.getElementById("layer0").onclick = function () {
+        bassStyleIdx = (bassStyleIdx + 1) % BASS_PRESETS.length;
+        mutedLayers[0] = false;
+        if (!isPlaying) toggleBeat(true);
+        playTone(BASS_PRESETS[bassStyleIdx].freq, BASS_PRESETS[bassStyleIdx].type, 0.2, 0.45);
+        updateLayersUI();
+        document.getElementById("statusMsg").textContent = T().bassChanged(T().bassStyles[bassStyleIdx]);
+      };
+
+      [1, 2, 3].forEach(function (idx) {
+        document.getElementById("layer" + idx).onclick = function () {
+          if (idx >= unlockedLayers) {
+            unlockedLayers = idx + 1;
+            mutedLayers[idx] = false;
+          } else {
+            mutedLayers[idx] = !mutedLayers[idx];
+          }
+          if (!isPlaying) toggleBeat(true);
+          updateLayersUI();
+          document.getElementById("statusMsg").textContent = T().layerToggled(T().layers[idx], !mutedLayers[idx]);
+        };
+      });
+
+      document.getElementById("beatToggle").onclick = function () { toggleBeat(false); };
+
+      document.getElementById("nextWordBtn").onclick = function () {
+        document.getElementById("milestoneOverlay").classList.remove("open");
+        goToRound(roundIndex + 1);
+      };
+
+      document.getElementById("milestoneContinueBtn").onclick = function () {
+        document.getElementById("milestoneOverlay").classList.remove("open");
+        goToRound(roundIndex + 1);
+      };
+
+      const infoBtn = document.getElementById("infoBtn");
+      const infoOverlay = document.getElementById("infoOverlay");
+      const infoCloseBtn = document.getElementById("infoCloseBtn");
+      function setInfoOpen(open) {
+        infoOverlay.classList.toggle("open", open);
+        infoBtn.setAttribute("aria-expanded", String(open));
+      }
+      infoBtn.onclick = function () { setInfoOpen(!infoOverlay.classList.contains("open")); };
+      infoCloseBtn.onclick = function () { setInfoOpen(false); };
+      infoOverlay.onclick = function (e) { if (e && e.target === infoOverlay) setInfoOpen(false); };
+
+      // Altijd geluid stoppen wanneer bezoeker de pagina verlaat of van tabblad wisselt
+      document.addEventListener("visibilitychange", function () { if (document.hidden) stopAllAudio(); });
+      window.addEventListener("pagehide", stopAllAudio);
+      window.addEventListener("beforeunload", stopAllAudio);
+      window.addEventListener("message", function (ev) {
+        if (!ev || !ev.data) return;
+        if (ev.data === "he-stop-audio" || ev.data.type === "he-stop-audio" || ev.data === "close-groove") {
+          stopAllAudio();
+        } else if (ev.data.type === "he-lang-change" && ALL_LANGS.includes(ev.data.lang)) {
+          setLanguage(ev.data.lang);
+        }
+      });
+
+      const backBtn = document.getElementById("backBtn");
+      if (window.self !== window.top) {
+        backBtn.classList.add("visible");
+        backBtn.onclick = function () {
+          stopAllAudio();
+          try { window.parent.postMessage("close-groove", "*"); } catch (e) {}
+        };
+      }
+
+      window.SolarBeat = {
+        WORDS_NL: I18N.WORDS_NL,
+        MILESTONES: I18N.MILESTONES_NL,
+        ALL_LANGS: ALL_LANGS,
+        BASS_PRESETS: BASS_PRESETS,
+        PATTERN: PATTERN,
+        getWordsList: getWordsList,
+        getLetterCountForRound: getLetterCountForRound,
+        buildGridForRound: buildGridForRound,
+        goToRound: goToRound,
+        setLanguage: setLanguage,
+        stopAllAudio: stopAllAudio,
+        getState: function () {
+          return {
+            lang: currentLang,
+            roundIndex: roundIndex,
+            roundNumber: roundIndex + 1,
+            letterCount: currentGrid.letterCount,
+            tilesCount: currentGrid.tiles.length,
+            unlockedLayers: unlockedLayers,
+            bassStyleIdx: bassStyleIdx,
+            mutedLayers: mutedLayers.slice(),
+            isPlaying: isPlaying,
+            wordSolved: wordSolved,
+            pendingMilestone: pendingMilestone,
+            progress: progress
+          };
+        }
+      };
+
+      syncStaticUI();
+      document.getElementById("statusMsg").textContent = T().startStatus;
+      renderGame();
+    })();
+  </script>
+</body>
+</html>

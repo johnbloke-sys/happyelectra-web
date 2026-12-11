@@ -4257,9 +4257,27 @@ html,body{height:100%}
     else { paused = false; syncPauseIcon(); grooveMode = SCENES[curIdx].mode; applyGain(0.2); renderOutputs(SCENES[curIdx], false); lockScreen(true); resumeScene(); }
   };
   $("c-music").onclick = cycleBeat; $("fin-music").onclick = cycleBeat;
-  /* muziek-waakhond: na de stem of als de telefoon het geluid even pauzeerde, gaat de muziek weer verder */
-  setInterval(function(){ try{ if(actx && actx.state !== "running" && !paused && !$("v-main").hidden) actx.resume().catch(function(){}); }catch(e){} }, 1500);
-  document.addEventListener("visibilitychange", function(){ if(!document.hidden && actx && !paused){ try{ actx.resume().catch(function(){}); }catch(e){} } });
+  /* muziek-waakhond: alleen hervatten als de pagina zichtbaar is */
+  setInterval(function(){ try{ if(!document.hidden && actx && actx.state !== "running" && !paused && !$("v-main").hidden) actx.resume().catch(function(){}); }catch(e){} }, 1500);
+  function stopFestivalOnLeave(){
+    try{ cancelSpeech(); }catch(e){}
+    try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+    try{
+      if(!paused){
+        paused = true; timers.forEach(clearTimeout); timers = []; grooveMode = "silent"; applyGain(0.05); stillDancers(); lockScreen(false); syncPauseIcon();
+      } else {
+        grooveMode = "silent"; applyGain(0.05);
+      }
+      if(actx && actx.state === "running") actx.suspend().catch(function(){});
+    }catch(e){}
+  }
+  document.addEventListener("visibilitychange", function(){
+    if(document.hidden){ stopFestivalOnLeave(); }
+    else if(actx && !paused){ try{ actx.resume().catch(function(){}); }catch(e){} }
+  });
+  window.addEventListener("pagehide", stopFestivalOnLeave);
+  window.addEventListener("beforeunload", stopFestivalOnLeave);
+  window.addEventListener("message", function(ev){ if(ev && (ev.data === "he-stop-audio" || (ev.data && ev.data.type === "he-stop-audio"))) stopFestivalOnLeave(); });
   function toggleMute(){
     initAudio(); allMuted = !allMuted; syncMuteIcon(); applyGain(0.15);
     resaySentence(); /* v5.1: de scène begint niet opnieuw; alleen de huidige zin loopt verder met of zonder stem */

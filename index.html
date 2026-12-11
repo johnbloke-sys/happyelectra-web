@@ -6436,7 +6436,91 @@ window.__johnJump=function(mode){
         });
       }
     }
-    // Lock fixed DOM order: #tourbtn -> #tour -> #story7btn -> #story7 -> #r2werk -> #tryoutbtn
+    if(!document.getElementById("he-escape-neon-css")){
+      var escCss=document.createElement("style"); escCss.id="he-escape-neon-css";
+      var escSvg="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20fill='%23000'%20d='M12%202l2.2%205.8L20%2010l-5.8%202.2L12%2018l-2.2-5.8L4%2010l5.8-2.2L12%202zm7%2013l1%202.5L22.5%2018.5%2020%2019.5%2019%2022l-1-2.5-2.5-1%202.5-1L19%2015z'/%3E%3C/svg%3E";
+      var grvSvg="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20fill='%23000'%20d='M13%202L4%2014h7l-1%208%209-12h-7l1-8z'/%3E%3C/svg%3E";
+      escCss.textContent=
+        "#escapebtn,#groovebtn{display:inline-flex!important;align-items:center;justify-content:center;gap:10px;width:auto!important;max-width:100%!important;margin:6px auto 12px!important;min-height:60px!important;padding:14px 22px!important;font:700 20px var(--f-display,system-ui)!important;border-radius:999px!important;cursor:pointer;position:relative;background:linear-gradient(135deg,#07080e 0%,#161036 100%)!important;color:#00f3ff!important;border:2px solid #00f3ff!important;box-shadow:0 0 18px rgba(0,243,255,0.45),inset 0 0 10px rgba(181,55,242,0.28)!important;text-shadow:0 0 8px rgba(0,243,255,0.55);transition:transform .1s,box-shadow .18s}"+
+        "#escapebtn{display:flex!important}"+
+        "#escapebtn::before,#groovebtn::before{content:'';flex:none;width:24px;height:24px;background:var(--sun,#f59e0b);-webkit-mask-position:center;-webkit-mask-size:contain;-webkit-mask-repeat:no-repeat;mask-position:center;mask-size:contain;mask-repeat:no-repeat}"+
+        "#escapebtn::before{-webkit-mask-image:url(\""+escSvg+"\");mask-image:url(\""+escSvg+"\")}"+
+        "#groovebtn::before{-webkit-mask-image:url(\""+grvSvg+"\");mask-image:url(\""+grvSvg+"\")}"+
+        "#escapebtn:active,#groovebtn:active{transform:scale(0.98)}"+
+        "#escapebtn[aria-expanded=\"true\"]{border-color:#ff007f!important;color:#ff8cc6!important;box-shadow:0 0 20px rgba(255,0,127,0.55)!important}"+
+        "#groovebtn{display:flex!important;border-color:#39ff14!important;color:#39ff14!important;box-shadow:0 0 18px rgba(57,255,20,0.48)!important;text-shadow:0 0 8px rgba(57,255,20,0.55);margin:4px auto!important}"+
+        "#escapebox{max-width:460px;margin:0 auto 14px;padding:14px 12px;border-radius:18px;background:radial-gradient(circle at top,#141a38 0%,#07080e 85%);border:2px solid #b537f2;box-shadow:0 0 22px rgba(181,55,242,0.35);text-align:center}"+
+        "#escapebox[hidden]{display:none!important}";
+      document.head.appendChild(escCss);
+    }
+    if(!window.__heGlobalAudioStopBound){
+      window.__heGlobalAudioStopBound=true;
+      window.__heStopAllAudio=function(){
+        try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+        try{ document.querySelectorAll("audio,video").forEach(function(m){ try{ m.pause(); }catch(e){} }); }catch(e){}
+        try{ document.querySelectorAll("iframe").forEach(function(fr){ try{ if(fr.contentWindow) fr.contentWindow.postMessage({type:"he-stop-audio"},"*"); }catch(e){} }); }catch(e){}
+      };
+      document.addEventListener("visibilitychange",function(){ if(document.hidden) window.__heStopAllAudio(); });
+      window.addEventListener("pagehide",window.__heStopAllAudio);
+      window.addEventListener("beforeunload",window.__heStopAllAudio);
+    }
+    var bEsc=document.getElementById("escapebtn"), escBox=document.getElementById("escapebox"), bGroove=document.getElementById("groovebtn");
+    if(!bEsc){
+      bEsc=document.createElement("button"); bEsc.id="escapebtn"; bEsc.type="button"; bEsc.className="r2btn";
+      bEsc.setAttribute("aria-expanded","false");
+      bEsc.setAttribute("aria-controls","escapebox");
+      bEsc.textContent="Let the outside world disappear for a while";
+      escBox=document.createElement("div"); escBox.id="escapebox"; escBox.hidden=true;
+      bGroove=document.createElement("button"); bGroove.id="groovebtn"; bGroove.type="button"; bGroove.className="r2btn";
+      var syncGrooveLbl=function(){
+        var seen=false; try{ seen=localStorage.getItem("he_groove_seen")==="1"; }catch(e){}
+        var lg=((document.querySelector(".seg.lang button[aria-pressed=\"true\"]")||{}).id||"").replace("lang-","")||(isNL()?"nl":"en");
+        var lbls={nl:"Solar Beat 9×6 — Speel het Woord-Ritme",en:"Solar Beat 9×6 — Play the Word Rhythm",es:"Solar Beat 9×6 — Juega el Ritmo",fr:"Solar Beat 9×6 — Joue le Rythme",sw:"Solar Beat 9×6 — Cheza Mdundo",tw:"Solar Beat 9×6 — Di Nnyigyei Agorɔ",su:"Solar Beat 9×6 — Sigi Agorɔ"};
+        bGroove.textContent=lbls[lg]||lbls.nl;
+        bGroove.classList.toggle("he-seen",!!seen);
+      };
+      syncGrooveLbl();
+      bEsc.onclick=function(){
+        var open=escBox.hidden;
+        escBox.hidden=!open;
+        bEsc.setAttribute("aria-expanded",String(open));
+        if(open){ syncGrooveLbl(); escBox.scrollIntoView({behavior:"smooth",block:"nearest"}); }
+      };
+      bGroove.onclick=function(){
+        try{ localStorage.setItem("he_groove_seen","1"); }catch(e){}
+        syncGrooveLbl();
+        if(window.__heStopAllAudio) window.__heStopAllAudio();
+        var curLang=((document.querySelector(".seg.lang button[aria-pressed=\"true\"]")||{}).id||"").replace("lang-","")||(isNL()?"nl":"en");
+        var ov=document.getElementById("groove-overlay");
+        if(!ov){
+          ov=document.createElement("div"); ov.id="groove-overlay";
+          ov.style.cssText="position:fixed;inset:0;z-index:99999;background:#07080e;display:flex;flex-direction:column";
+          var fr=document.createElement("iframe"); fr.id="groove-frame";
+          fr.src="groove/index.html?lang="+encodeURIComponent(curLang);
+          fr.setAttribute("title","Solar Beat 9×6");
+          fr.setAttribute("allow","autoplay; fullscreen");
+          fr.style.cssText="border:0;width:100%;height:100%;flex:1 1 auto";
+          ov.appendChild(fr); document.body.appendChild(ov);
+        } else {
+          ov.hidden=false;
+          var fr2=document.getElementById("groove-frame");
+          if(fr2 && fr2.src.indexOf("groove/index.html")===-1) fr2.src="groove/index.html?lang="+encodeURIComponent(curLang);
+        }
+        document.body.style.overflow="hidden";
+      };
+      escBox.appendChild(bGroove);
+      if(!window.__grooveMsgBound){
+        window.__grooveMsgBound=true;
+        window.addEventListener("message",function(ev){
+          if(ev && ev.data === "close-groove"){
+            var ov=document.getElementById("groove-overlay");
+            if(ov){ ov.hidden=true; var fr=document.getElementById("groove-frame"); if(fr) fr.src="about:blank"; ov.remove(); }
+            document.body.style.overflow="";
+          }
+        });
+      }
+    }
+    // Lock fixed DOM order: #tourbtn -> #tour -> #story7btn -> #story7 -> #r2werk -> #tryoutbtn -> #escapebtn -> #escapebox
     var ref=t||tb;
     if(ref&&ref.parentNode){
       if(tb&&t&&tb.nextSibling!==t) t.parentNode.insertBefore(tb, t);
@@ -6444,6 +6528,8 @@ window.__johnJump=function(mode){
       if(box.previousSibling!==btn) ref.parentNode.insertBefore(box, btn.nextSibling);
       if(bW.previousSibling!==box) ref.parentNode.insertBefore(bW, box.nextSibling);
       if(bTry.previousSibling!==bW) ref.parentNode.insertBefore(bTry, bW.nextSibling);
+      if(bEsc.previousSibling!==bTry) ref.parentNode.insertBefore(bEsc, bTry.nextSibling);
+      if(escBox.previousSibling!==bEsc) ref.parentNode.insertBefore(escBox, bEsc.nextSibling);
     }
     var nl=isNL();
     var _u7=((document.querySelector(".seg.lang button[aria-pressed=\"true\"]")||{}).id||"").replace("lang-","")||(nl?"nl":"en");
