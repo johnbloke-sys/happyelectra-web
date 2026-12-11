@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-192.png">
-<title>Wat als we…? DJ Electra en DJ Giro, Mengpaneel Festival v6.5 (Hi Happy Electra)</title>
+<title>Wat als we…? DJ Electra en DJ Giro, Mengpaneel Festival v6.6 (Hi Happy Electra)</title>
 <meta name="claude:search" content="Een muzikaal verhaal met een mengpaneel over een zonne-wasmachine op een binnenplaats. Je kijkt eerst een korte show met DJ Electra en DJ Giro, zin voor zin voorgelezen, en schuift later zelf aan prijs, huur en vergoedingen om te zien wat wasvrouwen, Mama en dochter en de groeipot overhouden. Dansende figuurtjes, schuiven, sterren en stappen naar een akkoord. Ook te zien als festival, rekenbord of mengpaneel.">
 <style>
 /* v5 (08-12-2026): geen tekst onder 14 px voor bezoekers; knoppen en pijltjes minstens 44 px; geen rood voor bezoekers (alleen in de reviewstand). */
@@ -792,6 +792,16 @@ html,body{height:100%}
 .send-short .ss{color:#d6d0c2;font-size:18px}.send-short .ss.on{color:#e0a019}
 .send-more summary{cursor:pointer;font-weight:700;color:var(--indigo);min-height:36px;display:flex;align-items:center}
 .page-foot{font-size:14px}
+/* ===== v6.6 kijkstand en mixstand (besluit John 11-12) ===== */
+.fader-slot,.h-slot{transition:min-height .6s ease}
+#v-main.kijk .fader-slot{min-height:46px!important}
+#v-main.kijk .fader-slot .f-txt,#v-main.kijk .fader-slot .f-arrow,#v-main.kijk .fader-slot .f-half,#v-main.kijk .fader-slot .f-info{display:none!important}
+#v-main.kijk .fader-slot .f-mid{top:3px!important;bottom:3px!important;justify-content:center}
+#v-main.kijk .fader-slot .f-ico{width:auto!important;height:100%!important;max-height:38px;opacity:.22;margin:auto}
+#v-main.kijk .fader-slot .f-ico svg{max-width:34px;max-height:34px}
+#v-main.kijk .h-slot{min-height:34px!important}
+#v-main.kijk .h-slot .h-half,#v-main.kijk .h-slot .h-arrow,#v-main.kijk .h-info-btn{display:none!important}
+#v-main.kijk .rack-row,#v-main.kijk .electra-rack{gap:3px!important}
 </style>
 </head>
 <body>
@@ -960,7 +970,7 @@ html,body{height:100%}
       <div class="rv-list" id="rv-list"></div>
     </div>
   </section>
-  <p class="foot page-foot"><a href="https://happyelectra.africa/" target="_blank" rel="noopener">https://happyelectra.africa/</a> · versie 6.5 · bijgewerkt 11-12-2026 10:03</p>
+  <p class="foot page-foot"><a href="https://happyelectra.africa/" target="_blank" rel="noopener">https://happyelectra.africa/</a> · versie 6.6 · bijgewerkt 11-12-2026 10:26</p>
 </div>
 
 <script>
@@ -2665,13 +2675,21 @@ html,body{height:100%}
       + '<g id="y-money"></g>' + yCat() + '</svg>';
   }
   /* v5.5: inzoomen op het onderdeel waar het verhaal over gaat; de tekening vult altijd het hele podium (breder of hoger) */
-  var ZBOX = { all:[-24, 68, 392, 124], wv:[-8, 126, 170, 66], pers:[92, 124, 180, 68], giro:[60, 124, 180, 68] };
+  var ZBOX = { all:[-24, 68, 392, 124], wv:[-8, 126, 170, 66], pers:[92, 124, 180, 68], giro:[60, 124, 180, 68],
+    /* v6.6 kijkstand: de camera volgt wat er gebeurt */ lijn:[-20, 88, 230, 104], kl:[-14, 104, 205, 88], kat:[104, 98, 128, 94], giroZon:[52, 100, 160, 92], fam:[178, 100, 104, 92] };
   var zoomNow = null, zoomName = "", zoomAnim = 0;
+  /* v6.6: kijkstand (begin van DJ Electra, tot het mengpaneel) en mixstand (daarna) */
+  function isKijk(){ try{ var sc = SCENES[curIdx]; return !!sc && sc.v === 1 && curIdx < sceneIx("kl_prijs"); }catch(e){ return false; } }
   function fitBox(b){
     var sl = $("stage-slot"), w = sl ? sl.clientWidth : 0, h = sl ? sl.clientHeight : 0;
     if(!w || !h) return b.slice();
     var A = w / h, x = b[0], y = b[1], bw = b[2], bh = b[3];
     if(A > bw / bh){ var nw = bh * A; x -= (nw - bw) / 2; bw = nw; }
+    else if(isKijk()){
+      /* kijkstand: liever iets inzoomen (tot een vijfde van de breedte eraf) dan lege lucht */
+      var cw = Math.max(bh * A, bw * 0.65); x += (bw - cw) / 2; bw = cw;
+      var nh2 = bw / A; y -= (nh2 - bh); bh = nh2;
+    }
     else { var nh = bw / A; y -= (nh - bh); bh = nh; }
     return [x, y, bw, bh];
   }
@@ -2869,22 +2887,22 @@ html,body{height:100%}
       say:[S("Kijk maar mee op het erf."), S("Een wasvrouw schrobt de kleren op een laag krukje."), W("Zwaar werk voor rug en handen.")] },
     { id:"drogen", v:1, speaker:"electra", mode:"heart", layers:0, stage:"yard", rack:0,
       say:[S("Daarna wringt ze alles uit.", { y:{ wv1:"wring" } }),
-           S("En ze hangt de kleren aan de lijn, lekker in de zon.", { y:{ line:1, zoom:"all", wv1:"hang", sun:1 }, clothes:1 })] },
+           S("En ze hangt de kleren aan de lijn, lekker in de zon.", { y:{ line:1, zoom:"lijn", wv1:"hang", sun:1 }, clothes:1 })] },
     { id:"klanten", v:1, speaker:"electra", mode:"groove", layers:1, stage:"yard", rack:0,
-      say:[S("Klanten brengen hun vieze kleren.", { y:{ kl:1, wv1:"stand", nwv:1, jump:{ wv:1 } } }),
+      say:[S("Klanten brengen hun vieze kleren.", { y:{ kl:1, wv1:"stand", nwv:1, jump:{ wv:1 }, zoom:"kl" } }),
            W("Ze betalen de wasvrouw per teil, met munten of met mobiel geld.", { money:["kl", "wv"] }, "Klanten betalen de wasvrouw per teil: munten of mobiel geld.")] },
     { id:"pers", v:1, speaker:"electra", mode:"groove", layers:1, stage:"yard", rack:0,
       say:[W("Nu komt er iets nieuws: de Natte Kleding Pers.", { y:{ zoom:"pers" }, persBuild:1 }, "De Natte Kleding Pers"),
            W("Die drukt het water zo uit de kleren, zonder zwaar wringen.", null, "Drukt het water uit de kleren, zonder wringen."),
-           S("", { y:{ zoom:"all" }, cat:1 })] },
+           S("", { y:{ zoom:"kat" }, cat:1 })] },
     { id:"giro", v:1, speaker:"electra", mode:"tick", layers:1, stage:"yard", rack:0,
       say:[W("Maak kennis met mijn maatje Giro, onze zonne-wasmachine!", { y:{ zoom:"giro" }, giroBuild:1 }, "Giro, de zonne-wasmachine"),
-           W("Schijnt de zon, dan draait hij.", { y:{ spin:1, zoom:"all" } }, "Zon = Giro draait.")] },
+           W("Schijnt de zon, dan draait hij.", { y:{ spin:1, zoom:"giroZon" } }, "Zon = Giro draait.")] },
     { id:"mama", v:1, speaker:"electra", mode:"groove", layers:1, stage:"yard", rack:0,
-      say:[W("Mama en dochter zorgen voor de machine en voor het geld.", { y:{ fam:1, zoom:"all" } }),
+      say:[W("Mama en dochter zorgen voor de machine en voor het geld.", { y:{ fam:1, zoom:"fam" } }),
            W("Op het schermpje zie je John en zijn dochter Viviana.", { y:{ jv:"faint", phonePop:1, zoom:"all" } }, "Op het scherm: John en zijn dochter Viviana."), S("Zij bouwden op afstand mee aan de pers en aan Giro.")] },
     { id:"kl_prijs", v:1, speaker:"electra", mode:"groove", layers:1, stage:"yard", rack:"electra",
-      say:[W("Op ons mengpaneel zie je een voorzichtige schatting van wat iedereen verdient.", { out:[0], y:{ phonePop:0 } }, "Een voorzichtige schatting (eerst 4 weken meten)."), W("De eerste knop: wat een klant per teil betaalt.", { lit:[0] }, "Knop 1: wat een klant per teil betaalt."),
+      say:[W("Op ons mengpaneel zie je een voorzichtige schatting van wat iedereen verdient.", { out:[0], y:{ phonePop:0, zoom:"all" } }, "Een voorzichtige schatting (eerst 4 weken meten)."), W("De eerste knop: wat een klant per teil betaalt.", { lit:[0] }, "Knop 1: wat een klant per teil betaalt."),
            S("Zie je wat er gebeurt als ik hem hoger en lager zet?", { demo:"klant" }),
            W(function(){ return "Stel: een klant betaalt " + price(own("klant")) + " per teil."; })] },
     { id:"kl_knoppen", v:1, speaker:"electra", mode:"groove", layers:1, stage:"yard", rack:"electra", lit:[0], out:[0],
@@ -3959,6 +3977,7 @@ html,body{height:100%}
     var isFin = !!sc.finale;
     renderTimeline();
     /* v5.7: begrens de vaste hoogte op de zichtbare schermhoogte zodat de onderbalk nooit wegvalt op 360x700 */
+    $("v-main").classList.toggle("kijk", !isFin && isKijk());
     if(!isFin) setTimeout(fitStage, 30);
     if(!isFin){ setTimeout(function(){ var m = $("v-main"); if(m && !m.hidden && $("final-bot").hidden){ var hh = Math.min(m.offsetHeight, Math.max(320, window.innerHeight - 16)); if(hh > 300) document.documentElement.style.setProperty("--mainH", hh + "px"); } }, 60); }
     $("v-main").classList.toggle("in-fin", isFin);
@@ -4341,23 +4360,29 @@ html,body{height:100%}
     var root = document.documentElement.style;
     /* zonder iets weg te halen eerst meten: hoeveel valt er onder het scherm (of is er weer ruimte)? */
     var over = ctrl.getBoundingClientRect().bottom + (window.scrollY || 0) - window.innerHeight + 6;
-    var sl = $("stage-slot"), fixed = !!root.getPropertyValue("--slotFix");
-    /* bij een vraag in het podium (prijs, sterren): het podium mag dan korter, zodat de knoppen in beeld blijven */
-    if(over > 0 && (box.classList.contains("asking") || box.classList.contains("tipping"))){
-      var nh = parseFloat(root.getPropertyValue("--stageNormH")) || box.offsetHeight;
-      root.setProperty("--stageNormH", Math.max(120, Math.round(nh - over)) + "px");
-      over = ctrl.getBoundingClientRect().bottom + (window.scrollY || 0) - window.innerHeight + 6;
-    }
-    if(over > 0 || (fixed && over < -8)){
-      var curS = sl ? sl.offsetHeight : 175, curF = parseFloat(root.getPropertyValue("--faderH")) || 126;
-      var slot = Math.min(330, Math.max(112, Math.round(curS - over)));
-      var rest = over - (curS - slot), fad = curF;
-      if(rest > 0) fad = Math.max(100, curF - Math.ceil(rest / 2));
-      else if(rest < -8 && curF < 126) fad = Math.min(126, curF - Math.floor(rest / 2));
+    var sl = $("stage-slot");
+    /* v6.6: kijkstand = groot podium, klein paneel; mixstand = podium zo hoog als de tekening, de rest naar de knoppen */
+    if(sl && !box.classList.contains("asking") && !box.classList.contains("tipping") && !box.classList.contains("nerd")){
+      var free = window.innerHeight - 6 - (ctrl.getBoundingClientRect().bottom + (window.scrollY || 0));
+      var curS = sl.offsetHeight, wS = sl.clientWidth || 340, curF = parseFloat(root.getPropertyValue("--faderH")) || 126, slot, fad = curF;
+      if(isKijk()){
+        slot = Math.round(Math.min(wS * 1.25, 560, Math.max(112, curS + free)));
+      } else {
+        var want = Math.round(Math.min(330, Math.max(112, wS / 2.5)));
+        var left = free - (want - curS);
+        fad = Math.round(Math.min(160, Math.max(100, curF + left / 2)));
+        slot = want;
+        if(left < 0 && fad <= 100){
+          var raw = Math.round(want + left + (curF - 100) * 2);
+          slot = Math.max(112, raw);
+          /* nog te weinig ruimte: knoppen iets lager (minimaal 84 px), nooit onder het scherm */
+          if(raw < 112) fad = Math.max(84, Math.round(100 + (raw - 112) / 2));
+        }
+      }
       root.setProperty("--slotMin", Math.min(slot, 175) + "px"); root.setProperty("--slotFix", slot + "px");
-      if(sl){ sl.style.setProperty("height", slot + "px", "important"); sl.style.setProperty("min-height", slot + "px", "important"); sl.style.setProperty("max-height", slot + "px", "important"); sl.style.setProperty("flex", "0 0 " + slot + "px", "important"); }
-      if(fad < 126) root.setProperty("--faderH", fad + "px"); else root.removeProperty("--faderH");
-      if(!box.classList.contains("asking") && !box.classList.contains("tipping") && !box.classList.contains("nerd")) root.setProperty("--stageNormH", box.offsetHeight + "px");
+      sl.style.setProperty("height", slot + "px", "important"); sl.style.setProperty("min-height", slot + "px", "important"); sl.style.setProperty("max-height", slot + "px", "important"); sl.style.setProperty("flex", "0 0 " + slot + "px", "important");
+      if(!isKijk()) root.setProperty("--faderH", fad + "px");
+      root.setProperty("--stageNormH", box.offsetHeight + "px");
     }
     if(sl && (box.classList.contains("asking") || box.classList.contains("tipping") || box.classList.contains("nerd") || !root.getPropertyValue("--slotFix"))){ ["height", "min-height", "max-height", "flex"].forEach(function(p){ sl.style.removeProperty(p); }); }
     if($("yard")) setVB(fitBox(ZBOX[zoomName] || ZBOX.all));

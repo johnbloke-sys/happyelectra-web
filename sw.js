@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zonton-pwa-v2-0163';
+const CACHE_NAME = 'zonton-pwa-v2-0164';
 /* 0.163: alleen wat nodig is om de site en de Try-out Show te openen; de 3D-pagina en de vertalingen worden pas geladen als iemand ze kiest */
 const CORE_ASSETS = [
   './',
