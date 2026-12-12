@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zonton-pwa-v2-0191';
+const CACHE_NAME = 'zonton-pwa-v2-0192';
 /* 0.163: alleen wat nodig is om de site te openen; de 3D-pagina en de vertalingen worden pas geladen als iemand ze kiest.
    0.165 (besluit John 11-12): de startpagina maar één keer opslaan, en de Try-out Show pas als iemand hem opent (dan bewaart de offline-opslag hem vanzelf). 
    0.176: hersteld (was per ongeluk leeg sinds 0.169); het bestand met de getallen (rekenhart.js) ook meteen opslaan.
@@ -7,10 +7,10 @@ const CORE_ASSETS = [
   './',
   './manifest.json',
   './icon-192.png',
-  './rekenhart.js?v=0.191',
-  './wassom.js?v=0.191',
-  './veranderd.js?v=0.191',
-  './mijlpalen.js?v=0.191'
+  './rekenhart.js?v=0.192',
+  './wassom.js?v=0.192',
+  './veranderd.js?v=0.192',
+  './mijlpalen.js?v=0.192'
 ];
 
 self.addEventListener('install', (event) => {
