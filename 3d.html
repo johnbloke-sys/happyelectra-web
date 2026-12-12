@@ -37,14 +37,19 @@ label{display:flex;gap:6px;align-items:center}input[type=range]{width:180px}
 /* 0.187: Bouwspel — rustig woordenspel met 3D wasmachine op de binnenplaats */
 body.bouwspel{display:flex!important;flex-direction:column!important;height:100dvh;min-height:100vh;overflow:hidden;padding:0!important;background:#f6f3ec}
 body.bouwspel header,body.bouwspel #navwrap,body.bouwspel #info,body.bouwspel .bar,body.bouwspel #partlistwrap,body.bouwspel #titel,body.bouwspel #tekst,body.bouwspel #controle,body.bouwspel .sm{display:none!important}
-body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!important;min-height:200px!important;margin:0!important;border:0!important;border-radius:0!important;grid-column:auto!important;grid-row:auto!important}
-#bs-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;background:#eef3fc;border-bottom:2px solid #2a78d6;flex:0 0 auto}
-#bs-top .bs-title{font-weight:800;font-size:16px;color:#1d2433;display:flex;align-items:center;gap:8px}
-#bs-prog{font-size:14px;font-weight:700;color:#2a78d6;background:#fff;border:1.5px solid #2a78d6;border-radius:999px;padding:4px 12px;white-space:nowrap}
-#bs-resetcam{min-height:44px;padding:6px 12px;border:2px solid #2a78d6;border-radius:10px;background:#fff;color:#1d2433;font-weight:700;font-size:14px;cursor:pointer}
-#bs-panel{flex:0 0 auto;background:#fff;border-top:2px solid #2a78d6;padding:10px 12px 12px;box-shadow:0 -4px 16px rgba(29,36,51,.08)}
-#bs-inner{max-width:740px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
-#bs-step{font-size:14.5px;font-weight:700;color:#1d2433;text-align:center;min-height:22px}
+body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!important;min-height:200px!important;margin:0!important;border:0!important;border-radius:0!important;grid-column:auto!important;grid-row:auto!important;position:relative}
+#bs-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:6px 10px;background:#eef3fc;border-bottom:2px solid #2a78d6;flex:0 0 auto}
+#bs-top .bs-title{font-weight:800;font-size:15.5px;color:#1d2433;display:flex;align-items:center;gap:8px}
+#bs-prog{font-size:13.5px;font-weight:700;color:#2a78d6;background:#fff;border:1.5px solid #2a78d6;border-radius:999px;padding:3px 10px;white-space:nowrap}
+#bs-top-btns{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bs-tbtn{min-height:44px;padding:6px 11px;border:2px solid #2a78d6;border-radius:10px;background:#fff;color:#1d2433;font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.bs-tbtn.on{background:#e6f6ec;border-color:#1e8a4a;color:#146334}
+#bs-soundhint{font-size:12.5px;color:#4a5164;text-align:center;margin:-2px 0 0;transition:opacity .3s}
+#bs-bubble{position:fixed;z-index:20;max-width:260px;padding:10px 14px;border:2px solid #1e8a4a;border-radius:16px;background:#fff;color:#1d2433;font:700 15px/1.35 system-ui,sans-serif;box-shadow:0 6px 20px rgba(29,36,51,.18);pointer-events:none;transform:translate(-50%,-100%);text-align:center}
+#bs-bubble::after{content:"";position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);border-width:10px 8px 0 8px;border-style:solid;border-color:#1e8a4a transparent transparent transparent}
+#bs-panel{flex:0 0 auto;background:#fff;border-top:2px solid #2a78d6;padding:8px 12px 10px;box-shadow:0 -4px 16px rgba(29,36,51,.08)}
+#bs-inner{max-width:740px;margin:0 auto;display:flex;flex-direction:column;gap:7px}
+#bs-step{font-size:14.5px;font-weight:700;color:#1d2433;text-align:center;min-height:20px}
 #bs-clue{font-size:13.5px;color:#4a5164;text-align:center;margin-top:-4px}
 #bs-slots{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;min-height:44px}
 .bs-slot{min-width:38px;height:44px;padding:0 6px;border:2px solid #2a78d6;border-radius:10px;background:#f3f7fe;display:inline-flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#1d2433;letter-spacing:.03em;transition:background .2s,border-color .2s,color .2s}
@@ -62,11 +67,12 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
 </style></head><body>
 <div id="d3homebar" hidden style="padding:8px 14px;background:#eef2ff;border-bottom:1px solid #9aa7b8"><a id="d3homelink" href="index.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid #1e293b;border-radius:12px;background:#fff;color:#1e293b;font-weight:700;text-decoration:none">◀ Terug naar startscherm</a></div>
 <script>(function(){try{if(window.self===window.top){var b=document.getElementById('d3homebar'),a=document.getElementById('d3homelink');if(b){b.hidden=false;var p=new URLSearchParams(location.search);var lg=p.get('lang');if(a){if(lg==='en')a.textContent='◀ Back to home screen';else if(lg==='fr')a.textContent='◀ Retour à l’accueil';}}}}catch(_){}})();</script>
-<div id="bs-top" hidden><div class="bs-title"><span id="bs-title-txt">Bouwspel</span><span id="bs-prog">0 / 14</span></div><button type="button" id="bs-resetcam">Startstand</button></div>
+<div id="bs-top" hidden><div class="bs-title"><span id="bs-title-txt">3D Bouwspel</span><span id="bs-prog">0 / 19</span></div><div id="bs-top-btns"><button type="button" class="bs-tbtn" id="bs-snd">Geluid: aan</button><button type="button" class="bs-tbtn" id="bs-inst">Marimba</button><button type="button" class="bs-tbtn" id="bs-resetcam">Startstand</button></div></div>
 <header style="padding:8px 14px 2px"><h1 id="d3h1">Onze machines in 3D</h1><p id="d3sub" style="font-size:13.5px;margin:2px 0 4px">Draai met één vinger, knijp om in te zoomen, verschuif met twee vingers (of met de knop Verschuiven) en tik op een onderdeel voor de naam en de maat.</p></header>
 <details id="navwrap"><summary id="navsum">Kies een machine</summary><div id="nav" role="group" aria-label="Kies een machine"></div></details>
 <div id="view" aria-label="Draaibare 3D-tekening"></div>
-<div id="bs-panel" hidden><div id="bs-inner"><div id="bs-step"></div><div id="bs-clue"></div><div id="bs-slots" aria-live="polite"></div><div id="bs-letters"></div><div id="bs-status" aria-live="polite"></div><div id="bs-actions"><button type="button" class="bs-act" id="bs-hint">Tip</button><button type="button" class="bs-act" id="bs-clear">Wis</button><button type="button" class="bs-act primary" id="bs-replay" hidden>Opnieuw bouwen</button></div></div></div>
+<div id="bs-bubble" hidden>Top! Nu vliegt de was erdoorheen.</div>
+<div id="bs-panel" hidden><div id="bs-inner"><div id="bs-soundhint"></div><div id="bs-step"></div><div id="bs-clue"></div><div id="bs-slots" aria-live="polite"></div><div id="bs-letters"></div><div id="bs-status" aria-live="polite"></div><div id="bs-actions"><button type="button" class="bs-act" id="bs-hint">Tip</button><button type="button" class="bs-act" id="bs-clear">Wis</button><button type="button" class="bs-act primary" id="bs-replay" hidden>Opnieuw bouwen</button></div></div></div>
 <div id="info" style="margin-top:8px">Tik op een onderdeel voor de naam en de maat.</div>
 <div class="bar"><button type="button" id="midden">Terug naar startstand</button><button type="button" id="schuif" aria-pressed="false">Verschuiven</button><label><input type="checkbox" id="maten"> <span id="matenlbl">Namen tonen</span></label></div>
 <div class="bar" id="persbar"><label><span id="persarmlbl">Persarm</span> <input type="range" id="hoek" min="-6" max="24" step="0.5" value="21" aria-label="Hoek van de persarm"></label><span id="hoekout"></span></div>
@@ -8192,40 +8198,40 @@ const _h=(window.__H||location.hash.slice(1)); const start=BOUW?"was":(SHOT||(OR
 let bsTick=null;
 if(BOUW && !SHOT){
  document.body.classList.add("bouwspel");
- const bsTop=document.getElementById("bs-top"), bsPanel=document.getElementById("bs-panel");
+ const bsTop=document.getElementById("bs-top"), bsPanel=document.getElementById("bs-panel"), bubEl=document.getElementById("bs-bubble");
  if(bsTop) bsTop.hidden=false; if(bsPanel) bsPanel.hidden=false;
  resize();
  const bLang=(function(){ const l=(window.__LANG||Q.get("lang")||"nl").toLowerCase(); return ["nl","en","fr","es","sw","tw","su"].includes(l)?l:"nl"; })();
  const BS_UI={
-  nl:{title:"Bouwspel",reset:"Startstand",hint:"Tip",clear:"Wis",replay:"Opnieuw bouwen",step:"Stap {i} van {n}: {name}",cutMsg:"Goed! Stuk staal wordt afgezaagd en geplaatst…",pickMsg:"Goed! Onderdeel wordt gepakt en gemonteerd…",doneTitle:"Klaar! Alle {n} stappen zijn af.",doneMsg:"De wasmachine op zonnestroom staat helemaal in elkaar.",tryAgain:"Nog niet helemaal, probeer gerust opnieuw."},
-  en:{title:"Build game",reset:"Reset view",hint:"Hint",clear:"Clear",replay:"Build again",step:"Step {i} of {n}: {name}",cutMsg:"Great! Cutting steel to size and placing it…",pickMsg:"Great! Picking up the part and mounting it…",doneTitle:"Done! All {n} steps are complete.",doneMsg:"The solar washing machine is completely assembled.",tryAgain:"Not quite yet, feel free to try again."},
-  fr:{title:"Jeu de construction",reset:"Vue de départ",hint:"Indice",clear:"Effacer",replay:"Reconstruire",step:"Étape {i} sur {n} : {name}",cutMsg:"Bravo ! Découpe de l’acier et mise en place…",pickMsg:"Bravo ! Montage de la pièce sur la machine…",doneTitle:"Terminé ! Les {n} étapes sont finies.",doneMsg:"La machine à laver solaire est entièrement montée.",tryAgain:"Pas encore tout à fait, essayez encore."},
-  es:{title:"Juego de construcción",reset:"Vista inicial",hint:"Pista",clear:"Borrar",replay:"Construir de nuevo",step:"Paso {i} de {n}: {name}",cutMsg:"¡Bien! Cortando el acero y colocándolo…",pickMsg:"¡Bien! Recogiendo la pieza y montándola…",doneTitle:"¡Listo! Los {n} pasos están completos.",doneMsg:"La lavadora solar está completamente montada.",tryAgain:"Todavía no, prueba de nuevo."},
-  sw:{title:"Mchezo wa kujenga",reset:"Mwonekano wa mwanzo",hint:"Dokezo",clear:"Futa",replay:"Jenga tena",step:"Hatua {i} kati ya {n}: {name}",cutMsg:"Vizuri! Chuma kinakatwa na kuwekwa mahali pake…",pickMsg:"Vizuri! Kipande kinachukuliwa na kufungwa…",doneTitle:"Imekamilika! Hatua zote {n} zimeisha.",doneMsg:"Mashine ya kufulia ya jua imekamilika kabisa.",tryAgain:"Bado kidogo, jaribu tena."},
-  tw:{title:"Nsi-agodie",reset:"Mfiase mfonini",hint:"Mmoa",clear:"Popa",replay:"Si no bio",step:"Anammɔn {i} wɔ {n} mu: {name}",cutMsg:"Ɛyɛ! Yɛretwa dade no de asisi hɔ…",pickMsg:"Ɛyɛ! Yɛrefa ade no de abɔ afiri no so…",doneTitle:"Awie! Anammɔn {n} nyinaa awie.",doneMsg:"Owia ntoma-horo afiri no nyinaa asisi pɛpɛɛpɛ.",tryAgain:"Ɛnnyɛɛ pɛpɛɛpɛ, bɔ mmɔden bio."},
-  su:{title:"Tixɛ agodie",reset:"Fɔlɔ matofe",hint:"Mali",clear:"Raxɔn",replay:"Tixɛ gbɛtɛ",step:"Kɛrɛn {i} / {n} : {name}",cutMsg:"A fan ! Nɛgɛɛ xɔrɔma a rasigafe a dɛxɔn ma…",pickMsg:"A fan ! Sɛkɛɛ tɔngɔma a rabafe masini ma…",doneTitle:"A bara gbo ! Kɛrɛn {n} birin bara rafelen.",doneMsg:"Soge dugi maxa masini bara tixɛ a birin na.",tryAgain:"A mu lan fɔlɔ, a matɔxɔ gbɛtɛ."}
+  nl:{title:"3D Bouwspel",reset:"Startstand",hint:"Tip",clear:"Wis",replay:"Opnieuw bouwen",sndOn:"Geluid: aan",sndOff:"Geluid: uit",sndHint:"Tip: zet je geluid aan voor rustige marimba-muziek.",step:"Stap {i} van {n}: {name}",cutMsg:"Goed! Stuk staal wordt afgezaagd en geplaatst…",pickMsg:"Goed! Onderdeel wordt gepakt en gemonteerd…",doneTitle:"Klaar! De hele wasplaats staat in elkaar.",doneMsg:"Wasmachine, pers en waslijnen zijn compleet.",bubble:"Top! Nu vliegt de was erdoorheen.",tryAgain:"Nog niet helemaal, probeer gerust opnieuw."},
+  en:{title:"3D Build game",reset:"Reset view",hint:"Hint",clear:"Clear",replay:"Build again",sndOn:"Sound: on",sndOff:"Sound: off",sndHint:"Tip: turn on your sound for gentle marimba music.",step:"Step {i} of {n}: {name}",cutMsg:"Great! Cutting steel to size and placing it…",pickMsg:"Great! Picking up the part and mounting it…",doneTitle:"Done! The whole wash yard is complete.",doneMsg:"Washing machine, press and washing lines are ready.",bubble:"Great! Now the laundry will fly right through.",tryAgain:"Not quite yet, feel free to try again."},
+  fr:{title:"Jeu de construction 3D",reset:"Vue de départ",hint:"Indice",clear:"Effacer",replay:"Reconstruire",sndOn:"Son : activé",sndOff:"Son : coupé",sndHint:"Astuce : activez le son pour une douce musique de marimba.",step:"Étape {i} sur {n} : {name}",cutMsg:"Bravo ! Découpe de l’acier et mise en place…",pickMsg:"Bravo ! Montage de la pièce sur la cour…",doneTitle:"Terminé ! Tout l’espace lavage est prêt.",doneMsg:"Machine à laver, presse et fils à linge sont montés.",bubble:"Super ! Maintenant la lessive va filer tout seul.",tryAgain:"Pas encore tout à fait, essayez encore."},
+  es:{title:"Juego de construcción 3D",reset:"Vista inicial",hint:"Pista",clear:"Borrar",replay:"Construir de nuevo",sndOn:"Sonido: sí",sndOff:"Sonido: no",sndHint:"Consejo: activa el sonido para escuchar la marimba.",step:"Paso {i} de {n}: {name}",cutMsg:"¡Bien! Cortando el acero y colocándolo…",pickMsg:"¡Bien! Recogiendo la pieza y montándola…",doneTitle:"¡Listo! Todo el patio de lavado está completo.",doneMsg:"Lavadora, prensa y tendederos están listos.",bubble:"¡Genial! Ahora la colada saldrá volando.",tryAgain:"Todavía no, prueba de nuevo."},
+  sw:{title:"Mchezo wa kujenga 3D",reset:"Mwonekano wa mwanzo",hint:"Dokezo",clear:"Futa",replay:"Jenga tena",sndOn:"Sauti: washa",sndOff:"Sauti: zima",sndHint:"Dokezo: washa sauti yako ili kusikia muziki wa marimba.",step:"Hatua {i} kati ya {n}: {name}",cutMsg:"Vizuri! Chuma kinakatwa na kuwekwa mahali pake…",pickMsg:"Vizuri! Kipande kinachukuliwa na kufungwa…",doneTitle:"Imekamilika! Sehemu yote ya kufulia iko tayari.",doneMsg:"Mashine, kifaa cha kukamua na kamba za kuanikia zimekamilika.",bubble:"Safi! Sasa kufulia kutakwenda haraka sana.",tryAgain:"Bado kidogo, jaribu tena."},
+  tw:{title:"3D Nsi-agodie",reset:"Mfiase mfonini",hint:"Mmoa",clear:"Popa",replay:"Si no bio",sndOn:"Nnyigyei: bue",sndOff:"Nnyigyei: dum",sndHint:"Mmoa: bue wo nnyigyei na tie marimba nnwom.",step:"Anammɔn {i} wɔ {n} mu: {name}",cutMsg:"Ɛyɛ! Yɛretwa dade no de asisi hɔ…",pickMsg:"Ɛyɛ! Yɛrefa ade no de abɔ so…",doneTitle:"Awie! Ntoma-horo bea no nyinaa asisi.",doneMsg:"Afiri no, ntoma-mia ne ntoma-hama nyinaa awie.",bubble:"Ɛyɛ papa! Afei ntoma-horo no bɛkɔ ntɛm.",tryAgain:"Ɛnnyɛɛ pɛpɛɛpɛ, bɔ mmɔden bio."},
+  su:{title:"3D Tixɛ agodie",reset:"Fɔlɔ matofe",hint:"Mali",clear:"Raxɔn",replay:"Tixɛ gbɛtɛ",sndOn:"Xui : a bɛ",sndOff:"Xui : a mu na",sndHint:"Mali : i xa xui rabi alako i marimba sigi mɛ.",step:"Kɛrɛn {i} / {n} : {name}",cutMsg:"A fan ! Nɛgɛɛ xɔrɔma a rasigafe a dɛxɔn ma…",pickMsg:"A fan ! Sɛkɛɛ tɔngɔma a rabafe a dɛxɔn ma…",doneTitle:"A bara gbo ! Dugi maxa dɛxɔn birin bara tixɛ.",doneMsg:"Masini, dugi-mɔtɔ nun dugi yulɛe birin bara rafelen.",bubble:"A fan gbo ! Yakɔsi dugi maxafe xa siga mafuren.",tryAgain:"A mu lan fɔlɔ, a matɔxɔ gbɛtɛ."}
  }[bLang];
  const BS_WORDS={
-  nl:[["ZON","Geeft gratis stroom voor de was"],["STAAL","Sterk metaal voor het frame"],["HOEK","L-vormig ijzer dat we afzagen"],["SCHOOR","Houdt het frame stevig recht"],["KRUIS","Stevige banden aan de zijkant"],["BEUGEL","Draagt de stalen besturingskast"],["PANEEL","Vangt zonlicht op boven het frame"],["WIEG","De houder waarin de trommel ligt"],["BALK","Dwarsstuk voor motoren en wielen"],["WIEL","Laat de waston soepel draaien"],["MOTOR","Drijft de trommel rustig aan"],["TON","Hier gaat de was met water in"],["KAST","Beschermt de elektronica en accu"],["KLAAR","Laatste stap: zon op het dak en emmer ervoor"]],
-  en:[["SUN","Gives free power for laundry"],["STEEL","Strong metal for the frame"],["ANGLE","L-shaped iron we saw to size"],["BRACE","Keeps the frame sturdy and straight"],["CROSS","Diagonal strips on the sides"],["MOUNT","Holds the steel control box"],["PANEL","Catches sunlight above the frame"],["CRADLE","The holder where the drum sits"],["BEAM","Crossbar for motors and wheels"],["WHEEL","Lets the drum turn smoothly"],["MOTOR","Gently drives the washing drum"],["DRUM","Holds the laundry and water"],["BOX","Protects the electronics and battery"],["READY","Final step: solar panel and bucket"]],
-  fr:[["SOLEIL","Donne de l’énergie gratuite pour laver"],["ACIER","Métal solide pour le cadre"],["ANGLE","Fer en L que l’on scie sur mesure"],["RENFORT","Garde le cadre bien droit et solide"],["CROIX","Bandes croisées sur les côtés"],["SUPPORT","Porte le coffret de commande"],["PANNEAU","Capte la lumière du soleil en haut"],["BERCEAU","Le cadre où repose le tambour"],["POUTRE","Traverse pour les moteurs et roues"],["ROUE","Fait tourner le tambour en douceur"],["MOTEUR","Entraîne doucement le tambour"],["TAMBOUR","Contient le linge et l’eau"],["COFFRET","Protège l’électronique et la batterie"],["PRET","Dernière étape : panneau et seau"]],
-  es:[["SOL","Da energía gratis para lavar"],["ACERO","Metal fuerte para el marco"],["ANGULO","Hierro en L que cortamos a medida"],["BRAZO","Mantiene el marco firme y recto"],["CRUZ","Tiras cruzadas en los lados"],["SOPORTE","Sostiene la caja de control"],["PANEL","Capta la luz del sol arriba"],["CUNA","El soporte donde gira el tambor"],["VIGA","Travesaño para motores y ruedas"],["RUEDA","Hace girar el tambor con suavidad"],["MOTOR","Mueve suavemente el tambor"],["TAMBOR","Aquí van la ropa y el agua"],["CAJA","Protege la electrónica y la batería"],["LISTO","Último paso: panel solar y cubo"]],
-  sw:[["JUA","Hutoa umeme wa bure wa kufua"],["CHUMA","Chuma imara kwa fremu"],["PEMBE","Chuma cha L tunachokata kwa kipimo"],["TEGEMEO","Huimarisha fremu iwe imara"],["MSALABA","Mikanda ya kuimarisha pembeni"],["BANO","Hushikilia sanduku la umeme"],["PANELI","Hukusanya mwanga wa jua juu"],["KITANDA","Mahali pipa linapokaa na kuzunguka"],["BORITI","Mhimili wa mota na magurudumu"],["GURUDUMU","Huzungusha pipa kwa ulaini"],["MOTA","Huendesha pipa la kufua kwa utulivu"],["PIPA","Nguo na maji huingia hapa"],["SANDUKU","Hulinda umeme na betri"],["TAYARI","Hatua ya mwisho: paneli na ndoo"]],
-  tw:[["OWIA","Ma ahoɔden kwa ma ntoma-horo"],["DADE","Dade a ɛyɛ den ma afiri no"],["TWITWA","Yɛtwa L-dade no ma ɛfata"],["GYINA","Ma afiri no gyina hɔ pintinn"],["NKWA","Dade a ɛkyekyere nkyɛnmu"],["KURA","Kura kuran adaka no"],["PANEEL","Gye owia hann wɔ soro"],["WIEG","Baabi a tɔn no da"],["BALK","Dade a ɛkura mɔtɔ ne ntwahonan"],["NANO","Ma tɔn no twa ne ho bɔkɔɔ"],["MOTO","Twitwa tɔn no bɔkɔɔ"],["TON","Ntoma ne nsu kɔ ha"],["ADAKA","Bɔ kuran ne batere ho ban"],["AWIE","Anammɔn a etwa to: owia ne bokiti"]],
-  su:[["SOGE","A kuran fima gbansan dugi maxafe"],["NƐGƐ","Nɛgɛ xɔrɔxɔ masini tixɛfe"],["XƆRƆ","Nɛgɛ L naxan xɔrɔma a mankɛ ma"],["SEMBƐ","A masini rawalima a xa tin"],["KURU","Nɛgɛe naxan na a xun ma"],["KANTAN","A kuran kankira rasuxuma"],["PANƐLI","A soge yalan sɔtɔma fari"],["WIEG","Tɔn dɛxɔn naxan na a kui"],["BALK","Nɛgɛ naxan mɔtɔe rasuxuma"],["WIEL","A tɔn ragbilenma sɔnɔn"],["MƆTƆ","A tɔn rawalima bɔkɔɔ"],["TƆN","Dugi nun ye dɔxɔma a kui"],["KANKIRA","A kuran nun batiri kantanma"],["KLAAR","Kɛrɛn dɔnxɔɛ: soge panɛli nun bokiti"]]
+  nl:[["ZON","Geeft gratis stroom voor de was"],["STAAL","Sterk metaal voor het frame"],["HOEK","L-vormig ijzer dat we afzagen"],["SCHOOR","Houdt het frame stevig recht"],["KRUIS","Stevige banden aan de zijkant"],["BEUGEL","Draagt de stalen besturingskast"],["PANEEL","Vangt zonlicht op boven het frame"],["WIEG","De houder waarin de trommel ligt"],["BALK","Dwarsstuk voor motoren en wielen"],["WIEL","Laat de waston soepel draaien"],["MOTOR","Drijft de trommel rustig aan"],["TON","Hier gaat de was met water in"],["KAST","Beschermt de elektronica en accu"],["EMMER","Vangt het waswater op voor de ton"],["PAAL","Twee stalen buizen voor de pers"],["PERS","Knijpt het water uit de natte was"],["WATER","Voorweken en vullen naast de machine"],["LIJN","Paal met schoor voor zes waslijnen"],["DROOG","De schone was wappert in de zon"]],
+  en:[["SUN","Gives free power for laundry"],["STEEL","Strong metal for the frame"],["ANGLE","L-shaped iron we saw to size"],["BRACE","Keeps the frame sturdy and straight"],["CROSS","Diagonal strips on the sides"],["MOUNT","Holds the steel control box"],["PANEL","Catches sunlight above the frame"],["CRADLE","The holder where the drum sits"],["BEAM","Crossbar for motors and wheels"],["WHEEL","Lets the drum turn smoothly"],["MOTOR","Gently drives the washing drum"],["DRUM","Holds the laundry and water"],["BOX","Protects the electronics and battery"],["BUCKET","Catches the wash water in front"],["POLE","Two steel pipes for the press"],["PRESS","Squeezes water from wet laundry"],["WATER","Soaking tubs and tap beside it"],["LINE","Pole and brace for six washing lines"],["DRY","Clean clothes fluttering in the sun"]],
+  fr:[["SOLEIL","Donne de l’énergie gratuite pour laver"],["ACIER","Métal solide pour le cadre"],["ANGLE","Fer en L que l’on scie sur mesure"],["RENFORT","Garde le cadre bien droit et solide"],["CROIX","Bandes croisées sur les côtés"],["SUPPORT","Porte le coffret de commande"],["PANNEAU","Capte la lumière du soleil en haut"],["BERCEAU","Le cadre où repose le tambour"],["POUTRE","Traverse pour les moteurs et roues"],["ROUE","Fait tourner le tambour en douceur"],["MOTEUR","Entraîne doucement le tambour"],["TAMBOUR","Contient le linge et l’eau"],["COFFRET","Protège l’électronique et la batterie"],["SEAU","Récupère l’eau devant la machine"],["POTEAU","Deux tubes d’acier pour la presse"],["PRESSE","Essore l’eau du linge mouillé"],["EAU","Bacs de trempage et robinet à côté"],["FIL","Poteau et jambe pour six fils à linge"],["SEC","Le linge propre sèche au soleil"]],
+  es:[["SOL","Da energía gratis para lavar"],["ACERO","Metal fuerte para el marco"],["ANGULO","Hierro en L que cortamos a medida"],["BRAZO","Mantiene el marco firme y recto"],["CRUZ","Tiras cruzadas en los lados"],["SOPORTE","Sostiene la caja de control"],["PANEL","Capta la luz del sol arriba"],["CUNA","El soporte donde gira el tambor"],["VIGA","Travesaño para motores y ruedas"],["RUEDA","Hace girar el tambor con suavidad"],["MOTOR","Mueve suavemente el tambor"],["TAMBOR","Aquí van la ropa y el agua"],["CAJA","Protege la electrónica y la batería"],["CUBO","Recoge el agua delante del tambor"],["POSTE","Dos tubos de acero para la prensa"],["PRENSA","Escurre el agua de la ropa mojada"],["AGUA","Cubos de remojo y grifo al lado"],["CUERDA","Poste y soporte para seis cuerdas"],["SECO","La ropa limpia se seca al sol"]],
+  sw:[["JUA","Hutoa umeme wa bure wa kufua"],["CHUMA","Chuma imara kwa fremu"],["PEMBE","Chuma cha L tunachokata kwa kipimo"],["TEGEMEO","Huimarisha fremu iwe imara"],["MSALABA","Mikanda ya kuimarisha pembeni"],["BANO","Hushikilia sanduku la umeme"],["PANELI","Hukusanya mwanga wa jua juu"],["KITANDA","Mahali pipa linapokaa na kuzunguka"],["BORITI","Mhimili wa mota na magurudumu"],["GURUDUMU","Huzungusha pipa kwa ulaini"],["MOTA","Huendesha pipa la kufua kwa utulivu"],["PIPA","Nguo na maji huingia hapa"],["SANDUKU","Hulinda umeme na betri"],["NDOO","Hupokea maji mbele ya mashine"],["NGUZO","Mabomba mawili ya chuma ya kukamulia"],["KAMUA","Hukamua maji kwenye nguo mbichi"],["MAJI","Beseni za kuloweka na bomba pembeni"],["KAMBA","Nguzo ya kamba sita za kuanikia"],["KAVU","Nguo safi zinakauka juani"]],
+  tw:[["OWIA","Ma ahoɔden kwa ma ntoma-horo"],["DADE","Dade a ɛyɛ den ma afiri no"],["TWITWA","Yɛtwa L-dade no ma ɛfata"],["GYINA","Ma afiri no gyina hɔ pintinn"],["NKWA","Dade a ɛkyekyere nkyɛnmu"],["KURA","Kura kuran adaka no"],["PANEEL","Gye owia hann wɔ soro"],["WIEG","Baabi a tɔn no da"],["BALK","Dade a ɛkura mɔtɔ ne ntwahonan"],["NANO","Ma tɔn no twa ne ho bɔkɔɔ"],["MOTO","Twitwa tɔn no bɔkɔɔ"],["TON","Ntoma ne nsu kɔ ha"],["ADAKA","Bɔ kuran ne batere ho ban"],["BOKITI","Gye nsu no wɔ afiri no anim"],["DUA","Dade abien ma ntoma-mia no"],["MIA","Mia nsu fi ntoma a afɔw mu"],["NSU","Pɔmpɔ ne nsugu-nkuku wɔ nkyɛn"],["HAMA","Dua ma ntoma-hama nsia"],["WO","Ntoma fɛfɛ no rewo wɔ owia mu"]],
+  su:[["SOGE","A kuran fima gbansan dugi maxafe"],["NƐGƐ","Nɛgɛ xɔrɔxɔ masini tixɛfe"],["XƆRƆ","Nɛgɛ L naxan xɔrɔma a mankɛ ma"],["SEMBƐ","A masini rawalima a xa tin"],["KURU","Nɛgɛe naxan na a xun ma"],["KANTAN","A kuran kankira rasuxuma"],["PANƐLI","A soge yalan sɔtɔma fari"],["WIEG","Tɔn dɛxɔn naxan na a kui"],["BALK","Nɛgɛ naxan mɔtɔe rasuxuma"],["WIEL","A tɔn ragbilenma sɔnɔn"],["MƆTƆ","A tɔn rawalima bɔkɔɔ"],["TƆN","Dugi nun ye dɔxɔma a kui"],["KANKIRA","A kuran nun batiri kantanma"],["BOKITI","A ye sɔtɔma masini ya ra"],["SANYI","Nɛgɛ firin dugi-mɔtɔ bɛ"],["MƆTƆ","A ye bama dugi sɔrɔxi kui"],["YE","Robine nun ye bokitie a xun ma"],["YULƐ","Sanyi dugi yulɛ senni bɛ"],["XARA","Dugi sɛniɛnxie xarama soge ma"]]
  }[bLang];
  const STEP_NAMES={
-  nl:["Hoekijzer 50 × 50 zagen: 4 frame-stijlen","Hoekijzer 40 × 40 zagen: onderrails en achterbalk","Hoekijzer 40 × 40 zagen: draagbalken van de wieg","Hoekijzer 40 × 40 zagen: V-schoren en knoopplaten","Plat staal zagen: kruisverband van het frame","Hoekijzer 40 × 40 zagen: dragers voor de kast","Hoekijzer 40 × 40 zagen: liggers voor het paneel","Hoekijzer 40 × 40 zagen: het wiegframe","Hoekijzer zagen: dwarsbalken en aanslagen","Steunwielen, drukrollen en kantelas plaatsen","Twee 24 V motoren met frictiewielen monteren","De 120 L waston in de wieg leggen","Stalen kast, accu’s, noodstop en kabels plaatsen","Zonnepaneel 200 Wp en opvangemmer plaatsen"],
-  en:["Saw 50 × 50 angle iron: 4 frame posts","Saw 40 × 40 angle iron: lower rails & back beam","Saw 40 × 40 angle iron: cradle support beams","Saw 40 × 40 angle iron: V-braces & gusset plates","Saw flat steel: frame cross-bracing","Saw 40 × 40 angle iron: control box brackets","Saw 40 × 40 angle iron: solar panel crossbars","Saw 40 × 40 angle iron: cradle frame","Saw angle iron: crossbars & cradle stops","Place support wheels, rollers & tilt axle","Mount the two 24 V motors & friction wheels","Place the 120 L washing drum in the cradle","Mount steel control box, batteries & cables","Place the 200 Wp solar panel & drain bucket"],
-  fr:["Scier la cornière 50 × 50 : 4 poteaux du cadre","Scier la cornière 40 × 40 : rails bas et traverse","Scier la cornière 40 × 40 : poutres du berceau","Scier la cornière 40 × 40 : renforts en V et goussets","Scier l’acier plat : croisillons du cadre","Scier la cornière 40 × 40 : supports du coffret","Scier la cornière 40 × 40 : barres du panneau","Scier la cornière 40 × 40 : cadre du berceau","Scier la cornière : traverses et butées","Poser les roues, galets et l’axe de bascule","Monter les deux moteurs 24 V et galets","Déposer le tambour 120 L dans le berceau","Poser le coffret, les batteries et les câbles","Poser le panneau 200 Wp et le seau de vidange"],
-  es:["Cortar ángulo 50 × 50: 4 postes del marco","Cortar ángulo 40 × 40: rieles bajos y viga trasera","Cortar ángulo 40 × 40: vigas de la cuna","Cortar ángulo 40 × 40: refuerzos en V y placas","Cortar acero plano: crucetas del marco","Cortar ángulo 40 × 40: soportes de la caja","Cortar ángulo 40 × 40: barras del panel solar","Cortar ángulo 40 × 40: marco de la cuna","Cortar ángulo: travesaños y topes","Colocar ruedas de apoyo, rodillos y eje","Montar los dos motores de 24 V y ruedas","Colocar el tambor de 120 L en la cuna","Montar la caja de acero, baterías y cables","Colocar el panel solar de 200 Wp y el cubo"],
-  sw:["Kata chuma 50 × 50: nguzo 4 za fremu","Kata chuma 40 × 40: reli za chini na boriti","Kata chuma 40 × 40: boriti za kitanda","Kata chuma 40 × 40: mihimili ya V na bamba","Kata chuma bapa: mikanda ya msalaba","Kata chuma 40 × 40: vibano vya sanduku","Kata chuma 40 × 40: mihimili ya paneli","Kata chuma 40 × 40: fremu ya kitanda","Kata chuma: boriti za mota na vizuizi","Weka magurudumu, rola na ekseli ya kuinama","Funga mota mbili za 24 V na magurudumu","Weka pipa la lita 120 kwenye kitanda","Funga sanduku la chuma, betri na nyaya","Weka paneli ya jua 200 Wp na ndoo"],
-  tw:["Twa dade 50 × 50: afiri no nan 4","Twa dade 40 × 40: ase dade ne akyi dade","Twa dade 40 × 40: wieg dade ahorow","Twa dade 40 × 40: V-dade ne nkwa","Twa dade tratraa: nkyɛnmu dade","Twa dade 40 × 40: adaka kura dade","Twa dade 40 × 40: owia paneel dade","Twa dade 40 × 40: wieg fremu","Twa dade: mɔtɔ dade ne gyinabea","Fa ntwahonan ne dade a ɛdan no hyɛ mu","Fa mɔtɔ abien (24 V) no bɔ so","Fa tɔn lita 120 no to wieg no mu","Fa dade adaka, batere ne nhama no bɔ so","Fa owia paneel 200 Wp ne bokiti no si hɔ"],
-  su:["Nɛgɛ 50 × 50 xɔrɔ: masini sanyi 4","Nɛgɛ 40 × 40 xɔrɔ: bɔxɔ nɛgɛe","Nɛgɛ 40 × 40 xɔrɔ: wieg nɛgɛe","Nɛgɛ 40 × 40 xɔrɔ: V-nɛgɛe","Nɛgɛ tɛbɛ xɔrɔ: kuru nɛgɛe","Nɛgɛ 40 × 40 xɔrɔ: kankira nɛgɛe","Nɛgɛ 40 × 40 xɔrɔ: panɛli nɛgɛe","Nɛgɛ 40 × 40 xɔrɔ: wieg tixɛ","Nɛgɛ xɔrɔ: mɔtɔ nɛgɛe","Wiele nun rɔle rasiga a dɛxɔn ma","Mɔtɔ firin (24 V) raba a ma","Tɔn 120 L sa wieg kui","Nɛgɛ kankira, batiri nun kabɛle raba","Soge panɛli 200 Wp nun bokiti sa a ma"]
+  nl:["Hoekijzer 50 × 50 zagen: 4 frame-stijlen","Hoekijzer 40 × 40 zagen: onderrails en achterbalk","Hoekijzer 40 × 40 zagen: draagbalken van de wieg","Hoekijzer 40 × 40 zagen: V-schoren en knoopplaten","Plat staal zagen: kruisverband van het frame","Hoekijzer 40 × 40 zagen: dragers voor de kast","Hoekijzer 40 × 40 zagen: liggers voor het paneel","Hoekijzer 40 × 40 zagen: het wiegframe","Hoekijzer zagen: dwarsbalken en aanslagen","Steunwielen, drukrollen en kantelas plaatsen","Twee 24 V motoren met frictiewielen monteren","De 120 L waston in de wieg leggen","Stalen kast, accu’s, noodstop en kabels plaatsen","Zonnepaneel 200 Wp en opvangemmer plaatsen","Pers bouwen: stalen staanders in beton","Pers bouwen: emmer, persschijf, stamper en arm","Waterpunt, slang, afvoerput en voorweekbakken","Waslijn bouwen: paal, schoor en hoekprofiel","Zes waslijnen spannen met T-shirt en jurk"],
+  en:["Saw 50 × 50 angle iron: 4 frame posts","Saw 40 × 40 angle iron: lower rails & back beam","Saw 40 × 40 angle iron: cradle support beams","Saw 40 × 40 angle iron: V-braces & gusset plates","Saw flat steel: frame cross-bracing","Saw 40 × 40 angle iron: control box brackets","Saw 40 × 40 angle iron: solar panel crossbars","Saw 40 × 40 angle iron: cradle frame","Saw angle iron: crossbars & cradle stops","Place support wheels, rollers & tilt axle","Mount the two 24 V motors & friction wheels","Place the 120 L washing drum in the cradle","Mount steel control box, batteries & cables","Place the 200 Wp solar panel & drain bucket","Build the press: steel posts in concrete","Build the press: bucket, disc, stamper & arm","Water point, hose, soakaway & soaking tubs","Build the washing line: pole, brace & bar","Hang six washing lines with T-shirt & dress"],
+  fr:["Scier la cornière 50 × 50 : 4 poteaux du cadre","Scier la cornière 40 × 40 : rails bas et traverse","Scier la cornière 40 × 40 : poutres du berceau","Scier la cornière 40 × 40 : renforts en V et goussets","Scier l’acier plat : croisillons du cadre","Scier la cornière 40 × 40 : supports du coffret","Scier la cornière 40 × 40 : barres du panneau","Scier la cornière 40 × 40 : cadre du berceau","Scier la cornière : traverses et butées","Poser les roues, galets et l’axe de bascule","Monter les deux moteurs 24 V et galets","Déposer le tambour 120 L dans le berceau","Poser le coffret, les batteries et les câbles","Poser le panneau 200 Wp et le seau de vidange","Monter la presse : poteaux en acier dans le béton","Monter la presse : seau, disque, piston et bras","Point d’eau, tuyau, puisard et bacs de trempage","Monter l’étendage : poteau, jambe et cornière","Tendre les six fils avec T-shirt et robe"],
+  es:["Cortar ángulo 50 × 50: 4 postes del marco","Cortar ángulo 40 × 40: rieles bajos y viga trasera","Cortar ángulo 40 × 40: vigas de la cuna","Cortar ángulo 40 × 40: refuerzos en V y placas","Cortar acero plano: crucetas del marco","Cortar ángulo 40 × 40: soportes de la caja","Cortar ángulo 40 × 40: barras del panel solar","Cortar ángulo 40 × 40: marco de la cuna","Cortar ángulo: travesaños y topes","Colocar ruedas de apoyo, rodillos y eje","Montar los dos motores de 24 V y ruedas","Colocar el tambor de 120 L en la cuna","Montar la caja de acero, baterías y cables","Colocar el panel solar de 200 Wp y el cubo","Montar la prensa: postes de acero en hormigón","Montar la prensa: cubo, disco, pistón y brazo","Punto de agua, manguera, desagüe y cubos","Montar el tendedero: poste, soporte y barra","Colocar seis cuerdas con camiseta y vestido"],
+  sw:["Kata chuma 50 × 50: nguzo 4 za fremu","Kata chuma 40 × 40: reli za chini na boriti","Kata chuma 40 × 40: boriti za kitanda","Kata chuma 40 × 40: mihimili ya V na bamba","Kata chuma bapa: mikanda ya msalaba","Kata chuma 40 × 40: vibano vya sanduku","Kata chuma 40 × 40: mihimili ya paneli","Kata chuma 40 × 40: fremu ya kitanda","Kata chuma: boriti za mota na vizuizi","Weka magurudumu, rola na ekseli ya kuinama","Funga mota mbili za 24 V na magurudumu","Weka pipa la lita 120 kwenye kitanda","Funga sanduku la chuma, betri na nyaya","Weka paneli ya jua 200 Wp na ndoo","Jenga kifaa cha kukamua: nguzo za chuma","Jenga kifaa cha kukamua: ndoo, diski na mkono","Bomba la maji, mpira, shimo na beseni","Jenga kamba ya kuanikia: nguzo na tegemeo","Tundika kamba sita za kuanikia na nguo"],
+  tw:["Twa dade 50 × 50: afiri no nan 4","Twa dade 40 × 40: ase dade ne akyi dade","Twa dade 40 × 40: wieg dade ahorow","Twa dade 40 × 40: V-dade ne nkwa","Twa dade tratraa: nkyɛnmu dade","Twa dade 40 × 40: adaka kura dade","Twa dade 40 × 40: owia paneel dade","Twa dade 40 × 40: wieg fremu","Twa dade: mɔtɔ dade ne gyinabea","Fa ntwahonan ne dade a ɛdan no hyɛ mu","Fa mɔtɔ abien (24 V) no bɔ so","Fa tɔn lita 120 no to wieg no mu","Fa dade adaka, batere ne nhama no bɔ so","Fa owia paneel 200 Wp ne bokiti no si hɔ","Si ntoma-mia: dade nan abien wɔ kɔnkret mu","Si ntoma-mia: bokiti, ntaa ne basa","Pɔmpɔ, paepu ne nsugu-nkuku","Si ntoma-hama dua ne ne gyinabea","Twe ntoma-hama nsia ne ntoma"],
+  su:["Nɛgɛ 50 × 50 xɔrɔ: masini sanyi 4","Nɛgɛ 40 × 40 xɔrɔ: bɔxɔ nɛgɛe","Nɛgɛ 40 × 40 xɔrɔ: wieg nɛgɛe","Nɛgɛ 40 × 40 xɔrɔ: V-nɛgɛe","Nɛgɛ tɛbɛ xɔrɔ: kuru nɛgɛe","Nɛgɛ 40 × 40 xɔrɔ: kankira nɛgɛe","Nɛgɛ 40 × 40 xɔrɔ: panɛli nɛgɛe","Nɛgɛ 40 × 40 xɔrɔ: wieg tixɛ","Nɛgɛ xɔrɔ: mɔtɔ nɛgɛe","Wiele nun rɔle rasiga a dɛxɔn ma","Mɔtɔ firin (24 V) raba a ma","Tɔn 120 L sa wieg kui","Nɛgɛ kankira, batiri nun kabɛle raba","Soge panɛli 200 Wp nun bokiti sa a ma","Dugi-mɔtɔ tixɛ: nɛgɛ sanyi firin","Dugi-mɔtɔ tixɛ: bokiti, disiki nun bɛlɛxɛ","Ye robine, tuyɔ nun bokitie","Dugi yulɛ sanyi nun sembɛ rasiga","Dugi yulɛ senni nun dugie rasiga"]
  }[bLang];
  const rowsWas=MATEN.filter(r=>r.m==="was");
- const CTX_B=/^(Woning|Dak van golfplaat|Gevel|Strook|Kabelclip op het dak|Kabelclip op de muur|Montagerail|Zonnepaneel 410|Aansluitdoos|Zonnekabel van het dak|Paal voor de waslijn|Beton rond de buis|Hoekprofiel|Bout M10|Bout M8 × 80 door het hoekprofiel|Bout M8 × 90 klasse 8\.8 door de schoor|Waslijn|Ghanese jurk|Wasknijper|T-shirt|Mouw|Schoor van de waslijnpaal|Beton rond de voet van de schoor|Vrouw|Eigen wasteil)/;
- const CTXW_B=/^(Staander van de pers|Beton rond de twee buizen|Afstandsbus tussen|Bout vork|Opvangbak|Emmer met gaatjes|Natte was|Persschijf|Losse ronde kop|Tussenblok|Stamper|Schuine kop|Persarm|Handgreep|Afvoerput|Waterpunt|Kraan|Slang|Voorweekbak|Deksel$|Emmer 10 L|Pluiszeefje)/;
+ const KEEP_BG=/^(Woning|Dak van golfplaat|Gevel|Strook|Kabelclip op het dak|Kabelclip op de muur|Montagerail|Zonnepaneel 410|Aansluitdoos|Zonnekabel van het dak)/;
+ const WOMAN_RE=/^(Vrouw|Eigen wasteil)/;
  const STEPS=[
   {cut:"50",re:/^(Stijl van het frame|Beton rond de stijl)/},
   {cut:"40",re:/^(Onderrail van het frame|Achterbalk onder)/},
@@ -8240,18 +8246,24 @@ if(BOUW && !SHOT){
   {cut:null,re:/^Wiegarm: (motorplaat|motor 24 V|tweede motor|frictiewiel|veerbout|drukveer)/},
   {cut:null,re:/^(Ton 120 liter|Rand van de ton)/},
   {cut:null,re:/^(Ijzeren behuizing|Kleine plastic behuizing|Accu 12 V|Hangslot|Kontaktslot|Noodstop|Kabel |Plastic kabelklem)/},
-  {cut:null,re:/^(Zonnepaneel 200 Wp|Emmer 25 L)/}
+  {cut:null,re:/^(Zonnepaneel 200 Wp|Emmer 25 L)/},
+  {cut:"50",re:/^(Staander van de pers|Beton rond de twee buizen|Afstandsbus tussen|Bout vork)/,cam:"press"},
+  {cut:null,re:/^(Opvangbak|Emmer met gaatjes|Natte was|Persschijf|Losse ronde kop|Tussenblok|Stamper|Schuine kop|Persarm|Handgreep)/,cam:"press"},
+  {cut:null,re:/^(Afvoerput|Waterpunt|Kraan|Slang|Voorweekbak|Deksel$|Emmer 10 L|Pluiszeefje)/,cam:"press"},
+  {cut:"40",re:/^(Paal voor de waslijn|Beton rond de buis|Hoekprofiel|Bout M10|Bout M8 × 80 door het hoekprofiel|Bout M8 × 90 klasse 8\.8 door de schoor|Schoor van de waslijnpaal|Beton rond de voet van de schoor)/,cam:"line"},
+  {cut:null,re:/^(Waslijn|Ghanese jurk|Wasknijper|T-shirt|Mouw)/,cam:"line"}
  ].map((s,idx)=>Object.assign({},s,{idx,items:[]}));
- const allMach=[];
+ const womanItems=[];
  rowsWas.forEach((r,i)=>{
   const nm=String(r.nm||"");
-  if(CTX_B.test(nm)||CTXW_B.test(nm)) return;
+  if(KEEP_BG.test(nm)) return;
   const o=PARTS[i]; if(!o) return;
   const bb=new THREE.Box3().setFromObject(o);
-  const item={o,r,nm,origPos:o.position.clone(),origRot:o.rotation.clone(),origScale:o.scale.clone(),bbMinY:bb.min.y,bbSz:bb.getSize(new THREE.Vector3()),isCable:r.vorm==="kabel"};
+  const item={o,r,nm,origPos:o.position.clone(),origRot:o.rotation.clone(),origScale:o.scale.clone(),bbMinY:bb.min.y,bbMaxY:bb.max.y,bbSz:bb.getSize(new THREE.Vector3()),isCable:r.vorm==="kabel"};
+  if(WOMAN_RE.test(nm)){ womanItems.push(item); return; }
   let st=STEPS.find(s=>s.re.test(nm));
-  if(!st) st=STEPS[STEPS.length-1];
-  st.items.push(item); allMach.push(item);
+  if(!st) st=STEPS[13];
+  st.items.push(item);
  });
  // Courtyard staging area (tidy mat + build footprint + wooden sawhorses + uncut steel stock + animated saw)
  const STG=new THREE.Group(); scene.add(STG);
@@ -8278,37 +8290,152 @@ if(BOUW && !SHOT){
   "40":mkStock(2300,40,40,0x64748b,-8120),
   "flat":mkStock(2100,12,40,0x7c8b9e,-7940)
  };
- // Saw blade + sparks group
  const sawG=new THREE.Group(); sawG.visible=false; STG.add(sawG);
  const sawFrame=new THREE.Mesh(new THREE.BoxGeometry(18,160,360),new THREE.MeshStandardMaterial({color:0xf59e0b,metalness:0.2,roughness:0.4,emissive:0xd97706,emissiveIntensity:0.35}));
  sawFrame.position.set(0,115,0); sawG.add(sawFrame);
  const sawBlade=new THREE.Mesh(new THREE.BoxGeometry(6,28,320),new THREE.MeshStandardMaterial({color:0xe2e8f0,metalness:0.8,roughness:0.2}));
  sawBlade.position.set(0,30,0); sawG.add(sawBlade);
  const sawGlow=new THREE.Mesh(new THREE.BoxGeometry(16,66,66),new THREE.MeshBasicMaterial({color:0xff9800}));
- sawGlow.position.set(0,0,0); sawG.add(sawGlow);
+ sawG.add(sawGlow);
  const sparks=[];
  for(let sp=0;sp<8;sp++){
   const sm=new THREE.Mesh(new THREE.BoxGeometry(18,18,18),new THREE.MeshBasicMaterial({color:sp%2?0xffd54f:0xff6d00}));
   sawG.add(sm); sparks.push(sm);
  }
- // Lay out pre-made components neatly on the courtyard mat
+ // Web Audio Marimba / Kalimba / Balafon / Kora groove engine (100% offline)
+ const INSTS=["Marimba","Kalimba","Balafon","Kora"];
+ let instIdx=0, sndOn=true, actx=null, audioStarted=false, grooveEnergy=0.18, seqTimer=null, seqStep=0;
+ const SCALE=[261.63,293.66,329.63,392.00,440.00,523.25,587.33,659.25,783.99]; // C major pentatonic
+ const BASS=[130.81,146.83,164.81,196.00];
+ const sndBtn=document.getElementById("bs-snd"), instBtn=document.getElementById("bs-inst"), sndHintEl=document.getElementById("bs-soundhint");
+ function syncSndUI(){
+  if(sndBtn){ sndBtn.textContent=sndOn?BS_UI.sndOn:BS_UI.sndOff; sndBtn.classList.toggle("on",sndOn && audioStarted); }
+  if(instBtn) instBtn.textContent=INSTS[instIdx];
+  if(sndHintEl){ sndHintEl.textContent=BS_UI.sndHint; sndHintEl.hidden=audioStarted||!sndOn; }
+ }
+ function ensureAudio(){
+  if(!sndOn) return false;
+  try{
+   if(!actx){ const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return false; actx=new AC(); }
+   if(actx.state==="suspended") actx.resume();
+   if(!audioStarted){ audioStarted=true; syncSndUI(); startGroove(); }
+   return true;
+  }catch(_){ return false; }
+ }
+ function playTone(freq,vol,dur,when){
+  if(!actx||!sndOn) return;
+  const t=when||actx.currentTime, inst=INSTS[instIdx];
+  const g=actx.createGain();
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(Math.max(0.001,vol),t+0.008);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  g.connect(actx.destination);
+  const o1=actx.createOscillator();
+  o1.type=inst==="Kora"?"triangle":"sine";
+  o1.frequency.setValueAtTime(freq,t);
+  o1.connect(g); o1.start(t); o1.stop(t+dur+0.02);
+  // Characteristic harmonic overtone per instrument
+  const o2=actx.createOscillator(), g2=actx.createGain();
+  const mult=inst==="Marimba"?4:(inst==="Balafon"?2.76:(inst==="Kalimba"?6.2:2));
+  const oVol=inst==="Marimba"?0.18:(inst==="Balafon"?0.26:(inst==="Kalimba"?0.22:0.25));
+  o2.type="sine"; o2.frequency.setValueAtTime(freq*mult,t);
+  g2.gain.setValueAtTime(0.0001,t);
+  g2.gain.exponentialRampToValueAtTime(Math.max(0.001,vol*oVol),t+0.005);
+  g2.gain.exponentialRampToValueAtTime(0.0001,t+dur*0.35);
+  o2.connect(g2); g2.connect(actx.destination);
+  o2.start(t); o2.stop(t+dur*0.4+0.02);
+ }
+ function playShaker(vol){
+  if(!actx||!sndOn) return;
+  const len=Math.floor(actx.sampleRate*0.035), buf=actx.createBuffer(1,len,actx.sampleRate), d=buf.getChannelData(0);
+  for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
+  const src=actx.createBufferSource(); src.buffer=buf;
+  const hp=actx.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=5200;
+  const g=actx.createGain(); g.gain.value=vol;
+  src.connect(hp); hp.connect(g); g.connect(actx.destination);
+  src.start();
+ }
+ function scheduleNextBeat(){
+  if(!sndOn||!audioStarted||!actx){ seqTimer=null; return; }
+  grooveEnergy=Math.max(0.18,grooveEnergy-0.012);
+  const bpm=96+grooveEnergy*24;
+  const stepMs=(60000/bpm)/2; // eighth-note grid
+  const isOff=seqStep%2===1;
+  const swingRatio=0.52+grooveEnergy*0.10; // lively swing as energy climbs
+  const waitMs=stepMs*(isOff?(2-swingRatio*2):(swingRatio*2));
+  const pat=[0,2,4,2,5,4,2,3];
+  const baseIdx=pat[seqStep%pat.length];
+  if(seqStep%2===0 || grooveEnergy>0.26){
+   playTone(SCALE[baseIdx],0.055+grooveEnergy*0.045,0.28);
+  }
+  if(grooveEnergy>0.42 && seqStep%4===0){
+   playTone(BASS[(seqStep/4)%BASS.length],0.075+grooveEnergy*0.03,0.42);
+  }
+  if(grooveEnergy>0.58 && isOff){
+   playTone(SCALE[(baseIdx+2)%SCALE.length],0.045+grooveEnergy*0.03,0.22);
+  }
+  if(grooveEnergy>0.68){
+   playShaker(isOff?0.028:0.016);
+  }
+  seqStep++;
+  seqTimer=setTimeout(scheduleNextBeat,Math.max(110,waitMs));
+ }
+ function startGroove(){ if(seqTimer) clearTimeout(seqTimer); scheduleNextBeat(); }
+ function stopGroove(){ if(seqTimer){ clearTimeout(seqTimer); seqTimer=null; } }
+ function playKeyNote(stepIdx){
+  if(!ensureAudio()) return;
+  grooveEnergy=Math.min(1,grooveEnergy+0.16);
+  const f=SCALE[(stepIdx*2+chosen.length)%SCALE.length];
+  playTone(f,0.12,0.34);
+ }
+ function playChord(finale){
+  if(!ensureAudio()) return;
+  grooveEnergy=Math.min(1,grooveEnergy+0.35);
+  const notes=finale?[261.63,329.63,392.00,523.25,659.25,783.99]:[329.63,392.00,523.25,659.25];
+  notes.forEach((f,k)=>playTone(f,0.11,0.45,actx.currentTime+k*0.085));
+ }
+ if(sndBtn){ sndBtn.onclick=()=>{ sndOn=!sndOn; if(sndOn){ ensureAudio(); } else { stopGroove(); } syncSndUI(); }; }
+ if(instBtn){ instBtn.onclick=()=>{ instIdx=(instIdx+1)%INSTS.length; syncSndUI(); if(ensureAudio()) playTone(SCALE[4],0.12,0.35); }; }
+ window.addEventListener("message",ev=>{ if(ev&&ev.data&&ev.data.type==="he-stop-audio"){ sndOn=false; stopGroove(); syncSndUI(); } });
+ document.addEventListener("visibilitychange",()=>{ if(document.hidden) stopGroove(); else if(sndOn&&audioStarted) startGroove(); });
+ syncSndUI();
+ // Staging coordinates for pre-made components on the courtyard mat
  const stageCoords={
   9:{x:-650,z:-7350,dx:110},
   10:{x:-200,z:-7350,dx:140},
   11:{x:420,z:-7300,dx:0},
   12:{x:980,z:-7350,dx:110},
-  13:{x:200,z:-6900,dx:880}
+  13:{x:200,z:-6900,dx:880},
+  15:{x:1150,z:-7700,dx:95},
+  16:{x:-650,z:-6900,dx:110}
  };
+ let womanShown=false, womanAnimT0=null, camGoal=null;
+ const setBsCam=(preset)=>{
+  if(preset==="press"){ tgt.set(1100,650,-10400); R=4300; th=-0.55; ph=1.10; }
+  else if(preset==="line"){ tgt.set(1150,820,-7500); R=7600; th=-0.82; ph=1.12; }
+  else if(preset==="finale"){ tgt.set(620,860,-9400); R=5600; th=-0.72; ph=1.12; }
+  else { tgt.set(380,680,-8850); R=4150; th=-0.62; ph=1.10; }
+  window.__c0=tgt.clone(); window.__R0=R; window.__th0=th; window.__ph0=ph;
+ };
+ function smoothCam(preset){
+  const g=preset==="press"?{x:1100,y:650,z:-10400,R:4300,th:-0.55,ph:1.10}:(preset==="line"?{x:1150,y:820,z:-7500,R:7600,th:-0.82,ph:1.12}:{x:620,y:860,z:-9400,R:5600,th:-0.72,ph:1.12});
+  camGoal={t0:performance.now(),dur:1.1,from:{x:tgt.x,y:tgt.y,z:tgt.z,R,th,ph},to:g};
+ }
  function resetBoard(){
   Object.keys(STOCKS).forEach(k=>{ STOCKS[k].frac=1; STOCKS[k].g.scale.x=1; STOCKS[k].g.visible=true; });
-  sawG.visible=false;
+  sawG.visible=false; womanShown=false; womanAnimT0=null; camGoal=null;
+  if(bubEl) bubEl.hidden=true;
+  womanItems.forEach(it=>{ it.o.visible=false; it.o.position.copy(it.origPos); it.o.rotation.copy(it.origRot); it.o.scale.copy(it.origScale); });
   STEPS.forEach(st=>{
    let kIdx=0;
    st.items.forEach(it=>{
     it.o.scale.copy(it.origScale);
-    if(st.cut || it.isCable){
+    // Keep uncut steel, cables, washing lines, clothes, and press/water items hidden until their build step (or neatly on courtyard mat for machine parts)
+    const onMat=(st.idx>=9 && st.idx<=13 && !it.isCable && !/Rand van de ton/.test(it.nm));
+    if(!onMat){
      it.o.visible=false;
      it.o.position.copy(it.origPos); it.o.rotation.copy(it.origRot);
+     it.stagePos=null; it.stageRot=null;
     }else{
      it.o.visible=true;
      const sc=stageCoords[st.idx]||{x:0,z:-7200,dx:100};
@@ -8326,22 +8453,19 @@ if(BOUW && !SHOT){
      it.stageRot=it.origRot.clone();
      if(/Zonnepaneel 200/.test(it.nm)){ it.stageRot.set(0,0,0); it.stagePos.y=26; }
      if(/Ton 120/.test(it.nm)){ it.stageRot.set(0,0,0); it.stagePos.y=385; }
-     if(/Rand van de ton/.test(it.nm)){ it.o.visible=false; }
      it.o.position.copy(it.stagePos); it.o.rotation.copy(it.stageRot);
     }
    });
   });
  }
- // Camera preset showing both courtyard parts & washing machine build spot
- const setBsCam=()=>{ tgt.set(380,680,-8850); R=4150; th=-0.62; ph=1.10; window.__c0=tgt.clone(); window.__R0=R; window.__th0=th; window.__ph0=ph; };
- setBsCam();
+ setBsCam("start");
  const rcBtn=document.getElementById("bs-resetcam");
- if(rcBtn){ rcBtn.textContent=BS_UI.reset; rcBtn.onclick=setBsCam; }
+ if(rcBtn){ rcBtn.textContent=BS_UI.reset; rcBtn.onclick=()=>setBsCam(womanShown?"finale":"start"); }
  const tTxt=document.getElementById("bs-title-txt"); if(tTxt) tTxt.textContent=BS_UI.title;
  const hBtn=document.getElementById("bs-hint"); if(hBtn) hBtn.textContent=BS_UI.hint;
  const cBtn=document.getElementById("bs-clear"); if(cBtn) cBtn.textContent=BS_UI.clear;
  const repBtn=document.getElementById("bs-replay"); if(repBtn) repBtn.textContent=BS_UI.replay;
- // Game state & animation
+ if(bubEl) bubEl.textContent=BS_UI.bubble;
  let curStep=0, chosen=[], tiles=[], anim=null, locked=false;
  const progEl=document.getElementById("bs-prog"), stepEl=document.getElementById("bs-step"), clueEl=document.getElementById("bs-clue");
  const slotsEl=document.getElementById("bs-slots"), lettersEl=document.getElementById("bs-letters"), statusEl=document.getElementById("bs-status");
@@ -8352,13 +8476,32 @@ if(BOUW && !SHOT){
   if(arr.join("")===word && arr.length>1){ const tmp=arr[0]; arr[0]=arr[arr.length-1]; arr[arr.length-1]=tmp; }
   return arr;
  }
+ function triggerFinale(){
+  womanShown=true; womanAnimT0=performance.now();
+  womanItems.forEach(it=>{ it.o.visible=true; it.o.position.set(it.origPos.x-600,it.origPos.y,it.origPos.z); });
+  smoothCam("finale");
+  playChord(true);
+ }
+ function updateBubblePos(){
+  if(!bubEl||!womanShown){ if(bubEl) bubEl.hidden=true; return; }
+  const vr=view.getBoundingClientRect();
+  const headPos=new THREE.Vector3(-200,1760,-10750);
+  headPos.project(cam);
+  if(headPos.z>1){ bubEl.hidden=true; return; }
+  const sx=vr.left+(headPos.x*0.5+0.5)*vr.width;
+  const sy=vr.top+(-headPos.y*0.5+0.5)*vr.height-10;
+  bubEl.hidden=false;
+  bubEl.style.left=Math.max(135,Math.min(window.innerWidth-135,sx))+"px";
+  bubEl.style.top=Math.max(vr.top+72,Math.min(vr.bottom-12,sy))+"px";
+ }
  function renderWord(){
   progEl.textContent=curStep+" / "+STEPS.length;
   if(curStep>=STEPS.length){
-   stepEl.textContent=BS_UI.doneTitle.replace("{n}",STEPS.length);
+   stepEl.textContent=BS_UI.doneTitle;
    clueEl.textContent=BS_UI.doneMsg;
    slotsEl.innerHTML=""; lettersEl.innerHTML=""; statusEl.textContent="";
    hBtn.hidden=true; cBtn.hidden=true; repBtn.hidden=false;
+   if(!womanShown) triggerFinale();
    return;
   }
   hBtn.hidden=false; cBtn.hidden=false; repBtn.hidden=true;
@@ -8390,6 +8533,7 @@ if(BOUW && !SHOT){
   if(locked || curStep>=STEPS.length) return;
   const t=tiles[idx]; if(!t || t.used) return;
   t.used=true; chosen.push({idx,ch:t.ch});
+  playKeyNote(curStep);
   statusEl.textContent="";
   renderWord();
   const w=BS_WORDS[curStep][0];
@@ -8401,6 +8545,7 @@ if(BOUW && !SHOT){
     const st=STEPS[curStep];
     statusEl.style.color="#1e8a4a";
     statusEl.textContent=st.cut?BS_UI.cutMsg:BS_UI.pickMsg;
+    playChord(false);
     triggerStepAnim(st);
    }else{
     slotsEl.querySelectorAll(".bs-slot").forEach(s=>s.classList.add("err"));
@@ -8413,7 +8558,6 @@ if(BOUW && !SHOT){
  hBtn.onclick=()=>{
   if(locked || curStep>=STEPS.length) return;
   const w=BS_WORDS[curStep][0];
-  // Clear wrong prefix if any
   let okLen=0; while(okLen<chosen.length && chosen[okLen].ch===w[okLen]) okLen++;
   while(chosen.length>okLen){ const c=chosen.pop(); tiles[c.idx].used=false; }
   const need=w[chosen.length];
@@ -8421,30 +8565,48 @@ if(BOUW && !SHOT){
   if(ti>=0) pickTile(ti);
  };
  cBtn.onclick=()=>{ if(locked) return; chosen=[]; tiles.forEach(x=>x.used=false); statusEl.textContent=""; renderWord(); };
- repBtn.onclick=()=>{ anim=null; curStep=0; resetBoard(); setBsCam(); startRound(); };
+ repBtn.onclick=()=>{ anim=null; curStep=0; resetBoard(); setBsCam("start"); startRound(); };
  window.addEventListener("keydown",e=>{
   if(locked || curStep>=STEPS.length) return;
   if(e.key==="Backspace" && chosen.length){ const c=chosen.pop(); tiles[c.idx].used=false; renderWord(); return; }
   const ch=e.key.toUpperCase();
   if(ch.length===1){ const ti=tiles.findIndex(t=>!t.used && t.ch===ch); if(ti>=0) pickTile(ti); }
  });
- const cutCounts={"50":1,"40":7,"flat":1};
+ const cutCounts={"50":2,"40":8,"flat":1};
  function triggerStepAnim(st){
+  if(st.cam) smoothCam(st.cam);
   const stock=st.cut?STOCKS[st.cut]:null;
   const oldFrac=stock?stock.frac:1;
   const dec=st.cut?(0.85/(cutCounts[st.cut]||1)):0;
-  const newFrac=stock?Math.max(0.1,oldFrac-dec):1;
+  const newFrac=stock?Math.max(0.08,oldFrac-dec):1;
   const cutX=stock?(-900+stock.len*newFrac):0;
-  const startOrigin=stock?new THREE.Vector3(cutX,stock.y,stock.z):null;
+  const startOrigin=stock?new THREE.Vector3(cutX,stock.y,stock.z):new THREE.Vector3(450,200,-7500);
   st.items.forEach(it=>{
-   it._fromPos=it.stagePos?it.stagePos.clone():(startOrigin?startOrigin.clone():it.origPos.clone());
+   it._fromPos=it.stagePos?it.stagePos.clone():startOrigin.clone();
    it._fromRot=it.stageRot?it.stageRot.clone():new THREE.Euler(0,0,Math.PI/2);
    if(st.cut){ it.o.visible=false; }
-   else if(it.isCable || /Rand van de ton/.test(it.nm)){ it.o.visible=true; it.o.scale.set(0.01,0.01,0.01); }
+   else if(it.isCable || /Rand van de ton|Waslijn/.test(it.nm)){ it.o.visible=true; it.o.scale.set(0.01,0.01,0.01); }
+   else if(!it.stagePos){ it.o.visible=true; it.o.position.copy(it._fromPos); }
   });
-  anim={st,stock,oldFrac,newFrac,cutX,t0:performance.now(),cutDur:st.cut?1.05:0,moveDur:1.35};
+  anim={st,stock,oldFrac,newFrac,cutX,t0:performance.now(),cutDur:st.cut?1.0:0,moveDur:1.3};
  }
  bsTick=()=>{
+  if(camGoal){
+   const cu=Math.min(1,(performance.now()-camGoal.t0)/1000/camGoal.dur), ce=ease(cu);
+   const f=camGoal.from, to=camGoal.to;
+   tgt.set(f.x+(to.x-f.x)*ce,f.y+(to.y-f.y)*ce,f.z+(to.z-f.z)*ce);
+   R=f.R+(to.R-f.R)*ce; th=f.th+(to.th-f.th)*ce; ph=f.ph+(to.ph-f.ph)*ce;
+   if(cu>=1) camGoal=null;
+  }
+  if(womanShown && womanAnimT0){
+   const wu=Math.min(1,(performance.now()-womanAnimT0)/1200), we=ease(wu);
+   womanItems.forEach(it=>{
+    it.o.visible=true;
+    it.o.position.set(it.origPos.x-600*(1-we),it.origPos.y,it.origPos.z);
+   });
+   if(wu>=1) womanAnimT0=null;
+  }
+  updateBubblePos();
   if(!anim) return;
   const t=(performance.now()-anim.t0)/1000;
   const {st,stock,oldFrac,newFrac,cutX,cutDur,moveDur}=anim;
@@ -8463,10 +8625,10 @@ if(BOUW && !SHOT){
   const mu=Math.min(1,(t-cutDur)/moveDur), e=ease(mu);
   st.items.forEach(it=>{
    it.o.visible=true;
-   if(it.isCable){ it.o.scale.setScalar(Math.max(0.01,e)); return; }
+   if(it.isCable || /^Waslijn/.test(it.nm)){ it.o.scale.setScalar(Math.max(0.01,e)); return; }
    if(/Rand van de ton/.test(it.nm)){ it.o.scale.copy(it.origScale).multiplyScalar(Math.max(0.01,e)); it.o.position.copy(it.origPos); it.o.rotation.copy(it.origRot); return; }
    it.o.position.lerpVectors(it._fromPos,it.origPos,e);
-   it.o.position.y+=Math.sin(e*Math.PI)*360;
+   it.o.position.y+=Math.sin(e*Math.PI)*340;
    it.o.rotation.set(
     it._fromRot.x+(it.origRot.x-it._fromRot.x)*e,
     it._fromRot.y+(it.origRot.y-it._fromRot.y)*e,
@@ -8479,7 +8641,7 @@ if(BOUW && !SHOT){
   }
  };
  resetBoard(); startRound();
- window.__BS={step:()=>curStep,total:()=>STEPS.length,word:()=>curStep<STEPS.length?BS_WORDS[curStep][0]:"",hint:()=>hBtn.click()};
+ window.__BS={step:()=>curStep,total:()=>STEPS.length,word:()=>curStep<STEPS.length?BS_WORDS[curStep][0]:"",inst:()=>INSTS[instIdx],womanShown:()=>womanShown,skipToEnd:()=>{ anim=null; STEPS.forEach(st=>st.items.forEach(it=>{ it.o.visible=true; it.o.position.copy(it.origPos); it.o.rotation.copy(it.origRot); it.o.scale.copy(it.origScale); })); curStep=STEPS.length; startRound(); }};
 }
 if(SHOT){ LAB.visible=Q.get("lab")==="1"; grid.visible=false; const v=Q.get("v"); if(v==="zij"){th=0;ph=Math.PI/2;} else if(v==="boven"){th=0;ph=0.06;} else if(v==="voor"){th=-Math.PI/2;ph=Math.PI/2;} }
 (function loop(){ if(bsTick) bsTick(); place(); ren.render(scene,cam); if(!SHOT) requestAnimationFrame(loop); else window.__done=true; })();
