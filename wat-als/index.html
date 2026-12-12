@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-192.png">
-<title>Wat als we…? DJ Electra en DJ Giro, Mengpaneel Festival 0.173 (Hi Happy Electra)</title>
+<title>Wat als we…? DJ Electra en DJ Giro, Mengpaneel Festival 0.174 (Hi Happy Electra)</title>
 <meta name="claude:search" content="Een muzikaal verhaal met een mengpaneel over een zonne-wasmachine op een binnenplaats. Je kijkt eerst een korte show met DJ Electra en DJ Giro, zin voor zin voorgelezen, en schuift later zelf aan prijs, huur en vergoedingen om te zien wat wasvrouwen, Mama en dochter en de groeipot overhouden. Dansende figuurtjes, schuiven, sterren en stappen naar een akkoord. Ook te zien als festival, rekenbord of mengpaneel.">
 <style>
 /* v5 (08-12-2026): geen tekst onder 14 px voor bezoekers; knoppen en pijltjes minstens 44 px; geen rood voor bezoekers (alleen in de reviewstand). */
@@ -805,6 +805,37 @@ html,body{height:100%}
 .send-status{margin:6px 0 12px;font-size:15px;color:#6b4e00;background:#fff7e0;border-radius:10px;padding:8px 12px}.send-status.ok{color:#14532d;background:#e8f6ec}
 /* 0.166: adres en versie altijd onderaan het scherm; één versienummer voor de hele site */
 .wrap>.page-foot{margin-top:auto!important;padding-top:6px}
+/* 0.174: 7-talen kiezer en woord-verbeteraar */
+.topline{flex-wrap:wrap!important;max-width:100%!important}
+.top-btns{flex-wrap:wrap!important;max-width:100%!important;justify-content:flex-end}
+.lang-pop{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px;margin:6px 0;background:#eef0fb;border:1.5px solid var(--indigo);border-radius:14px}
+.lang-pop[hidden]{display:none!important}
+.lang-pop .btn{min-height:44px;padding:6px 11px;font-size:14px}
+.lang-pop .btn[aria-pressed="true"]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.fix-hint-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:6px auto 2px;padding:8px 14px;min-height:44px;border-radius:999px;border:1.5px solid var(--sun);background:var(--sun-soft);color:#4a3300;font:600 14px/1.25 inherit;cursor:pointer;max-width:100%;text-align:center}
+.wf-ov{position:fixed;inset:0;z-index:9999;background:rgba(29,36,51,.55);display:flex;align-items:flex-start;justify-content:center;padding:10px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.wf-ov[hidden]{display:none!important}
+.wf-card{width:100%;max-width:560px;background:#fff;border:2px solid var(--indigo);border-radius:18px;padding:14px;margin:8px 0 24px;box-shadow:0 8px 30px rgba(0,0,0,.22)}
+.wf-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.wf-head h2{margin:0;font-size:18px;color:var(--indigo)}
+.wf-expl{margin:0 0 10px;font-size:15px;line-height:1.45;background:#eef0fb;border-left:4px solid var(--indigo);padding:10px 12px;border-radius:10px}
+.wf-expl-en{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.wf-sec{margin:12px 0 6px;font-size:15px;font-weight:700;color:var(--ink)}
+.wf-cur{background:#fff7e0;border:1.5px solid var(--sun);border-radius:12px;padding:10px;margin-bottom:10px;font-size:14px}
+.wf-list{display:flex;flex-direction:column;gap:8px;max-height:42vh;overflow-y:auto;padding-right:2px}
+.wf-row{border:1.5px solid var(--line);border-radius:12px;padding:9px 10px;background:#faf8f3}
+.wf-row-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.wf-en{font-size:13px;color:var(--muted);display:block}
+.wf-tr{font-size:15px;font-weight:700;color:var(--ink)}
+.wf-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.wf-acts .btn{min-height:44px;padding:6px 12px;font-size:14px}
+.wf-acts .btn[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.wf-edit{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.wf-edit input{flex:1 1 160px;min-height:44px;padding:8px 10px;border:1.5px solid var(--indigo);border-radius:10px;font:15px inherit}
+.wf-free{display:flex;flex-direction:column;gap:8px;margin-top:8px;padding:10px;background:#f5f2ea;border-radius:12px}
+.wf-free input{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;font:15px inherit}
+.wf-status{margin:10px 0 0;padding:10px 12px;border-radius:10px;font-size:14px;font-weight:600;background:#e8f6ec;color:#14532d}
+.wf-status[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -812,10 +843,14 @@ html,body{height:100%}
   <!-- STARTSCHERM -->
   <section class="card start" id="v-start">
     <div class="start-top">
-      <a class="btn soft" href="../index.html" style="min-height:36px;padding:4px 10px" aria-label="Terug naar happyelectra.africa">◀ Terug</a>
+      <a class="btn soft" id="s-back" href="../index.html" style="min-height:44px;padding:4px 10px" aria-label="Terug naar happyelectra.africa">◀ Terug</a>
       <span class="start-brand">Hi Happy Electra</span>
-      <button type="button" class="btn" id="s-cur" aria-label="Wissel munteenheid">GH₵</button>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button type="button" class="btn" id="s-lang" aria-label="Taal kiezen">NL</button>
+        <button type="button" class="btn" id="s-cur" aria-label="Wissel munteenheid">GH₵</button>
+      </div>
     </div>
+    <div class="lang-pop" id="s-lang-pop" hidden role="group" aria-label="Taal kiezen"></div>
     <div class="start-art" aria-hidden="true">
       <svg viewBox="0 0 64 64" width="74" height="74">
         <circle cx="32" cy="32" r="13" fill="#e0a019"/>
@@ -843,6 +878,7 @@ html,body{height:100%}
     </div>
     <p class="start-benefit" id="start-benefit">Minder zwaar werk en extra geld op jullie erf.</p>
     <p class="start-p" id="start-first">Eerst leunen we achterover en kijken we. Daarna mixen we zelf.</p>
+    <button type="button" class="fix-hint-btn" id="s-fixword">✎ Woord verbeteren</button>
     <p class="start-p" id="start-msg" hidden></p>
     <div class="rv" id="rv-start">Reviewstand staat aan. Rode tekst met een nummer is een voorstel van Claude. Gewone bezoekers zien dit nooit. Onderaan de finale staat de lijst met ja en nee.</div>
   </section>
@@ -850,14 +886,17 @@ html,body{height:100%}
   <!-- FESTIVAL EN MENGPANEEL -->
   <section class="card shell" id="v-main" hidden>
     <div class="topline" id="topline">
-      <p class="topline-title" id="m-title"><svg class="title-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#e0a019"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="#fff" stroke-width="1.9"/></svg>Wat als we…?</p>
+      <p class="topline-title" id="m-title"><svg class="title-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#e0a019"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="#fff" stroke-width="1.9"/></svg><span id="m-title-txt">Wat als we…?</span></p>
       <div class="top-btns">
+        <button type="button" class="btn cur-btn" id="c-lang" aria-label="Taal kiezen">NL</button>
+        <button type="button" class="btn cur-btn" id="c-fixword" aria-label="Woord verbeteren">✎</button>
         <button type="button" class="btn cur-btn" id="c-cur" aria-label="Wissel munteenheid">GH₵</button>
         <button type="button" class="btn cur-btn" id="c-per" aria-label="Bedragen per week. Tik voor dag, week of jaar">Week</button>
         <button type="button" class="btn cur-btn nerd-btn" id="c-nerd" aria-pressed="false" aria-label="Nerd: meer uitleg in de vakjes">Nerd</button>
         <button type="button" class="btn exit-btn" id="c-exit" aria-label="Terug naar Startscherm">◀ Terug naar Startscherm</button>
       </div>
     </div>
+    <div class="lang-pop" id="c-lang-pop" hidden role="group" aria-label="Taal kiezen"></div>
 
     <div class="mini-out" id="mini-out" hidden aria-hidden="true"></div>
 
@@ -880,6 +919,7 @@ html,body{height:100%}
       <p class="subprev" id="subprev"></p>
       <p class="subtxt" id="subtxt"></p>
     </div>
+    <div style="text-align:center"><button type="button" class="fix-hint-btn" id="sub-fix-hint" hidden>✎ Zie je een fout vertaald woord? Tik hier om het voor John te verbeteren!</button></div>
     <div class="v1card" id="v1-card" hidden></div>
     <div class="rv" id="rv-scene"></div>
 
@@ -973,10 +1013,32 @@ html,body{height:100%}
       <div class="rv-list" id="rv-list"></div>
     </div>
   </section>
-  <p class="foot page-foot"><a href="https://happyelectra.africa/" target="_blank" rel="noopener">https://happyelectra.africa/</a> · versie 0.173</p>
+  <p class="foot page-foot"><a href="https://happyelectra.africa/" target="_blank" rel="noopener">https://happyelectra.africa/</a> · <span id="foot-ver">versie 0.174</span></p>
 </div>
 
-<script src="../rekenhart.js?v=0.173"></script>
+<!-- WOORDCORRECTIE-VENSTER (Susu, Swahili, Twi en alle andere talen) -->
+<div class="wf-ov" id="wf-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wf-title">
+  <div class="wf-card">
+    <div class="wf-head">
+      <h2 id="wf-title">Help ons de taal kloppend te maken!</h2>
+      <button type="button" class="btn soft" id="wf-close">Sluiten</button>
+    </div>
+    <div class="wf-expl" id="wf-expl"></div>
+    <div id="wf-cur-box" class="wf-cur" hidden></div>
+    <p class="wf-sec" id="wf-sec-words">Belangrijke woorden toetsen</p>
+    <div class="wf-list" id="wf-list"></div>
+    <p class="wf-sec" id="wf-sec-free">Of typ een ander fout woord</p>
+    <div class="wf-free">
+      <input type="text" id="wf-free-old" maxlength="120" placeholder="Engels of fout woord dat je zag">
+      <input type="text" id="wf-free-new" maxlength="120" placeholder="Jouw betere woord in jouw taal">
+      <button type="button" class="btn primary" id="wf-free-send">Verstuur naar John</button>
+    </div>
+    <p class="wf-status" id="wf-status" hidden role="status"></p>
+  </div>
+</div>
+
+<script src="../rekenhart.js?v=0.174"></script>
+<script src="i18n.js?v=0.174"></script>
 <script>
 (function(){
   "use strict";
@@ -1014,12 +1076,17 @@ html,body{height:100%}
   function applyReview(){ document.body.classList.toggle("review", REVIEW); }
   applyReview();
 
-  /* ---------- Startscherm: hele begroeting in het Nederlands ---------- */
-  (function runTypewriter(){
+  var FI18N = window.FEST_I18N || { t:function(s){return s;}, en:function(s){return s;}, getLang:function(){return "nl";}, setLang:function(){}, meta:function(){return {id:"nl",label:"Nederlands",short:"NL",tts:"nl-NL",loc:"nl-NL",cur:1};}, LANGS:[], WORDS:[], loadFixes:function(){return {};}, saveFixes:function(){} };
+  function FT(s){ return FI18N.t(s); }
+  function curLoc(){ return (FI18N.meta && FI18N.meta().loc) || "nl-NL"; }
+
+  /* ---------- Startscherm: begroeting in gekozen taal ---------- */
+  function runTypewriter(){
     var l1 = document.getElementById("type1"), l2 = document.getElementById("type2");
-    l1.textContent = "Iedereen blij?";
-    l2.textContent = "Ik ben jullie DJ Electra!";
-  })();
+    if(l1) l1.textContent = FT("Iedereen blij?");
+    if(l2) l2.textContent = FT("Ik ben jullie DJ Electra!");
+  }
+  runTypewriter();
 
   /* ---------- Munten (zelfde lijst als v4; cedi altijd naar boven op hele cedi, zonder dat te melden) ---------- */
   var K = 13;
@@ -1037,25 +1104,25 @@ html,body{height:100%}
   ];
   var curCurIdx = 0;
   function curObj(){ return CURRENCIES[curCurIdx]; }
-  function nlNum(v, d){ return Number(v).toLocaleString("nl-NL", { minimumFractionDigits:d||0, maximumFractionDigits:d||0 }); }
+  function nlNum(v, d){ return Number(v).toLocaleString(curLoc(), { minimumFractionDigits:d||0, maximumFractionDigits:d||0 }); }
   function fmtBig(r, c){
-    if(c.id === "gnf" && r >= 1000000) return (Math.round(r / 100000) / 10).toLocaleString("nl-NL", { maximumFractionDigits:1 }) + " miljoen";
-    return r.toLocaleString("nl-NL");
+    if(c.id === "gnf" && r >= 1000000) return (Math.round(r / 100000) / 10).toLocaleString(curLoc(), { maximumFractionDigits:1 }) + " M";
+    return r.toLocaleString(curLoc());
   }
   /* bedrag in GH₵ (intern) → tekst in de gekozen munt, totaalafronding */
   function money(ghs){
     var c = curObj(), neg = ghs < -1e-9 ? "−" : "";
     var r = c.roundTot(Math.abs(ghs) / K * c.rate);
     if(r === 0) neg = "";
-    if(c.id === "eur" && r < 10 && Math.abs(r - Math.round(r)) > 1e-9) return neg + c.sym + "\u00a0" + r.toLocaleString("nl-NL", { minimumFractionDigits:2, maximumFractionDigits:2 });
+    if(c.id === "eur" && r < 10 && Math.abs(r - Math.round(r)) > 1e-9) return neg + c.sym + "\u00a0" + r.toLocaleString(curLoc(), { minimumFractionDigits:2, maximumFractionDigits:2 });
     return neg + c.sym + "\u00a0" + fmtBig(r, c);
   }
   function moneySigned(ghs){ return (ghs >= 0 ? "+\u00a0" : "−\u00a0") + money(Math.abs(ghs)); }
   /* prijs per teil in GH₵ → tekst (cedi naar boven, euro met centen) */
   function price(ghs){
     var c = curObj(), raw = ghs / K * c.rate, rv = c.roundPr(raw);
-    if(c.id === "eur") return "€\u00a0" + rv.toLocaleString("nl-NL", { minimumFractionDigits:2, maximumFractionDigits:2 });
-    return c.sym + "\u00a0" + rv.toLocaleString("nl-NL");
+    if(c.id === "eur") return "€\u00a0" + rv.toLocaleString(curLoc(), { minimumFractionDigits:2, maximumFractionDigits:2 });
+    return c.sym + "\u00a0" + rv.toLocaleString(curLoc());
   }
   function fmtTeil(v){ return Math.abs(v - Math.round(v)) < 1e-9 ? nlNum(v, 0) : nlNum(v, 1); }
 
@@ -3029,7 +3096,8 @@ html,body{height:100%}
   /* stille stand: per zin 1,2 seconde plus een halve seconde per woord, minstens 2,5 seconde */
   var TEST_SPEED = 1; /* alleen voor de automatische toets */
   function sentMs(t){ return Math.round(Math.max(2500, (1.2 + 0.5 * words(t).length) * 1000) / TEST_SPEED); }
-  function sayText(it){ if(typeof it === "string") return it; return typeof it.t === "function" ? it.t() : it.t; }
+  function sayRaw(it){ if(typeof it === "string") return it; return typeof it.t === "function" ? it.t() : it.t; }
+  function sayText(it){ var raw = sayRaw(it); if(!raw) return ""; if(it && it.lang && String(it.lang).toLowerCase().indexOf("en") === 0) return raw; return FT(raw); }
 
   var curIdx = 0, paused = false, curLit = [], curTap = [], curWave = null, curCue = "", curOut = [], sunClicks = 0;
   var lastStageSig = "", sceneStartedAt = 0, timers = [], sceneTok = 0, wakeLock = null, selectedVar = 0;
@@ -3042,13 +3110,15 @@ html,body{height:100%}
   function showLine(tgt, txt, prev, speaker, item){
     var pe = $(tgt.prev), ce = $(tgt.cur), tag = "";
     pe.textContent = prev || "";
+    var rawNl = item ? sayRaw(item) : "";
+    if(txt){ window.__curSubNl = rawNl || txt; window.__curSubEn = rawNl ? FI18N.en(rawNl) : FI18N.en(txt); window.__curSubTr = txt; }
     if(tgt.tag){
       var sp = speaker || "electra";
       $("subbox").classList.toggle("giro-sub", sp === "giro");
       /* v5.7: alleen korte kernzinnen als de stem echt spreekt (voiceConfirmed); anders alle zinnen in beeld */
       var hideNonKey = canVoice() && voiceConfirmed;
       if(item && !item.w && hideNonKey) txt = "";
-      else if(item && typeof item.w === "string" && hideNonKey) txt = item.w;
+      else if(item && typeof item.w === "string" && hideNonKey) txt = FT(item.w);
       $("subbox").classList.toggle("sub-free", !txt);
     }
     ce.innerHTML = txt ? '<span class="cur">' + esc(txt) + '</span>' : '<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
@@ -3219,20 +3289,20 @@ html,body{height:100%}
         : "Naar Hi Happy Electra: werk op afstand " + money(R.afst) + " en groeipot " + money(R.gp) + ". In de groeipot: " + money(R.inleg) + " inleg terug en " + money(overAmt) + " wat over is.")
         + (yr ? " Een jaar is 20 regenweken, 20 gewone weken, 8 topweken en 4 stille weken (aanname)." : "");
       var pair = show.indexOf(2) >= 0;
-      var wvSub = R.ex >= 0 || R.hand === 0 ? "extra inkomen" : "minder inkomen";
+      var wvSub = R.ex >= 0 || R.hand === 0 ? FT("extra inkomen") : "−";
       if(FLAVOR !== "nerd") strip.innerHTML =
-        '<div class="onum o3' + (show.indexOf(0) < 0 ? ' off' : (vDip ? ' dip' : '')) + hit(0) + '"><span>Wasvrouw</span><b>' + c1 + '</b><small>' + wvSub + '</small></div>'
-        + '<div class="onum o3 mid' + (show.indexOf(1) < 0 ? ' off' : '') + (hit(1) || hit(2)) + '"><span class="c-fam">Mama en dochter</span>' + (pair ? '<span class="c-jv">+ John en Viviana</span>' : '') + '<b><i class="c-fam">' + vNow[1] + '</i>' + (pair ? ' + <i class="c-jv">' + vNow[2].replace(/^[^0-9-]*/, "") + '</i>' : '') + '</b></div>'
-        + '<div class="onum o3 groei-box' + (show.indexOf(3) < 0 ? ' off' : (gpDip ? ' dip' : '')) + hit(3) + '"><span>Groeipot</span><b>' + vNow[3] + '</b>' + (rainCover || (R.regen && R.gp <= 0.5) ? '<small>reservepot vangt op</small>' : '') + '</div>';
+        '<div class="onum o3' + (show.indexOf(0) < 0 ? ' off' : (vDip ? ' dip' : '')) + hit(0) + '"><span>' + esc(FT('Wasvrouw')) + '</span><b>' + c1 + '</b><small>' + esc(wvSub) + '</small></div>'
+        + '<div class="onum o3 mid' + (show.indexOf(1) < 0 ? ' off' : '') + (hit(1) || hit(2)) + '"><span class="c-fam">' + esc(FT('Mama en dochter')) + '</span>' + (pair ? '<span class="c-jv">+ ' + esc(FT('John en Viviana')) + '</span>' : '') + '<b><i class="c-fam">' + vNow[1] + '</i>' + (pair ? ' + <i class="c-jv">' + vNow[2].replace(/^[^0-9-]*/, "") + '</i>' : '') + '</b></div>'
+        + '<div class="onum o3 groei-box' + (show.indexOf(3) < 0 ? ' off' : (gpDip ? ' dip' : '')) + hit(3) + '"><span>' + esc(FT('Groeipot')) + '</span><b>' + vNow[3] + '</b></div>';
       else strip.innerHTML =
-        '<div class="onum' + (show.indexOf(0) < 0 ? ' off' : (vDip ? ' dip' : '')) + hit(0) + '"><span>Wasvrouw</span><b>' + c1 + '</b><small>' + s1 + '</small><div class="od">' + d1 + '</div></div>'
-        + '<div class="onum' + (show.indexOf(1) < 0 ? ' off' : '') + hit(1) + '"><span>Mama en dochter</span><b>' + vNow[1] + '</b><small>samen</small><div class="od">' + d2 + '</div></div>'
-        + '<div class="onum mirror-card' + (show.indexOf(2) < 0 ? ' off' : '') + hit(2) + '"><span>John en Viviana</span><b>' + vNow[2] + '</b><small>op afstand</small><div class="od">' + d3 + '</div></div>'
-        + '<div class="onum' + (show.indexOf(3) < 0 ? ' off' : (gpDip ? ' dip' : '')) + hit(3) + '"><span>Groeipot</span><b>' + vNow[3] + '</b><small>' + s4 + '</small><div class="od">' + d4 + '</div></div>';
+        '<div class="onum' + (show.indexOf(0) < 0 ? ' off' : (vDip ? ' dip' : '')) + hit(0) + '"><span>' + esc(FT('Wasvrouw')) + '</span><b>' + c1 + '</b><small>' + esc(wvSub) + '</small><div class="od">Giro: ' + money(R.machDay) + '</div></div>'
+        + '<div class="onum' + (show.indexOf(1) < 0 ? ' off' : '') + hit(1) + '"><span>' + esc(FT('Mama en dochter')) + '</span><b>' + vNow[1] + '</b><small>' + esc(perLbl()) + '</small><div class="od">' + esc(FT('Vast')) + ' ' + money(R.vast) + '</div></div>'
+        + '<div class="onum mirror-card' + (show.indexOf(2) < 0 ? ' off' : '') + hit(2) + '"><span>' + esc(FT('John en Viviana')) + '</span><b>' + vNow[2] + '</b><small>' + esc(perLbl()) + '</small><div class="od">= ' + esc(FT('Mama en dochter')) + '</div></div>'
+        + '<div class="onum' + (show.indexOf(3) < 0 ? ' off' : (gpDip ? ' dip' : '')) + hit(3) + '"><span>' + esc(FT('Groeipot')) + '</span><b>' + vNow[3] + '</b><small>' + esc(perLbl()) + '</small><div class="od">' + esc(FT('Groeipot')) + ' ' + money(R.gp) + '</div></div>';
       prevOut = vNow;
       var mo = $("mini-out");
       mo.classList.toggle("warn", !okAll);
-      mo.innerHTML = '<div><span>Wasvrouw</span><b>' + c1 + '</b></div><div><span>Mama en dochter</span><b>' + vNow[1] + '</b></div><div><span>John en Viviana</span><b>' + vNow[2] + '</b></div><div><span>Groeipot</span><b>' + vNow[3] + '</b></div>';
+      mo.innerHTML = '<div><span>' + esc(FT('Wasvrouw')) + '</span><b>' + c1 + '</b></div><div><span>' + esc(FT('Mama en dochter')) + '</span><b>' + vNow[1] + '</b></div><div><span>' + esc(FT('John en Viviana')) + '</span><b>' + vNow[2] + '</b></div><div><span>' + esc(FT('Groeipot')) + '</span><b>' + vNow[3] + '</b></div>';
     }
     syncMini();
 
@@ -3316,12 +3386,12 @@ html,body{height:100%}
       + ((isLit && !isDef) ? " changed" : "") + ((focusIdx === i || (sc.finale && selectedVar === i && !$("custombar").hidden)) ? " focus-now" : "") + (isLit && wachtOpWasvrouw(i) ? " wacht" : "");
     var long = fmtLong(v, x);
     return '<div class="' + cls + '" data-fi="' + i + '">'
-      + '<button type="button" class="f-half up" data-fi="' + i + '" data-dir="1"' + ((canTap && !atMax) ? '' : ' disabled tabindex="-1"') + ' aria-label="' + esc(x.lbl) + ': hoger. Nu: ' + esc(long) + '"><span class="f-arrow">' + upSvg + '</span></button>'
+      + '<button type="button" class="f-half up" data-fi="' + i + '" data-dir="1"' + ((canTap && !atMax) ? '' : ' disabled tabindex="-1"') + ' aria-label="' + esc(FT(x.lbl)) + ' ▲"><span class="f-arrow">' + upSvg + '</span></button>'
       + '<span class="f-bg" aria-hidden="true"><span class="f-bgfill" style="height:' + (isLit ? pct : 0) + '%"></span></span>'
-      + '<button type="button" class="f-info" data-fi="' + i + '"' + (isLit ? '' : ' disabled tabindex="-1"') + ' aria-label="' + esc(x.lbl) + ': uitleg"></button>'
+      + '<button type="button" class="f-info" data-fi="' + i + '"' + (isLit ? '' : ' disabled tabindex="-1"') + ' aria-label="' + esc(FT(x.lbl)) + '"></button>'
       + '<div class="f-mid" aria-hidden="true"><span class="f-ico">' + faderIcon(x.ico) + '</span>'
-      + (isLit ? '<div class="f-txt"><span class="f-val">' + fmtShort(v, x) + '</span><span class="f-short">' + shortLbl(x, v) + '</span></div>' : '') + '</div>'
-      + '<button type="button" class="f-half dn" data-fi="' + i + '" data-dir="-1"' + ((canTap && !atMin) ? '' : ' disabled tabindex="-1"') + ' aria-label="' + esc(x.lbl) + ': lager. Nu: ' + esc(long) + '"><span class="f-arrow">' + dnSvg + '</span></button>'
+      + (isLit ? '<div class="f-txt"><span class="f-val">' + fmtShort(v, x) + '</span><span class="f-short">' + esc(FT(shortLbl(x, v))) + '</span></div>' : '') + '</div>'
+      + '<button type="button" class="f-half dn" data-fi="' + i + '" data-dir="-1"' + ((canTap && !atMin) ? '' : ' disabled tabindex="-1"') + ' aria-label="' + esc(FT(x.lbl)) + ' ▼"><span class="f-arrow">' + dnSvg + '</span></button>'
       + '</div>';
   }
   function buildGiroHorizSlot(x, i, sc, focusIdx, leftSvg, rightSvg, animatePop){
@@ -3331,17 +3401,15 @@ html,body{height:100%}
     var ch = (customVal[i] != null || idxState[i] !== x.def) ? " changed" : "";
     var fc = (focusIdx === i || (sc.finale && selectedVar === i && !$("custombar").hidden)) ? " focus-now" : "";
     var valTxt = x.id === "min" ? nlNum(v, 0) : fmtShort(v, x);
-    var sub = x.id === "water" ? (v <= 0 ? "eigen put of regenwater" : "Giro een derde minder") : (x.id === "zeep" ? (v <= 0 ? "klant brengt zelf zeep" : "gelijk bij Giro en hand") : "per wasbeurt");
-    var long = fmtLong(v, x);
     return '<div class="h-slot shape-' + x.shape + (canTap ? " can-tap" : "") + (animatePop ? " pop-key" : "") + ch + fc + '" data-fi="' + i + '">'
       + '<span class="h-bgfill" aria-hidden="true" style="width:' + pct + '%"></span>'
-      + '<button type="button" class="h-half dn" data-fi="' + i + '" data-dir="-1"' + ((canTap && !atMin) ? '' : ' disabled tabindex="-1"') + ' aria-label="' + esc(x.lbl) + ': lager. Nu: ' + esc(long) + '"><span class="h-arrow">' + leftSvg + '</span></button>'
-      + '<button type="button" class="h-info-btn" data-fi="' + i + '" aria-label="' + esc(x.lbl) + ': uitleg"></button>'
+      + '<button type="button" class="h-half dn" data-fi="' + i + '" data-dir="-1"' + ((canTap && !atMin) ? '' : ' disabled tabindex="-1"') + ' aria-label="' + esc(FT(x.lbl)) + ' ▼"><span class="h-arrow">' + leftSvg + '</span></button>'
+      + '<button type="button" class="h-info-btn" data-fi="' + i + '" aria-label="' + esc(FT(x.lbl)) + '"></button>'
       + '<div class="h-mid" aria-hidden="true"><span class="h-svg">' + giroShapeSvg(x.shape) + '</span><div class="h-info">'
-      + '<div class="h-top"><span class="h-lbl">' + x.short + '</span><span class="h-val">' + valTxt + '</span></div>'
+      + '<div class="h-top"><span class="h-lbl">' + esc(FT(x.short)) + '</span><span class="h-val">' + valTxt + '</span></div>'
       + '<span class="h-track"><span class="h-fill" style="width:' + pct + '%"></span><span class="h-knob" style="left:calc(' + pct + '% - 3px)"></span></span>'
       + '</div></div>'
-      + '<button type="button" class="h-half up" data-fi="' + i + '" data-dir="1"' + ((canTap && !atMax) ? '' : ' disabled tabindex="-1"') + ' aria-label="' + esc(x.lbl) + ': hoger. Nu: ' + esc(long) + '"><span class="h-arrow">' + rightSvg + '</span></button>'
+      + '<button type="button" class="h-half up" data-fi="' + i + '" data-dir="1"' + ((canTap && !atMax) ? '' : ' disabled tabindex="-1"') + ' aria-label="' + esc(FT(x.lbl)) + ' ▲"><span class="h-arrow">' + rightSvg + '</span></button>'
       + '</div>';
   }
   function renderRack(sc, focusIdx, popIdx){
@@ -3445,27 +3513,27 @@ html,body{height:100%}
   function starRow(rij, noLabel){
     var cur = ANS[rij] ? ANS[rij].nr : 0, b = "";
     var path = '<path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>';
-    for(var s = 1; s <= 5; s++) b += '<button type="button" class="starbtn' + (s <= cur ? ' on' : '') + '" data-star="' + rij + '" data-sv="' + s + '" aria-pressed="' + (s <= cur) + '" aria-label="' + s + ' van 5 sterren"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">' + path + '</svg></button>';
-    return '<div class="q-block">' + (noLabel ? '' : '<p class="star-lbl">' + STARS[rij] + '</p>') + '<div class="stars">' + b + '</div>' + (cur ? '<p class="done-line">' + cur + ' van 5 sterren</p>' : '') + '</div>';
+    for(var s = 1; s <= 5; s++) b += '<button type="button" class="starbtn' + (s <= cur ? ' on' : '') + '" data-star="' + rij + '" data-sv="' + s + '" aria-pressed="' + (s <= cur) + '" aria-label="' + esc(FT(s + ' van 5 sterren')) + '"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">' + path + '</svg></button>';
+    return '<div class="q-block">' + (noLabel ? '' : '<p class="star-lbl">' + esc(FT(STARS[rij])) + '</p>') + '<div class="stars">' + b + '</div>' + (cur ? '<p class="done-line">' + esc(FT(cur + ' van 5 sterren')) + '</p>' : '') + '</div>';
   }
   function multiHas(a, nr){ return !!(a && (Array.isArray(a.nrs) ? a.nrs.indexOf(nr) >= 0 : a.nr === nr)); }
   function qBlock(rij, hideAnders){
     var d = Q[rij], o = d.o(), a = ANS[rij];
-    var h = (d.wv ? '<p class="wv-badge">' + WV_NOTE + '</p>' : '')
-      + (d.multi ? '<p class="data-note" style="text-align:left;margin:0 0 6px">Je mag meerdere antwoorden kiezen.</p>' : '')
+    var h = (d.wv ? '<p class="wv-badge">' + esc(FT(WV_NOTE)) + '</p>' : '')
+      + (d.multi ? '<p class="data-note" style="text-align:left;margin:0 0 6px">' + esc(FT('Je mag meerdere antwoorden kiezen.')) + '</p>' : '')
       + '<div class="q-block"><div class="q-opts">';
     o.forEach(function(t, k){
       var on = d.multi ? multiHas(a, k + 1) : (!!a && a.nr === k + 1);
-      h += '<button type="button" class="btn" data-q="' + rij + '" data-nr="' + (k + 1) + '" aria-pressed="' + on + '">' + esc(t) + '</button>';
+      h += '<button type="button" class="btn" data-q="' + rij + '" data-nr="' + (k + 1) + '" aria-pressed="' + on + '">' + esc(FT(t)) + '</button>';
     });
     if(!hideAnders){
       var onA = d.multi ? multiHas(a, 5) : (!!a && a.nr === 5);
-      h += '<button type="button" class="btn" data-q="' + rij + '" data-nr="5" aria-pressed="' + onA + '">Anders, namelijk …</button>';
+      h += '<button type="button" class="btn" data-q="' + rij + '" data-nr="5" aria-pressed="' + onA + '">' + esc(FT('Anders, namelijk …')) + '</button>';
     }
     h += '</div>';
     var aTxt = a && a.andersTxt ? a.andersTxt : (a && a.nr === 5 ? a.txt.replace(/^Anders: /, "") : "");
     if(!hideAnders && (andersOpen[rij] || (d.multi ? multiHas(a, 5) : (a && a.nr === 5)))){
-      h += '<div class="q-anders"><input type="text" maxlength="300" data-qin="' + rij + '" value="' + esc(aTxt) + '" aria-label="Jouw eigen antwoord"><button type="button" class="btn primary" data-qok="' + rij + '">OK</button></div>';
+      h += '<div class="q-anders"><input type="text" maxlength="300" data-qin="' + rij + '" value="' + esc(aTxt) + '" aria-label="' + esc(FT('Anders, namelijk …')) + '"><button type="button" class="btn primary" data-qok="' + rij + '">OK</button></div>';
     }
     return h + '</div>';
   }
@@ -3473,11 +3541,11 @@ html,body{height:100%}
     var R = calcWeek(seasonOv("gewoon"));
     var nWv = Math.round(own("vrouw"));
     return '<div class="kpi">'
-      + '<div><span>Klantprijs</span><b>' + price(own("klant")) + '</b></div>'
-      + '<div><span>Huur</span><b>' + price(own("huur")) + '</b></div>'
-      + '<div><span>Regenhuur</span><b>' + price(Math.min(own("huurR"), own("huur"))) + '</b></div>'
-      + '<div><span>Wasvrouwen</span><b>' + nWv + '</b></div>'
-      + '<div><span>Extra per week</span><b>' + (R.hand === 0 ? money(R.ex) : moneySigned(R.ex)) + '</b></div>'
+      + '<div><span>' + esc(FT('Klantprijs')) + '</span><b>' + price(own("klant")) + '</b></div>'
+      + '<div><span>' + esc(FT('Huur')) + '</span><b>' + price(own("huur")) + '</b></div>'
+      + '<div><span>' + esc(FT('Regenhuur')) + '</span><b>' + price(Math.min(own("huurR"), own("huur"))) + '</b></div>'
+      + '<div><span>' + esc(FT('Wasvrouwen')) + '</span><b>' + nWv + '</b></div>'
+      + '<div><span>' + esc(FT('Extra per week')) + '</span><b>' + (R.hand === 0 ? money(R.ex) : moneySigned(R.ex)) + '</b></div>'
       + '</div>';
   }
   /* v6.5: kort verzendvenster: drie regels en de sterren die jullie na de show gaven */
@@ -3485,16 +3553,16 @@ html,body{height:100%}
     var R = calcWeek(seasonOv("gewoon")), s = ANS[941] ? ANS[941].nr : 0, st = "";
     for(var i = 1; i <= 5; i++) st += '<span class="ss' + (i <= s ? ' on' : '') + '" aria-hidden="true">★</span>';
     return '<ul class="send-short">'
-      + '<li><b>Wasvrouw</b> ' + (R.hand === 0 ? money(Math.max(0, R.ex)) : moneySigned(R.ex)) + ' extra inkomen per week</li>'
-      + '<li><b class="c-fam">Mama en dochter</b> ' + money(R.samen) + ' · <b class="c-jv">John en Viviana</b> ' + money(R.afst) + '</li>'
-      + '<li><b>Groeipot</b> ' + money(R.gp) + ' per week</li>'
-      + '<li><b>Sterren voor de show</b> <span class="ss-row">' + st + '</span>' + (s ? ' ' + s + ' van 5' : ' nog niet gegeven') + '</li></ul>';
+      + '<li><b>' + esc(FT('Wasvrouw')) + '</b> ' + (R.hand === 0 ? money(Math.max(0, R.ex)) : moneySigned(R.ex)) + ' ' + esc(FT('extra inkomen per week')) + '</li>'
+      + '<li><b class="c-fam">' + esc(FT('Mama en dochter')) + '</b> ' + money(R.samen) + ' · <b class="c-jv">' + esc(FT('John en Viviana')) + '</b> ' + money(R.afst) + '</li>'
+      + '<li><b>' + esc(FT('Groeipot')) + '</b> ' + money(R.gp) + ' ' + esc(FT('Per week').toLowerCase()) + '</li>'
+      + '<li><b>' + esc(FT('Sterren voor de show')) + '</b> <span class="ss-row">' + st + '</span>' + (s ? ' ' + esc(FT(s + ' van 5')) : ' ' + esc(FT('nog niet gegeven'))) + '</li></ul>';
   }
   function kpiSlot(){
     var R = calcWeek(seasonOv("gewoon"));
     return '<div class="kpi">'
-      + '<div><span>Vast Mama en dochter</span><b>' + money(own("vast")) + '</b></div>'
-      + '<div><span>Groeipot per week</span><b>' + money(R.gp) + '</b></div>'
+      + '<div><span>' + esc(FT('Mama en dochter')) + '</span><b>' + money(own("vast")) + '</b></div>'
+      + '<div><span>' + esc(FT('Groeipot')) + '</span><b>' + money(R.gp) + '</b></div>'
       + '</div>';
   }
   function buildFinCard(k){
@@ -3502,33 +3570,35 @@ html,body{height:100%}
     if(k === "wv943" || k === "wv944" || k === "wv945") return '<div class="fcard plain">' + qBlock(+k.slice(2)) + '</div>';
     if(k === "wv947_946"){
       var ok = ANS[947] ? ANS[947].nr : 0, a947 = ANS[947];
-      var h = '<div class="fcard plain"><p class="wv-badge">' + WV_NOTE + '</p>' + kpiWv()
+      var h = '<div class="fcard plain"><p class="wv-badge">' + esc(FT(WV_NOTE)) + '</p>' + kpiWv()
         + '<div class="footacts">'
-        + '<button type="button" class="btn" data-ok947="1" aria-pressed="' + (ok === 1) + '" style="' + (ok === 1 ? 'background:var(--green);border-color:var(--green);color:#fff' : 'border-color:rgba(27,143,106,.55)') + '">Ja, eerlijk</button>'
-        + '<button type="button" class="btn" data-ok947="2" aria-pressed="' + (ok === 2) + '" style="' + (ok === 2 ? 'background:var(--amber);border-color:#b37200;color:#fff' : 'border-color:rgba(217,142,4,.65)') + '">Eerst samen bespreken</button>'
-        + '<button type="button" class="btn" data-ok947="5" aria-pressed="' + (ok === 5) + '">Anders, namelijk …</button></div>';
-      if(andersOpen[947] || ok === 5) h += '<div class="q-anders"><input type="text" maxlength="300" data-qin="947" value="' + esc(a947 && ok === 5 ? a947.txt.replace(/^Anders: /, "") : "") + '" aria-label="Jouw eigen antwoord"><button type="button" class="btn primary" data-qok="947">OK</button></div>';
+        + '<button type="button" class="btn" data-ok947="1" aria-pressed="' + (ok === 1) + '" style="' + (ok === 1 ? 'background:var(--green);border-color:var(--green);color:#fff' : 'border-color:rgba(27,143,106,.55)') + '">' + esc(FT('Ja, eerlijk')) + '</button>'
+        + '<button type="button" class="btn" data-ok947="2" aria-pressed="' + (ok === 2) + '" style="' + (ok === 2 ? 'background:var(--amber);border-color:#b37200;color:#fff' : 'border-color:rgba(217,142,4,.65)') + '">' + esc(FT('Eerst samen bespreken')) + '</button>'
+        + '<button type="button" class="btn" data-ok947="5" aria-pressed="' + (ok === 5) + '">' + esc(FT('Anders, namelijk …')) + '</button></div>';
+      if(andersOpen[947] || ok === 5) h += '<div class="q-anders"><input type="text" maxlength="300" data-qin="947" value="' + esc(a947 && ok === 5 ? a947.txt.replace(/^Anders: /, "") : "") + '" aria-label="' + esc(FT('Anders, namelijk …')) + '"><button type="button" class="btn primary" data-qok="947">OK</button></div>';
       h += '</div>';
       return h;
     }
     if(k === "slot"){
       var lines = shareLines();
       return '<div class="fcard plain">'
-        + '<div class="send-preview" aria-label="Informatie die wordt verzonden">'
-        + '<p class="send-preview-hdr">Dit is de informatie die wordt verzonden:</p>'
+        + '<div class="send-preview" aria-label="' + esc(FT('Dit is de informatie die wordt verzonden:')) + '">'
+        + '<p class="send-preview-hdr">' + esc(FT('Dit is de informatie die wordt verzonden:')) + '</p>'
         + shortSend()
-        + '<details class="send-more"><summary>Meer</summary><div class="share-txt">' + esc(lines.join("\n")) + '</div></details>'
-        + '<p class="send-note">' + esc(Q[952].q) + '</p>'
+        + '<details class="send-more"><summary>' + esc(FT('Meer')) + '</summary><div class="share-txt">' + esc(lines.join("\n")) + '</div></details>'
+        + '<p class="send-note">' + esc(FT(Q[952].q)) + '</p>'
         + '</div>'
         + qBlock(952, true)
-        + '<div class="footacts" style="margin-top:8px"><button type="button" class="btn primary" id="fin-finish">Afronden en delen ▶</button></div></div>';
+        + '<div class="footacts" style="margin-top:8px"><button type="button" class="btn primary" id="fin-finish">' + esc(FT('Afronden en delen ▶')) + '</button></div></div>';
     }
     if(k === "dank"){
       return '<div class="fcard plain dank-box">'
-        + '<p class="dank-msg">Dank jullie wel voor jullie bezoek aan het Festival!</p>'
-        + '<p class="send-status' + (sentInfo && sentInfo.server ? ' ok' : '') + '" role="status">' + (sentInfo && sentInfo.server ? 'Verstuurd: jullie antwoorden zijn anoniem bij John en Viviana.' : 'Wacht op internet, gaat vanzelf. Jullie antwoorden staan veilig op deze telefoon.') + '</p>'
-        + '<div class="footacts" style="width:100%;justify-content:center"><button type="button" class="btn primary" id="b-replay"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor"/></svg>Show opnieuw beleven</button>'
-        + '<a class="btn soft" href="../index.html">◀ Terug naar happyelectra.africa</a></div></div>';
+        + '<p class="dank-msg">' + esc(FT('Dank jullie wel voor jullie bezoek aan het Festival!')) + '</p>'
+        + '<p class="send-status' + (sentInfo && sentInfo.server ? ' ok' : '') + '" role="status">' + esc(sentInfo && sentInfo.server ? FT('Verstuurd: jullie antwoorden zijn anoniem bij John en Viviana.') : FT('Wacht op internet, gaat vanzelf. Jullie antwoorden staan veilig op deze telefoon.')) + '</p>'
+        + '<div class="footacts" style="width:100%;justify-content:center">'
+        + '<button type="button" class="fix-hint-btn" id="fin-fixword">' + esc(FT('✎ Woord verbeteren')) + '</button>'
+        + '<button type="button" class="btn primary" id="b-replay"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor"/></svg>' + esc(FT('Show opnieuw beleven')) + '</button>'
+        + '<a class="btn soft" href="../index.html">' + esc(FT('◀ Terug naar happyelectra.africa')) + '</a></div></div>';
     }
     return "";
   }
@@ -3536,8 +3606,8 @@ html,body{height:100%}
     var box = $("fin-card");
     var isDank = FIN[finStep] === "dank";
     var qTot = FIN.length - 1;
-    var stepLbl = isDank ? "Klaar" : ("Vraag " + (finStep + 1) + " van " + qTot);
-    $("fin-cnt").textContent = isDank ? "Klaar" : ((finStep + 1) + " van " + qTot);
+    var stepLbl = isDank ? FT("Klaar") : FT("Vraag " + (finStep + 1) + " van " + qTot);
+    $("fin-cnt").textContent = isDank ? FT("Klaar") : FT((finStep + 1) + " van " + qTot);
     var scnt = $("fin-step-cnt"); if(scnt) scnt.textContent = stepLbl;
     $("fin-prev").disabled = false;
     $("fin-next").hidden = finStep === FIN.length - 1;
@@ -3545,6 +3615,7 @@ html,body{height:100%}
     var h = buildFinCard(FIN[finStep]);
     box.innerHTML = h; box.hidden = !h;
     bindFin(box);
+    var ffw = $("fin-fixword"); if(ffw) ffw.onclick = function(){ openWordFix(); };
     renderReviewList();
     renderReviewScene(SCENES[curIdx]);
   }
@@ -3635,7 +3706,7 @@ html,body{height:100%}
   /* v5.2 (John 08-12 19:01, keuze a): sterren en code gaan direct na bezoek 1 mee (rij 941), niet pas bij Delen */
   function sendV1Stars(){
     var now = new Date().toISOString(), c = code(), q = [];
-    var rec = { id:"FV5-" + c + "-" + String(Date.now()).slice(-6) + "-B1", versie:"wash-v2", blok:"festival", rol:"festival", onderdeel:"festival-v5.8-bezoek1" + (isTestPath() ? "-test" : ""), code:c, stad:stadId(), munt:curObj().sym, taal:"Nederlands", start:startedAt, einde:now, status:"nieuw",
+    var rec = { id:"FV5-" + c + "-" + String(Date.now()).slice(-6) + "-B1", versie:"wash-v2", blok:"festival", rol:"festival", onderdeel:"festival-v5.8-bezoek1" + (isTestPath() ? "-test" : ""), code:c, stad:stadId(), munt:curObj().sym, taal:FI18N.meta().label, start:startedAt, einde:now, status:"nieuw",
       antwoorden:[{ rij:941, antwoord:ANS[941].txt, nr:ANS[941].nr, tijd:now }] };
     try{ q = JSON.parse(localStorage.getItem("wash_q") || "[]") || []; }catch(e){}
     q.push({ rec:rec, synced:false });
@@ -3651,11 +3722,11 @@ html,body{height:100%}
     window.__v1sent = rec;
   }
   function pageUrl(){ try{ if(onSite()) return location.origin + location.pathname; }catch(e){} return "https://happyelectra.africa/"; }
-  function selfLinkUrl(){ return "https://wa.me/?text=" + encodeURIComponent("Wat als we…? Het festival van Hi Happy Electra. Later samen mixen: " + pageUrl()); }
+  function selfLinkUrl(){ return "https://wa.me/?text=" + encodeURIComponent(FT("Wat als we…?") + " Hi Happy Electra: " + pageUrl()); }
   function renderV1Card(){
     var box = $("v1-card"); box.hidden = false;
-    var h = starRow(941, true) + '<p class="data-note">Je sterren gaan zonder jouw naam naar John en Viviana, ook als het internet even weg is: ze wachten veilig op deze telefoon.</p>';
-    if(ANS[941]) h += '<div class="footacts"><button type="button" class="btn primary" id="v1-go">Verder: Jij bent de DJ! ▶</button></div>';
+    var h = starRow(941, true) + '<p class="data-note">' + esc(FT('Je sterren gaan zonder jouw naam naar John en Viviana, ook als het internet even weg is: ze wachten veilig op deze telefoon.')) + '</p>';
+    if(ANS[941]) h += '<div class="footacts"><button type="button" class="btn primary" id="v1-go">' + esc(FT('Verder: Jij bent de DJ! ▶')) + '</button></div>';
     box.innerHTML = h;
     box.querySelectorAll("[data-star]").forEach(function(b){ b.onclick = function(){
       initAudio(); var s = +b.getAttribute("data-sv"), first = !ANS[941];
@@ -3689,14 +3760,14 @@ html,body{height:100%}
     function add(rij, antwoord, nr){ A.push({ rij:rij, antwoord:antwoord, nr:nr || 0, tijd:now }); }
     [941, 942, 943, 944, 945, 946, 947, 951, 952].forEach(function(r){ if(ANS[r]) add(r, ANS[r].txt, ANS[r].nr); });
     add(949, shareLines().join(" | "), 0);
-    add(950, "Smaak: " + (FLAVOR === "nerd" ? "Nerd" : "Ontspannen meegaan") + "; muziek: " + curStyle().lbl + "; munt: " + curObj().sym, 0);
-    return { id:"FV6-" + c + "-" + String(Date.now()).slice(-6), versie:"wash-v2", blok:"festival", rol:"festival", onderdeel:"festival-v6.1" + (isTestPath() ? "-test" : ""), code:c, stad:stadId(), munt:curObj().sym, taal:"Nederlands", start:startedAt, einde:now, status:"nieuw", antwoorden:A };
+    add(950, "Smaak: " + (FLAVOR === "nerd" ? "Nerd" : "Ontspannen meegaan") + "; muziek: " + curStyle().lbl + "; munt: " + curObj().sym + "; taal: " + FI18N.getLang(), 0);
+    return { id:"FV6-" + c + "-" + String(Date.now()).slice(-6), versie:"wash-v2", blok:"festival", rol:"festival", onderdeel:"festival-v6.1" + (isTestPath() ? "-test" : ""), code:c, stad:stadId(), munt:curObj().sym, taal:FI18N.meta().label, start:startedAt, einde:now, status:"nieuw", antwoorden:A };
   }
   /* v6.7: wachtende antwoorden opnieuw sturen zodra er internet is */
   function retryQ(){
     if(!onSite() || !navigator.onLine) return;
     var q = []; try{ q = JSON.parse(localStorage.getItem("wash_q") || "[]") || []; }catch(e){}
-    var wait = q.filter(function(x){ return x.rec && x.rec.blok === "festival" && !x.hetzner; }).slice(0, 10);
+    var wait = q.filter(function(x){ return x.rec && (x.rec.blok === "festival" || x.rec.blok === "taalcorrectie") && !x.hetzner; }).slice(0, 10);
     if(!wait.length) return;
     try{
       fetch("/wash/ontvang.php", { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ sleutel:"", bron:"festival-v6.7-opnieuw", items:wait.map(function(x){ return x.rec; }) }) })
@@ -3772,12 +3843,16 @@ html,body{height:100%}
      Met geluid uit of zonder Nederlandse stem: per zin 1,2 seconde plus een halve seconde per woord.
      ========================================================================= */
   /* v5.3: DJ Electra spreekt als vrouw, DJ Giro als man. Heeft de telefoon maar één Nederlandse stem, dan klinkt Giro lager. */
-  var voiceM = null, MALE_RE = /\bmale|\bman\b|heer|frank|xander|maarten|arjan|guus|daan|ruben|willem|bram|lucas|-bmh|-dma|nl-nl-x-(bmh|dma)/i, FEMALE_RE = /female|vrouw|colette|fenna|ellen|claire|lotte|-lfc|-tfb|-yfr/i;
-  function findNlVoice(){
-    try{ if(!window.speechSynthesis) return null; var vs = (window.speechSynthesis.getVoices() || []).filter(function(v){ return String(v.lang || "").toLowerCase().replace("_", "-").indexOf("nl") === 0; });
-      if(!vs.length) return null;
+  var voiceM = null, MALE_RE = /\bmale|\bman\b|heer|frank|xander|maarten|arjan|guus|daan|ruben|willem|bram|lucas|thomas|david|daniel|paul|jorge|pablo|henri|-bmh|-dma|nl-nl-x-(bmh|dma)/i, FEMALE_RE = /female|vrouw|colette|fenna|ellen|claire|lotte|samantha|victoria|amelie|audrey|monica|paulina|helena|-lfc|-tfb|-yfr/i;
+  function findVoiceForLang(lgCode){
+    try{
+      if(!window.speechSynthesis) return null;
+      var pref = String(lgCode || FI18N.meta().tts || "nl-NL").toLowerCase().split(/[-_]/)[0];
+      var vs = (window.speechSynthesis.getVoices() || []).filter(function(v){
+        return String(v.lang || "").toLowerCase().replace("_", "-").split("-")[0] === pref;
+      });
+      if(!vs.length){ voiceM = null; return null; }
       var f = null, m = null;
-      /* v5.5: liefst een natuurlijke (netwerk-)mannenstem voor Giro */
       var ms = vs.filter(function(v){ var n = (v.name || "") + " " + (v.voiceURI || ""); return MALE_RE.test(n) && !FEMALE_RE.test(n); });
       m = ms.filter(function(v){ return /network|natural|online|neural|premium|enhanced/i.test((v.name || "") + " " + (v.voiceURI || "")); })[0] || ms[0] || null;
       vs.forEach(function(v){ var n = (v.name || "") + " " + (v.voiceURI || ""); if(!f && FEMALE_RE.test(n)) f = v; });
@@ -3785,20 +3860,25 @@ html,body{height:100%}
     }catch(e){}
     return null;
   }
+  function findNlVoice(){ return findVoiceForLang(FI18N.meta().tts); }
   if(window.speechSynthesis){ nlVoice = findNlVoice(); try{ window.speechSynthesis.addEventListener("voiceschanged", function(){ nlVoice = findNlVoice(); }); }catch(e){} }
   var seq = null, spTok = 0, sTimers = [];
   function ST(ms, fn){ var id = setTimeout(fn, ms); sTimers.push(id); return id; }
   function clearSTimers(){ sTimers.forEach(clearTimeout); sTimers = []; }
-  /* v5.7: alleen korte ondertitels weglaten als de stem echt begonnen is (voiceConfirmed); bij zwijgen zonder stemmenlijst meteen terugvallen op volledig lezen */
   var NO_VOICE_LIST = false, voiceConfirmed = false, voiceFailed = false;
-  function canVoice(){ if(allMuted || voiceFailed || !window.speechSynthesis) return false; nlVoice = nlVoice || findNlVoice(); if(nlVoice) return true;
+  function canVoice(){
+    if(allMuted || voiceFailed || !window.speechSynthesis) return false;
+    var lg = FI18N.getLang();
+    if(lg === "tw" || lg === "su") return false;
+    nlVoice = findNlVoice();
+    if(nlVoice) return true;
     var all = []; try{ all = window.speechSynthesis.getVoices() || []; }catch(e){}
-    NO_VOICE_LIST = all.length === 0; return NO_VOICE_LIST; }
-  /* iPhone en sommige Androids spreken alleen als de eerste uitspraak direct na een tik start */
+    NO_VOICE_LIST = all.length === 0; return NO_VOICE_LIST;
+  }
   var speechUnlocked = false, noVoiceTold = false;
   function unlockSpeech(){
     if(speechUnlocked || !window.speechSynthesis) return; speechUnlocked = true;
-    try{ var u = new SpeechSynthesisUtterance(" "); u.volume = 0; u.lang = "nl-NL"; window.speechSynthesis.cancel(); window.speechSynthesis.speak(u); window.speechSynthesis.getVoices(); }catch(e){}
+    try{ var u = new SpeechSynthesisUtterance(" "); u.volume = 0; u.lang = FI18N.meta().tts || "nl-NL"; window.speechSynthesis.cancel(); window.speechSynthesis.speak(u); window.speechSynthesis.getVoices(); }catch(e){}
   }
   document.addEventListener("click", unlockSpeech, true);
   document.addEventListener("touchend", unlockSpeech, true);
@@ -3810,7 +3890,7 @@ html,body{height:100%}
   function tellNoVoice(){
     if(noVoiceTold || allMuted) return;
     noVoiceTold = true;
-    setTip("Dit apparaat heeft geen Nederlandse stem. Je leest gewoon mee.", "info", false, 7000);
+    setTip(FT("Dit apparaat heeft geen stem voor deze taal. Je leest gewoon mee."), "info", false, 7000);
   }
   function findEnVoice(preferMale){
     try{
@@ -3831,13 +3911,13 @@ html,body{height:100%}
     if(!canVoice()){ ST(sentMs(txt), fin); return; }
     try{
       var isEn = lang && String(lang).toLowerCase().indexOf("en") === 0;
-      var u = new SpeechSynthesisUtterance(isEn ? txt : cleanForTTS(txt));
+      var u = new SpeechSynthesisUtterance(isEn ? txt : (FI18N.getLang() === "nl" ? cleanForTTS(txt) : txt));
       var isGiro = spk === "giro";
       var vv = isEn ? findEnVoice(isGiro) : ((isGiro && voiceM) ? voiceM : nlVoice);
       if(vv) u.voice = vv;
-      u.lang = isEn ? ((vv && vv.lang) || "en-US") : ((vv && vv.lang) || "nl-NL");
+      u.lang = isEn ? ((vv && vv.lang) || "en-US") : ((vv && vv.lang) || FI18N.meta().tts || "nl-NL");
       u.rate = 0.93;
-      u.pitch = isGiro ? ((isEn ? 0.9 : (voiceM ? 1 : 0.86))) : 1.08; if(isGiro) u.rate = 0.97; /* v5.5: geen robotstem meer voor Giro */
+      u.pitch = isGiro ? ((isEn ? 0.9 : (voiceM ? 1 : 0.86))) : 1.08; if(isGiro) u.rate = 0.97;
       u.onstart = function(){ if(my !== spTok) return; voiceConfirmed = true; };
       u.onend = fin;
       u.onerror = function(){ if(fired || my !== spTok) return; if(!voiceConfirmed){ voiceFailed = true; tellNoVoice(); } ST(Math.max(800, sentMs(txt) - 1500), fin); };
@@ -3930,15 +4010,15 @@ html,body{height:100%}
     var w = $("mix-next-wrap"), b = $("btn-mix-next"); if(!w || !b) return;
     if(sc && sc.interactive === "setup"){
       w.hidden = false;
-      if(setupIdx < 0) b.textContent = "Begin met schuif 1 van 12 ▶";
-      else if(setupIdx === 0) b.textContent = "Klopt voor onze binnenplaats: volgende schuif (1 van 12) ▶";
-      else if(setupIdx < VARS.length - 1) b.textContent = "Klopt voor onze binnenplaats: volgende schuif ▶";
-      else b.textContent = "Klaar: bewaar onze binnenplaats en ga naar Chill ▶";
+      if(setupIdx < 0) b.textContent = FT("Begin met schuif 1 van 12 ▶");
+      else if(setupIdx === 0) b.textContent = FT("Klopt voor onze binnenplaats: volgende schuif ▶");
+      else if(setupIdx < VARS.length - 1) b.textContent = FT("Klopt voor onze binnenplaats: volgende schuif ▶");
+      else b.textContent = FT("Klaar: bewaar onze binnenplaats en ga naar Chill ▶");
       return;
     }
     if(sc && sc.nextLbl){
       w.hidden = false;
-      b.textContent = sc.nextLbl;
+      b.textContent = FT(sc.nextLbl);
       return;
     }
     w.hidden = true;
@@ -4151,7 +4231,7 @@ html,body{height:100%}
   }
   function syncBeatBtn(){ var b = $("f-beat"); b.setAttribute("aria-pressed", String(isBeatAudioOn())); b.classList.toggle("beat-giro", curStyle().id === "giro"); $("f-beat-lbl").textContent = curStyle().lbl; }
   function syncCurBtns(){ var s = curObj().sym; ["s-cur", "c-cur", "f-cur"].forEach(function(id){ var e = $(id); if(e) e.textContent = s; }); }
-  function syncPerBtn(){ var t = PER === "w" ? "Week" : (PER === "j" ? "Jaar" : "Dag"); $("f-per").textContent = t; $("c-per").textContent = t; $("c-per").setAttribute("aria-label", "Bedragen per " + t.toLowerCase() + ". Tik voor dag, week of jaar"); }
+  function syncPerBtn(){ var t = PER === "w" ? FT("Week") : (PER === "j" ? FT("Jaar") : FT("Dag")); $("f-per").textContent = t; $("c-per").textContent = t; $("c-per").setAttribute("aria-label", t); }
   function syncNerdBtn(){ var b = $("c-nerd"); if(b){ b.setAttribute("aria-pressed", String(FLAVOR === "nerd")); } }
   /* v5.1: de smaakknop staat in het mengpaneel; 'Eigen getal' alleen in Nerd (de klantprijs heeft altijd 'Anders') */
   function syncFlavor(){
@@ -4454,6 +4534,194 @@ html,body{height:100%}
   window.addEventListener("resize", function(){ setTimeout(fitStage, 80); });
   /* v6.5: opnieuw passen als er iets bijkomt (bijvoorbeeld de knop 'Ga verder') */
   try{ var fsT = 0, fsRO = new ResizeObserver(function(){ clearTimeout(fsT); fsT = setTimeout(fitStage, 60); }); ["mix-next-wrap", "rack-wrap", "subbox", "out-strip", "stage-box", "story-ctrl"].forEach(function(id){ var el = document.getElementById(id); if(el) fsRO.observe(el); }); }catch(e){}
+  /* =========================================================================
+     0.174: 7-TALEN UI-SYNC + WOORDCORRECTIE-VENSTER (Susu, Swahili, Twi e.a.)
+     Bezoekers kunnen elk fout vertaald woord direct corrigeren; de correctie
+     gaat via /wash/ontvang.php naar John én wordt direct op het scherm toegepast.
+     ========================================================================= */
+  function syncLangPops(){
+    var cur = FI18N.getLang();
+    var m = FI18N.meta();
+    var sl = $("s-lang"), cl = $("c-lang");
+    if(sl) sl.textContent = m.short;
+    if(cl) cl.textContent = m.short;
+    ["s-lang-pop", "c-lang-pop"].forEach(function(id){
+      var box = $(id); if(!box) return;
+      box.innerHTML = FI18N.LANGS.map(function(x){
+        return '<button type="button" class="btn" data-setlang="' + x.id + '" aria-pressed="' + (x.id === cur) + '">' + esc(x.label) + '</button>';
+      }).join("");
+      box.querySelectorAll("[data-setlang]").forEach(function(b){
+        b.onclick = function(){
+          setFestLang(b.getAttribute("data-setlang"));
+          box.hidden = true;
+        };
+      });
+    });
+  }
+  function applyLangUI(){
+    var lg = FI18N.getLang();
+    document.documentElement.lang = lg;
+    document.title = FT("Wat als we…?") + " — Hi Happy Electra";
+    var set = function(id, txt){ var e = $(id); if(e) e.textContent = txt; };
+    set("s-back", FT("◀ Terug"));
+    var st = $("s-title"); if(st){ var svg = st.querySelector("svg"); st.innerHTML = (svg ? svg.outerHTML : "") + esc(FT("Wat als we…?")); }
+    set("m-title-txt", FT("Wat als we…?"));
+    var bp = $("btn-play"); if(bp){ var s2 = bp.querySelector("svg"); bp.innerHTML = (s2 ? s2.outerHTML : "") + esc(FT("Mixen!")); }
+    var bk = $("btn-keep"); if(bk){ var s3 = bk.querySelector("svg"); bk.innerHTML = (s3 ? s3.outerHTML : "") + esc(FT("Verder")); }
+    var ba = $("btn-again"); if(ba){ var s4 = ba.querySelector("svg"); ba.innerHTML = (s4 ? s4.outerHTML : "") + esc(FT("Show opnieuw beleven")); }
+    set("btn-fresh", FT("Begin opnieuw"));
+    set("start-benefit", FT("Minder zwaar werk en extra geld op jullie erf."));
+    set("start-first", FT("Eerst leunen we achterover en kijken we. Daarna mixen we zelf."));
+    set("s-fixword", FT("✎ Woord verbeteren"));
+    set("sub-fix-hint", FT("Zie je een fout vertaald woord? Tik hier om het voor John te verbeteren!"));
+    set("c-exit", FT("◀ Terug naar Startscherm"));
+    set("c-nerd", FT("Nerd"));
+    set("fl-easy", FT("Ontspannen"));
+    set("fl-nerd", FT("Nerd"));
+    set("f-edit", FT("Eigen getal"));
+    set("custom-lbl", FT("Eigen getal"));
+    set("foot-ver", FT("versie") + " 0.174");
+    var cper = $("c-per"); if(cper) cper.textContent = PER === "j" ? FT("Jaar") : (PER === "d" ? FT("Dag") : FT("Week"));
+    var fper = $("f-per"); if(fper) fper.textContent = PER === "j" ? FT("Per jaar") : (PER === "d" ? FT("Per dag") : FT("Per week"));
+    var wp = $("week-pill"); if(wp) wp.textContent = WV === 1 ? FT("Regenweek") : (WV === 2 ? FT("Topweek") : FT("Gewone week"));
+    var nb = $("btn-mix-next"), sc = SCENES[curIdx];
+    if(nb && sc && sc.nextLbl) nb.textContent = FT(sc.nextLbl);
+    document.querySelectorAll("#c-back .nav-qlbl").forEach(function(e){ e.textContent = FT("Vorige vraag"); });
+    document.querySelectorAll("#c-verder .nav-qlbl").forEach(function(e){ e.textContent = FT("Volgende vraag"); });
+    var hint = $("sub-fix-hint");
+    if(hint) hint.hidden = (lg === "en");
+    runTypewriter();
+    syncLangPops();
+    if(sc && !$("v-main").hidden){
+      renderOutputs(sc, false);
+      renderRack(sc, -1, -1);
+      if(sc.finale) renderFin();
+      else if(sc.endCard) renderV1Card();
+      if(window.__curSubNl) showLine(sc.finale ? TGT_FIN : TGT_SUB, FT(window.__curSubNl), "", sc.speaker, null);
+    }
+  }
+  function setFestLang(l){
+    FI18N.setLang(l);
+    voiceConfirmed = false; voiceFailed = false; noVoiceTold = false;
+    nlVoice = findNlVoice();
+    applyLangUI();
+    if(!$("wf-modal").hidden) renderWordFix();
+  }
+  if($("s-lang")) $("s-lang").onclick = function(){ var p = $("s-lang-pop"); if(p) p.hidden = !p.hidden; };
+  if($("c-lang")) $("c-lang").onclick = function(){ var p = $("c-lang-pop"); if(p) p.hidden = !p.hidden; };
+
+  /* Woordcorrectie-venster */
+  var wfOkMap = {};
+  function sendWordFixToJohn(enWord, oldWord, newWord, ctx){
+    var lg = FI18N.getLang();
+    var fixes = FI18N.loadFixes(lg);
+    if(oldWord && newWord){ fixes[oldWord] = newWord; FI18N.saveFixes(lg, fixes); }
+    var now = new Date().toISOString(), c = code();
+    var rec = {
+      id: "WF-" + c + "-" + lg + "-" + String(Date.now()).slice(-6),
+      versie: "wash-v2",
+      blok: "taalcorrectie",
+      rol: "bezoeker",
+      onderdeel: "festival-woordcorrectie",
+      code: c,
+      stad: stadId(),
+      taal: FI18N.meta().label + " (" + lg + ")",
+      start: now,
+      einde: now,
+      status: "nieuw",
+      antwoorden: [{ rij: 960, antwoord: "TAAL:" + lg + " | EN:" + (enWord || "-") + " | WAS:" + (oldWord || "-") + " | BETER:" + newWord + (ctx ? " | ZIN:" + ctx.slice(0, 140) : ""), nr: 0, tijd: now }]
+    };
+    try{
+      var q = JSON.parse(localStorage.getItem("wash_q") || "[]") || [];
+      q.push({ rec:rec, synced:false });
+      localStorage.setItem("wash_q", JSON.stringify(q));
+    }catch(e){}
+    window.__lastWordFix = rec;
+    applyLangUI();
+    var st = $("wf-status");
+    if(st){ st.hidden = false; st.textContent = FT("Bewaard op deze telefoon — gaat vanzelf naar John zodra er internet is. Jouw verbetering is nu al zichtbaar hier!"); }
+    if(navigator.onLine){
+      try{
+        fetch("/wash/ontvang.php", { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ sleutel:"", bron:"festival-woordcorrectie", items:[rec] }) })
+          .then(function(r){ return r.ok ? r.json() : null; })
+          .then(function(j){
+            if(j && j.ok){
+              try{ var q2 = JSON.parse(localStorage.getItem("wash_q") || "[]") || []; q2.forEach(function(x){ if(x.rec && x.rec.id === rec.id) x.hetzner = true; }); localStorage.setItem("wash_q", JSON.stringify(q2)); }catch(e){}
+              if(st){ st.hidden = false; st.textContent = FT("Dank je wel! Jouw verbetering is naar John gestuurd en nu al zichtbaar op dit scherm. Wij passen dit woord aan op de hele website."); }
+            }
+          }).catch(function(){});
+      }catch(e){}
+    }
+  }
+  function renderWordFix(){
+    var lg = FI18N.getLang(), m = FI18N.meta();
+    $("wf-title").textContent = FT("Help ons de taal kloppend te maken!") + " (" + m.label + ")";
+    $("wf-close").textContent = FT("Sluiten");
+    var expl = FT("Zie je dat een Engels woord fout is vertaald in jouw taal (zoals Susu, Swahili of Twi)? Tik op het woord en typ het betere woord. John krijgt jouw verbetering direct te zien en we passen dat woord daarna op de hele website aan!");
+    var explEn = FI18N.en("Zie je dat een Engels woord fout is vertaald in jouw taal (zoals Susu, Swahili of Twi)? Tik op het woord en typ het betere woord. John krijgt jouw verbetering direct te zien en we passen dat woord daarna op de hele website aan!");
+    $("wf-expl").innerHTML = esc(expl) + (lg !== "en" && lg !== "nl" ? '<p class="wf-expl-en">' + esc(explEn) + '</p>' : '');
+    $("wf-sec-words").textContent = FT("Belangrijke woorden toetsen");
+    $("wf-sec-free").textContent = FT("Of typ een ander fout woord");
+    $("wf-free-old").placeholder = FT("Engels of fout woord dat je zag");
+    $("wf-free-new").placeholder = FT("Jouw betere woord in jouw taal");
+    $("wf-free-send").textContent = FT("Verstuur naar John");
+    var cbox = $("wf-cur-box");
+    if(window.__curSubTr){
+      cbox.hidden = false;
+      cbox.innerHTML = '<b>' + esc(FT("Huidige zin op het scherm")) + ':</b><br><span class="wf-en">EN: ' + esc(window.__curSubEn || "") + '</span><span class="wf-tr">' + esc(window.__curSubTr) + '</span>';
+    } else cbox.hidden = true;
+    var fixes = FI18N.loadFixes(lg);
+    var list = $("wf-list");
+    list.innerHTML = FI18N.WORDS.map(function(w, idx){
+      var tr = w[lg] || w.en;
+      var shown = fixes[tr] || tr;
+      var isOk = !!wfOkMap[lg + ":" + w.id];
+      return '<div class="wf-row" data-wi="' + idx + '">'
+        + '<div class="wf-row-top"><div><span class="wf-en">EN: ' + esc(w.en) + '</span><span class="wf-tr">' + esc(shown) + '</span></div>'
+        + '<div class="wf-acts">'
+        + '<button type="button" class="btn wf-ok" data-wid="' + w.id + '" aria-pressed="' + isOk + '">' + esc(FT("✓ Goed")) + '</button>'
+        + '<button type="button" class="btn wf-fix" data-wi="' + idx + '">' + esc(FT("✎ Verbeter")) + '</button>'
+        + '</div></div>'
+        + '<div class="wf-edit" id="wfe-' + idx + '" hidden>'
+        + '<input type="text" id="wfi-' + idx + '" maxlength="120" value="' + esc(shown) + '" placeholder="' + esc(FT("Jouw betere woord in jouw taal")) + '">'
+        + '<button type="button" class="btn primary wf-save" data-wi="' + idx + '">' + esc(FT("Verstuur naar John")) + '</button>'
+        + '</div></div>';
+    }).join("");
+    list.querySelectorAll(".wf-ok").forEach(function(b){
+      b.onclick = function(){ var id = b.getAttribute("data-wid"); wfOkMap[lg + ":" + id] = !wfOkMap[lg + ":" + id]; renderWordFix(); };
+    });
+    list.querySelectorAll(".wf-fix").forEach(function(b){
+      b.onclick = function(){ var i = b.getAttribute("data-wi"), ed = $("wfe-" + i), inp = $("wfi-" + i); if(ed){ ed.hidden = !ed.hidden; if(!ed.hidden && inp) try{ inp.focus(); inp.select(); }catch(e){} } };
+    });
+    list.querySelectorAll(".wf-save").forEach(function(b){
+      b.onclick = function(){
+        var i = +b.getAttribute("data-wi"), w = FI18N.WORDS[i], inp = $("wfi-" + i), nv = inp ? inp.value.trim() : "";
+        if(!nv){ if(inp) inp.focus(); return; }
+        sendWordFixToJohn(w.en, w[lg] || w.en, nv, window.__curSubTr || "");
+        renderWordFix();
+      };
+    });
+  }
+  function openWordFix(){
+    if($("wf-status")) $("wf-status").hidden = true;
+    renderWordFix();
+    $("wf-modal").hidden = false;
+  }
+  function closeWordFix(){ $("wf-modal").hidden = true; }
+  if($("s-fixword")) $("s-fixword").onclick = openWordFix;
+  if($("c-fixword")) $("c-fixword").onclick = openWordFix;
+  if($("sub-fix-hint")) $("sub-fix-hint").onclick = openWordFix;
+  if($("wf-close")) $("wf-close").onclick = closeWordFix;
+  if($("wf-modal")) $("wf-modal").onclick = function(e){ if(e.target === $("wf-modal")) closeWordFix(); };
+  if($("wf-free-send")) $("wf-free-send").onclick = function(){
+    var oldW = $("wf-free-old").value.trim(), newW = $("wf-free-new").value.trim();
+    if(!newW){ $("wf-free-new").focus(); return; }
+    sendWordFixToJohn(oldW, oldW, newW, window.__curSubTr || "");
+    $("wf-free-old").value = ""; $("wf-free-new").value = "";
+    renderWordFix();
+  };
+  applyLangUI();
+
   window.__fest = {
     go:function(i){ playScene(i); }, ids:function(){ return SCENES.map(function(s){ return s.id; }); }, count:function(){ return SCENES.length; },
     visit:function(i){ return SCENES[i].v; }, idx:function(id){ return sceneIx(id); }, V2:V2_START, FINIDX:FIN_IDX,
@@ -4469,7 +4737,8 @@ html,body{height:100%}
     muted:function(){ return allMuted; }, setMuted:function(m){ allMuted = !!m; syncMuteIcon(); }, cleanTTS:cleanForTTS,
     sceneSay:function(i){ return (SCENES[i].say || []).map(sayText); }, finSay:function(k){ return finSay(k).map(sayText); },
     setSpeed:function(x){ TEST_SPEED = x; }, paused:function(){ return paused; }, music:function(){ return isBeatAudioOn(); }, v1sent:function(){ return window.__v1sent || null; },
-    sayNow:function(){ return window.__sayNow || ""; }, seqIdx:function(){ return seq ? seq.i : -1; }
+    sayNow:function(){ return window.__sayNow || ""; }, seqIdx:function(){ return seq ? seq.i : -1; },
+    getLang:function(){ return FI18N.getLang(); }, setLang:setFestLang, openWordFix:openWordFix, sendWordFix:sendWordFixToJohn
   };
 })();
 </script>
