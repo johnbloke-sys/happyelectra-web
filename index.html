@@ -236,8 +236,8 @@ details summary{min-height:44px;display:list-item;padding-top:10px;padding-botto
 .s7star.on{color:#f2a900;background:#fff3cc}
 .s7ok{margin:12px 0 0;font-weight:600}
 </style>
-<script src="rekenhart.js?v=0.193"></script>
-<script src="wassom.js?v=0.193"></script><script src="veranderd.js?v=0.193"></script><script src="mijlpalen.js?v=0.193"></script>
+<script src="rekenhart.js?v=0.194"></script>
+<script src="wassom.js?v=0.194"></script><script src="veranderd.js?v=0.194"></script><script src="mijlpalen.js?v=0.194"></script>
 <script>/* 0.176 (besluit John 12-12): één bron. RKB(blok, sleutel, reserve) = basis uit het Rekenhart; RKnl/RKen = getal met komma of punt */
 window.RKB=function(b,k,d){ try{ var x=window.HE_REKENHART[b][k]; return (x&&typeof x.basis==="number"&&isFinite(x.basis))?x.basis:d; }catch(e){ return d; } };
 window.RKK=function(){ try{ var k=window.HE_REKENHART.algemeen.koers.basis; if(k>0) return k; }catch(e){} try{ var k2=window.HE_REKENHART.koers; if(k2>0) return k2; }catch(e){} return 13; };
@@ -1063,8 +1063,8 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
  function datum(d,l){ var p=d.split('-'), m=(MND[l]||MND.en)[(+p[1])-1]; var t=p[2]?((+p[2])+' '+m+' '+p[0]):(m+' '+p[0]); return t.charAt(0).toUpperCase()+t.slice(1); }
  var UPD={nl:'Bijgewerkt',en:'Updated',fr:'Mis à jour',es:'Actualizado',sw:'Imesasishwa',tw:'Wɔasiesie',su:'Masaraxi'};
  var VER={nl:'Versie',en:'Version',fr:'Version',es:'Versión',sw:'Toleo',tw:'Version',su:'Version'};
- var DT={nl:'19:10 12 dec. 2026',en:'19:10 12 Dec. 2026',fr:'19:10 12 déc. 2026',es:'19:10 12 dic. 2026',sw:'19:10 12 Des. 2026',tw:'19:10 12 Ɔpɛn. 2026',su:'19:10 12 Des. 2026'};
- var VNUM='0.193';
+ var DT={nl:'19:32 12 dec. 2026',en:'19:32 12 Dec. 2026',fr:'19:32 12 déc. 2026',es:'19:32 12 dic. 2026',sw:'19:32 12 Des. 2026',tw:'19:32 12 Ɔpɛn. 2026',su:'19:32 12 Des. 2026'};
+ var VNUM='0.194';
  /* 0.189 (besluit John 12-12): alleen mijlpalen die bezoekers merken; bron tabblad '04.19 Mijlpalen site (bezoekers)', bestand mijlpalen.js */
  var LOG=window.HE_MIJLPALEN||[];
  function lg(){ return (window.curUILang&&window.curUILang())||((document.querySelector('.seg.lang button[aria-pressed="true"]')||{}).id||'').replace('lang-','')||'en'; }
@@ -1473,7 +1473,7 @@ const PRESET = {
   hh_mix:{hkGroot:0,hkKlein:4,hkZakje:0,gasMaat:3,gasKeer:1,gasBedrag:62,hkRest:20,gasRest:50}};
 const seenN=new Set(); const BASE0 = Object.assign({}, BASE); /* vaste testwaarden voor de Rekencontrole: gedeelde instellingen uit de database mogen die niet veranderen */
 let S = Object.assign({}, BASE);
-let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ /* 0.95 */ /* 0.96 */ /* 0.97 */ /* 0.134 */ /* 0.135 */ modelStamp="12-12-2026 19:10 (version 0.193)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
+let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ /* 0.95 */ /* 0.96 */ /* 0.97 */ /* 0.134 */ /* 0.135 */ modelStamp="12-12-2026 19:32 (version 0.194)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
 window.__cur=function(){return curPref};
 
 /* ---------- Rollen ---------- */
@@ -1622,7 +1622,7 @@ const TRL={}, TRLOAD={}, TRDONE=new Set();
 const trKey=s=>String(s).replace(/<[^>]*>/g,"").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim().replace(/(GH₵|GNF|KSh|€)/g,"¤").replace(/\d{1,3}(?:[   ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)*/g,"#"); /* 0.178: ook bedragen met een spatie als duizendteken (Frans: 1 142) zijn één getal */
 const trFill=(tpl,src)=>{ const s=String(src).replace(/<[^>]*>/g,""), cur=s.match(/GH₵|GNF|KSh|€/g)||[], nums=s.match(/\d{1,3}(?:[   ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)*/g)||[]; let ci=0,ni=0; return tpl.replace(/¤|#/g,m=>m==="¤"?(cur[ci++]||""):(nums[ni++]||"")); };
 const TRX=(src,l)=>{ if(!l||!TRL[l]||typeof src!=="string"||!src) return null; if(/<(li|ul|ol|table|tr|td|div|h3)\b/i.test(src)) return null; const e=TRL[l][trKey(src)]; return e?trFill(e,src):null; };
-function ensureTR(){ ["tw","sw","su","es","fr"].forEach(l=>{ if((uiLang===l||lang===l)&&!TRL[l]&&!TRLOAD[l]){ TRLOAD[l]=1; const s=document.createElement("script"); s.src="tr_"+l+".js?v=0.193"; s.onload=()=>{ try{ TRL[l]=(window.__TRL||{})[l]||{}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=true; ln.textContent=""; } applyAll(); }catch(e){} }; s.onerror=()=>{ TRL[l]={}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=false; ln.textContent=({fr:"La traduction n’a pas pu se charger sans internet. Connectez-vous une fois pour la garder sur votre téléphone.",es:"La traducción no se pudo cargar sin internet. Conéctate una vez para guardarla en tu teléfono.",sw:"Tafsiri haikuweza kupakia bila intaneti. Unganisha mara moja ili ihifadhiwe kwenye simu yako.",tw:"Nkyerɛaseɛ no antumi amma a intanɛt nni hɔ. Fa wo ho bɔ intanɛt mpɛn baako na ɛbɛtena wo telefon so.",su:"Xui maliga mu nɔxi faade internɛti mu na. Internɛti sɔtɔ sanya keren alako a xa lu i xa telefɔni ma."})[l]||"Translation file could not load offline. Reconnect once to keep it on your phone."; } }; document.head.appendChild(s); } }); }
+function ensureTR(){ ["tw","sw","su","es","fr"].forEach(l=>{ if((uiLang===l||lang===l)&&!TRL[l]&&!TRLOAD[l]){ TRLOAD[l]=1; const s=document.createElement("script"); s.src="tr_"+l+".js?v=0.194"; s.onload=()=>{ try{ TRL[l]=(window.__TRL||{})[l]||{}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=true; ln.textContent=""; } applyAll(); }catch(e){} }; s.onerror=()=>{ TRL[l]={}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=false; ln.textContent=({fr:"La traduction n’a pas pu se charger sans internet. Connectez-vous une fois pour la garder sur votre téléphone.",es:"La traducción no se pudo cargar sin internet. Conéctate una vez para guardarla en tu teléfono.",sw:"Tafsiri haikuweza kupakia bila intaneti. Unganisha mara moja ili ihifadhiwe kwenye simu yako.",tw:"Nkyerɛaseɛ no antumi amma a intanɛt nni hɔ. Fa wo ho bɔ intanɛt mpɛn baako na ɛbɛtena wo telefon so.",su:"Xui maliga mu nɔxi faade internɛti mu na. Internɛti sɔtɔ sanya keren alako a xa lu i xa telefɔni ma."})[l]||"Translation file could not load offline. Reconnect once to keep it on your phone."; } }; document.head.appendChild(s); } }); }
 function trDOM(){ TRDONE.forEach(n=>{ if(n.__o!==undefined&&n.isConnected&&n.nodeValue===n.__t) n.nodeValue=n.__o; }); TRDONE.clear(); const l=uiLang; if(!TRL[l]||l==="en"||l==="nl") return; const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const v=n.nodeValue; if(!v||v.trim().length<3) return NodeFilter.FILTER_REJECT; const p=n.parentNode; if(!p||/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(p.tagName)) return NodeFilter.FILTER_REJECT; if(p.closest&&p.closest('.notr')) return NodeFilter.FILTER_REJECT; return NodeFilter.FILTER_ACCEPT; }}); const list=[]; let n; while((n=w.nextNode())) list.push(n); list.forEach(n=>{ const v=n.nodeValue, lead=v.match(/^\s*/)[0], trail=v.match(/\s*$/)[0], core=v.trim(); let r=TRX(core,l); /* 19-11-2026: was const: de zin-voor-zin vertaling gaf een fout en brak alle vertalingen af */ if(!r&&core.length>18){ /* 30-10-2026: gemengde tekstknoop (deels vertaald, deels Engels): per zin vertalen */ const ps=core.split(/(?<=[.!?])(?=[A-ZÁÉÍÓÚÑÀÂÊÔÇ¡¿])|(?<=[.!?])\s+/); if(ps.length>1){ let ch=false; const o=ps.map(p=>{ const q=TRX(p.trim(),l); if(q){ ch=true; return q; } return p; }); if(ch) r=o.join(" "); } } if(r&&r!==core){ n.__o=v; n.nodeValue=lead+r+trail; n.__t=n.nodeValue; TRDONE.add(n); } }); document.querySelectorAll("[aria-label],[title],[placeholder]").forEach(el=>{ ["aria-label","title","placeholder"].forEach(at=>{ const cur=el.getAttribute(at); if(!cur||cur.trim().length<3) return; const ok="__oa_"+at; if(el[ok]===undefined) el[ok]=cur; const r=TRX(el[ok].trim(),l); if(r&&r!==cur) el.setAttribute(at,r); }); }); }
 const t = k => { if(TX[uiLang]&&TX[uiLang][k]!==undefined) return TX[uiLang][k]; if(lang==="tw"){ const x=TRX(T.en[k],"tw"); if(x) return x; if(T.tw[k]!==undefined) return T.tw[k]; twMiss("t:"+k); return T.en[k]||k; } if(lang==='en'&&uiLang!=='en'){ const x=TRX(T.en[k],uiLang); if(x) return x; } return (T[lang] && T[lang][k]) || T.nl[k] || k; };
 const Xl=(a,b,c)=>lang==="nl"?a:(lang==="tw"?(TRX(b,"tw")||((c===undefined||c==="")?(twMiss(a),b):c)):(TRX(b,uiLang)||b)); /* 30-10-2026: vertaalbestanden eerst; lege Twi-tekst valt terug op Engels */
@@ -8450,7 +8450,7 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
   '#sitekaart .rbox{max-width:760px;margin:0 auto}#sitekaart h3{display:flex;align-items:center;gap:10px;margin:0 0 6px}'+
   '#sitekaart .skico{flex:none;width:30px;height:30px;background:var(--sun)}#sitekaart .skintro{margin:0 0 12px}'+
   '#sitekaart ul{list-style:none;margin:0;padding:0}#sitekaart ul ul{padding-left:20px;margin:4px 0 8px}'+
-  '#sitekaart li{margin:6px 0}#sitekaart details>summary{list-style:none}#sitekaart details>summary::-webkit-details-marker{display:none}'+
+  '#sitekaart li{margin:6px 0}#sitekaart li.sklabel{font-weight:700;margin:10px 0 2px;padding-left:4px}#sitekaart details>summary{list-style:none}#sitekaart details>summary::-webkit-details-marker{display:none}'+
   '#sitekaart .skrow{position:relative;display:flex;align-items:center;gap:8px;width:100%;min-height:44px;box-sizing:border-box;padding:8px 48px 8px 12px;border:1px solid var(--line,#d6dbe3);border-radius:12px;background:var(--panel,#fff);color:var(--ink,#1d2433);font-family:inherit;font-weight:600;font-size:16px;line-height:1.3;text-align:left;cursor:pointer}'+
   '#sitekaart details>summary.skrow::before{content:"▸";flex:none;width:14px;color:#2a78d6}#sitekaart details[open]>summary.skrow::before{content:"▾"}'+
   '#sitekaart .skcnt{display:block;font-weight:400;font-size:13.5px;color:#4a5164}'+
@@ -8482,6 +8482,10 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
   'groove':function(){ openEsc(function(){ var b=document.getElementById('groovebtn'); if(b) b.click(); }); },
   'bouw':function(){ openEsc(function(){ var b=document.getElementById('bouwspelbtn'); if(b) b.click(); }); }
  };
+ function regGo(k){ var p=k.split(':'), rb=document.querySelectorAll('#regio2step .r2btn'), want=(p[0]==='city'||p[1]==='af')?0:1, b=rb[want];
+  if(b&&b.getAttribute('aria-pressed')!=='true') b.click();
+  setTimeout(function(){ var t=(p[0]==='city')?document.querySelector('#cityseg button[data-c="'+p[1]+'"]'):document.querySelector(p.slice(2).join(':'));
+   if(!t) return; if(p[0]==='city'){ if(t.getAttribute('aria-pressed')!=='true') t.click(); t.scrollIntoView({behavior:'smooth',block:'center'}); } else { t.scrollIntoView({behavior:'smooth',block:'center'}); t.click(); } },250); }
  function chapter(n){ ACT['bi-john'](); setTimeout(function(){ var d=document.querySelector('#adNL details.adblok[data-nr="'+n+'"]'); if(d){ d.open=true; d.scrollIntoView({behavior:'smooth',block:'start'}); } },600); }
  function build(){
   var l=L(), nav=S('he_seen_nav'), dn=S('he_done_nav'), ad=S('he_seen_ad'), da=S('he_done_ad');
@@ -8490,6 +8494,18 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
   var chSeen=chs.filter(function(c){return c.seen;}).length;
   var reg=''; try{ reg=sessionStorage.getItem('he_regio2')||''; }catch(e){}
   var rb=document.querySelectorAll('#regio2step .r2btn'), rh=document.querySelector('#regio2step h2,#regio2step h3,#regio2step .r2h,#regio2step > :first-child');
+  function pr(b){ return !!(b&&b.getAttribute('aria-pressed')==='true'); }
+  function T0(b){ return b?b.textContent.replace(/\s+/g,' ').trim():''; }
+  function regKids(){ /* 0.194 (verzoek John 12-12): regio -> steden en rollen, 3e niveau alleen in deze tak */
+   var out=[]; var RA={af:['#washbtn','#rolegroups .role[data-r="aanmeld"]','#rolegroups .role[data-r="hh_charcoal"]','#rolegroups .role[data-r="ondernemer"]','#rolegroups .role[data-r="giver_gh"]','#rolegroups .role[data-r="scout"]'],nl:['#rolegroups .role[data-r="giver"]','#rolegroups .role[data-r="gh_nl"]','#rolegroups .role[data-r="jong_nl"]']};
+   [].forEach.call(rb,function(b,i){ var key=i===0?'af':'nl', kids=[];
+    if(key==='af'){ kids.push({label:T0(document.getElementById('citylab'))}); document.querySelectorAll('#cityseg button[data-c]').forEach(function(c){ kids.push({k:'city:'+c.getAttribute('data-c'),t:T0(c),seen:pr(c)&&reg==='af'}); }); }
+    RA[key].forEach(function(sel){ var r=document.querySelector(sel); if(r&&T0(r)) kids.push({k:'role:'+key+':'+sel,t:T0(r),seen:pr(r)&&reg===key}); });
+    var chosen=kids.filter(function(x){return x.seen;}).length;
+    out.push({k:'reg'+i,t:T0(b),seen:pr(b),kids:kids,cnt:[chosen,kids.filter(function(x){return !x.label;}).length]});
+   });
+   return out;
+  }
   var s7t=txt('#story7btn'); if(/^✕/.test(s7t)) s7t='▶ '+((window.uiT&&window.uiT('story7_h'))||'');
   var start=[
    {id:'tour',t:txt('#tourbtn'),seen:F('he_tour_done')},
@@ -8497,7 +8513,7 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
    {id:'r2werk',t:txt('#r2werk')},
    {id:'tryout',t:txt('#tryoutbtn'),seen:F('he_tryout_seen')||F('he_fest_v5_seen')||F('he_fest_done'),done:F('he_fest_done')},
    {id:'escape',t:txt('#escapebtn'),kids:[{k:'groove',t:txt('#groovebtn')||'Solar Beat 9×6',seen:F('he_groove_seen')},{k:'bouw',t:txt('#bouwspelbtn'),seen:F('he_bouw_seen')}],cnt:[(F('he_groove_seen')?1:0)+(F('he_bouw_seen')?1:0),2],seen:F('he_groove_seen')||F('he_bouw_seen'),done:F('he_groove_seen')&&F('he_bouw_seen')},
-   {id:'regio',t:rh?rh.textContent.replace(/\s+/g,' ').trim():'',kids:[].map.call(rb,function(b,i){ return {k:'reg'+i,t:b.textContent.replace(/\s+/g,' ').trim(),seen:b.getAttribute('aria-pressed')==='true'}; }),cnt:[(reg?1:0),1],seen:!!reg,done:!!reg,nogo:true},
+   {id:'regio',t:rh?rh.textContent.replace(/\s+/g,' ').trim():'',kids:regKids(),cnt:[(reg?1:0),1],seen:!!reg,done:!!reg,nogo:true},
    {id:'worktoggle',t:txt('#worktoggle'),seen:F('he_workmode')}
   ];
   var nodes=start.concat([
@@ -8506,13 +8522,15 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
    {id:'bi-john',t:txt('#johnslot .btn')||txt('#johnslot button'),kids:chs,cnt:[chSeen,11],seen:nav.has('bi-john')||dn.has('bi-john')||chSeen>0,done:dn.has('bi-john')||chs.every(function(c){return c.done;})},
    {id:'bi-prijs',t:txt('#bb-prijs')},{id:'bi-faq',t:txt('#bb-faq')},{id:'bi-part',t:txt('#bb-part')},{id:'bi-werk',t:txt('#bb-werk')},{id:'bi-spel',t:txt('#bb-spel')}
   ]).filter(function(x){ return x.t; });
+  function row(c){ if(c.label) return '<li class="sklabel">'+c.label+'</li>'; return '<li><button type="button" class="skrow" data-'+(c.n?'ch="'+c.n+'"':'go="'+c.k+'"')+'><span>'+c.t+'</span>'+stat(c.seen,c.done)+'</button></li>'; }
+  function kidRow(c){ if(!c.kids) return row(c); return '<li><details><summary class="skrow"><span>'+c.t+'<span class="skcnt">'+CNT(c.cnt[0],c.cnt[1],l)+'</span></span>'+stat(c.seen,c.done)+'</summary><ul>'+c.kids.map(row).join('')+'</ul></details></li>'; }
   var html='';
   nodes.forEach(function(x){
    var seen=(x.seen!==undefined)?x.seen:(nav.has(x.id)||dn.has(x.id)), done=(x.done!==undefined)?x.done:dn.has(x.id);
    if(x.kids){
     html+='<li><details><summary class="skrow"><span>'+x.t+'<span class="skcnt">'+CNT(x.cnt[0],x.cnt[1],l)+'</span></span>'+stat(seen,done)+'</summary><ul>'+
      (x.nogo?'':'<li><button type="button" class="skrow" data-go="'+x.id+'"><span>'+x.t+'</span>'+stat(seen,done)+'</button></li>')+
-     x.kids.map(function(c){ return '<li><button type="button" class="skrow" data-'+(c.n?'ch="'+c.n+'"':'go="'+c.k+'"')+'><span>'+c.t+'</span>'+stat(c.seen,c.done)+'</button></li>'; }).join('')+'</ul></details></li>';
+     x.kids.map(kidRow).join('')+'</ul></details></li>';
    } else html+='<li><button type="button" class="skrow" data-go="'+x.id+'"><span>'+x.t+'</span>'+stat(seen,done)+'</button></li>';
   });
   var o=document.getElementById('sitekaart'); if(o) o.remove();
@@ -8523,7 +8541,7 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
   var si=o.querySelector('.skico'); if(si&&ic&&ic!=='none'){ si.style.webkitMask=ic+' center/contain no-repeat'; si.style.mask=ic+' center/contain no-repeat'; }
   document.body.appendChild(o); document.body.classList.add('pfon'); o.scrollTop=0; try{ window.scrollTo(0,0); }catch(e){}
   o.querySelector('#skback').onclick=close;
-  o.querySelectorAll('[data-go]').forEach(function(b){ b.onclick=function(){ var k=b.getAttribute('data-go'); go(ACT[k]); }; });
+  o.querySelectorAll('[data-go]').forEach(function(b){ b.onclick=function(){ var k=b.getAttribute('data-go'); if(/^(city|role):/.test(k)) go(function(){ regGo(k); }); else go(ACT[k]); }; });
   o.querySelectorAll('[data-ch]').forEach(function(b){ b.onclick=function(){ var n=b.getAttribute('data-ch'); go(function(){ chapter(n); }); }; });
  }
  function label(){ var b=document.getElementById('bb-kaart'); if(b){ var t=TT[L()]||TT.en; if(b.textContent!==t) b.textContent=t; b.onclick=build; } }
@@ -8590,5 +8608,5 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
  window.addEventListener('load',function(){ setTimeout(draw,500); });
 })();
 </script>
-<script src="wordfix.js?v=0.193"></script>
+<script src="wordfix.js?v=0.194"></script>
 </body></html>
