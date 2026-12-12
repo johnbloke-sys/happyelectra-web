@@ -236,14 +236,31 @@ details summary{min-height:44px;display:list-item;padding-top:10px;padding-botto
 .s7star.on{color:#f2a900;background:#fff3cc}
 .s7ok{margin:12px 0 0;font-weight:600}
 </style>
-<script src="rekenhart.js?v=0.194"></script>
-<script src="wassom.js?v=0.194"></script><script src="veranderd.js?v=0.194"></script><script src="mijlpalen.js?v=0.194"></script>
+<script src="rekenhart.js?v=0.195"></script>
+<script src="wassom.js?v=0.195"></script><script src="veranderd.js?v=0.195"></script><script src="mijlpalen.js?v=0.195"></script>
 <script>/* 0.176 (besluit John 12-12): één bron. RKB(blok, sleutel, reserve) = basis uit het Rekenhart; RKnl/RKen = getal met komma of punt */
 window.RKB=function(b,k,d){ try{ var x=window.HE_REKENHART[b][k]; return (x&&typeof x.basis==="number"&&isFinite(x.basis))?x.basis:d; }catch(e){ return d; } };
 window.RKK=function(){ try{ var k=window.HE_REKENHART.algemeen.koers.basis; if(k>0) return k; }catch(e){} try{ var k2=window.HE_REKENHART.koers; if(k2>0) return k2; }catch(e){} return 13; };
 window.RKnl=function(v,d){ return Number(v).toFixed(d).replace(".",","); }; window.RKen=function(v,d){ return Number(v).toFixed(d); };
 </script>
 <style>/* 0.190 (toets 06.15): B1 knop onderaan, B2 Ga verder, B3 rolknoppen op de laptop */#changelogbtn{flex-wrap:nowrap!important}#changelogbtn #modelstamp{text-align:left}@media(max-width:560px){#changelogbtn #modelstamp{display:flex;flex-direction:column;align-items:flex-start;line-height:1.35}#changelogbtn .clsep{display:none}#changelogbtn .clnew{font-weight:700}}#focusback button{font-size:17px!important;font-weight:700!important}@media(min-width:561px){#rolegroups .role,#rolegroups .role.washrole[data-r="aanmeld"],#washbtn{width:100%!important;max-width:100%!important;flex:1 1 100%!important}}</style>
+<style id="menu195">
+/* 0.195 (besluit John 12-12, voorstel Neon): startmenu vanaf Samen werken; knoppen boven Samen werken blijven onveranderd.
+   Links uitgelijnd, zachte grijze rand met donkere onderrand die bij indrukken wegzakt, hierarchie groot / tegels / compact, korte grijze subtekst. */
+html body #bbar .bbtn,html body #bbar #johnslot .btn,html body #bbar #reset{justify-content:flex-start!important;text-align:left!important;border:2px solid var(--line,#CBD5E1)!important;border-bottom:4px solid var(--muted,#5d6278)!important;padding:12px 44px 12px 16px!important;gap:12px!important;transition:transform .08s,border-bottom-width .08s}
+html body #bbar .bbtn:active,html body #bbar #johnslot .btn:active,html body #bbar #reset:active{transform:translateY(2px);border-bottom-width:2px!important}
+html body #bbar .bitem:not(.he-seen)>.bbtn,html body #bbar .bitem:not(.he-seen)>#johnslot>.btn{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M9%205l7%207-7%207'%20fill='none'%20stroke='%235d6278'%20stroke-width='2.6'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 14px center!important;background-size:18px 18px!important}
+html body #bbar .bitem.he-seen::after{top:50%!important;margin-top:-9px}
+html body #bi-kennis>.bbtn,html body #bi-3d>.bbtn{min-height:72px!important;display:grid!important;grid-template-columns:auto 1fr;align-items:center!important;column-gap:12px!important;row-gap:2px;font-size:clamp(16px,4.6vw,19px)!important}
+html body #bi-kennis>.bbtn::before,html body #bi-3d>.bbtn::before{grid-row:1 / span 2;width:34px!important;height:34px!important}
+html body #bi-kennis>.bbtn[data-sub]::after,html body #bi-3d>.bbtn[data-sub]::after{content:attr(data-sub);grid-column:2;grid-row:2;font:400 14px/1.3 var(--f-body,inherit);color:var(--muted,#5d6278)}
+html body #bbar .bitem.mtegel>.bbtn,html body #bbar .bitem.mtegel.he-seen>.bbtn{flex-direction:column!important;justify-content:center!important;align-items:center!important;text-align:center!important;padding:14px 10px 12px!important;min-height:92px!important;gap:6px!important;padding-right:10px!important;background-image:none!important}
+html body #bbar .bitem.mtegel.he-seen::after{top:12px!important;margin-top:0}
+html body #bi-spel>.bbtn,html body #bi-kaart>.bbtn,html body #bi-reset>#reset{min-height:48px!important;font-size:15px!important;font-weight:600!important;padding-top:8px!important;padding-bottom:8px!important}
+html body #bi-spel>.bbtn::before,html body #bi-kaart>.bbtn::before,html body #bi-reset>#reset::before{width:24px!important;height:24px!important}
+html body #bbar #mtegels{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:720px){html body #bbar #bi-kennis,html body #bbar #bi-3d,html body #bbar #bi-john,html body #bbar #mtegels{grid-column:1/-1}}
+</style>
 </head><body>
 <!-- VERBORGEN OPMERKING VOOR AI (van John). Regels bij elke wijziging aan deze pagina:
  1. Actualiseer altijd de tijd: zet in de variabele modelStamp de huidige datum en tijd, in de vorm "Bijgewerkt: 27-10-2026 08:03" (de pagina toont "Bijgewerkt: " + modelStamp).
@@ -1045,8 +1062,10 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
  <div class="bitem" id="bi-kennis"></div>
  <div class="bitem" id="bi-3d"><button type="button" class="btn bbtn" id="bb-3d"></button></div>
  <div class="bitem" id="bi-john"><span id="johnslot"></span></div>
- <div class="bitem" id="bi-prijs"><button type="button" class="btn bbtn" id="bb-prijs" aria-expanded="false"></button><div class="bpanel" id="bp-prijs" hidden></div></div>
- <div class="bitem" id="bi-faq"><button type="button" class="btn bbtn" id="bb-faq" aria-expanded="false"></button><div class="bpanel" id="bp-faq" hidden></div></div>
+ <div id="mtegels">
+ <div class="bitem mtegel" id="bi-prijs"><button type="button" class="btn bbtn" id="bb-prijs" aria-expanded="false"></button><div class="bpanel" id="bp-prijs" hidden></div></div>
+ <div class="bitem mtegel" id="bi-faq"><button type="button" class="btn bbtn" id="bb-faq" aria-expanded="false"></button><div class="bpanel" id="bp-faq" hidden></div></div>
+ </div>
  <div class="bitem" id="bi-part"><button type="button" class="btn bbtn" id="bb-part" aria-expanded="false"></button><div class="bpanel" id="bp-part" hidden></div></div>
  <div class="bitem" id="bi-werk"><button type="button" class="btn bbtn" id="bb-werk" aria-expanded="false"></button><div class="bpanel" id="bp-werk" hidden></div></div>
  <div class="bitem" id="bi-spel"><button type="button" class="btn bbtn" id="bb-spel" aria-expanded="false"></button><div class="bpanel" id="bp-spel" hidden></div></div>
@@ -1063,8 +1082,8 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
  function datum(d,l){ var p=d.split('-'), m=(MND[l]||MND.en)[(+p[1])-1]; var t=p[2]?((+p[2])+' '+m+' '+p[0]):(m+' '+p[0]); return t.charAt(0).toUpperCase()+t.slice(1); }
  var UPD={nl:'Bijgewerkt',en:'Updated',fr:'Mis à jour',es:'Actualizado',sw:'Imesasishwa',tw:'Wɔasiesie',su:'Masaraxi'};
  var VER={nl:'Versie',en:'Version',fr:'Version',es:'Versión',sw:'Toleo',tw:'Version',su:'Version'};
- var DT={nl:'19:32 12 dec. 2026',en:'19:32 12 Dec. 2026',fr:'19:32 12 déc. 2026',es:'19:32 12 dic. 2026',sw:'19:32 12 Des. 2026',tw:'19:32 12 Ɔpɛn. 2026',su:'19:32 12 Des. 2026'};
- var VNUM='0.194';
+ var DT={nl:'19:39 12 dec. 2026',en:'19:39 12 Dec. 2026',fr:'19:39 12 déc. 2026',es:'19:39 12 dic. 2026',sw:'19:39 12 Des. 2026',tw:'19:39 12 Ɔpɛn. 2026',su:'19:39 12 Des. 2026'};
+ var VNUM='0.195';
  /* 0.189 (besluit John 12-12): alleen mijlpalen die bezoekers merken; bron tabblad '04.19 Mijlpalen site (bezoekers)', bestand mijlpalen.js */
  var LOG=window.HE_MIJLPALEN||[];
  function lg(){ return (window.curUILang&&window.curUILang())||((document.querySelector('.seg.lang button[aria-pressed="true"]')||{}).id||'').replace('lang-','')||'en'; }
@@ -1473,7 +1492,7 @@ const PRESET = {
   hh_mix:{hkGroot:0,hkKlein:4,hkZakje:0,gasMaat:3,gasKeer:1,gasBedrag:62,hkRest:20,gasRest:50}};
 const seenN=new Set(); const BASE0 = Object.assign({}, BASE); /* vaste testwaarden voor de Rekencontrole: gedeelde instellingen uit de database mogen die niet veranderen */
 let S = Object.assign({}, BASE);
-let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ /* 0.95 */ /* 0.96 */ /* 0.97 */ /* 0.134 */ /* 0.135 */ modelStamp="12-12-2026 19:32 (version 0.194)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
+let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ /* 0.95 */ /* 0.96 */ /* 0.97 */ /* 0.134 */ /* 0.135 */ modelStamp="12-12-2026 19:39 (version 0.195)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
 window.__cur=function(){return curPref};
 
 /* ---------- Rollen ---------- */
@@ -1622,7 +1641,7 @@ const TRL={}, TRLOAD={}, TRDONE=new Set();
 const trKey=s=>String(s).replace(/<[^>]*>/g,"").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim().replace(/(GH₵|GNF|KSh|€)/g,"¤").replace(/\d{1,3}(?:[   ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)*/g,"#"); /* 0.178: ook bedragen met een spatie als duizendteken (Frans: 1 142) zijn één getal */
 const trFill=(tpl,src)=>{ const s=String(src).replace(/<[^>]*>/g,""), cur=s.match(/GH₵|GNF|KSh|€/g)||[], nums=s.match(/\d{1,3}(?:[   ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)*/g)||[]; let ci=0,ni=0; return tpl.replace(/¤|#/g,m=>m==="¤"?(cur[ci++]||""):(nums[ni++]||"")); };
 const TRX=(src,l)=>{ if(!l||!TRL[l]||typeof src!=="string"||!src) return null; if(/<(li|ul|ol|table|tr|td|div|h3)\b/i.test(src)) return null; const e=TRL[l][trKey(src)]; return e?trFill(e,src):null; };
-function ensureTR(){ ["tw","sw","su","es","fr"].forEach(l=>{ if((uiLang===l||lang===l)&&!TRL[l]&&!TRLOAD[l]){ TRLOAD[l]=1; const s=document.createElement("script"); s.src="tr_"+l+".js?v=0.194"; s.onload=()=>{ try{ TRL[l]=(window.__TRL||{})[l]||{}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=true; ln.textContent=""; } applyAll(); }catch(e){} }; s.onerror=()=>{ TRL[l]={}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=false; ln.textContent=({fr:"La traduction n’a pas pu se charger sans internet. Connectez-vous une fois pour la garder sur votre téléphone.",es:"La traducción no se pudo cargar sin internet. Conéctate una vez para guardarla en tu teléfono.",sw:"Tafsiri haikuweza kupakia bila intaneti. Unganisha mara moja ili ihifadhiwe kwenye simu yako.",tw:"Nkyerɛaseɛ no antumi amma a intanɛt nni hɔ. Fa wo ho bɔ intanɛt mpɛn baako na ɛbɛtena wo telefon so.",su:"Xui maliga mu nɔxi faade internɛti mu na. Internɛti sɔtɔ sanya keren alako a xa lu i xa telefɔni ma."})[l]||"Translation file could not load offline. Reconnect once to keep it on your phone."; } }; document.head.appendChild(s); } }); }
+function ensureTR(){ ["tw","sw","su","es","fr"].forEach(l=>{ if((uiLang===l||lang===l)&&!TRL[l]&&!TRLOAD[l]){ TRLOAD[l]=1; const s=document.createElement("script"); s.src="tr_"+l+".js?v=0.195"; s.onload=()=>{ try{ TRL[l]=(window.__TRL||{})[l]||{}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=true; ln.textContent=""; } applyAll(); }catch(e){} }; s.onerror=()=>{ TRL[l]={}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=false; ln.textContent=({fr:"La traduction n’a pas pu se charger sans internet. Connectez-vous une fois pour la garder sur votre téléphone.",es:"La traducción no se pudo cargar sin internet. Conéctate una vez para guardarla en tu teléfono.",sw:"Tafsiri haikuweza kupakia bila intaneti. Unganisha mara moja ili ihifadhiwe kwenye simu yako.",tw:"Nkyerɛaseɛ no antumi amma a intanɛt nni hɔ. Fa wo ho bɔ intanɛt mpɛn baako na ɛbɛtena wo telefon so.",su:"Xui maliga mu nɔxi faade internɛti mu na. Internɛti sɔtɔ sanya keren alako a xa lu i xa telefɔni ma."})[l]||"Translation file could not load offline. Reconnect once to keep it on your phone."; } }; document.head.appendChild(s); } }); }
 function trDOM(){ TRDONE.forEach(n=>{ if(n.__o!==undefined&&n.isConnected&&n.nodeValue===n.__t) n.nodeValue=n.__o; }); TRDONE.clear(); const l=uiLang; if(!TRL[l]||l==="en"||l==="nl") return; const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const v=n.nodeValue; if(!v||v.trim().length<3) return NodeFilter.FILTER_REJECT; const p=n.parentNode; if(!p||/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(p.tagName)) return NodeFilter.FILTER_REJECT; if(p.closest&&p.closest('.notr')) return NodeFilter.FILTER_REJECT; return NodeFilter.FILTER_ACCEPT; }}); const list=[]; let n; while((n=w.nextNode())) list.push(n); list.forEach(n=>{ const v=n.nodeValue, lead=v.match(/^\s*/)[0], trail=v.match(/\s*$/)[0], core=v.trim(); let r=TRX(core,l); /* 19-11-2026: was const: de zin-voor-zin vertaling gaf een fout en brak alle vertalingen af */ if(!r&&core.length>18){ /* 30-10-2026: gemengde tekstknoop (deels vertaald, deels Engels): per zin vertalen */ const ps=core.split(/(?<=[.!?])(?=[A-ZÁÉÍÓÚÑÀÂÊÔÇ¡¿])|(?<=[.!?])\s+/); if(ps.length>1){ let ch=false; const o=ps.map(p=>{ const q=TRX(p.trim(),l); if(q){ ch=true; return q; } return p; }); if(ch) r=o.join(" "); } } if(r&&r!==core){ n.__o=v; n.nodeValue=lead+r+trail; n.__t=n.nodeValue; TRDONE.add(n); } }); document.querySelectorAll("[aria-label],[title],[placeholder]").forEach(el=>{ ["aria-label","title","placeholder"].forEach(at=>{ const cur=el.getAttribute(at); if(!cur||cur.trim().length<3) return; const ok="__oa_"+at; if(el[ok]===undefined) el[ok]=cur; const r=TRX(el[ok].trim(),l); if(r&&r!==cur) el.setAttribute(at,r); }); }); }
 const t = k => { if(TX[uiLang]&&TX[uiLang][k]!==undefined) return TX[uiLang][k]; if(lang==="tw"){ const x=TRX(T.en[k],"tw"); if(x) return x; if(T.tw[k]!==undefined) return T.tw[k]; twMiss("t:"+k); return T.en[k]||k; } if(lang==='en'&&uiLang!=='en'){ const x=TRX(T.en[k],uiLang); if(x) return x; } return (T[lang] && T[lang][k]) || T.nl[k] || k; };
 const Xl=(a,b,c)=>lang==="nl"?a:(lang==="tw"?(TRX(b,"tw")||((c===undefined||c==="")?(twMiss(a),b):c)):(TRX(b,uiLang)||b)); /* 30-10-2026: vertaalbestanden eerst; lege Twi-tekst valt terug op Engels */
@@ -7747,7 +7766,7 @@ setTimeout(draw,400);
 
   function paint(){
     const nav = getSet(K_NAV), ad = getSet(K_AD), dn = getSet(K_DNAV), da = getSet(K_DAD);
-    document.querySelectorAll('#bbar > .bitem:not(#bi-reset)').forEach(el => {
+    document.querySelectorAll('#bbar .bitem:not(#bi-reset)').forEach(el => {
       el.classList.toggle('he-seen', nav.has(el.id) || dn.has(el.id));
       el.classList.toggle('he-done', dn.has(el.id));
     });
@@ -7768,7 +7787,7 @@ setTimeout(draw,400);
       cur = null; setTimeout(paint, 50);
       return;
     }
-    const bi = t.closest('#bbar > .bitem:not(#bi-reset)');
+    const bi = t.closest('#bbar .bitem:not(#bi-reset)');
     if (bi && t.closest('button, a')){
       addTo(K_NAV, bi.id); bi.classList.add('he-seen');
       cur = bi.id; q0 = qLen();
@@ -8608,5 +8627,18 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
  window.addEventListener('load',function(){ setTimeout(draw,500); });
 })();
 </script>
-<script src="wordfix.js?v=0.194"></script>
+<script>
+/* 0.195: korte grijze subtekst onder de 2 grote menuknoppen. Twi en Susu nog te vertalen (Takenlijst), tot dan geen subtekst. */
+(function(){
+ var SUB={kennis:{nl:'Wie wij zijn en waarom we dit doen',en:'Who we are and why we do this',fr:'Qui nous sommes et pourquoi nous le faisons',es:'Quiénes somos y por qué lo hacemos',sw:'Sisi ni nani na kwa nini tunafanya hivi'},
+  d3:{nl:'Draai ze rond en bekijk elk onderdeel',en:'Turn them around and look at every part',fr:'Faites-les tourner et voyez chaque pièce',es:'Gíralas y mira cada pieza',sw:'Zizungushe na uone kila sehemu'}};
+ function lg(){var a=['nl','es','fr','sw','su','tw'];for(var i=0;i<a.length;i++){var x=document.getElementById('lang-'+a[i]);if(x&&x.getAttribute('aria-pressed')==='true')return a[i]}return 'en'}
+ function put(id,k){var b=document.getElementById(id);if(!b)return;var t=SUB[k][lg()];if(t){if(b.getAttribute('data-sub')!==t)b.setAttribute('data-sub',t)}else b.removeAttribute('data-sub')}
+ function run(){put('kennisbtn','kennis');put('bb-3d','d3')}
+ document.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('[id^="lang-"]'))setTimeout(run,60)},true);
+ [0,300,1200,3000].forEach(function(t){setTimeout(run,t)});
+ /* het mijlpaal-vinkje (#bbar > .bitem) blijft werken: tegels staan in #mtegels, daarom ook die selector */
+})();
+</script>
+<script src="wordfix.js?v=0.195"></script>
 </body></html>
