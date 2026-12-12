@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-192.png">
-<title>Wat als we…? DJ Electra en DJ Giro, Mengpaneel Festival 0.175 (Hi Happy Electra)</title>
+<title>Wat als we…? DJ Electra en DJ Giro, Mengpaneel Festival 0.176 (Hi Happy Electra)</title>
 <meta name="claude:search" content="Een muzikaal verhaal met een mengpaneel over een zonne-wasmachine op een binnenplaats. Je kijkt eerst een korte show met DJ Electra en DJ Giro, zin voor zin voorgelezen, en schuift later zelf aan prijs, huur en vergoedingen om te zien wat wasvrouwen, Mama en dochter en de groeipot overhouden. Dansende figuurtjes, schuiven, sterren en stappen naar een akkoord. Ook te zien als festival, rekenbord of mengpaneel.">
 <style>
 /* v5 (08-12-2026): geen tekst onder 14 px voor bezoekers; knoppen en pijltjes minstens 44 px; geen rood voor bezoekers (alleen in de reviewstand). */
@@ -1014,7 +1014,7 @@ html,body{height:100%}
       <div class="rv-list" id="rv-list"></div>
     </div>
   </section>
-  <p class="foot page-foot"><a href="https://happyelectra.africa/" target="_blank" rel="noopener">https://happyelectra.africa/</a> · <span id="foot-ver">versie 0.175</span></p>
+  <p class="foot page-foot"><a href="https://happyelectra.africa/" target="_blank" rel="noopener">https://happyelectra.africa/</a> · <span id="foot-ver">versie 0.176</span></p>
 </div>
 
 <!-- WOORDCORRECTIE-VENSTER (Susu, Swahili, Twi en alle andere talen) -->
@@ -1038,8 +1038,8 @@ html,body{height:100%}
   </div>
 </div>
 
-<script src="../rekenhart.js?v=0.175"></script>
-<script src="i18n.js?v=0.175"></script>
+<script src="../rekenhart.js?v=0.176"></script>
+<script src="i18n.js?v=0.176"></script>
 <script>
 (function(){
   "use strict";
@@ -1147,7 +1147,7 @@ html,body{height:100%}
   var WATER_GIRO = 2 / 3;/* Rendement: met Giro een derde minder water */
   var ZEEP_STD = 2.80, WATER_STD = 1.70;
   var DATA = 8, KEUR = 150, VERVOER = 120, VERZ = 300, ONDERH = 241, VERV = 1144;
-  var INLEG_EUR = 3223.12, JAREN = 8, MACH = 7;
+  var INLEG_EUR = 0, JAREN = 8, MACH = 7; /* 0.176: terugbetaling inleg staat op pauze (Rekenhart regel 21) en hoort niet op de site */
   var SEASON = { regen:20, gewoon:20, top:8, stil:4 }; /* aanname; sluit aan op Rendement (41,6 effectieve weken) */
   var SEASON_STAD = {};
   /* 0.168: knoppenbereik per getal: laag, tussenstap, basis, tussenstap, hoog (basis = de middelste knop) */
@@ -1160,6 +1160,9 @@ html,body{height:100%}
     function b(k, d){ var x = W[k]; return (x && typeof x.basis === "number" && isFinite(x.basis)) ? x.basis : d; }
     function band(k, d){ var x = W[k]; return (x && isFinite(x.laag) && isFinite(x.basis) && isFinite(x.hoog) && x.laag < x.basis && x.basis < x.hoog) ? [x.laag, x.basis, x.hoog] : d; }
     if(isFinite(H.koers) && H.koers > 0) K = H.koers;
+    /* 0.176: blok ALGEMEEN uit het Rekenhart (A1 koers, A3 werkdagen, A4 huisvrouwen, A5 zonnetijd, A6 water) */
+    var A = H.algemeen || {}; function a(k, d){ var x = A[k]; return (x && typeof x.basis === "number" && isFinite(x.basis)) ? x.basis : d; }
+    K = a("koers", K); WD = a("werkdagen", WD); HV_TEIL = a("huisvrouwen_teilen", HV_TEIL); CAP_MIN = a("zon_min", CAP_MIN); WATER_GIRO = a("water_giro", WATER_GIRO);
     SAMEN_T = b("samen_t", SAMEN_T); POT_T = b("pot_t", POT_T); ERF = b("erf", SAMEN_T + POT_T);
     DATA = b("data", DATA); KEUR = b("keur", KEUR); VERVOER = b("vervoer", VERVOER); VERZ = b("verz", VERZ);
     ONDERH = b("onderh", ONDERH); VERV = b("verv", VERV); ZEEP_STD = b("zeep", ZEEP_STD); WATER_STD = b("water", WATER_STD);
@@ -3288,7 +3291,7 @@ html,body{height:100%}
       var overAmt = (curObj().id === "ghs" && R.gp > 0 && R.inleg > 0) ? Math.max(0, Math.ceil(R.gp - 1e-9) - Math.ceil(R.inleg - 1e-9)) : R.over;
       var d4 = (rainCover ? "Regenweek: iedereen houdt zijn vaste vergoeding; " + money(-R.gp) + " komt uit de reservepot. Raakt die leeg, dan vult Hi Happy Electra aan uit de groeipot."
         : "Naar Hi Happy Electra: werk op afstand " + money(R.afst) + " en groeipot " + money(R.gp) + ". In de groeipot: " + money(R.inleg) + " inleg terug en " + money(overAmt) + " wat over is.")
-        + (yr ? " Een jaar is 20 regenweken, 20 gewone weken, 8 topweken en 4 stille weken (aanname)." : "");
+        + (yr ? " Een jaar is " + seasonNu().regen + " regenweken, " + seasonNu().gewoon + " gewone weken, " + seasonNu().top + " topweken en " + seasonNu().stil + " stille weken (aanname)." : "");
       var pair = show.indexOf(2) >= 0;
       var wvSub = R.ex >= 0 || R.hand === 0 ? FT("extra inkomen") : "−";
       if(FLAVOR !== "nerd") strip.innerHTML =
@@ -4581,7 +4584,7 @@ html,body{height:100%}
     set("fl-nerd", FT("Nerd"));
     set("f-edit", FT("Eigen getal"));
     set("custom-lbl", FT("Eigen getal"));
-    set("foot-ver", FT("versie") + " 0.175");
+    set("foot-ver", FT("versie") + " 0.176");
     var cper = $("c-per"); if(cper) cper.textContent = PER === "j" ? FT("Jaar") : (PER === "d" ? FT("Dag") : FT("Week"));
     var fper = $("f-per"); if(fper) fper.textContent = PER === "j" ? FT("Per jaar") : (PER === "d" ? FT("Per dag") : FT("Per week"));
     var wp = $("week-pill"); if(wp) wp.textContent = WV === 1 ? FT("Regenweek") : (WV === 2 ? FT("Topweek") : FT("Gewone week"));
