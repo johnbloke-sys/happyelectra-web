@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-192.png">
-<title>Wat als we…? DJ Electra en DJ Giro, Mengpaneel Festival 0.179 (Hi Happy Electra)</title>
+<title>Wat als we…? DJ Electra en DJ Giro, Mengpaneel Festival 0.180 (Hi Happy Electra)</title>
 <meta name="claude:search" content="Een muzikaal verhaal met een mengpaneel over een zonne-wasmachine op een binnenplaats. Je kijkt eerst een korte show met DJ Electra en DJ Giro, zin voor zin voorgelezen, en schuift later zelf aan prijs, huur en vergoedingen om te zien wat wasvrouwen, Mama en dochter en de groeipot overhouden. Dansende figuurtjes, schuiven, sterren en stappen naar een akkoord. Ook te zien als festival, rekenbord of mengpaneel.">
 <style>
 /* v5 (08-12-2026): geen tekst onder 14 px voor bezoekers; knoppen en pijltjes minstens 44 px; geen rood voor bezoekers (alleen in de reviewstand). */
@@ -1014,7 +1014,7 @@ html,body{height:100%}
       <div class="rv-list" id="rv-list"></div>
     </div>
   </section>
-  <p class="foot page-foot"><a href="https://happyelectra.africa/" target="_blank" rel="noopener">https://happyelectra.africa/</a> · <span id="foot-ver">versie 0.179</span></p>
+  <p class="foot page-foot"><a href="https://happyelectra.africa/" target="_blank" rel="noopener">https://happyelectra.africa/</a> · <span id="foot-ver">versie 0.180</span></p>
 </div>
 
 <!-- WOORDCORRECTIE-VENSTER (Susu, Swahili, Twi en alle andere talen) -->
@@ -1038,8 +1038,9 @@ html,body{height:100%}
   </div>
 </div>
 
-<script src="../rekenhart.js?v=0.179"></script>
-<script src="i18n.js?v=0.179"></script>
+<script src="../rekenhart.js?v=0.180"></script>
+<script src="../wassom.js?v=0.180"></script>
+<script src="i18n.js?v=0.180"></script>
 <script>
 (function(){
   "use strict";
@@ -1158,7 +1159,9 @@ html,body{height:100%}
     var H = window.HE_REKENHART, W = H && H.wassen;
     if(!W) return;
     function b(k, d){ var x = W[k]; return (x && typeof x.basis === "number" && isFinite(x.basis)) ? x.basis : d; }
-    function band(k, d){ var x = W[k]; return (x && isFinite(x.laag) && isFinite(x.basis) && isFinite(x.hoog) && x.laag < x.basis && x.basis < x.hoog) ? [x.laag, x.basis, x.hoog] : d; }
+    /* 0.180 (toets Neon 12-12): ligt de basis buiten laag-hoog, dan schuift de band mee in plaats van dat de oude knoppen blijven staan */
+    function band(k, d){ var x = W[k]; if(!(x && isFinite(x.basis))) return d; var ba = x.basis, lo = isFinite(x.laag) ? Math.min(x.laag, ba) : ba, hi = isFinite(x.hoog) ? Math.max(x.hoog, ba) : ba;
+      if(lo >= ba) lo = Math.floor(ba * 0.7); if(hi <= ba) hi = Math.ceil(ba * 1.3); return [lo, ba, hi]; }
     if(isFinite(H.koers) && H.koers > 0) K = H.koers;
     /* 0.176: blok ALGEMEEN uit het Rekenhart (A1 koers, A3 werkdagen, A4 huisvrouwen, A5 zonnetijd, A6 water) */
     var A = H.algemeen || {}; function a(k, d){ var x = A[k]; return (x && typeof x.basis === "number" && isFinite(x.basis)) ? x.basis : d; }
@@ -1171,6 +1174,9 @@ html,body{height:100%}
     if(H.jaar){ Object.keys(H.jaar).forEach(function(st){ var j = H.jaar[st]; if(j && (j.regen + j.gewoon + j.top + j.stil) === 52) SEASON_STAD[st] = j; }); }
     if(SEASON_STAD.Kumasi) SEASON = SEASON_STAD.Kumasi;
   })();
+  /* 0.180: de gedeelde rekensom (wassom.js) is de bron; de getallen hierboven volgen die */
+  if(window.HE_WASSOM){ (function(C){ K = C.K; ERF = C.ERF; SAMEN_T = C.SAMEN_T; POT_T = C.POT_T; DATA = C.DATA; KEUR = C.KEUR; VERVOER = C.VERVOER; VERZ = C.VERZ;
+    ONDERH = C.ONDERH; VERV = C.VERV; ZEEP_STD = C.ZEEP_STD; WATER_STD = C.WATER_STD; WD = C.WD; HV_TEIL = C.HV_TEIL; CAP_MIN = C.CAP_MIN; WATER_GIRO = C.WATER_GIRO; })(window.HE_WASSOM.C); }
   /* het jaar van de stad bij de gekozen munt (andere steden gelijk aan Kumasi tot er eigen data is) */
   function seasonNu(){ var st = { ghs:"Kumasi", kes:"Kitale", gnf:"Conakry", xof:"Dakar" }[curObj().id]; return SEASON_STAD[st] || SEASON; }
   function bandOpts(t){ var lo = t[0], ba = t[1], hi = t[2]; function m(a, c){ var v = (a + c) / 2; return Math.abs(v - Math.round(v)) < 1e-9 ? v : Math.ceil(v); }
@@ -1194,6 +1200,16 @@ html,body{height:100%}
     { id:"min",   row:3, cls:"giro", shape:"frame", short:"Minuten", lbl:"Minuten per wasbeurt in Giro",                             opts:[30,35,40,50,60],   def:2, kind:"min",   ico:"frame" }
   ];
   var IX = {}; VARS.forEach(function(v, i){ IX[v.id] = i; });
+  /* 0.180: de standaardstand van elk vakje komt uit het Rekenhart; de andere standen blijven eromheen */
+  (function(){
+    var H = window.HE_REKENHART || {}, W = H.wassen || {}, A = H.algemeen || {};
+    function b(o, k){ var x = o[k]; return (x && typeof x.basis === "number" && isFinite(x.basis)) ? x.basis : null; }
+    function zet(id, val){ if(val == null) return; var x = VARS[IX[id]], o = x.opts.slice(); o[x.def] = Math.round(val * 100) / 100;
+      for(var i = 1; i < o.length; i++){ if(!(o[i] > o[i - 1])) return; } x.opts = o; }
+    zet("teil", b(W, "teil_dag")); zet("hand", b(W, "hand_dag")); zet("water", WATER_STD); zet("zeep", ZEEP_STD);
+    var nb = b(W, "niet_betalen"); if(nb != null) zet("bet", Math.round((1 - nb) * 100) / 10);
+    zet("min", b(A, "min_wasbeurt")); zet("vrouw", b(A, "wasvrouwen"));
+  })();
 
   var idxState = VARS.map(function(x){ return x.def; });
   var customVal = VARS.map(function(){ return null; });
@@ -1230,51 +1246,10 @@ html,body{height:100%}
 
   /* Eén week (GH₵ per week, één binnenplaats met één Giro) */
   function calcWeek(ov, stil){
+    /* 0.180 (besluit John 12-12): de rekensom staat in wassom.js, dezelfde als in Alle details! */
     function v(id){ return (ov && ov[id] != null) ? ov[id] : g(id); }
-    var klant = v("klant"), bet = clamp(v("bet"), 0, 10), teil = Math.max(0, v("teil"));
-    var n = Math.max(1, Math.round(v("vrouw"))), dagen = clamp(Math.round(v("dagen")), 1, 7);
-    var hand = Math.max(0, v("hand")), huur = v("huur"), huurR = v("huurR"), vast = Math.max(0, v("vast"));
-    var water = Math.max(0, v("water")), zeep = Math.max(0, v("zeep")), mins = clamp(v("min"), 10, 120);
-    var klantZeep = zeep <= 1e-9;                     /* zeep 0 = de klant brengt zelf zeep; dan zakt de klantprijs */
-    var kEff = klant - (klantZeep ? ZEEP_STD : 0);
-    var waterM = water * WATER_GIRO;
-    var capDay = CAP_MIN / mins;
-    var tM = Math.min(teil, capDay), capHit = teil > capDay + 1e-9;
-    var dW = Math.min(dagen, 6), sunday = dagen >= 7 ? 1 : 0;
-    var mdPer = Math.min(WD, dW / n), hdPer = WD - mdPer;
-    var idle = Math.max(0, dW - n * WD);
-    var regen = dagen <= 4;
-    var huurRE = Math.min(huurR, huur);              /* regenhuur nooit hoger dan de gewone huur */
-    var huurE = Math.max(ERF, regen ? huurRE : huur);/* nooit minder dan het deel dat op de binnenplaats blijft */
-    var pay = bet / 10;
-    var R = { isYear:false, stil:!!stil, klant:klant, kEff:kEff, klantZeep:klantZeep, bet:bet, pay:pay, teil:teil, tM:tM, capDay:capDay, capHit:capHit,
-      vrouwen:n, dagen:dagen, dW:dW, sunday:sunday, mdPer:mdPer, hdPer:hdPer, idle:idle, hand:hand, huur:huur, huurR:huurR, huurE:huurE,
-      regenClip: huurR > huur + 1e-9, huurLaag: huur < ERF - 1e-9, regen:regen, vast:vast, water:water, waterM:waterM, zeep:zeep, mins:mins,
-      data:DATA, reserve:RESERVE_WK, inleg:INLEG_WK, weeks:1 };
-    if(stil){
-      R.T = 0; R.Tw = 0; R.Ts = 0; R.P = 0; R.machDay = 0; R.handDay = 0; R.vrouwHand = 0; R.vrouwMach = 0; R.ex = 0;
-      R.zwaarMinder = 0; R.machTeilen = 0; R.samenT = 0; R.potT = 0; R.afdr = 0;
-      R.samen = vast; R.afst = vast; R.gp = -vast - DATA - vast - RESERVE_WK;
-    } else {
-      R.machDay = tM * (pay * (kEff - huurE) - zeep - waterM);
-      R.handDay = hand * (pay * kEff - zeep - water);
-      R.vrouwHand = WD * R.handDay;
-      R.vrouwMach = mdPer * R.machDay + hdPer * R.handDay;
-      R.ex = R.vrouwMach - R.vrouwHand;
-      R.zwaarMinder = mdPer * hand;                    /* teilen per week die ze niet meer met de hand schrobt */
-      R.machTeilen = mdPer * tM;
-      R.Tw = n * mdPer * tM; R.Ts = sunday * Math.min(HV_TEIL, capDay); R.T = R.Tw + R.Ts; R.P = R.T * pay;
-      R.samenT = SAMEN_T * R.P; R.potT = POT_T * R.P; R.afdr = (huurE - ERF) * R.P;
-      R.samen = vast + R.samenT; R.afst = R.samen;
-      R.gp = R.afdr - vast - DATA - R.afst - RESERVE_WK;
-    }
-    R.marginMach = kEff - huurE - zeep - waterM;
-    R.over = R.gp - INLEG_WK;
-    R.pot = R.potT + RESERVE_WK;
-    R.teilWk = R.T;
-    R.vrouwExEur = R.ex / K; R.erfEur = R.samen / K; R.afstEur = R.afst / K; R.gpEur = R.gp / K;
-    R.capInfo = capHit ? { m:Math.round(mins), c:Math.floor(capDay * 10) / 10 } : null;
-    return R;
+    return window.HE_WASSOM.week({ klant:v("klant"), bet:v("bet"), teil:v("teil"), vrouw:v("vrouw"), dagen:v("dagen"), hand:v("hand"),
+      huur:v("huur"), huurR:v("huurR"), vast:v("vast"), water:v("water"), zeep:v("zeep"), mins:v("min"), reserve:RESERVE_WK, inleg:INLEG_WK }, stil);
   }
 
   /* Eén jaar: mix van weken op basis van JULLIE keuzes (regen: hooguit 4 dagen en 2 klanten minder die betalen;
@@ -4584,7 +4559,7 @@ html,body{height:100%}
     set("fl-nerd", FT("Nerd"));
     set("f-edit", FT("Eigen getal"));
     set("custom-lbl", FT("Eigen getal"));
-    set("foot-ver", FT("versie") + " 0.179");
+    set("foot-ver", FT("versie") + " 0.180");
     var cper = $("c-per"); if(cper) cper.textContent = PER === "j" ? FT("Jaar") : (PER === "d" ? FT("Dag") : FT("Week"));
     var fper = $("f-per"); if(fper) fper.textContent = PER === "j" ? FT("Per jaar") : (PER === "d" ? FT("Per dag") : FT("Per week"));
     var wp = $("week-pill"); if(wp) wp.textContent = WV === 1 ? FT("Regenweek") : (WV === 2 ? FT("Topweek") : FT("Gewone week"));

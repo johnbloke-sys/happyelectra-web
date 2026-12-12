@@ -236,7 +236,8 @@ details summary{min-height:44px;display:list-item;padding-top:10px;padding-botto
 .s7star.on{color:#f2a900;background:#fff3cc}
 .s7ok{margin:12px 0 0;font-weight:600}
 </style>
-<script src="rekenhart.js?v=0.179"></script>
+<script src="rekenhart.js?v=0.180"></script>
+<script src="wassom.js?v=0.180"></script>
 <script>/* 0.176 (besluit John 12-12): één bron. RKB(blok, sleutel, reserve) = basis uit het Rekenhart; RKnl/RKen = getal met komma of punt */
 window.RKB=function(b,k,d){ try{ var x=window.HE_REKENHART[b][k]; return (x&&typeof x.basis==="number"&&isFinite(x.basis))?x.basis:d; }catch(e){ return d; } };
 window.RKK=function(){ try{ var k=window.HE_REKENHART.algemeen.koers.basis; if(k>0) return k; }catch(e){} try{ var k2=window.HE_REKENHART.koers; if(k2>0) return k2; }catch(e){} return 13; };
@@ -1430,7 +1431,7 @@ const PRESET = {
   hh_mix:{hkGroot:0,hkKlein:4,hkZakje:0,gasMaat:3,gasKeer:1,gasBedrag:62,hkRest:20,gasRest:50}};
 const seenN=new Set(); const BASE0 = Object.assign({}, BASE); /* vaste testwaarden voor de Rekencontrole: gedeelde instellingen uit de database mogen die niet veranderen */
 let S = Object.assign({}, BASE);
-let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ /* 0.95 */ /* 0.96 */ /* 0.97 */ /* 0.134 */ /* 0.135 */ modelStamp="12-12-2026 10:37 (version 0.179)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
+let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ /* 0.95 */ /* 0.96 */ /* 0.97 */ /* 0.134 */ /* 0.135 */ modelStamp="12-12-2026 11:13 (version 0.180)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
 window.__cur=function(){return curPref};
 
 /* ---------- Rollen ---------- */
@@ -1579,7 +1580,7 @@ const TRL={}, TRLOAD={}, TRDONE=new Set();
 const trKey=s=>String(s).replace(/<[^>]*>/g,"").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim().replace(/(GH₵|GNF|KSh|€)/g,"¤").replace(/\d{1,3}(?:[   ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)*/g,"#"); /* 0.178: ook bedragen met een spatie als duizendteken (Frans: 1 142) zijn één getal */
 const trFill=(tpl,src)=>{ const s=String(src).replace(/<[^>]*>/g,""), cur=s.match(/GH₵|GNF|KSh|€/g)||[], nums=s.match(/\d{1,3}(?:[   ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)*/g)||[]; let ci=0,ni=0; return tpl.replace(/¤|#/g,m=>m==="¤"?(cur[ci++]||""):(nums[ni++]||"")); };
 const TRX=(src,l)=>{ if(!l||!TRL[l]||typeof src!=="string"||!src) return null; if(/<(li|ul|ol|table|tr|td|div|h3)\b/i.test(src)) return null; const e=TRL[l][trKey(src)]; return e?trFill(e,src):null; };
-function ensureTR(){ ["tw","sw","su","es","fr"].forEach(l=>{ if((uiLang===l||lang===l)&&!TRL[l]&&!TRLOAD[l]){ TRLOAD[l]=1; const s=document.createElement("script"); s.src="tr_"+l+".js?v=0.179"; s.onload=()=>{ try{ TRL[l]=(window.__TRL||{})[l]||{}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=true; ln.textContent=""; } applyAll(); }catch(e){} }; s.onerror=()=>{ TRL[l]={}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=false; ln.textContent=({fr:"La traduction n’a pas pu se charger sans internet. Connectez-vous une fois pour la garder sur votre téléphone.",es:"La traducción no se pudo cargar sin internet. Conéctate una vez para guardarla en tu teléfono.",sw:"Tafsiri haikuweza kupakia bila intaneti. Unganisha mara moja ili ihifadhiwe kwenye simu yako.",tw:"Nkyerɛaseɛ no antumi amma a intanɛt nni hɔ. Fa wo ho bɔ intanɛt mpɛn baako na ɛbɛtena wo telefon so.",su:"Xui maliga mu nɔxi faade internɛti mu na. Internɛti sɔtɔ sanya keren alako a xa lu i xa telefɔni ma."})[l]||"Translation file could not load offline. Reconnect once to keep it on your phone."; } }; document.head.appendChild(s); } }); }
+function ensureTR(){ ["tw","sw","su","es","fr"].forEach(l=>{ if((uiLang===l||lang===l)&&!TRL[l]&&!TRLOAD[l]){ TRLOAD[l]=1; const s=document.createElement("script"); s.src="tr_"+l+".js?v=0.180"; s.onload=()=>{ try{ TRL[l]=(window.__TRL||{})[l]||{}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=true; ln.textContent=""; } applyAll(); }catch(e){} }; s.onerror=()=>{ TRL[l]={}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=false; ln.textContent=({fr:"La traduction n’a pas pu se charger sans internet. Connectez-vous une fois pour la garder sur votre téléphone.",es:"La traducción no se pudo cargar sin internet. Conéctate una vez para guardarla en tu teléfono.",sw:"Tafsiri haikuweza kupakia bila intaneti. Unganisha mara moja ili ihifadhiwe kwenye simu yako.",tw:"Nkyerɛaseɛ no antumi amma a intanɛt nni hɔ. Fa wo ho bɔ intanɛt mpɛn baako na ɛbɛtena wo telefon so.",su:"Xui maliga mu nɔxi faade internɛti mu na. Internɛti sɔtɔ sanya keren alako a xa lu i xa telefɔni ma."})[l]||"Translation file could not load offline. Reconnect once to keep it on your phone."; } }; document.head.appendChild(s); } }); }
 function trDOM(){ TRDONE.forEach(n=>{ if(n.__o!==undefined&&n.isConnected&&n.nodeValue===n.__t) n.nodeValue=n.__o; }); TRDONE.clear(); const l=uiLang; if(!TRL[l]||l==="en"||l==="nl") return; const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const v=n.nodeValue; if(!v||v.trim().length<3) return NodeFilter.FILTER_REJECT; const p=n.parentNode; if(!p||/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(p.tagName)) return NodeFilter.FILTER_REJECT; if(p.closest&&p.closest('.notr')) return NodeFilter.FILTER_REJECT; return NodeFilter.FILTER_ACCEPT; }}); const list=[]; let n; while((n=w.nextNode())) list.push(n); list.forEach(n=>{ const v=n.nodeValue, lead=v.match(/^\s*/)[0], trail=v.match(/\s*$/)[0], core=v.trim(); let r=TRX(core,l); /* 19-11-2026: was const: de zin-voor-zin vertaling gaf een fout en brak alle vertalingen af */ if(!r&&core.length>18){ /* 30-10-2026: gemengde tekstknoop (deels vertaald, deels Engels): per zin vertalen */ const ps=core.split(/(?<=[.!?])(?=[A-ZÁÉÍÓÚÑÀÂÊÔÇ¡¿])|(?<=[.!?])\s+/); if(ps.length>1){ let ch=false; const o=ps.map(p=>{ const q=TRX(p.trim(),l); if(q){ ch=true; return q; } return p; }); if(ch) r=o.join(" "); } } if(r&&r!==core){ n.__o=v; n.nodeValue=lead+r+trail; n.__t=n.nodeValue; TRDONE.add(n); } }); document.querySelectorAll("[aria-label],[title],[placeholder]").forEach(el=>{ ["aria-label","title","placeholder"].forEach(at=>{ const cur=el.getAttribute(at); if(!cur||cur.trim().length<3) return; const ok="__oa_"+at; if(el[ok]===undefined) el[ok]=cur; const r=TRX(el[ok].trim(),l); if(r&&r!==cur) el.setAttribute(at,r); }); }); }
 const t = k => { if(TX[uiLang]&&TX[uiLang][k]!==undefined) return TX[uiLang][k]; if(lang==="tw"){ const x=TRX(T.en[k],"tw"); if(x) return x; if(T.tw[k]!==undefined) return T.tw[k]; twMiss("t:"+k); return T.en[k]||k; } if(lang==='en'&&uiLang!=='en'){ const x=TRX(T.en[k],uiLang); if(x) return x; } return (T[lang] && T[lang][k]) || T.nl[k] || k; };
 const Xl=(a,b,c)=>lang==="nl"?a:(lang==="tw"?(TRX(b,"tw")||((c===undefined||c==="")?(twMiss(a),b):c)):(TRX(b,uiLang)||b)); /* 30-10-2026: vertaalbestanden eerst; lege Twi-tekst valt terug op Engels */
@@ -6672,7 +6673,7 @@ const JOHNZIN=()=>adT(
 const AL=(HR&&HR.algemeen)||{}, BW=(HR&&HR.bouwen)||{};
 const K=(AL.koers&&AL.koers.basis>0)?AL.koers.basis:((HR&&HR.koers>0)?HR.koers:13); /* GH₵ per euro (Rekenhart A1) */
 /* 0.176 (besluit John 12-12): alle bouwbedragen uit het Rekenhart, blok BOUWEN (GH₵); reserve = stand 12-12 */
-const BWR={vergoedingen:2831,paneel:1651,motoren:870,frame:2707,ton:417,aandrijving:485,laadregelaar:442,accus:240,veiligheid:572,voedingskast:520,tellers:208,begrenzer:88,thermostaten:346,afvoerput:112,gereedschap:754,vervoer:242,waterleiding:322,machine:12807,keuren_volgen:1996,pakket_erf:2036,eerste_stap:18915,extra_erf:14843};
+const BWR={vergoedingen:2831,paneel:1651,motoren:870,frame:2961,ton:417,aandrijving:485,laadregelaar:489,accus:240,veiligheid:572,voedingskast:520,tellers:208,begrenzer:88,thermostaten:346,afvoerput:142,gereedschap:754,vervoer:242,waterleiding:322,machine:13138,pakket_erf:2036,eerste_stap:19246,extra_erf:15174}; /* 0.180: onderdelenlijst leidend (besluit John 12-12) */
 const bw=k=>{ const x=BW[k]; return (x&&typeof x.basis==='number'&&isFinite(x.basis))?x.basis:BWR[k]; };
 const bwL=k=>{ const x=BW[k]; return (x&&typeof x.laag==='number')?x.laag:null; }, bwH=k=>{ const x=BW[k]; return (x&&typeof x.hoog==='number')?x.hoog:null; };
 const al=(k,d)=>{ const x=AL[k]; return (x&&typeof x.basis==='number'&&isFinite(x.basis))?x.basis:d; };
@@ -6723,15 +6724,9 @@ const n2=v=>Number(v).toLocaleString(adLoc(),{minimumFractionDigits:2,maximumFra
 /* vervangingen per jaar; de accu's gaan standaard 1,8 jaar mee (zit al in het Rekenhart) */
 function verv(L){ return P.verv-B.ACCU*(Math.ceil(B.LOOPTIJD/B.ACCUL)-1)/B.LOOPTIJD+B.ACCU*Math.max(0,Math.ceil(B.LOOPTIJD/L)-1)/B.LOOPTIJD; }
 /* één week op één binnenplaats met één Giro (GH₵); zelfde som als calcWeek in het festival */
-function week(o){
-  const pay=o.pay, teil=o.teil, dagen=o.dagen, mdPer=Math.min(WD,Math.min(dagen,6)/VROUW), hdPer=WD-mdPer, sun=dagen>=7?1:0;
-  const huurE=Math.max(P.erf,dagen<=4?Math.min(P.huurR,P.huur):P.huur);
-  const res=o.res;
-  if(o.stil) return {T:0,P:0,ex:0,samen:P.vast,afst:P.vast,afdr:0,potT:0,gp:-P.vast-P.data-P.vast-res};
-  const machDay=teil*(pay*(P.klant-huurE)-P.zeep-P.water*WGIRO), handDay=P.hand*(pay*P.klant-P.zeep-P.water);
-  const ex=(mdPer*machDay+hdPer*handDay)-WD*handDay;
-  const T=VROUW*mdPer*teil+sun*o.hv, Pb=T*pay, samen=P.vast+P.samenT*Pb, afdr=(huurE-P.erf)*Pb;
-  return {T:T,P:Pb,ex:ex,samen:samen,afst:samen,afdr:afdr,potT:P.potT*Pb,gp:afdr-P.vast-P.data-samen-res};
+function week(o){ /* 0.180 (besluit John 12-12): dezelfde rekensom als het festival, uit wassom.js */
+  return window.HE_WASSOM.week({klant:P.klant,bet:(o.pay||0)*10,teil:o.teil||0,vrouw:VROUW,dagen:o.dagen,hand:P.hand,huur:P.huur,huurR:P.huurR,vast:P.vast,
+    water:P.water,zeep:P.zeep,mins:al('min_wasbeurt',40),hv:o.hv,reserve:o.res,inleg:0},!!o.stil);
 }
 function calc(s){
   const oh=(s.oh==null?1:s.oh);
@@ -6758,7 +6753,7 @@ function meer(items){ return '<details class="admeer"><summary>'+adT("Meer","Mor
 function knob(id,lab,min,max,step,val,fmt){ return '<label class="adkn"><span>'+lab+': <b id="adv-'+id+'">'+fmt(val)+'</b></span><input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'" data-ad="'+id+'" aria-label="'+lab+'"></label>'; }
 function hand(waarom,wat){ return '<p class="adhand"><b>'+adT("Waarom dit hoofdstuk?","Why this chapter?")+'</b> '+waarom+'<br><b>'+adT("Wat jij hier kunt doen:","What you can do here:")+'</b> '+wat+'</p>'; }
 /* 0.176 (besluit John 12-12): per hoofdstuk een knop 'Klopt dit niet?'; de regels van het Rekenhart gaan onzichtbaar mee */
-const KLOPT_REGELS={1:"P1 P2 P4 P5",2:"B1-B19",3:"3 6 12",4:"-",5:"1-20 jaar A7",6:"K7 K8 K9 B20",7:"B18 B20 B21 A9 A10",8:"-",9:"B20 B22 P1 P2 A12",10:"1-20 jaar",11:"A12-A17"};
+const KLOPT_REGELS={1:"P1 P2 P4 P5",2:"B1-B18",3:"3 6 12",4:"-",5:"1-20 jaar A7",6:"K7 K8 K9 B20",7:"B18 B20 B21 A9 A10",8:"-",9:"B20 B22 P1 P2 A12",10:"1-20 jaar",11:"A12-A17"};
 function kloptHTML(nr){ const o=[["hoog",adT("Te hoog","Too high")],["laag",adT("Te laag","Too low")],["bron",adT("Ik heb een betere bron","I have a better source")],["snap",adT("Ik begrijp het niet","I don't understand it")]];
   return '<div class="adklopt" data-nr="'+nr+'"><p><b>'+adT("Klopt dit niet?","Is this not right?")+'</b> '+adT("Tik wat je vindt. John beslist; wat verandert, zie je bij de stand van de getallen.","Tap what you think. John decides; what changes, you see with the date of the numbers.")+'</p><div class="adkloptk">'+o.map(x=>'<button type="button" class="advbtn adkk" data-k="'+x[0]+'">'+x[1]+'</button>').join("")+'<button type="button" class="advbtn adkk" data-k="anders">'+adT("Anders, namelijk …","Other, namely …")+'</button></div><div class="adkloptx" hidden><textarea rows="2" maxlength="600" aria-label="'+adT("Jouw uitleg of bron","Your explanation or source")+'"></textarea><button type="button" class="advbtn adkks">'+adT("Verstuur","Send")+'</button></div><p class="adklopts" hidden aria-live="polite"></p></div>'; }
 function kloptSend(nr,k,txt,st){ const now=new Date().toISOString(), lg=adLg();
@@ -6791,7 +6786,7 @@ function routesBar(){
   return '<div class="adroutes" role="group" aria-label="'+adT("Kies je route","Choose your route")+'">'
     +'<button type="button" class="adroute" data-route="snel">'+adT("1. Snel overzicht","1. Quick overview")+'<small>'+adT("Het oordeel, de pers en de binnenplaats (hoofdstuk 1 en 3)","The verdict, the press and the compound (chapter 1 and 3)")+'</small></button>'
     +'<button type="button" class="adroute" data-route="verhaal">'+adT("2. Het verhaal in cijfers","2. The story in numbers")+'<small>'+adT("Hoofdstuk 1 tot en met 11 rustig doorlezen","Read chapters 1 to 11 calmly")+'</small></button>'
-    +'<button type="button" class="adroute" data-route="reken">'+adT("3. Zelf doorrekenen","3. Calculate yourself")+'<small>'+adT("Direct naar de schuifknoppen (hoofdstuk 5, 9 en 12)","Straight to the sliders (chapter 5, 9 and 12)")+'</small></button>'
+    +'<button type="button" class="adroute" data-route="reken">'+adT("3. Zelf doorrekenen","3. Calculate yourself")+'<small>'+adT("Direct naar de schuifknoppen (hoofdstuk 5 en 9)","Straight to the sliders (chapter 5 and 9)")+'</small></button>'
     +'</div><div id="adtermbox" class="adtermbox" hidden aria-live="polite"></div>';
 }
 function tegels(){
@@ -6834,7 +6829,7 @@ function html(){ const R=calc(ST);
     knob("persn",adT("Hoeveel wasvrouwen gebruiken de pers","How many washerwomen use the press"),(PW.wasvrouwen&&PW.wasvrouwen.laag)||1,(PW.wasvrouwen&&PW.wasvrouwen.hoog)||4,1,EX.persn,v=>v)+
     '<div id="ad1res" aria-live="polite"></div>'+
     ul([
-      adT("Volgens de onderdelenlijst kost de losse Natte Kleding Pers ongeveer "+eur(PERS_EUR)+" ("+eur(PERS_VERG)+" vergoeding voor de bouwer en "+eur(PERS_MAT)+" materiaal); het complete startpakket (met waslijnen en voorweekbakken) kost "+eur(PAK_EUR)+", zie hoofdstuk 6.","According to the parts list, the Wet Clothes Press itself costs about "+eur(PERS_EUR)+" ("+eur(PERS_VERG)+" builder fee and "+eur(PERS_MAT)+" materials); the full starter package (with washing lines and pre-soak bins) costs "+eur(PAK_EUR)+", see chapter 6."),
+      adT("Volgens de onderdelenlijst kost de losse Natte Kleding Pers ongeveer "+eur(PERS_EUR)+": "+eur(PERS_VERG)+" vergoeding voor de bouwer en "+eur(PERS_MAT)+" materiaal. Het complete startpakket met waslijnen en voorweekbakken kost "+eur(PAK_EUR)+", zie hoofdstuk 6.","According to the parts list, the Wet Clothes Press itself costs about "+eur(PERS_EUR)+" ("+eur(PERS_VERG)+" builder fee and "+eur(PERS_MAT)+" materials); the full starter package (with washing lines and pre-soak bins) costs "+eur(PAK_EUR)+", see chapter 6."),
       adT("Een bouwer zaagt, boort en vijlt het staal zelf en bouwt de pers op de binnenplaats. Alles zit vast met bouten; er wordt niets gelast.","A builder saws, drills and files the steel and builds the press in the compound. Everything is bolted together; nothing is welded."),
       adT("Hij is goed als hij 20 keer achter elkaar perst zonder te haperen.","It passes the test if it presses 20 times in a row without getting stuck.")
     ])+
@@ -6853,7 +6848,7 @@ function html(){ const R=calc(ST);
     knob("prijs",adT("Prijzen in Kumasi: laag, basis of hoog","Prices in Kumasi: low, base or high"),0,2,1,EX.prijs,v=>[adT("laag","low"),adT("basis","base"),adT("hoog","high")][v])+
     '<div id="ad2res" aria-live="polite"></div>'+
     ul([
-      adT("Keuren en 2 maanden volgen kost daarnaast "+eur(VOLG_EUR)+". De marge van de onderdelen zie je met de knop hierboven.","Inspection and 2 months of follow-up cost another "+eur(VOLG_EUR)+". You can see the range of the parts with the slider above."),
+      adT("Keuren en begeleiden zitten al in de vergoedingen (groep 1). De marge van de onderdelen zie je met de knop hierboven.","Inspection and guidance are already included in the fees (group 1). You can see the range of the parts with the slider above."),
       adT("Leeg ongeveer 93 kg; naar eerste schatting wast hij ongeveer "+Math.floor(al('zon_min',330)/al('min_wasbeurt',40))+" teilen op een zonnige dag.","Empty about 93 kg; as a first estimate it washes about "+Math.floor(al('zon_min',330)/al('min_wasbeurt',40))+" tubs on a sunny day."),
       adT("Grootste onzekerheid: de tweedehands motor en de accu's. Die meten we eerst.","Biggest uncertainty: the second-hand motor and the batteries. We measure those first.")
     ])+
@@ -6977,26 +6972,23 @@ grpMeer(adT("4. Water en afvalwater","4. Water and wastewater"),[
     adT("Van de eerste Data Collectors tot de eerste wasmachine","From the first Data Collectors to the first washing machine"),
     adT("Van de eerste Data Collectors tot een wasmachine die goed draait: stap voor stap, op afstand, met kleine betaalde taken.","From the first Data Collectors to a washing machine running well: step by step, remotely, with small paid tasks."),
     hand(adT("Elke stap leert ons iets voor de volgende.","Every step teaches us something for the next."),
-         adT("Bekijk de richtdata; het zijn richtdata, geen deadlines.","Look at the target dates; they are target dates, not deadlines."))+
+         adT("Bekijk de stappen, één voor één.","Look at the steps, one by one."))+
     '<ol class="adtl">'+[
-      [adT("2 dec","2 Dec"),adT("Data Collectors zoeken","Finding Data Collectors")],
-      [adT("9 dec","9 Dec"),adT("Interviews met jongvolwassenen","Interviews with young adults")],
-      [adT("23 dec","23 Dec"),adT("De beste binnenplaatsen zoeken","Finding the best compounds")],
-      [adT("na de Data Collectors","after the Data Collectors"),adT("John tekent de machines in SketchUp (een tekenprogramma voor 3D-tekeningen; de gratis versie werkt in je browser, kijk op sketchup.com), als het potentieel bewezen is","John draws the machines in SketchUp (a 3D drawing tool; the free version works in your browser, see sketchup.com), once the potential is proven")],
-      [adT("rond de feestdagen","around holidays"),adT("We houden rekening met lokale feestdagen, ramadan, kerkdagen en familiegebeurtenissen; de planning schuift rustig mee","We take into account local holidays, Ramadan, church days and family events; the schedule shifts along calmly")],
-      [adT("20 jan","20 Jan"),adT("Waslijnen, als kennismaking","Washing lines, as an introduction")],
-      [adT("27 jan","27 Jan"),adT("Een paar teilen","A few wash tubs")],
-      [adT("3 feb","3 Feb"),adT("Natte Kleding Pers bouwen en testen","Building and testing the Wet Clothes Press")],
-      [adT("10 feb","10 Feb"),adT("Eerste wasmachine bouwen","Building the first washing machine")],
-      [adT("30 mrt","30 Mar"),adT("Eerste wasmachine draait 3 weken","First washing machine running for 3 weeks")],
-      [adT("29 jun","29 Jun"),adT("E-koken, 3 maanden na de eerste wasmachine","Electric cooking, 3 months after the first washing machine")]
-    ].map(x=>'<li><b>'+x[0]+'</b> '+x[1]+'</li>').join("")+'</ol>'+
-    knob("tempo",adT("Hoe snel gaat het?","How fast does it go?"),0,2,1,EX.tempo,v=>[adT("snel","fast"),adT("zoals gepland","as planned"),adT("traag","slow")][v])+
-    '<div id="ad8res" aria-live="polite"></div>'+
+      adT("Data Collectors zoeken","Finding Data Collectors"),
+      adT("Interviews met jongvolwassenen","Interviews with young adults"),
+      adT("De beste binnenplaatsen zoeken","Finding the best compounds"),
+      adT("John tekent de machines in SketchUp (een tekenprogramma voor 3D-tekeningen; de gratis versie werkt in je browser, kijk op sketchup.com), als het potentieel bewezen is","John draws the machines in SketchUp (a 3D drawing tool; the free version works in your browser, see sketchup.com), once the potential is proven"),
+      adT("We houden rekening met lokale feestdagen, ramadan, kerkdagen en familiegebeurtenissen; de planning schuift rustig mee","We take into account local holidays, Ramadan, church days and family events; the schedule shifts along calmly"),
+      adT("Waslijnen, als kennismaking","Washing lines, as an introduction"),
+      adT("Een paar teilen","A few wash tubs"),
+      adT("Natte Kleding Pers bouwen en testen","Building and testing the Wet Clothes Press"),
+      adT("Eerste wasmachine bouwen","Building the first washing machine"),
+      adT("Eerste wasmachine draait 3 weken","First washing machine running for 3 weeks"),
+      adT("E-koken, 3 maanden na de eerste wasmachine","Electric cooking, 3 months after the first washing machine")
+    ].map(x=>'<li>'+x+'</li>').join("")+'</ol>'+
     ul([
       adT("Bijna alles wordt in Kumasi gekocht, niets in Nederland.","Almost everything is bought in Kumasi, nothing in the Netherlands."),
-      adT("Elke volgende machine pas na 4 weken succes van de vorige, één tegelijk.","Each next machine only after 4 weeks of success with the previous one, one at a time."),
-      adT("Een richtdatum schuift mee met wat er gebeurt; probeer het met de knop hierboven.","A target date shifts with what happens; try it with the slider above.")
+      adT("Elke volgende machine pas na 4 weken succes van de vorige, één tegelijk.","Each next machine only after 4 weeks of success with the previous one, one at a time.")
     ]));
 
   const b9=blok(9,
@@ -7039,7 +7031,7 @@ grpMeer(adT("4. Water en afvalwater","4. Water and wastewater"),[
     hand(adT("Duidelijke afspraken bevorderen samenwerking.","Clear agreements help people work together."),
          adT("Reken met de knoppen zelf een vergoeding uit, en mail John als iets niet klopt.","Calculate a fee yourself with the sliders, and email John if something is not right."))+
     ul([
-      adT("Iedereen heeft er baat bij: de wasvrouw verdient meer, de mama krijgt een vaste vergoeding, de dochter en de bouwers krijgen een vergoeding per taak. De apparaten blijven van het project, zodat onderhoud en reparatie altijd geregeld zijn.","Everyone benefits: the washerwoman earns more, the Mama gets a fixed fee, the daughter and builders get a fee per task. The devices stay project property, so maintenance and repairs are always taken care of."),
+      adT("Iedereen heeft er baat bij: ons doel is dat de wasvrouw meer verdient (dat meten we eerst), de mama krijgt een vaste vergoeding, de dochter en de bouwers krijgen een vergoeding per taak. De apparaten blijven van het project, zodat onderhoud en reparatie altijd geregeld zijn.","Everyone benefits: our goal is that the washerwoman earns more (we measure that first), the Mama gets a fixed fee, the daughter and builders get a fee per task. The devices stay project property, so maintenance and repairs are always taken care of."),
       JOHNZIN(),
       adT("We beloven alleen wat bewezen is.","We only promise what is proven."),
       adT("Alle datums zijn richtdatums: een doel waar we naartoe werken, geen harde afspraak. Loopt iets anders, dan schuift de datum mee.","All dates are target dates: a goal we work towards, not a hard promise. If something changes, the date shifts along."),
@@ -7052,7 +7044,7 @@ grpMeer(adT("4. Water en afvalwater","4. Water and wastewater"),[
   const b11k='<h4>'+adT("Reken zelf een vergoeding uit","Calculate a fee yourself")+'</h4>'+knob("vak",adT("Welk werk","Which work"),0,5,1,EX.vak,v=>vakName(v))+knob("min",adT("Hoeveel minuten","How many minutes"),15,480,15,EX.min,v=>v+" min")+'<div id="ad11res" aria-live="polite"></div>';
   const b12='<details class="grp adblok rbox kblauw" data-nr="12" id="ad12"><summary><span>'+adT("Hoofdstuk 12. Voor wie alles zelf wil instellen","Chapter 12. For anyone who wants to adjust everything")+'<br><small class="adkern">'+adT("Alle knoppen uit het rekenmodel. Rekent met ons rekenblad, stand van de getallen "+AD_DATUM+".","All sliders from the calculation model. Uses our spreadsheet, numbers as of "+AD_DATUM+".")+'</small></span></summary><div class="grp-body" id="ad12body"></div></details>';
   return '<section class="part"><h2>'+adT("Alle details!","All details!")+'</h2><p class="lead">'+adT("Dit is ons verhaal in getallen: van een eenvoudige Natte Kleding Pers naar wasmachines en koken op stroom. Geen machine van buitenaf: jullie wijk denkt mee over ontwerp, prijs, regels en wat er met de opbrengst gebeurt. Een pers kost "+eur(PERS_EUR)+" en een wasmachine "+eur(MACH_EUR)+", met al het werk. Kies hieronder je route, of open direct een hoofdstuk.","This is our story in numbers: from a simple Wet Clothes Press to washing machines and electric cooking. No machine imposed from outside: your neighbourhood helps decide on design, price, rules and what happens with the income. A press costs "+eur(PERS_EUR)+" and a washing machine "+eur(MACH_EUR)+", including all work. Choose your route below, or open a chapter directly.")+'</p>'+routesBar()+tegels()+'</section>'+
-    '<div class="adblokken">'+b1+b2+b3+b4+b5+b6+b7+b8+b9+b10+b11.replace('</div></details>',b11k+'</div></details>')+b12+'</div>'+
+    '<div class="adblokken">'+b1+b2+b3+b4+b5+b6+b7+b8+b9+b10+b11.replace('</div></details>',b11k+'</div></details>')+'</div>'+
     '<div class="adfoot"><button type="button" class="advbtn" id="adreset">'+adT("Begin opnieuw","Start again")+'</button><a class="advbtn" id="admail" href="#">'+adT("Mail John je vragen en opmerkingen","Email John your questions and remarks")+'</a><p class="lead"><small>'+adT("Stand van de getallen: ","Numbers as of: ")+AD_DATUM+'.</small></p></div>';
 }
 
@@ -7091,7 +7083,7 @@ function update(){ const R=calc(ST);
     set("ad10res",'<p>'+adT("Naar de groeipot, per wasmachine per jaar na alle kosten: ","To the growth pot, per washing machine per year after all costs: ")+wasWordt(R.perEur,Rv.perEur,v=>eur(v))+'. '+(Rv.perEur>=0?adT("De binnenplaats betaalt zijn kosten dan nog zelf.","The compound still pays its own costs."):adT("Dan betaalt de binnenplaats zijn kosten <b>niet</b> zelf: daarom tellen we vooraf de teilen per wasvrouw.","Then the compound does <b>not</b> pay its own costs: that is why we count tubs per washerwoman beforehand."))+'</p>'); }
   { const vk=VAKKEN_BASE[EX.vak], vkn=vakName(EX.vak); set("adv-vak",vkn); set("adv-min",EX.min+" min");
     set("ad11res",'<p>'+EX.min+' '+adT("minuten","minutes")+' '+vkn.toLowerCase()+' = '+EX.min+' ÷ 60 × '+eur(vk[2]/K,2)+' '+adT("per uur","per hour")+' = '+eur(EX.min/60*vk[2]/K,2)+'.</p>'); }
-  set("ad3res",'<p>'+adT("Dat is ongeveer "+n1(ST.tpw)+" teilen per week. Mama en dochter krijgen samen dan ongeveer <b>GH₵ "+Math.ceil(R.week.samen-1e-9)+" per week</b>; John en Viviana evenveel. ","That is about "+n1(ST.tpw)+" tubs per week. Mama and daughter together receive about <b>GH₵ "+Math.ceil(R.week.samen-1e-9)+" per week</b>; John and Viviana the same. ")+per+'</p>');
+  set("ad3res",'<p>'+adT("Dat is ongeveer "+n1(ST.tpw)+" teilen per week. Mama en dochter krijgen samen dan ongeveer GH₵ "+Math.ceil(R.week.samen-1e-9)+" per week; John en Viviana evenveel. ","That is about "+n1(ST.tpw)+" tubs per week. Mama and daughter together receive about GH₵ "+Math.ceil(R.week.samen-1e-9)+" per week; John and Viviana the same. ")+per+'</p>');
   set("ad5res",'<p>'+per+' '+q+'</p><p>'+adT("Vervangingen per jaar: ","Replacements per year: ")+wasWordt(BASE.vervEur,R.vervEur,v=>eur(v))+'. '+adT("Bij "+n1(ST.zon/10)+" van de 10 delen zonnestroom kan de machine ongeveer "+n1(R.teilenDag)+" teilen per dag wassen (eerste schatting: 8 teilen bij volle zon; we meten het met de teller).","At "+ST.zon+" out of 100 solar power the machine can wash about "+n1(R.teilenDag)+" tubs per day (first estimate: 8 tubs in full sun; we measure it with the counter).")+'</p>');
   set("ad7res",'<p>'+adT("Met "+ST.mach+" machines gaat er samen per jaar ","With "+ST.mach+" machines, together per year ")+wasWordt(BASE.totEur,R.totEur,v=>eur(v))+adT(" naar de groeipot."," goes to the growth pot.")+'</p>');
   const m=document.getElementById("admail"); if(m){ const ch=changes(); m.href="mailto:happy.electra.africa@gmail.com?subject="+encodeURIComponent(adT("Vraag over Alle details!","Question about All details!"))+"&body="+encodeURIComponent(adT("Hoi John,\n\nIk heb Alle details! bekeken.","Hi John,\n\nI looked at All details!")+(ch.length?adT("\n\nDit heb ik veranderd:\n- ","\n\nWhat I changed:\n- ")+ch.join("\n- "):"")+adT("\n\nMijn vraag of opmerking:\n\n","\n\nMy question or remark:\n\n")); }
@@ -7125,7 +7117,7 @@ function pieHome(){ const pw=document.getElementById("piewrap"), jv=document.get
 function pieIn(){ const pw=document.getElementById("piewrap"), t=document.getElementById("ad6pies"); if(pw&&t){ t.appendChild(pw); pw.hidden=false; const h=pw.querySelector("h3"); if(h) h.hidden=true; } }
 function build(){ const host=document.getElementById("adNL"); if(!host) return; pieHome(); const old=document.getElementById("adOld");
   if(old&&old.parentNode!==document.getElementById("johnview")) document.getElementById("johnview").appendChild(old);
-  host.innerHTML=html(); const b=document.getElementById("ad12body"); if(b&&old) b.appendChild(old); pieIn(); wire(host); update();
+  host.innerHTML=html(); if(old) old.hidden=true; /* 0.180: hoofdstuk 12 (oud model) weg, besluit John 12-12 */ pieIn(); wire(host); update();
   if(window.trDOM) try{ window.trDOM(); }catch(e){}
   if(window.__heFixPN) try{ window.__heFixPN(host); }catch(e){}
 }
@@ -8009,7 +8001,7 @@ setTimeout(draw,400);
       + '<ul class="wlist">'
       + li(X.codeT, code ? '<b>'+code+'</b>' : X.codeNone, X.codeE)
       + li(X.navT, X.navV(Math.min(navC,8),8), X.navE)
-      + li(X.adT, X.adV(Math.min(adC,12),12), X.adE)
+      + li(X.adT, X.adV(Math.min(adC,11),11), X.adE) /* 0.180: 11 hoofdstukken (hoofdstuk 12 weg) */
       + li(X.qT, String(qs.n), qs.n===0 ? X.qE0 : (qs.wait ? X.qEwait(qs.wait) : X.qEall))
       + '</ul>'
       + (qs.busy ? '<p><small>'+X.busy+'</small></p>' : '')
@@ -8361,5 +8353,5 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
 </style>
 <!-- 0.165: oud bord 'Wat als we…?' (op pauze sinds 10-12) staat als reserve in Google Drive, map 'Reserve code happyelectra.africa' -->
 <p id="hesite" translate="no"><a href="https://happyelectra.africa/" style="color:inherit;text-decoration:none">https://happyelectra.africa/</a></p>
-<script src="wordfix.js?v=0.179"></script>
+<script src="wordfix.js?v=0.180"></script>
 </body></html>
