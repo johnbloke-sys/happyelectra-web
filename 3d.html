@@ -34,12 +34,39 @@ label{display:flex;gap:6px;align-items:center}input[type=range]{width:180px}
 #partlistwrap summary,#partlist button,#zoomall,#navwrap summary{min-height:44px!important}
 
 /* 0.165: vakje Namen tonen groter aan te tikken */ input[type=checkbox]{width:22px;height:22px} label:has(input[type=checkbox]){display:inline-flex;align-items:center;gap:8px;min-height:44px}
+/* 0.187: Bouwspel — rustig woordenspel met 3D wasmachine op de binnenplaats */
+body.bouwspel{display:flex!important;flex-direction:column!important;height:100dvh;min-height:100vh;overflow:hidden;padding:0!important;background:#f6f3ec}
+body.bouwspel header,body.bouwspel #navwrap,body.bouwspel #info,body.bouwspel .bar,body.bouwspel #partlistwrap,body.bouwspel #titel,body.bouwspel #tekst,body.bouwspel #controle,body.bouwspel .sm{display:none!important}
+body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!important;min-height:200px!important;margin:0!important;border:0!important;border-radius:0!important;grid-column:auto!important;grid-row:auto!important}
+#bs-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;background:#eef3fc;border-bottom:2px solid #2a78d6;flex:0 0 auto}
+#bs-top .bs-title{font-weight:800;font-size:16px;color:#1d2433;display:flex;align-items:center;gap:8px}
+#bs-prog{font-size:14px;font-weight:700;color:#2a78d6;background:#fff;border:1.5px solid #2a78d6;border-radius:999px;padding:4px 12px;white-space:nowrap}
+#bs-resetcam{min-height:44px;padding:6px 12px;border:2px solid #2a78d6;border-radius:10px;background:#fff;color:#1d2433;font-weight:700;font-size:14px;cursor:pointer}
+#bs-panel{flex:0 0 auto;background:#fff;border-top:2px solid #2a78d6;padding:10px 12px 12px;box-shadow:0 -4px 16px rgba(29,36,51,.08)}
+#bs-inner{max-width:740px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+#bs-step{font-size:14.5px;font-weight:700;color:#1d2433;text-align:center;min-height:22px}
+#bs-clue{font-size:13.5px;color:#4a5164;text-align:center;margin-top:-4px}
+#bs-slots{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;min-height:44px}
+.bs-slot{min-width:38px;height:44px;padding:0 6px;border:2px solid #2a78d6;border-radius:10px;background:#f3f7fe;display:inline-flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#1d2433;letter-spacing:.03em;transition:background .2s,border-color .2s,color .2s}
+.bs-slot.filled{background:#e4eefc}
+.bs-slot.ok{background:#e6f6ec;border-color:#1e8a4a;color:#146334}
+.bs-slot.err{background:#fff3e6;border-color:#d97706}
+#bs-letters{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+.bs-tile{min-width:44px;min-height:44px;padding:4px 10px;border:2px solid #2a78d6;border-radius:10px;background:#fff;color:#1d2433;font-size:19px;font-weight:800;cursor:pointer;transition:transform .08s,opacity .15s,background .15s}
+.bs-tile:active{transform:scale(0.95)}
+.bs-tile.used{opacity:.28;pointer-events:none;background:#e8edf5}
+#bs-actions{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.bs-act{min-height:44px;padding:6px 14px;border:2px solid #2a78d6;border-radius:10px;background:#eef3fc;color:#1d2433;font-weight:700;font-size:14px;cursor:pointer}
+.bs-act.primary{background:#1e8a4a;border-color:#1e8a4a;color:#fff}
+#bs-status{font-size:14px;font-weight:700;color:#1e8a4a;text-align:center;min-height:20px}
 </style></head><body>
 <div id="d3homebar" hidden style="padding:8px 14px;background:#eef2ff;border-bottom:1px solid #9aa7b8"><a id="d3homelink" href="index.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid #1e293b;border-radius:12px;background:#fff;color:#1e293b;font-weight:700;text-decoration:none">◀ Terug naar startscherm</a></div>
 <script>(function(){try{if(window.self===window.top){var b=document.getElementById('d3homebar'),a=document.getElementById('d3homelink');if(b){b.hidden=false;var p=new URLSearchParams(location.search);var lg=p.get('lang');if(a){if(lg==='en')a.textContent='◀ Back to home screen';else if(lg==='fr')a.textContent='◀ Retour à l’accueil';}}}}catch(_){}})();</script>
+<div id="bs-top" hidden><div class="bs-title"><span id="bs-title-txt">Bouwspel</span><span id="bs-prog">0 / 14</span></div><button type="button" id="bs-resetcam">Startstand</button></div>
 <header style="padding:8px 14px 2px"><h1 id="d3h1">Onze machines in 3D</h1><p id="d3sub" style="font-size:13.5px;margin:2px 0 4px">Draai met één vinger, knijp om in te zoomen, verschuif met twee vingers (of met de knop Verschuiven) en tik op een onderdeel voor de naam en de maat.</p></header>
 <details id="navwrap"><summary id="navsum">Kies een machine</summary><div id="nav" role="group" aria-label="Kies een machine"></div></details>
 <div id="view" aria-label="Draaibare 3D-tekening"></div>
+<div id="bs-panel" hidden><div id="bs-inner"><div id="bs-step"></div><div id="bs-clue"></div><div id="bs-slots" aria-live="polite"></div><div id="bs-letters"></div><div id="bs-status" aria-live="polite"></div><div id="bs-actions"><button type="button" class="bs-act" id="bs-hint">Tip</button><button type="button" class="bs-act" id="bs-clear">Wis</button><button type="button" class="bs-act primary" id="bs-replay" hidden>Opnieuw bouwen</button></div></div></div>
 <div id="info" style="margin-top:8px">Tik op een onderdeel voor de naam en de maat.</div>
 <div class="bar"><button type="button" id="midden">Terug naar startstand</button><button type="button" id="schuif" aria-pressed="false">Verschuiven</button><label><input type="checkbox" id="maten"> <span id="matenlbl">Namen tonen</span></label></div>
 <div class="bar" id="persbar"><label><span id="persarmlbl">Persarm</span> <input type="range" id="hoek" min="-6" max="24" step="0.5" value="21" aria-label="Hoek van de persarm"></label><span id="hoekout"></span></div>
@@ -8160,9 +8187,302 @@ if(!SHOT){
  el.addEventListener("wheel",e=>{ e.preventDefault(); R=Math.min(40000,Math.max(400,R*(1+Math.sign(e.deltaY)*0.1))); },{passive:false});
  window.addEventListener("resize",resize);
 }
-resize(); const _h=(window.__H||location.hash.slice(1)); const start=SHOT||(ORDER.includes(_h)?_h:"pers"); load(start);
+resize(); const BOUW=(Q.get("mode")==="bouwspel");
+const _h=(window.__H||location.hash.slice(1)); const start=BOUW?"was":(SHOT||(ORDER.includes(_h)?_h:"pers")); load(start);
+let bsTick=null;
+if(BOUW && !SHOT){
+ document.body.classList.add("bouwspel");
+ const bsTop=document.getElementById("bs-top"), bsPanel=document.getElementById("bs-panel");
+ if(bsTop) bsTop.hidden=false; if(bsPanel) bsPanel.hidden=false;
+ resize();
+ const bLang=(function(){ const l=(window.__LANG||Q.get("lang")||"nl").toLowerCase(); return ["nl","en","fr","es","sw","tw","su"].includes(l)?l:"nl"; })();
+ const BS_UI={
+  nl:{title:"Bouwspel",reset:"Startstand",hint:"Tip",clear:"Wis",replay:"Opnieuw bouwen",step:"Stap {i} van {n}: {name}",cutMsg:"Goed! Stuk staal wordt afgezaagd en geplaatst…",pickMsg:"Goed! Onderdeel wordt gepakt en gemonteerd…",doneTitle:"Klaar! Alle {n} stappen zijn af.",doneMsg:"De wasmachine op zonnestroom staat helemaal in elkaar.",tryAgain:"Nog niet helemaal, probeer gerust opnieuw."},
+  en:{title:"Build game",reset:"Reset view",hint:"Hint",clear:"Clear",replay:"Build again",step:"Step {i} of {n}: {name}",cutMsg:"Great! Cutting steel to size and placing it…",pickMsg:"Great! Picking up the part and mounting it…",doneTitle:"Done! All {n} steps are complete.",doneMsg:"The solar washing machine is completely assembled.",tryAgain:"Not quite yet, feel free to try again."},
+  fr:{title:"Jeu de construction",reset:"Vue de départ",hint:"Indice",clear:"Effacer",replay:"Reconstruire",step:"Étape {i} sur {n} : {name}",cutMsg:"Bravo ! Découpe de l’acier et mise en place…",pickMsg:"Bravo ! Montage de la pièce sur la machine…",doneTitle:"Terminé ! Les {n} étapes sont finies.",doneMsg:"La machine à laver solaire est entièrement montée.",tryAgain:"Pas encore tout à fait, essayez encore."},
+  es:{title:"Juego de construcción",reset:"Vista inicial",hint:"Pista",clear:"Borrar",replay:"Construir de nuevo",step:"Paso {i} de {n}: {name}",cutMsg:"¡Bien! Cortando el acero y colocándolo…",pickMsg:"¡Bien! Recogiendo la pieza y montándola…",doneTitle:"¡Listo! Los {n} pasos están completos.",doneMsg:"La lavadora solar está completamente montada.",tryAgain:"Todavía no, prueba de nuevo."},
+  sw:{title:"Mchezo wa kujenga",reset:"Mwonekano wa mwanzo",hint:"Dokezo",clear:"Futa",replay:"Jenga tena",step:"Hatua {i} kati ya {n}: {name}",cutMsg:"Vizuri! Chuma kinakatwa na kuwekwa mahali pake…",pickMsg:"Vizuri! Kipande kinachukuliwa na kufungwa…",doneTitle:"Imekamilika! Hatua zote {n} zimeisha.",doneMsg:"Mashine ya kufulia ya jua imekamilika kabisa.",tryAgain:"Bado kidogo, jaribu tena."},
+  tw:{title:"Nsi-agodie",reset:"Mfiase mfonini",hint:"Mmoa",clear:"Popa",replay:"Si no bio",step:"Anammɔn {i} wɔ {n} mu: {name}",cutMsg:"Ɛyɛ! Yɛretwa dade no de asisi hɔ…",pickMsg:"Ɛyɛ! Yɛrefa ade no de abɔ afiri no so…",doneTitle:"Awie! Anammɔn {n} nyinaa awie.",doneMsg:"Owia ntoma-horo afiri no nyinaa asisi pɛpɛɛpɛ.",tryAgain:"Ɛnnyɛɛ pɛpɛɛpɛ, bɔ mmɔden bio."},
+  su:{title:"Tixɛ agodie",reset:"Fɔlɔ matofe",hint:"Mali",clear:"Raxɔn",replay:"Tixɛ gbɛtɛ",step:"Kɛrɛn {i} / {n} : {name}",cutMsg:"A fan ! Nɛgɛɛ xɔrɔma a rasigafe a dɛxɔn ma…",pickMsg:"A fan ! Sɛkɛɛ tɔngɔma a rabafe masini ma…",doneTitle:"A bara gbo ! Kɛrɛn {n} birin bara rafelen.",doneMsg:"Soge dugi maxa masini bara tixɛ a birin na.",tryAgain:"A mu lan fɔlɔ, a matɔxɔ gbɛtɛ."}
+ }[bLang];
+ const BS_WORDS={
+  nl:[["ZON","Geeft gratis stroom voor de was"],["STAAL","Sterk metaal voor het frame"],["HOEK","L-vormig ijzer dat we afzagen"],["SCHOOR","Houdt het frame stevig recht"],["KRUIS","Stevige banden aan de zijkant"],["BEUGEL","Draagt de stalen besturingskast"],["PANEEL","Vangt zonlicht op boven het frame"],["WIEG","De houder waarin de trommel ligt"],["BALK","Dwarsstuk voor motoren en wielen"],["WIEL","Laat de waston soepel draaien"],["MOTOR","Drijft de trommel rustig aan"],["TON","Hier gaat de was met water in"],["KAST","Beschermt de elektronica en accu"],["KLAAR","Laatste stap: zon op het dak en emmer ervoor"]],
+  en:[["SUN","Gives free power for laundry"],["STEEL","Strong metal for the frame"],["ANGLE","L-shaped iron we saw to size"],["BRACE","Keeps the frame sturdy and straight"],["CROSS","Diagonal strips on the sides"],["MOUNT","Holds the steel control box"],["PANEL","Catches sunlight above the frame"],["CRADLE","The holder where the drum sits"],["BEAM","Crossbar for motors and wheels"],["WHEEL","Lets the drum turn smoothly"],["MOTOR","Gently drives the washing drum"],["DRUM","Holds the laundry and water"],["BOX","Protects the electronics and battery"],["READY","Final step: solar panel and bucket"]],
+  fr:[["SOLEIL","Donne de l’énergie gratuite pour laver"],["ACIER","Métal solide pour le cadre"],["ANGLE","Fer en L que l’on scie sur mesure"],["RENFORT","Garde le cadre bien droit et solide"],["CROIX","Bandes croisées sur les côtés"],["SUPPORT","Porte le coffret de commande"],["PANNEAU","Capte la lumière du soleil en haut"],["BERCEAU","Le cadre où repose le tambour"],["POUTRE","Traverse pour les moteurs et roues"],["ROUE","Fait tourner le tambour en douceur"],["MOTEUR","Entraîne doucement le tambour"],["TAMBOUR","Contient le linge et l’eau"],["COFFRET","Protège l’électronique et la batterie"],["PRET","Dernière étape : panneau et seau"]],
+  es:[["SOL","Da energía gratis para lavar"],["ACERO","Metal fuerte para el marco"],["ANGULO","Hierro en L que cortamos a medida"],["BRAZO","Mantiene el marco firme y recto"],["CRUZ","Tiras cruzadas en los lados"],["SOPORTE","Sostiene la caja de control"],["PANEL","Capta la luz del sol arriba"],["CUNA","El soporte donde gira el tambor"],["VIGA","Travesaño para motores y ruedas"],["RUEDA","Hace girar el tambor con suavidad"],["MOTOR","Mueve suavemente el tambor"],["TAMBOR","Aquí van la ropa y el agua"],["CAJA","Protege la electrónica y la batería"],["LISTO","Último paso: panel solar y cubo"]],
+  sw:[["JUA","Hutoa umeme wa bure wa kufua"],["CHUMA","Chuma imara kwa fremu"],["PEMBE","Chuma cha L tunachokata kwa kipimo"],["TEGEMEO","Huimarisha fremu iwe imara"],["MSALABA","Mikanda ya kuimarisha pembeni"],["BANO","Hushikilia sanduku la umeme"],["PANELI","Hukusanya mwanga wa jua juu"],["KITANDA","Mahali pipa linapokaa na kuzunguka"],["BORITI","Mhimili wa mota na magurudumu"],["GURUDUMU","Huzungusha pipa kwa ulaini"],["MOTA","Huendesha pipa la kufua kwa utulivu"],["PIPA","Nguo na maji huingia hapa"],["SANDUKU","Hulinda umeme na betri"],["TAYARI","Hatua ya mwisho: paneli na ndoo"]],
+  tw:[["OWIA","Ma ahoɔden kwa ma ntoma-horo"],["DADE","Dade a ɛyɛ den ma afiri no"],["TWITWA","Yɛtwa L-dade no ma ɛfata"],["GYINA","Ma afiri no gyina hɔ pintinn"],["NKWA","Dade a ɛkyekyere nkyɛnmu"],["KURA","Kura kuran adaka no"],["PANEEL","Gye owia hann wɔ soro"],["WIEG","Baabi a tɔn no da"],["BALK","Dade a ɛkura mɔtɔ ne ntwahonan"],["NANO","Ma tɔn no twa ne ho bɔkɔɔ"],["MOTO","Twitwa tɔn no bɔkɔɔ"],["TON","Ntoma ne nsu kɔ ha"],["ADAKA","Bɔ kuran ne batere ho ban"],["AWIE","Anammɔn a etwa to: owia ne bokiti"]],
+  su:[["SOGE","A kuran fima gbansan dugi maxafe"],["NƐGƐ","Nɛgɛ xɔrɔxɔ masini tixɛfe"],["XƆRƆ","Nɛgɛ L naxan xɔrɔma a mankɛ ma"],["SEMBƐ","A masini rawalima a xa tin"],["KURU","Nɛgɛe naxan na a xun ma"],["KANTAN","A kuran kankira rasuxuma"],["PANƐLI","A soge yalan sɔtɔma fari"],["WIEG","Tɔn dɛxɔn naxan na a kui"],["BALK","Nɛgɛ naxan mɔtɔe rasuxuma"],["WIEL","A tɔn ragbilenma sɔnɔn"],["MƆTƆ","A tɔn rawalima bɔkɔɔ"],["TƆN","Dugi nun ye dɔxɔma a kui"],["KANKIRA","A kuran nun batiri kantanma"],["KLAAR","Kɛrɛn dɔnxɔɛ: soge panɛli nun bokiti"]]
+ }[bLang];
+ const STEP_NAMES={
+  nl:["Hoekijzer 50 × 50 zagen: 4 frame-stijlen","Hoekijzer 40 × 40 zagen: onderrails en achterbalk","Hoekijzer 40 × 40 zagen: draagbalken van de wieg","Hoekijzer 40 × 40 zagen: V-schoren en knoopplaten","Plat staal zagen: kruisverband van het frame","Hoekijzer 40 × 40 zagen: dragers voor de kast","Hoekijzer 40 × 40 zagen: liggers voor het paneel","Hoekijzer 40 × 40 zagen: het wiegframe","Hoekijzer zagen: dwarsbalken en aanslagen","Steunwielen, drukrollen en kantelas plaatsen","Twee 24 V motoren met frictiewielen monteren","De 120 L waston in de wieg leggen","Stalen kast, accu’s, noodstop en kabels plaatsen","Zonnepaneel 200 Wp en opvangemmer plaatsen"],
+  en:["Saw 50 × 50 angle iron: 4 frame posts","Saw 40 × 40 angle iron: lower rails & back beam","Saw 40 × 40 angle iron: cradle support beams","Saw 40 × 40 angle iron: V-braces & gusset plates","Saw flat steel: frame cross-bracing","Saw 40 × 40 angle iron: control box brackets","Saw 40 × 40 angle iron: solar panel crossbars","Saw 40 × 40 angle iron: cradle frame","Saw angle iron: crossbars & cradle stops","Place support wheels, rollers & tilt axle","Mount the two 24 V motors & friction wheels","Place the 120 L washing drum in the cradle","Mount steel control box, batteries & cables","Place the 200 Wp solar panel & drain bucket"],
+  fr:["Scier la cornière 50 × 50 : 4 poteaux du cadre","Scier la cornière 40 × 40 : rails bas et traverse","Scier la cornière 40 × 40 : poutres du berceau","Scier la cornière 40 × 40 : renforts en V et goussets","Scier l’acier plat : croisillons du cadre","Scier la cornière 40 × 40 : supports du coffret","Scier la cornière 40 × 40 : barres du panneau","Scier la cornière 40 × 40 : cadre du berceau","Scier la cornière : traverses et butées","Poser les roues, galets et l’axe de bascule","Monter les deux moteurs 24 V et galets","Déposer le tambour 120 L dans le berceau","Poser le coffret, les batteries et les câbles","Poser le panneau 200 Wp et le seau de vidange"],
+  es:["Cortar ángulo 50 × 50: 4 postes del marco","Cortar ángulo 40 × 40: rieles bajos y viga trasera","Cortar ángulo 40 × 40: vigas de la cuna","Cortar ángulo 40 × 40: refuerzos en V y placas","Cortar acero plano: crucetas del marco","Cortar ángulo 40 × 40: soportes de la caja","Cortar ángulo 40 × 40: barras del panel solar","Cortar ángulo 40 × 40: marco de la cuna","Cortar ángulo: travesaños y topes","Colocar ruedas de apoyo, rodillos y eje","Montar los dos motores de 24 V y ruedas","Colocar el tambor de 120 L en la cuna","Montar la caja de acero, baterías y cables","Colocar el panel solar de 200 Wp y el cubo"],
+  sw:["Kata chuma 50 × 50: nguzo 4 za fremu","Kata chuma 40 × 40: reli za chini na boriti","Kata chuma 40 × 40: boriti za kitanda","Kata chuma 40 × 40: mihimili ya V na bamba","Kata chuma bapa: mikanda ya msalaba","Kata chuma 40 × 40: vibano vya sanduku","Kata chuma 40 × 40: mihimili ya paneli","Kata chuma 40 × 40: fremu ya kitanda","Kata chuma: boriti za mota na vizuizi","Weka magurudumu, rola na ekseli ya kuinama","Funga mota mbili za 24 V na magurudumu","Weka pipa la lita 120 kwenye kitanda","Funga sanduku la chuma, betri na nyaya","Weka paneli ya jua 200 Wp na ndoo"],
+  tw:["Twa dade 50 × 50: afiri no nan 4","Twa dade 40 × 40: ase dade ne akyi dade","Twa dade 40 × 40: wieg dade ahorow","Twa dade 40 × 40: V-dade ne nkwa","Twa dade tratraa: nkyɛnmu dade","Twa dade 40 × 40: adaka kura dade","Twa dade 40 × 40: owia paneel dade","Twa dade 40 × 40: wieg fremu","Twa dade: mɔtɔ dade ne gyinabea","Fa ntwahonan ne dade a ɛdan no hyɛ mu","Fa mɔtɔ abien (24 V) no bɔ so","Fa tɔn lita 120 no to wieg no mu","Fa dade adaka, batere ne nhama no bɔ so","Fa owia paneel 200 Wp ne bokiti no si hɔ"],
+  su:["Nɛgɛ 50 × 50 xɔrɔ: masini sanyi 4","Nɛgɛ 40 × 40 xɔrɔ: bɔxɔ nɛgɛe","Nɛgɛ 40 × 40 xɔrɔ: wieg nɛgɛe","Nɛgɛ 40 × 40 xɔrɔ: V-nɛgɛe","Nɛgɛ tɛbɛ xɔrɔ: kuru nɛgɛe","Nɛgɛ 40 × 40 xɔrɔ: kankira nɛgɛe","Nɛgɛ 40 × 40 xɔrɔ: panɛli nɛgɛe","Nɛgɛ 40 × 40 xɔrɔ: wieg tixɛ","Nɛgɛ xɔrɔ: mɔtɔ nɛgɛe","Wiele nun rɔle rasiga a dɛxɔn ma","Mɔtɔ firin (24 V) raba a ma","Tɔn 120 L sa wieg kui","Nɛgɛ kankira, batiri nun kabɛle raba","Soge panɛli 200 Wp nun bokiti sa a ma"]
+ }[bLang];
+ const rowsWas=MATEN.filter(r=>r.m==="was");
+ const CTX_B=/^(Woning|Dak van golfplaat|Gevel|Strook|Kabelclip op het dak|Kabelclip op de muur|Montagerail|Zonnepaneel 410|Aansluitdoos|Zonnekabel van het dak|Paal voor de waslijn|Beton rond de buis|Hoekprofiel|Bout M10|Bout M8 × 80 door het hoekprofiel|Bout M8 × 90 klasse 8\.8 door de schoor|Waslijn|Ghanese jurk|Wasknijper|T-shirt|Mouw|Schoor van de waslijnpaal|Beton rond de voet van de schoor|Vrouw|Eigen wasteil)/;
+ const CTXW_B=/^(Staander van de pers|Beton rond de twee buizen|Afstandsbus tussen|Bout vork|Opvangbak|Emmer met gaatjes|Natte was|Persschijf|Losse ronde kop|Tussenblok|Stamper|Schuine kop|Persarm|Handgreep|Afvoerput|Waterpunt|Kraan|Slang|Voorweekbak|Deksel$|Emmer 10 L|Pluiszeefje)/;
+ const STEPS=[
+  {cut:"50",re:/^(Stijl van het frame|Beton rond de stijl)/},
+  {cut:"40",re:/^(Onderrail van het frame|Achterbalk onder)/},
+  {cut:"40",re:/^Draagbalk van de wieg/},
+  {cut:"40",re:/^(V-schoor|Knoopplaat)/},
+  {cut:"flat",re:/^(Kruisverband|Vulplaatje)/},
+  {cut:"40",re:/^(Draagbrug|Draagbeugel)/},
+  {cut:"40",re:/^Dwarsligger onder het paneel/},
+  {cut:"40",re:/^Wiegarm: (bovenrail|onderrail|stijl|lagerblok)/},
+  {cut:"40",re:/^(Wiegarm: (steundwarsbalk|voorste dwarsbalk|achterste dwarsbalk|motorbalk|motorhanger|steun voor de aanslag|harde HDPE-aanslag|drukrolsteun)|Rust-aanslag(?! borgpen))/},
+  {cut:null,re:/^(Steunwiel|Wiegarm: (binnenbus|gelagerde drukrol)|Kantelas|Afstandsbus|Rust-aanslag borgpen)/},
+  {cut:null,re:/^Wiegarm: (motorplaat|motor 24 V|tweede motor|frictiewiel|veerbout|drukveer)/},
+  {cut:null,re:/^(Ton 120 liter|Rand van de ton)/},
+  {cut:null,re:/^(Ijzeren behuizing|Kleine plastic behuizing|Accu 12 V|Hangslot|Kontaktslot|Noodstop|Kabel |Plastic kabelklem)/},
+  {cut:null,re:/^(Zonnepaneel 200 Wp|Emmer 25 L)/}
+ ].map((s,idx)=>Object.assign({},s,{idx,items:[]}));
+ const allMach=[];
+ rowsWas.forEach((r,i)=>{
+  const nm=String(r.nm||"");
+  if(CTX_B.test(nm)||CTXW_B.test(nm)) return;
+  const o=PARTS[i]; if(!o) return;
+  const bb=new THREE.Box3().setFromObject(o);
+  const item={o,r,nm,origPos:o.position.clone(),origRot:o.rotation.clone(),origScale:o.scale.clone(),bbMinY:bb.min.y,bbSz:bb.getSize(new THREE.Vector3()),isCable:r.vorm==="kabel"};
+  let st=STEPS.find(s=>s.re.test(nm));
+  if(!st) st=STEPS[STEPS.length-1];
+  st.items.push(item); allMach.push(item);
+ });
+ // Courtyard staging area (tidy mat + build footprint + wooden sawhorses + uncut steel stock + animated saw)
+ const STG=new THREE.Group(); scene.add(STG);
+ const matFloor=new THREE.Mesh(new THREE.BoxGeometry(2700,8,2100),new THREE.MeshStandardMaterial({color:0xe8dec8,roughness:0.95}));
+ matFloor.position.set(250,4,-7550); STG.add(matFloor);
+ const footLine=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1050,8,1000)),new THREE.LineBasicMaterial({color:0x2a78d6}));
+ footLine.position.set(550,6,-10000); STG.add(footLine);
+ const woodMat=new THREE.MeshStandardMaterial({color:0x9c6b3b,roughness:0.85});
+ [-520,860].forEach(tx=>{
+  const topB=new THREE.Mesh(new THREE.BoxGeometry(80,60,720),woodMat); topB.position.set(tx,420,-8120); STG.add(topB);
+  [-280,280].forEach(dz=>{
+   const leg=new THREE.Mesh(new THREE.BoxGeometry(55,420,55),woodMat); leg.position.set(tx,210,-8120+dz); STG.add(leg);
+  });
+ });
+ const mkStock=(len,h,w,col,zPos)=>{
+  const g=new THREE.Group();
+  const geo=new THREE.BoxGeometry(len,h,w); geo.translate(len/2,0,0);
+  const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:col,metalness:0.55,roughness:0.38}));
+  g.add(m); g.position.set(-900,450+h/2,zPos); STG.add(g);
+  return {g,len,z:zPos,y:450+h/2,frac:1};
+ };
+ const STOCKS={
+  "50":mkStock(2300,50,50,0x495666,-8320),
+  "40":mkStock(2300,40,40,0x64748b,-8120),
+  "flat":mkStock(2100,12,40,0x7c8b9e,-7940)
+ };
+ // Saw blade + sparks group
+ const sawG=new THREE.Group(); sawG.visible=false; STG.add(sawG);
+ const sawFrame=new THREE.Mesh(new THREE.BoxGeometry(18,160,360),new THREE.MeshStandardMaterial({color:0xf59e0b,metalness:0.2,roughness:0.4,emissive:0xd97706,emissiveIntensity:0.35}));
+ sawFrame.position.set(0,115,0); sawG.add(sawFrame);
+ const sawBlade=new THREE.Mesh(new THREE.BoxGeometry(6,28,320),new THREE.MeshStandardMaterial({color:0xe2e8f0,metalness:0.8,roughness:0.2}));
+ sawBlade.position.set(0,30,0); sawG.add(sawBlade);
+ const sawGlow=new THREE.Mesh(new THREE.BoxGeometry(16,66,66),new THREE.MeshBasicMaterial({color:0xff9800}));
+ sawGlow.position.set(0,0,0); sawG.add(sawGlow);
+ const sparks=[];
+ for(let sp=0;sp<8;sp++){
+  const sm=new THREE.Mesh(new THREE.BoxGeometry(18,18,18),new THREE.MeshBasicMaterial({color:sp%2?0xffd54f:0xff6d00}));
+  sawG.add(sm); sparks.push(sm);
+ }
+ // Lay out pre-made components neatly on the courtyard mat
+ const stageCoords={
+  9:{x:-650,z:-7350,dx:110},
+  10:{x:-200,z:-7350,dx:140},
+  11:{x:420,z:-7300,dx:0},
+  12:{x:980,z:-7350,dx:110},
+  13:{x:200,z:-6900,dx:880}
+ };
+ function resetBoard(){
+  Object.keys(STOCKS).forEach(k=>{ STOCKS[k].frac=1; STOCKS[k].g.scale.x=1; STOCKS[k].g.visible=true; });
+  sawG.visible=false;
+  STEPS.forEach(st=>{
+   let kIdx=0;
+   st.items.forEach(it=>{
+    it.o.scale.copy(it.origScale);
+    if(st.cut || it.isCable){
+     it.o.visible=false;
+     it.o.position.copy(it.origPos); it.o.rotation.copy(it.origRot);
+    }else{
+     it.o.visible=true;
+     const sc=stageCoords[st.idx]||{x:0,z:-7200,dx:100};
+     const isMain=/^(Ton 120|Zonnepaneel|Ijzeren behuizing|Emmer 25|Steunwiel Ø|Wiegarm: motor 24|Wiegarm: tweede motor|Accu 12 V)/.test(it.nm);
+     let sx=sc.x, sz=sc.z;
+     if(st.idx===13 && /Emmer 25/.test(it.nm)){ sx=1180; sz=-6950; }
+     else if(st.idx===13){ sx=150; sz=-6900; }
+     else if(st.idx===11){ sx=420; sz=-7350; }
+     else if(st.idx===12 && /Ijzeren behuizing/.test(it.nm)){ sx=1050; sz=-7420; }
+     else if(st.idx===12){ sx=860+((kIdx%4)*95); sz=-7150-((Math.floor(kIdx/4))*95); kIdx++; }
+     else if(isMain){ sx=sc.x+(kIdx%4)*sc.dx; sz=sc.z-(Math.floor(kIdx/4)*140); kIdx++; }
+     else { sx=sc.x+((kIdx%5)*65); sz=sc.z+120; kIdx++; }
+     const dy=it.origPos.y-it.bbMinY+12;
+     it.stagePos=new THREE.Vector3(sx,dy,sz);
+     it.stageRot=it.origRot.clone();
+     if(/Zonnepaneel 200/.test(it.nm)){ it.stageRot.set(0,0,0); it.stagePos.y=26; }
+     if(/Ton 120/.test(it.nm)){ it.stageRot.set(0,0,0); it.stagePos.y=385; }
+     if(/Rand van de ton/.test(it.nm)){ it.o.visible=false; }
+     it.o.position.copy(it.stagePos); it.o.rotation.copy(it.stageRot);
+    }
+   });
+  });
+ }
+ // Camera preset showing both courtyard parts & washing machine build spot
+ const setBsCam=()=>{ tgt.set(380,680,-8850); R=4150; th=-0.62; ph=1.10; window.__c0=tgt.clone(); window.__R0=R; window.__th0=th; window.__ph0=ph; };
+ setBsCam();
+ const rcBtn=document.getElementById("bs-resetcam");
+ if(rcBtn){ rcBtn.textContent=BS_UI.reset; rcBtn.onclick=setBsCam; }
+ const tTxt=document.getElementById("bs-title-txt"); if(tTxt) tTxt.textContent=BS_UI.title;
+ const hBtn=document.getElementById("bs-hint"); if(hBtn) hBtn.textContent=BS_UI.hint;
+ const cBtn=document.getElementById("bs-clear"); if(cBtn) cBtn.textContent=BS_UI.clear;
+ const repBtn=document.getElementById("bs-replay"); if(repBtn) repBtn.textContent=BS_UI.replay;
+ // Game state & animation
+ let curStep=0, chosen=[], tiles=[], anim=null, locked=false;
+ const progEl=document.getElementById("bs-prog"), stepEl=document.getElementById("bs-step"), clueEl=document.getElementById("bs-clue");
+ const slotsEl=document.getElementById("bs-slots"), lettersEl=document.getElementById("bs-letters"), statusEl=document.getElementById("bs-status");
+ const ease=t=>t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+ function scramble(word){
+  const arr=word.split("");
+  for(let i=arr.length-1;i>0;i--){ const j=(i*7+curStep*3+1)%(i+1); const tmp=arr[i]; arr[i]=arr[j]; arr[j]=tmp; }
+  if(arr.join("")===word && arr.length>1){ const tmp=arr[0]; arr[0]=arr[arr.length-1]; arr[arr.length-1]=tmp; }
+  return arr;
+ }
+ function renderWord(){
+  progEl.textContent=curStep+" / "+STEPS.length;
+  if(curStep>=STEPS.length){
+   stepEl.textContent=BS_UI.doneTitle.replace("{n}",STEPS.length);
+   clueEl.textContent=BS_UI.doneMsg;
+   slotsEl.innerHTML=""; lettersEl.innerHTML=""; statusEl.textContent="";
+   hBtn.hidden=true; cBtn.hidden=true; repBtn.hidden=false;
+   return;
+  }
+  hBtn.hidden=false; cBtn.hidden=false; repBtn.hidden=true;
+  const w=BS_WORDS[curStep][0], clue=BS_WORDS[curStep][1];
+  stepEl.textContent=BS_UI.step.replace("{i}",curStep+1).replace("{n}",STEPS.length).replace("{name}",STEP_NAMES[curStep]);
+  clueEl.textContent=clue;
+  slotsEl.innerHTML="";
+  for(let i=0;i<w.length;i++){
+   const sp=document.createElement("span"); sp.className="bs-slot"+(chosen[i]?" filled":"");
+   sp.textContent=chosen[i]?chosen[i].ch:"";
+   slotsEl.appendChild(sp);
+  }
+  lettersEl.innerHTML="";
+  tiles.forEach((t,idx)=>{
+   const b=document.createElement("button"); b.type="button"; b.className="bs-tile"+(t.used?" used":"");
+   b.textContent=t.ch;
+   b.onclick=()=>pickTile(idx);
+   lettersEl.appendChild(b);
+  });
+ }
+ function startRound(){
+  locked=false; statusEl.textContent="";
+  if(curStep>=STEPS.length){ renderWord(); return; }
+  const w=BS_WORDS[curStep][0];
+  chosen=[]; tiles=scramble(w).map(ch=>({ch,used:false}));
+  renderWord();
+ }
+ function pickTile(idx){
+  if(locked || curStep>=STEPS.length) return;
+  const t=tiles[idx]; if(!t || t.used) return;
+  t.used=true; chosen.push({idx,ch:t.ch});
+  statusEl.textContent="";
+  renderWord();
+  const w=BS_WORDS[curStep][0];
+  if(chosen.length===w.length){
+   const guess=chosen.map(c=>c.ch).join("");
+   if(guess===w){
+    locked=true;
+    slotsEl.querySelectorAll(".bs-slot").forEach(s=>s.classList.add("ok"));
+    const st=STEPS[curStep];
+    statusEl.style.color="#1e8a4a";
+    statusEl.textContent=st.cut?BS_UI.cutMsg:BS_UI.pickMsg;
+    triggerStepAnim(st);
+   }else{
+    slotsEl.querySelectorAll(".bs-slot").forEach(s=>s.classList.add("err"));
+    statusEl.style.color="#b45309";
+    statusEl.textContent=BS_UI.tryAgain;
+    setTimeout(()=>{ chosen=[]; tiles.forEach(x=>x.used=false); renderWord(); },650);
+   }
+  }
+ }
+ hBtn.onclick=()=>{
+  if(locked || curStep>=STEPS.length) return;
+  const w=BS_WORDS[curStep][0];
+  // Clear wrong prefix if any
+  let okLen=0; while(okLen<chosen.length && chosen[okLen].ch===w[okLen]) okLen++;
+  while(chosen.length>okLen){ const c=chosen.pop(); tiles[c.idx].used=false; }
+  const need=w[chosen.length];
+  const ti=tiles.findIndex(t=>!t.used && t.ch===need);
+  if(ti>=0) pickTile(ti);
+ };
+ cBtn.onclick=()=>{ if(locked) return; chosen=[]; tiles.forEach(x=>x.used=false); statusEl.textContent=""; renderWord(); };
+ repBtn.onclick=()=>{ anim=null; curStep=0; resetBoard(); setBsCam(); startRound(); };
+ window.addEventListener("keydown",e=>{
+  if(locked || curStep>=STEPS.length) return;
+  if(e.key==="Backspace" && chosen.length){ const c=chosen.pop(); tiles[c.idx].used=false; renderWord(); return; }
+  const ch=e.key.toUpperCase();
+  if(ch.length===1){ const ti=tiles.findIndex(t=>!t.used && t.ch===ch); if(ti>=0) pickTile(ti); }
+ });
+ const cutCounts={"50":1,"40":7,"flat":1};
+ function triggerStepAnim(st){
+  const stock=st.cut?STOCKS[st.cut]:null;
+  const oldFrac=stock?stock.frac:1;
+  const dec=st.cut?(0.85/(cutCounts[st.cut]||1)):0;
+  const newFrac=stock?Math.max(0.1,oldFrac-dec):1;
+  const cutX=stock?(-900+stock.len*newFrac):0;
+  const startOrigin=stock?new THREE.Vector3(cutX,stock.y,stock.z):null;
+  st.items.forEach(it=>{
+   it._fromPos=it.stagePos?it.stagePos.clone():(startOrigin?startOrigin.clone():it.origPos.clone());
+   it._fromRot=it.stageRot?it.stageRot.clone():new THREE.Euler(0,0,Math.PI/2);
+   if(st.cut){ it.o.visible=false; }
+   else if(it.isCable || /Rand van de ton/.test(it.nm)){ it.o.visible=true; it.o.scale.set(0.01,0.01,0.01); }
+  });
+  anim={st,stock,oldFrac,newFrac,cutX,t0:performance.now(),cutDur:st.cut?1.05:0,moveDur:1.35};
+ }
+ bsTick=()=>{
+  if(!anim) return;
+  const t=(performance.now()-anim.t0)/1000;
+  const {st,stock,oldFrac,newFrac,cutX,cutDur,moveDur}=anim;
+  if(st.cut && t<cutDur){
+   const u=t/cutDur;
+   sawG.visible=true;
+   sawG.position.set(cutX,stock.y+15,stock.z+Math.sin(t*28)*75);
+   stock.g.scale.x=oldFrac+(newFrac-oldFrac)*u;
+   sparks.forEach((sp,k)=>{
+    const a=t*18+k*1.7;
+    sp.position.set((Math.sin(a)*55),(Math.abs(Math.cos(a*1.3))*90),(Math.cos(a*0.9)*55));
+   });
+   return;
+  }
+  if(stock){ stock.frac=newFrac; stock.g.scale.x=newFrac; sawG.visible=false; }
+  const mu=Math.min(1,(t-cutDur)/moveDur), e=ease(mu);
+  st.items.forEach(it=>{
+   it.o.visible=true;
+   if(it.isCable){ it.o.scale.setScalar(Math.max(0.01,e)); return; }
+   if(/Rand van de ton/.test(it.nm)){ it.o.scale.copy(it.origScale).multiplyScalar(Math.max(0.01,e)); it.o.position.copy(it.origPos); it.o.rotation.copy(it.origRot); return; }
+   it.o.position.lerpVectors(it._fromPos,it.origPos,e);
+   it.o.position.y+=Math.sin(e*Math.PI)*360;
+   it.o.rotation.set(
+    it._fromRot.x+(it.origRot.x-it._fromRot.x)*e,
+    it._fromRot.y+(it.origRot.y-it._fromRot.y)*e,
+    it._fromRot.z+(it.origRot.z-it._fromRot.z)*e
+   );
+  });
+  if(mu>=1){
+   st.items.forEach(it=>{ it.o.visible=true; it.o.position.copy(it.origPos); it.o.rotation.copy(it.origRot); it.o.scale.copy(it.origScale); });
+   anim=null; curStep++; startRound();
+  }
+ };
+ resetBoard(); startRound();
+ window.__BS={step:()=>curStep,total:()=>STEPS.length,word:()=>curStep<STEPS.length?BS_WORDS[curStep][0]:"",hint:()=>hBtn.click()};
+}
 if(SHOT){ LAB.visible=Q.get("lab")==="1"; grid.visible=false; const v=Q.get("v"); if(v==="zij"){th=0;ph=Math.PI/2;} else if(v==="boven"){th=0;ph=0.06;} else if(v==="voor"){th=-Math.PI/2;ph=Math.PI/2;} }
-(function loop(){ place(); ren.render(scene,cam); if(!SHOT) requestAnimationFrame(loop); else window.__done=true; })();
+(function loop(){ if(bsTick) bsTick(); place(); ren.render(scene,cam); if(!SHOT) requestAnimationFrame(loop); else window.__done=true; })();
 })();
 </script>
 
