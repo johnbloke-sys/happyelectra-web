@@ -113,7 +113,7 @@ header h1{font-size:clamp(30px,5.2vw,38px)!important;text-align:center!important
 .kmapinfo{margin-top:8px;padding:8px 10px;border-radius:8px;background:#f6f8ff;font-size:13.5px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
 .kopiedet{margin-top:10px;font-size:13.5px;color:#4a5164}
 .kopiedet summary{cursor:pointer;text-decoration:underline;min-height:36px;display:inline-flex;align-items:center}
-#tryoutbtn,#groovebtn,#bouwspelbtn{position:relative}#tryoutbtn.he-seen,#tryoutbtn.he-done,#groovebtn.he-seen,#groovebtn.he-done,#bouwspelbtn.he-seen,#bouwspelbtn.he-done{padding-right:48px!important}#tryoutbtn.he-seen::after,#groovebtn.he-seen::after,#bouwspelbtn.he-seen::after{content:"";position:absolute;top:50%;transform:translateY(-50%);right:14px;width:18px;height:18px;border-radius:50%;background:#15803d;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2020%2020'%3E%3Cpath%20d='M5%2010.5l3.2%203.2%206.8-7'%20fill='none'%20stroke='%23fff'%20stroke-width='2.4'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:13px 13px;opacity:.92}
+#tryoutbtn,#groovebtn,#bouwspelbtn,#bdmbtn{position:relative}#tryoutbtn.he-seen,#tryoutbtn.he-done,#groovebtn.he-seen,#groovebtn.he-done,#bouwspelbtn.he-seen,#bouwspelbtn.he-done,#bdmbtn.he-seen,#bdmbtn.he-done{padding-right:48px!important}#tryoutbtn.he-seen::after,#groovebtn.he-seen::after,#bouwspelbtn.he-seen::after,#bdmbtn.he-seen::after{content:"";position:absolute;top:50%;transform:translateY(-50%);right:14px;width:18px;height:18px;border-radius:50%;background:#15803d;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2020%2020'%3E%3Cpath%20d='M5%2010.5l3.2%203.2%206.8-7'%20fill='none'%20stroke='%23fff'%20stroke-width='2.4'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:13px 13px;opacity:.92}
 
 /* 0.165 (besluit John 11-12): aanraakzones minstens 44 px, zonder de rest van het scherm te verschuiven */
 select.flang{min-height:44px}
@@ -236,8 +236,8 @@ details summary{min-height:44px;display:list-item;padding-top:10px;padding-botto
 .s7star.on{color:#f2a900;background:#fff3cc}
 .s7ok{margin:12px 0 0;font-weight:600}
 </style>
-<script src="rekenhart.js?v=0.197"></script>
-<script src="wassom.js?v=0.197"></script><script src="veranderd.js?v=0.197"></script><script src="mijlpalen.js?v=0.197"></script>
+<script src="rekenhart.js?v=0.198"></script>
+<script src="wassom.js?v=0.198"></script><script src="veranderd.js?v=0.198"></script><script src="mijlpalen.js?v=0.198"></script>
 <script>/* 0.176 (besluit John 12-12): één bron. RKB(blok, sleutel, reserve) = basis uit het Rekenhart; RKnl/RKen = getal met komma of punt */
 window.RKB=function(b,k,d){ try{ var x=window.HE_REKENHART[b][k]; return (x&&typeof x.basis==="number"&&isFinite(x.basis))?x.basis:d; }catch(e){ return d; } };
 window.RKK=function(){ try{ var k=window.HE_REKENHART.algemeen.koers.basis; if(k>0) return k; }catch(e){} try{ var k2=window.HE_REKENHART.koers; if(k2>0) return k2; }catch(e){} return 13; };
@@ -1082,8 +1082,8 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
  function datum(d,l){ var p=d.split('-'), m=(MND[l]||MND.en)[(+p[1])-1]; var t=p[2]?((+p[2])+' '+m+' '+p[0]):(m+' '+p[0]); return t.charAt(0).toUpperCase()+t.slice(1); }
  var UPD={nl:'Bijgewerkt',en:'Updated',fr:'Mis à jour',es:'Actualizado',sw:'Imesasishwa',tw:'Wɔasiesie',su:'Masaraxi'};
  var VER={nl:'Versie',en:'Version',fr:'Version',es:'Versión',sw:'Toleo',tw:'Version',su:'Version'};
- var DT={nl:'09:40 13 dec. 2026',en:'09:40 13 Dec. 2026',fr:'09:40 13 déc. 2026',es:'09:40 13 dic. 2026',sw:'09:40 13 Des. 2026',tw:'09:40 13 Ɔpɛn. 2026',su:'09:40 13 Des. 2026'};
- var VNUM='0.197';
+ var DT={nl:'09:50 13 dec. 2026',en:'09:50 13 Dec. 2026',fr:'09:50 13 déc. 2026',es:'09:50 13 dic. 2026',sw:'09:50 13 Des. 2026',tw:'09:50 13 Ɔpɛn. 2026',su:'09:50 13 Des. 2026'};
+ var VNUM='0.198';
  /* 0.189 (besluit John 12-12): alleen mijlpalen die bezoekers merken; bron tabblad '04.19 Mijlpalen site (bezoekers)', bestand mijlpalen.js */
  var LOG=window.HE_MIJLPALEN||[];
  function lg(){ return (window.curUILang&&window.curUILang())||((document.querySelector('.seg.lang button[aria-pressed="true"]')||{}).id||'').replace('lang-','')||'en'; }
@@ -1492,7 +1492,7 @@ const PRESET = {
   hh_mix:{hkGroot:0,hkKlein:4,hkZakje:0,gasMaat:3,gasKeer:1,gasBedrag:62,hkRest:20,gasRest:50}};
 const seenN=new Set(); const BASE0 = Object.assign({}, BASE); /* vaste testwaarden voor de Rekencontrole: gedeelde instellingen uit de database mogen die niet veranderen */
 let S = Object.assign({}, BASE);
-let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ /* 0.95 */ /* 0.96 */ /* 0.97 */ /* 0.134 */ /* 0.135 */ modelStamp="13-12-2026 09:40 (version 0.197)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
+let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ /* 0.95 */ /* 0.96 */ /* 0.97 */ /* 0.134 */ /* 0.135 */ modelStamp="13-12-2026 09:50 (version 0.198)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
 window.__cur=function(){return curPref};
 
 /* ---------- Rollen ---------- */
@@ -1641,7 +1641,7 @@ const TRL={}, TRLOAD={}, TRDONE=new Set();
 const trKey=s=>String(s).replace(/<[^>]*>/g,"").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim().replace(/(GH₵|GNF|KSh|€)/g,"¤").replace(/\d{1,3}(?:[   ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)*/g,"#"); /* 0.178: ook bedragen met een spatie als duizendteken (Frans: 1 142) zijn één getal */
 const trFill=(tpl,src)=>{ const s=String(src).replace(/<[^>]*>/g,""), cur=s.match(/GH₵|GNF|KSh|€/g)||[], nums=s.match(/\d{1,3}(?:[   ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)*/g)||[]; let ci=0,ni=0; return tpl.replace(/¤|#/g,m=>m==="¤"?(cur[ci++]||""):(nums[ni++]||"")); };
 const TRX=(src,l)=>{ if(!l||!TRL[l]||typeof src!=="string"||!src) return null; if(/<(li|ul|ol|table|tr|td|div|h3)\b/i.test(src)) return null; const e=TRL[l][trKey(src)]; return e?trFill(e,src):null; };
-function ensureTR(){ ["tw","sw","su","es","fr"].forEach(l=>{ if((uiLang===l||lang===l)&&!TRL[l]&&!TRLOAD[l]){ TRLOAD[l]=1; const s=document.createElement("script"); s.src="tr_"+l+".js?v=0.197"; s.onload=()=>{ try{ TRL[l]=(window.__TRL||{})[l]||{}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=true; ln.textContent=""; } applyAll(); }catch(e){} }; s.onerror=()=>{ TRL[l]={}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=false; ln.textContent=({fr:"La traduction n’a pas pu se charger sans internet. Connectez-vous une fois pour la garder sur votre téléphone.",es:"La traducción no se pudo cargar sin internet. Conéctate una vez para guardarla en tu teléfono.",sw:"Tafsiri haikuweza kupakia bila intaneti. Unganisha mara moja ili ihifadhiwe kwenye simu yako.",tw:"Nkyerɛaseɛ no antumi amma a intanɛt nni hɔ. Fa wo ho bɔ intanɛt mpɛn baako na ɛbɛtena wo telefon so.",su:"Xui maliga mu nɔxi faade internɛti mu na. Internɛti sɔtɔ sanya keren alako a xa lu i xa telefɔni ma."})[l]||"Translation file could not load offline. Reconnect once to keep it on your phone."; } }; document.head.appendChild(s); } }); }
+function ensureTR(){ ["tw","sw","su","es","fr"].forEach(l=>{ if((uiLang===l||lang===l)&&!TRL[l]&&!TRLOAD[l]){ TRLOAD[l]=1; const s=document.createElement("script"); s.src="tr_"+l+".js?v=0.198"; s.onload=()=>{ try{ TRL[l]=(window.__TRL||{})[l]||{}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=true; ln.textContent=""; } applyAll(); }catch(e){} }; s.onerror=()=>{ TRL[l]={}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=false; ln.textContent=({fr:"La traduction n’a pas pu se charger sans internet. Connectez-vous une fois pour la garder sur votre téléphone.",es:"La traducción no se pudo cargar sin internet. Conéctate una vez para guardarla en tu teléfono.",sw:"Tafsiri haikuweza kupakia bila intaneti. Unganisha mara moja ili ihifadhiwe kwenye simu yako.",tw:"Nkyerɛaseɛ no antumi amma a intanɛt nni hɔ. Fa wo ho bɔ intanɛt mpɛn baako na ɛbɛtena wo telefon so.",su:"Xui maliga mu nɔxi faade internɛti mu na. Internɛti sɔtɔ sanya keren alako a xa lu i xa telefɔni ma."})[l]||"Translation file could not load offline. Reconnect once to keep it on your phone."; } }; document.head.appendChild(s); } }); }
 function trDOM(){ TRDONE.forEach(n=>{ if(n.__o!==undefined&&n.isConnected&&n.nodeValue===n.__t) n.nodeValue=n.__o; }); TRDONE.clear(); const l=uiLang; if(!TRL[l]||l==="en"||l==="nl") return; const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const v=n.nodeValue; if(!v||v.trim().length<3) return NodeFilter.FILTER_REJECT; const p=n.parentNode; if(!p||/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(p.tagName)) return NodeFilter.FILTER_REJECT; if(p.closest&&p.closest('.notr')) return NodeFilter.FILTER_REJECT; return NodeFilter.FILTER_ACCEPT; }}); const list=[]; let n; while((n=w.nextNode())) list.push(n); list.forEach(n=>{ const v=n.nodeValue, lead=v.match(/^\s*/)[0], trail=v.match(/\s*$/)[0], core=v.trim(); let r=TRX(core,l); /* 19-11-2026: was const: de zin-voor-zin vertaling gaf een fout en brak alle vertalingen af */ if(!r&&core.length>18){ /* 30-10-2026: gemengde tekstknoop (deels vertaald, deels Engels): per zin vertalen */ const ps=core.split(/(?<=[.!?])(?=[A-ZÁÉÍÓÚÑÀÂÊÔÇ¡¿])|(?<=[.!?])\s+/); if(ps.length>1){ let ch=false; const o=ps.map(p=>{ const q=TRX(p.trim(),l); if(q){ ch=true; return q; } return p; }); if(ch) r=o.join(" "); } } if(r&&r!==core){ n.__o=v; n.nodeValue=lead+r+trail; n.__t=n.nodeValue; TRDONE.add(n); } }); document.querySelectorAll("[aria-label],[title],[placeholder]").forEach(el=>{ ["aria-label","title","placeholder"].forEach(at=>{ const cur=el.getAttribute(at); if(!cur||cur.trim().length<3) return; const ok="__oa_"+at; if(el[ok]===undefined) el[ok]=cur; const r=TRX(el[ok].trim(),l); if(r&&r!==cur) el.setAttribute(at,r); }); }); }
 const t = k => { if(TX[uiLang]&&TX[uiLang][k]!==undefined) return TX[uiLang][k]; if(lang==="tw"){ const x=TRX(T.en[k],"tw"); if(x) return x; if(T.tw[k]!==undefined) return T.tw[k]; twMiss("t:"+k); return T.en[k]||k; } if(lang==='en'&&uiLang!=='en'){ const x=TRX(T.en[k],uiLang); if(x) return x; } return (T[lang] && T[lang][k]) || T.nl[k] || k; };
 const Xl=(a,b,c)=>lang==="nl"?a:(lang==="tw"?(TRX(b,"tw")||((c===undefined||c==="")?(twMiss(a),b):c)):(TRX(b,uiLang)||b)); /* 30-10-2026: vertaalbestanden eerst; lege Twi-tekst valt terug op Engels */
@@ -6521,17 +6521,20 @@ window.__johnJump=function(mode){
       var escSvg="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20fill='%23000'%20d='M12%202l2.2%205.8L20%2010l-5.8%202.2L12%2018l-2.2-5.8L4%2010l5.8-2.2L12%202zm7%2013l1%202.5L22.5%2018.5%2020%2019.5%2019%2022l-1-2.5-2.5-1%202.5-1L19%2015z'/%3E%3C/svg%3E";
       var grvSvg="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20fill='%23000'%20d='M13%202L4%2014h7l-1%208%209-12h-7l1-8z'/%3E%3C/svg%3E";
       var bldSvg="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20fill='%23000'%20d='M22.7%2019l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9%206%206%209%201.6%204.7C.4%207.1.9%2010.1%202.9%2012.1c1.9%201.9%204.6%202.4%206.9%201.5l9.1%209.1c.4.4%201%20.4%201.4%200l2.3-2.3c.5-.4.5-1.1.1-1.4z'/%3E%3C/svg%3E";
+      var bdmSvg="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20fill='%23000'%20d='M2%204h9v4H2V4zm11%200h9v4h-9V4zM2%2010h5v4H2v-4zm7%200h6v4H9v-4zm8%200h5v4h-5v-4zM2%2016h9v4H2v-4zm11%200h9v4h-9v-4z'/%3E%3C/svg%3E";
       escCss.textContent=
-        "#escapebtn,#groovebtn,#bouwspelbtn{display:inline-flex!important;align-items:center;justify-content:center;gap:10px;width:auto!important;max-width:100%!important;margin:6px auto 12px!important;min-height:60px!important;padding:14px 22px!important;font:700 20px var(--f-display,system-ui)!important;border-radius:999px!important;cursor:pointer;position:relative;background:linear-gradient(135deg,#07080e 0%,#161036 100%)!important;color:#00f3ff!important;border:2px solid #00f3ff!important;box-shadow:0 0 18px rgba(0,243,255,0.45),inset 0 0 10px rgba(181,55,242,0.28)!important;text-shadow:0 0 8px rgba(0,243,255,0.55);transition:transform .1s,box-shadow .18s}"+
+        "#escapebtn,#groovebtn,#bouwspelbtn,#bdmbtn{display:inline-flex!important;align-items:center;justify-content:center;gap:10px;width:auto!important;max-width:100%!important;margin:6px auto 12px!important;min-height:60px!important;padding:14px 22px!important;font:700 20px var(--f-display,system-ui)!important;border-radius:999px!important;cursor:pointer;position:relative;background:linear-gradient(135deg,#07080e 0%,#161036 100%)!important;color:#00f3ff!important;border:2px solid #00f3ff!important;box-shadow:0 0 18px rgba(0,243,255,0.45),inset 0 0 10px rgba(181,55,242,0.28)!important;text-shadow:0 0 8px rgba(0,243,255,0.55);transition:transform .1s,box-shadow .18s}"+
         "#escapebtn{display:flex!important}"+
-        "#escapebtn::before,#groovebtn::before,#bouwspelbtn::before{content:'';flex:none;width:24px;height:24px;background:var(--sun,#f59e0b);-webkit-mask-position:center;-webkit-mask-size:contain;-webkit-mask-repeat:no-repeat;mask-position:center;mask-size:contain;mask-repeat:no-repeat}"+
+        "#escapebtn::before,#groovebtn::before,#bouwspelbtn::before,#bdmbtn::before{content:'';flex:none;width:24px;height:24px;background:var(--sun,#f59e0b);-webkit-mask-position:center;-webkit-mask-size:contain;-webkit-mask-repeat:no-repeat;mask-position:center;mask-size:contain;mask-repeat:no-repeat}"+
         "#escapebtn::before{-webkit-mask-image:url(\""+escSvg+"\");mask-image:url(\""+escSvg+"\")}"+
         "#groovebtn::before{-webkit-mask-image:url(\""+grvSvg+"\");mask-image:url(\""+grvSvg+"\")}"+
         "#bouwspelbtn::before{-webkit-mask-image:url(\""+bldSvg+"\");mask-image:url(\""+bldSvg+"\")}"+
-        "#escapebtn:active,#groovebtn:active,#bouwspelbtn:active{transform:scale(0.98)}"+
+        "#bdmbtn::before{-webkit-mask-image:url(\""+bdmSvg+"\");mask-image:url(\""+bdmSvg+"\")}"+
+        "#escapebtn:active,#groovebtn:active,#bouwspelbtn:active,#bdmbtn:active{transform:scale(0.98)}"+
         "#escapebtn[aria-expanded=\"true\"]{border-color:#ff007f!important;color:#ff8cc6!important;box-shadow:0 0 20px rgba(255,0,127,0.55)!important}"+
         "#groovebtn{display:flex!important;border-color:#39ff14!important;color:#39ff14!important;box-shadow:0 0 18px rgba(57,255,20,0.48)!important;text-shadow:0 0 8px rgba(57,255,20,0.55);margin:8px auto!important}"+
         "#bouwspelbtn{display:flex!important;border-color:#fbbf24!important;color:#fde68a!important;box-shadow:0 0 18px rgba(251,191,36,0.45)!important;text-shadow:0 0 8px rgba(251,191,36,0.5);margin:8px auto!important}"+
+        "#bdmbtn{display:flex!important;border-color:#ff5a1f!important;color:#ffb499!important;box-shadow:0 0 18px rgba(255,90,31,0.48)!important;text-shadow:0 0 8px rgba(255,90,31,0.55);margin:8px auto!important}"+
         "#escapebox{position:fixed;inset:0;z-index:99990;margin:0;padding:0;border:0;border-radius:0;max-width:none;background:radial-gradient(circle at top,#141a38 0%,#07080e 85%);color:#f8fafc;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto;text-align:center}"+
         "#escapebox[hidden]{display:none!important}"+
         "#escape-top{display:flex;align-items:center;justify-content:flex-start;padding:12px 16px;flex:0 0 auto}"+
@@ -6556,18 +6559,20 @@ window.__johnJump=function(mode){
       window.addEventListener("pagehide",window.__heStopAllAudio);
       window.addEventListener("beforeunload",window.__heStopAllAudio);
     }
-    var bEsc=document.getElementById("escapebtn"), escBox=document.getElementById("escapebox"), bGroove=document.getElementById("groovebtn"), bBouw=document.getElementById("bouwspelbtn");
+    var bEsc=document.getElementById("escapebtn"), escBox=document.getElementById("escapebox"), bGroove=document.getElementById("groovebtn"), bBouw=document.getElementById("bouwspelbtn"), bBdm=document.getElementById("bdmbtn");
     var escLbls={nl:"Laat de buitenwereld even verdwijnen",en:"Let the outside world disappear for a while",es:"Deja que el mundo exterior desaparezca un rato",fr:"Laissez le monde extérieur disparaître un instant",sw:"Acha dunia ya nje itoweke kwa muda",tw:"Ma abɔnten wiase no nyera kakra",su:"A lu duniɲa xa yɛtɛ dɔxɔ lɔxɔ fanyi"};
     var escHomeLbls={nl:"◀ Terug naar startscherm",en:"◀ Back to home screen",fr:"◀ Retour à l’accueil",es:"◀ Volver al inicio",sw:"◀ Rudi ukurasa wa mwanzo",tw:"◀ San kɔ mfiase kratafa",su:"◀ Gbilen fɔlɔse bɛɛlɛ ma"};
     var grvLbls={nl:"Solar Beat",en:"Solar Beat",es:"Solar Beat",fr:"Solar Beat",sw:"Solar Beat",tw:"Solar Beat",su:"Solar Beat"};
     var bldLbls={nl:"3D Bouwspel",en:"3D Build game",fr:"Jeu de construction 3D",es:"Juego de construcción 3D",sw:"Mchezo wa kujenga 3D",tw:"3D Nsi-agodie",su:"3D Tixɛ agodie"};
+    var bdmLbls={nl:"Breekt de muur",en:"Break the Wall",fr:"Casse le mur",es:"Rompe el muro",sw:"Vunja Ukuta",tw:"Bubu Ɔfasuo No",su:"Kɔtɛɛ Kana"};
     var bldBack={nl:"◀ Terug",en:"◀ Back",fr:"◀ Retour",es:"◀ Volver",sw:"◀ Rudi",tw:"◀ San kɔ",su:"◀ Gbilen"};
     var syncEscAndGrooveLbl=function(){
-      var seen=false, bSeen=false; try{ seen=localStorage.getItem("he_groove_seen")==="1"; bSeen=localStorage.getItem("he_bouw_seen")==="1"; }catch(e){}
+      var seen=false, bSeen=false, mSeen=false; try{ seen=localStorage.getItem("he_groove_seen")==="1"; bSeen=localStorage.getItem("he_bouw_seen")==="1"; mSeen=localStorage.getItem("he_bdm_seen")==="1"; }catch(e){}
       var lg=((document.querySelector(".seg.lang button[aria-pressed=\"true\"]")||{}).id||"").replace("lang-","")||(isNL()?"nl":"en");
       if(bEsc) bEsc.textContent=escLbls[lg]||escLbls.en;
       if(bGroove){ bGroove.textContent=grvLbls[lg]||grvLbls.nl; bGroove.classList.toggle("he-seen",!!seen); }
       if(bBouw){ bBouw.textContent=bldLbls[lg]||bldLbls.en; bBouw.classList.toggle("he-seen",!!bSeen); }
+      if(bBdm){ bBdm.textContent=bdmLbls[lg]||bdmLbls.en; bBdm.classList.toggle("he-seen",!!mSeen); }
       var eb=document.getElementById("escape-back"); if(eb) eb.textContent=escHomeLbls[lg]||escHomeLbls.en;
       var et=document.getElementById("escape-title"); if(et) et.textContent=escLbls[lg]||escLbls.en;
     };
@@ -6585,8 +6590,10 @@ window.__johnJump=function(mode){
       escMain.appendChild(escTitle);
       bGroove=document.createElement("button"); bGroove.id="groovebtn"; bGroove.type="button"; bGroove.className="r2btn";
       bBouw=document.createElement("button"); bBouw.id="bouwspelbtn"; bBouw.type="button"; bBouw.className="r2btn";
+      bBdm=document.createElement("button"); bBdm.id="bdmbtn"; bBdm.type="button"; bBdm.className="r2btn";
       escMain.appendChild(bBouw);
       escMain.appendChild(bGroove);
+      escMain.appendChild(bBdm);
       var escFoot=document.createElement("div"); escFoot.id="escape-foot"; escFoot.setAttribute("translate","no");
       escFoot.innerHTML='<a href="https://happyelectra.africa/">https://happyelectra.africa/</a>';
       escBox.appendChild(escTop);
@@ -6638,6 +6645,29 @@ window.__johnJump=function(mode){
         var fr=document.createElement("iframe"); fr.id="bouwspel-frame";
         fr.src="3d.html?mode=bouwspel&lang="+encodeURIComponent(curLang)+"#was";
         fr.setAttribute("title",bldLbls[curLang]||"3D Bouwspel");
+        fr.style.cssText="border:0;width:100%;height:100%;flex:1 1 auto";
+        ov.appendChild(topBar); ov.appendChild(fr); document.body.appendChild(ov);
+        document.body.style.overflow="hidden";
+      };
+      bBdm.onclick=function(){
+        try{ localStorage.setItem("he_bdm_seen","1"); }catch(e){}
+        syncEscAndGrooveLbl();
+        if(window.__heStopAllAudio) window.__heStopAllAudio();
+        try{ if("caches" in window){ caches.open("he-games-v1").then(function(c){ c.add("./games/breekt-de-muur.html").catch(function(){}); }).catch(function(){}); } }catch(e){}
+        var curLang=((document.querySelector(".seg.lang button[aria-pressed=\"true\"]")||{}).id||"").replace("lang-","")||(isNL()?"nl":"en");
+        var old=document.getElementById("bdm-overlay"); if(old) old.remove();
+        var ov=document.createElement("div"); ov.id="bdm-overlay";
+        ov.style.cssText="position:fixed;inset:0;z-index:99999;background:#e7decb;display:flex;flex-direction:column";
+        var topBar=document.createElement("div");
+        topBar.style.cssText="display:flex;align-items:center;justify-content:space-between;padding:6px 12px;background:#f4ecdc;border-bottom:2px solid #141414;flex:0 0 auto";
+        var cb=document.createElement("button"); cb.type="button"; cb.id="bdm-close";
+        cb.textContent=bldBack[curLang]||bldBack.en;
+        cb.style.cssText="min-height:44px;padding:6px 16px;border:2px solid #141414;border-radius:10px;background:#fff;color:#141414;font:700 15px system-ui,sans-serif;cursor:pointer";
+        cb.onclick=function(){ ov.remove(); document.body.style.overflow=(escBox&&!escBox.hidden)?"hidden":""; };
+        topBar.appendChild(cb);
+        var fr=document.createElement("iframe"); fr.id="bdm-frame";
+        fr.src="games/breekt-de-muur.html?lang="+encodeURIComponent(curLang);
+        fr.setAttribute("title",bdmLbls[curLang]||"Breekt de muur");
         fr.style.cssText="border:0;width:100%;height:100%;flex:1 1 auto";
         ov.appendChild(topBar); ov.appendChild(fr); document.body.appendChild(ov);
         document.body.style.overflow="hidden";
@@ -8554,7 +8584,7 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
    {id:'story7',t:s7t},
    {id:'r2werk',t:txt('#r2werk')},
    {id:'tryout',t:txt('#tryoutbtn'),seen:F('he_tryout_seen')||F('he_fest_v5_seen')||F('he_fest_done'),done:F('he_fest_done')},
-   {id:'escape',t:txt('#escapebtn'),kids:[{k:'groove',t:txt('#groovebtn')||'Solar Beat',seen:F('he_groove_seen')},{k:'bouw',t:txt('#bouwspelbtn'),seen:F('he_bouw_seen')}],cnt:[(F('he_groove_seen')?1:0)+(F('he_bouw_seen')?1:0),2],seen:F('he_groove_seen')||F('he_bouw_seen'),done:F('he_groove_seen')&&F('he_bouw_seen')},
+   {id:'escape',t:txt('#escapebtn'),kids:[{k:'bouw',t:txt('#bouwspelbtn'),seen:F('he_bouw_seen')},{k:'groove',t:txt('#groovebtn')||'Solar Beat',seen:F('he_groove_seen')},{k:'bdm',t:txt('#bdmbtn')||'Breekt de muur',seen:F('he_bdm_seen')}],cnt:[(F('he_bouw_seen')?1:0)+(F('he_groove_seen')?1:0)+(F('he_bdm_seen')?1:0),3],seen:F('he_bouw_seen')||F('he_groove_seen')||F('he_bdm_seen'),done:F('he_bouw_seen')&&F('he_groove_seen')&&F('he_bdm_seen')},
    {id:'regio',t:rh?rh.textContent.replace(/\s+/g,' ').trim():'',kids:regKids(),cnt:[(reg?1:0),1],seen:!!reg,done:!!reg,nogo:true},
    {id:'worktoggle',t:txt('#worktoggle'),seen:F('he_workmode')}
   ];
@@ -8663,5 +8693,5 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
  /* het mijlpaal-vinkje (#bbar > .bitem) blijft werken: tegels staan in #mtegels, daarom ook die selector */
 })();
 </script>
-<script src="wordfix.js?v=0.197"></script>
+<script src="wordfix.js?v=0.198"></script>
 </body></html>

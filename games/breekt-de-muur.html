@@ -1,0 +1,974 @@
+<!-- === AI INTEGRATIE-INSTRUCTIES VOOR HAPPYELECTRA.AFRICA ===
+1. LAZY LOADING (PAS LADEN BIJ OPENEN):
+   - Laad en initialiseer dit spel NIET tijdens het laden van de hoofdpagina.
+   - Plaats op happyelectra.africa alleen een knop (bijv. "Speel Breekt de muur").
+   - Pas wanneer de bezoeker op die knop klikt, laad je dit HTML-blok (of fetch je dit bestand)
+     en roep je `window.initBreektDeMuur(document.getElementById('bdm-root'))` aan.
+
+2. OFFLINE OPSLAG (NA 1E KEER OPENEN):
+   - Zodra de bezoeker het spel opent, bewaar je het bestand/de code direct lokaal via de
+     Service Worker Cache API, bijv.:
+       const cache = await caches.open('he-games-v1');
+       await cache.add('/games/breekt-de-muur.html');
+   - Gebruik `localStorage` als fallback (dit spel slaat zelf al de woordenlijst, gekozen
+     taalcombinatie en correcties lokaal op onder `he_bdm_*`), zodat de speler daarna
+     100% offline kan blijven spelen bij zwak of geen internet.
+
+3. BEZOEKERSCODE & WOORDCORRECTIES KOPPELEN:
+   - Koppel de constanten `STORAGE_VISITOR` ('he_visitor_id') en `STORAGE_FIXES`
+     ('he_bdm_word_corrections') in het script hieronder aan de exacte localStorage-sleutels
+     die de andere spellen op happyelectra.africa al gebruiken.
+   - Alle CSS-klassen en ID's hebben het voorvoegsel `bdm-` en staan binnen `#bdm-root`
+     zodat er geen stijlconflicten ontstaan met de rest van de website.
+=== EINDE AI INTEGRATIE-INSTRUCTIES === -->
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Breekt de muur - Hi Happy Electra</title>
+  <style>
+    /* Alleen voor deze losse preview; bij inplakken kopieer je alleen <section id="bdm-root"> */
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: #e7decb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+
+<!-- === START: BREEKT DE MUUR (AFRIKAANSE STREET-ART EDITIE) === -->
+<section id="bdm-root" aria-label="Breekt de muur - Giro Breakout">
+  <style>
+    #bdm-root {
+      --bdm-wall: #f4ecdc;
+      --bdm-ink: #141414;
+      --bdm-yellow: #ffd000;
+      --bdm-orange: #ff5a1f;
+      --bdm-blue: #0066ff;
+      --bdm-green: #00a86b;
+      --bdm-white: #ffffff;
+      font-family: 'Trebuchet MS', system-ui, -apple-system, sans-serif;
+      color: var(--bdm-ink);
+      width: 100%;
+      max-width: 400px;
+      margin: 10px auto;
+      padding: 12px;
+      background: var(--bdm-wall);
+      background-image:
+        radial-gradient(rgba(20, 20, 20, 0.08) 1.5px, transparent 1.5px),
+        linear-gradient(135deg, rgba(255, 208, 0, 0.14) 0%, rgba(255, 90, 31, 0.1) 100%);
+      background-size: 14px 14px, 100% 100%;
+      border: 4px solid var(--bdm-ink);
+      border-radius: 14px;
+      box-shadow: 6px 6px 0 var(--bdm-ink);
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #bdm-root * { box-sizing: border-box; }
+
+    /* Eén enkele strakke street-art taalknop (dropdown) */
+    .bdm-lang-wrap {
+      position: relative;
+      margin-bottom: 10px;
+    }
+    .bdm-lang-select {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 10px 36px 10px 12px;
+      background: var(--bdm-yellow);
+      color: var(--bdm-ink);
+      border: 3px solid var(--bdm-ink);
+      border-radius: 8px;
+      box-shadow: 3px 3px 0 var(--bdm-ink);
+      cursor: pointer;
+    }
+    .bdm-lang-wrap::after {
+      content: '▾';
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      font-weight: 900;
+      pointer-events: none;
+      color: var(--bdm-ink);
+    }
+
+    /* Bovenbalk met titel, offline-badge, score en levens */
+    .bdm-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .bdm-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .bdm-title {
+      font-size: 14px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      background: var(--bdm-yellow);
+      border: 3px solid var(--bdm-ink);
+      padding: 3px 7px;
+      box-shadow: 3px 3px 0 var(--bdm-ink);
+      transform: rotate(-1deg);
+      white-space: nowrap;
+    }
+    .bdm-offline {
+      font-size: 10px;
+      font-weight: 900;
+      background: var(--bdm-green);
+      color: var(--bdm-white);
+      border: 2px solid var(--bdm-ink);
+      border-radius: 6px;
+      padding: 2px 5px;
+      white-space: nowrap;
+    }
+    .bdm-stats {
+      display: flex;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .bdm-badge {
+      background: var(--bdm-white);
+      border: 2.5px solid var(--bdm-ink);
+      padding: 3px 6px;
+      border-radius: 6px;
+      box-shadow: 2px 2px 0 var(--bdm-ink);
+      white-space: nowrap;
+    }
+
+    /* Compacte legenda boven het speelveld */
+    .bdm-legend {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--bdm-white);
+      border: 2.5px solid var(--bdm-ink);
+      border-radius: 8px;
+      padding: 5px 8px;
+      margin-bottom: 8px;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .bdm-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .bdm-dot-hint {
+      font-size: 11px;
+      line-height: 1;
+    }
+
+    /* Canvas container */
+    .bdm-canvas-wrap {
+      position: relative;
+      width: 100%;
+      border: 4px solid var(--bdm-ink);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff9ed;
+      box-shadow: 4px 4px 0 var(--bdm-ink);
+    }
+    #bdm-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    /* Ticker balk onder het speelveld */
+    .bdm-ticker {
+      margin-top: 8px;
+      background: var(--bdm-ink);
+      color: var(--bdm-yellow);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 10px;
+      border-radius: 8px;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    #bdm-msg {
+      line-height: 1.25;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #bdm-pot {
+      white-space: nowrap;
+      color: #ffffff;
+    }
+
+    /* Bedieningsknoppen */
+    .bdm-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .bdm-btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      padding: 11px 8px;
+      border: 3px solid var(--bdm-ink);
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--bdm-ink);
+      transition: transform 0.08s, box-shadow 0.08s;
+    }
+    .bdm-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--bdm-ink);
+    }
+    .bdm-btn-play { background: var(--bdm-green); color: #ffffff; }
+    .bdm-btn-fix  { background: var(--bdm-orange); color: #ffffff; }
+
+    /* Correctie-modal */
+    .bdm-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 20, 0.72);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .bdm-modal.open { display: flex; }
+    .bdm-modal-card {
+      width: 100%;
+      max-width: 360px;
+      background: var(--bdm-wall);
+      border: 4px solid var(--bdm-ink);
+      border-radius: 12px;
+      box-shadow: 6px 6px 0 var(--bdm-yellow);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bdm-modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .bdm-modal-head h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .bdm-visitor-id {
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--bdm-yellow);
+      border: 2px solid var(--bdm-ink);
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .bdm-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .bdm-field select,
+    .bdm-field input {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 8px;
+      border: 3px solid var(--bdm-ink);
+      border-radius: 6px;
+      background: var(--bdm-white);
+      color: var(--bdm-ink);
+    }
+    .bdm-modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .bdm-btn-save  { background: var(--bdm-blue); color: #ffffff; }
+    .bdm-btn-close { background: var(--bdm-white); color: var(--bdm-ink); }
+    .bdm-saved-list {
+      max-height: 92px;
+      overflow-y: auto;
+      background: var(--bdm-white);
+      border: 2px solid var(--bdm-ink);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 11px;
+      line-height: 1.45;
+    }
+  </style>
+
+  <!-- Eén enkele taalknop (geen 3 losse knoppen) -->
+  <div class="bdm-lang-wrap">
+    <select id="bdm-lang-select" class="bdm-lang-select" aria-label="Kies taalcombinatie">
+      <option value="en-sw">🌐 EN – Swahili</option>
+      <option value="fr-su">🌐 FR – Susu</option>
+      <option value="en-tw">🌐 EN – Twi</option>
+    </select>
+  </div>
+
+  <!-- HUD -->
+  <div class="bdm-header">
+    <div class="bdm-title-wrap">
+      <div class="bdm-title">Breekt de muur</div>
+      <span class="bdm-offline" id="bdm-offline-badge">⚡ Offline klaar</span>
+    </div>
+    <div class="bdm-stats">
+      <span class="bdm-badge" id="bdm-score">0 pt</span>
+      <span class="bdm-badge" id="bdm-lives">☀️☀️☀️</span>
+    </div>
+  </div>
+
+  <!-- Compacte legenda: rij 1 = brontaal, rij 2 (●) = doeltaal -->
+  <div class="bdm-legend" aria-label="Legenda rijen">
+    <span class="bdm-legend-item">
+      <span>Rij 1:</span>
+      <span id="bdm-legend-base">English</span>
+    </span>
+    <span class="bdm-legend-item">
+      <span class="bdm-dot-hint">●</span>
+      <span>Rij 2:</span>
+      <span id="bdm-legend-local">Swahili</span>
+    </span>
+  </div>
+
+  <!-- Speelveld -->
+  <div class="bdm-canvas-wrap">
+    <canvas id="bdm-canvas" width="360" height="440"></canvas>
+  </div>
+
+  <!-- Ticker & Groeipot -->
+  <div class="bdm-ticker">
+    <span id="bdm-msg">Sleep het zonnepaneel. Tik op START!</span>
+    <span id="bdm-pot">🌱 0%</span>
+  </div>
+
+  <!-- Knoppen -->
+  <div class="bdm-controls">
+    <button type="button" class="bdm-btn bdm-btn-play" id="bdm-play-btn">▶ Start</button>
+    <button type="button" class="bdm-btn bdm-btn-fix" id="bdm-fix-btn">✏️ Fix woord</button>
+  </div>
+
+  <!-- Correctie Modal -->
+  <div class="bdm-modal" id="bdm-modal" role="dialog" aria-modal="true" aria-labelledby="bdm-modal-title">
+    <div class="bdm-modal-card">
+      <div class="bdm-modal-head">
+        <h3 id="bdm-modal-title">✏️ Corrigeer woord</h3>
+        <span class="bdm-visitor-id" id="bdm-vid-badge">ID: ---</span>
+      </div>
+
+      <div class="bdm-field">
+        <label for="bdm-select-concept">Begrip</label>
+        <select id="bdm-select-concept"></select>
+      </div>
+
+      <div class="bdm-field">
+        <label for="bdm-select-lang">Taal</label>
+        <select id="bdm-select-lang"></select>
+      </div>
+
+      <div class="bdm-field">
+        <label for="bdm-input-word">Jouw verbetering</label>
+        <input type="text" id="bdm-input-word" maxlength="16" placeholder="Typ het juiste woord...">
+      </div>
+
+      <div class="bdm-modal-actions">
+        <button type="button" class="bdm-btn bdm-btn-save" id="bdm-save-fix">Opslaan</button>
+        <button type="button" class="bdm-btn bdm-btn-close" id="bdm-close-fix">Sluit</button>
+      </div>
+
+      <div class="bdm-saved-list" id="bdm-saved-list">Nog geen correcties opgeslagen.</div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Lazy-load initialisatiefunctie voor happyelectra.africa.
+     * Roep `window.initBreektDeMuur(container)` pas aan zodra de bezoeker het spel opent.
+     */
+    window.initBreektDeMuur = function (container) {
+      const root = container || document.getElementById('bdm-root');
+      if (!root || root.dataset.bdmMounted === '1') return;
+      root.dataset.bdmMounted = '1';
+
+      // Koppel deze sleutels op happyelectra.africa aan de bestaande localStorage-sleutels
+      const STORAGE_VISITOR = 'he_visitor_id';
+      const STORAGE_FIXES   = 'he_bdm_word_corrections';
+      const STORAGE_PAIR    = 'he_bdm_lang_pair';
+      const STORAGE_CACHE   = 'he_bdm_offline_words_v1';
+
+      const LANG_PAIRS = {
+        'en-sw': { baseKey: 'en', baseCode: 'EN', baseName: 'English',  localKey: 'sw', localName: 'Swahili' },
+        'fr-su': { baseKey: 'fr', baseCode: 'FR', baseName: 'Français', localKey: 'su', localName: 'Susu' },
+        'en-tw': { baseKey: 'en', baseCode: 'EN', baseName: 'English',  localKey: 'tw', localName: 'Twi' }
+      };
+
+      // 5 begrippen: elk begrip krijgt 2 opeenvolgende rijen in dezelfde kleur
+      // Rij 1 = brontaal (EN/FR), Rij 2 = doeltaal (Swahili/Susu/Twi)
+      const DEFAULT_CONCEPTS = [
+        { id: 'water', label: 'Water',  color: '#0066ff', text: '#ffffff', unlock: 'Water in Giro',  en: 'water', fr: 'eau',    sw: 'maji',   su: 'yé',     tw: 'nsuo' },
+        { id: 'soap',  label: 'Zeep',   color: '#ff2e63', text: '#ffffff', unlock: 'Zeep & sop',     en: 'soap',  fr: 'savon',  sw: 'sabuni', su: 'safuna', tw: 'samina' },
+        { id: 'sun',   label: 'Zon',    color: '#ffd000', text: '#141414', unlock: 'Zonnestroom',    en: 'sun',   fr: 'soleil', sw: 'jua',    su: 'sogé',   tw: 'owia' },
+        { id: 'wash',  label: 'Wassen', color: '#00a86b', text: '#ffffff', unlock: 'Trommel draait', en: 'wash',  fr: 'laver',  sw: 'fua',    su: 'khaa',   tw: 'horo' },
+        { id: 'team',  label: 'Team',   color: '#ff5a1f', text: '#ffffff', unlock: 'Groeipot!',      en: 'team',  fr: 'équipe', sw: 'timu',   su: 'kui',    tw: 'ekuo' }
+      ];
+
+      // Veilige localStorage-helpers (werkt ook als opslag beperkt is)
+      let memoryFixes = [];
+      let memoryVisitorId = null;
+
+      function safeGet(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
+      }
+      function safeSet(key, val) {
+        try { localStorage.setItem(key, val); return true; } catch (e) { return false; }
+      }
+
+      function getVisitorId() {
+        let id = null;
+        try {
+          const raw = localStorage.getItem('wash_visitor_code') || localStorage.getItem('wash_scoutcode');
+          if (raw) { try { id = JSON.parse(raw); } catch (_) { id = raw; } }
+        } catch (_) {}
+        if (!id) id = safeGet(STORAGE_VISITOR);
+        if (!id) {
+          id = 'HE-' + Math.random().toString(36).substring(2, 6).toUpperCase();
+          safeSet(STORAGE_VISITOR, id);
+          memoryVisitorId = id;
+        }
+        return id || memoryVisitorId;
+      }
+
+      function loadFixes() {
+        try {
+          const raw = safeGet(STORAGE_FIXES);
+          return raw ? JSON.parse(raw) : memoryFixes;
+        } catch (e) {
+          return memoryFixes;
+        }
+      }
+
+      function saveFix(entry) {
+        const list = loadFixes();
+        list.push(entry);
+        memoryFixes = list;
+        safeSet(STORAGE_FIXES, JSON.stringify(list));
+      }
+
+      // Woordenlijst opbouwen + offline bewaren in localStorage
+      const concepts = DEFAULT_CONCEPTS.map(c => ({ ...c }));
+      loadFixes().forEach(f => {
+        const item = concepts.find(c => c.id === f.conceptId);
+        if (item && f.langKey && Object.prototype.hasOwnProperty.call(item, f.langKey)) {
+          item[f.langKey] = f.newWord;
+        }
+      });
+
+      const cachedOk = safeSet(STORAGE_CACHE, JSON.stringify({
+        cachedAt: new Date().toISOString(),
+        concepts
+      }));
+      const offlineBadge = root.querySelector('#bdm-offline-badge');
+      if (offlineBadge) {
+        offlineBadge.textContent = cachedOk ? '⚡ Offline klaar' : '⚡ Online';
+      }
+
+      // Gekozen taalcombinatie laden (of kiezen op basis van ?lang=)
+      let activePairId = safeGet(STORAGE_PAIR);
+      if (!LANG_PAIRS[activePairId]) {
+        const ql = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+        activePairId = (ql === 'fr' || ql === 'su') ? 'fr-su' : (ql === 'tw' ? 'en-tw' : 'en-sw');
+      }
+
+      const visitorId = getVisitorId();
+      root.querySelector('#bdm-vid-badge').textContent = 'ID: ' + visitorId;
+
+      // DOM-elementen
+      const canvas      = root.querySelector('#bdm-canvas');
+      const ctx         = canvas.getContext('2d');
+      const scoreEl     = root.querySelector('#bdm-score');
+      const livesEl     = root.querySelector('#bdm-lives');
+      const msgEl       = root.querySelector('#bdm-msg');
+      const potEl       = root.querySelector('#bdm-pot');
+      const playBtn     = root.querySelector('#bdm-play-btn');
+      const legendBase  = root.querySelector('#bdm-legend-base');
+      const legendLocal = root.querySelector('#bdm-legend-local');
+      const langSelect  = root.querySelector('#bdm-lang-select');
+
+      // Canvas setup (retina-scherp op 360x440 logische pixels)
+      const W = 360;
+      const H = 440;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.scale(dpr, dpr);
+
+      // Pure Web Audio API synthesizers (0 KB aan audiobestanden)
+      let audioCtx = null;
+      window.addEventListener('message', ev => {
+        if (ev && ev.data && ev.data.type === 'he-stop-audio' && audioCtx) {
+          try { audioCtx.suspend(); } catch (_) {}
+        }
+      });
+      function beep(freq, dur, type) {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type || 'triangle';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur);
+        } catch (e) {}
+      }
+
+      // Spelvariabelen
+      // Spelvariabelen (10 compacte rijen x 4 stenen)
+      const COLS = 4;
+      const ROWS = 10;
+      const BRICK_PAD = 4;
+      const BRICK_TOP = 10;
+      const BRICK_H = 20;
+      const BRICK_W = (W - BRICK_PAD * (COLS + 1)) / COLS;
+
+      let bricks = [];
+      let paddle = { w: 84, h: 14, x: (W - 84) / 2, y: H - 28 };
+      let ball = { x: W / 2, y: H - 42, r: 8, vx: 3.0, vy: -3.4 };
+      let score = 0;
+      let lives = 3;
+      let running = false;
+      let rafId = null;
+
+      function initBricks() {
+        bricks = [];
+        for (let r = 0; r < ROWS; r++) {
+          const conceptIndex = Math.floor(r / 2); // 0..4 (elk begrip = 2 rijen)
+          const isLocalRow = (r % 2 === 1);       // even = brontaal, oneven = doeltaal
+          for (let c = 0; c < COLS; c++) {
+            bricks.push({
+              r, c,
+              isLocalRow,
+              conceptIndex,
+              x: BRICK_PAD + c * (BRICK_W + BRICK_PAD),
+              y: BRICK_TOP + r * (BRICK_H + BRICK_PAD),
+              w: BRICK_W,
+              h: BRICK_H,
+              alive: true
+            });
+          }
+        }
+      }
+
+      function resetBall() {
+        ball.x = paddle.x + paddle.w / 2;
+        ball.y = paddle.y - ball.r - 2;
+        ball.vx = (Math.random() > 0.5 ? 1 : -1) * 3.0;
+        ball.vy = -3.4;
+      }
+
+      function resetGame() {
+        score = 0;
+        lives = 3;
+        initBricks();
+        paddle.x = (W - paddle.w) / 2;
+        resetBall();
+        const pair = LANG_PAIRS[activePairId];
+        updateHud(pair.baseName + ' – ' + pair.localName + ' klaar! Tik op START.');
+        draw();
+      }
+
+      function updateHud(text) {
+        scoreEl.textContent = score + ' pt';
+        livesEl.textContent = '☀️'.repeat(Math.max(0, lives)) || '🌧️';
+        const broken = bricks.filter(b => !b.alive).length;
+        const pct = Math.round((broken / bricks.length) * 100);
+        potEl.textContent = (pct >= 75 ? '🌴 ' : '🌱 ') + pct + '%';
+        if (text) msgEl.textContent = text;
+      }
+
+      function syncLanguageUI() {
+        const pair = LANG_PAIRS[activePairId];
+        langSelect.value = activePairId;
+        legendBase.textContent = pair.baseName;
+        legendLocal.textContent = pair.localName;
+      }
+
+      // Tekenfunctie voor het hele speelveld
+      function draw() {
+        const pair = LANG_PAIRS[activePairId];
+
+        // Lichte street-art achtergrond
+        ctx.fillStyle = '#fff9ed';
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtiele diagonale strepen op de muur
+        ctx.strokeStyle = 'rgba(20, 20, 20, 0.05)';
+        ctx.lineWidth = 2;
+        for (let i = -H; i < W + H; i += 28) {
+          ctx.beginPath();
+          ctx.moveTo(i, 0);
+          ctx.lineTo(i - H * 0.4, H);
+          ctx.stroke();
+        }
+
+        // Stenen tekenen: 2 opeenvolgende rijen per begrip in dezelfde kleur
+        bricks.forEach(b => {
+          if (!b.alive) return;
+          const concept = concepts[b.conceptIndex];
+          const word = b.isLocalRow ? concept[pair.localKey] : concept[pair.baseKey];
+
+          // Harde street-art schaduw
+          ctx.fillStyle = '#141414';
+          ctx.fillRect(b.x + 2, b.y + 2, b.w, b.h);
+
+          // Steen zelf (gedeelde kleur voor bron- én doeltaal)
+          ctx.fillStyle = concept.color;
+          ctx.fillRect(b.x, b.y, b.w, b.h);
+          ctx.strokeStyle = '#141414';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(b.x, b.y, b.w, b.h);
+
+          // Subtiel stipje op de doeltaal-rij zodat de speler het verschil rustig ziet
+          if (b.isLocalRow) {
+            ctx.beginPath();
+            ctx.arc(b.x + b.w - 6, b.y + 5.5, 2.2, 0, Math.PI * 2);
+            ctx.fillStyle = concept.text;
+            ctx.globalAlpha = 0.85;
+            ctx.fill();
+            ctx.globalAlpha = 1;
+          }
+
+          // Woord op steen (schaalt mee bij langere woorden)
+          ctx.fillStyle = concept.text;
+          const fontSize = word.length > 8 ? 9.5 : (word.length > 6 ? 10.5 : 11.5);
+          ctx.font = '900 ' + fontSize + 'px "Trebuchet MS", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(word, b.x + b.w / 2, b.y + b.h / 2 + 0.5);
+        });
+
+        // Zonnepaneel-paddle
+        ctx.fillStyle = '#141414';
+        ctx.fillRect(paddle.x + 3, paddle.y + 3, paddle.w, paddle.h);
+        ctx.fillStyle = '#12264f';
+        ctx.fillRect(paddle.x, paddle.y, paddle.w, paddle.h);
+        ctx.strokeStyle = '#ffd000';
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(paddle.x, paddle.y, paddle.w, paddle.h);
+
+        // Zonnecel-raster op de paddle
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+        ctx.lineWidth = 1;
+        for (let gx = paddle.x + 14; gx < paddle.x + paddle.w; gx += 14) {
+          ctx.beginPath();
+          ctx.moveTo(gx, paddle.y + 2);
+          ctx.lineTo(gx, paddle.y + paddle.h - 2);
+          ctx.stroke();
+        }
+
+        // Gouden munt / zon-bal
+        ctx.beginPath();
+        ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffd000';
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = '#141414';
+        ctx.stroke();
+      }
+
+      // Spel-loop
+      function step() {
+        if (!running) return;
+
+        ball.x += ball.vx;
+        ball.y += ball.vy;
+
+        // Zijwanden & plafond
+        if (ball.x - ball.r < 0) { ball.x = ball.r; ball.vx *= -1; beep(260, 0.05); }
+        if (ball.x + ball.r > W) { ball.x = W - ball.r; ball.vx *= -1; beep(260, 0.05); }
+        if (ball.y - ball.r < 0) { ball.y = ball.r; ball.vy *= -1; beep(320, 0.05); }
+
+        // Paddle-botsing
+        if (
+          ball.vy > 0 &&
+          ball.y + ball.r >= paddle.y &&
+          ball.y - ball.r <= paddle.y + paddle.h &&
+          ball.x >= paddle.x - 4 &&
+          ball.x <= paddle.x + paddle.w + 4
+        ) {
+          const hitPos = (ball.x - (paddle.x + paddle.w / 2)) / (paddle.w / 2);
+          ball.vx = hitPos * 4.2;
+          ball.vy = -Math.abs(ball.vy);
+          beep(440, 0.07, 'sine');
+        }
+
+        // Steen-botsing
+        const pair = LANG_PAIRS[activePairId];
+        for (let i = 0; i < bricks.length; i++) {
+          const b = bricks[i];
+          if (!b.alive) continue;
+          if (
+            ball.x + ball.r > b.x &&
+            ball.x - ball.r < b.x + b.w &&
+            ball.y + ball.r > b.y &&
+            ball.y - ball.r < b.y + b.h
+          ) {
+            b.alive = false;
+            ball.vy *= -1;
+            score += 10;
+            const c = concepts[b.conceptIndex];
+            const baseWord = c[pair.baseKey];
+            const localWord = c[pair.localKey];
+            beep(460 + (9 - b.r) * 35, 0.08, 'triangle');
+            updateHud(baseWord + ' = ' + localWord + ' → ' + c.unlock);
+            break;
+          }
+        }
+
+        // Gewonnen?
+        if (bricks.every(b => !b.alive)) {
+          running = false;
+          playBtn.textContent = '↻ Opnieuw';
+          beep(660, 0.15);
+          setTimeout(() => beep(880, 0.25), 140);
+          updateHud('🏆 Muur open! Giro & Groeipot draaien!');
+          draw();
+          return;
+        }
+
+        // Bal gemist
+        if (ball.y - ball.r > H) {
+          lives--;
+          beep(150, 0.2, 'sawtooth');
+          if (lives <= 0) {
+            running = false;
+            playBtn.textContent = '↻ Opnieuw';
+            updateHud('Regenweek! Tik op OPNIEUW.');
+            draw();
+            return;
+          } else {
+            resetBall();
+            updateHud('Bal gemist — focus!');
+          }
+        }
+
+        draw();
+        rafId = requestAnimationFrame(step);
+      }
+
+      // Besturing: touch, muis en pijltjestoetsen
+      function movePaddle(clientX) {
+        const rect = canvas.getBoundingClientRect();
+        const relX = ((clientX - rect.left) / rect.width) * W;
+        paddle.x = Math.max(0, Math.min(W - paddle.w, relX - paddle.w / 2));
+        if (!running) draw();
+      }
+      canvas.addEventListener('pointermove', e => movePaddle(e.clientX));
+      canvas.addEventListener('touchmove', e => {
+        if (e.touches[0]) movePaddle(e.touches[0].clientX);
+      }, { passive: true });
+
+      window.addEventListener('keydown', e => {
+        if (modal.classList.contains('open')) return;
+        if (e.key === 'ArrowLeft') {
+          paddle.x = Math.max(0, paddle.x - 22);
+          if (!running) draw();
+        } else if (e.key === 'ArrowRight') {
+          paddle.x = Math.min(W - paddle.w, paddle.x + 22);
+          if (!running) draw();
+        }
+      });
+
+      // Taalcombinatie wisselen via de enkele dropdown-knop
+      langSelect.addEventListener('change', () => {
+        const nextPair = langSelect.value;
+        if (!LANG_PAIRS[nextPair]) return;
+        activePairId = nextPair;
+        safeSet(STORAGE_PAIR, activePairId);
+        syncLanguageUI();
+        populateModalOptions();
+        const pair = LANG_PAIRS[activePairId];
+        updateHud('Taal: ' + pair.baseName + ' – ' + pair.localName);
+        beep(580, 0.06, 'sine');
+        draw();
+      });
+
+      // Start / Pauze / Opnieuw knop
+      playBtn.addEventListener('click', () => {
+        if (lives <= 0 || bricks.every(b => !b.alive)) {
+          resetGame();
+        }
+        running = !running;
+        playBtn.textContent = running ? '⏸ Pauze' : '▶ Start';
+        if (running) {
+          beep(500, 0.06);
+          rafId = requestAnimationFrame(step);
+        } else {
+          cancelAnimationFrame(rafId);
+        }
+      });
+
+      // === CORRECTIE MODAL LOGICA ===
+      const modal         = root.querySelector('#bdm-modal');
+      const selectConcept = root.querySelector('#bdm-select-concept');
+      const selectLang    = root.querySelector('#bdm-select-lang');
+      const inputWord     = root.querySelector('#bdm-input-word');
+      const savedList     = root.querySelector('#bdm-saved-list');
+
+      function populateModalOptions() {
+        const pair = LANG_PAIRS[activePairId];
+
+        // 5 begrippen tonen in de actieve taalcombinatie
+        const prevConcept = selectConcept.value;
+        selectConcept.innerHTML = '';
+        concepts.forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c.id;
+          opt.textContent = c.label + ' (' + c[pair.baseKey] + ' / ' + c[pair.localKey] + ')';
+          selectConcept.appendChild(opt);
+        });
+        if (prevConcept) selectConcept.value = prevConcept;
+
+        // 2 talen van de actieve combinatie (standaard de Afrikaanse taal geselecteerd)
+        selectLang.innerHTML = '';
+        const optLocal = document.createElement('option');
+        optLocal.value = pair.localKey;
+        optLocal.textContent = pair.localName;
+        selectLang.appendChild(optLocal);
+
+        const optBase = document.createElement('option');
+        optBase.value = pair.baseKey;
+        optBase.textContent = pair.baseName;
+        selectLang.appendChild(optBase);
+
+        selectLang.value = pair.localKey;
+        syncInputPreview();
+      }
+
+      function syncInputPreview() {
+        const item = concepts.find(c => c.id === selectConcept.value);
+        const langKey = selectLang.value;
+        if (item && langKey) inputWord.value = item[langKey];
+      }
+
+      function renderFixesList() {
+        const fixes = loadFixes();
+        if (!fixes.length) {
+          savedList.textContent = 'Nog geen correcties opgeslagen.';
+          return;
+        }
+        savedList.innerHTML = fixes.slice(-5).reverse().map(f =>
+          '• <b>' + f.lang + '</b>: ' + f.oldWord + ' → <b>' + f.newWord + '</b> (' + f.visitorId + ')'
+        ).join('<br>');
+      }
+
+      selectConcept.addEventListener('change', syncInputPreview);
+      selectLang.addEventListener('change', syncInputPreview);
+
+      root.querySelector('#bdm-fix-btn').addEventListener('click', () => {
+        if (running) {
+          running = false;
+          cancelAnimationFrame(rafId);
+          playBtn.textContent = '▶ Start';
+        }
+        populateModalOptions();
+        renderFixesList();
+        modal.classList.add('open');
+      });
+
+      function closeModal() {
+        modal.classList.remove('open');
+      }
+
+      root.querySelector('#bdm-close-fix').addEventListener('click', closeModal);
+
+      root.querySelector('#bdm-save-fix').addEventListener('click', () => {
+        const newWord = inputWord.value.trim();
+        if (!newWord) return;
+        const pair = LANG_PAIRS[activePairId];
+        const item = concepts.find(c => c.id === selectConcept.value);
+        const langKey = selectLang.value;
+        const langName = langKey === pair.localKey ? pair.localName : pair.baseName;
+        const oldWord = item[langKey];
+
+        item[langKey] = newWord;
+        saveFix({
+          visitorId,
+          timestamp: new Date().toISOString(),
+          conceptId: item.id,
+          langKey,
+          lang: langName,
+          oldWord,
+          newWord
+        });
+
+        // Offline cache bijwerken met de nieuwe correctie
+        safeSet(STORAGE_CACHE, JSON.stringify({
+          cachedAt: new Date().toISOString(),
+          concepts
+        }));
+
+        populateModalOptions();
+        renderFixesList();
+        draw();
+        updateHud('Bedankt ' + visitorId + '! "' + newWord + '" opgeslagen.');
+        closeModal();
+      });
+
+      // Eerste opbouw
+      syncLanguageUI();
+      populateModalOptions();
+      resetGame();
+    };
+
+    // Voor deze losse preview direct starten; op happyelectra.africa pas aanroepen bij klik op de spelknop
+    window.addEventListener('load', function () {
+      window.initBreektDeMuur(document.getElementById('bdm-root'));
+    });
+  </script>
+</section>
+<!-- === EINDE: BREEKT DE MUUR === -->
+
+</body>
+</html>
