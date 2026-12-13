@@ -236,8 +236,8 @@ details summary{min-height:44px;display:list-item;padding-top:10px;padding-botto
 .s7star.on{color:#f2a900;background:#fff3cc}
 .s7ok{margin:12px 0 0;font-weight:600}
 </style>
-<script src="rekenhart.js?v=0.206"></script>
-<script src="wassom.js?v=0.206"></script><script src="veranderd.js?v=0.206"></script><script src="mijlpalen.js?v=0.206"></script>
+<script src="rekenhart.js?v=0.207"></script>
+<script src="wassom.js?v=0.207"></script><script src="veranderd.js?v=0.207"></script><script src="mijlpalen.js?v=0.207"></script>
 <script>/* 0.176 (besluit John 12-12): één bron. RKB(blok, sleutel, reserve) = basis uit het Rekenhart; RKnl/RKen = getal met komma of punt */
 window.RKB=function(b,k,d){ try{ var x=window.HE_REKENHART[b][k]; return (x&&typeof x.basis==="number"&&isFinite(x.basis))?x.basis:d; }catch(e){ return d; } };
 window.RKK=function(){ try{ var k=window.HE_REKENHART.algemeen.koers.basis; if(k>0) return k; }catch(e){} try{ var k2=window.HE_REKENHART.koers; if(k2>0) return k2; }catch(e){} return 13; };
@@ -1082,8 +1082,8 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
  function datum(d,l){ var p=d.split('-'), m=(MND[l]||MND.en)[(+p[1])-1]; var t=p[2]?((+p[2])+' '+m+' '+p[0]):(m+' '+p[0]); return t.charAt(0).toUpperCase()+t.slice(1); }
  var UPD={nl:'Bijgewerkt',en:'Updated',fr:'Mis à jour',es:'Actualizado',sw:'Imesasishwa',tw:'Wɔasiesie',su:'Masaraxi'};
  var VER={nl:'Versie',en:'Version',fr:'Version',es:'Versión',sw:'Toleo',tw:'Version',su:'Version'};
- var DT={nl:"18:09 13 dec. 2026",en:"18:09 13 Dec 2026",fr:"18:09 13 déc. 2026",es:"18:09 13 dic. 2026",sw:"18:09 13 Des 2026",tw:"18:09 13 Ɔpɛnimma 2026",su:"18:09 13 Des 2026"};
- var VNUM='0.206';
+ var DT={nl:"18:16 13 dec. 2026",en:"18:16 13 Dec 2026",fr:"18:16 13 déc. 2026",es:"18:16 13 dic. 2026",sw:"18:16 13 Des 2026",tw:"18:16 13 Ɔpɛnimma 2026",su:"18:16 13 Des 2026"};
+ var VNUM='0.207';
  /* 0.189 (besluit John 12-12): alleen mijlpalen die bezoekers merken; bron tabblad '04.19 Mijlpalen site (bezoekers)', bestand mijlpalen.js */
  var LOG=window.HE_MIJLPALEN||[];
  function lg(){ return (window.curUILang&&window.curUILang())||((document.querySelector('.seg.lang button[aria-pressed="true"]')||{}).id||'').replace('lang-','')||'en'; }
@@ -1435,9 +1435,9 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
  function lab(){ var b=document.getElementById('bb-3d'); if(b){ var T={nl:'Onze machines in 3D',es:'Nuestras máquinas en 3D',fr:'Nos machines en 3D',sw:'Mashine zetu katika 3D'}; var t=T[lg()]||'Our machines in 3D'; if(b.textContent!==t)b.textContent=t; } }
  var b3=document.getElementById('bb-3d'); 
  /* 21-11-2026: 3D-pagina opent in een scherm boven de pagina (claude.ai blokkeert 3d.html als eigen tabblad) */
- var D3=null; function open3d(h){ var tx=function(s){ var o=document.createElement('div'); o.id='d3ov'; o.style.cssText='position:fixed;inset:0;z-index:100000;background:#fff;display:flex;flex-direction:column'; var bar=document.createElement('div'); bar.style.cssText='flex:none;padding:8px 10px;background:#eef2ff;border-bottom:1px solid #9aa7b8;display:flex;justify-content:flex-start'; var x=document.createElement('button'); x.type='button'; x.textContent=(nl()?'◀ Terug':'◀ Back'); x.style.cssText='font:inherit;font-weight:700;min-height:44px;padding:0 16px;border:2px solid #1e293b;border-radius:12px;background:#fff;color:#1e293b'; var cl=function(){ if(o.parentNode)o.parentNode.removeChild(o); document.body.style.overflow=''; }; x.onclick=cl; bar.appendChild(x); var f=document.createElement('iframe'); f.style.cssText='flex:1;border:0;width:100%'; f.setAttribute('title','3D'); var _lg=lg(); s=s.replace(/location\.hash\.slice\(1\)/g,'(window.__H||"")').replace('history.replaceState(null,"","#"+b.dataset.m);','try{history.replaceState(null,"","#"+b.dataset.m)}catch(_){}').replace('<head>','<head><script>window.__H='+JSON.stringify(h||'')+';window.__LANG='+JSON.stringify(_lg)+';<\/script>'); f.srcdoc=s; o.appendChild(bar); o.appendChild(f); document.body.appendChild(o); document.body.style.overflow='hidden'; }; if(D3){ tx(D3); } else { fetch('3d.html').then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(s){ D3=s; tx(s); }).catch(function(){ var _lg=lg(); location.href='3d.html?lang='+_lg+(h?'#'+h:''); }); } }
+ var D3=null; var D3_SL={pers:'press',was:'washer',besch:'all-protector',start:'all-cooker-start',prem:'all-cooker-premium',kist:'sun-cooker',tap:'suntap'}; function open3d(h){ if(window.__heRouter&&!window.__heRouter.busy()) window.__heRouter.push(h&&D3_SL[h]?('3d/'+D3_SL[h]):'3d'); var tx=function(s){ var old0=document.getElementById('d3ov'); if(old0) old0.remove(); var o=document.createElement('div'); o.id='d3ov'; o.dataset.m=h||''; o.style.cssText='position:fixed;inset:0;z-index:100000;background:#fff;display:flex;flex-direction:column'; var bar=document.createElement('div'); bar.style.cssText='flex:none;padding:8px 10px;background:#eef2ff;border-bottom:1px solid #9aa7b8;display:flex;justify-content:flex-start'; var x=document.createElement('button'); x.type='button'; x.textContent=(nl()?'◀ Terug':'◀ Back'); x.style.cssText='font:inherit;font-weight:700;min-height:44px;padding:0 16px;border:2px solid #1e293b;border-radius:12px;background:#fff;color:#1e293b'; var cl=function(){ if(window.__heRouter&&!window.__heRouter.busy()&&/^3d(\/|$)/.test(window.__heRouter.cur())){ window.__heRouter.back(); return; } if(o.parentNode)o.parentNode.removeChild(o); document.body.style.overflow=''; }; x.onclick=cl; bar.appendChild(x); var f=document.createElement('iframe'); f.style.cssText='flex:1;border:0;width:100%'; f.setAttribute('title','3D'); var _lg=lg(); s=s.replace(/location\.hash\.slice\(1\)/g,'(window.__H||"")').replace('history.replaceState(null,"","#"+b.dataset.m);','try{history.replaceState(null,"","#"+b.dataset.m)}catch(_){}').replace('<head>','<head><script>window.__H='+JSON.stringify(h||'')+';window.__LANG='+JSON.stringify(_lg)+';<\/script>'); f.srcdoc=s; o.appendChild(bar); o.appendChild(f); document.body.appendChild(o); document.body.style.overflow='hidden'; }; if(D3){ tx(D3); } else { fetch('3d.html').then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(s){ D3=s; tx(s); }).catch(function(){ var _lg=lg(); location.href='3d.html?lang='+_lg+(h?'#'+h:''); }); } }
  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href^="3d.html"]'); if(a){ e.preventDefault(); open3d((a.getAttribute('href').split('#')[1])||''); } },true);
- if(b3) b3.onclick=function(e){ if(e&&e.preventDefault)e.preventDefault(); open3d(''); };
+ window.__open3d=open3d; if(b3) b3.onclick=function(e){ if(e&&e.preventDefault)e.preventDefault(); open3d(''); };
  document.addEventListener('click',function(){setTimeout(lab,0)}); window.addEventListener('load',function(){setTimeout(lab,100)}); setTimeout(lab,300); lab();
 })();
 </script>
@@ -1506,7 +1506,7 @@ const PRESET = {
   hh_mix:{hkGroot:0,hkKlein:4,hkZakje:0,gasMaat:3,gasKeer:1,gasBedrag:62,hkRest:20,gasRest:50}};
 const seenN=new Set(); const BASE0 = Object.assign({}, BASE); /* vaste testwaarden voor de Rekencontrole: gedeelde instellingen uit de database mogen die niet veranderen */
 let S = Object.assign({}, BASE);
-let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ /* 0.95 */ /* 0.96 */ /* 0.97 */ /* 0.134 */ /* 0.135 */ modelStamp="13-12-2026 18:09 (version 0.206)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
+let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ /* 0.95 */ /* 0.96 */ /* 0.97 */ /* 0.134 */ /* 0.135 */ modelStamp="13-12-2026 18:16 (version 0.207)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
 window.__cur=function(){return curPref};
 
 /* ---------- Rollen ---------- */
@@ -1655,7 +1655,7 @@ const TRL={}, TRLOAD={}, TRDONE=new Set();
 const trKey=s=>String(s).replace(/<[^>]*>/g,"").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim().replace(/(GH₵|GNF|KSh|€)/g,"¤").replace(/\d{1,3}(?:[   ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)*/g,"#"); /* 0.178: ook bedragen met een spatie als duizendteken (Frans: 1 142) zijn één getal */
 const trFill=(tpl,src)=>{ const s=String(src).replace(/<[^>]*>/g,""), cur=s.match(/GH₵|GNF|KSh|€/g)||[], nums=s.match(/\d{1,3}(?:[   ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)*/g)||[]; let ci=0,ni=0; return tpl.replace(/¤|#/g,m=>m==="¤"?(cur[ci++]||""):(nums[ni++]||"")); };
 const TRX=(src,l)=>{ if(!l||!TRL[l]||typeof src!=="string"||!src) return null; if(/<(li|ul|ol|table|tr|td|div|h3)\b/i.test(src)) return null; const e=TRL[l][trKey(src)]; return e?trFill(e,src):null; };
-function ensureTR(){ ["tw","sw","su","es","fr"].forEach(l=>{ if((uiLang===l||lang===l)&&!TRL[l]&&!TRLOAD[l]){ TRLOAD[l]=1; const s=document.createElement("script"); s.src="tr_"+l+".js?v=0.206"; s.onload=()=>{ try{ TRL[l]=(window.__TRL||{})[l]||{}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=true; ln.textContent=""; } applyAll(); if(window.__draw7) window.__draw7(); }catch(e){} }; s.onerror=()=>{ TRL[l]={}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=false; ln.textContent=({fr:"La traduction n’a pas pu se charger sans internet. Connectez-vous une fois pour la garder sur votre téléphone.",es:"La traducción no se pudo cargar sin internet. Conéctate una vez para guardarla en tu teléfono.",sw:"Tafsiri haikuweza kupakia bila intaneti. Unganisha mara moja ili ihifadhiwe kwenye simu yako.",tw:"Nkyerɛaseɛ no antumi amma a intanɛt nni hɔ. Fa wo ho bɔ intanɛt mpɛn baako na ɛbɛtena wo telefon so.",su:"Xui maliga mu nɔxi faade internɛti mu na. Internɛti sɔtɔ sanya keren alako a xa lu i xa telefɔni ma."})[l]||"Translation file could not load offline. Reconnect once to keep it on your phone."; } }; document.head.appendChild(s); } }); }
+function ensureTR(){ ["tw","sw","su","es","fr"].forEach(l=>{ if((uiLang===l||lang===l)&&!TRL[l]&&!TRLOAD[l]){ TRLOAD[l]=1; const s=document.createElement("script"); s.src="tr_"+l+".js?v=0.207"; s.onload=()=>{ try{ TRL[l]=(window.__TRL||{})[l]||{}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=true; ln.textContent=""; } applyAll(); if(window.__draw7) window.__draw7(); }catch(e){} }; s.onerror=()=>{ TRL[l]={}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=false; ln.textContent=({fr:"La traduction n’a pas pu se charger sans internet. Connectez-vous une fois pour la garder sur votre téléphone.",es:"La traducción no se pudo cargar sin internet. Conéctate una vez para guardarla en tu teléfono.",sw:"Tafsiri haikuweza kupakia bila intaneti. Unganisha mara moja ili ihifadhiwe kwenye simu yako.",tw:"Nkyerɛaseɛ no antumi amma a intanɛt nni hɔ. Fa wo ho bɔ intanɛt mpɛn baako na ɛbɛtena wo telefon so.",su:"Xui maliga mu nɔxi faade internɛti mu na. Internɛti sɔtɔ sanya keren alako a xa lu i xa telefɔni ma."})[l]||"Translation file could not load offline. Reconnect once to keep it on your phone."; } }; document.head.appendChild(s); } }); }
 function trDOM(){ TRDONE.forEach(n=>{ if(n.__o!==undefined&&n.isConnected&&n.nodeValue===n.__t) n.nodeValue=n.__o; }); TRDONE.clear(); const l=uiLang; if(!TRL[l]||l==="en"||l==="nl") return; const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const v=n.nodeValue; if(!v||v.trim().length<3) return NodeFilter.FILTER_REJECT; const p=n.parentNode; if(!p||/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(p.tagName)) return NodeFilter.FILTER_REJECT; if(p.closest&&p.closest('.notr')) return NodeFilter.FILTER_REJECT; return NodeFilter.FILTER_ACCEPT; }}); const list=[]; let n; while((n=w.nextNode())) list.push(n); list.forEach(n=>{ const v=n.nodeValue, lead=v.match(/^\s*/)[0], trail=v.match(/\s*$/)[0], core=v.trim(); let r=TRX(core,l); /* 19-11-2026: was const: de zin-voor-zin vertaling gaf een fout en brak alle vertalingen af */ if(!r&&core.length>18){ /* 30-10-2026: gemengde tekstknoop (deels vertaald, deels Engels): per zin vertalen */ const ps=core.split(/(?<=[.!?])(?=[A-ZÁÉÍÓÚÑÀÂÊÔÇ¡¿])|(?<=[.!?])\s+/); if(ps.length>1){ let ch=false; const o=ps.map(p=>{ const q=TRX(p.trim(),l); if(q){ ch=true; return q; } return p; }); if(ch) r=o.join(" "); } } if(r&&r!==core){ n.__o=v; n.nodeValue=lead+r+trail; n.__t=n.nodeValue; TRDONE.add(n); } }); document.querySelectorAll("[aria-label],[title],[placeholder]").forEach(el=>{ ["aria-label","title","placeholder"].forEach(at=>{ const cur=el.getAttribute(at); if(!cur||cur.trim().length<3) return; const ok="__oa_"+at; if(el[ok]===undefined) el[ok]=cur; const r=TRX(el[ok].trim(),l); if(r&&r!==cur) el.setAttribute(at,r); }); }); }
 const t = k => { if(TX[uiLang]&&TX[uiLang][k]!==undefined) return TX[uiLang][k]; if(lang==="tw"){ const x=TRX(T.en[k],"tw"); if(x) return x; if(T.tw[k]!==undefined) return T.tw[k]; twMiss("t:"+k); return T.en[k]||k; } if(lang==='en'&&uiLang!=='en'){ const x=TRX(T.en[k],uiLang); if(x) return x; } return (T[lang] && T[lang][k]) || T.nl[k] || k; };
 const Xl=(a,b,c)=>lang==="nl"?a:(lang==="tw"?(TRX(b,"tw")||((c===undefined||c==="")?(twMiss(a),b):c)):(TRX(b,uiLang)||b)); /* 30-10-2026: vertaalbestanden eerst; lege Twi-tekst valt terug op Engels */
@@ -8170,6 +8170,21 @@ setTimeout(draw,400);
         rd.hidden=true; document.body.classList.remove('rdon');
       }
     }
+    if(keep!=='tryout'){
+      var tov=document.getElementById('tryout-overlay');
+      if(tov){ if(window.__heStopAllAudio) window.__heStopAllAudio(); tov.remove(); document.body.style.overflow=''; }
+    }
+    if(keep!=='d3'){
+      var d3=document.getElementById('d3ov');
+      if(d3){ d3.remove(); document.body.style.overflow=''; }
+    }
+    if(keep!=='relax'&&keep!=='game'){
+      ['bouwspel-overlay','bdm-overlay','sdr-overlay','kfk-overlay','groove-overlay'].forEach(function(id){ var o=document.getElementById(id); if(o){ if(window.__heStopAllAudio) window.__heStopAllAudio(); o.remove(); } });
+      var eb=document.getElementById('escapebox'), be=document.getElementById('escapebtn');
+      if(eb&&!eb.hidden){ eb.hidden=true; if(be) be.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+    } else if(keep==='relax'){
+      ['bouwspel-overlay','bdm-overlay','sdr-overlay','kfk-overlay','groove-overlay'].forEach(function(id){ var o=document.getElementById(id); if(o){ if(window.__heStopAllAudio) window.__heStopAllAudio(); o.remove(); } });
+    }
   }
   var ROUTES={
     'prices':{
@@ -8318,12 +8333,84 @@ setTimeout(draw,400);
       return t||((txt('#johnslot button')||'Alle details!')+' '+r.nr);
     }
   };
+  function ensureEsc(cb){
+    var go=function(n){
+      var be=document.getElementById('escapebtn'), eb=document.getElementById('escapebox');
+      if(!be&&window.__drawTour){ try{ window.__drawTour(); }catch(_){} }
+      if(!be&&window.__draw7){ try{ window.__draw7(); }catch(_){} be=document.getElementById('escapebtn'); eb=document.getElementById('escapebox'); }
+      if(be&&eb){
+        if(eb.hidden){ var pr=routing; routing=true; try{ be.click(); }finally{ routing=pr; } }
+        if(cb) setTimeout(cb,60);
+        return;
+      }
+      if(n>0) setTimeout(function(){ go(n-1); },100);
+    };
+    go(15);
+  }
+  function mkGame(btnId,ovId,fallback){
+    return {
+      parent:'relax',
+      open:function(){
+        closeAll('game');
+        ['bouwspel-overlay','bdm-overlay','sdr-overlay','kfk-overlay','groove-overlay'].forEach(function(id){ if(id!==ovId){ var o=document.getElementById(id); if(o) o.remove(); } });
+        ensureEsc(function(){
+          var ov=document.getElementById(ovId);
+          if(!ov||ov.hidden){ var b=document.getElementById(btnId); if(b){ var pr=routing; routing=true; try{ b.click(); }finally{ routing=pr; } } }
+          setTitle(resolve(cur()));
+        });
+      },
+      close:function(){ closeAll(); },
+      title:function(){ return txt('#'+btnId)||fallback; }
+    };
+  }
+  ROUTES['relax']={
+    open:function(){ closeAll('relax'); ensureEsc(function(){ setTitle(resolve(cur())); }); },
+    close:function(){ closeAll(); },
+    title:function(){ return txt('#escapebtn')||'Laat de buitenwereld even verdwijnen'; }
+  };
+  ROUTES['relax/build-3d']=mkGame('bouwspelbtn','bouwspel-overlay','3D Bouwspel');
+  ROUTES['relax/solar-beat']=mkGame('groovebtn','groove-overlay','Solar Beat');
+  ROUTES['relax/break-wall']=mkGame('bdmbtn','bdm-overlay','Breek de muur');
+  ROUTES['relax/solar-runner']=mkGame('sdrbtn','sdr-overlay','Zonne-Runner');
+  ROUTES['relax/solar-flipper']=mkGame('kfkbtn','kfk-overlay','Zonne-Flipper');
+  ROUTES['festival']={
+    open:function(){
+      closeAll('tryout');
+      var go=function(n){
+        var b=document.getElementById('tryoutbtn');
+        if(!b&&window.__drawTour){ try{ window.__drawTour(); }catch(_){} }
+        if(!b&&window.__draw7){ try{ window.__draw7(); }catch(_){} b=document.getElementById('tryoutbtn'); }
+        if(b){
+          var ov=document.getElementById('tryout-overlay');
+          if(!ov||ov.hidden){ var pr=routing; routing=true; try{ b.click(); }finally{ routing=pr; } }
+          setTitle(resolve(cur())); return;
+        }
+        if(n>0) setTimeout(function(){ go(n-1); },100);
+      };
+      go(15);
+    },
+    close:function(){ closeAll(); },
+    title:function(){ return txt('#tryoutbtn')||'Try-out Festival'; }
+  };
+  var D3_MAP={press:{k:'pers',t:'Wet Clothes Press'},washer:{k:'was',t:'Solar washing machine'},'all-protector':{k:'besch',t:'All-Protector'},'all-cooker-start':{k:'start',t:'All-Cooker Start'},'all-cooker-premium':{k:'prem',t:'All-Cooker Premium'},'sun-cooker':{k:'kist',t:'Sun-Cooker'},suntap:{k:'tap',t:'SunTap'}};
+  ROUTES['3d']={
+    open:function(){ closeAll('d3'); var d3=document.getElementById('d3ov'); if((!d3||d3.dataset.m!=='')&&window.__open3d) window.__open3d(''); },
+    close:function(){ closeAll(); },
+    title:function(){ return txt('#bb-3d')||'Onze machines in 3D'; }
+  };
+  var D3_DEF={
+    open:function(r){ closeAll('d3'); var d3=document.getElementById('d3ov'); if((!d3||d3.dataset.m!==r.mKey)&&window.__open3d) window.__open3d(r.mKey); },
+    close:function(){ closeAll(); },
+    title:function(r){ return r.mTitle+' – '+(txt('#bb-3d')||'3D'); }
+  };
   function resolve(h){
     var k=norm(h);
     if(!k) return {key:'',parent:null,def:null};
     if(ROUTES[k]) return {key:k,parent:ROUTES[k].parent||null,def:ROUTES[k]};
     var mCh=k.match(/^all-details\/([1-9]|10|11)$/);
     if(mCh) return {key:k,parent:'all-details',nr:mCh[1],def:CH_DEF};
+    var m3=k.match(/^3d\/([a-z0-9-]+)$/);
+    if(m3&&D3_MAP[m3[1]]) return {key:k,parent:'3d',mKey:D3_MAP[m3[1]].k,mTitle:D3_MAP[m3[1]].t,def:D3_DEF};
     return null;
   }
   function setTitle(r){
@@ -8384,7 +8471,7 @@ setTimeout(draw,400);
     var r=resolve(h);
     if(r&&r.def){ applyRoute(h); return; }
     if(!h){
-      var hasRouted=!!(document.getElementById('panelfocus')||document.getElementById('sitekaart')||document.getElementById('earncity')||(document.getElementById('changelogbox')&&!document.getElementById('changelogbox').hidden)||(document.getElementById('adNL')&&!document.getElementById('adNL').hidden)||(document.getElementById('tour')&&!document.getElementById('tour').hidden)||(document.getElementById('story7')&&!document.getElementById('story7').hidden)||(document.getElementById('washwrap')&&!document.getElementById('washwrap').hidden)||(document.getElementById('roledia')&&!document.getElementById('roledia').hidden));
+      var hasRouted=!!(document.getElementById('panelfocus')||document.getElementById('sitekaart')||document.getElementById('earncity')||document.getElementById('d3ov')||document.getElementById('tryout-overlay')||document.getElementById('bouwspel-overlay')||document.getElementById('groove-overlay')||document.getElementById('bdm-overlay')||document.getElementById('sdr-overlay')||document.getElementById('kfk-overlay')||(document.getElementById('escapebox')&&!document.getElementById('escapebox').hidden)||(document.getElementById('changelogbox')&&!document.getElementById('changelogbox').hidden)||(document.getElementById('adNL')&&!document.getElementById('adNL').hidden)||(document.getElementById('tour')&&!document.getElementById('tour').hidden)||(document.getElementById('story7')&&!document.getElementById('story7').hidden)||(document.getElementById('washwrap')&&!document.getElementById('washwrap').hidden)||(document.getElementById('roledia')&&!document.getElementById('roledia').hidden));
       if(hasRouted){ applyRoute(''); return; }
       var b=backBtn();
       if(b){ b.click(); return; }
@@ -8429,6 +8516,18 @@ setTimeout(draw,400);
     if(jb){ setTimeout(function(){ if(routing) return; var jbNow=document.querySelector('#johnslot button[data-r="john"]'); if(jbNow&&jbNow.getAttribute('aria-pressed')==='true') push('all-details'); else if(/^all-details(\/\d+)?$/.test(cur())) back(); },80); return; }
     var wfb=e.target&&e.target.closest&&e.target.closest('#washwrap > .focusbar button:not(.flang)');
     if(wfb&&(cur()==='about'||cur()==='work-with-us/check-texts')){ e.stopImmediatePropagation(); e.preventDefault(); back(); return; }
+    var tg=e.target&&e.target.closest&&e.target.closest('#escapebtn,#bouwspelbtn,#groovebtn,#bdmbtn,#sdrbtn,#kfkbtn,#tryoutbtn');
+    if(tg){
+      var mOpen={escapebtn:'relax',bouwspelbtn:'relax/build-3d',groovebtn:'relax/solar-beat',bdmbtn:'relax/break-wall',sdrbtn:'relax/solar-runner',kfkbtn:'relax/solar-flipper',tryoutbtn:'festival'};
+      var dest=mOpen[tg.id];
+      if(dest) setTimeout(function(){ if(!routing) push(dest); },40);
+      return;
+    }
+    var cl=e.target&&e.target.closest&&e.target.closest('#escape-back,#bouwspel-close,#groove-close,#bdm-close,#sdr-close,#kfk-close,#tryout-close');
+    if(cl){
+      var mCl={'escape-back':'relax','bouwspel-close':'relax/build-3d','groove-close':'relax/solar-beat','bdm-close':'relax/break-wall','sdr-close':'relax/solar-runner','kfk-close':'relax/solar-flipper','tryout-close':'festival'};
+      if(cur()===mCl[cl.id]){ e.stopImmediatePropagation(); e.preventDefault(); back(); return; }
+    }
   },true);
   document.addEventListener('toggle',function(e){
     if(routing) return;
@@ -9287,27 +9386,27 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
   var ovB=document.getElementById('bouwspel-overlay');
   if(ovB&&!ovB.hidden){
    var escT=txt('#escapebtn')||txt('#escape-title');
-   return {afterBar:document.getElementById('bouwspel-top'),cls:'kr-light-ov',items:[{t:home.t,go:closeEscAll},{t:escT,go:function(){ closeOnly('bouwspel-overlay'); }},{t:txt('#bouwspelbtn')||'3D Bouwspel'}]};
+   return {afterBar:document.getElementById('bouwspel-top'),cls:'kr-light-ov',items:[{t:home.t,href:'./',go:function(){ if(window.__heRouter) window.__heRouter.goHome(); else closeEscAll(); }},{t:escT,href:'#relax',go:function(){ if(window.__heRouter&&window.__heRouter.cur()==='relax/build-3d') window.__heRouter.back(); else closeOnly('bouwspel-overlay'); }},{t:txt('#bouwspelbtn')||'3D Bouwspel'}]};
   }
   var ovM=document.getElementById('bdm-overlay');
   if(ovM&&!ovM.hidden){
    var escT2=txt('#escapebtn')||txt('#escape-title');
-   return {afterBar:document.getElementById('bdm-top'),cls:'kr-light-ov',items:[{t:home.t,go:closeEscAll},{t:escT2,go:function(){ closeOnly('bdm-overlay'); }},{t:txt('#bdmbtn')||'Breek de muur'}]};
+   return {afterBar:document.getElementById('bdm-top'),cls:'kr-light-ov',items:[{t:home.t,href:'./',go:function(){ if(window.__heRouter) window.__heRouter.goHome(); else closeEscAll(); }},{t:escT2,href:'#relax',go:function(){ if(window.__heRouter&&window.__heRouter.cur()==='relax/break-wall') window.__heRouter.back(); else closeOnly('bdm-overlay'); }},{t:txt('#bdmbtn')||'Breek de muur'}]};
   }
   var ovS=document.getElementById('sdr-overlay');
   if(ovS&&!ovS.hidden){
    var escT4=txt('#escapebtn')||txt('#escape-title');
-   return {afterBar:document.getElementById('sdr-top'),cls:'kr-dark',items:[{t:home.t,go:closeEscAll},{t:escT4,go:function(){ closeOnly('sdr-overlay'); }},{t:txt('#sdrbtn')||'Zonne-Runner'}]};
+   return {afterBar:document.getElementById('sdr-top'),cls:'kr-dark',items:[{t:home.t,href:'./',go:function(){ if(window.__heRouter) window.__heRouter.goHome(); else closeEscAll(); }},{t:escT4,href:'#relax',go:function(){ if(window.__heRouter&&window.__heRouter.cur()==='relax/solar-runner') window.__heRouter.back(); else closeOnly('sdr-overlay'); }},{t:txt('#sdrbtn')||'Zonne-Runner'}]};
   }
   var ovK=document.getElementById('kfk-overlay');
   if(ovK&&!ovK.hidden){
    var escT5=txt('#escapebtn')||txt('#escape-title');
-   return {afterBar:document.getElementById('kfk-top'),cls:'kr-dark',items:[{t:home.t,go:closeEscAll},{t:escT5,go:function(){ closeOnly('kfk-overlay'); }},{t:txt('#kfkbtn')||'Zonne-Flipper'}]};
+   return {afterBar:document.getElementById('kfk-top'),cls:'kr-dark',items:[{t:home.t,href:'./',go:function(){ if(window.__heRouter) window.__heRouter.goHome(); else closeEscAll(); }},{t:escT5,href:'#relax',go:function(){ if(window.__heRouter&&window.__heRouter.cur()==='relax/solar-flipper') window.__heRouter.back(); else closeOnly('kfk-overlay'); }},{t:txt('#kfkbtn')||'Zonne-Flipper'}]};
   }
   var ovG=document.getElementById('groove-overlay');
   if(ovG&&!ovG.hidden){
    var escT3=txt('#escapebtn')||txt('#escape-title');
-   return {afterBar:document.getElementById('groove-top'),cls:'kr-dark',items:[{t:home.t,go:closeEscAll},{t:escT3,go:function(){ closeOnly('groove-overlay'); }},{t:txt('#groovebtn')||'Solar Beat'}]};
+   return {afterBar:document.getElementById('groove-top'),cls:'kr-dark',items:[{t:home.t,href:'./',go:function(){ if(window.__heRouter) window.__heRouter.goHome(); else closeEscAll(); }},{t:escT3,href:'#relax',go:function(){ if(window.__heRouter&&window.__heRouter.cur()==='relax/solar-beat') window.__heRouter.back(); else closeOnly('groove-overlay'); }},{t:txt('#groovebtn')||'Solar Beat'}]};
   }
   var ovT=document.getElementById('tryout-overlay');
   if(ovT&&!ovT.hidden){
@@ -9431,5 +9530,5 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
  /* het mijlpaal-vinkje (#bbar > .bitem) blijft werken: tegels staan in #mtegels, daarom ook die selector */
 })();
 </script>
-<script src="wordfix.js?v=0.206"></script>
+<script src="wordfix.js?v=0.207"></script>
 </body></html>
