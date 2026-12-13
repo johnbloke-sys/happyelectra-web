@@ -19,6 +19,7 @@ window.SOLAR_BEAT_I18N = (function () {
       layers: ["🥁 Zon-Bas", "🛢️ Watervat", "🔔 Ritme-Bel", "🎸 Gitaar"],
       next: "Volgende ➔",
       taskLabel: "Raad het woord",
+      tipStatus: "Tip: tik op de letter die knippert.",
       startStatus: "Tik de letters van het woord.",
       goodStatus: "✨ Goed! Nieuw muziekspoor actief!",
       wrongStatus: "Zachte tik — probeer een andere letter!",
@@ -60,6 +61,7 @@ window.SOLAR_BEAT_I18N = (function () {
       layers: ["🥁 Sun-Bass", "🛢️ Water Drum", "🔔 Rhythm Bell", "🎸 Guitar"],
       next: "Next ➔",
       taskLabel: "Guess the word",
+      tipStatus: "Tip: tap the blinking letter.",
       startStatus: "Tap the letters of the word.",
       goodStatus: "✨ Nice! New music track unlocked!",
       wrongStatus: "Soft tap — try another letter!",
@@ -1048,7 +1050,7 @@ window.SOLAR_BEAT_I18N = (function () {
     { icon: "🏦", title: "Slim denken aan onderhoud!", story: "85 rondes! Een reservepotje voor slijtdelen en reparaties hoort bij elk eerlijk plan." },
     { icon: "🎸", title: "Gitaar-solo op de binnenplaats!", story: "90 woorden! Nog maar tien rondes te gaan — laat alle 4 de sporen nog één keer knallen!" },
     { icon: "🌟", title: "Bijna bij de 100!", story: "95 rondes gehaald! Van het eerste zonnestraaltje tot een complete mix. Klaar voor de laatste vijf?" },
-    { icon: "👑", title: "100 RONDES — SOLAR LEGENDE!", story: "Ongelooflijk! Je hebt alle 100 woorden uitgespeeld! Dank voor het meespelen en meedromen op het ritme van Solar Beat 9×6!" }
+    { icon: "👑", title: "100 RONDES — SOLAR LEGENDE!", story: "Ongelooflijk! Je hebt alle 100 woorden uitgespeeld! Dank voor het meespelen en meedromen op het ritme van Solar Beat!" }
   ];
 
   const MILESTONE_TEMPLATES = {

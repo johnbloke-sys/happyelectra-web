@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Solar Beat 9×6 — Happy Electra</title>
+  <title>Solar Beat — Happy Electra</title>
   <style>
     :root {
       --bg: #07080e;
@@ -265,6 +265,13 @@
     .tile.letter.correct { background: var(--green); color: #000; border-color: #fff; }
     .tile.letter.wrong { background: rgba(255, 42, 85, 0.25); color: #ff809b; border-color: var(--red); }
     .tile.pad { opacity: 0.55; }
+
+    /* 0.218 (vraag John 13-12): na 3 seconden zonder tik knippert een goede letter als tip */
+    @keyframes tipGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 209, 102, 0.0); background: #eaf6ff; }
+      50% { box-shadow: 0 0 16px 4px rgba(255, 209, 102, 0.95); background: #ffd166; }
+    }
+    .tile.letter.tip { border-color: #ffd166; animation: tipGlow 0.9s ease-in-out infinite; }
 
     /* 0.217 (besluit John 13-12): muziekknoppen en vertaling-keuze achter de knop Meer */
     body:not(.show-extra) .game-grid .layers-bar,
@@ -723,10 +730,10 @@
   </style>
 </head>
 <body>
-  <main class="console" aria-label="Solar Beat 9x6 Woord-Ritme">
+  <main class="console" aria-label="Solar Beat Woord-Ritme">
     <div class="top-bar">
       <button type="button" id="backBtn" class="back-btn" aria-label="Terug naar startpagina">◀ Terug</button>
-      <div class="title" id="gameTitle">⚡ SOLAR BEAT 9×6</div>
+      <div class="title" id="gameTitle">⚡ SOLAR BEAT</div>
       <div class="top-controls">
         <select id="langSelect" class="lang-select" aria-label="Taal kiezen">
           <option value="nl">Nederlands</option>
@@ -1285,6 +1292,33 @@
             showMilestone(roundNumber);
           } else {
             playCelebrationFanfare(false);
+          }
+        }
+        scheduleTip();
+      }
+
+      /* 0.218: tip na 3 seconden zonder tik; elke tik zet de klok opnieuw */
+      var tipTimer = null;
+      var TIP_MS = 3000;
+      function scheduleTip() {
+        clearTimeout(tipTimer);
+        if (wordSolved) return;
+        tipTimer = setTimeout(showTip, TIP_MS);
+      }
+      function showTip() {
+        if (wordSolved) return;
+        if (document.hidden) { scheduleTip(); return; }
+        const entry = getWordsList()[roundIndex];
+        let missing = null;
+        for (const ch of entry.word) { if (!guessedLetters.has(ch)) { missing = ch; break; } }
+        if (!missing) return;
+        const tiles = document.querySelectorAll("#grid9x6 .tile.letter");
+        for (const t of tiles) {
+          if (t.textContent === missing) {
+            t.classList.add("tip");
+            const ui = T();
+            document.getElementById("statusMsg").textContent = ui.tipStatus || I18N.getUI("en").tipStatus;
+            break;
           }
         }
       }
