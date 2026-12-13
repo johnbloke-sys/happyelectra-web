@@ -239,8 +239,8 @@ details summary{min-height:44px;display:list-item;padding-top:10px;padding-botto
 .s7star.on{color:#f2a900;background:#fff3cc}
 .s7ok{margin:12px 0 0;font-weight:600}
 </style>
-<script src="rekenhart.js?v=0.227"></script>
-<script src="wassom.js?v=0.227"></script><script src="veranderd.js?v=0.227"></script><script src="mijlpalen.js?v=0.227"></script>
+<script src="rekenhart.js?v=0.228"></script>
+<script src="wassom.js?v=0.228"></script><script src="veranderd.js?v=0.228"></script><script src="mijlpalen.js?v=0.228"></script>
 <script>/* 0.176 (besluit John 12-12): één bron. RKB(blok, sleutel, reserve) = basis uit het Rekenhart; RKnl/RKen = getal met komma of punt */
 window.RKB=function(b,k,d){ try{ var x=window.HE_REKENHART[b][k]; return (x&&typeof x.basis==="number"&&isFinite(x.basis))?x.basis:d; }catch(e){ return d; } };
 window.RKK=function(){ try{ var k=window.HE_REKENHART.algemeen.koers.basis; if(k>0) return k; }catch(e){} try{ var k2=window.HE_REKENHART.koers; if(k2>0) return k2; }catch(e){} return 13; };
@@ -1079,9 +1079,12 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
 <script>
 /* 0.226 (verzoek John 13-12): contactgegevens makkelijk vindbaar: knop 'Contact' bovenaan + blok onder 'Begin opnieuw' */
 (function(){
-  var MAIL='happy.electra.africa@gmail.com', TEL='+31623164839', TELT='+31 6 2316 4839', WA='https://wa.me/31623164839';
-  var L={nl:['Contact','Vragen? Neem contact op met','Bellen','E-mail'],en:['Contact','Questions? Contact','Call','Email'],
-         fr:['Contact','Des questions ? Contactez','Appeler','E-mail'],es:['Contacto','¿Preguntas? Contacta con','Llamar','Correo']};
+  var MAIL='happy.electra.africa@gmail.com', WA='https://wa.me/31623164839';
+  /* 0.228 (John 13-12): geen telefoonnummer meer (simkaart staat uit); bellen alleen op dinsdagavond via WhatsApp */
+  var L={nl:['Contact','Vragen? Neem contact op met','Elke dinsdagavond kun je John bellen via WhatsApp: een gesprek of een spraakbericht. Op andere dagen: stuur een WhatsApp-bericht of een e-mail; tussendoor helpen onze chatbots.','WhatsApp'],
+         en:['Contact','Questions? Contact','Every Tuesday evening you can call John on WhatsApp: a call or a voice message. On other days: send a WhatsApp message or an email; in between, our chatbots help.','WhatsApp'],
+         fr:['Contact','Des questions ? Contactez','Chaque mardi soir, vous pouvez appeler John sur WhatsApp : un appel ou un message vocal. Les autres jours : envoyez un message WhatsApp ou un e-mail ; entre-temps, nos chatbots vous aident.','WhatsApp'],
+         es:['Contacto','¿Preguntas? Contacta con','Cada martes por la noche puedes llamar a John por WhatsApp: una llamada o un mensaje de voz. Los otros días: envía un mensaje de WhatsApp o un correo; entre tanto, nuestros chatbots ayudan.','WhatsApp']};
   function lg(){ return (window.curUILang&&window.curUILang())||'en'; }
   function t(i){ var l=lg(); if(L[l]) return L[l][i]; var en=L.en[i]; return (window.TRX&&window.TRX(en,l))||en; }
   var BS='min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;width:auto!important';
@@ -1091,10 +1094,10 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
       var key=lg(); if(c.dataset.l===key) return; c.dataset.l=key;
       c.innerHTML='<div class="rbox" style="max-width:720px;margin:0 auto 14px;text-align:center">'
         +'<h3 style="margin:0 0 4px"><span class="hico hico-ballon" aria-hidden="true"></span> '+t(0)+'</h3>'
-        +'<p style="margin:0 0 10px">'+t(1)+' <b>John Loke</b></p>'
+        +'<p style="margin:0 0 6px">'+t(1)+' <b>John Loke</b></p>'
+        +'<p style="margin:0 0 12px">'+t(2).replace(/^(Elke dinsdagavond|Every Tuesday evening|Chaque mardi soir|Cada martes por la noche)/,'<b>$1</b>')+'</p>'
         +'<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">'
         +'<a class="btn primary" href="'+WA+'" target="_blank" rel="noopener" style="'+BS+'"><span class="hico hico-ballon" aria-hidden="true"></span>WhatsApp</a>'
-        +'<a class="btn" href="tel:'+TEL+'" style="'+BS+'"><span class="hico hico-samen" aria-hidden="true"></span>'+t(2)+' '+TELT+'</a>'
         +'<a class="btn" href="mailto:'+MAIL+'" style="'+BS+'"><span class="hico hico-envelop" aria-hidden="true"></span>'+MAIL+'</a>'
         +'</div></div>';
     }
@@ -1119,8 +1122,8 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
  function datum(d,l){ var p=d.split('-'), m=(MND[l]||MND.en)[(+p[1])-1]; var t=p[2]?((+p[2])+' '+m+' '+p[0]):(m+' '+p[0]); return t.charAt(0).toUpperCase()+t.slice(1); }
  var UPD={nl:'Bijgewerkt',en:'Updated',fr:'Mis à jour',es:'Actualizado',sw:'Imesasishwa',tw:'Wɔasiesie',su:'Masaraxi'};
  var VER={nl:'Versie',en:'Version',fr:'Version',es:'Versión',sw:'Toleo',tw:'Version',su:'Version'};
- var DT={nl:"22:32 13 dec. 2026",en:"22:32 13 Dec 2026",fr:"22:32 13 déc. 2026",es:"22:32 13 dic. 2026",sw:"22:32 13 Des 2026",tw:"22:32 13 Ɔpɛnimma 2026",su:"22:32 13 Des 2026"};
- var VNUM='0.227';
+ var DT={nl:"22:46 13 dec. 2026",en:"22:46 13 Dec 2026",fr:"22:46 13 déc. 2026",es:"22:46 13 dic. 2026",sw:"22:46 13 Des 2026",tw:"22:46 13 Ɔpɛnimma 2026",su:"22:46 13 Des 2026"};
+ var VNUM='0.228';
  /* 0.189 (besluit John 12-12): alleen mijlpalen die bezoekers merken; bron tabblad '04.19 Mijlpalen site (bezoekers)', bestand mijlpalen.js */
  var LOG=window.HE_MIJLPALEN||[];
  function lg(){ return (window.curUILang&&window.curUILang())||((document.querySelector('.seg.lang button[aria-pressed="true"]')||{}).id||'').replace('lang-','')||'en'; }
@@ -1692,7 +1695,7 @@ const TRL={}, TRLOAD={}, TRDONE=new Set();
 const trKey=s=>String(s).replace(/<[^>]*>/g,"").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim().replace(/(GH₵|GNF|KSh|€)/g,"¤").replace(/\d{1,3}(?:[   ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)*/g,"#"); /* 0.178: ook bedragen met een spatie als duizendteken (Frans: 1 142) zijn één getal */
 const trFill=(tpl,src)=>{ const s=String(src).replace(/<[^>]*>/g,""), cur=s.match(/GH₵|GNF|KSh|€/g)||[], nums=s.match(/\d{1,3}(?:[   ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)*/g)||[]; let ci=0,ni=0; return tpl.replace(/¤|#/g,m=>m==="¤"?(cur[ci++]||""):(nums[ni++]||"")); };
 const TRX=(src,l)=>{ if(!l||!TRL[l]||typeof src!=="string"||!src) return null; if(/<(li|ul|ol|table|tr|td|div|h3)\b/i.test(src)) return null; const e=TRL[l][trKey(src)]; return e?trFill(e,src):null; };
-function ensureTR(){ ["tw","sw","su","es","fr"].forEach(l=>{ if((uiLang===l||lang===l)&&!TRL[l]&&!TRLOAD[l]){ TRLOAD[l]=1; const s=document.createElement("script"); s.src="tr_"+l+".js?v=0.227"; s.onload=()=>{ try{ TRL[l]=(window.__TRL||{})[l]||{}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=true; ln.textContent=""; } applyAll(); if(window.__draw7) window.__draw7(); }catch(e){} }; s.onerror=()=>{ TRL[l]={}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=false; ln.textContent=({fr:"La traduction n’a pas pu se charger sans internet. Connectez-vous une fois pour la garder sur votre téléphone.",es:"La traducción no se pudo cargar sin internet. Conéctate una vez para guardarla en tu teléfono.",sw:"Tafsiri haikuweza kupakia bila intaneti. Unganisha mara moja ili ihifadhiwe kwenye simu yako.",tw:"Nkyerɛaseɛ no antumi amma a intanɛt nni hɔ. Fa wo ho bɔ intanɛt mpɛn baako na ɛbɛtena wo telefon so.",su:"Xui maliga mu nɔxi faade internɛti mu na. Internɛti sɔtɔ sanya keren alako a xa lu i xa telefɔni ma."})[l]||"Translation file could not load offline. Reconnect once to keep it on your phone."; } }; document.head.appendChild(s); } }); }
+function ensureTR(){ ["tw","sw","su","es","fr"].forEach(l=>{ if((uiLang===l||lang===l)&&!TRL[l]&&!TRLOAD[l]){ TRLOAD[l]=1; const s=document.createElement("script"); s.src="tr_"+l+".js?v=0.228"; s.onload=()=>{ try{ TRL[l]=(window.__TRL||{})[l]||{}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=true; ln.textContent=""; } applyAll(); if(window.__draw7) window.__draw7(); }catch(e){} }; s.onerror=()=>{ TRL[l]={}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=false; ln.textContent=({fr:"La traduction n’a pas pu se charger sans internet. Connectez-vous une fois pour la garder sur votre téléphone.",es:"La traducción no se pudo cargar sin internet. Conéctate una vez para guardarla en tu teléfono.",sw:"Tafsiri haikuweza kupakia bila intaneti. Unganisha mara moja ili ihifadhiwe kwenye simu yako.",tw:"Nkyerɛaseɛ no antumi amma a intanɛt nni hɔ. Fa wo ho bɔ intanɛt mpɛn baako na ɛbɛtena wo telefon so.",su:"Xui maliga mu nɔxi faade internɛti mu na. Internɛti sɔtɔ sanya keren alako a xa lu i xa telefɔni ma."})[l]||"Translation file could not load offline. Reconnect once to keep it on your phone."; } }; document.head.appendChild(s); } }); }
 function trDOM(){ TRDONE.forEach(n=>{ if(n.__o!==undefined&&n.isConnected&&n.nodeValue===n.__t) n.nodeValue=n.__o; }); TRDONE.clear(); const l=uiLang; if(!TRL[l]||l==="en"||l==="nl") return; const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const v=n.nodeValue; if(!v||v.trim().length<3) return NodeFilter.FILTER_REJECT; const p=n.parentNode; if(!p||/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(p.tagName)) return NodeFilter.FILTER_REJECT; if(p.closest&&p.closest('.notr')) return NodeFilter.FILTER_REJECT; return NodeFilter.FILTER_ACCEPT; }}); const list=[]; let n; while((n=w.nextNode())) list.push(n); list.forEach(n=>{ const v=n.nodeValue, lead=v.match(/^\s*/)[0], trail=v.match(/\s*$/)[0], core=v.trim(); let r=TRX(core,l); /* 19-11-2026: was const: de zin-voor-zin vertaling gaf een fout en brak alle vertalingen af */ if(!r&&core.length>18){ /* 30-10-2026: gemengde tekstknoop (deels vertaald, deels Engels): per zin vertalen */ const ps=core.split(/(?<=[.!?])(?=[A-ZÁÉÍÓÚÑÀÂÊÔÇ¡¿])|(?<=[.!?])\s+/); if(ps.length>1){ let ch=false; const o=ps.map(p=>{ const q=TRX(p.trim(),l); if(q){ ch=true; return q; } return p; }); if(ch) r=o.join(" "); } } if(r&&r!==core){ n.__o=v; n.nodeValue=lead+r+trail; n.__t=n.nodeValue; TRDONE.add(n); } }); document.querySelectorAll("[aria-label],[title],[placeholder]").forEach(el=>{ ["aria-label","title","placeholder"].forEach(at=>{ const cur=el.getAttribute(at); if(!cur||cur.trim().length<3) return; const ok="__oa_"+at; if(el[ok]===undefined) el[ok]=cur; const r=TRX(el[ok].trim(),l); if(r&&r!==cur) el.setAttribute(at,r); }); }); }
 const t = k => { if(TX[uiLang]&&TX[uiLang][k]!==undefined) return TX[uiLang][k]; if(lang==="tw"){ const x=TRX(T.en[k],"tw"); if(x) return x; if(T.tw[k]!==undefined) return T.tw[k]; twMiss("t:"+k); return T.en[k]||k; } if(lang==='en'&&uiLang!=='en'){ const x=TRX(T.en[k],uiLang); if(x) return x; } return (T[lang] && T[lang][k]) || T.nl[k] || k; };
 const Xl=(a,b,c)=>lang==="nl"?a:(lang==="tw"?(TRX(b,"tw")||((c===undefined||c==="")?(twMiss(a),b):c)):(TRX(b,uiLang)||b)); /* 30-10-2026: vertaalbestanden eerst; lege Twi-tekst valt terug op Engels */
@@ -6554,7 +6557,7 @@ window.__johnJump=function(mode){
           cb.style.cssText="min-height:44px;padding:6px 14px;border:2px solid #2a78d6;border-radius:10px;background:#fff;color:#1d2433;font:700 14.5px system-ui,sans-serif;cursor:pointer;flex:none";
           cb.onclick=function(){ if(window.__heStopAllAudio) window.__heStopAllAudio(); ov.remove(); document.body.style.overflow=""; if(window.__kruimel) setTimeout(window.__kruimel,40); };
           topBar.appendChild(cb);
-          var fr=document.createElement("iframe"); fr.id="tryout-frame"; fr.src="wat-als/index.html?v=0.227&lang="+encodeURIComponent(lg);
+          var fr=document.createElement("iframe"); fr.id="tryout-frame"; fr.src="wat-als/index.html?v=0.228&lang="+encodeURIComponent(lg);
           fr.setAttribute("title",tryLbls[lg]||tryLbls.en);
           fr.setAttribute("allow","autoplay; fullscreen");
           fr.style.cssText="border:0;width:100%;height:100%;flex:1 1 auto";
@@ -6562,7 +6565,7 @@ window.__johnJump=function(mode){
         } else {
           var cb2=document.getElementById("tryout-close"); if(cb2) cb2.textContent=bh;
           var fr2=document.getElementById("tryout-frame");
-          if(fr2) fr2.src="wat-als/index.html?v=0.227&lang="+encodeURIComponent(lg);
+          if(fr2) fr2.src="wat-als/index.html?v=0.228&lang="+encodeURIComponent(lg);
           ov.hidden=false;
         }
         document.body.style.overflow="hidden";
@@ -6874,7 +6877,7 @@ window.__johnJump=function(mode){
         cb.onclick=function(){ if(window.__heStopAllAudio) window.__heStopAllAudio(); ov.remove(); renderEscBoard(); document.body.style.overflow=(escBox&&!escBox.hidden)?"hidden":""; if(window.__kruimel) setTimeout(window.__kruimel,40); };
         topBar.appendChild(cb);
         var fr=document.createElement("iframe"); fr.id="groove-frame";
-        fr.src="groove/index.html?v=0.227&lang="+encodeURIComponent(curLang);
+        fr.src="groove/index.html?v=0.228&lang="+encodeURIComponent(curLang);
         fr.setAttribute("title","Solar Beat");
         fr.setAttribute("allow","autoplay; fullscreen");
         fr.style.cssText="border:0;width:100%;height:100%;flex:1 1 auto";
@@ -6922,7 +6925,7 @@ window.__johnJump=function(mode){
         cb.onclick=function(){ if(window.__heStopAllAudio) window.__heStopAllAudio(); ov.remove(); renderEscBoard(); document.body.style.overflow=(escBox&&!escBox.hidden)?"hidden":""; if(window.__kruimel) setTimeout(window.__kruimel,40); };
         topBar.appendChild(cb);
         var fr=document.createElement("iframe"); fr.id="bdm-frame";
-        fr.src="games/breekt-de-muur.html?v=0.227&lang="+encodeURIComponent(curLang);
+        fr.src="games/breekt-de-muur.html?v=0.228&lang="+encodeURIComponent(curLang);
         fr.setAttribute("title",bdmLbls[curLang]||"Breek de muur");
         fr.style.cssText="border:0;width:100%;height:100%;flex:1 1 auto";
         ov.appendChild(topBar); ov.appendChild(fr); document.body.appendChild(ov);
@@ -6946,7 +6949,7 @@ window.__johnJump=function(mode){
         cb.onclick=function(){ if(window.__heStopAllAudio) window.__heStopAllAudio(); ov.remove(); renderEscBoard(); document.body.style.overflow=(escBox&&!escBox.hidden)?"hidden":""; if(window.__kruimel) setTimeout(window.__kruimel,40); };
         topBar.appendChild(cb);
         var fr=document.createElement("iframe"); fr.id="sdr-frame";
-        fr.src="games/zonne-runner.html?v=0.227&lang="+encodeURIComponent(curLang);
+        fr.src="games/zonne-runner.html?v=0.228&lang="+encodeURIComponent(curLang);
         fr.setAttribute("title",sdrLbls[curLang]||"Zonne-Runner");
         fr.style.cssText="border:0;width:100%;height:100%;flex:1 1 auto";
         ov.appendChild(topBar); ov.appendChild(fr); document.body.appendChild(ov);
@@ -6970,7 +6973,7 @@ window.__johnJump=function(mode){
         cb.onclick=function(){ if(window.__heStopAllAudio) window.__heStopAllAudio(); ov.remove(); renderEscBoard(); document.body.style.overflow=(escBox&&!escBox.hidden)?"hidden":""; if(window.__kruimel) setTimeout(window.__kruimel,40); };
         topBar.appendChild(cb);
         var fr=document.createElement("iframe"); fr.id="kfk-frame";
-        fr.src="games/zonne-flipper.html?v=0.227&lang="+encodeURIComponent(curLang);
+        fr.src="games/zonne-flipper.html?v=0.228&lang="+encodeURIComponent(curLang);
         fr.setAttribute("title",kfkLbls[curLang]||"Zonne-Flipper");
         fr.style.cssText="border:0;width:100%;height:100%;flex:1 1 auto";
         ov.appendChild(topBar); ov.appendChild(fr); document.body.appendChild(ov);
@@ -9530,6 +9533,24 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
 <!-- 0.165: oud bord 'Wat als we…?' (op pauze sinds 10-12) staat als reserve in Google Drive, map 'Reserve code happyelectra.africa' -->
 <p id="hesite" translate="no"><a href="https://happyelectra.africa/" style="color:inherit;text-decoration:none">https://happyelectra.africa/</a></p>
 <script>
+/* 0.228 (strikt, John 13-12): het siteadres staat NOOIT 2x op één scherm. Heeft een scherm zijn eigen adresregel onderaan,
+   dan verdwijnt het algemene adres (#hesite); zijn er meerdere zichtbare adresregels, dan blijft alleen de laatste. */
+(function(){
+  var OV='#tryout-overlay,#d3ov,#bouwspel-overlay,#bdm-overlay,#sdr-overlay,#kfk-overlay,#groove-overlay';
+  function vis(e){ if(!e||!e.offsetParent) return false; var r=e.getBoundingClientRect(); return r.width>0&&r.height>0; }
+  function fix(){
+    var hs=document.getElementById('hesite');
+    var urls=[].slice.call(document.querySelectorAll('.he-foot-url')).filter(function(e){ e.style.removeProperty('display'); return vis(e); });
+    for(var i=0;i<urls.length-1;i++) urls[i].style.setProperty('display','none','important');
+    if(hs){ if(urls.length||document.querySelector(OV)) hs.style.setProperty('display','none','important'); else hs.style.removeProperty('display'); }
+  }
+  var t=null; function soon(){ clearTimeout(t); t=setTimeout(fix,60); }
+  try{ new MutationObserver(soon).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class']}); }catch(e){}
+  window.addEventListener('hashchange',soon); window.addEventListener('popstate',soon); document.addEventListener('click',function(){ setTimeout(fix,300); },true);
+  setInterval(fix,1000); soon();
+})();
+</script>
+<script>
 /* 0.192 (besluit John 12-12): 'Overzicht van de site' — uitklapbare boom met 2 niveaus, met dezelfde vinkjes (bekeken) en ringen (helemaal klaar) als de knoppen */
 (function(){
  var TT={nl:'Overzicht van de site',en:'Site overview',fr:'Plan du site',es:'Mapa del sitio',sw:'Muhtasari wa tovuti',tw:'Saet no mu nsɛm nyinaa',su:'Site birin matofe'};
@@ -10007,5 +10028,5 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
  /* het mijlpaal-vinkje (#bbar > .bitem) blijft werken: tegels staan in #mtegels, daarom ook die selector */
 })();
 </script>
-<script src="wordfix.js?v=0.227"></script>
+<script src="wordfix.js?v=0.228"></script>
 </body></html>
