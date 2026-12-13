@@ -1563,5 +1563,34 @@
 </section>
 <!-- === EINDE: ZONNE-RUNNER === -->
 
+<script>
+/* Passend scherm (ook iPhone): speelveld krimpt zodat de knoppen altijd zichtbaar zijn */
+(function(){
+  var cv=document.getElementById('sdr-canvas'); if(!cv) return;
+  var wrap=cv.parentElement, rows=['.sdr-controls'], nat=cv.height/cv.width;
+  function bottomOf(sel){ var el=document.querySelector(sel); if(!el||!el.offsetParent) return 0; return el.getBoundingClientRect().bottom+(window.scrollY||0); }
+  document.body.style.width='100%';
+  function fit(){
+    cv.style.width=''; cv.style.height=''; wrap.style.width=''; wrap.style.margin='';
+    var vh=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;
+    var full=cv.getBoundingClientRect().height; if(!full) return;
+    for(var i=0;i<rows.length;i++){
+      var over=bottomOf(rows[i])+8-vh; if(over<=0) return;
+      var h=full-over;
+      if(h>=full*0.55 || i===rows.length-1){
+        h=Math.max(h,full*0.45);
+        var w=Math.round(h/nat);
+        cv.style.height=Math.round(h)+'px'; cv.style.width=w+'px';
+        var b=wrap.offsetWidth-wrap.clientWidth; wrap.style.width=(w+b)+'px'; wrap.style.margin='0 auto';
+        return;
+      }
+    }
+  }
+  var t; function later(){ clearTimeout(t); t=setTimeout(fit,80); }
+  window.addEventListener('resize',later); window.addEventListener('orientationchange',later);
+  if(window.visualViewport) window.visualViewport.addEventListener('resize',later);
+  window.addEventListener('load',fit); setTimeout(fit,300); fit();
+})();
+</script>
 </body>
 </html>

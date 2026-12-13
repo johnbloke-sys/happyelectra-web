@@ -1367,5 +1367,25 @@
     })();
   </script>
   <script src="../wordfix.js?v=0.175"></script>
+<script>
+/* Passend scherm (ook iPhone): het raster krimpt zodat de knop Volgende altijd zichtbaar is */
+(function(){
+  var g=document.getElementById('grid9x6'); if(!g) return;
+  document.body.style.width='100%';
+  function fit(){
+    g.style.maxWidth=''; g.style.marginLeft=''; g.style.marginRight='';
+    var vh=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;
+    var m=document.querySelector('main')||document.body;
+    var over=m.getBoundingClientRect().bottom+(window.scrollY||0)+6-vh; if(over<=0) return;
+    var w=g.getBoundingClientRect().width; if(!w) return;
+    var nw=Math.max(w*0.62, w-over*1.5);
+    g.style.maxWidth=Math.round(nw)+'px'; g.style.marginLeft='auto'; g.style.marginRight='auto';
+  }
+  var t; function later(){ clearTimeout(t); t=setTimeout(fit,80); }
+  window.addEventListener('resize',later); window.addEventListener('orientationchange',later);
+  if(window.visualViewport) window.visualViewport.addEventListener('resize',later);
+  window.addEventListener('load',fit); setTimeout(fit,300); setTimeout(fit,1200);
+})();
+</script>
 </body>
 </html>
