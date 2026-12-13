@@ -26,7 +26,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Breekt de muur - Hi Happy Electra</title>
+  <title>Breek de muur - Hi Happy Electra</title>
   <style>
     /* Alleen voor deze losse preview; bij inplakken kopieer je alleen <section id="bdm-root"> */
     html, body {
@@ -43,8 +43,8 @@
 </head>
 <body>
 
-<!-- === START: BREEKT DE MUUR (AFRIKAANSE STREET-ART EDITIE) === -->
-<section id="bdm-root" aria-label="Breekt de muur - Giro Breakout">
+<!-- === START: BREEK DE MUUR (AFRIKAANSE STREET-ART EDITIE) === -->
+<section id="bdm-root" aria-label="Breek de muur - Giro Breakout">
   <style>
     #bdm-root {
       --bdm-wall: #f4ecdc;
@@ -347,7 +347,7 @@
   <!-- HUD -->
   <div class="bdm-header">
     <div class="bdm-title-wrap">
-      <div class="bdm-title">Breekt de muur</div>
+      <div class="bdm-title">Breek de muur</div>
       <span class="bdm-offline" id="bdm-offline-badge">⚡ Offline klaar</span>
     </div>
     <div class="bdm-stats">
@@ -621,6 +621,14 @@
 
       function updateHud(text) {
         scoreEl.textContent = score + ' pt';
+        if (score > 0) {
+          try {
+            const k = 'he_game_scores_v1';
+            const cur = JSON.parse(localStorage.getItem(k) || '{}') || {};
+            if (!cur.bdm || score > cur.bdm) { cur.bdm = score; localStorage.setItem(k, JSON.stringify(cur)); }
+          } catch (e) {}
+          try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'he-game-score', game: 'bdm', score: score }, '*'); } catch (e) {}
+        }
         livesEl.textContent = '☀️'.repeat(Math.max(0, lives)) || '🌧️';
         const broken = bricks.filter(b => !b.alive).length;
         const pct = Math.round((broken / bricks.length) * 100);

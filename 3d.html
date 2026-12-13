@@ -8499,6 +8499,11 @@ if(BOUW && !SHOT){
  }
  function renderWord(){
   progEl.textContent=curStep+" / "+STEPS.length;
+  if(curStep>0){
+   const bScore=curStep*10+(curStep>=STEPS.length?50:0);
+   try{ const k="he_game_scores_v1", cur=JSON.parse(localStorage.getItem(k)||"{}")||{}; if(!cur.bouw||bScore>cur.bouw){ cur.bouw=bScore; localStorage.setItem(k,JSON.stringify(cur)); } }catch(e){}
+   try{ if(window.parent&&window.parent!==window) window.parent.postMessage({type:"he-game-score",game:"bouw",score:bScore},"*"); }catch(e){}
+  }
   if(curStep>=STEPS.length){
    stepEl.textContent=BS_UI.doneTitle;
    clueEl.textContent=BS_UI.doneMsg;

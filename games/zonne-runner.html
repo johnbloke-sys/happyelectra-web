@@ -1,0 +1,1539 @@
+<!-- === AI INTEGRATIE-INSTRUCTIES VOOR HAPPYELECTRA.AFRICA ===
+1. LAZY LOADING (PAS LADEN BIJ OPENEN):
+   - Laad en initialiseer dit spel NIET tijdens het laden van de hoofdpagina.
+   - Plaats op happyelectra.africa alleen een knop (bijv. "Speel Zonne-Runner").
+   - Pas wanneer de bezoeker op die knop klikt, laad je dit HTML-blok (of fetch je dit bestand)
+     en roep je `window.initZonneRunner(document.getElementById('sdr-root'))` aan.
+   - Verwijder bij inplakken het onderste `window.addEventListener('load', ...)`-blokje.
+
+2. OFFLINE OPSLAG (NA 1E KEER OPENEN):
+   - Zodra de bezoeker het spel opent, bewaar je het bestand/de code direct lokaal via de
+     Service Worker Cache API, bijv.:
+       const cache = await caches.open('he-games-v1');
+       await cache.add('/games/zonne-runner.html');
+   - Gebruik `localStorage` als fallback (dit spel slaat zelf al de woordenlijst, gekozen
+     taalcombinatie, highscore en correcties lokaal op onder `he_sdr_*`), zodat de speler
+     daarna 100% offline kan blijven spelen bij zwak of geen internet.
+
+3. BEZOEKERSCODE & WOORDCORRECTIES KOPPELEN:
+   - Koppel de constanten `STORAGE_VISITOR` ('he_visitor_id') en `STORAGE_FIXES`
+     ('he_sdr_word_corrections') in het script hieronder aan de exacte localStorage-sleutels
+     die de andere spellen op happyelectra.africa al gebruiken.
+   - Alle CSS-klassen en ID's hebben het voorvoegsel `sdr-` en staan binnen `#sdr-root`
+     zodat er geen stijlconflicten ontstaan met de rest van de website.
+=== EINDE AI INTEGRATIE-INSTRUCTIES === -->
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="google" content="notranslate">
+  <title>Zonne-Runner - Hi Happy Electra</title>
+  <style>
+    /* Alleen voor deze losse preview; bij inplakken kopieer je alleen <section id="sdr-root"> */
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: #0e2a33;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+  </style>
+</head>
+<body>
+
+<!-- === START: ZONNE-RUNNER (SAVANNA TEAL & SUNSET MANGO EDITIE) === -->
+<section id="sdr-root" aria-label="Zonne-Runner - Eindeloze Solar Runner">
+  <style>
+    #sdr-root {
+      --sdr-bg: #e8f8f5;
+      --sdr-ink: #102a36;
+      --sdr-gold: #ffd166;
+      --sdr-coral: #ff6b35;
+      --sdr-teal: #00a896;
+      --sdr-indigo: #0d3b66;
+      --sdr-green: #00897b;
+      --sdr-white: #ffffff;
+      font-family: 'Trebuchet MS', system-ui, -apple-system, sans-serif;
+      color: var(--sdr-ink);
+      width: calc(100% - 16px);
+      max-width: 400px;
+      margin: 10px auto;
+      padding: 12px;
+      background: var(--sdr-bg);
+      background-image:
+        radial-gradient(rgba(16, 42, 54, 0.08) 1.5px, transparent 1.5px),
+        linear-gradient(150deg, rgba(0, 168, 150, 0.16) 0%, rgba(255, 209, 102, 0.22) 100%);
+      background-size: 14px 14px, 100% 100%;
+      border: 4px solid var(--sdr-ink);
+      border-radius: 14px;
+      box-shadow: 6px 6px 0 var(--sdr-ink);
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #sdr-root * { box-sizing: border-box; }
+
+    /* Eén enkele taalknop (dropdown) */
+    .sdr-lang-wrap {
+      position: relative;
+      margin-bottom: 10px;
+    }
+    .sdr-lang-select {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 10px 36px 10px 12px;
+      background: var(--sdr-gold);
+      color: var(--sdr-ink);
+      border: 3px solid var(--sdr-ink);
+      border-radius: 8px;
+      box-shadow: 3px 3px 0 var(--sdr-ink);
+      cursor: pointer;
+    }
+    .sdr-lang-wrap::after {
+      content: '▾';
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      font-weight: 900;
+      pointer-events: none;
+      color: var(--sdr-ink);
+    }
+
+    /* HUD bovenbalk */
+    .sdr-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .sdr-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .sdr-title {
+      font-size: 14px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      background: var(--sdr-teal);
+      color: var(--sdr-white);
+      border: 3px solid var(--sdr-ink);
+      padding: 3px 8px;
+      box-shadow: 3px 3px 0 var(--sdr-ink);
+      transform: rotate(-1deg);
+      white-space: nowrap;
+    }
+    .sdr-offline {
+      font-size: 10px;
+      font-weight: 900;
+      background: var(--sdr-green);
+      color: var(--sdr-white);
+      border: 2px solid var(--sdr-ink);
+      border-radius: 6px;
+      padding: 2px 5px;
+      white-space: nowrap;
+    }
+    .sdr-stats {
+      display: flex;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .sdr-badge {
+      background: var(--sdr-white);
+      border: 2.5px solid var(--sdr-ink);
+      padding: 3px 6px;
+      border-radius: 6px;
+      box-shadow: 2px 2px 0 var(--sdr-ink);
+      white-space: nowrap;
+    }
+
+    /* Speelveld container */
+    .sdr-canvas-wrap {
+      position: relative;
+      width: 100%;
+      border: 4px solid var(--sdr-ink);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff8e7;
+      box-shadow: 4px 4px 0 var(--sdr-ink);
+    }
+    #sdr-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+
+    /* Ticker balk onder het speelveld */
+    .sdr-ticker {
+      margin-top: 8px;
+      background: var(--sdr-ink);
+      color: var(--sdr-gold);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 10px;
+      border-radius: 8px;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    #sdr-msg {
+      line-height: 1.25;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #sdr-speed {
+      white-space: nowrap;
+      color: var(--sdr-white);
+      font-size: 11px;
+    }
+
+    /* Bedieningsknoppen */
+    .sdr-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .sdr-btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      min-height: 44px;
+      padding: 10px 8px;
+      border: 3px solid var(--sdr-ink);
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--sdr-ink);
+      transition: transform 0.08s, box-shadow 0.08s;
+    }
+    .sdr-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--sdr-ink);
+    }
+    .sdr-btn-jump { background: var(--sdr-green); color: var(--sdr-white); grid-column: 1 / -1; }
+    .sdr-btn-fix  { background: var(--sdr-coral); color: var(--sdr-white); }
+    .sdr-btn-tips { background: var(--sdr-indigo); color: var(--sdr-white); }
+    .sdr-tips-list { margin: 0 0 12px; padding-left: 18px; font-size: 13px; line-height: 1.5; text-align: left; }
+    .sdr-tips-list li { margin-bottom: 6px; }
+
+    /* Correctie-modal */
+    .sdr-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 20, 0.72);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .sdr-modal.open { display: flex; }
+    .sdr-modal-card {
+      width: 100%;
+      max-width: 360px;
+      background: var(--sdr-bg);
+      border: 4px solid var(--sdr-ink);
+      border-radius: 12px;
+      box-shadow: 6px 6px 0 var(--sdr-gold);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sdr-modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .sdr-modal-head h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .sdr-visitor-id {
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--sdr-gold);
+      border: 2px solid var(--sdr-ink);
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .sdr-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .sdr-field select,
+    .sdr-field input {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 8px;
+      border: 3px solid var(--sdr-ink);
+      border-radius: 6px;
+      background: var(--sdr-white);
+      color: var(--sdr-ink);
+    }
+    .sdr-modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .sdr-btn-save  { background: var(--sdr-indigo); color: var(--sdr-white); }
+    .sdr-btn-close { background: var(--sdr-white); color: var(--sdr-ink); }
+    .sdr-saved-list {
+      max-height: 92px;
+      overflow-y: auto;
+      background: var(--sdr-white);
+      border: 2px solid var(--sdr-ink);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 11px;
+      line-height: 1.45;
+    }
+  </style>
+
+  <!-- Eén enkele taalknop -->
+  <div class="sdr-lang-wrap">
+    <select id="sdr-lang-select" class="sdr-lang-select" aria-label="Kies taalcombinatie">
+      <option value="en-sw">🌐 EN – Swahili</option>
+      <option value="fr-su">🌐 FR – Susu</option>
+      <option value="en-tw">🌐 EN – Twi</option>
+    </select>
+  </div>
+
+  <!-- HUD -->
+  <div class="sdr-header">
+    <div class="sdr-title-wrap">
+      <div class="sdr-title">Zonne-Runner</div>
+      <span class="sdr-offline" id="sdr-offline-badge">⚡ Offline klaar</span>
+    </div>
+    <div class="sdr-stats">
+      <span class="sdr-badge" id="sdr-score">0 m</span>
+      <span class="sdr-badge" id="sdr-best">🏆 0</span>
+    </div>
+  </div>
+
+  <!-- Speelveld -->
+  <div class="sdr-canvas-wrap">
+    <canvas id="sdr-canvas" width="360" height="250"></canvas>
+  </div>
+
+  <!-- Ticker -->
+  <div class="sdr-ticker">
+    <span id="sdr-msg">Tik ergens om te rennen en te springen!</span>
+    <span id="sdr-speed">☀️ 1.0x</span>
+  </div>
+
+  <!-- Knoppen -->
+  <div class="sdr-controls">
+    <button type="button" class="sdr-btn sdr-btn-jump" id="sdr-jump-btn">⬆️ Spring</button>
+    <button type="button" class="sdr-btn sdr-btn-fix" id="sdr-fix-btn">✏️ Fix woord</button>
+    <button type="button" class="sdr-btn sdr-btn-tips" id="sdr-tips-btn">Tips &amp; tricks</button>
+  </div>
+
+  <!-- Tips & tricks Modal -->
+  <div class="sdr-modal" id="sdr-tips-modal" role="dialog" aria-modal="true" aria-labelledby="sdr-tips-title">
+    <div class="sdr-modal-card">
+      <div class="sdr-modal-head">
+        <h3 id="sdr-tips-title">Tips &amp; tricks</h3>
+      </div>
+      <ul class="sdr-tips-list">
+        <li>Tik op het scherm, op <strong>Spring</strong> of druk op Spatie om over obstakels te springen.</li>
+        <li>Voor elk obstakel waar je overheen springt krijg je <strong>10 meter bonus</strong>.</li>
+        <li>Ken je een beter woord in Swahili, Susu of Twi? Tik op <strong>Fix woord</strong> en help andere spelers mee.</li>
+        <li>Speel samen: geef de telefoon door na een ronde en verbeter samen jullie anonieme score op het scorebord!</li>
+      </ul>
+      <div class="sdr-modal-actions">
+        <button type="button" class="sdr-btn sdr-btn-save" id="sdr-close-tips">Begrepen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Correctie Modal -->
+  <div class="sdr-modal" id="sdr-modal" role="dialog" aria-modal="true" aria-labelledby="sdr-modal-title">
+    <div class="sdr-modal-card">
+      <div class="sdr-modal-head">
+        <h3 id="sdr-modal-title">✏️ Corrigeer woord</h3>
+        <span class="sdr-visitor-id" id="sdr-vid-badge">ID: ---</span>
+      </div>
+
+      <div class="sdr-field">
+        <label for="sdr-select-item">Obstakel / Begrip</label>
+        <select id="sdr-select-item"></select>
+      </div>
+
+      <div class="sdr-field">
+        <label for="sdr-select-lang">Taal</label>
+        <select id="sdr-select-lang"></select>
+      </div>
+
+      <div class="sdr-field">
+        <label for="sdr-input-word">Jouw verbetering</label>
+        <input type="text" id="sdr-input-word" maxlength="18" placeholder="Typ het juiste woord...">
+      </div>
+
+      <div class="sdr-modal-actions">
+        <button type="button" class="sdr-btn sdr-btn-save" id="sdr-save-fix">Opslaan</button>
+        <button type="button" class="sdr-btn sdr-btn-close" id="sdr-close-fix">Sluit</button>
+      </div>
+
+      <div class="sdr-saved-list" id="sdr-saved-list">Nog geen correcties opgeslagen.</div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Lazy-load initialisatiefunctie voor happyelectra.africa.
+     * Roep `window.initZonneRunner(container)` pas aan zodra de bezoeker het spel opent.
+     */
+    window.initZonneRunner = function (container) {
+      const root = container || document.getElementById('sdr-root');
+      if (!root || root.dataset.sdrMounted === '1') return;
+      root.dataset.sdrMounted = '1';
+
+      // Koppel deze sleutels op happyelectra.africa aan de bestaande localStorage-sleutels
+      const STORAGE_VISITOR = 'he_visitor_id';
+      const STORAGE_FIXES   = 'he_sdr_word_corrections';
+      const STORAGE_PAIR    = 'he_sdr_lang_pair';
+      const STORAGE_BEST    = 'he_sdr_highscore';
+      const STORAGE_CACHE   = 'he_sdr_offline_words_v1';
+
+      const LANG_PAIRS = {
+        'en-sw': { baseKey: 'en', baseName: 'English',  localKey: 'sw', localName: 'Swahili' },
+        'fr-su': { baseKey: 'fr', baseName: 'Français', localKey: 'su', localName: 'Susu' },
+        'en-tw': { baseKey: 'en', baseName: 'English',  localKey: 'tw', localName: 'Twi' }
+      };
+
+      // 5 obstakels met woorden in EN, FR, Swahili, Susu en Twi (aanpasbaar via ✏️ Fix woord)
+      const DEFAULT_OBSTACLES = [
+        { id: 'panel',  label: 'Zonnepaneel', w: 38, h: 36, en: 'solar panel', fr: 'panneau', sw: 'paneli', su: 'sogé-fanyi',  tw: 'owia-pono' },
+        { id: 'tools',  label: 'Gereedschap', w: 34, h: 30, en: 'tools',       fr: 'outils',  sw: 'vifaa',  su: 'wali-sè',     tw: 'nnwinnade' },
+        { id: 'roof',   label: 'Dak',         w: 44, h: 32, en: 'roof',        fr: 'toit',    sw: 'paa',    su: 'banxi-xunyi', tw: 'dan-so' },
+        { id: 'mast',   label: 'Mast',        w: 28, h: 48, en: 'mast',        fr: 'poteau',  sw: 'nguzo',  su: 'wuri-kuye',   tw: 'dua-tente' },
+        { id: 'cables', label: 'Kabels',      w: 36, h: 32, en: 'cables',      fr: 'câbles',  sw: 'nyaya',  su: 'yèlè-kui',    tw: 'ahama' }
+      ];
+
+      // Veilige localStorage-helpers
+      let memoryFixes = [];
+      let memoryVisitorId = null;
+
+      function safeGet(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
+      }
+      function safeSet(key, val) {
+        try { localStorage.setItem(key, val); return true; } catch (e) { return false; }
+      }
+
+      function getVisitorId() {
+        let id = null;
+        try {
+          const raw = localStorage.getItem('wash_visitor_code') || localStorage.getItem('wash_scoutcode');
+          if (raw) id = String(JSON.parse(raw)).trim();
+        } catch (e) {}
+        if (!id) id = safeGet(STORAGE_VISITOR);
+        if (!id) {
+          id = 'HE-' + Math.random().toString(36).substring(2, 6).toUpperCase();
+          safeSet(STORAGE_VISITOR, id);
+          memoryVisitorId = id;
+        }
+        return id || memoryVisitorId;
+      }
+
+      function reportRunnerScore(sc) {
+        const n = Math.max(0, Math.floor(Number(sc) || 0));
+        if (!n) return;
+        try {
+          const key = 'he_game_scores_v1';
+          const cur = JSON.parse(localStorage.getItem(key) || '{}') || {};
+          if (!cur.runner || n > cur.runner) {
+            cur.runner = n;
+            localStorage.setItem(key, JSON.stringify(cur));
+          }
+        } catch (e) {}
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: 'he-game-score', game: 'runner', score: n }, '*');
+          }
+        } catch (e) {}
+      }
+
+      function loadFixes() {
+        try {
+          const raw = safeGet(STORAGE_FIXES);
+          return raw ? JSON.parse(raw) : memoryFixes;
+        } catch (e) {
+          return memoryFixes;
+        }
+      }
+
+      function saveFix(entry) {
+        const list = loadFixes();
+        list.push(entry);
+        memoryFixes = list;
+        safeSet(STORAGE_FIXES, JSON.stringify(list));
+      }
+
+      // Woordenlijst opbouwen + offline bewaren
+      const obstacleTypes = DEFAULT_OBSTACLES.map(o => ({ ...o }));
+      loadFixes().forEach(f => {
+        const item = obstacleTypes.find(o => o.id === f.itemId);
+        if (item && f.langKey && Object.prototype.hasOwnProperty.call(item, f.langKey)) {
+          item[f.langKey] = f.newWord;
+        }
+      });
+
+      const cachedOk = safeSet(STORAGE_CACHE, JSON.stringify({
+        cachedAt: new Date().toISOString(),
+        obstacleTypes
+      }));
+      const offlineBadge = root.querySelector('#sdr-offline-badge');
+      if (offlineBadge) {
+        offlineBadge.textContent = cachedOk ? '⚡ Offline klaar' : '⚡ Online';
+      }
+
+      // Taalcombinatie & highscore laden
+      let activePairId = safeGet(STORAGE_PAIR);
+      if (!LANG_PAIRS[activePairId]) {
+        const qp = new URLSearchParams(window.location.search).get('lang') || '';
+        activePairId = (qp === 'fr' || qp === 'su') ? 'fr-su' : (qp === 'tw' ? 'en-tw' : 'en-sw');
+      }
+      let bestScore = parseInt(safeGet(STORAGE_BEST) || '0', 10) || 0;
+      if (bestScore > 0) reportRunnerScore(bestScore);
+
+      const visitorId = getVisitorId();
+      root.querySelector('#sdr-vid-badge').textContent = 'ID: ' + visitorId;
+
+      // DOM-elementen
+      const canvas     = root.querySelector('#sdr-canvas');
+      const ctx        = canvas.getContext('2d');
+      const scoreEl    = root.querySelector('#sdr-score');
+      const bestEl     = root.querySelector('#sdr-best');
+      const msgEl      = root.querySelector('#sdr-msg');
+      const speedEl    = root.querySelector('#sdr-speed');
+      const jumpBtn    = root.querySelector('#sdr-jump-btn');
+      const langSelect = root.querySelector('#sdr-lang-select');
+      const tipsBtn    = root.querySelector('#sdr-tips-btn');
+      const tipsModal  = root.querySelector('#sdr-tips-modal');
+      const closeTips  = root.querySelector('#sdr-close-tips');
+      if (tipsBtn && tipsModal && closeTips) {
+        tipsBtn.addEventListener('click', () => {
+          if (state === 'running') { state = 'paused'; }
+          tipsModal.classList.add('open');
+        });
+        closeTips.addEventListener('click', () => {
+          tipsModal.classList.remove('open');
+          if (state === 'paused') { state = 'running'; lastTime = performance.now(); }
+        });
+        tipsModal.addEventListener('click', (e) => {
+          if (e.target === tipsModal) closeTips.click();
+        });
+      }
+
+      // Canvas setup (retina-scherp op 360x250 logische pixels)
+      const W = 360;
+      const H = 250;
+      const GROUND_Y = 204;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.scale(dpr, dpr);
+
+      // Pure Web Audio API (0 KB aan geluidsbestanden)
+      let audioCtx = null;
+      window.addEventListener('message', function(ev) {
+        if (ev && ev.data && ev.data.type === 'he-stop-audio' && audioCtx) {
+          try { audioCtx.suspend(); } catch (e) {}
+        }
+      });
+      function playTone(freq, endFreq, dur, type, vol) {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type || 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + dur);
+          gain.gain.setValueAtTime(vol || 0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + dur);
+        } catch (e) {}
+      }
+
+      // Spelstatus
+      let state = 'ready'; // 'ready' | 'running' | 'paused' | 'gameover'
+      let distance = 0;
+      let speed = 215; // pixels per seconde
+      let spawnTimer = 0.9;
+      let lastTime = 0;
+      let rafId = null;
+      let groundOffset = 0;
+      let bgOffset = 0;
+      const CITY_SPAN = 220;
+      const TOTAL_BG_SPAN = CITY_SPAN * 4;
+      const player = {
+        x: 48,
+        y: GROUND_Y,
+        w: 28,
+        h: 44,
+        vy: 0,
+        grounded: true,
+        runFrame: 0
+      };
+      const GRAVITY = 1580;
+      const JUMP_VEL = -585;
+
+      // Obstakels, wolken, stofdeeltjes & zwevende +10 popups
+      let obstacles = [];
+      let particles = [];
+      let popups = [];
+      let clouds = [
+        { x: 60,  y: 38, s: 1.0 },
+        { x: 195, y: 26, s: 0.8 },
+        { x: 310, y: 48, s: 1.1 }
+      ];
+
+      function updateHud(text) {
+        const m = Math.floor(distance);
+        scoreEl.textContent = m + ' m';
+        bestEl.textContent = '🏆 ' + bestScore;
+        speedEl.textContent = '☀️ ' + (speed / 215).toFixed(1) + 'x';
+        if (text) msgEl.textContent = text;
+      }
+
+      function spawnParticles(x, y, color, count) {
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x, y,
+            vx: (Math.random() - 0.5) * 90,
+            vy: -Math.random() * 90 - 20,
+            life: 0.35 + Math.random() * 0.25,
+            maxLife: 0.6,
+            size: 3 + Math.random() * 3,
+            color
+          });
+        }
+      }
+
+      function spawnObstacle() {
+        const tpl = obstacleTypes[Math.floor(Math.random() * obstacleTypes.length)];
+        obstacles.push({
+          typeId: tpl.id,
+          x: W + 24,
+          y: GROUND_Y - tpl.h,
+          w: tpl.w,
+          h: tpl.h,
+          cleared: false
+        });
+      }
+
+      function resetGame(autoStart) {
+        distance = 0;
+        speed = 215;
+        spawnTimer = 0.85;
+        obstacles = [];
+        particles = [];
+        popups = [];
+        player.y = GROUND_Y;
+        player.vy = 0;
+        player.grounded = true;
+        player.runFrame = 0;
+        state = autoStart ? 'running' : 'ready';
+        jumpBtn.textContent = '⬆️ Spring';
+        const pair = LANG_PAIRS[activePairId];
+        updateHud(autoStart
+          ? 'Ren! Spring over de obstakels (' + pair.localName + ')'
+          : 'Tik ergens om te rennen en te springen!'
+        );
+        if (autoStart) {
+          lastTime = performance.now();
+          cancelAnimationFrame(rafId);
+          rafId = requestAnimationFrame(loop);
+        } else {
+          draw();
+        }
+      }
+
+      function doJump() {
+        if (modal.classList.contains('open')) return;
+
+        if (state === 'ready' || state === 'gameover') {
+          resetGame(true);
+          // Meteen een frisse startsprong
+          player.vy = JUMP_VEL * 0.85;
+          player.grounded = false;
+          spawnParticles(player.x + 12, GROUND_Y, '#ffbe0b', 6);
+          playTone(300, 620, 0.12, 'triangle', 0.16);
+          return;
+        }
+
+        if (state === 'paused') {
+          state = 'running';
+          lastTime = performance.now();
+          rafId = requestAnimationFrame(loop);
+          return;
+        }
+
+        if (state === 'running' && player.grounded) {
+          player.vy = JUMP_VEL;
+          player.grounded = false;
+          spawnParticles(player.x + 12, GROUND_Y, '#fb5607', 6);
+          playTone(320, 660, 0.12, 'triangle', 0.18);
+        }
+      }
+
+      // === TEKENFUNCTIES VOOR DE 5 OBSTAKELS ===
+      function drawObstacleSprite(obs) {
+        const x = obs.x;
+        const y = obs.y;
+        const w = obs.w;
+        const h = obs.h;
+
+        // Harde street-art schaduw op de grond
+        ctx.fillStyle = 'rgba(20, 20, 20, 0.22)';
+        ctx.beginPath();
+        ctx.ellipse(x + w / 2, GROUND_Y + 3, w * 0.48, 4, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (obs.typeId === 'panel') {
+          // Zonnepaneel op metalen standaard
+          ctx.strokeStyle = '#141414';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(x + w * 0.35, y + h);
+          ctx.lineTo(x + w * 0.5, y + h * 0.55);
+          ctx.lineTo(x + w * 0.72, y + h);
+          ctx.stroke();
+
+          ctx.save();
+          ctx.translate(x + w / 2, y + h * 0.42);
+          ctx.rotate(-0.26);
+          ctx.fillStyle = '#1d3557';
+          ctx.fillRect(-w * 0.48, -h * 0.34, w * 0.96, h * 0.62);
+          ctx.strokeStyle = '#ffbe0b';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(-w * 0.48, -h * 0.34, w * 0.96, h * 0.62);
+          // Zonnecel-raster
+          ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(-w * 0.16, -h * 0.34); ctx.lineTo(-w * 0.16, h * 0.28);
+          ctx.moveTo(w * 0.16, -h * 0.34);  ctx.lineTo(w * 0.16, h * 0.28);
+          ctx.moveTo(-w * 0.48, -h * 0.03); ctx.lineTo(w * 0.48, -h * 0.03);
+          ctx.stroke();
+          ctx.restore();
+        } else if (obs.typeId === 'tools') {
+          // Gereedschapskist met steeksleutel
+          // Steeksleutel die erbovenuit steekt
+          ctx.strokeStyle = '#141414';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(x + w * 0.68, y + 10);
+          ctx.lineTo(x + w * 0.84, y - 3);
+          ctx.stroke();
+          ctx.fillStyle = '#cbd5e1';
+          ctx.beginPath();
+          ctx.arc(x + w * 0.86, y - 4, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#141414';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          // Kist
+          ctx.fillStyle = '#fb5607';
+          ctx.fillRect(x + 2, y + 8, w - 4, h - 8);
+          ctx.strokeStyle = '#141414';
+          ctx.lineWidth = 2.5;
+          ctx.strokeRect(x + 2, y + 8, w - 4, h - 8);
+          // Handvat
+          ctx.strokeStyle = '#141414';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(x + 10, y + 8);
+          ctx.lineTo(x + 10, y + 2);
+          ctx.lineTo(x + w - 10, y + 2);
+          ctx.lineTo(x + w - 10, y + 8);
+          ctx.stroke();
+          // Gele sluiting
+          ctx.fillStyle = '#ffbe0b';
+          ctx.fillRect(x + w / 2 - 4, y + 14, 8, 6);
+          ctx.strokeRect(x + w / 2 - 4, y + 14, 8, 6);
+        } else if (obs.typeId === 'roof') {
+          // Golfplaten dak-kap (Afrikaans zinken dak)
+          ctx.fillStyle = '#e07a5f';
+          ctx.beginPath();
+          ctx.moveTo(x, y + h);
+          ctx.lineTo(x + 4, y + 12);
+          ctx.lineTo(x + w / 2, y);
+          ctx.lineTo(x + w - 4, y + 12);
+          ctx.lineTo(x + w, y + h);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = '#141414';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          // Golfplaten lijnen
+          ctx.strokeStyle = '#141414';
+          ctx.lineWidth = 1.5;
+          for (let rx = x + 9; rx < x + w - 6; rx += 7) {
+            ctx.beginPath();
+            ctx.moveTo(rx, y + 12);
+            ctx.lineTo(rx, y + h);
+            ctx.stroke();
+          }
+        } else if (obs.typeId === 'mast') {
+          // Zonne- / elektriciteitsmast met dwarsbalken
+          ctx.strokeStyle = '#141414';
+          ctx.lineWidth = 3;
+          // Hoofdpaal
+          ctx.beginPath();
+          ctx.moveTo(x + w / 2 - 4, y + h);
+          ctx.lineTo(x + w / 2 - 1, y + 4);
+          ctx.moveTo(x + w / 2 + 4, y + h);
+          ctx.lineTo(x + w / 2 + 1, y + 4);
+          ctx.stroke();
+          // Dwarsbalken
+          ctx.fillStyle = '#00a6a6';
+          ctx.fillRect(x + 2, y + 9, w - 4, 5);
+          ctx.strokeRect(x + 2, y + 9, w - 4, 5);
+          ctx.fillRect(x + 5, y + 20, w - 10, 4);
+          ctx.strokeRect(x + 5, y + 20, w - 10, 4);
+          // Gele isolatoren bovenop
+          ctx.fillStyle = '#ffbe0b';
+          ctx.beginPath();
+          ctx.arc(x + 6, y + 7, 3, 0, Math.PI * 2);
+          ctx.arc(x + w - 6, y + 7, 3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        } else if (obs.typeId === 'cables') {
+          // Opgerolde stroomkabels met stekker
+          ctx.strokeStyle = '#141414';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.ellipse(x + w / 2, y + h - 10, w * 0.42, 9, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.strokeStyle = '#fb5607';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.ellipse(x + w / 2, y + h - 16, w * 0.36, 8, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.strokeStyle = '#00a6a6';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.ellipse(x + w / 2, y + h - 22, w * 0.28, 6, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          // Gele stekker die eruit steekt
+          ctx.fillStyle = '#ffbe0b';
+          ctx.strokeStyle = '#141414';
+          ctx.lineWidth = 2;
+          ctx.fillRect(x + w - 11, y + 2, 9, 7);
+          ctx.strokeRect(x + w - 11, y + 2, 9, 7);
+        }
+
+        // Woordlabel boven het obstakel in de actieve lokale taal
+        const tpl = obstacleTypes.find(o => o.id === obs.typeId);
+        if (tpl) {
+          const pair = LANG_PAIRS[activePairId];
+          const label = tpl[pair.localKey];
+          ctx.font = '900 10px "Trebuchet MS", sans-serif';
+          const tw = ctx.measureText(label).width;
+          const pillW = tw + 10;
+          const pillX = x + w / 2 - pillW / 2;
+          const pillY = y - 19;
+
+          ctx.fillStyle = '#ffffff';
+          ctx.strokeStyle = '#141414';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.roundRect(pillX, pillY, pillW, 15, 4);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#141414';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(label, x + w / 2, pillY + 7.5);
+        }
+      }
+
+      // === TEKENFUNCTIE VOOR DE RENNER ===
+      function drawPlayer() {
+        const px = player.x;
+        const py = player.y;
+        const stepPhase = player.grounded ? Math.sin(player.runFrame * 14) : 0.7;
+
+        // Schaduw op de grond
+        const airScale = Math.max(0.4, 1 - (GROUND_Y - py) / 140);
+        ctx.fillStyle = 'rgba(20, 20, 20, 0.24)';
+        ctx.beginPath();
+        ctx.ellipse(px + 14, GROUND_Y + 3, 13 * airScale, 3.5 * airScale, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Benen (geanimeerd tijdens het rennen)
+        ctx.strokeStyle = '#141414';
+        ctx.lineWidth = 4;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(px + 13, py - 15);
+        ctx.lineTo(px + 13 + stepPhase * 8, py - 2);
+        ctx.moveTo(px + 15, py - 15);
+        ctx.lineTo(px + 15 - stepPhase * 8, py - 2);
+        ctx.stroke();
+
+        // Rugzak (mini-zonnepaneel op de rug)
+        ctx.fillStyle = '#1d3557';
+        ctx.strokeStyle = '#141414';
+        ctx.lineWidth = 2;
+        ctx.fillRect(px + 2, py - 30, 8, 13);
+        ctx.strokeRect(px + 2, py - 30, 8, 13);
+
+        // Lijf (felgroen Happy Electra shirt)
+        ctx.fillStyle = '#00a86b';
+        ctx.fillRect(px + 8, py - 31, 13, 17);
+        ctx.strokeRect(px + 8, py - 31, 13, 17);
+
+        // Zwaaiende arm
+        ctx.strokeStyle = '#141414';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(px + 15, py - 27);
+        ctx.lineTo(px + 22 - stepPhase * 5, py - 19);
+        ctx.stroke();
+
+        // Hoofd
+        ctx.fillStyle = '#6f3b1e';
+        ctx.beginPath();
+        ctx.arc(px + 15, py - 37, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#141414';
+        ctx.stroke();
+
+        // Gele zonne-pet
+        ctx.fillStyle = '#ffbe0b';
+        ctx.beginPath();
+        ctx.arc(px + 15, py - 39, 6.5, Math.PI, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(px + 15, py - 39);
+        ctx.lineTo(px + 24, py - 39);
+        ctx.stroke();
+      }
+
+      // === ACHTERGRONDLANDSCHAP: NAIROBI, KUMASI, CONAKRY & DAKAR ===
+      function drawPalm(x, baseY, scale) {
+        ctx.save();
+        ctx.translate(x, baseY);
+        ctx.scale(scale, scale);
+        ctx.strokeStyle = 'rgba(29, 53, 87, 0.22)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(4, -14, 2, -28);
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(0, 168, 107, 0.22)';
+        [-1.1, -0.5, 0.1, 0.7, 1.3].forEach(ang => {
+          ctx.beginPath();
+          ctx.ellipse(2 + Math.cos(ang) * 9, -28 + Math.sin(ang) * 4, 9, 2.5, ang, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.restore();
+      }
+
+      function drawCitySegment(cityIndex, x) {
+        const y = GROUND_Y;
+        const fillMain = 'rgba(29, 53, 87, 0.16)';
+        const fillAccent = 'rgba(224, 122, 95, 0.18)';
+        const cityNames = ['NAIROBI', 'KUMASI', 'CONAKRY', 'DAKAR'];
+
+        if (cityIndex === 0) {
+          // NAIROBI: Acacia-boom, KICC-toren (cilinder + kegelvormig dak) & moderne skyline
+          // Acacia-boom links
+          ctx.strokeStyle = 'rgba(29, 53, 87, 0.20)';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(x + 26, y);
+          ctx.lineTo(x + 26, y - 16);
+          ctx.lineTo(x + 17, y - 24);
+          ctx.moveTo(x + 26, y - 16);
+          ctx.lineTo(x + 36, y - 23);
+          ctx.stroke();
+          ctx.fillStyle = 'rgba(0, 168, 107, 0.20)';
+          ctx.beginPath();
+          ctx.ellipse(x + 27, y - 25, 22, 5.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Moderne gebouwen naast KICC
+          ctx.fillStyle = fillMain;
+          ctx.fillRect(x + 64, y - 42, 18, 42);
+          ctx.fillRect(x + 86, y - 56, 20, 56);
+
+          // KICC (Kenyatta International Convention Centre)
+          ctx.fillStyle = fillAccent;
+          ctx.fillRect(x + 114, y - 66, 22, 66);
+          ctx.fillStyle = fillMain;
+          ctx.fillRect(x + 111, y - 70, 28, 5); // helipad / kroon
+          // Kegelvormig amphitheater naast de toren
+          ctx.beginPath();
+          ctx.moveTo(x + 138, y);
+          ctx.lineTo(x + 146, y - 24);
+          ctx.lineTo(x + 168, y - 24);
+          ctx.lineTo(x + 176, y);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillRect(x + 182, y - 34, 16, 34);
+        } else if (cityIndex === 1) {
+          // KUMASI: Palmboom, Ashanti binnenplaats-daken & Kejetia-marktbogen
+          drawPalm(x + 22, y, 1.15);
+
+          // Traditioneel Ashanti zadeldak (Manhyia-stijl)
+          ctx.fillStyle = fillAccent;
+          ctx.fillRect(x + 48, y - 24, 46, 24);
+          ctx.beginPath();
+          ctx.moveTo(x + 42, y - 24);
+          ctx.lineTo(x + 71, y - 44);
+          ctx.lineTo(x + 100, y - 24);
+          ctx.closePath();
+          ctx.fill();
+
+          // Kejetia marktluifels / bogen
+          ctx.fillStyle = fillMain;
+          for (let m = 0; m < 3; m++) {
+            const mx = x + 108 + m * 26;
+            ctx.fillRect(mx, y - 18, 22, 18);
+            ctx.beginPath();
+            ctx.arc(mx + 11, y - 18, 11, Math.PI, Math.PI * 2);
+            ctx.fill();
+          }
+
+          drawPalm(x + 196, y, 0.95);
+        } else if (cityIndex === 2) {
+          // CONAKRY: Berg Kakoulima op achtergrond, Grote Moskee (Fayçal) & kustpalm
+          // Berg Kakoulima silhouet
+          ctx.fillStyle = 'rgba(29, 53, 87, 0.09)';
+          ctx.beginPath();
+          ctx.moveTo(x + 4, y);
+          ctx.quadraticCurveTo(x + 56, y - 62, x + 118, y - 22);
+          ctx.quadraticCurveTo(x + 165, y - 44, x + 216, y);
+          ctx.closePath();
+          ctx.fill();
+
+          // Grote Moskee van Conakry: centrale koepel + 2 hoge minaretten
+          ctx.fillStyle = fillMain;
+          // Basisgebouw
+          ctx.fillRect(x + 62, y - 26, 86, 26);
+          // Centrale koepel
+          ctx.fillStyle = fillAccent;
+          ctx.beginPath();
+          ctx.arc(x + 105, y - 26, 22, Math.PI, Math.PI * 2);
+          ctx.fill();
+          ctx.fillRect(x + 104, y - 53, 2, 6);
+          // Linker minaret
+          ctx.fillStyle = fillMain;
+          ctx.fillRect(x + 56, y - 58, 9, 58);
+          ctx.beginPath();
+          ctx.moveTo(x + 55, y - 58);
+          ctx.lineTo(x + 60.5, y - 70);
+          ctx.lineTo(x + 66, y - 58);
+          ctx.closePath();
+          ctx.fill();
+          // Rechter minaret
+          ctx.fillRect(x + 145, y - 58, 9, 58);
+          ctx.beginPath();
+          ctx.moveTo(x + 144, y - 58);
+          ctx.lineTo(x + 149.5, y - 70);
+          ctx.lineTo(x + 155, y - 58);
+          ctx.closePath();
+          ctx.fill();
+
+          drawPalm(x + 186, y, 1.05);
+        } else if (cityIndex === 3) {
+          // DAKAR: Les Mamelles heuvels met Vuurtoren, Afrikaanse Renaissance Monument & Baobab
+          // Baobab-boom links
+          ctx.fillStyle = fillAccent;
+          ctx.beginPath();
+          ctx.moveTo(x + 22, y);
+          ctx.lineTo(x + 25, y - 24);
+          ctx.lineTo(x + 37, y - 24);
+          ctx.lineTo(x + 40, y);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(224, 122, 95, 0.28)';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(x + 31, y - 22); ctx.lineTo(x + 18, y - 34);
+          ctx.moveTo(x + 31, y - 22); ctx.lineTo(x + 28, y - 38);
+          ctx.moveTo(x + 31, y - 22); ctx.lineTo(x + 44, y - 35);
+          ctx.stroke();
+
+          // Heuvel 1 + Les Mamelles vuurtoren
+          ctx.fillStyle = 'rgba(29, 53, 87, 0.12)';
+          ctx.beginPath();
+          ctx.moveTo(x + 52, y);
+          ctx.quadraticCurveTo(x + 84, y - 36, x + 116, y);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = fillMain;
+          ctx.fillRect(x + 81, y - 34, 7, 16);
+          ctx.fillStyle = 'rgba(255, 190, 11, 0.55)';
+          ctx.beginPath();
+          ctx.arc(x + 84.5, y - 36, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Heuvel 2 + Afrikaanse Renaissance Monument silhouet
+          ctx.fillStyle = 'rgba(29, 53, 87, 0.14)';
+          ctx.beginPath();
+          ctx.moveTo(x + 108, y);
+          ctx.quadraticCurveTo(x + 154, y - 48, x + 204, y);
+          ctx.closePath();
+          ctx.fill();
+          // Monument (opgeheven figuur)
+          ctx.fillStyle = fillAccent;
+          ctx.beginPath();
+          ctx.moveTo(x + 147, y - 24);
+          ctx.lineTo(x + 153, y - 54);
+          ctx.lineTo(x + 163, y - 62); // opgeheven arm / kind
+          ctx.lineTo(x + 160, y - 46);
+          ctx.lineTo(x + 165, y - 24);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Subtiel stadslabel langs de horizon
+        ctx.font = '900 9px "Trebuchet MS", sans-serif';
+        ctx.fillStyle = 'rgba(29, 53, 87, 0.34)';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(cityNames[cityIndex], x + CITY_SPAN / 2, y - 4);
+      }
+
+      // === HOOFD-TEKENFUNCTIE ===
+      function draw() {
+        // Warme lucht-gradient
+        const sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
+        sky.addColorStop(0, '#ffe8b6');
+        sky.addColorStop(1, '#fff9ed');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, GROUND_Y);
+
+        // Grote street-art zon rechtsboven
+        ctx.beginPath();
+        ctx.arc(312, 42, 22, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffbe0b';
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = '#141414';
+        ctx.stroke();
+
+        // Wolken
+        clouds.forEach(c => {
+          ctx.fillStyle = '#ffffff';
+          ctx.strokeStyle = '#141414';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.roundRect(c.x, c.y, 38 * c.s, 13 * c.s, 6);
+          ctx.fill();
+          ctx.stroke();
+        });
+
+        // Parallax-panorama: Nairobi → Kumasi → Conakry → Dakar
+        const startSegment = Math.floor(bgOffset / CITY_SPAN);
+        for (let s = startSegment; s <= startSegment + 3; s++) {
+          const drawX = s * CITY_SPAN - bgOffset;
+          if (drawX < W + CITY_SPAN && drawX > -CITY_SPAN) {
+            drawCitySegment(((s % 4) + 4) % 4, drawX);
+          }
+        }
+
+        // Grond / Straat
+        ctx.fillStyle = '#e09f3e';
+        ctx.fillRect(0, GROUND_Y, W, H - GROUND_Y);
+        ctx.strokeStyle = '#141414';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(0, GROUND_Y);
+        ctx.lineTo(W, GROUND_Y);
+        ctx.stroke();
+
+        // Snelheidsstrepen op de grond
+        ctx.fillStyle = '#141414';
+        for (let gx = -groundOffset; gx < W + 40; gx += 40) {
+          ctx.fillRect(gx, GROUND_Y + 12, 16, 3);
+          ctx.fillRect(gx + 22, GROUND_Y + 25, 9, 2.5);
+        }
+
+        // Obstakels
+        obstacles.forEach(drawObstacleSprite);
+
+        // Runner
+        drawPlayer();
+
+        // Deeltjes (stof / vonkjes)
+        particles.forEach(p => {
+          ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x, p.y, p.size, p.size);
+        });
+        ctx.globalAlpha = 1;
+
+        // Zwevende +10 popups
+        popups.forEach(pop => {
+          ctx.globalAlpha = Math.max(0, pop.life / 0.8);
+          ctx.font = '900 12px "Trebuchet MS", sans-serif';
+          ctx.fillStyle = '#00a86b';
+          ctx.textAlign = 'center';
+          ctx.fillText(pop.text, pop.x, pop.y);
+        });
+        ctx.globalAlpha = 1;
+
+        // Overlay bij start of game-over
+        if (state === 'ready' || state === 'gameover') {
+          ctx.fillStyle = 'rgba(20, 20, 20, 0.55)';
+          ctx.fillRect(0, 0, W, H);
+
+          const boxW = 248;
+          const boxH = 74;
+          const bx = (W - boxW) / 2;
+          const by = (H - boxH) / 2 - 10;
+
+          ctx.fillStyle = '#141414';
+          ctx.fillRect(bx + 4, by + 4, boxW, boxH);
+          ctx.fillStyle = state === 'gameover' ? '#ffbe0b' : '#ffffff';
+          ctx.fillRect(bx, by, boxW, boxH);
+          ctx.strokeStyle = '#141414';
+          ctx.lineWidth = 3;
+          ctx.strokeRect(bx, by, boxW, boxH);
+
+          ctx.fillStyle = '#141414';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = '900 16px "Trebuchet MS", sans-serif';
+          ctx.fillText(
+            state === 'gameover' ? '⚡ OPNIEUW PROBEREN!' : '🏃 TIK OM TE STARTEN',
+            W / 2,
+            by + 27
+          );
+          ctx.font = '800 12px "Trebuchet MS", sans-serif';
+          ctx.fillText(
+            state === 'gameover'
+              ? 'Afstand: ' + Math.floor(distance) + ' m  •  Record: ' + bestScore + ' m'
+              : 'Eén tik = springen over obstakels',
+            W / 2,
+            by + 51
+          );
+        }
+      }
+
+      // === SPEL-LOOP (DELTA-TIME) ===
+      function loop(now) {
+        if (state !== 'running') return;
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        // Snelheid en afstand geleidelijk opvoeren
+        speed = Math.min(430, speed + dt * 7.5);
+        distance += (speed * dt) / 14;
+        groundOffset = (groundOffset + speed * dt) % 40;
+        bgOffset = (bgOffset + speed * dt * 0.28) % TOTAL_BG_SPAN;
+
+        // Wolken
+        clouds.forEach(c => {
+          c.x -= speed * dt * 0.14;
+          if (c.x < -60) {
+            c.x = W + 20 + Math.random() * 40;
+            c.y = 22 + Math.random() * 38;
+          }
+        });
+
+        // Runner fysica
+        if (!player.grounded) {
+          player.vy += GRAVITY * dt;
+          player.y += player.vy * dt;
+          if (player.y >= GROUND_Y) {
+            player.y = GROUND_Y;
+            player.vy = 0;
+            player.grounded = true;
+            spawnParticles(player.x + 12, GROUND_Y, '#e09f3e', 4);
+          }
+        } else {
+          player.runFrame += dt * (speed / 215);
+        }
+
+        // Obstakels spawnen
+        spawnTimer -= dt;
+        if (spawnTimer <= 0) {
+          spawnObstacle();
+          const minGap = Math.max(0.85, 1.45 - (speed - 215) / 500);
+          spawnTimer = minGap + Math.random() * 0.65;
+        }
+
+        // Obstakels verplaatsen & botsing checken
+        const pair = LANG_PAIRS[activePairId];
+        const hitPadX = 6;
+        const hitPadY = 5;
+        const pLeft   = player.x + hitPadX;
+        const pRight  = player.x + player.w - hitPadX;
+        const pTop    = player.y - player.h + hitPadY;
+        const pBottom = player.y - 2;
+
+        for (let i = obstacles.length - 1; i >= 0; i--) {
+          const obs = obstacles[i];
+          obs.x -= speed * dt;
+
+          // Gepasseerd? Beloon met woord-vertaling in ticker!
+          if (!obs.cleared && obs.x + obs.w < player.x) {
+            obs.cleared = true;
+            const tpl = obstacleTypes.find(o => o.id === obs.typeId);
+            if (tpl) {
+              updateHud(tpl[pair.baseKey] + ' = ' + tpl[pair.localKey] + ' ⚡');
+              popups.push({ x: player.x + 16, y: player.y - player.h - 8, text: '+10 ⚡', life: 0.8 });
+              distance += 10;
+              playTone(540, 760, 0.08, 'sine', 0.12);
+            }
+          }
+
+          // Vergevingsgezinde hitbox
+          const oLeft   = obs.x + 4;
+          const oRight  = obs.x + obs.w - 4;
+          const oTop    = obs.y + 4;
+          const oBottom = obs.y + obs.h;
+
+          if (pRight > oLeft && pLeft < oRight && pBottom > oTop && pTop < oBottom) {
+            // Botsing!
+            state = 'gameover';
+            const finalM = Math.floor(distance);
+            if (finalM > bestScore) {
+              bestScore = finalM;
+              safeSet(STORAGE_BEST, String(bestScore));
+            }
+            reportRunnerScore(finalM);
+            jumpBtn.textContent = '↻ Opnieuw';
+            playTone(210, 90, 0.24, 'sawtooth', 0.2);
+            spawnParticles(player.x + 14, player.y - 18, '#fb5607', 12);
+            const tpl = obstacleTypes.find(o => o.id === obs.typeId);
+            updateHud(tpl
+              ? 'Botsing met ' + tpl[pair.localKey] + ' (' + tpl[pair.baseKey] + ')!'
+              : 'Botsing! Tik op OPNIEUW.'
+            );
+            draw();
+            return;
+          }
+
+          if (obs.x + obs.w < -40) {
+            obstacles.splice(i, 1);
+          }
+        }
+
+        // Deeltjes & popups updaten
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 280 * dt;
+          p.life -= dt;
+          if (p.life <= 0) particles.splice(i, 1);
+        }
+        for (let i = popups.length - 1; i >= 0; i--) {
+          const pop = popups[i];
+          pop.y -= 28 * dt;
+          pop.life -= dt;
+          if (pop.life <= 0) popups.splice(i, 1);
+        }
+
+        updateHud();
+        draw();
+        rafId = requestAnimationFrame(loop);
+      }
+
+      // === BESTURING (1 TIK / SPATIE / PIJLTJE OMHOOG) ===
+      canvas.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        doJump();
+      });
+      jumpBtn.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        doJump();
+      });
+      window.addEventListener('keydown', e => {
+        if (modal.classList.contains('open')) return;
+        if (e.code === 'Space' || e.key === 'ArrowUp' || e.key === 'w') {
+          e.preventDefault();
+          doJump();
+        }
+      });
+
+      // Taalknop
+      langSelect.value = activePairId;
+      langSelect.addEventListener('change', () => {
+        const nextPair = langSelect.value;
+        if (!LANG_PAIRS[nextPair]) return;
+        activePairId = nextPair;
+        safeSet(STORAGE_PAIR, activePairId);
+        populateModalOptions();
+        const pair = LANG_PAIRS[activePairId];
+        updateHud('Taal: ' + pair.baseName + ' – ' + pair.localName);
+        playTone(580, 680, 0.06, 'sine', 0.12);
+        draw();
+      });
+
+      // === CORRECTIE MODAL LOGICA ===
+      const modal      = root.querySelector('#sdr-modal');
+      const selectItem = root.querySelector('#sdr-select-item');
+      const selectLang = root.querySelector('#sdr-select-lang');
+      const inputWord  = root.querySelector('#sdr-input-word');
+      const savedList  = root.querySelector('#sdr-saved-list');
+
+      function populateModalOptions() {
+        const pair = LANG_PAIRS[activePairId];
+        const prevItem = selectItem.value;
+        selectItem.innerHTML = '';
+        obstacleTypes.forEach(o => {
+          const opt = document.createElement('option');
+          opt.value = o.id;
+          opt.textContent = o.label + ' (' + o[pair.baseKey] + ' / ' + o[pair.localKey] + ')';
+          selectItem.appendChild(opt);
+        });
+        if (prevItem) selectItem.value = prevItem;
+
+        selectLang.innerHTML = '';
+        const optLocal = document.createElement('option');
+        optLocal.value = pair.localKey;
+        optLocal.textContent = pair.localName;
+        selectLang.appendChild(optLocal);
+
+        const optBase = document.createElement('option');
+        optBase.value = pair.baseKey;
+        optBase.textContent = pair.baseName;
+        selectLang.appendChild(optBase);
+
+        selectLang.value = pair.localKey;
+        syncInputPreview();
+      }
+
+      function syncInputPreview() {
+        const item = obstacleTypes.find(o => o.id === selectItem.value);
+        const langKey = selectLang.value;
+        if (item && langKey) inputWord.value = item[langKey];
+      }
+
+      function renderFixesList() {
+        const fixes = loadFixes();
+        if (!fixes.length) {
+          savedList.textContent = 'Nog geen correcties opgeslagen.';
+          return;
+        }
+        savedList.innerHTML = fixes.slice(-5).reverse().map(f =>
+          '• <b>' + f.lang + '</b>: ' + f.oldWord + ' → <b>' + f.newWord + '</b> (' + f.visitorId + ')'
+        ).join('<br>');
+      }
+
+      selectItem.addEventListener('change', syncInputPreview);
+      selectLang.addEventListener('change', syncInputPreview);
+
+      let wasRunningBeforeModal = false;
+      root.querySelector('#sdr-fix-btn').addEventListener('click', () => {
+        if (state === 'running') {
+          state = 'paused';
+          wasRunningBeforeModal = true;
+          cancelAnimationFrame(rafId);
+        } else {
+          wasRunningBeforeModal = false;
+        }
+        populateModalOptions();
+        renderFixesList();
+        modal.classList.add('open');
+      });
+
+      function closeModal() {
+        modal.classList.remove('open');
+        if (wasRunningBeforeModal) {
+          wasRunningBeforeModal = false;
+          state = 'running';
+          lastTime = performance.now();
+          rafId = requestAnimationFrame(loop);
+        }
+      }
+
+      root.querySelector('#sdr-close-fix').addEventListener('click', closeModal);
+
+      root.querySelector('#sdr-save-fix').addEventListener('click', () => {
+        const newWord = inputWord.value.trim();
+        if (!newWord) return;
+        const pair = LANG_PAIRS[activePairId];
+        const item = obstacleTypes.find(o => o.id === selectItem.value);
+        const langKey = selectLang.value;
+        const langName = langKey === pair.localKey ? pair.localName : pair.baseName;
+        const oldWord = item[langKey];
+
+        item[langKey] = newWord;
+        saveFix({
+          visitorId,
+          timestamp: new Date().toISOString(),
+          itemId: item.id,
+          langKey,
+          lang: langName,
+          oldWord,
+          newWord
+        });
+
+        // Offline cache bijwerken
+        safeSet(STORAGE_CACHE, JSON.stringify({
+          cachedAt: new Date().toISOString(),
+          obstacleTypes
+        }));
+
+        populateModalOptions();
+        renderFixesList();
+        draw();
+        updateHud('Bedankt ' + visitorId + '! "' + newWord + '" opgeslagen.');
+        closeModal();
+      });
+
+      // Eerste opbouw
+      populateModalOptions();
+      resetGame(false);
+    };
+
+    // Voor deze losse preview direct starten; op happyelectra.africa pas aanroepen bij klik op de spelknop
+    window.addEventListener('load', function () {
+      window.initZonneRunner(document.getElementById('sdr-root'));
+    });
+  </script>
+</section>
+<!-- === EINDE: ZONNE-RUNNER === -->
+
+</body>
+</html>

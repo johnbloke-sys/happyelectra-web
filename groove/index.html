@@ -1017,6 +1017,17 @@
         document.getElementById("levelTag").textContent = ui.levels[lvIdx];
       }
 
+      function reportGrooveScore() {
+        const sc = (progress.solvedIndices ? progress.solvedIndices.length : 0) * 10 + (progress.streak || 0) * 5;
+        if (!sc) return;
+        try {
+          const k = "he_game_scores_v1";
+          const cur = JSON.parse(localStorage.getItem(k) || "{}") || {};
+          if (!cur.groove || sc > cur.groove) { cur.groove = sc; localStorage.setItem(k, JSON.stringify(cur)); }
+        } catch (e) {}
+        try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: "he-game-score", game: "groove", score: sc }, "*"); } catch (e) {}
+      }
+
       function recordSolvedRound(idx) {
         const today = todayKey();
         if (!progress.solvedIndices.includes(idx)) progress.solvedIndices.push(idx);
@@ -1025,6 +1036,7 @@
           progress.lastDay = today;
         }
         saveProgress();
+        reportGrooveScore();
         updateMetaUI();
       }
 
