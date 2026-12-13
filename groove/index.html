@@ -217,6 +217,56 @@
 
     .hint-text { flex: 1; }
 
+    /* 0.216: de opdracht valt op (beginners zien meteen wat ze moeten doen) */
+    .hint-box {
+      background: linear-gradient(160deg, rgba(0, 243, 255, 0.14) 0%, rgba(181, 55, 242, 0.20) 100%);
+      border: 2px solid var(--cyan);
+      border-left-width: 2px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      box-shadow: 0 0 14px rgba(0, 243, 255, 0.25);
+    }
+    .task-kicker {
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+    .hint-box .hint-text {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+    .hint-box .word-slots { margin: 2px 0 0; }
+    .hint-box .slot { width: 32px; height: 40px; font-size: 1.25rem; }
+    .hint-box .slot.compact { width: 25px; height: 36px; font-size: 1.05rem; }
+    .hint-box .status-msg {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--amber);
+      text-align: center;
+      flex: none;
+    }
+    .hint-box .hint-tools { margin-top: 0; }
+    .hint-box .bridge-select { min-height: 40px; font-size: 0.72rem; }
+    .game-layout .footer-bar { justify-content: flex-end; }
+    .game-grid .layers-bar { margin: 9px 0 9px; opacity: 0.85; }
+
+    /* Letters zijn de knoppen om te spelen; de beat-vakjes staan rustig op de achtergrond */
+    .tile.letter {
+      background: #eaf6ff;
+      color: #07080e;
+      border: 2px solid var(--cyan);
+      font-size: 1rem;
+      font-weight: 900;
+    }
+    .tile.letter.correct { background: var(--green); color: #000; border-color: #fff; }
+    .tile.letter.wrong { background: rgba(255, 42, 85, 0.25); color: #ff809b; border-color: var(--red); }
+    .tile.pad { opacity: 0.55; }
+    .tile.pad.pulse { opacity: 1; }
+
     .bridge-line {
       font-size: 0.76rem;
       color: #bae6fd;
@@ -681,11 +731,15 @@
         </div>
 
         <div class="hint-box">
+          <div class="task-kicker" id="taskKicker">Raad het woord</div>
           <div class="hint-row">
             <span class="hint-text" id="hintBox">Hint wordt geladen...</span>
             <span class="level-tag" id="levelTag">Makkelijk</span>
           </div>
           <div class="bridge-line" id="bridgeLine" hidden></div>
+          <div class="word-slots" id="wordSlots" aria-label="Geraden letters"></div>
+          <div class="status-msg" id="statusMsg" role="status" aria-live="polite">Tik de letters van het woord.</div>
+
           <div class="hint-tools">
             <select id="bridgeSelect" class="bridge-select" aria-label="Moedertaal of vertaling kiezen">
               <option value="off">📖 Vertaling: Uit</option>
@@ -701,9 +755,13 @@
           </div>
         </div>
 
-        <div class="word-slots" id="wordSlots" aria-label="Geraden letters"></div>
 
-        <!-- Klikbare sporen: tik op Zon-Bas om van ritme te wisselen, tik op andere sporen om te mixen -->
+      </div>
+
+      <div class="game-grid">
+        <!-- Exact 9 kolommen x 6 rijen = 54 vakjes -->
+        <div class="grid-9x6" id="grid9x6" role="grid" aria-label="9 bij 6 letter- en ritmegrid"></div>
+          <!-- Klikbare sporen: tik op Zon-Bas om van ritme te wisselen, tik op andere sporen om te mixen -->
         <div class="layers-bar" aria-label="Muzieksporen">
           <button type="button" class="layer-pill unlocked bass-btn" id="layer0" title="Tik om van ritme te wisselen">🥁 Zon-Bas</button>
           <button type="button" class="layer-pill" id="layer1" title="Tik om spoor aan/uit te zetten">🛢️ Watervat</button>
@@ -712,13 +770,7 @@
         </div>
       </div>
 
-      <div class="game-grid">
-        <!-- Exact 9 kolommen x 6 rijen = 54 vakjes -->
-        <div class="grid-9x6" id="grid9x6" role="grid" aria-label="9 bij 6 letter- en ritmegrid"></div>
-      </div>
-
       <div class="footer-bar">
-        <div class="status-msg" id="statusMsg" role="status" aria-live="polite">Tik op een letter en voel de beat!</div>
         <button type="button" class="next-btn" id="nextWordBtn">Volgende ➔</button>
       </div>
     </div>
@@ -1003,6 +1055,7 @@
         document.getElementById("backBtn").textContent = ui.back;
         document.getElementById("beatToggle").textContent = isPlaying ? ui.beatOn : ui.beatOff;
         document.getElementById("nextWordBtn").textContent = ui.next;
+        document.getElementById("taskKicker").textContent = ui.taskLabel || (window.SOLAR_BEAT_I18N && SOLAR_BEAT_I18N.UI && SOLAR_BEAT_I18N.UI.en && SOLAR_BEAT_I18N.UI.en.taskLabel) || "Guess the word";
         renderTips();
         updateLayersUI();
       }
@@ -1150,7 +1203,7 @@
           const btn = document.createElement("button");
           btn.type = "button";
           const isLetter = !PAD_SYMBOLS.includes(symbol);
-          btn.className = "tile" + (isLetter ? "" : " pad");
+          btn.className = "tile" + (isLetter ? " letter" : " pad");
           btn.textContent = symbol;
           btn.setAttribute("aria-label", isLetter ? "Letter " + symbol : "Pad " + symbol);
 
@@ -1368,17 +1421,17 @@
   </script>
   <script src="../wordfix.js?v=0.175"></script>
 <script>
-/* Passend scherm (ook iPhone): het raster krimpt zodat de knop Volgende altijd zichtbaar is */
+/* Passend scherm (ook iPhone): het raster krimpt zodat de letters altijd zichtbaar zijn */
 (function(){
   var g=document.getElementById('grid9x6'); if(!g) return;
   document.body.style.width='100%';
   function fit(){
     g.style.maxWidth=''; g.style.marginLeft=''; g.style.marginRight='';
     var vh=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;
-    var m=document.querySelector('main')||document.body;
-    var over=m.getBoundingClientRect().bottom+(window.scrollY||0)+6-vh; if(over<=0) return;
+    /* 0.216: alleen de letters moeten passen; muziekknoppen en Volgende staan eronder */
+    var over=g.getBoundingClientRect().bottom+(window.scrollY||0)+8-vh; if(over<=0) return;
     var w=g.getBoundingClientRect().width; if(!w) return;
-    var nw=Math.max(w*0.62, w-over*1.5);
+    var nw=Math.max(w*0.8, w-over*1.5);
     g.style.maxWidth=Math.round(nw)+'px'; g.style.marginLeft='auto'; g.style.marginRight='auto';
   }
   var t; function later(){ clearTimeout(t); t=setTimeout(fit,80); }
