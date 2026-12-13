@@ -224,6 +224,8 @@
     var fab = document.getElementById("he-wf-fab"); if(!fab) return;
     var lg = curLang(), T = UI[lg] || UI.en;
     var isTarget = (lg === "su" || lg === "sw" || lg === "tw");
+    /* 0.230 (John 13-12): de knop alleen tonen bij Susu, Twi en Swahili; in de andere talen helemaal niet */
+    if(isTarget) fab.style.removeProperty("display"); else { fab.style.setProperty("display","none","important"); var m0 = document.getElementById("he-wf-modal"); if(m0) m0.hidden = true; }
     fab.textContent = isTarget ? T.btn : "✎";
     fab.setAttribute("aria-label", T.btn);
     fab.setAttribute("title", T.btn);
@@ -250,6 +252,7 @@
     syncFab();
     applyFixesToDOM(curLang());
     document.addEventListener("click", function(e){ if(e.target && e.target.closest && e.target.closest(".seg.lang,[id^=lang-]")) setTimeout(function(){ syncFab(); applyFixesToDOM(curLang()); }, 350); }, true);
+    setInterval(syncFab, 1500);
     document.addEventListener("change", function(e){ if(e.target && /lang/i.test(e.target.id || "")) setTimeout(function(){ syncFab(); applyFixesToDOM(curLang()); }, 150); }, true);
   }
 
