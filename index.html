@@ -236,8 +236,8 @@ details summary{min-height:44px;display:list-item;padding-top:10px;padding-botto
 .s7star.on{color:#f2a900;background:#fff3cc}
 .s7ok{margin:12px 0 0;font-weight:600}
 </style>
-<script src="rekenhart.js?v=0.213"></script>
-<script src="wassom.js?v=0.213"></script><script src="veranderd.js?v=0.213"></script><script src="mijlpalen.js?v=0.213"></script>
+<script src="rekenhart.js?v=0.214"></script>
+<script src="wassom.js?v=0.214"></script><script src="veranderd.js?v=0.214"></script><script src="mijlpalen.js?v=0.214"></script>
 <script>/* 0.176 (besluit John 12-12): één bron. RKB(blok, sleutel, reserve) = basis uit het Rekenhart; RKnl/RKen = getal met komma of punt */
 window.RKB=function(b,k,d){ try{ var x=window.HE_REKENHART[b][k]; return (x&&typeof x.basis==="number"&&isFinite(x.basis))?x.basis:d; }catch(e){ return d; } };
 window.RKK=function(){ try{ var k=window.HE_REKENHART.algemeen.koers.basis; if(k>0) return k; }catch(e){} try{ var k2=window.HE_REKENHART.koers; if(k2>0) return k2; }catch(e){} return 13; };
@@ -1082,8 +1082,8 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
  function datum(d,l){ var p=d.split('-'), m=(MND[l]||MND.en)[(+p[1])-1]; var t=p[2]?((+p[2])+' '+m+' '+p[0]):(m+' '+p[0]); return t.charAt(0).toUpperCase()+t.slice(1); }
  var UPD={nl:'Bijgewerkt',en:'Updated',fr:'Mis à jour',es:'Actualizado',sw:'Imesasishwa',tw:'Wɔasiesie',su:'Masaraxi'};
  var VER={nl:'Versie',en:'Version',fr:'Version',es:'Versión',sw:'Toleo',tw:'Version',su:'Version'};
- var DT={nl:"20:14 13 dec. 2026",en:"20:14 13 Dec 2026",fr:"20:14 13 déc. 2026",es:"20:14 13 dic. 2026",sw:"20:14 13 Des 2026",tw:"20:14 13 Ɔpɛnimma 2026",su:"20:14 13 Des 2026"};
- var VNUM='0.213';
+ var DT={nl:"20:22 13 dec. 2026",en:"20:22 13 Dec 2026",fr:"20:22 13 déc. 2026",es:"20:22 13 dic. 2026",sw:"20:22 13 Des 2026",tw:"20:22 13 Ɔpɛnimma 2026",su:"20:22 13 Des 2026"};
+ var VNUM='0.214';
  /* 0.189 (besluit John 12-12): alleen mijlpalen die bezoekers merken; bron tabblad '04.19 Mijlpalen site (bezoekers)', bestand mijlpalen.js */
  var LOG=window.HE_MIJLPALEN||[];
  function lg(){ return (window.curUILang&&window.curUILang())||((document.querySelector('.seg.lang button[aria-pressed="true"]')||{}).id||'').replace('lang-','')||'en'; }
@@ -1506,7 +1506,7 @@ const PRESET = {
   hh_mix:{hkGroot:0,hkKlein:4,hkZakje:0,gasMaat:3,gasKeer:1,gasBedrag:62,hkRest:20,gasRest:50}};
 const seenN=new Set(); const BASE0 = Object.assign({}, BASE); /* vaste testwaarden voor de Rekencontrole: gedeelde instellingen uit de database mogen die niet veranderen */
 let S = Object.assign({}, BASE);
-let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ /* 0.95 */ /* 0.96 */ /* 0.97 */ /* 0.134 */ /* 0.135 */ modelStamp="13-12-2026 20:14 (version 0.213)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
+let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ /* 0.95 */ /* 0.96 */ /* 0.97 */ /* 0.134 */ /* 0.135 */ modelStamp="13-12-2026 20:22 (version 0.214)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
 window.__cur=function(){return curPref};
 
 /* ---------- Rollen ---------- */
@@ -1655,7 +1655,7 @@ const TRL={}, TRLOAD={}, TRDONE=new Set();
 const trKey=s=>String(s).replace(/<[^>]*>/g,"").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim().replace(/(GH₵|GNF|KSh|€)/g,"¤").replace(/\d{1,3}(?:[   ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)*/g,"#"); /* 0.178: ook bedragen met een spatie als duizendteken (Frans: 1 142) zijn één getal */
 const trFill=(tpl,src)=>{ const s=String(src).replace(/<[^>]*>/g,""), cur=s.match(/GH₵|GNF|KSh|€/g)||[], nums=s.match(/\d{1,3}(?:[   ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)*/g)||[]; let ci=0,ni=0; return tpl.replace(/¤|#/g,m=>m==="¤"?(cur[ci++]||""):(nums[ni++]||"")); };
 const TRX=(src,l)=>{ if(!l||!TRL[l]||typeof src!=="string"||!src) return null; if(/<(li|ul|ol|table|tr|td|div|h3)\b/i.test(src)) return null; const e=TRL[l][trKey(src)]; return e?trFill(e,src):null; };
-function ensureTR(){ ["tw","sw","su","es","fr"].forEach(l=>{ if((uiLang===l||lang===l)&&!TRL[l]&&!TRLOAD[l]){ TRLOAD[l]=1; const s=document.createElement("script"); s.src="tr_"+l+".js?v=0.213"; s.onload=()=>{ try{ TRL[l]=(window.__TRL||{})[l]||{}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=true; ln.textContent=""; } applyAll(); if(window.__draw7) window.__draw7(); }catch(e){} }; s.onerror=()=>{ TRL[l]={}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=false; ln.textContent=({fr:"La traduction n’a pas pu se charger sans internet. Connectez-vous une fois pour la garder sur votre téléphone.",es:"La traducción no se pudo cargar sin internet. Conéctate una vez para guardarla en tu teléfono.",sw:"Tafsiri haikuweza kupakia bila intaneti. Unganisha mara moja ili ihifadhiwe kwenye simu yako.",tw:"Nkyerɛaseɛ no antumi amma a intanɛt nni hɔ. Fa wo ho bɔ intanɛt mpɛn baako na ɛbɛtena wo telefon so.",su:"Xui maliga mu nɔxi faade internɛti mu na. Internɛti sɔtɔ sanya keren alako a xa lu i xa telefɔni ma."})[l]||"Translation file could not load offline. Reconnect once to keep it on your phone."; } }; document.head.appendChild(s); } }); }
+function ensureTR(){ ["tw","sw","su","es","fr"].forEach(l=>{ if((uiLang===l||lang===l)&&!TRL[l]&&!TRLOAD[l]){ TRLOAD[l]=1; const s=document.createElement("script"); s.src="tr_"+l+".js?v=0.214"; s.onload=()=>{ try{ TRL[l]=(window.__TRL||{})[l]||{}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=true; ln.textContent=""; } applyAll(); if(window.__draw7) window.__draw7(); }catch(e){} }; s.onerror=()=>{ TRL[l]={}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=false; ln.textContent=({fr:"La traduction n’a pas pu se charger sans internet. Connectez-vous une fois pour la garder sur votre téléphone.",es:"La traducción no se pudo cargar sin internet. Conéctate una vez para guardarla en tu teléfono.",sw:"Tafsiri haikuweza kupakia bila intaneti. Unganisha mara moja ili ihifadhiwe kwenye simu yako.",tw:"Nkyerɛaseɛ no antumi amma a intanɛt nni hɔ. Fa wo ho bɔ intanɛt mpɛn baako na ɛbɛtena wo telefon so.",su:"Xui maliga mu nɔxi faade internɛti mu na. Internɛti sɔtɔ sanya keren alako a xa lu i xa telefɔni ma."})[l]||"Translation file could not load offline. Reconnect once to keep it on your phone."; } }; document.head.appendChild(s); } }); }
 function trDOM(){ TRDONE.forEach(n=>{ if(n.__o!==undefined&&n.isConnected&&n.nodeValue===n.__t) n.nodeValue=n.__o; }); TRDONE.clear(); const l=uiLang; if(!TRL[l]||l==="en"||l==="nl") return; const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const v=n.nodeValue; if(!v||v.trim().length<3) return NodeFilter.FILTER_REJECT; const p=n.parentNode; if(!p||/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(p.tagName)) return NodeFilter.FILTER_REJECT; if(p.closest&&p.closest('.notr')) return NodeFilter.FILTER_REJECT; return NodeFilter.FILTER_ACCEPT; }}); const list=[]; let n; while((n=w.nextNode())) list.push(n); list.forEach(n=>{ const v=n.nodeValue, lead=v.match(/^\s*/)[0], trail=v.match(/\s*$/)[0], core=v.trim(); let r=TRX(core,l); /* 19-11-2026: was const: de zin-voor-zin vertaling gaf een fout en brak alle vertalingen af */ if(!r&&core.length>18){ /* 30-10-2026: gemengde tekstknoop (deels vertaald, deels Engels): per zin vertalen */ const ps=core.split(/(?<=[.!?])(?=[A-ZÁÉÍÓÚÑÀÂÊÔÇ¡¿])|(?<=[.!?])\s+/); if(ps.length>1){ let ch=false; const o=ps.map(p=>{ const q=TRX(p.trim(),l); if(q){ ch=true; return q; } return p; }); if(ch) r=o.join(" "); } } if(r&&r!==core){ n.__o=v; n.nodeValue=lead+r+trail; n.__t=n.nodeValue; TRDONE.add(n); } }); document.querySelectorAll("[aria-label],[title],[placeholder]").forEach(el=>{ ["aria-label","title","placeholder"].forEach(at=>{ const cur=el.getAttribute(at); if(!cur||cur.trim().length<3) return; const ok="__oa_"+at; if(el[ok]===undefined) el[ok]=cur; const r=TRX(el[ok].trim(),l); if(r&&r!==cur) el.setAttribute(at,r); }); }); }
 const t = k => { if(TX[uiLang]&&TX[uiLang][k]!==undefined) return TX[uiLang][k]; if(lang==="tw"){ const x=TRX(T.en[k],"tw"); if(x) return x; if(T.tw[k]!==undefined) return T.tw[k]; twMiss("t:"+k); return T.en[k]||k; } if(lang==='en'&&uiLang!=='en'){ const x=TRX(T.en[k],uiLang); if(x) return x; } return (T[lang] && T[lang][k]) || T.nl[k] || k; };
 const Xl=(a,b,c)=>lang==="nl"?a:(lang==="tw"?(TRX(b,"tw")||((c===undefined||c==="")?(twMiss(a),b):c)):(TRX(b,uiLang)||b)); /* 30-10-2026: vertaalbestanden eerst; lege Twi-tekst valt terug op Engels */
@@ -6589,7 +6589,7 @@ window.__johnJump=function(mode){
         "#escape-board .esb-tot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font:800 15px/1.3 var(--f-display,system-ui);color:#7dffce}"+
         "#escape-board .esb-rank{margin:10px 0 0;padding:8px 0 0;border-top:1px solid rgba(148,163,184,0.22);list-style:none;font:600 13.5px/1.45 var(--f-body,system-ui)}"+
         "#escape-board .esb-rank li{display:flex;justify-content:space-between;gap:8px;padding:3px 6px;border-radius:8px}"+
-        "#escape-board .esb-rank li.me{background:rgba(0,229,160,0.14);color:#ecfdf5}"+
+        "#escape-board .esb-sub{margin:12px 0 6px;font:800 14.5px/1.3 var(--f-display,system-ui);color:#7dd3fc}#escape-board .esb-grid3{grid-template-columns:1fr auto auto!important}#escape-board .esb-hd{font-size:12.5px;color:#94a3b8;font-weight:700}#escape-board .esb-recv{color:#a5f3fc;font-weight:700;max-width:9.5em;overflow:hidden;text-overflow:ellipsis}#escape-board .esb-place{margin:8px 0 0}#escape-board .esb-rank li.me{background:rgba(0,229,160,0.14);color:#ecfdf5}"+
         "#escape-foot{padding:14px 16px 20px;font:600 14px var(--f-body,system-ui);color:#cbd5e1;flex:0 0 auto}"+
         "#escape-foot a{color:inherit;text-decoration:none}";
       document.head.appendChild(escCss);
@@ -6683,46 +6683,94 @@ window.__johnJump=function(mode){
       try{ localStorage.setItem("he_scoreboard_v1",JSON.stringify(list)); }catch(e){}
       return {name:name,code:aliasId,sc:sc,tot:tot,list:list};
     }
-    function renderEscBoard(){
+    /* 13-12-2026 (besluit John): gedeeld scorebord voor alle bezoekers via de server (wash/scores.php).
+       Elke telefoon heeft een eigen willekeurige spel-sleutel (nooit de bezoekerscode); alleen een bijnaam en de beste score per spel gaan mee.
+       Het bord wordt één keer opgebouwd en daarna alleen bijgewerkt, zodat het naamveld rustig te typen blijft. */
+    var ESB2={
+      top:{nl:"Top 10 van alle spelers",en:"Top 10 of all players",fr:"Top 10 de tous les joueurs",es:"Top 10 de todos los jugadores",sw:"Wachezaji 10 bora",tw:"Agorɔfoɔ 10 a wɔdi kan",su:"Agodie kɛɛ 10 singe"},
+      mine:{nl:"Jouw scores",en:"Your scores",fr:"Vos scores",es:"Tus puntuaciones",sw:"Alama zako",tw:"Wo nsɛnkyerɛnne",su:"I ya tɔɔnɔe"},
+      rec:{nl:"Record",en:"Record",fr:"Record",es:"Récord",sw:"Rekodi",tw:"Rekɔd",su:"Rekɔri"},
+      you:{nl:"Jij",en:"You",fr:"Vous",es:"Tú",sw:"Wewe",tw:"Wo",su:"I tan"},
+      note:{nl:"Iedereen die hier speelt, ziet dit scorebord. Kies een bijnaam en gebruik niet je echte naam.",en:"Everyone who plays here sees this scoreboard. Choose a nickname and do not use your real name.",fr:"Tous ceux qui jouent ici voient ce tableau. Choisissez un pseudo et n’utilisez pas votre vrai nom.",es:"Todos los que juegan aquí ven este marcador. Elige un apodo y no uses tu nombre real.",sw:"Kila anayecheza hapa anaona ubao huu. Chagua jina la utani, usitumie jina lako halisi.",tw:"Obiara a ɔbɔ agorɔ wɔ ha hunu nsɛnkyerɛnne pon yi. Fa din foforɔ, mfa wo din ankasa.",su:"Naxee birin agodi bɔma be, e tɔɔnɔ bɛɛlɛ ito toma. Xili gbɛtɛ sugandi, i nama i xili yati sa."},
+      place:{nl:"Jij staat op plaats {r} van {n} spelers.",en:"You are in place {r} of {n} players.",fr:"Vous êtes à la place {r} sur {n} joueurs.",es:"Estás en el puesto {r} de {n} jugadores.",sw:"Uko nafasi ya {r} kati ya wachezaji {n}.",tw:"Wowɔ baabi {r} wɔ agorɔfoɔ {n} mu.",su:"I na dɛnaxi {r} agodie kɛɛ {n} tagi."},
+      first:{nl:"Speel een spel, dan kom jij ook op het scorebord.",en:"Play a game and you will be on the scoreboard too.",fr:"Jouez une partie et vous serez aussi au tableau.",es:"Juega una partida y tú también estarás en el marcador.",sw:"Cheza mchezo, nawe utakuwa kwenye ubao.",tw:"Bɔ agorɔ bi, na wo nso wobɛba pon no so.",su:"Agodi bɔ, i fan nan sɔtɔma tɔɔnɔ bɛɛlɛ ma."},
+      off:{nl:"Zonder internet: je ziet de laatste stand.",en:"No internet: you see the latest standings.",fr:"Sans internet : vous voyez le dernier classement.",es:"Sin internet: ves la última clasificación.",sw:"Bila intaneti: unaona msimamo wa mwisho.",tw:"Intanɛt nni hɔ: wohunu nea ɛtwa toɔ.",su:"Internet mu na: i a toma naxan dɔnxɛ."},
+      load:{nl:"Scorebord laden…",en:"Loading scoreboard…",fr:"Chargement du tableau…",es:"Cargando marcador…",sw:"Inapakia ubao…",tw:"Ɛreloode pon no…",su:"Tɔɔnɔ bɛɛlɛ rafalama…"}
+    };
+    function esbSecret(){
+      var s=""; try{ s=localStorage.getItem("he_game_secret")||""; }catch(e){}
+      if(!/^[A-Za-z0-9]{16,40}$/.test(s)){
+        var A="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789"; s="";
+        try{ var u=new Uint32Array(24); crypto.getRandomValues(u); for(var i=0;i<24;i++) s+=A.charAt(u[i]%A.length); }catch(e){ for(var k=0;k<24;k++) s+=A.charAt(Math.floor(Math.random()*A.length)); }
+        try{ localStorage.setItem("he_game_secret",s); }catch(e){}
+      }
+      return s;
+    }
+    var esbBusy=false, esbLastSent="";
+    function esbSync(force){
+      if(esbBusy) return;
+      var lg=((document.querySelector(".seg.lang button[aria-pressed=\"true\"]")||{}).id||"").replace("lang-","")||(isNL()?"nl":"en");
+      var sc=getEscScores(), nm=getEscPlayerName(lg), sig=JSON.stringify([sc,nm]);
+      var save=(sig!==esbLastSent)&&(sc.bouw+sc.groove+sc.bdm+sc.runner+sc.flipper>0||!!(localStorage.getItem("he_player_name")||""));
+      var eb0=document.getElementById("escapebox"); if(!force && !(eb0&&!eb0.hidden)) return; /* alleen als het scorebord in beeld is */
+      if(!save && !force && window.__esbLastTop && Date.now()-window.__esbLastTop<30000) return; /* hooguit 1 keer per 30 seconden de stand ophalen */
+      var body={act:save?"save":"top",sec:esbSecret()}; if(save){ body.name=nm; body.scores=sc; }
+      esbBusy=true; window.__esbLastTop=Date.now();
+      try{
+        fetch("wash/scores.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),cache:"no-store"})
+        .then(function(r){ return r.ok?r.json():null; })
+        .then(function(j){ esbBusy=false; if(j&&j.ok){ if(save) esbLastSent=sig; j.at=Date.now(); try{ localStorage.setItem("he_scoreboard_shared",JSON.stringify(j)); }catch(e){} window.__esbOffline=false; } else window.__esbOffline=true; renderEscBoard(true); })
+        .catch(function(){ esbBusy=false; window.__esbOffline=true; renderEscBoard(true); });
+      }catch(e){ esbBusy=false; }
+    }
+    function renderEscBoard(fromSync){
       var bd=document.getElementById("escape-board"); if(!bd) return;
       var lg=((document.querySelector(".seg.lang button[aria-pressed=\"true\"]")||{}).id||"").replace("lang-","")||(isNL()?"nl":"en");
+      var T=function(o){ return o[lg]||o.en; };
       var d=syncEscLeaderboard(lg);
-      var unit=esbT.pt[lg]||esbT.pt.en;
-      var escHtml=function(s){ return String(s||"").replace(/[&<>"']/g,function(ch){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]; }); };
-      var rows=[
-        [bldLbls[lg]||bldLbls.en, d.sc.bouw+" "+unit],
-        [grvLbls[lg]||grvLbls.nl, d.sc.groove+" "+unit],
-        [bdmLbls[lg]||bdmLbls.en, d.sc.bdm+" "+unit],
-        [sdrLbls[lg]||sdrLbls.en, d.sc.runner+" m"],
-        [kfkLbls[lg]||kfkLbls.en, d.sc.flipper+" "+unit]
-      ].map(function(r){ return '<div>'+escHtml(r[0])+'</div><div class="esb-val">'+escHtml(r[1])+'</div>'; }).join("");
-      var rankHtml="";
-      if(d.list.length>1){
-        rankHtml='<ol class="esb-rank">'+d.list.map(function(item,idx){
-          var isMe=item.id===d.code && item.name===d.name;
-          return '<li'+(isMe?' class="me"':'')+'><span>'+(idx+1)+'. '+escHtml(item.name)+'</span><span>'+escHtml(item.total+" "+unit)+'</span></li>';
-        }).join("")+'</ol>';
+      var unit=T(esbT.pt);
+      var sh=null; try{ sh=JSON.parse(localStorage.getItem("he_scoreboard_shared")||"null"); }catch(e){}
+      var mk=function(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; };
+      if(!bd.querySelector("#esc-name-inp")||bd.dataset.lg!==lg){
+        bd.dataset.lg=lg; bd.textContent="";
+        bd.appendChild(mk("h3",null,T(esbT.h)));
+        bd.appendChild(mk("p","esb-note",T(ESB2.note)));
+        var row=mk("div","esb-name-row");
+        var inp=mk("input","esb-inp"); inp.type="text"; inp.id="esc-name-inp"; inp.maxLength=20; inp.autocomplete="off"; inp.setAttribute("autocapitalize","words"); inp.setAttribute("enterkeyhint","done"); inp.setAttribute("aria-label",T(esbT.player)); inp.value=d.name;
+        var sv=mk("button","esb-save",T(esbT.save)); sv.type="button"; sv.id="esc-name-save";
+        row.appendChild(inp); row.appendChild(sv); bd.appendChild(row);
+        bd.appendChild(mk("h4","esb-sub",T(ESB2.mine)));
+        var grid=mk("div","esb-grid esb-grid3"); grid.id="esb-grid"; bd.appendChild(grid);
+        var tot=mk("div","esb-tot"); tot.id="esb-tot"; bd.appendChild(tot);
+        bd.appendChild(mk("h4","esb-sub",T(ESB2.top)));
+        var st=mk("p","esb-note"); st.id="esb-status"; bd.appendChild(st);
+        var ol=mk("ol","esb-rank"); ol.id="esb-rank"; bd.appendChild(ol);
+        var pl=mk("p","esb-note esb-place"); pl.id="esb-place"; bd.appendChild(pl);
+        var doSave=function(){
+          var v=(inp.value||"").replace(/[\u0000-\u001F\u007F<>"`\\]/g,"").replace(/\s+/g," ").trim().slice(0,20);
+          try{ if(v) localStorage.setItem("he_player_name",v); else localStorage.removeItem("he_player_name"); }catch(e){}
+          inp.blur(); renderEscBoard(); esbSync(true);
+          sv.textContent=T(esbT.saved); setTimeout(function(){ sv.textContent=T(esbT.save); },1400);
+        };
+        sv.onclick=doSave;
+        inp.onkeydown=function(e){ if(e.key==="Enter"){ e.preventDefault(); doSave(); } };
       }
-      bd.innerHTML=
-        '<h3>'+escHtml(esbT.h[lg]||esbT.h.en)+'</h3>'+
-        '<p class="esb-note">'+escHtml(esbT.note[lg]||esbT.note.en)+'</p>'+
-        '<div class="esb-name-row">'+
-          '<input type="text" id="esc-name-inp" class="esb-inp" maxlength="20" value="'+escHtml(d.name)+'" aria-label="'+escHtml(esbT.player[lg]||esbT.player.en)+'">'+
-          '<button type="button" id="esc-name-save" class="esb-save">'+escHtml(esbT.save[lg]||esbT.save.en)+'</button>'+
-        '</div>'+
-        '<div class="esb-grid">'+rows+'</div>'+
-        '<div class="esb-tot"><span>'+escHtml(esbT.total[lg]||esbT.total.en)+' ('+escHtml(d.name)+')</span><span>'+escHtml(d.tot+" "+unit)+'</span></div>'+
-        rankHtml;
-      var inp=document.getElementById("esc-name-inp"), sv=document.getElementById("esc-name-save");
-      var doSave=function(){
-        var v=(inp&&inp.value||"").replace(/[\u0000-\u001F\u007F]/g,"").trim().slice(0,20);
-        try{ if(v) localStorage.setItem("he_player_name",v); else localStorage.removeItem("he_player_name"); }catch(e){}
-        renderEscBoard();
-        var sv2=document.getElementById("esc-name-save");
-        if(sv2){ sv2.textContent=esbT.saved[lg]||esbT.saved.en; setTimeout(function(){ var s3=document.getElementById("esc-name-save"); if(s3) s3.textContent=esbT.save[lg]||esbT.save.en; },1200); }
-      };
-      if(sv) sv.onclick=doSave;
-      if(inp) inp.onkeydown=function(e){ if(e.key==="Enter"){ e.preventDefault(); doSave(); } };
+      var inp2=document.getElementById("esc-name-inp");
+      if(inp2&&document.activeElement!==inp2&&inp2.value!==d.name) inp2.value=d.name;
+      var best=(sh&&sh.best)||{};
+      var games=[["bouw",bldLbls[lg]||bldLbls.en,unit],["groove",grvLbls[lg]||grvLbls.nl,unit],["bdm",bdmLbls[lg]||bdmLbls.en,unit],["runner",sdrLbls[lg]||sdrLbls.en,"m"],["flipper",kfkLbls[lg]||kfkLbls.en,unit]];
+      var g=document.getElementById("esb-grid"); g.textContent="";
+      g.appendChild(mk("div","esb-hd","")); g.appendChild(mk("div","esb-hd esb-val",T(ESB2.you))); g.appendChild(mk("div","esb-hd esb-val",T(ESB2.rec)));
+      games.forEach(function(x){ var b=best[x[0]]||{}; g.appendChild(mk("div",null,x[1])); g.appendChild(mk("div","esb-val",d.sc[x[0]]+" "+x[2])); g.appendChild(mk("div","esb-val esb-recv",(b.score?(b.score+" "+x[2]+(b.name?" · "+b.name:"")):"–"))); });
+      var t=document.getElementById("esb-tot"); t.textContent=""; t.appendChild(mk("span",null,T(esbT.total)+" ("+d.name+")")); t.appendChild(mk("span",null,d.tot+" "+unit));
+      var ol2=document.getElementById("esb-rank"); ol2.textContent="";
+      var stt=document.getElementById("esb-status"), plc=document.getElementById("esb-place");
+      if(!sh){ stt.textContent=window.__esbOffline?T(ESB2.off):T(ESB2.load); }
+      else { stt.textContent=window.__esbOffline?T(ESB2.off):""; (sh.top||[]).forEach(function(it,ix){ var li=mk("li",it.me?"me":null); li.appendChild(mk("span",null,(ix+1)+". "+(it.name||T(esbT.player)))); li.appendChild(mk("span",null,it.total+" "+unit)); ol2.appendChild(li); }); }
+      stt.hidden=!stt.textContent;
+      if(sh&&sh.rank) plc.textContent=T(ESB2.place).replace("{r}",sh.rank).replace("{n}",sh.players);
+      else plc.textContent=T(ESB2.first);
+      if(!fromSync){ clearTimeout(window.__esbT); window.__esbT=setTimeout(function(){ esbSync(false); },400); }
     }
     var syncEscAndGrooveLbl=function(){
       var seen=false, bSeen=false, mSeen=false, rSeen=false, kSeen=false; try{ seen=localStorage.getItem("he_groove_seen")==="1"; bSeen=localStorage.getItem("he_bouw_seen")==="1"; mSeen=localStorage.getItem("he_bdm_seen")==="1"; rSeen=localStorage.getItem("he_sdr_seen")==="1"; kSeen=localStorage.getItem("he_kfk_seen")==="1"; }catch(e){}
@@ -9559,6 +9607,7 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
  }
  function ensureShareFoot(container){
   if(!container) return;
+  var ef0=container.querySelector('#escape-foot'); if(ef0) ef0.hidden=true; /* 13-12: geen dubbel siteadres */
   var h=(window.__heRouter&&window.__heRouter.cur())||'';
   if(!h) return;
   var ft=container.querySelector(':scope > .he-screen-foot, :scope > .s7col > .he-screen-foot');
@@ -9724,5 +9773,5 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
  /* het mijlpaal-vinkje (#bbar > .bitem) blijft werken: tegels staan in #mtegels, daarom ook die selector */
 })();
 </script>
-<script src="wordfix.js?v=0.213"></script>
+<script src="wordfix.js?v=0.214"></script>
 </body></html>
