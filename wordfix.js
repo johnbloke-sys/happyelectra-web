@@ -189,6 +189,9 @@
   }
 
   var okMap = {};
+  /* 0.220: ook bruikbaar vanuit Solar Beat (controle direct na een opgelost woord) */
+  window.heWordFixSend = function(enWord, oldWord, newWord){ sendFix(enWord, oldWord, newWord); };
+
   function renderModal(){
     var lg = curLang(), T = UI[lg] || UI.en, fixes = loadFixes(lg);
     var m = document.getElementById("he-wf-modal"); if(!m) return;

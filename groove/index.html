@@ -266,6 +266,16 @@
     .tile.letter.wrong { background: rgba(255, 42, 85, 0.25); color: #ff809b; border-color: var(--red); }
     .tile.pad { opacity: 0.55; }
 
+    /* 0.220 (besluit John 13-12): tweetaligen helpen ons de woorden te verbeteren, en verdienen er punten mee */
+    .check-row { border-top: 1px dashed rgba(0, 243, 255, 0.5); padding-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .check-row[hidden], .check-ed[hidden] { display: none; }
+    .check-ask { font-size: 0.86rem; font-weight: 700; color: #e2e8f0; text-align: center; }
+    .check-btns, .check-ed { display: flex; gap: 6px; }
+    .check-btn { flex: 1; min-height: 44px; border-radius: 999px; font-weight: 800; font-size: 0.8rem; white-space: nowrap; padding: 0 8px; cursor: pointer; border: 2px solid var(--cyan); background: #0d1226; color: #e2e8f0; }
+    .check-btn.fix { background: var(--cyan); color: #000; }
+    .check-btn[disabled] { opacity: 0.5; cursor: default; }
+    .check-ed input { flex: 1; min-width: 0; min-height: 44px; border-radius: 10px; border: 2px solid var(--cyan); background: #0d1226; color: #fff; padding: 0 10px; font-size: 1rem; font-weight: 700; }
+
     /* 0.218 (vraag John 13-12): na 3 seconden zonder tik knippert een goede letter als tip */
     @keyframes tipGlow {
       0%, 100% { box-shadow: 0 0 0 0 rgba(255, 209, 102, 0.0); background: #eaf6ff; }
@@ -768,6 +778,17 @@
           <div class="word-slots" id="wordSlots" aria-label="Geraden letters"></div>
           <div class="status-msg" id="statusMsg" role="status" aria-live="polite">Tik de letters van het woord.</div>
 
+          <div class="check-row" id="checkRow" hidden>
+            <div class="check-ask" id="checkAsk"></div>
+            <div class="check-btns">
+              <button type="button" class="check-btn ok" id="checkOk"></button>
+              <button type="button" class="check-btn fix" id="checkFix"></button>
+            </div>
+            <div class="check-ed" id="checkEd" hidden>
+              <input type="text" id="checkInput" maxlength="120">
+              <button type="button" class="check-btn fix" id="checkSend"></button>
+            </div>
+          </div>
           <div class="hint-tools">
             <select id="bridgeSelect" class="bridge-select" aria-label="Moedertaal of vertaling kiezen">
               <option value="off">📖 Vertaling: Uit</option>
@@ -827,7 +848,7 @@
     </section>
   </main>
 
-  <script src="i18n.js?v=0.219"></script>
+  <script src="i18n.js?v=0.220"></script>
   <script>
     (function () {
       "use strict";
@@ -918,11 +939,12 @@
               lastDay: p.lastDay || "",
               solvedIndices: Array.isArray(p.solvedIndices) ? p.solvedIndices : [],
               roundIndex: Number.isInteger(p.roundIndex) ? (p.roundIndex % 100) : 0,
-              roundPts: (p.roundPts && typeof p.roundPts === "object") ? p.roundPts : {}
+              roundPts: (p.roundPts && typeof p.roundPts === "object") ? p.roundPts : {},
+              helpPts: (p.helpPts && typeof p.helpPts === "object") ? p.helpPts : {}
             };
           }
         } catch (e) {}
-        return { streak: 0, lastDay: "", solvedIndices: [], roundIndex: 0, roundPts: {} };
+        return { streak: 0, lastDay: "", solvedIndices: [], roundIndex: 0, roundPts: {}, helpPts: {} };
       }
 
       function saveProgress() {
@@ -1100,9 +1122,9 @@
         document.getElementById("levelTag").textContent = ui.levels[lvIdx];
       }
 
-      /* 0.219 (Stijlgids: betere spelers meer punten): per woord telt je beste score;
+      /* 0.220 (Stijlgids: betere spelers meer punten): per woord telt je beste score;
          langer woord = meer punten, minder bij foute letters en tips, bonus voor foutloos en snel.
-         Woorden van voor 0.219 tellen voor 10 punten, zodat niemand punten verliest. */
+         Woorden van voor 0.220 tellen voor 10 punten, zodat niemand punten verliest. */
       let roundWrong = 0, roundTips = 0, roundT0 = Date.now();
       function resetRoundStats() { roundWrong = 0; roundTips = 0; roundT0 = Date.now(); }
       function roundPoints(word) {
@@ -1115,6 +1137,8 @@
       function totalGroovePoints() {
         let t = 0;
         (progress.solvedIndices || []).forEach(function (i) { t += Number(progress.roundPts[i]) || 10; });
+        const hp = progress.helpPts || {};
+        Object.keys(hp).forEach(function (k) { t += Number(hp[k]) || 0; });
         return t + (progress.streak || 0) * 5;
       }
       function reportGrooveScore() {
@@ -1303,6 +1327,7 @@
 
           const roundNumber = roundIndex + 1;
           document.getElementById("statusMsg").textContent = ui.solvedStatus + "  +" + earned + " ⭐";
+          showCheckRow(entry);
           onWordSolved(entry.word, entry.cat || "solar", {
             round: roundNumber,
             lang: currentLang,
@@ -1346,6 +1371,55 @@
         }
       }
 
+      /* 0.220: na een opgelost woord vragen we tweetalige spelers of woord en hint kloppen.
+         Klopt = +5 punten, verbetering sturen = +20 punten (één keer per woord per taal). Gaat naar John via wordfix.js. */
+      const CHECK_TXT = {
+        nl: { ask: "Spreek je deze taal goed? Klopt dit woord met de hint?", ok: "✓ Klopt  +5 ⭐", fix: "✎ Verbeter  +20 ⭐", send: "Stuur naar John", thanks: "Dank je! Jouw hulp is naar John gestuurd." },
+        en: { ask: "Do you speak this language well? Are the word and hint right?", ok: "✓ Correct  +5 ⭐", fix: "✎ Improve  +20 ⭐", send: "Send to John", thanks: "Thank you! Your help was sent to John." },
+        fr: { ask: "Tu parles bien cette langue ? Le mot et l'indice sont-ils justes ?", ok: "✓ Juste  +5 ⭐", fix: "✎ Corriger  +20 ⭐", send: "Envoyer à John", thanks: "Merci ! Ton aide a été envoyée à John." },
+        es: { ask: "¿Hablas bien este idioma? ¿La palabra y la pista están bien?", ok: "✓ Correcto  +5 ⭐", fix: "✎ Mejorar  +20 ⭐", send: "Enviar a John", thanks: "¡Gracias! Tu ayuda se envió a John." },
+        sw: { ask: "Unajua lugha hii vizuri? Neno na dokezo ni sahihi?", ok: "✓ Sahihi  +5 ⭐", fix: "✎ Rekebisha  +20 ⭐", send: "Tuma kwa John", thanks: "Asante! Msaada wako umetumwa kwa John." }
+      };
+      const CHECK_LANGS = ["es", "fr", "sw", "tw", "su"];
+      function checkTxt() { return CHECK_TXT[currentLang] || (currentLang === "su" ? CHECK_TXT.fr : CHECK_TXT.en); }
+      function hideCheckRow() { const r = document.getElementById("checkRow"); if (r) r.hidden = true; }
+      function giveHelpPts(key, pts) {
+        if (!progress.helpPts) progress.helpPts = {};
+        if ((Number(progress.helpPts[key]) || 0) >= pts) return 0;
+        const add = pts - (Number(progress.helpPts[key]) || 0);
+        progress.helpPts[key] = pts;
+        saveProgress(); reportGrooveScore();
+        return add;
+      }
+      function showCheckRow(entry) {
+        const row = document.getElementById("checkRow");
+        if (!row) return;
+        if (CHECK_LANGS.indexOf(currentLang) < 0) { row.hidden = true; return; }
+        const c = checkTxt(), key = currentLang + ":" + roundIndex;
+        const done = Number((progress.helpPts || {})[key]) || 0;
+        document.getElementById("checkAsk").textContent = c.ask;
+        const okB = document.getElementById("checkOk"), fxB = document.getElementById("checkFix"), ed = document.getElementById("checkEd"), inp = document.getElementById("checkInput"), sendB = document.getElementById("checkSend");
+        okB.textContent = c.ok; fxB.textContent = c.fix; sendB.textContent = c.send;
+        okB.disabled = done > 0; fxB.disabled = done >= 20;
+        ed.hidden = true; inp.value = entry.word;
+        okB.onclick = function () {
+          if (window.heWordFixSend) window.heWordFixSend("-", entry.word + " — " + entry.hint, "✓ klopt");
+          const add = giveHelpPts(key, 5);
+          document.getElementById("statusMsg").textContent = c.thanks + (add ? "  +" + add + " ⭐" : "");
+          okB.disabled = true;
+        };
+        fxB.onclick = function () { ed.hidden = !ed.hidden; if (!ed.hidden) { try { inp.focus(); inp.select(); } catch (e) {} } };
+        sendB.onclick = function () {
+          const nv = inp.value.trim();
+          if (!nv) { inp.focus(); return; }
+          if (window.heWordFixSend) window.heWordFixSend("-", entry.word + " — " + entry.hint, nv);
+          const add = giveHelpPts(key, 20);
+          document.getElementById("statusMsg").textContent = c.thanks + (add ? "  +" + add + " ⭐" : "");
+          ed.hidden = true; okB.disabled = true; fxB.disabled = true;
+        };
+        row.hidden = false;
+      }
+
       function goToRound(nextIdx) {
         const list = getWordsList();
         roundIndex = ((nextIdx % list.length) + list.length) % list.length;
@@ -1355,6 +1429,7 @@
         pendingMilestone = null;
         hiccupSteps = 0;
         resetRoundStats();
+        hideCheckRow();
         currentGrid = buildGridForRound(roundIndex, list[roundIndex].word);
         saveProgress();
         updateLayersUI();
@@ -1368,7 +1443,7 @@
         if (!userPickedBridge) {
           bridgeLang = I18N.getUI(currentLang).bridgeDefault || "off";
         }
-        guessedLetters.clear(); resetRoundStats();
+        guessedLetters.clear(); resetRoundStats(); hideCheckRow();
         wordSolved = false;
         currentGrid = buildGridForRound(roundIndex, getWordsList()[roundIndex].word);
         syncStaticUI();
@@ -1499,7 +1574,7 @@
       renderGame();
     })();
   </script>
-  <script src="../wordfix.js?v=0.175"></script>
+  <script src="../wordfix.js?v=0.220"></script>
 <script>
 /* Passend scherm (ook iPhone): het raster krimpt zodat de letters altijd zichtbaar zijn */
 (function(){

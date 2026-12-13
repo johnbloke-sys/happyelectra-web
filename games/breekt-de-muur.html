@@ -991,6 +991,8 @@
           oldWord,
           newWord
         });
+        /* 0.220: verbetering gaat ook naar John (besluit John 13-12) */
+        if (window.heStuurWoordFix) window.heStuurWoordFix('breek-de-muur', { taal: langKey, item: item.id, en: item.en || '', was: oldWord, beter: newWord });
 
         // Offline cache bijwerken met de nieuwe correctie
         safeSet(STORAGE_CACHE, JSON.stringify({
@@ -1048,5 +1050,6 @@
   window.addEventListener('load',fit); setTimeout(fit,300); fit();
 })();
 </script>
+<script src="stuurfix.js?v=0.220"></script>
 </body>
 </html>

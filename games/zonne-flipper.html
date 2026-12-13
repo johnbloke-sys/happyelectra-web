@@ -689,6 +689,8 @@
           safeSet(STORAGE_FIXES, JSON.stringify(list));
           const tw = TECH_WORDS.find(w => w.id === fixItem.value);
           if (tw) tw[fixLang.value] = nw;
+          /* 0.220: verbetering gaat ook naar John (besluit John 13-12) */
+          if (window.heStuurWoordFix) window.heStuurWoordFix('zonne-flipper', { taal: fixLang.value, item: fixItem.value, en: (tw && (tw.en || tw.label)) || '', was: '', beter: nw });
           fixInput.value = '';
           populateFixSelects();
           renderWordFixes();
@@ -1538,5 +1540,6 @@
   window.addEventListener('load',fit); setTimeout(fit,300); fit();
 })();
 </script>
+<script src="stuurfix.js?v=0.220"></script>
 </body>
 </html>
