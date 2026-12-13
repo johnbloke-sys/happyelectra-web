@@ -265,6 +265,26 @@
     .tile.letter.correct { background: var(--green); color: #000; border-color: #fff; }
     .tile.letter.wrong { background: rgba(255, 42, 85, 0.25); color: #ff809b; border-color: var(--red); }
     .tile.pad { opacity: 0.55; }
+
+    /* 0.217 (besluit John 13-12): muziekknoppen en vertaling-keuze achter de knop Meer */
+    body:not(.show-extra) .game-grid .layers-bar,
+    body:not(.show-extra) .hint-box .hint-tools { display: none; }
+    .hint-row { align-items: center; }
+    .hint-row .level-tag { align-self: flex-start; margin-top: 4px; }
+    /* ruimte voor de vaste knop rechtsonder (woord verbeteren), zodat Volgende vrij blijft */
+    .game-layout .footer-bar { padding-right: 52px; }
+    .game-layout .footer-bar { justify-content: space-between; }
+    .more-btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: transparent;
+      border: 1px solid #475569;
+      color: #cbd5e1;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
     .tile.pad.pulse { opacity: 1; }
 
     .bridge-line {
@@ -735,6 +755,7 @@
           <div class="hint-row">
             <span class="hint-text" id="hintBox">Hint wordt geladen...</span>
             <span class="level-tag" id="levelTag">Makkelijk</span>
+            <button type="button" id="speakBtn" class="speak-btn" aria-label="Lees voor" title="Lees voor">🔊</button>
           </div>
           <div class="bridge-line" id="bridgeLine" hidden></div>
           <div class="word-slots" id="wordSlots" aria-label="Geraden letters"></div>
@@ -751,7 +772,6 @@
               <option value="tw">📖 Twi (TW)</option>
               <option value="su">📖 Susu (SU)</option>
             </select>
-            <button type="button" id="speakBtn" class="speak-btn" aria-label="Lees voor" title="Lees voor">🔊</button>
           </div>
         </div>
 
@@ -771,6 +791,7 @@
       </div>
 
       <div class="footer-bar">
+        <button type="button" class="more-btn" id="moreBtn" aria-expanded="false">Meer ▾</button>
         <button type="button" class="next-btn" id="nextWordBtn">Volgende ➔</button>
       </div>
     </div>
@@ -1056,6 +1077,7 @@
         document.getElementById("beatToggle").textContent = isPlaying ? ui.beatOn : ui.beatOff;
         document.getElementById("nextWordBtn").textContent = ui.next;
         document.getElementById("taskKicker").textContent = ui.taskLabel || (window.SOLAR_BEAT_I18N && SOLAR_BEAT_I18N.UI && SOLAR_BEAT_I18N.UI.en && SOLAR_BEAT_I18N.UI.en.taskLabel) || "Guess the word";
+        document.getElementById("moreBtn").textContent = document.body.classList.contains("show-extra") ? (ui.lessBtn || (currentLang === "nl" ? "Minder ▴" : "Less ▴")) : (ui.moreBtn || (currentLang === "nl" ? "Meer ▾" : "More ▾"));
         renderTips();
         updateLayersUI();
       }
@@ -1438,6 +1460,21 @@
   window.addEventListener('resize',later); window.addEventListener('orientationchange',later);
   if(window.visualViewport) window.visualViewport.addEventListener('resize',later);
   window.addEventListener('load',fit); setTimeout(fit,300); setTimeout(fit,1200);
+})();
+</script>
+<script>
+/* 0.217: knop Meer toont de muziekknoppen en de vertaling-keuze; keuze wordt onthouden */
+(function(){
+  var b=document.getElementById('moreBtn'); if(!b) return;
+  function lbl(){ var nl=(document.documentElement.lang||'nl')==='nl', on=document.body.classList.contains('show-extra');
+    b.textContent=on?(nl?'Minder ▴':'Less ▴'):(nl?'Meer ▾':'More ▾'); b.setAttribute('aria-expanded',String(on)); }
+  try{ if(localStorage.getItem('he_groove_extra')==='1') document.body.classList.add('show-extra'); }catch(e){}
+  b.addEventListener('click',function(){
+    var on=document.body.classList.toggle('show-extra');
+    try{ localStorage.setItem('he_groove_extra',on?'1':'0'); }catch(e){}
+    lbl(); window.dispatchEvent(new Event('resize'));
+  });
+  lbl(); setTimeout(lbl,500);
 })();
 </script>
 </body>
