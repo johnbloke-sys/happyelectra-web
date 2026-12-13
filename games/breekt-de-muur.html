@@ -595,6 +595,9 @@
       let score = 0;
       let lives = 3;
       let running = false;
+      /* 0.219 (Stijlgids: betere spelers meer punten): reeks stenen zonder het paneel te raken telt op, snelle winst en overgebleven levens geven bonus */
+      let chain = 0;
+      let playMs = 0, lastTs = 0;
       let rafId = null;
 
       function initBricks() {
@@ -627,6 +630,7 @@
       function resetGame() {
         score = 0;
         lives = 3;
+        chain = 0; playMs = 0; lastTs = 0;
         initBricks();
         paddle.x = (W - paddle.w) / 2;
         resetBall();
@@ -743,7 +747,8 @@
       }
 
       // Spel-loop
-      function step() {
+      function step(ts) {
+        if (typeof ts === 'number') { if (lastTs && ts - lastTs < 250) playMs += ts - lastTs; lastTs = ts; }
         if (!running) return;
 
         ball.x += ball.vx;
@@ -765,6 +770,7 @@
           const hitPos = (ball.x - (paddle.x + paddle.w / 2)) / (paddle.w / 2);
           ball.vx = hitPos * 4.2;
           ball.vy = -Math.abs(ball.vy);
+          chain = 0;
           beep(440, 0.07, 'sine');
         }
 
@@ -781,12 +787,13 @@
           ) {
             b.alive = false;
             ball.vy *= -1;
-            score += 10;
+            chain = Math.min(5, chain + 1);
+            score += 10 * chain;
             const c = concepts[b.conceptIndex];
             const baseWord = c[pair.baseKey];
             const localWord = c[pair.localKey];
             beep(460 + (9 - b.r) * 35, 0.08, 'triangle');
-            updateHud(baseWord + ' = ' + localWord + ' → ' + c.unlock);
+            updateHud(baseWord + ' = ' + localWord + ' → ' + c.unlock + (chain > 1 ? '  ×' + chain : ''));
             break;
           }
         }
@@ -797,7 +804,10 @@
           playBtn.textContent = '↻ Opnieuw';
           beep(660, 0.15);
           setTimeout(() => beep(880, 0.25), 140);
-          updateHud('✓ Muur open! Giro & Groeipot draaien!');
+          const secs = Math.round(playMs / 1000);
+          const bonus = lives * 100 + Math.max(0, 240 - secs) * 2;
+          score += bonus;
+          updateHud('✓ Muur open! Bonus +' + bonus + ' pt');
           draw();
           return;
         }
@@ -805,6 +815,7 @@
         // Bal gemist
         if (ball.y - ball.r > H) {
           lives--;
+          chain = 0;
           beep(150, 0.2, 'sawtooth');
           if (lives <= 0) {
             running = false;

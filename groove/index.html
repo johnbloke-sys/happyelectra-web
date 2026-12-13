@@ -827,7 +827,7 @@
     </section>
   </main>
 
-  <script src="i18n.js"></script>
+  <script src="i18n.js?v=0.219"></script>
   <script>
     (function () {
       "use strict";
@@ -917,11 +917,12 @@
               streak: Number(p.streak) || 0,
               lastDay: p.lastDay || "",
               solvedIndices: Array.isArray(p.solvedIndices) ? p.solvedIndices : [],
-              roundIndex: Number.isInteger(p.roundIndex) ? (p.roundIndex % 100) : 0
+              roundIndex: Number.isInteger(p.roundIndex) ? (p.roundIndex % 100) : 0,
+              roundPts: (p.roundPts && typeof p.roundPts === "object") ? p.roundPts : {}
             };
           }
         } catch (e) {}
-        return { streak: 0, lastDay: "", solvedIndices: [], roundIndex: 0 };
+        return { streak: 0, lastDay: "", solvedIndices: [], roundIndex: 0, roundPts: {} };
       }
 
       function saveProgress() {
@@ -1099,8 +1100,25 @@
         document.getElementById("levelTag").textContent = ui.levels[lvIdx];
       }
 
+      /* 0.219 (Stijlgids: betere spelers meer punten): per woord telt je beste score;
+         langer woord = meer punten, minder bij foute letters en tips, bonus voor foutloos en snel.
+         Woorden van voor 0.219 tellen voor 10 punten, zodat niemand punten verliest. */
+      let roundWrong = 0, roundTips = 0, roundT0 = Date.now();
+      function resetRoundStats() { roundWrong = 0; roundTips = 0; roundT0 = Date.now(); }
+      function roundPoints(word) {
+        let p = 10 + 2 * word.length - 4 * roundWrong - 6 * roundTips;
+        p = Math.max(3, p);
+        if (!roundWrong && !roundTips) p += 10;
+        if (Date.now() - roundT0 < 15000) p += 5;
+        return p;
+      }
+      function totalGroovePoints() {
+        let t = 0;
+        (progress.solvedIndices || []).forEach(function (i) { t += Number(progress.roundPts[i]) || 10; });
+        return t + (progress.streak || 0) * 5;
+      }
       function reportGrooveScore() {
-        const sc = (progress.solvedIndices ? progress.solvedIndices.length : 0) * 10 + (progress.streak || 0) * 5;
+        const sc = totalGroovePoints();
         if (!sc) return;
         try {
           const k = "he_game_scores_v1";
@@ -1261,6 +1279,7 @@
               document.getElementById("statusMsg").textContent = ui.goodStatus;
             } else {
               hiccupSteps = 1;
+              roundWrong++;
               playTone(130, "sawtooth", 0.12, 0.18);
               document.getElementById("statusMsg").textContent = ui.wrongStatus;
             }
@@ -1276,11 +1295,14 @@
           unlockedLayers = 4;
           updateLayersUI();
           updateBridgeUI();
+          const earned = roundPoints(entry.word);
+          if (!progress.roundPts) progress.roundPts = {};
+          if (!(Number(progress.roundPts[roundIndex]) >= earned)) progress.roundPts[roundIndex] = earned;
           recordSolvedRound(roundIndex);
           slotsEl.querySelectorAll(".slot").forEach(function (s) { s.classList.add("celebrate"); });
 
           const roundNumber = roundIndex + 1;
-          document.getElementById("statusMsg").textContent = ui.solvedStatus;
+          document.getElementById("statusMsg").textContent = ui.solvedStatus + "  +" + earned + " ⭐";
           onWordSolved(entry.word, entry.cat || "solar", {
             round: roundNumber,
             lang: currentLang,
@@ -1316,6 +1338,7 @@
         for (const t of tiles) {
           if (t.textContent === missing) {
             t.classList.add("tip");
+            roundTips++;
             const ui = T();
             document.getElementById("statusMsg").textContent = ui.tipStatus || I18N.getUI("en").tipStatus;
             break;
@@ -1331,6 +1354,7 @@
         wordSolved = false;
         pendingMilestone = null;
         hiccupSteps = 0;
+        resetRoundStats();
         currentGrid = buildGridForRound(roundIndex, list[roundIndex].word);
         saveProgress();
         updateLayersUI();
@@ -1344,7 +1368,7 @@
         if (!userPickedBridge) {
           bridgeLang = I18N.getUI(currentLang).bridgeDefault || "off";
         }
-        guessedLetters.clear();
+        guessedLetters.clear(); resetRoundStats();
         wordSolved = false;
         currentGrid = buildGridForRound(roundIndex, getWordsList()[roundIndex].word);
         syncStaticUI();
