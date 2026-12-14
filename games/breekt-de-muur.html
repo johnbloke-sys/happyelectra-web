@@ -444,6 +444,35 @@
       if (!root || root.dataset.bdmMounted === '1') return;
       root.dataset.bdmMounted = '1';
 
+      const UI_LANG = (function(){
+        const q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+        return ['nl','en','fr','es','sw','tw','su'].includes(q) ? q : 'nl';
+      })();
+      const BDM_UI = {
+        nl: { title:'Breek de muur', offline:'Offline klaar', online:'Online', row1:'Rij 1:', row2:'Rij 2:', start:'▶ Start', pause:'II Pauze', again:'↻ Opnieuw', fix:'Fix woord', modalTitle:'Corrigeer woord', concept:'Begrip', lang:'Taal', word:'Jouw verbetering', ph:'Typ het juiste woord...', save:'Opslaan', close:'Sluit', noFixes:'Nog geen correcties opgeslagen.', ready:'klaar! Tik op START.', win:'✓ Muur open! Bonus +', pt:' pt', rain:'Regenweek! Tik op OPNIEUW.', miss:'Bal gemist — focus!', langLbl:'Taal: ', saved:'Bedankt! "{w}" opgeslagen.', unlock:{water:'Water in Giro',soap:'Zeep & sop',sun:'Zonnestroom',wash:'Trommel draait',team:'Groeipot!'} },
+        en: { title:'Break the Wall', offline:'Offline ready', online:'Online', row1:'Row 1:', row2:'Row 2:', start:'▶ Start', pause:'II Pause', again:'↻ Again', fix:'Fix word', modalTitle:'Correct word', concept:'Concept', lang:'Language', word:'Your improvement', ph:'Type the right word...', save:'Save', close:'Close', noFixes:'No corrections saved yet.', ready:'ready! Tap START.', win:'✓ Wall broken! Bonus +', pt:' pt', rain:'Rainy week! Tap AGAIN.', miss:'Ball missed — focus!', langLbl:'Language: ', saved:'Thank you! "{w}" saved.', unlock:{water:'Water in Giro',soap:'Soap & suds',sun:'Solar power',wash:'Drum spinning',team:'Growth pot!'} },
+        fr: { title:'Brise le mur', offline:'Prêt hors ligne', online:'En ligne', row1:'Ligne 1 :', row2:'Ligne 2 :', start:'▶ Démarrer', pause:'II Pause', again:'↻ Rejouer', fix:'Corriger mot', modalTitle:'Corriger le mot', concept:'Mot', lang:'Langue', word:'Ta correction', ph:'Écris le bon mot...', save:'Enregistrer', close:'Fermer', noFixes:'Aucune correction enregistrée.', ready:'prêt ! Touche DÉMARRER.', win:'✓ Mur ouvert ! Bonus +', pt:' pt', rain:'Semaine de pluie ! Touche REJOUER.', miss:'Balle ratée — concentre-toi !', langLbl:'Langue : ', saved:'Merci ! "{w}" enregistré.', unlock:{water:'Eau dans Giro',soap:'Savon & mousse',sun:'Énergie solaire',wash:'Tambour tourne',team:'Cagnotte !'} },
+        es: { title:'Rompe el muro', offline:'Listo sin conexión', online:'En línea', row1:'Fila 1:', row2:'Fila 2:', start:'▶ Empezar', pause:'II Pausa', again:'↻ Otra vez', fix:'Corregir palabra', modalTitle:'Corregir palabra', concept:'Concepto', lang:'Idioma', word:'Tu mejora', ph:'Escribe la palabra correcta...', save:'Guardar', close:'Cerrar', noFixes:'Aún no hay correcciones.', ready:'¡listo! Toca EMPEZAR.', win:'✓ ¡Muro abierto! Bono +', pt:' pt', rain:'¡Semana de lluvia! Toca OTRA VEZ.', miss:'¡Pelota perdida — concéntrate!', langLbl:'Idioma: ', saved:'¡Gracias! "{w}" guardado.', unlock:{water:'Agua en Giro',soap:'Jabón y espuma',sun:'Energía solar',wash:'Tambor girando',team:'¡Fondo común!'} },
+        sw: { title:'Vunja Ukuta', offline:'Tayari bila intaneti', online:'Mtandaoni', row1:'Mstari 1:', row2:'Mstari 2:', start:'▶ Anza', pause:'II Simama', again:'↻ Tena', fix:'Rekebisha neno', modalTitle:'Rekebisha neno', concept:'Neno', lang:'Lugha', word:'Marekebisho yako', ph:'Andika neno sahihi...', save:'Hifadhi', close:'Funga', noFixes:'Hakuna marekebisho bado.', ready:'tayari! Gusa ANZA.', win:'✓ Ukuta umefunguka! Bonasi +', pt:' pt', rain:'Wiki ya mvua! Gusa TENA.', miss:'Mpira umepita — makini!', langLbl:'Lugha: ', saved:'Asante! "{w}" imehifadhiwa.', unlock:{water:'Maji katika Giro',soap:'Sabuni na povu',sun:'Umeme wa jua',wash:'Pipa linazunguka',team:'Mfuko wa pamoja!'} },
+        tw: { title:'Bubu Ɔfasuo no', offline:'Intanɛt nni hɔ a ɛyɛ adwuma', online:'Intanɛt so', row1:'Santen 1:', row2:'Santen 2:', start:'▶ Fi ase', pause:'II Gyina', again:'↻ San bɔ', fix:'Siesie asɛmfua', modalTitle:'Siesie asɛmfua', concept:'Asɛmfua', lang:'Kasa', word:'Wo nsiesie', ph:'Twerɛ asɛmfua pa no...', save:'Kora', close:'To mu', noFixes:'Wɔnkoraa nsiesie biara ɛ.', ready:'ayɛ krado! Mia FI ASE.', win:'✓ Ɔfasuo no abue! Akyɛdeɛ +', pt:' pt', rain:'Osuo nawɔtwe! Mia SAN BƆ.', miss:'Bɔɔl no afiri — hwɛ yie!', langLbl:'Kasa: ', saved:'Meda wo ase! "{w}" akora.', unlock:{water:'Nsuo wɔ Giro mu',soap:'Samina ne ahuro',sun:'Owia ahoɔden',wash:'Tɔn no retwa',team:'Nkɔsoɔ sikakorabea!'} },
+        su: { title:'Tɛɛta kana', offline:'A walima internɛti mu na', online:'Internɛti ma', row1:'Safa 1:', row2:'Safa 2:', start:'▶ Fɔlɔ', pause:'II Dɔxɔ', again:'↻ Gbilen', fix:'Wɔyɛnyi masara', modalTitle:'Wɔyɛnyi masara', concept:'Wɔyɛnyi', lang:'Xui', word:'I xa masarafe', ph:'Wɔyɛnyi fanyi sɛbɛ...', save:'A maraba', close:'A balan', noFixes:'Masarafe yo mu marabaxi.', ready:'a bara laban! FƆLƆ matɔ.', win:'✓ Tɛɛta bara rabi! Sɛɛwa +', pt:' pt', rain:'Tule lɔxɔ! GBILEN matɔ.', miss:'Bɔli bara dɛngɛ — i xa xaxili sa!', langLbl:'Xui: ', saved:'Inuwali! "{w}" bara maraba.', unlock:{water:'Ye Giro kui',soap:'Safuna nun yɛxɛ',sun:'Soge kuran',wash:'Tɔn na gbilende',team:'Kɛrɛn kɔbiri!'} }
+      };
+      const U = BDM_UI[UI_LANG] || BDM_UI.en;
+      document.documentElement.lang = UI_LANG;
+      const _t = root.querySelector('.bdm-title'); if (_t) _t.textContent = U.title;
+      const _l1 = root.querySelectorAll('.bdm-legend-item');
+      if (_l1[0] && _l1[0].children[0]) _l1[0].children[0].textContent = U.row1;
+      if (_l1[1] && _l1[1].children[1]) _l1[1].children[1].textContent = U.row2;
+      const _fb = root.querySelector('#bdm-fix-btn'); if (_fb) _fb.innerHTML = '<span class="he-ico he-ico-edit" aria-hidden="true"></span>' + U.fix;
+      const _mt = root.querySelector('#bdm-modal-title'); if (_mt) _mt.innerHTML = '<span class="he-ico he-ico-edit" aria-hidden="true"></span>' + U.modalTitle;
+      const _lc = root.querySelector('label[for="bdm-select-concept"]'); if (_lc) _lc.textContent = U.concept;
+      const _ll = root.querySelector('label[for="bdm-select-lang"]'); if (_ll) _ll.textContent = U.lang;
+      const _lw = root.querySelector('label[for="bdm-input-word"]'); if (_lw) _lw.textContent = U.word;
+      const _iw = root.querySelector('#bdm-input-word'); if (_iw) _iw.placeholder = U.ph;
+      const _sb = root.querySelector('#bdm-save-fix'); if (_sb) _sb.textContent = U.save;
+      const _cb = root.querySelector('#bdm-close-fix'); if (_cb) _cb.textContent = U.close;
+      const _pb0 = root.querySelector('#bdm-play-btn'); if (_pb0) _pb0.textContent = U.start;
+
       // Koppel deze sleutels op happyelectra.africa aan de bestaande localStorage-sleutels
       const STORAGE_VISITOR = 'he_visitor_id';
       const STORAGE_FIXES   = 'he_bdm_word_corrections';
@@ -523,7 +552,7 @@
       }));
       const offlineBadge = root.querySelector('#bdm-offline-badge');
       if (offlineBadge) {
-        offlineBadge.textContent = cachedOk ? 'Offline klaar' : 'Online';
+        offlineBadge.textContent = cachedOk ? U.offline : U.online;
       }
 
       // Gekozen taalcombinatie laden (of kiezen op basis van ?lang=)
@@ -635,7 +664,7 @@
         paddle.x = (W - paddle.w) / 2;
         resetBall();
         const pair = LANG_PAIRS[activePairId];
-        updateHud(pair.baseName + ' – ' + pair.localName + ' klaar! Tik op START.');
+        updateHud(pair.baseName + ' – ' + pair.localName + ' ' + U.ready);
         draw();
       }
 
@@ -793,7 +822,7 @@
             const baseWord = c[pair.baseKey];
             const localWord = c[pair.localKey];
             beep(460 + (9 - b.r) * 35, 0.08, 'triangle');
-            updateHud(baseWord + ' = ' + localWord + ' → ' + c.unlock + (chain > 1 ? '  ×' + chain : ''));
+            updateHud(baseWord + ' = ' + localWord + ' → ' + ((U.unlock && U.unlock[c.id]) || c.unlock) + (chain > 1 ? '  ×' + chain : ''));
             break;
           }
         }
@@ -801,13 +830,13 @@
         // Gewonnen?
         if (bricks.every(b => !b.alive)) {
           running = false;
-          playBtn.textContent = '↻ Opnieuw';
+          playBtn.textContent = U.again;
           beep(660, 0.15);
           setTimeout(() => beep(880, 0.25), 140);
           const secs = Math.round(playMs / 1000);
           const bonus = lives * 100 + Math.max(0, 240 - secs) * 2;
           score += bonus;
-          updateHud('✓ Muur open! Bonus +' + bonus + ' pt');
+          updateHud(U.win + bonus + U.pt);
           draw();
           return;
         }
@@ -819,13 +848,13 @@
           beep(150, 0.2, 'sawtooth');
           if (lives <= 0) {
             running = false;
-            playBtn.textContent = '↻ Opnieuw';
-            updateHud('Regenweek! Tik op OPNIEUW.');
+            playBtn.textContent = U.again;
+            updateHud(U.rain);
             draw();
             return;
           } else {
             resetBall();
-            updateHud('Bal gemist — focus!');
+            updateHud(U.miss);
           }
         }
 
@@ -865,7 +894,7 @@
         syncLanguageUI();
         populateModalOptions();
         const pair = LANG_PAIRS[activePairId];
-        updateHud('Taal: ' + pair.baseName + ' – ' + pair.localName);
+        updateHud(U.langLbl + pair.baseName + ' – ' + pair.localName);
         beep(580, 0.06, 'sine');
         draw();
       });
@@ -876,7 +905,7 @@
           resetGame();
         }
         running = !running;
-        playBtn.textContent = running ? 'II Pauze' : '▶ Start';
+        playBtn.textContent = running ? U.pause : U.start;
         if (running) {
           beep(500, 0.06);
           rafId = requestAnimationFrame(step);
@@ -931,7 +960,7 @@
       function renderFixesList() {
         const fixes = loadFixes();
         if (!fixes.length) {
-          savedList.textContent = 'Nog geen correcties opgeslagen.';
+          savedList.textContent = U.noFixes;
           return;
         }
         savedList.textContent = '';
@@ -956,7 +985,7 @@
         if (running) {
           running = false;
           cancelAnimationFrame(rafId);
-          playBtn.textContent = '▶ Start';
+          playBtn.textContent = U.start;
         }
         populateModalOptions();
         renderFixesList();
@@ -1003,7 +1032,7 @@
         populateModalOptions();
         renderFixesList();
         draw();
-        updateHud('Bedankt! "' + newWord + '" opgeslagen.');
+        updateHud(U.saved.replace('{w}', newWord));
         closeModal();
       });
 

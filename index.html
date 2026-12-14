@@ -239,8 +239,8 @@ details summary{min-height:44px;display:list-item;padding-top:10px;padding-botto
 .s7star.on{color:#f2a900;background:#fff3cc}
 .s7ok{margin:12px 0 0;font-weight:600}
 </style>
-<script src="rekenhart.js?v=0.231"></script>
-<script src="wassom.js?v=0.231"></script><script src="veranderd.js?v=0.231"></script><script src="mijlpalen.js?v=0.231"></script>
+<script src="rekenhart.js?v=0.232"></script>
+<script src="wassom.js?v=0.232"></script><script src="veranderd.js?v=0.232"></script><script src="mijlpalen.js?v=0.232"></script>
 <script>/* 0.176 (besluit John 12-12): één bron. RKB(blok, sleutel, reserve) = basis uit het Rekenhart; RKnl/RKen = getal met komma of punt */
 window.RKB=function(b,k,d){ try{ var x=window.HE_REKENHART[b][k]; return (x&&typeof x.basis==="number"&&isFinite(x.basis))?x.basis:d; }catch(e){ return d; } };
 window.RKK=function(){ try{ var k=window.HE_REKENHART.algemeen.koers.basis; if(k>0) return k; }catch(e){} try{ var k2=window.HE_REKENHART.koers; if(k2>0) return k2; }catch(e){} return 13; };
@@ -809,7 +809,7 @@ body.washon.washadv #meanswrap{display:block!important}body.washon.washstory #st
 #earncity .ecbox{margin:10px auto 14px;padding:14px 16px;border:3px solid var(--indigo,#2a3a8f);border-radius:12px;background:var(--indigo-soft,#eef0fb);max-width:520px}#earncity .ecbox h3{margin:2px 0 6px}#earncity .ecbox p{margin:4px 0 10px;font-size:16px;font-weight:700}#earncity .ecopts{display:flex;flex-direction:column;align-items:flex-start;gap:10px}#earncity .ecopts .btn{min-height:48px;min-width:230px;max-width:100%;font-size:16px;text-align:left}
 #washwrap .focusbar,#roledia .focusbar{position:sticky!important;top:0;z-index:5}
 #panelfocus{position:fixed;inset:0;z-index:1500;overflow-y:auto;background:var(--bg,#fbf8f1);padding:10px 12px 48px}#panelfocus .focusbar{position:sticky;top:0;z-index:2;max-width:760px;margin:0 auto 10px}#panelfocus .bpanel{max-width:760px;margin:0 auto}body.pfon{overflow:hidden}
-#bbar{display:flex;flex-direction:column;gap:12px;max-width:760px;margin:28px auto 8px}
+#bbar{display:flex;flex-direction:column;gap:12px;max-width:760px;margin:24px auto 8px}
 #bbar .bitem{display:flex;flex-direction:column;gap:10px}
 #bbar .bbtn,#bbar #johnslot,#bbar #johnslot .btn,#bbar #reset{width:100%!important;box-sizing:border-box!important}
 #bbar .bbtn,#bbar #johnslot .btn,#bbar #reset{min-height:56px!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center;font:700 clamp(15px,4.3vw,18px) var(--f-display,inherit)!important;padding:12px 16px!important;border:2px solid var(--ink)!important;border-radius:14px!important;background:var(--panel)!important;color:var(--ink)!important;box-shadow:none!important;opacity:1!important;margin:0!important;gap:8px}
@@ -1038,7 +1038,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
     <div id="contacttxt"></div>
   </div>
   <div class="draft" id="draft">
-    <div class="dh"><b id="dto"></b>happy.electra.africa@gmail.com</div>
+    <div class="dh"><b id="dto"></b>happyelectra.africa@gmail.com</div>
     <div class="dh"><b id="dfrom"></b><input type="email" id="myemail" autocomplete="email" inputmode="email"></div>
     <div class="dh"><b id="dsub"></b><span id="subjv"></span></div>
     <textarea id="copytxt" readonly aria-label="Bericht"></textarea>
@@ -1052,7 +1052,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
   </div>
   <p class="lead" data-t="shareLead"></p>
   <h3 data-t="veiligH"></h3><p class="lead" data-t="veiligTxt"></p>
-  <div style="margin:6px 0 10px;font-size:17px"><b>Contact:</b> <a href="https://wa.me/31623164839" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/JohnLokeHiHappyElectraAfrica" target="_blank" rel="noopener">Telegram</a> · <a href="mailto:happy.electra.africa@gmail.com">E-mail</a></div>
+  <div style="margin:6px 0 10px;font-size:17px"><b>Contact:</b> <a href="https://wa.me/31623164839" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/JohnLokeHiHappyElectraAfrica" target="_blank" rel="noopener">Telegram</a> · <a href="mailto:happyelectra.africa@gmail.com">E-mail</a></div>
   <div id="savedwrap" hidden><h3 data-t="savedH"></h3><div class="saved" id="saved"></div></div>
 </section>
 </div>
@@ -1079,16 +1079,19 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
 <script>
 /* 0.226 (verzoek John 13-12): contactgegevens makkelijk vindbaar: knop 'Contact' bovenaan + blok onder 'Begin opnieuw' */
 (function(){
-  var MAIL='happy.electra.africa@gmail.com', WA='https://wa.me/31623164839';
+  var MAIL='happyelectra.africa@gmail.com', WA='https://wa.me/31623164839';
   /* 0.229 (John 13-12): tekst van John; bellen elke dinsdag 18.00-21.00 uur Amsterdamse tijd via WhatsApp, met of zonder beeld.
      Heeft de bezoeker een stad gekozen, dan rekent de site de tijden om naar de tijd in die stad (ook zomer-/wintertijd). Geen telefoonnummer in beeld. */
   var L={nl:['Contact','Vragen? Neem contact op met','Elke dinsdag tussen {a} en {b} uur ({z}) kun je hem via WhatsApp bellen, met of zonder beeld. Bellen op een ander moment kan op afspraak. Een WhatsApp-bericht of e-mail sturen kan elke dag.','tijdzone Amsterdam','tijd in {c}'],
          en:['Contact','Questions? Contact','Every Tuesday between {a} and {b} ({z}) you can call him on WhatsApp, with or without video. Calling at another time is possible by appointment. You can send a WhatsApp message or an email any day.','Amsterdam time zone','time in {c}'],
-         fr:['Contact','Des questions ? Contactez','Chaque mardi entre {a} et {b} ({z}), vous pouvez l’appeler sur WhatsApp, avec ou sans vidéo. Appeler à un autre moment est possible sur rendez-vous. Vous pouvez envoyer un message WhatsApp ou un e-mail tous les jours.','fuseau horaire d’Amsterdam','heure de {c}'],
-         es:['Contacto','¿Preguntas? Contacta con','Cada martes entre las {a} y las {b} ({z}) puedes llamarle por WhatsApp, con o sin vídeo. Llamar en otro momento es posible con cita previa. Puedes enviar un mensaje de WhatsApp o un correo cualquier día.','zona horaria de Ámsterdam','hora de {c}']};
+         fr:['Contact','Des questions ? Contactez','Chaque mardi entre {a} et {b} ({z}), tu peux l’appeler sur WhatsApp, avec ou sans vidéo. Appeler à un autre moment est possible sur rendez-vous. Tu peux envoyer un message WhatsApp ou un e-mail tous les jours.','fuseau horaire d’Amsterdam','heure de {c}'],
+         es:['Contacto','¿Preguntas? Contacta con','Cada martes entre las {a} y las {b} ({z}) puedes llamarle por WhatsApp, con o sin vídeo. Llamar en otro momento es posible con cita previa. Puedes enviar un mensaje de WhatsApp o un correo cualquier día.','zona horaria de Ámsterdam','hora de {c}'],
+         sw:['Mawasiliano','Maswali? Wasiliana na','Kila Jumanne kati ya {a} na {b} ({z}) unaweza kumpigia kupitia WhatsApp, kwa video au bila video. Kupiga wakati mwingine kunawezekana kwa miadi. Unaweza kutuma ujumbe wa WhatsApp au barua pepe siku yoyote.','saa za Amsterdam','saa za {c}'],
+         tw:['Nkitahodie','Nsɛmmisa? Frɛ','Benada biara firi {a} kɔsi {b} ({z}) wobɛtumi afrɛ no wɔ WhatsApp so, sɛ video ka ho anaa ɛnka ho. Sɛ wopɛ sɛ wofrɛ bere foforɔ a, yɛnhyɛ bere. Wobɛtumi de WhatsApp nkrataa anaa e-mail amena da biara.','Amsterdam bere','{c} bere'],
+         su:['Xui masen','Maxɔrinye na? Xui masen','Talaata o talaata {a} nun {b} tagi ({z}) i nɔma a xilide WhatsApp ma, wideo ra xa na mu wideo mu na. Waxati gbɛtɛ xilide nɔma fɔ xa i laayidi tɔngɔ. I nɔma WhatsApp xui xa na mu e-mail xɛɛde lɔxɔ o lɔxɔ.','Amsterdam waxati','{c} waxati']};
   function lg(){ return (window.curUILang&&window.curUILang())||'en'; }
   function t(i){ var l=lg(); if(L[l]) return L[l][i]; var en=L.en[i]; return (window.TRX&&window.TRX(en,l))||en; }
-  var BS='min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;width:auto!important';
+  var BS='min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;width:auto!important';
   var CTZ={kumasi:['Africa/Accra','Kumasi'],conakry:['Africa/Conakry','Conakry'],kitale:['Africa/Nairobi','Kitale'],dakar:['Africa/Dakar','Dakar']};
   function stad(){ try{ if(!document.body.classList.contains('r2af')) return ''; var b=document.querySelector('#cityseg button[aria-pressed="true"]'); var c=b&&b.dataset.c; if(c&&CTZ[c]) return c; }catch(e){} return ''; }
   function off(tz){ try{ var d=new Date(), o={}; new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(d).forEach(function(x){ o[x.type]=+x.value; });
@@ -1103,13 +1106,13 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
     var c=document.getElementById('hecontact');
     if(c){
       var key=lg()+'|'+stad(); if(c.dataset.l===key) return; c.dataset.l=key;
-      c.innerHTML='<div class="rbox" style="max-width:720px;margin:0 auto 14px;text-align:center">'
-        +'<h3 style="margin:0 0 4px"><span class="hico hico-ballon" aria-hidden="true"></span> '+t(0)+'</h3>'
+      c.innerHTML='<div class="he-contact-card" style="max-width:760px;margin:26px auto 14px;padding:16px 18px;border-radius:14px;border:2px solid var(--line,#CBD5E1);border-bottom:4px solid var(--muted,#5d6278);background:var(--panel,#fff);color:var(--ink,#1d2433);box-shadow:none;text-align:center">'
+        +'<h3 style="margin:0 0 6px;display:flex;align-items:center;justify-content:center;gap:10px"><span class="hico hico-ballon" aria-hidden="true" style="width:24px;height:24px;margin:0;flex:none;background:var(--sun)"></span><span>'+t(0)+'</span></h3>'
         +'<p style="margin:0 0 6px">'+t(1)+' <b>John Loke</b>.</p>'
-        +'<p style="margin:0 0 12px">'+belzin().replace(/^(Elke dinsdag|Every Tuesday|Chaque mardi|Cada martes)/,'<b>$1</b>')+'</p>'
-        +'<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">'
-        +'<a class="btn primary" href="'+WA+'" target="_blank" rel="noopener" style="'+BS+'"><span class="hico hico-ballon" aria-hidden="true"></span>WhatsApp</a>'
-        +'<a class="btn" href="mailto:'+MAIL+'" style="'+BS+'"><span class="hico hico-envelop" aria-hidden="true"></span>'+MAIL+'</a>'
+        +'<p style="margin:0 0 14px">'+belzin().replace(/^(Elke dinsdag|Every Tuesday|Chaque mardi|Cada martes|Kila Jumanne|Benada biara|Talaata o talaata)/,'<b>$1</b>')+'</p>'
+        +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">'
+        +'<a class="btn primary" href="'+WA+'" target="_blank" rel="noopener" style="'+BS+'"><span class="hico hico-ballon" aria-hidden="true" style="width:18px;height:18px;margin:0;flex:none;background:currentColor"></span>WhatsApp</a>'
+        +'<a class="btn" href="mailto:'+MAIL+'" style="'+BS+'"><span class="hico hico-envelop" aria-hidden="true" style="width:18px;height:18px;margin:0;flex:none;background:currentColor"></span>'+MAIL+'</a>'
         +'</div></div>';
     }
     var j=document.getElementById('contactjump'); if(j&&j.dataset.l!==lg()){ j.dataset.l=lg(); j.innerHTML='<span class="hico hico-envelop" aria-hidden="true" style="margin:0"></span>'+t(0); }
@@ -1133,8 +1136,8 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
  function datum(d,l){ var p=d.split('-'), m=(MND[l]||MND.en)[(+p[1])-1]; var t=p[2]?((+p[2])+' '+m+' '+p[0]):(m+' '+p[0]); return t.charAt(0).toUpperCase()+t.slice(1); }
  var UPD={nl:'Bijgewerkt',en:'Updated',fr:'Mis à jour',es:'Actualizado',sw:'Imesasishwa',tw:'Wɔasiesie',su:'Masaraxi'};
  var VER={nl:'Versie',en:'Version',fr:'Version',es:'Versión',sw:'Toleo',tw:'Version',su:'Version'};
- var DT={nl:"06:34 14 dec. 2026",en:"06:34 14 Dec 2026",fr:"06:34 14 déc. 2026",es:"06:34 14 dic. 2026",sw:"06:34 14 Des 2026",tw:"06:34 14 Ɔpɛnimma 2026",su:"06:34 14 Des 2026"};
- var VNUM='0.231';
+ var DT={nl:"07:17 14 dec. 2026",en:"07:17 14 Dec 2026",fr:"07:17 14 déc. 2026",es:"07:17 14 dic. 2026",sw:"07:17 14 Des 2026",tw:"07:17 14 Ɔpɛnimma 2026",su:"07:17 14 Des 2026"};
+ var VNUM='0.232';
  /* 0.189 (besluit John 12-12): alleen mijlpalen die bezoekers merken; bron tabblad '04.19 Mijlpalen site (bezoekers)', bestand mijlpalen.js */
  var LOG=window.HE_MIJLPALEN||[];
  function lg(){ return (window.curUILang&&window.curUILang())||((document.querySelector('.seg.lang button[aria-pressed="true"]')||{}).id||'').replace('lang-','')||'en'; }
@@ -1235,7 +1238,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
    +'<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">'
    +'<a class="btn" href="https://t.me/JohnLokeHiHappyElectraAfrica" target="_blank" rel="noopener" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none"><span class="hico hico-ballon" aria-hidden="true"></span>Telegram</a>'
    +'<a class="btn primary" href="https://wa.me/31623164839?text='+encodeURIComponent(N?'Hoi John, ik wil graag kennismaken over een mogelijke samenwerking (gemeente, school, organisatie of fonds) met Hi Happy Electra.':'Hi John, I would like to connect about a possible partnership (municipality, school, organisation or fund) with Hi Happy Electra.')+'" target="_blank" rel="noopener" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none"><span class="hico hico-ballon" aria-hidden="true"></span>WhatsApp</a>'
-   +'<a class="btn" href="mailto:happy.electra.africa@gmail.com?subject='+encodeURIComponent(N?'Samenwerking Hi Happy Electra (organisatie / fonds)':'Partnership Hi Happy Electra (organisation / fund)')+'" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none">'+'<span class="hico hico-envelop" aria-hidden="true"></span>'+(N?'E-mail':'Email')+'</a>'
+   +'<a class="btn" href="mailto:happyelectra.africa@gmail.com?subject='+encodeURIComponent(N?'Samenwerking Hi Happy Electra (organisatie / fonds)':'Partnership Hi Happy Electra (organisation / fund)')+'" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none">'+'<span class="hico hico-envelop" aria-hidden="true"></span>'+(N?'E-mail':'Email')+'</a>'
    +'</div></section>';
   return h;
  }
@@ -1355,7 +1358,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
     'You can simply use <b>WhatsApp</b>: it costs you the least data. Already have Telegram? That works too; there our AI chatbots help you right away with questions and photos. Email works as well.',
     'Vous pouvez simplement utiliser <b>WhatsApp</b> : cela vous coûte le moins de données. Vous avez déjà Telegram ? Cela marche aussi ; nos chatbots IA vous y aident tout de suite pour vos questions et vos photos. L’e-mail fonctionne aussi.',
     'Puedes usar simplemente <b>WhatsApp</b>: es lo que menos datos te cuesta. ¿Ya tienes Telegram? También vale; allí nuestros chatbots de IA te ayudan al instante con dudas y fotos. El correo también sirve.'
-  )+'</p><div class="eindact"><a class="btn primary" href="https://wa.me/31623164839" target="_blank" rel="noopener" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none"><span class="hico hico-ballon" aria-hidden="true"></span>WhatsApp</a><a class="btn" href="https://t.me/JohnLokeHiHappyElectraAfrica" target="_blank" rel="noopener" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none"><span class="hico hico-ballon" aria-hidden="true"></span>Telegram</a><a class="btn" href="mailto:happy.electra.africa@gmail.com" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none"><span class="hico hico-envelop" aria-hidden="true"></span>'+T4('E-mail','Email','E-mail','Correo')+'</a></div></div></section>';
+  )+'</p><div class="eindact"><a class="btn primary" href="https://wa.me/31623164839" target="_blank" rel="noopener" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none"><span class="hico hico-ballon" aria-hidden="true"></span>WhatsApp</a><a class="btn" href="https://t.me/JohnLokeHiHappyElectraAfrica" target="_blank" rel="noopener" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none"><span class="hico hico-ballon" aria-hidden="true"></span>Telegram</a><a class="btn" href="mailto:happyelectra.africa@gmail.com" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none"><span class="hico hico-envelop" aria-hidden="true"></span>'+T4('E-mail','Email','E-mail','Correo')+'</a></div></div></section>';
   w.innerHTML=html;
   w.querySelectorAll('[data-wcity]').forEach(function(b){ b.onclick=function(){ window.__workCity=b.dataset.wcity; shortcuts(); }; });
 
@@ -1557,7 +1560,7 @@ const PRESET = {
   hh_mix:{hkGroot:0,hkKlein:4,hkZakje:0,gasMaat:3,gasKeer:1,gasBedrag:62,hkRest:20,gasRest:50}};
 const seenN=new Set(); const BASE0 = Object.assign({}, BASE); /* vaste testwaarden voor de Rekencontrole: gedeelde instellingen uit de database mogen die niet veranderen */
 let S = Object.assign({}, BASE);
-let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ /* 0.95 */ /* 0.96 */ /* 0.97 */ /* 0.134 */ /* 0.135 */ modelStamp="14-12-2026 06:34 (version 0.231)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
+let useSel={}, curPref="local", resOn=false, jdev="", onBehalf=false, ghTip={kind:"",txt:""}, ENT={a:{},dev:""}, storyOpen=false, PKR=null, touched={}, interest=[], lang="en", city="kumasi", cityPicked=false, uiLang="en", roles=[], page=0, /* PAUZE 06-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE 17-11-2026: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE: modelStamp="26-11-2026 23:12" */ /* PAUZE 30-11-2026: modelStamp="29-11-2026 09:05" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 07:50" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 11:20" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 16:30" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 17:45" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:15" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:35" */ /* PAUZE 30-11-2026: modelStamp="30-11-2026 18:55" */ /* 0.81: "01-12-2026 10:40" */ /* 0.82 */ /* 0.83 */ /* 0.84 */ /* 0.85 */ /* 0.86 */ /* 0.87 */ /* 0.88 */ /* 0.91 */ /* 0.92 */ /* 0.93 */ /* 0.95 */ /* 0.96 */ /* 0.97 */ /* 0.134 */ /* 0.135 */ modelStamp="14-12-2026 07:17 (version 0.232)", tijd=[], ws=[], wsDoen=[], iv={}, tijdDag=0, pledged=0, wins={};
 window.__cur=function(){return curPref};
 
 /* ---------- Rollen ---------- */
@@ -1706,7 +1709,7 @@ const TRL={}, TRLOAD={}, TRDONE=new Set();
 const trKey=s=>String(s).replace(/<[^>]*>/g,"").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim().replace(/(GH₵|GNF|KSh|€)/g,"¤").replace(/\d{1,3}(?:[   ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)*/g,"#"); /* 0.178: ook bedragen met een spatie als duizendteken (Frans: 1 142) zijn één getal */
 const trFill=(tpl,src)=>{ const s=String(src).replace(/<[^>]*>/g,""), cur=s.match(/GH₵|GNF|KSh|€/g)||[], nums=s.match(/\d{1,3}(?:[   ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)*/g)||[]; let ci=0,ni=0; return tpl.replace(/¤|#/g,m=>m==="¤"?(cur[ci++]||""):(nums[ni++]||"")); };
 const TRX=(src,l)=>{ if(!l||!TRL[l]||typeof src!=="string"||!src) return null; if(/<(li|ul|ol|table|tr|td|div|h3)\b/i.test(src)) return null; const e=TRL[l][trKey(src)]; return e?trFill(e,src):null; };
-function ensureTR(){ ["tw","sw","su","es","fr"].forEach(l=>{ if((uiLang===l||lang===l)&&!TRL[l]&&!TRLOAD[l]){ TRLOAD[l]=1; const s=document.createElement("script"); s.src="tr_"+l+".js?v=0.231"; s.onload=()=>{ try{ TRL[l]=(window.__TRL||{})[l]||{}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=true; ln.textContent=""; } applyAll(); if(window.__draw7) window.__draw7(); if(window.__heRouter) setTimeout(window.__heRouter.refreshTitle,60); }catch(e){} }; s.onerror=()=>{ TRL[l]={}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=false; ln.textContent=({fr:"La traduction n’a pas pu se charger sans internet. Connectez-vous une fois pour la garder sur votre téléphone.",es:"La traducción no se pudo cargar sin internet. Conéctate una vez para guardarla en tu teléfono.",sw:"Tafsiri haikuweza kupakia bila intaneti. Unganisha mara moja ili ihifadhiwe kwenye simu yako.",tw:"Nkyerɛaseɛ no antumi amma a intanɛt nni hɔ. Fa wo ho bɔ intanɛt mpɛn baako na ɛbɛtena wo telefon so.",su:"Xui maliga mu nɔxi faade internɛti mu na. Internɛti sɔtɔ sanya keren alako a xa lu i xa telefɔni ma."})[l]||"Translation file could not load offline. Reconnect once to keep it on your phone."; } }; document.head.appendChild(s); } }); }
+function ensureTR(){ ["tw","sw","su","es","fr"].forEach(l=>{ if((uiLang===l||lang===l)&&!TRL[l]&&!TRLOAD[l]){ TRLOAD[l]=1; const s=document.createElement("script"); s.src="tr_"+l+".js?v=0.232"; s.onload=()=>{ try{ TRL[l]=(window.__TRL||{})[l]||{}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=true; ln.textContent=""; } applyAll(); if(window.__draw7) window.__draw7(); if(window.__heRouter) setTimeout(window.__heRouter.refreshTitle,60); }catch(e){} }; s.onerror=()=>{ TRL[l]={}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=false; ln.textContent=({fr:"La traduction n’a pas pu se charger sans internet. Connectez-vous une fois pour la garder sur votre téléphone.",es:"La traducción no se pudo cargar sin internet. Conéctate una vez para guardarla en tu teléfono.",sw:"Tafsiri haikuweza kupakia bila intaneti. Unganisha mara moja ili ihifadhiwe kwenye simu yako.",tw:"Nkyerɛaseɛ no antumi amma a intanɛt nni hɔ. Fa wo ho bɔ intanɛt mpɛn baako na ɛbɛtena wo telefon so.",su:"Xui maliga mu nɔxi faade internɛti mu na. Internɛti sɔtɔ sanya keren alako a xa lu i xa telefɔni ma."})[l]||"Translation file could not load offline. Reconnect once to keep it on your phone."; } }; document.head.appendChild(s); } }); }
 function trDOM(){ TRDONE.forEach(n=>{ if(n.__o!==undefined&&n.isConnected&&n.nodeValue===n.__t) n.nodeValue=n.__o; }); TRDONE.clear(); const l=uiLang; if(!TRL[l]||l==="en"||l==="nl") return; const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const v=n.nodeValue; if(!v||v.trim().length<3) return NodeFilter.FILTER_REJECT; const p=n.parentNode; if(!p||/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(p.tagName)) return NodeFilter.FILTER_REJECT; if(p.closest&&p.closest('.notr')) return NodeFilter.FILTER_REJECT; return NodeFilter.FILTER_ACCEPT; }}); const list=[]; let n; while((n=w.nextNode())) list.push(n); list.forEach(n=>{ const v=n.nodeValue, lead=v.match(/^\s*/)[0], trail=v.match(/\s*$/)[0], core=v.trim(); let r=TRX(core,l); /* 19-11-2026: was const: de zin-voor-zin vertaling gaf een fout en brak alle vertalingen af */ if(!r&&core.length>18){ /* 30-10-2026: gemengde tekstknoop (deels vertaald, deels Engels): per zin vertalen */ const ps=core.split(/(?<=[.!?])(?=[A-ZÁÉÍÓÚÑÀÂÊÔÇ¡¿])|(?<=[.!?])\s+/); if(ps.length>1){ let ch=false; const o=ps.map(p=>{ const q=TRX(p.trim(),l); if(q){ ch=true; return q; } return p; }); if(ch) r=o.join(" "); } } if(r&&r!==core){ n.__o=v; n.nodeValue=lead+r+trail; n.__t=n.nodeValue; TRDONE.add(n); } }); document.querySelectorAll("[aria-label],[title],[placeholder]").forEach(el=>{ ["aria-label","title","placeholder"].forEach(at=>{ const cur=el.getAttribute(at); if(!cur||cur.trim().length<3) return; const ok="__oa_"+at; if(el[ok]===undefined) el[ok]=cur; const r=TRX(el[ok].trim(),l); if(r&&r!==cur) el.setAttribute(at,r); }); }); }
 const t = k => { if(TX[uiLang]&&TX[uiLang][k]!==undefined) return TX[uiLang][k]; if(lang==="tw"){ const x=TRX(T.en[k],"tw"); if(x) return x; if(T.tw[k]!==undefined) return T.tw[k]; twMiss("t:"+k); return T.en[k]||k; } if(lang==='en'&&uiLang!=='en'){ const x=TRX(T.en[k],uiLang); if(x) return x; } return (T[lang] && T[lang][k]) || T.nl[k] || k; };
 const Xl=(a,b,c)=>lang==="nl"?a:(lang==="tw"?(TRX(b,"tw")||((c===undefined||c==="")?(twMiss(a),b):c)):(TRX(b,uiLang)||b)); /* 30-10-2026: vertaalbestanden eerst; lege Twi-tekst valt terug op Engels */
@@ -3466,7 +3469,7 @@ function buildEnt(){ const w=document.getElementById("entwrap"); if(!w) return; 
   entSync(); try{ ensureTR(); trDOM(); }catch(e){} window.scrollTo(0,y); }
 function renderEntOut(){ entSyncOut(); }
 
-function updateMsg(){ const sc=scenario(calc(S)); draftHead(); document.getElementById("copytxt").value=locS(sc.text+ghTipText()); { const ta=document.getElementById("copytxt"); ta.style.overflow="hidden"; ta.style.height="auto"; ta.rows=sc.text.split("\n").reduce((s,l)=>s+Math.max(1,Math.ceil(l.length/40)),1)+1; } document.getElementById("copytxt").placeholder=NL()?"Kies hierboven een of meer knoppen. Je bericht verschijnt dan hier.":"Choose one or more buttons above. Your message then appears here."; try{ document.getElementById("sendmail").href=sc.text?"mailto:happy.electra.africa@gmail.com?subject="+encodeURIComponent(draftHead())+"&body="+encodeURIComponent(sc.text):"#"; }catch(e){} try{ document.getElementById("contacttxt").innerHTML=roles.includes("john")?'<a href="mailto:happy.electra.africa@gmail.com">happy.electra.africa@gmail.com</a>':""; }catch(e){} try{ document.getElementById("comment").placeholder=(roles.some(r=>GH.has(r))?(lang==="en"?"E.g. \"I like Subscription 2, but I use more gas\" or a question for the organisation.":"Bijv. \"Ik heb interesse in abonnement 2, maar ik gebruik meer gas\" of een vraag voor de organisatie."):(lang==="en"?"E.g. \"I would like to contribute to a Sun-Cooker, how do I transfer?\"":"Bijv. \"Ik draag graag bij aan een ZonKist, hoe werkt het overmaken?\"")); }catch(e){} document.getElementById("wa").href="https://wa.me/31623164839?text="+encodeURIComponent(sc.text); }
+function updateMsg(){ const sc=scenario(calc(S)); draftHead(); document.getElementById("copytxt").value=locS(sc.text+ghTipText()); { const ta=document.getElementById("copytxt"); ta.style.overflow="hidden"; ta.style.height="auto"; ta.rows=sc.text.split("\n").reduce((s,l)=>s+Math.max(1,Math.ceil(l.length/40)),1)+1; } document.getElementById("copytxt").placeholder=NL()?"Kies hierboven een of meer knoppen. Je bericht verschijnt dan hier.":"Choose one or more buttons above. Your message then appears here."; try{ document.getElementById("sendmail").href=sc.text?"mailto:happyelectra.africa@gmail.com?subject="+encodeURIComponent(draftHead())+"&body="+encodeURIComponent(sc.text):"#"; }catch(e){} try{ document.getElementById("contacttxt").innerHTML=roles.includes("john")?'<a href="mailto:happyelectra.africa@gmail.com">happyelectra.africa@gmail.com</a>':""; }catch(e){} try{ document.getElementById("comment").placeholder=(roles.some(r=>GH.has(r))?(lang==="en"?"E.g. \"I like Subscription 2, but I use more gas\" or a question for the organisation.":"Bijv. \"Ik heb interesse in abonnement 2, maar ik gebruik meer gas\" of een vraag voor de organisatie."):(lang==="en"?"E.g. \"I would like to contribute to a Sun-Cooker, how do I transfer?\"":"Bijv. \"Ik draag graag bij aan een ZonKist, hoe werkt het overmaken?\"")); }catch(e){} document.getElementById("wa").href="https://wa.me/31623164839?text="+encodeURIComponent(sc.text); }
 /* ---------- Advies: beste abonnementen voor deze gebruiker ---------- */
 let adviceOn=false, warnOn=false;
 /* Eén rekenroute voor alle abonnementen: evalSet(R,H,Z,C) = heet water, ZonKist, rijstkoker (0 geen, 1 Alles-Koker, 2 Premium) */
@@ -3727,7 +3730,7 @@ document.getElementById("sendmail").addEventListener("click",ev=>{ const nl=lang
   updateMsg(); track("mail"); flushTrack(); try{ navigator.clipboard.writeText(document.getElementById("copytxt").value); }catch(e){}
   msg.textContent=nl?"Je e-mailapp opent. Druk daar op Verzenden. Opent hij niet? Plak de tekst (is gekopieerd) in WhatsApp of een e-mail.":"Your e-mail app opens. Press Send there. Does it not open? Paste the text (it has been copied) into WhatsApp or an e-mail."; });
 document.getElementById("copy").onclick=()=>{ const ta=document.getElementById("copytxt"), msg=document.getElementById("savemsg"); ta.hidden=false; const fb=()=>{ta.focus();ta.select();msg.textContent=t("copyFail");};
-  try{ navigator.clipboard.writeText("Aan/To: happy.electra.africa@gmail.com\n\n"+ta.value).then(()=>{msg.textContent=t("copied");},fb); }catch(e){ fb(); } };
+  try{ navigator.clipboard.writeText("Aan/To: happyelectra.africa@gmail.com\n\n"+ta.value).then(()=>{msg.textContent=t("copied");},fb); }catch(e){ fb(); } };
 try{ const _vlg=["en","es","fr","nl","su","sw","tw"]; const _sl=localStorage.getItem("he_lang"); const _sp=new URLSearchParams(location.search); const _ql=(_sp.get("lang")||"").toLowerCase(); if(_sl&&_vlg.includes(_sl)){ uiLang=_sl; lang=(_sl==="es"||_sl==="fr"||_sl==="su"||_sl==="sw")?"en":_sl; } else if(_ql&&_vlg.includes(_ql)){ uiLang=_ql; lang=(_ql==="es"||_ql==="fr"||_ql==="su"||_ql==="sw")?"en":_ql; try{ localStorage.setItem("he_lang",_ql); }catch(_){} } if(_sp.has("lang")){ _sp.delete("lang"); const _qs=_sp.toString(); try{ history.replaceState(history.state,"",location.pathname+(_qs?"?"+_qs:"")+location.hash); }catch(_){} } }catch(e){}
 applyAll();
 { const lc=document.getElementById("lang-cur"), lb=document.getElementById("lang-"+uiLang); if(lc&&lb) lc.textContent=lb.textContent; }
@@ -3861,7 +3864,7 @@ function renderFAQBox(target, force){
     +'<div class="eindact">'
     +'<a class="btn" href="https://t.me/JohnLokeHiHappyElectraAfrica" target="_blank" rel="noopener" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none"><span class="hico hico-ballon" aria-hidden="true"></span>Telegram</a>'
     +'<a class="btn primary" href="https://wa.me/31623164839?text='+encodeURIComponent(nl?'Hoi John, ik heb een vraag over Hi Happy Electra: ':'Hi John, I have a question about Hi Happy Electra: ')+'" target="_blank" rel="noopener" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none"><span class="hico hico-ballon" aria-hidden="true"></span>WhatsApp</a>'
-    +'<a class="btn" href="mailto:happy.electra.africa@gmail.com?subject='+encodeURIComponent(nl?'Vraag over Hi Happy Electra':'Question about Hi Happy Electra')+'" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none"><span class="hico hico-envelop" aria-hidden="true"></span>'+(nl?'E-mail':'Email')+'</a>'
+    +'<a class="btn" href="mailto:happyelectra.africa@gmail.com?subject='+encodeURIComponent(nl?'Vraag over Hi Happy Electra':'Question about Hi Happy Electra')+'" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none"><span class="hico hico-envelop" aria-hidden="true"></span>'+(nl?'E-mail':'Email')+'</a>'
     +'</div></section>';
   target.innerHTML=h;
   const tall=target.querySelector('.faq-toggle-all');
@@ -6568,7 +6571,7 @@ window.__johnJump=function(mode){
           cb.style.cssText="min-height:44px;padding:6px 14px;border:2px solid #2a78d6;border-radius:10px;background:#fff;color:#1d2433;font:700 14.5px system-ui,sans-serif;cursor:pointer;flex:none";
           cb.onclick=function(){ if(window.__heStopAllAudio) window.__heStopAllAudio(); ov.remove(); document.body.style.overflow=""; if(window.__kruimel) setTimeout(window.__kruimel,40); };
           topBar.appendChild(cb);
-          var fr=document.createElement("iframe"); fr.id="tryout-frame"; fr.src="wat-als/index.html?v=0.231&lang="+encodeURIComponent(lg);
+          var fr=document.createElement("iframe"); fr.id="tryout-frame"; fr.src="wat-als/index.html?v=0.232&lang="+encodeURIComponent(lg);
           fr.setAttribute("title",tryLbls[lg]||tryLbls.en);
           fr.setAttribute("allow","autoplay; fullscreen");
           fr.style.cssText="border:0;width:100%;height:100%;flex:1 1 auto";
@@ -6576,7 +6579,7 @@ window.__johnJump=function(mode){
         } else {
           var cb2=document.getElementById("tryout-close"); if(cb2) cb2.textContent=bh;
           var fr2=document.getElementById("tryout-frame");
-          if(fr2) fr2.src="wat-als/index.html?v=0.231&lang="+encodeURIComponent(lg);
+          if(fr2) fr2.src="wat-als/index.html?v=0.232&lang="+encodeURIComponent(lg);
           ov.hidden=false;
         }
         document.body.style.overflow="hidden";
@@ -6888,7 +6891,7 @@ window.__johnJump=function(mode){
         cb.onclick=function(){ if(window.__heStopAllAudio) window.__heStopAllAudio(); ov.remove(); renderEscBoard(); document.body.style.overflow=(escBox&&!escBox.hidden)?"hidden":""; if(window.__kruimel) setTimeout(window.__kruimel,40); };
         topBar.appendChild(cb);
         var fr=document.createElement("iframe"); fr.id="groove-frame";
-        fr.src="groove/index.html?v=0.231&lang="+encodeURIComponent(curLang);
+        fr.src="groove/index.html?v=0.232&lang="+encodeURIComponent(curLang);
         fr.setAttribute("title","Solar Beat");
         fr.setAttribute("allow","autoplay; fullscreen");
         fr.style.cssText="border:0;width:100%;height:100%;flex:1 1 auto";
@@ -6936,7 +6939,7 @@ window.__johnJump=function(mode){
         cb.onclick=function(){ if(window.__heStopAllAudio) window.__heStopAllAudio(); ov.remove(); renderEscBoard(); document.body.style.overflow=(escBox&&!escBox.hidden)?"hidden":""; if(window.__kruimel) setTimeout(window.__kruimel,40); };
         topBar.appendChild(cb);
         var fr=document.createElement("iframe"); fr.id="bdm-frame";
-        fr.src="games/breekt-de-muur.html?v=0.231&lang="+encodeURIComponent(curLang);
+        fr.src="games/breekt-de-muur.html?v=0.232&lang="+encodeURIComponent(curLang);
         fr.setAttribute("title",bdmLbls[curLang]||"Breek de muur");
         fr.style.cssText="border:0;width:100%;height:100%;flex:1 1 auto";
         ov.appendChild(topBar); ov.appendChild(fr); document.body.appendChild(ov);
@@ -6960,7 +6963,7 @@ window.__johnJump=function(mode){
         cb.onclick=function(){ if(window.__heStopAllAudio) window.__heStopAllAudio(); ov.remove(); renderEscBoard(); document.body.style.overflow=(escBox&&!escBox.hidden)?"hidden":""; if(window.__kruimel) setTimeout(window.__kruimel,40); };
         topBar.appendChild(cb);
         var fr=document.createElement("iframe"); fr.id="sdr-frame";
-        fr.src="games/zonne-runner.html?v=0.231&lang="+encodeURIComponent(curLang);
+        fr.src="games/zonne-runner.html?v=0.232&lang="+encodeURIComponent(curLang);
         fr.setAttribute("title",sdrLbls[curLang]||"Zonne-Runner");
         fr.style.cssText="border:0;width:100%;height:100%;flex:1 1 auto";
         ov.appendChild(topBar); ov.appendChild(fr); document.body.appendChild(ov);
@@ -6984,7 +6987,7 @@ window.__johnJump=function(mode){
         cb.onclick=function(){ if(window.__heStopAllAudio) window.__heStopAllAudio(); ov.remove(); renderEscBoard(); document.body.style.overflow=(escBox&&!escBox.hidden)?"hidden":""; if(window.__kruimel) setTimeout(window.__kruimel,40); };
         topBar.appendChild(cb);
         var fr=document.createElement("iframe"); fr.id="kfk-frame";
-        fr.src="games/zonne-flipper.html?v=0.231&lang="+encodeURIComponent(curLang);
+        fr.src="games/zonne-flipper.html?v=0.232&lang="+encodeURIComponent(curLang);
         fr.setAttribute("title",kfkLbls[curLang]||"Zonne-Flipper");
         fr.style.cssText="border:0;width:100%;height:100%;flex:1 1 auto";
         ov.appendChild(topBar); ov.appendChild(fr); document.body.appendChild(ov);
@@ -7569,7 +7572,7 @@ function update(){ const R=calc(ST);
   set("ad3res",'<p>'+adT("Dat is ongeveer "+n1(ST.tpw)+" teilen per week. Mama en dochter krijgen samen dan ongeveer GH₵ "+Math.ceil(R.week.samen-1e-9)+" per week; John en Viviana evenveel. ","That is about "+n1(ST.tpw)+" tubs per week. Mama and daughter together receive about GH₵ "+Math.ceil(R.week.samen-1e-9)+" per week; John and Viviana the same. ")+per+'</p>');
   set("ad5res",'<p>'+per+' '+q+'</p><p>'+adT("Vervangingen per jaar: ","Replacements per year: ")+wasWordt(BASE.vervEur,R.vervEur,v=>eur(v))+'. '+adT("Bij "+n1(ST.zon/10)+" van de 10 delen zonnestroom kan de machine ongeveer "+n1(R.teilenDag)+" teilen per dag wassen (eerste schatting: 8 teilen bij volle zon; we meten het met de teller).","At "+ST.zon+" out of 100 solar power the machine can wash about "+n1(R.teilenDag)+" tubs per day (first estimate: 8 tubs in full sun; we measure it with the counter).")+'</p>');
   set("ad7res",'<p>'+adT("Met "+ST.mach+" machines gaat er samen per jaar ","With "+ST.mach+" machines, together per year ")+wasWordt(BASE.totEur,R.totEur,v=>eur(v))+adT(" naar de groeipot."," goes to the growth pot.")+'</p>');
-  const m=document.getElementById("admail"); if(m){ const ch=changes(); m.href="mailto:happy.electra.africa@gmail.com?subject="+encodeURIComponent(adT("Vraag over Alle details!","Question about All details!"))+"&body="+encodeURIComponent(adT("Hoi John,\n\nIk heb Alle details! bekeken.","Hi John,\n\nI looked at All details!")+(ch.length?adT("\n\nDit heb ik veranderd:\n- ","\n\nWhat I changed:\n- ")+ch.join("\n- "):"")+adT("\n\nMijn vraag of opmerking:\n\n","\n\nMy question or remark:\n\n")); }
+  const m=document.getElementById("admail"); if(m){ const ch=changes(); m.href="mailto:happyelectra.africa@gmail.com?subject="+encodeURIComponent(adT("Vraag over Alle details!","Question about All details!"))+"&body="+encodeURIComponent(adT("Hoi John,\n\nIk heb Alle details! bekeken.","Hi John,\n\nI looked at All details!")+(ch.length?adT("\n\nDit heb ik veranderd:\n- ","\n\nWhat I changed:\n- ")+ch.join("\n- "):"")+adT("\n\nMijn vraag of opmerking:\n\n","\n\nMy question or remark:\n\n")); }
   if(window.__heFixPN) window.__heFixPN(document.getElementById("adNL"));
 }
 function wire(root){
@@ -7739,7 +7742,7 @@ let LASTR="", SKA="";
 function skForm(nl){ const O=nl?["Ik begin net","Ik heb al een paar tekeningen gemaakt","Ik teken regelmatig","Ik teken voor mijn werk"]:["I am just starting","I have made a few drawings","I draw regularly","I draw for my work"];
  const body=encodeURIComponent((nl?"Hoi John,\n\nIk wil tegen betaling tekenen in SketchUp.\nMijn ervaring: ":"Hi John,\n\nI would like to draw in SketchUp for a fee.\nMy experience: ")+(SKA||"…")+"\n\n");
  return '<p><b>'+(nl?"Hoeveel ervaring heb je met SketchUp?":"How much experience do you have with SketchUp?")+'</b></p><div class="skopts">'+O.map(o=>'<button type="button" class="btn" data-ska="'+o+'" aria-pressed="'+(SKA===o)+'">'+o+'</button>').join("")+'<label class="skown">'+(nl?"Anders, namelijk":"Other, namely")+' <input type="text" id="skown" value="'+(O.includes(SKA)?"":SKA.replace(/"/g,""))+'"></label></div>'+
-  '<p><a href="3d.html" target="_blank" rel="noopener">'+(nl?"Bekijk eerst de 3D-tekeningen":"First look at the 3D drawings")+'</a></p><a class="btn primary" id="skmail" href="mailto:happy.electra.africa@gmail.com?subject='+encodeURIComponent(nl?"Tekenen in SketchUp":"Drawing in SketchUp")+'&body='+body+'">'+(nl?"Stuur je antwoord naar John":"Send your answer to John")+'</a> <button type="button" class="btn" id="skclose">'+(nl?"Sluiten":"Close")+'</button>'; }
+  '<p><a href="3d.html" target="_blank" rel="noopener">'+(nl?"Bekijk eerst de 3D-tekeningen":"First look at the 3D drawings")+'</a></p><a class="btn primary" id="skmail" href="mailto:happyelectra.africa@gmail.com?subject='+encodeURIComponent(nl?"Tekenen in SketchUp":"Drawing in SketchUp")+'&body='+body+'">'+(nl?"Stuur je antwoord naar John":"Send your answer to John")+'</a> <button type="button" class="btn" id="skclose">'+(nl?"Sluiten":"Close")+'</button>'; }
 function skBtn(){ const rg=document.getElementById("rolegroups"); if(!rg) return; let b=document.getElementById("skbtn"); if(!b){ b=document.createElement("button"); b.id="skbtn"; b.type="button"; b.className="advbtn"; b.style.cssText="display:block;margin:10px 0"; b.onclick=()=>{ const on=b.getAttribute("aria-pressed")!=="true"; b.setAttribute("aria-pressed",String(on)); LASTR=on?"sketchup":""; delete SEEN.sketchup; roleDia(); if(on) setTimeout(()=>{ const d=document.getElementById("roledia"); if(d) d.scrollIntoView({behavior:"smooth",block:"start"}); },60); }; }
  if(b.previousElementSibling!==rg) rg.after(b); const t=isNL()?"Ik wil tegen betaling tekenen in SketchUp":"I want to draw in SketchUp for a fee"; if(b.dataset.t!==t){ b.dataset.t=t; b.innerHTML='<span class="bigic" aria-hidden="true">'+HIC.bouw+'</span> '; b.appendChild(document.createTextNode(t)); } }
 function curRole(){ if(LASTR==="sketchup"){ const b=document.getElementById("skbtn"); return b&&b.getAttribute("aria-pressed")==="true"?"sketchup":""; } if(!LASTR) return ""; const b=LASTR==="was0"?document.getElementById("washbtn"):document.querySelector('#rolegroups [data-r="'+LASTR+'"][aria-pressed="true"]'); return b&&b.getAttribute("aria-pressed")==="true"?LASTR:""; }
@@ -7760,7 +7763,7 @@ document.addEventListener("click",e=>{ if(e.target.closest&&e.target.closest("#r
  setTimeout(()=>{ const s=((document.querySelector('.seg.lang button[aria-pressed="true"]')||{}).id||'')+stad(); if(s!==LAST){ LAST=s; draw(); } roleDia(); },30); });
 document.addEventListener("click",e=>{ const rb=e.target.closest&&e.target.closest('#rolegroups [data-r], #washbtn'); if(rb){ window.__skipRoleDia=false; LASTR=rb.id==="washbtn"?"was0":rb.dataset.r; setTimeout(roleDia,80); setTimeout(roleDia,300); } },true);
 document.addEventListener("click",e=>{ if(e.target.closest&&e.target.closest("#reset")){ try{localStorage.setItem("he_tour_done","1")}catch(_){} I=0; ON=false; Object.keys(SEEN).forEach(k=>delete SEEN[k]); LASTR=""; setTimeout(()=>{ draw(); roleDia(); window.scrollTo({top:0,behavior:"smooth"}); },60); } }); /* 21-11-2026: Begin opnieuw opent de dia's niet meer (besluit John); de knop "Ons verhaal in 6 dia's" blijft staan */
-document.addEventListener("input",e=>{ if(e.target&&e.target.id==="skown"){ SKA=e.target.value; const m=document.getElementById("skmail"); if(m){ const nl=isNL(); m.href="mailto:happy.electra.africa@gmail.com?subject="+encodeURIComponent(nl?"Tekenen in SketchUp":"Drawing in SketchUp")+"&body="+encodeURIComponent((nl?"Hoi John,\n\nIk wil tegen betaling tekenen in SketchUp.\nMijn ervaring: ":"Hi John,\n\nI would like to draw in SketchUp for a fee.\nMy experience: ")+SKA+"\n\n"); } } });
+document.addEventListener("input",e=>{ if(e.target&&e.target.id==="skown"){ SKA=e.target.value; const m=document.getElementById("skmail"); if(m){ const nl=isNL(); m.href="mailto:happyelectra.africa@gmail.com?subject="+encodeURIComponent(nl?"Tekenen in SketchUp":"Drawing in SketchUp")+"&body="+encodeURIComponent((nl?"Hoi John,\n\nIk wil tegen betaling tekenen in SketchUp.\nMijn ervaring: ":"Hi John,\n\nI would like to draw in SketchUp for a fee.\nMy experience: ")+SKA+"\n\n"); } } });
 setInterval(skBtn,700);
 window.addEventListener("load",()=>setTimeout(()=>{ LAST=((document.querySelector('.seg.lang button[aria-pressed="true"]')||{}).id||'')+stad(); draw(); skBtn(); },80));
 setTimeout(draw,400);
@@ -8964,7 +8967,7 @@ setTimeout(draw,400);
 })();
 </script>
 <style>
-#workwrap{max-width:760px;margin:20px auto 10px;display:flex;flex-direction:column;gap:12px}
+#workwrap{max-width:760px;margin:24px auto 0;display:flex;flex-direction:column;gap:12px}
 #workwrap .wtogrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 #worktoggle{min-height:48px;padding:10px 16px;border-radius:14px;border:2px solid var(--line,#CBD5E1);border-bottom:4px solid var(--muted,#5d6278);background:var(--panel,#fff);color:var(--ink,#1d2433);font:700 clamp(15px,4.3vw,18px)/1.25 var(--f-display,inherit);display:inline-flex;align-items:center;gap:10px;cursor:pointer;box-shadow:none;transition:transform .08s,border-bottom-width .08s,background .15s,border-color .15s}
 #worktoggle:active{transform:translateY(2px);border-bottom-width:2px}
@@ -9612,7 +9615,12 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
   '#sitekaart ul{list-style:none;margin:0;padding:0}#sitekaart ul ul{padding-left:20px;margin:4px 0 8px}'+
   '#sitekaart li{margin:6px 0}#sitekaart li.sklabel{font-weight:700;margin:10px 0 2px;padding-left:4px}#sitekaart details>summary{list-style:none}#sitekaart details>summary::-webkit-details-marker{display:none}'+
   '#sitekaart .skrow{position:relative;display:flex;align-items:center;gap:8px;width:100%;min-height:44px;box-sizing:border-box;padding:8px 48px 8px 12px;border:1px solid var(--line,#d6dbe3);border-radius:12px;background:var(--panel,#fff);color:var(--ink,#1d2433);font-family:inherit;font-weight:600;font-size:16px;line-height:1.3;text-align:left;cursor:pointer}'+
-  '#sitekaart details>summary.skrow::before{content:"▸";flex:none;width:14px;color:#2a78d6}#sitekaart details[open]>summary.skrow::before{content:"▾"}'+
+  '#sitekaart details>summary.skrow{background:#f5f9ff;border-left:4px solid #2a78d6}'+
+  '#sitekaart details>summary.skrow::before{content:"+";flex:none;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;background:#dceafb;color:#1d4ed8;font-weight:800;font-size:17px;line-height:1}'+
+  '#sitekaart details[open]>summary.skrow::before{content:"−";background:#2a78d6;color:#fff}'+
+  ':root[data-theme="dark"] #sitekaart details>summary.skrow{background:rgba(42,120,214,.16);border-left-color:#60a5fa}'+
+  ':root[data-theme="dark"] #sitekaart details>summary.skrow::before{background:rgba(96,165,250,.22);color:#93c5fd}'+
+  ':root[data-theme="dark"] #sitekaart details[open]>summary.skrow::before{background:#3b82f6;color:#fff}'+
   '#sitekaart .skcnt{display:block;font-weight:400;font-size:13.5px;color:#4a5164}'+
   '#sitekaart .skst{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;border-radius:50%;box-sizing:border-box;border:2px solid #cbd5e1;background:transparent}'+
   '#sitekaart .skst.seen{border:0;background:#15803d url("data:image/svg+xml,%3Csvg%20xmlns=\'http://www.w3.org/2000/svg\'%20viewBox=\'0%200%2020%2020\'%3E%3Cpath%20d=\'M5%2010.5l3.2%203.2%206.8-7\'%20fill=\'none\'%20stroke=\'%23fff\'%20stroke-width=\'2.4\'%20stroke-linecap=\'round\'%20stroke-linejoin=\'round\'/%3E%3C/svg%3E") center/100% no-repeat}'+
@@ -9643,7 +9651,9 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
   'bouw':function(){ openEsc(function(){ var b=document.getElementById('bouwspelbtn'); if(b) b.click(); }); },
   'bdm':function(){ openEsc(function(){ var b=document.getElementById('bdmbtn'); if(b) b.click(); }); },
   'sdr':function(){ openEsc(function(){ var b=document.getElementById('sdrbtn'); if(b) b.click(); }); },
-  'kfk':function(){ openEsc(function(){ var b=document.getElementById('kfkbtn'); if(b) b.click(); }); }
+  'kfk':function(){ openEsc(function(){ var b=document.getElementById('kfkbtn'); if(b) b.click(); }); },
+  'contact':function(){ var c=document.getElementById('hecontact'); if(c) c.scrollIntoView({behavior:'smooth',block:'center'}); },
+  'whatsnew':function(){ var b=document.getElementById('changelogbtn'); if(b){ if(b.getAttribute('aria-expanded')!=='true') b.click(); b.scrollIntoView({behavior:'smooth',block:'start'}); } }
  };
  function regGo(k){ var p=k.split(':'), rb=document.querySelectorAll('#regio2step .r2btn'), want=(p[0]==='city'||p[1]==='af')?0:1, b=rb[want];
   if(b&&b.getAttribute('aria-pressed')!=='true') b.click();
@@ -9683,7 +9693,9 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
    {id:'bi-kennis',t:txt('#bi-kennis button')},
    {id:'bi-3d',t:txt('#bb-3d')},
    {id:'bi-john',t:txt('#johnslot .btn')||txt('#johnslot button'),kids:chs,cnt:[chSeen,11],seen:nav.has('bi-john')||dn.has('bi-john')||chSeen>0,done:dn.has('bi-john')||chs.every(function(c){return c.done;})},
-   {id:'bi-prijs',t:txt('#bb-prijs')},{id:'bi-faq',t:txt('#bb-faq')},{id:'bi-part',t:txt('#bb-part')},{id:'bi-werk',t:txt('#bb-werk')},{id:'bi-spel',t:txt('#bb-spel')}
+   {id:'bi-prijs',t:txt('#bb-prijs')},{id:'bi-faq',t:txt('#bb-faq')},{id:'bi-part',t:txt('#bb-part')},{id:'bi-werk',t:txt('#bb-werk')},{id:'bi-spel',t:txt('#bb-spel')},
+   {id:'contact',t:txt('#hecontact h3')||({nl:'Contact',en:'Contact',fr:'Contact',es:'Contacto',sw:'Mawasiliano',tw:'Nkitahodie',su:'Xui masen'}[l]||'Contact')},
+   {id:'whatsnew',t:txt('#changelogbtn .clnew')||({nl:'Wat is er nieuw?',en:'What\x27s new?',fr:'Quoi de neuf ?',es:'¿Qué hay de nuevo?',sw:'Kuna nini kipya?',tw:'Dɛn na ɛyɛ foforɔ?',su:'Fe nɛnɛe?'}[l]||'What\x27s new?')}
   ]).filter(function(x){ return x.t; });
   function row(c){ if(c.label) return '<li class="sklabel">'+c.label+'</li>'; return '<li><button type="button" class="skrow" data-'+(c.n?'ch="'+c.n+'"':'go="'+c.k+'"')+'><span>'+c.t+'</span>'+stat(c.seen,c.done)+'</button></li>'; }
   function kidRow(c){ if(!c.kids) return row(c); return '<li><details><summary class="skrow"><span>'+c.t+'<span class="skcnt">'+CNT(c.cnt[0],c.cnt[1],l)+'</span></span>'+stat(c.seen,c.done)+'</summary><ul>'+c.kids.map(row).join('')+'</ul></details></li>'; }
@@ -10071,5 +10083,5 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
  /* het mijlpaal-vinkje (#bbar > .bitem) blijft werken: tegels staan in #mtegels, daarom ook die selector */
 })();
 </script>
-<script src="wordfix.js?v=0.231"></script>
+<script src="wordfix.js?v=0.232"></script>
 </body></html>

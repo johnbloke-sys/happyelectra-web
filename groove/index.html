@@ -848,7 +848,7 @@
     </section>
   </main>
 
-  <script src="i18n.js?v=0.225"></script>
+  <script src="i18n.js?v=0.232"></script>
   <script>
     (function () {
       "use strict";
@@ -1378,7 +1378,9 @@
         en: { ask: "Do you speak this language well? Are the word and hint right?", ok: "✓ Correct  +5 ⭐", fix: "✎ Improve  +20 ⭐", send: "Send to John", thanks: "Thank you! Your help was sent to John." },
         fr: { ask: "Tu parles bien cette langue ? Le mot et l'indice sont-ils justes ?", ok: "✓ Juste  +5 ⭐", fix: "✎ Corriger  +20 ⭐", send: "Envoyer à John", thanks: "Merci ! Ton aide a été envoyée à John." },
         es: { ask: "¿Hablas bien este idioma? ¿La palabra y la pista están bien?", ok: "✓ Correcto  +5 ⭐", fix: "✎ Mejorar  +20 ⭐", send: "Enviar a John", thanks: "¡Gracias! Tu ayuda se envió a John." },
-        sw: { ask: "Unajua lugha hii vizuri? Neno na dokezo ni sahihi?", ok: "✓ Sahihi  +5 ⭐", fix: "✎ Rekebisha  +20 ⭐", send: "Tuma kwa John", thanks: "Asante! Msaada wako umetumwa kwa John." }
+        sw: { ask: "Unajua lugha hii vizuri? Neno na dokezo ni sahihi?", ok: "✓ Sahihi  +5 ⭐", fix: "✎ Rekebisha  +20 ⭐", send: "Tuma kwa John", thanks: "Asante! Msaada wako umetumwa kwa John." },
+        tw: { ask: "Woka saa kasa yi yie? Asɛmfua no ne afotuo no yɛ nokware?", ok: "✓ Ɛyɛ  +5 ⭐", fix: "✎ Siesie  +20 ⭐", send: "Mena John", thanks: "Meda wo ase! Yɛde wo mmoa amena John." },
+        su: { ask: "I xui ito falama fanyi? Wɔyɛnyi nun a maliya na ki fanyi ra?", ok: "✓ A fanyi  +5 ⭐", fix: "✎ Masara  +20 ⭐", send: "Xɛɛ John ma", thanks: "Inuwali! I xa maliya bara xɛɛ John ma." }
       };
       const CHECK_LANGS = ["es", "fr", "sw", "tw", "su"];
       function checkTxt() { return CHECK_TXT[currentLang] || (currentLang === "su" ? CHECK_TXT.fr : CHECK_TXT.en); }
@@ -1574,7 +1576,7 @@
       renderGame();
     })();
   </script>
-  <script src="../wordfix.js?v=0.230"></script>
+  <script src="../wordfix.js?v=0.232"></script>
 <script>
 /* Passend scherm (ook iPhone): het raster krimpt zodat de letters altijd zichtbaar zijn */
 (function(){
@@ -1599,8 +1601,8 @@
 /* 0.217: knop Meer toont de muziekknoppen en de vertaling-keuze; keuze wordt onthouden */
 (function(){
   var b=document.getElementById('moreBtn'); if(!b) return;
-  function lbl(){ var nl=(document.documentElement.lang||'nl')==='nl', on=document.body.classList.contains('show-extra');
-    b.textContent=on?(nl?'Minder ▴':'Less ▴'):(nl?'Meer ▾':'More ▾'); b.setAttribute('aria-expanded',String(on)); }
+  function lbl(){ var lg=document.documentElement.lang||'nl', on=document.body.classList.contains('show-extra'), ui=(window.SOLAR_BEAT_I18N&&window.SOLAR_BEAT_I18N.getUI&&window.SOLAR_BEAT_I18N.getUI(lg))||{};
+    b.textContent=on?(ui.lessBtn||(lg==='nl'?'Minder ▴':'Less ▴')):(ui.moreBtn||(lg==='nl'?'Meer ▾':'More ▾')); b.setAttribute('aria-expanded',String(on)); }
   try{ if(localStorage.getItem('he_groove_extra')==='1') document.body.classList.add('show-extra'); }catch(e){}
   b.addEventListener('click',function(){
     var on=document.body.classList.toggle('show-extra');
