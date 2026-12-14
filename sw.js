@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zonton-pwa-v2-0233';
+const CACHE_NAME = 'zonton-pwa-v2-0234';
 /* 0.163: alleen wat nodig is om de site te openen; de 3D-pagina en de vertalingen worden pas geladen als iemand ze kiest.
    0.165 (besluit John 11-12): de startpagina maar één keer opslaan, en de Try-out Show pas als iemand hem opent (dan bewaart de offline-opslag hem vanzelf). 
    0.176: hersteld (was per ongeluk leeg sinds 0.169); het bestand met de getallen (rekenhart.js) ook meteen opslaan.
@@ -7,10 +7,10 @@ const CORE_ASSETS = [
   './',
   './manifest.json',
   './icon-192.png',
-  './rekenhart.js?v=0.233',
-  './wassom.js?v=0.233',
-  './veranderd.js?v=0.233',
-  './mijlpalen.js?v=0.233'
+  './rekenhart.js?v=0.234',
+  './wassom.js?v=0.234',
+  './veranderd.js?v=0.234',
+  './mijlpalen.js?v=0.234'
 ];
 
 self.addEventListener('install', (event) => {
@@ -30,6 +30,21 @@ self.addEventListener('activate', (event) => {
       .then(() => self.clients.claim())
   );
 });
+
+const OFFLINE_TXT = {
+  nl: 'Dit werkt nog niet zonder internet. Probeer het opnieuw als je weer internet hebt.',
+  en: 'This does not work without internet yet. Try again when you are back online.',
+  fr: 'Ceci ne fonctionne pas encore sans internet. Réessayez quand vous aurez de nouveau internet.',
+  es: 'Esto todavía no funciona sin internet. Inténtalo de nuevo cuando tengas internet.',
+  sw: 'Hii bado haifanyi kazi bila intaneti. Jaribu tena ukipata intaneti.',
+  tw: 'Intanɛt nni hɔ a, eyi nyɛ adwuma. San sɔ hwɛ bere a wowɔ intanɛt.',
+  su: 'Internet mu na. I mato ikhanbi.'
+};
+function offlinePage(lang) {
+  const l = OFFLINE_TXT[lang] ? lang : 'en';
+  return new Response('<!DOCTYPE html><html lang="' + l + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;padding:32px 20px;font:700 17px/1.5 system-ui,sans-serif;text-align:center;color:#1d2433;background:#fff"><p role="status">' + OFFLINE_TXT[l] + '</p></body></html>',
+    { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+}
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;
@@ -52,8 +67,13 @@ self.addEventListener('fetch', (event) => {
         caches.match(req, { ignoreSearch: req.mode === 'navigate' }).then((cached) => {
           if (cached) return cached;
           if (req.mode === 'navigate') {
-            // index.html en de startpagina zijn hetzelfde bestand: val terug op wat er is
-            return caches.match('./').then((r) => r || caches.match('./index.html'));
+            // index.html en de startpagina zijn hetzelfde bestand: val terug op wat er is.
+            // 0.234: alleen voor de startpagina zelf; een spel of festival in een venster krijgt een korte melding
+            const start = new URL(self.registration.scope).pathname;
+            if (req.destination === 'document' && (url.pathname === start || url.pathname === start + 'index.html')) {
+              return caches.match('./').then((r) => r || caches.match('./index.html'));
+            }
+            return offlinePage(url.searchParams.get('lang'));
           }
           return new Response('Offline', { status: 503, statusText: 'Offline' });
         })
