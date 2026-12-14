@@ -1498,7 +1498,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
  function lab(){ var b=document.getElementById('bb-3d'); if(b){ var T={nl:'Onze machines in 3D',es:'Nuestras máquinas en 3D',fr:'Nos machines en 3D',sw:'Mashine zetu katika 3D',tw:'Yɛn mfiri wɔ 3D mu',su:'Muxu xa masinie 3D kui'}; var t=T[lg()]||'Our machines in 3D'; if(b.textContent!==t)b.textContent=t; } }
  var b3=document.getElementById('bb-3d'); 
  /* 21-11-2026: 3D-pagina opent in een scherm boven de pagina (claude.ai blokkeert 3d.html als eigen tabblad) */
- var D3=null; var D3_SL={pers:'press',was:'washer',besch:'all-protector',start:'all-cooker-start',prem:'all-cooker-premium',kist:'sun-cooker',tap:'suntap'}; function open3d(h){ if(window.__heRouter&&!window.__heRouter.busy()) window.__heRouter.push(h&&D3_SL[h]?('3d/'+D3_SL[h]):'3d'); var tx=function(s){ var old0=document.getElementById('d3ov'); if(old0) old0.remove(); var o=document.createElement('div'); o.id='d3ov'; o.dataset.m=h||''; o.style.cssText='position:fixed;inset:0;z-index:100000;background:#fff;display:flex;flex-direction:column'; var bar=document.createElement('div'); bar.style.cssText='flex:none;padding:8px 10px;background:#eef2ff;border-bottom:1px solid #9aa7b8;display:flex;justify-content:flex-start'; var x=document.createElement('button'); x.type='button'; x.textContent=(nl()?'◀ Terug':'◀ Back'); x.style.cssText='font:inherit;font-weight:700;min-height:44px;padding:0 16px;border:2px solid #1e293b;border-radius:12px;background:#fff;color:#1e293b'; var cl=function(){ if(window.__heRouter&&!window.__heRouter.busy()&&/^3d(\/|$)/.test(window.__heRouter.cur())){ window.__heRouter.back(); return; } if(o.parentNode)o.parentNode.removeChild(o); document.body.style.overflow=''; }; x.onclick=cl; bar.appendChild(x); var f=document.createElement('iframe'); f.style.cssText='flex:1;border:0;width:100%'; f.setAttribute('title','3D'); var _lg=lg(); s=s.replace(/location\.hash\.slice\(1\)/g,'(window.__H||"")').replace('history.replaceState(null,"","#"+b.dataset.m);','try{history.replaceState(null,"","#"+b.dataset.m)}catch(_){}').replace('<head>','<head><script>window.__H='+JSON.stringify(h||'')+';window.__LANG='+JSON.stringify(_lg)+';<\/script>'); f.srcdoc=s; o.appendChild(bar); o.appendChild(f); document.body.appendChild(o); document.body.style.overflow='hidden'; }; if(D3){ tx(D3); } else { fetch('3d.html').then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(s){ D3=s; tx(s); }).catch(function(){ var m={nl:'Dit werkt nog niet zonder internet. Probeer het opnieuw als je weer internet hebt.',en:'This does not work without internet yet. Try again when you are back online.',fr:'Ceci ne fonctionne pas encore sans internet. Réessayez quand vous aurez de nouveau internet.',es:'Esto todavía no funciona sin internet. Inténtalo de nuevo cuando tengas internet.',sw:'Hii bado haifanyi kazi bila intaneti. Jaribu tena ukipata intaneti.',tw:'Intanɛt nni hɔ a, eyi nyɛ adwuma. San sɔ hwɛ bere a wowɔ intanɛt.',su:'Internet mu na. I mato ikhanbi.'}; tx('<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;padding:32px 20px;font:700 17px/1.5 system-ui,sans-serif;text-align:center;color:#1d2433"><p role="status">'+(m[lg()]||m.en)+'</p></body></html>'); }); } }
+ var D3=null; var D3_SL={pers:'press',was:'washer',besch:'all-protector',start:'all-cooker-start',prem:'all-cooker-premium',kist:'sun-cooker',tap:'suntap'}; function open3d(h){ if(window.__heRouter&&!window.__heRouter.busy()) window.__heRouter.push(h&&D3_SL[h]?('3d/'+D3_SL[h]):'3d'); var tx=function(s){ var old0=document.getElementById('d3ov'); if(old0) old0.remove(); var o=document.createElement('div'); o.id='d3ov'; o.dataset.m=h||''; o.style.cssText='position:fixed;inset:0;z-index:100000;background:#fff;display:flex;flex-direction:column'; var bar=document.createElement('div'); bar.style.cssText='flex:none;padding:8px 10px;background:#eef2ff;border-bottom:1px solid #9aa7b8;display:flex;justify-content:flex-start'; var x=document.createElement('button'); x.type='button'; x.textContent=(nl()?'◀ Terug':'◀ Back'); x.style.cssText='font:inherit;font-weight:700;min-height:44px;padding:0 16px;border:2px solid #1e293b;border-radius:12px;background:#fff;color:#1e293b'; var cl=function(){ if(window.__heRouter&&!window.__heRouter.busy()&&/^3d(\/|$)/.test(window.__heRouter.cur())){ window.__heRouter.back(); return; } if(o.parentNode)o.parentNode.removeChild(o); document.body.style.overflow=''; }; x.onclick=cl; bar.appendChild(x); var f=document.createElement('iframe'); f.style.cssText='flex:1;border:0;width:100%'; f.setAttribute('title','3D'); var _lg=lg(); s=s.replace(/location\.hash\.slice\(1\)/g,'(window.__H||"")').replace('history.replaceState(null,"","#"+b.dataset.m);','try{history.replaceState(null,"","#"+b.dataset.m)}catch(_){}').replace('<head>','<head><script>window.__H='+JSON.stringify(h||'')+';window.__LANG='+JSON.stringify(_lg)+';<\/script>'); f.srcdoc=s; o.appendChild(bar); o.appendChild(f); document.body.appendChild(o); document.body.style.overflow='hidden'; }; if(D3){ tx(D3); } else { fetch('3d.html').then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(s){ D3=s; tx(s); }).catch(function(){ var m={nl:'Dit werkt nog niet zonder internet. Probeer het opnieuw als je weer internet hebt.',en:'This does not work without internet yet. Try again when you are back online.',fr:'Ceci ne fonctionne pas encore sans internet. Réessayez quand vous aurez de nouveau internet.',es:'Esto todavía no funciona sin internet. Inténtalo de nuevo cuando tengas internet.',sw:'Hii bado haifanyi kazi bila intaneti. Jaribu tena ukipata intaneti.',tw:'Intanɛt nni hɔ a, eyi nnya nyɛ adwuma. San sɔ hwɛ berɛ a wowɔ intanɛt.',su:'Yi mu walima fɔlɔ xa ɛntɛrɛnɛti mu na. A matɔ sɔnɔn xa ɛntɛrɛnɛti na.'}; tx('<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;padding:32px 20px;font:700 17px/1.5 system-ui,sans-serif;text-align:center;color:#1d2433"><p role="status">'+(m[lg()]||m.en)+'</p></body></html>'); }); } }
  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href^="3d.html"]'); if(a){ e.preventDefault(); open3d((a.getAttribute('href').split('#')[1])||''); } },true);
  window.__open3d=open3d; if(b3) b3.onclick=function(e){ if(e&&e.preventDefault)e.preventDefault(); open3d(''); };
  document.addEventListener('click',function(){setTimeout(lab,0)}); window.addEventListener('load',function(){setTimeout(lab,100)}); setTimeout(lab,300); lab();
@@ -8424,15 +8424,24 @@ setTimeout(draw,400);
   var BASE_TITLE=document.title||'Hi Happy Electra';
   var routing=false;
   /* 0.234: toon = adres van wat nu in beeld is; weg = we gaan zelf een scherm terug (dan niet 'vorige vraag') */
-  var toon='', weg=false, alleenAdres=false;
+  var toon='', weg=false, alleenAdres=false, SHIELD_N=2;
+  function curShield(){ return (history.state&&typeof history.state.heShield==='number')?history.state.heShield:0; }
   function houdAdres(){ if(toon&&cur()!==toon){ try{ history.pushState({heRoute:toon},'',baseUrl()+'#'+toon); }catch(_){} } }
+  function ensureShield(){
+    if(!toon||!isRoleKey(toon)||cur()!==toon||!prevQBtn()) return;
+    var s=curShield();
+    while(s<SHIELD_N){
+      s++;
+      try{ history.pushState({heRoute:toon,heShield:s},'',baseUrl()+'#'+toon); }catch(_){ break; }
+    }
+  }
   function inVragen(){ var c=document.body.classList; return c.contains('kfocus')||c.contains('focuson')||c.contains('washon')||vis(document.getElementById('roledia'))||vis(document.getElementById('washwrap')); }
   function baseUrl(){ return location.pathname+(location.search||''); }
   function norm(h){ return String(h||'').replace(/^#/,'').replace(/\/+$/,'').trim().toLowerCase(); }
   function cur(){ return norm(location.hash); }
   function vis(e){ if(!e||!e.isConnected) return false; var r=e.getBoundingClientRect(); if(r.width<2||r.height<2) return false; var c=getComputedStyle(e); return c.visibility!=='hidden'&&c.display!=='none'&&!e.closest('[hidden]'); }
   function layer(e){ var z=0,p=e; while(p&&p!==document.body){ var c=getComputedStyle(p); if(c.position==='fixed'||c.position==='sticky'&&p.id==='panelfocus'){ var zi=parseInt(c.zIndex,10); z=Math.max(z,isNaN(zi)?1:zi+1); } p=p.parentElement; } return z; }
-  var VORIG=/(vorige|previous|précédent|anterior|iliyopita|kan)/i;
+  var VORIG=/(vorige|previous|précédent|anterior|iliyopita|lililopita|kan|atwam|etwaam|dangi)/i;
   function prevQBtn(){
     var c=[].slice.call(document.querySelectorAll('button,a,[role=button]')).filter(function(b){ return /^\s*[◀✕×]/.test(b.textContent||'')&&vis(b)&&!b.disabled; });
     var top=c.length?Math.max.apply(null,c.map(layer)):0;
@@ -8876,7 +8885,8 @@ setTimeout(draw,400);
   }
   function back(){
     if(history.state&&typeof history.state.heRoute==='string'&&cur()){
-      try{ weg=true; history.back(); return; }catch(_){}
+      var sh=curShield();
+      try{ weg=true; if(sh>0) history.go(-(1+sh)); else history.back(); return; }catch(_){}
     }
     try{ history.replaceState({heRoute:''},'',baseUrl()); }catch(_){}
     applyRoute('');
@@ -8884,9 +8894,9 @@ setTimeout(draw,400);
   function goHome(){
     if(!cur()){ applyRoute(''); return; }
     if(history.state&&typeof history.state.heRoute==='string'){
-      var r=resolve(cur());
-      if(r&&r.parent){ try{ weg=true; history.go(-2); return; }catch(_){} }
-      try{ weg=true; history.back(); return; }catch(_){}
+      var r=resolve(cur()), sh=curShield();
+      if(r&&r.parent){ try{ weg=true; history.go(-(2+sh)); return; }catch(_){} }
+      try{ weg=true; if(sh>0) history.go(-(1+sh)); else history.back(); return; }catch(_){}
     }
     try{ history.replaceState({heRoute:''},'',baseUrl()); }catch(_){}
     applyRoute('');
@@ -8895,17 +8905,38 @@ setTimeout(draw,400);
     if(alleenAdres){ alleenAdres=false; return; }
     var zelf=weg; weg=false;
     var pq=zelf?null:prevQBtn();
-    if(pq){ pq.click(); houdAdres(); return; }
+    if(pq){
+      pq.click();
+      houdAdres();
+      if(prevQBtn()){ ensureShield(); }
+      else if(curShield()>0){ alleenAdres=true; try{ history.go(-curShield()); }catch(_){} }
+      return;
+    }
     var h=cur();
     var r=resolve(h);
-    if(r&&r.def){ applyRoute(h); return; }
+    if(r&&r.def){
+      if(!zelf&&r.key===toon&&inVragen()&&!vis(document.getElementById('roledia'))){
+        if(curShield()>0){ alleenAdres=true; try{ history.go(-curShield()); }catch(_){} }
+        return;
+      }
+      applyRoute(h); return;
+    }
     if(!h){
       var hasRouted=!!(document.getElementById('panelfocus')||document.getElementById('sitekaart')||document.getElementById('earncity')||document.getElementById('d3ov')||document.getElementById('tryout-overlay')||document.getElementById('bouwspel-overlay')||document.getElementById('groove-overlay')||document.getElementById('bdm-overlay')||document.getElementById('sdr-overlay')||document.getElementById('kfk-overlay')||(document.getElementById('escapebox')&&!document.getElementById('escapebox').hidden)||(document.getElementById('changelogbox')&&!document.getElementById('changelogbox').hidden)||(document.getElementById('adNL')&&!document.getElementById('adNL').hidden)||(document.getElementById('tour')&&!document.getElementById('tour').hidden)||(document.getElementById('story7')&&!document.getElementById('story7').hidden)||(document.getElementById('washwrap')&&!document.getElementById('washwrap').hidden)||(document.getElementById('roledia')&&!document.getElementById('roledia').hidden));
       if(hasRouted){ applyRoute(''); return; }
       var b=backBtn();
       /* 0.234: vragen met de knop 'Terug naar startscherm' (kfocus): telefoon-terug doet hetzelfde */
       if(!b&&document.body.classList.contains('kfocus')&&vis(document.getElementById('kfocusback'))) b=document.getElementById('kfocusback');
-      if(b){ b.click(); if(!zelf&&inVragen()&&b.id!=='kfocusback') houdAdres(); return; }
+      if(b){
+        if(b.id==='kfocusback'){
+          var pr=routing; routing=true;
+          try{ b.click(); } finally{ routing=pr; }
+          toon=''; setTitle(null); return;
+        }
+        b.click();
+        if(!zelf&&inVragen()) houdAdres();
+        return;
+      }
       applyRoute('');
       return;
     }
@@ -8926,7 +8957,11 @@ setTimeout(draw,400);
     }
     if(r.badCity){ r.def.open(r); return; }
     /* 0.234: na herladen staat de geschiedenis er al: niet nog eens opbouwen */
-    if(history.state&&history.state.heRoute===r.key){ applyRoute(r.key); return; }
+    if(history.state&&history.state.heRoute===r.key){
+      var sh=curShield();
+      if(sh>0){ alleenAdres=true; try{ history.go(-sh); }catch(_){} }
+      applyRoute(r.key); return;
+    }
     try{
       history.replaceState({heRoute:''},'',baseUrl());
       if(r.parent) history.pushState({heRoute:r.parent},'',baseUrl()+'#'+r.parent);
@@ -8956,7 +8991,7 @@ setTimeout(draw,400);
       /* alleen het adres bijwerken: het scherm is al de startpagina en een gepauzeerde vragenlijst blijft bewaard */
       if(!isRoleKey(cur())||document.body.classList.contains('kfocus')||vis(document.getElementById('washwrap'))||vis(document.getElementById('roledia'))) return;
       toon=''; setTitle(null);
-      if(history.state&&history.state.heRoute){ alleenAdres=true; history.back(); }
+      if(history.state&&history.state.heRoute){ var backSteps=1+curShield(); alleenAdres=true; history.go(-backSteps); }
       else { try{ history.replaceState({heRoute:''},'',baseUrl()); }catch(_){} }
     },250); return; }
     var tg=e.target&&e.target.closest&&e.target.closest('#escapebtn,#bouwspelbtn,#groovebtn,#bdmbtn,#sdrbtn,#kfkbtn,#tryoutbtn');
@@ -8971,14 +9006,16 @@ setTimeout(draw,400);
       var rid=rbtn.id==='washbtn'?'was0':rbtn.getAttribute('data-r');
       var rMapAf={was0:'wash',aanmeld:'data-collector',hh_charcoal:'cooking',ondernemer:'enterprise',giver_gh:'give',scout:'i-am-data-collector',jong_gh:'build'};
       var rMapNl={giver:'give-nl',gh_nl:'african-nl',jong_nl:'build-nl'};
-      if(rMapNl[rid]){ setTimeout(function(){ if(!routing) push(rMapNl[rid]); },60); }
+      var openCheck=function(){ return rbtn.getAttribute('aria-pressed')==='true'||vis(document.getElementById('roledia'))||vis(document.getElementById('washwrap')); };
+      if(rMapNl[rid]){ setTimeout(function(){ if(!routing&&openCheck()) push(rMapNl[rid]); },60); }
       else if(rMapAf[rid]){
         var cb=document.querySelector('#cityseg button[aria-pressed="true"]');
         var ct=(cb&&cb.getAttribute('data-c'))||'kumasi';
-        if(CITIES[ct]) setTimeout(function(){ if(!routing) push(rMapAf[rid]+'/'+ct); },60);
+        if(CITIES[ct]) setTimeout(function(){ if(!routing&&openCheck()) push(rMapAf[rid]+'/'+ct); },60);
       }
       return;
     }
+    if(isRoleKey(cur())&&e.target&&e.target.closest&&e.target.closest('#washwrap,#askwrap')){ setTimeout(ensureShield,120); }
     var cl=e.target&&e.target.closest&&e.target.closest('#escape-back,#bouwspel-close,#groove-close,#bdm-close,#sdr-close,#kfk-close,#tryout-close');
     if(cl){
       var mCl={'escape-back':'relax','bouwspel-close':'relax/build-3d','groove-close':'relax/solar-beat','bdm-close':'relax/break-wall','sdr-close':'relax/solar-runner','kfk-close':'relax/solar-flipper','tryout-close':'festival'};

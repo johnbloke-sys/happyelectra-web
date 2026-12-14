@@ -37,8 +37,8 @@ const OFFLINE_TXT = {
   fr: 'Ceci ne fonctionne pas encore sans internet. Réessayez quand vous aurez de nouveau internet.',
   es: 'Esto todavía no funciona sin internet. Inténtalo de nuevo cuando tengas internet.',
   sw: 'Hii bado haifanyi kazi bila intaneti. Jaribu tena ukipata intaneti.',
-  tw: 'Intanɛt nni hɔ a, eyi nyɛ adwuma. San sɔ hwɛ bere a wowɔ intanɛt.',
-  su: 'Internet mu na. I mato ikhanbi.'
+  tw: 'Intanɛt nni hɔ a, eyi nnya nyɛ adwuma. San sɔ hwɛ berɛ a wowɔ intanɛt.',
+  su: 'Yi mu walima fɔlɔ xa ɛntɛrɛnɛti mu na. A matɔ sɔnɔn xa ɛntɛrɛnɛti na.'
 };
 function offlinePage(lang) {
   const l = OFFLINE_TXT[lang] ? lang : 'en';
