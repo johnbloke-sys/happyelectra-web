@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="nl"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Onze machines in 3D</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font:15.5px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d2433;background:#f6f3ec}
@@ -35,7 +35,7 @@ label{display:flex;gap:6px;align-items:center}input[type=range]{width:180px}
 
 /* 0.165: vakje Namen tonen groter aan te tikken */ input[type=checkbox]{width:22px;height:22px} label:has(input[type=checkbox]){display:inline-flex;align-items:center;gap:8px;min-height:44px}
 /* 0.187: Bouwspel — rustig woordenspel met 3D wasmachine op de binnenplaats */
-body.bouwspel{display:flex!important;flex-direction:column!important;height:100dvh;min-height:100vh;overflow:hidden;padding:0!important;background:#f6f3ec}
+body.bouwspel{display:flex!important;flex-direction:column!important;min-height:100vh;min-height:calc(var(--vh,1vh)*100);min-height:100dvh;height:100vh;height:calc(var(--vh,1vh)*100);height:100dvh;overflow:hidden;padding:0 0 env(safe-area-inset-bottom,0px) 0!important;background:#f6f3ec}
 body.bouwspel header,body.bouwspel #navwrap,body.bouwspel #info,body.bouwspel .bar,body.bouwspel #partlistwrap,body.bouwspel #titel,body.bouwspel #tekst,body.bouwspel #controle,body.bouwspel .sm{display:none!important}
 body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!important;min-height:200px!important;margin:0!important;border:0!important;border-radius:0!important;grid-column:auto!important;grid-row:auto!important;position:relative}
 #bs-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:6px 10px;background:#eef3fc;border-bottom:2px solid #2a78d6;flex:0 0 auto}
@@ -64,7 +64,8 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
 .bs-act{min-height:44px;padding:6px 14px;border:2px solid #2a78d6;border-radius:10px;background:#eef3fc;color:#1d2433;font-weight:700;font-size:14px;cursor:pointer}
 .bs-act.primary{background:#1e8a4a;border-color:#1e8a4a;color:#fff}
 #bs-status{font-size:14px;font-weight:700;color:#1e8a4a;text-align:center;min-height:20px}
-</style></head><body>
+</style><style id="ios-3d">body{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}button,.btn{touch-action:manipulation;-webkit-user-select:none;user-select:none}@supports (-webkit-touch-callout: none){input,select,textarea{font-size:max(16px,1em)!important}}</style><script>(function(){function s(){var h=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;if(h)document.documentElement.style.setProperty("--vh",(h*0.01)+"px");}s();window.addEventListener("resize",s);window.addEventListener("orientationchange",s);if(window.visualViewport)window.visualViewport.addEventListener("resize",s);})();</script>
+</head><body>
 <style>.d3-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}#d3crumb ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 0}#d3crumb li{display:inline-flex;align-items:center;min-width:0}#d3crumb li+li::before{content:"›";margin:0 7px;opacity:.65;speak:none}#d3crumb a{color:inherit;text-decoration:underline;display:inline-flex;align-items:center;min-height:44px;font-weight:600}#d3crumb [aria-current="page"]{font-weight:800;font-size:20px;line-height:1.25;min-height:44px;display:inline-flex;align-items:center}#d3foot{margin:16px auto 12px;padding:8px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}#d3foot a.d3url{color:#4a5164;font-weight:600;font-size:14px;text-decoration:none}</style>
 <div id="d3homebar" hidden style="padding:6px 10px;background:#eef2ff;border-bottom:1px solid #9aa7b8;display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:8px;z-index:25"><select id="d3langsel" aria-label="Taal / Language" style="min-height:44px;max-width:74px;border-radius:999px;border:1px solid #cfd6e6;padding:4px 8px;font:inherit;font-size:13.5px;background:#fff;color:#1d2433"><option value="nl">NL</option><option value="en">EN</option><option value="fr">FR</option><option value="es">ES</option><option value="sw">SW</option><option value="tw">TW</option><option value="su">SU</option></select><a id="d3homelink" href="index.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid #1e293b;border-radius:12px;background:#fff;color:#1e293b;font-weight:700;text-decoration:none;white-space:nowrap;flex:0 0 auto">◀ Terug</a></div>
 <nav id="d3crumb" hidden aria-label="Kruimelpad" style="padding:4px 14px 2px;font-size:14.5px;line-height:1.3;color:#1d2433"></nav>
