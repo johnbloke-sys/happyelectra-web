@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-192.png">
-<title>Wat als we…? DJ Electra en DJ Giro, Mengpaneel Festival 0.238 (Hi Happy Electra)</title>
+<title>Wat als we…? DJ Electra en DJ Giro, Mengpaneel Festival 0.239 (Hi Happy Electra)</title>
 <meta name="claude:search" content="Een muzikaal verhaal met een mengpaneel over een zonne-wasmachine op een binnenplaats. Je kijkt eerst een korte show met DJ Electra en DJ Giro, zin voor zin voorgelezen, en schuift later zelf aan prijs, huur en vergoedingen om te zien wat wasvrouwen, Mama en dochter en de groeipot overhouden. Dansende figuurtjes, schuiven, sterren en stappen naar een akkoord. Ook te zien als festival, rekenbord of mengpaneel.">
 <style>
 /* v5 (08-12-2026): geen tekst onder 14 px voor bezoekers; knoppen en pijltjes minstens 44 px; geen rood voor bezoekers (alleen in de reviewstand). */
@@ -948,7 +948,12 @@ html,body{height:100%}
   #v-main:not(.nerd-on) #rack-wrap.easy3 .fader-slot{height:64px!important}
   #v-main:not(.nerd-on) .mix-next-btn{min-height:42px!important}
 }
-html.in-site #s-back, html.in-site #s-lang{display:none!important}
+html.in-site #s-back, html.in-site #c-exit{display:none!important}
+#v-main:not(.nerd-on) .stage-box{position:relative}
+#v-main:not(.nerd-on) .stage-box #giro-over{inset:0;background:rgba(255,253,247,.96)}
+#rack-wrap.easy3 .fader-slot.e-dim{opacity:.4}
+.skip-mix{position:absolute;right:8px;bottom:8px;z-index:7;min-height:34px;padding:4px 12px;border-radius:999px;border:1.5px solid rgba(42,120,214,.55);background:rgba(255,255,255,.92);color:#1d2433;font:700 13.5px system-ui,sans-serif;cursor:pointer}
+.skip-mix[hidden]{display:none}
 #v-main:not(.nerd-on) .out-strip.easy-strip .onum.easy-box:not(.off){cursor:pointer}
 #rack-wrap.easy3 .e-track{position:absolute;left:6px;top:14px;bottom:14px;width:5px;border-radius:3px;background:rgba(29,36,51,.18);pointer-events:none;z-index:1}
 #rack-wrap.easy3 .e-track i{position:absolute;left:-6px;width:17px;height:9px;margin-bottom:-4px;border-radius:3px;background:#1d2433;box-shadow:0 1px 2px rgba(0,0,0,.35);transition:bottom .25s ease}
@@ -1027,6 +1032,7 @@ html.in-site #s-back, html.in-site #s-lang{display:none!important}
       </button>
       <div id="stage-slot"></div>
       <div class="out-strip" id="out-strip" hidden aria-live="polite"></div>
+      <button type="button" class="skip-mix" id="skip-mix" hidden>Uitleg overslaan: zelf mixen ▶</button>
       <p class="easy-diag" id="easy-diag" hidden aria-live="polite"></p>
       <p class="note-line zwaar-note" id="zwaar-note" hidden></p>
       <p class="mood-note" id="mood-note" hidden></p>
@@ -1154,7 +1160,7 @@ html.in-site #s-back, html.in-site #s-lang{display:none!important}
     <!-- 8. Nerd extra's: weken tot nieuwe Giro, alle 12 knoppen, jaaroverzicht per stad, link en kopieerknop -->
     <div class="nerd-extras" id="nerd-extras" hidden></div>
   </section>
-  <p class="foot page-foot"><a href="https://happyelectra.africa/" target="_blank" rel="noopener">https://happyelectra.africa/</a> · <span id="foot-ver">versie 0.238</span></p>
+  <p class="foot page-foot"><a href="https://happyelectra.africa/" target="_blank" rel="noopener">https://happyelectra.africa/</a> · <span id="foot-ver">versie 0.239</span></p>
 </div>
 
 <!-- WOORDCORRECTIE-VENSTER (Susu, Swahili, Twi en alle andere talen) -->
@@ -1178,9 +1184,9 @@ html.in-site #s-back, html.in-site #s-lang{display:none!important}
   </div>
 </div>
 
-<script src="../rekenhart.js?v=0.238"></script>
-<script src="../wassom.js?v=0.238"></script>
-<script src="i18n.js?v=0.238"></script>
+<script src="../rekenhart.js?v=0.239"></script>
+<script src="../wassom.js?v=0.239"></script>
+<script src="i18n.js?v=0.239"></script>
 <script>
 (function(){
   "use strict";
@@ -1586,6 +1592,7 @@ html.in-site #s-back, html.in-site #s-lang{display:none!important}
   function cleanForTTS(txt){
     return String(txt || "")
       .replace(/\bSst…?/g, "Stil.")
+      .replace(/▲/g, "pijltje omhoog").replace(/▼/g, "pijltje omlaag").replace(/[▶◀]/g, "").replace(/\s·\s/g, ", ").replace(/Zon \/ Regen/g, "Zon of Regen")
       .replace(/(GH₵|€|KSh|GNF|FCFA)\s*([0-9]+(?:[.,][0-9]+)*(?:\s*miljoen)?)/g, function(m, s, n){ return n + " " + CUR_SPOKEN[s]; })
       .replace(/GH₵/g, "cedi").replace(/FCFA/g, "CFA frank").replace(/KSh/g, "shilling").replace(/GNF/g, "Guinese frank")
       .replace(/−\s*/g, "min ").replace(/\+\s*(?=\d)/g, "plus ")
@@ -3341,6 +3348,7 @@ html.in-site #s-back, html.in-site #s-lang{display:none!important}
       say:[S("Kom maar terug op het erf! Alle zes schuiven samen!", { y:{ jump:{ wv:1, kl:1, fam:1, jv:1 } } }),
            W("En als het regent? Dan draai ik minder dagen. En de huur zakt vanzelf mee.", { rainFlash:1, wv:1 }, "Regenweek: minder dagen, lagere huur"),
            W(function(){ return "In een regenweek is de huur " + priceEasy(own("huurR")) + " per teil."; }, null, function(){ return "Regenhuur: " + priceEasy(own("huurR")) + " per teil"; }),
+           S("Omdat de huur dan lager is, houdt de wasvrouw per teil iets meer over. Zo vangen we haar op als het regent."),
            W("Iedereen houdt zijn vaste vergoeding. De reservepot van Mama en dochter vangt het verschil op.", { rainFlash:0, wv:0 }, "Vaste vergoedingen lopen door uit de reservepot.")] },
     /* ---------- DEEL 2: JIJ BENT DE DJ (één scherm: 6 schuiven en de knop Zon / Regen) ---------- */
     { id:"m_mix", v:2, speaker:"electra", interactive:"sun", showRainBtn:1, nextLbl:"Naar het slotfeest ▶", mode:"groove", layers:3, stage:"yard", rack:"all", lit:EALL, tap:EALL, out:[0,1,2,3],
@@ -3350,7 +3358,7 @@ html.in-site #s-back, html.in-site #s-lang{display:none!important}
            S("Zet de zes schuiven zoals het bij jullie in de wijk is."),
            S("Tik op een vakje bovenaan als je wilt weten wat het betekent."),
            S("En tik op Zon / Regen om een regenweek te proberen.")] },
-    { id:"e_slot", v:2, speaker:"both", endCard:1, full:1, mode:"groove", layers:3, stage:"yard", rack:"all", lit:EALL, out:[0,1,2,3],
+    { id:"e_slot", v:2, speaker:"both", endCard:1, full:1, mode:"groove", layers:3, stage:"yard", rack:0, lit:[], out:[0,1,2,3],
       say:[S("Mooi gemixt! Kijk, zo ziet jullie erf eruit.", { y:{ jump:{ wv:1, kl:1, fam:1, jv:1 } } }),
            S("Bedankt dat jullie meedansten! En dank je wel van Giro!"),
            W("Hoe vonden jullie het festival? Geef jullie sterren.", { card:1 })] },
@@ -3509,7 +3517,9 @@ html.in-site #s-back, html.in-site #s-lang{display:none!important}
       /* v5.9: tijdens de uitleg van DJ Giro: binnenplaats bovenaan; groot boven de 9 toetsen de muzikanten, met rustige fade */
       clearTimeout(giroFadeTimer);
       ensureYard(sc, R, force);
-      if(!gov){ gov = document.createElement("div"); gov.id = "giro-over"; gov.setAttribute("aria-hidden", "true"); ($("electra-rack") || $("rack-wrap")).appendChild(gov); }
+      var govPar = FLAVOR !== "nerd" ? $("stage-box") : ($("electra-rack") || $("rack-wrap")); /* 0.239: in Makkelijk staat Giro in het grote vlak; de schuiven blijven zichtbaar */
+      if(!gov){ gov = document.createElement("div"); gov.id = "giro-over"; gov.setAttribute("aria-hidden", "true"); govPar.appendChild(gov); }
+      else if(gov.parentNode !== govPar){ govPar.appendChild(gov); }
       if(!gov.firstChild || force || gov.getAttribute("data-on") !== "1"){ gov.innerHTML = buildGiroStageHTML(R); gov.setAttribute("data-on", "1"); }
       gov.hidden = false;
       requestAnimationFrame(function(){ if(gov && gov.getAttribute("data-on") === "1") gov.classList.add("show"); });
@@ -3529,6 +3539,7 @@ html.in-site #s-back, html.in-site #s-lang{display:none!important}
       if(sc.stage === "rollen") $("stage-slot").innerHTML = buildRollenHTML();
       else if(sc.stage === "geldstroom") $("stage-slot").innerHTML = buildGeldstroomHTML();
       else $("stage-slot").innerHTML = buildStageHTML(sc, curCue, R);
+      if(FLAVOR !== "nerd" && sc.stage === "dj"){ var dsv = $("stage-slot").querySelector("svg"); if(dsv) dsv.setAttribute("viewBox", "97 14 170 128"); } /* 0.239: DJ Electra groot in beeld, geen lege witte ruimte */
     }
   }
   function isMixStep(sc){ return !!(sc && sc.finale && FIN[finStep] === "mix"); }
@@ -3673,7 +3684,7 @@ html.in-site #s-back, html.in-site #s-lang{display:none!important}
     WV = (WV === 1) ? 0 : 1;
     yardWeather(pw);
     if(sc && sc.interactive === "sun") sunClicks++;
-    if(sc && sc.interactive === "sun"){ if(WV === 1) sayTap([S("Regenweek! Giro draait minder dagen en de huur zakt mee."), S("De vaste vergoedingen lopen door uit de reservepot.")], "electra"); else sayTap([S("Weer zon! Jullie keuzes zijn niet veranderd.")], "electra"); }
+    if(sc && sc.interactive === "sun"){ if(WV === 1) sayTap([S("Regenweek! Giro draait minder dagen en de huur zakt mee."), S("Omdat de huur lager is, houdt de wasvrouw per teil iets meer over."), S("De vaste vergoedingen lopen door uit de reservepot.")], "electra"); else sayTap([S("Weer zon! Jullie keuzes zijn niet veranderd.")], "electra"); }
     var R = calcWeek(null), dg = buildDiagnosis(R);
     playFaderPing(IX.vast, WV === 1 ? 0 : 2, dg.warn);
     renderOutputs(sc, true);
@@ -3978,7 +3989,7 @@ html.in-site #s-back, html.in-site #s-lang{display:none!important}
     function row(list){ return list.map(function(i){ var h = buildVertSlot(VARS[i], i, sc, focusIdx, upSvg, dnSvg, popIdx);
       var x = VARS[i], v = g(x.id), lo = x.opts[0], hi = x.opts[x.opts.length - 1], pk = Math.round(clamp((v - lo) / Math.max(1e-6, hi - lo), 0, 1) * 100);
       h = h.replace('<span class="f-bg" aria-hidden="true">', '<span class="e-track" aria-hidden="true"><i style="bottom:' + pk + '%"></i></span><span class="f-bg" aria-hidden="true">');
-      return curLit.indexOf(i) >= 0 ? h : h.replace('class="fader-slot ', 'class="fader-slot e-hide ').replace('<div class="fader-slot', '<div aria-hidden="true" class="fader-slot'); }).join(""); }
+      return curLit.indexOf(i) >= 0 ? h : h.replace('class="fader-slot ', 'class="fader-slot e-dim ').replace('<div class="fader-slot', '<div aria-hidden="true" class="fader-slot'); }).join(""); }
     r1.hidden = false; r2.hidden = false; rg.hidden = true; gtag.hidden = true; wn.hidden = true;
     r1.innerHTML = row(EE); r2.innerHTML = row(EG);
     r2.classList.add("giro-row"); r1.classList.add("electra-row");
@@ -4003,6 +4014,7 @@ html.in-site #s-back, html.in-site #s-lang{display:none!important}
       initAudio(); sayTap(EASY_UITLEG[k](calcWeek(null)), "electra");
     });
   })();
+  if($("skip-mix")) $("skip-mix").onclick = function(){ initAudio(); playScene(V2_START); };
   function bindFaderDrag(wrap){
     var fi = -1, y0 = null, moved = 0, STEP = 24;
     wrap.addEventListener("pointerdown", function(e){
@@ -4685,7 +4697,8 @@ html.in-site #s-back, html.in-site #s-lang{display:none!important}
     sceneStartedAt = Date.now(); paused = false; syncPauseIcon();
     var sc = SCENES[curIdx];
     setupIdx = -1;
-    if(sc.v === 1 && !sc.finale){ resetChoices(); updateGiroFilters(); } /* 0.237 (John 14-12): de show rekent altijd met de gewone getallen uit het Rekenhart */
+    if(sc.v === 1 && !sc.finale){ resetChoices(); updateGiroFilters(); }
+    var skp = $("skip-mix"); if(skp) skp.hidden = !(FLAVOR !== "nerd" && sc.v === 1 && curIdx >= 1); /* 0.237 (John 14-12): de show rekent altijd met de gewone getallen uit het Rekenhart */
     curEasyFocusVar = sc.focusVar || "";
     easyAndersOpen = false;
     if(sc.interactive === "setup"){
@@ -5255,7 +5268,7 @@ html.in-site #s-back, html.in-site #s-lang{display:none!important}
     set("fl-nerd", FT("Nerd"));
     set("f-edit", FT("Eigen getal"));
     set("custom-lbl", FT("Eigen getal"));
-    set("foot-ver", FT("versie") + " 0.238");
+    set("foot-ver", FT("versie") + " 0.239");
     var cper = $("c-per"); if(cper) cper.textContent = PER === "j" ? FT("Jaar") : (PER === "d" ? FT("Dag") : FT("Week"));
     var fper = $("f-per"); if(fper) fper.textContent = PER === "j" ? FT("Per jaar") : (PER === "d" ? FT("Per dag") : FT("Per week"));
     var wp = $("week-pill"); if(wp) wp.textContent = WV === 1 ? FT("Regenweek") : (WV === 2 ? FT("Topweek") : FT("Gewone week"));
