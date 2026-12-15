@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f3ec">
+<link rel="icon" href="/icon-192.png">
 <title>Teaser — Hi Happy Electra</title>
 <style>
 :root{
@@ -73,9 +74,36 @@ html,body{
   transform-origin:left center;transform:scaleX(0);
 }
 
-/* SHOT 0: Calm 3.2s Cold Open */
+/* SHOT 0: Unhurried 5.2s Cold Open with Try-out Festival + letter-by-letter subtitle */
 .start-screen{padding:0;background:#fffdf7}
 .start-bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.start-head{
+  position:absolute;left:16px;right:16px;top:162px;z-index:4;
+  text-align:center;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.start-title{
+  margin:0;font-size:30px;font-weight:900;color:#1d2433;line-height:1.08;
+  letter-spacing:-.02em;text-shadow:0 2px 14px rgba(255,253,247,.95);
+  opacity:0;
+}
+.start-sub{
+  margin:0;font-size:23px;font-weight:800;color:#2a3a8f;line-height:1.2;
+  min-height:1.3em;text-shadow:0 2px 12px rgba(255,253,247,.95);
+}
+.start-sub .tw-ch{
+  display:inline-block;opacity:0;transform:translateY(5px);
+  animation:twCharIn .24s ease-out forwards;
+}
+@keyframes twCharIn{
+  0%{opacity:0;transform:translateY(5px)}
+  100%{opacity:1;transform:translateY(0)}
+}
+@keyframes startTitleIn{
+  0%{opacity:0;transform:translateY(8px)}
+  100%{opacity:1;transform:translateY(0)}
+}
+.start-title.run-in{animation:startTitleIn .85s cubic-bezier(.22,1,.36,1) .55s forwards}
 .start-cta{
   position:absolute;left:14px;right:14px;bottom:18px;z-index:5;
   display:flex;flex-direction:column;align-items:center;
@@ -91,15 +119,15 @@ html,body{
 .play-big:active{transform:scale(.97)}
 
 @keyframes introSunGlide{
-  0%,22%{transform:translate(-98px,118px) scale(1.72)}
+  0%,20%{transform:translate(-98px,118px) scale(1.72)}
   100%{transform:translate(0,0) scale(1)}
 }
 @keyframes introFadeIn{
-  0%,32%{opacity:0}
+  0%,26%{opacity:0}
   100%{opacity:1}
 }
-.start-sun-glide{animation:introSunGlide 3.2s cubic-bezier(.25,.8,.25,1) forwards;transform-box:fill-box;transform-origin:center}
-.start-fade-in{animation:introFadeIn 3.2s ease-out forwards}
+.start-sun-glide{animation:introSunGlide 5.2s cubic-bezier(.25,.8,.25,1) forwards;transform-box:fill-box;transform-origin:center}
+.start-fade-in{animation:introFadeIn 5.2s ease-out forwards}
 
 /* SHOTS 1-4: Full-bleed portrait stage */
 .play-screen{padding:0;background:#0f172a}
@@ -145,50 +173,64 @@ html,body{
 }
 .ctrl-btn[aria-pressed="true"]{background:var(--indigo-soft);border-color:var(--indigo);color:var(--indigo)}
 
-/* CINEMA END CARD — Sleek twilight-indigo invitation, not an administrative form */
+/* CINEMA END CARD — Large, theatrical, sentence-by-sentence reveal */
 .end-screen{
-  justify-content:space-between;padding:24px 18px 18px;gap:14px;text-align:center;
+  justify-content:space-between;padding:22px 18px 16px;gap:12px;text-align:center;
   background:radial-gradient(circle at 50% 10%, #2a3a8f 0%, #17203a 46%, #0f172a 100%);
   color:#f8fafc;
 }
 .end-top{
-  flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
 }
 .end-sun-orb{
-  width:52px;height:52px;border-radius:50%;
+  width:48px;height:48px;border-radius:50%;
   background:radial-gradient(circle, #fde047 0%, #e0a019 65%, rgba(224,160,25,0) 100%);
   box-shadow:0 0 36px rgba(240,180,41,.48);
-  margin-bottom:2px;
+  margin-bottom:2px;opacity:0;
 }
 .end-kicker{
-  font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
-  color:#fde047;opacity:.92;
+  font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:#fde047;opacity:0;
 }
 .end-title{
-  margin:0;font-size:32px;font-weight:900;color:#ffffff;
-  line-height:1.06;letter-spacing:-.02em;
+  margin:0;font-size:34px;font-weight:900;color:#ffffff;
+  line-height:1.05;letter-spacing:-.02em;opacity:0;
 }
-.end-credit{margin:0;font-size:14px;font-weight:500;color:#cbd5e1}
-.end-honest{
-  margin:6px 0 0;font-size:18px;font-weight:800;color:#fef3c7;
-  line-height:1.28;max-width:290px;
+.end-credit{
+  margin:2px 0 0;font-size:20px;font-weight:800;color:#93c5fd;
+  letter-spacing:.01em;opacity:0;
 }
+.end-honest-wrap{
+  margin:8px 0 0;display:flex;flex-direction:column;align-items:center;gap:4px;
+}
+.end-honest-line{
+  margin:0;font-size:22px;font-weight:800;color:#fef3c7;
+  line-height:1.22;opacity:0;
+}
+.end-honest-line.l2{color:#ffffff}
 .end-meta{
   display:inline-flex;align-items:center;justify-content:center;gap:12px;
-  margin-top:4px;padding:6px 14px;border-radius:999px;
+  margin-top:6px;padding:6px 14px;border-radius:999px;
   background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
-  font-size:13px;font-weight:700;color:#e2e8f0;
+  font-size:13.5px;font-weight:700;color:#e2e8f0;
   opacity:0;
 }
 .end-meta-item{display:inline-flex;align-items:center;gap:5px}
 .end-meta-sep{opacity:.4}
 @keyframes endFadeUp{
-  0%{opacity:0;transform:translateY(8px)}
+  0%{opacity:0;transform:translateY(10px)}
   100%{opacity:1;transform:translateY(0)}
 }
-.end-screen.show-end .end-meta{animation:endFadeUp .45s cubic-bezier(.22,1,.36,1) .16s forwards}
+.end-screen.show-end .end-sun-orb{animation:endFadeUp .45s cubic-bezier(.22,1,.36,1) .08s forwards}
+.end-screen.show-end .end-kicker{animation:endFadeUp .45s cubic-bezier(.22,1,.36,1) .14s forwards}
+.end-screen.show-end .end-title{animation:endFadeUp .5s cubic-bezier(.22,1,.36,1) .24s forwards}
+.end-screen.show-end .end-credit{animation:endFadeUp .5s cubic-bezier(.22,1,.36,1) .85s forwards}
+.end-screen.show-end .end-honest-line.l1{animation:endFadeUp .5s cubic-bezier(.22,1,.36,1) 1.55s forwards}
+.end-screen.show-end .end-honest-line.l2{animation:endFadeUp .5s cubic-bezier(.22,1,.36,1) 2.25s forwards}
+.end-screen.show-end .end-meta{animation:endFadeUp .45s cubic-bezier(.22,1,.36,1) 2.85s forwards}
+.end-screen.show-end .end-actions{animation:endFadeUp .45s cubic-bezier(.22,1,.36,1) 2.95s forwards}
 
-.end-actions{display:flex;flex-direction:column;gap:9px;flex:0 0 auto}
+.end-actions{display:flex;flex-direction:column;gap:9px;flex:0 0 auto;opacity:0}
 .btn{
   min-height:46px;min-width:44px;padding:10px 14px;border-radius:13px;
   border:1.5px solid var(--line);background:var(--panel);color:var(--ink);
@@ -198,7 +240,7 @@ html,body{
 }
 .btn.primary{
   background:var(--sun);border-color:#f5c542;color:#111827;
-  min-height:56px;font-size:18px;font-weight:800;
+  min-height:56px;font-size:19px;font-weight:800;
   box-shadow:0 8px 24px rgba(224,160,25,.34);
 }
 .btn.primary:active{transform:scale(.98)}
@@ -253,63 +295,79 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 /* Smooth SVG Animations — ALL scoped to .playing .shot-g.active (ONLY transform & opacity per B5) */
 @keyframes coldOpenSun{0%,18%{transform:translate(-98px,118px) scale(1.65)}100%{transform:translate(0,0) scale(1)}}
 @keyframes enterFromLeft{0%{transform:translateX(-48px);opacity:0}100%{transform:translateX(0);opacity:1}}
-/* Shot 1: Clear, rhythmic downward drumming beats on top of barrel */
+/* Shot 1: Natural downward drumming beats on top of barrel */
 @keyframes drumArmL{
-  0%,100%{transform:rotate(-13deg) translateY(-5px)}
-  42%{transform:rotate(9deg) translateY(4px)}
-  58%{transform:rotate(4deg) translateY(1px)}
+  0%,100%{transform:rotate(-10deg) translateY(-4px)}
+  42%{transform:rotate(5deg) translateY(2px)}
+  58%{transform:rotate(2deg) translateY(0px)}
 }
 @keyframes drumArmR{
-  0%,100%{transform:rotate(9deg) translateY(4px)}
-  18%{transform:rotate(4deg) translateY(1px)}
-  52%{transform:rotate(-13deg) translateY(-5px)}
+  0%,100%{transform:rotate(5deg) translateY(2px)}
+  18%{transform:rotate(2deg) translateY(0px)}
+  52%{transform:rotate(-10deg) translateY(-4px)}
 }
 @keyframes drumRippleL{0%,38%{transform:scale(.5);opacity:0}44%{transform:scale(.75);opacity:.92}100%{transform:scale(1.65);opacity:0}}
 @keyframes drumRippleR{0%{transform:scale(.75);opacity:.92}56%{transform:scale(1.65);opacity:0}100%{transform:scale(.5);opacity:0}}
-@keyframes scrubMove{0%,100%{transform:translateX(-4px) rotate(-4deg)}50%{transform:translateX(10px) rotate(6deg)}}
-/* Shot 2: Mysterious silhouette glimpse of Giro spinning in the shadow */
-@keyframes giroSilhouette{0%,32%{opacity:0;transform:translateX(28px) scale(.9)}62%,100%{opacity:1;transform:translateX(0) scale(1)}}
+/* Shot 2: Washerwoman scrubs, then pauses and looks up toward Giro when it glides in */
+@keyframes scrubPause{
+  0%{transform:translateX(-3px) rotate(-3deg)}
+  11%{transform:translateX(9px) rotate(5deg)}
+  22%{transform:translateX(-3px) rotate(-3deg)}
+  33%{transform:translateX(9px) rotate(5deg)}
+  44%{transform:translateX(-1px) rotate(-1deg)}
+  54%,100%{transform:translateX(2px) translateY(-5px) rotate(-8deg)}
+}
+@keyframes womanLookUp{
+  0%,44%{transform:rotate(0deg) translate(0,0)}
+  58%,100%{transform:rotate(-16deg) translate(2px,-3px)}
+}
+@keyframes giroGlimpse{0%,30%{opacity:0;transform:translateX(36px) scale(.92)}62%,100%{opacity:1;transform:translateX(0) scale(1)}}
 @keyframes spinFace{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @keyframes sunPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
-/* Shot 3: Slow cloud glide (0-1.35s) -> 1.0s dead silence (1.35-2.35s) -> lightning + thunder + windy rain (2.35s+) */
+/* Shot 3: Sun shines & Giro spins happy (0-30%) -> cloud covers sun + 1.0s silence + Giro stops sad (30%+) -> lightning & rain under cloud (52%+) */
 @keyframes cloudSlideSlow{0%{transform:translateX(-240px);opacity:.72}30%,100%{transform:translateX(0);opacity:1}}
 @keyframes stormDarken{0%,22%{opacity:0}34%,100%{opacity:.42}}
 @keyframes stormSway{0%,50%{transform:translateX(0)}58%{transform:translateX(-4px)}66%{transform:translateX(4px)}78%{transform:translateX(-3px)}100%{transform:translateX(0)}}
-@keyframes rainStreak{0%{transform:translate(16px,-26px);opacity:0}18%{opacity:.95}85%{opacity:.9}100%{transform:translate(-34px,120px);opacity:0}}
+@keyframes s3HappyHide{0%,28%{opacity:1}33%,100%{opacity:0}}
+@keyframes s3SadShow{0%,28%{opacity:0}33%,100%{opacity:1}}
+@keyframes rainStreak{0%{transform:translate(10px,-22px);opacity:0}18%{opacity:.95}85%{opacity:.9}100%{transform:translate(-26px,125px);opacity:0}}
 @keyframes lightningFlash{0%,51%,57%,62%,100%{opacity:0}53%{opacity:.95}59%{opacity:.68}}
-/* Shot 4: Hold tension! Slider hesitates/moves -> faces subtly tilt & react (choice/stakes without numbers) */
+/* Shot 4: TRUE DILEMMA — Slider down -> left worried, right calm, yard dims; Slider up -> left happy, right WORRIED (trade-off!), ends on tension! */
 @keyframes sliderChoice{
-  0%,14%{transform:translateY(0)}
-  34%{transform:translateY(28px)}
-  50%{transform:translateY(24px)}
-  72%{transform:translateY(-16px)}
-  86%,100%{transform:translateY(-8px)}
+  0%,16%{transform:translateY(0)}
+  34%,46%{transform:translateY(28px)}
+  66%,78%{transform:translateY(-24px)}
+  88%,100%{transform:translateY(-18px)}
 }
 @keyframes sliderCounter{
-  0%,18%{transform:translateY(0)}
-  40%{transform:translateY(-12px)}
-  74%{transform:translateY(10px)}
-  100%{transform:translateY(4px)}
+  0%,16%{transform:translateY(0)}
+  36%,48%{transform:translateY(-10px)}
+  68%,100%{transform:translateY(14px)}
 }
-@keyframes faceTilt{
-  0%,22%{transform:rotate(0deg)}
-  36%,54%{transform:rotate(-8deg) translateY(2px)}
-  74%,100%{transform:rotate(3deg)}
+@keyframes leftFaceTilt{
+  0%,18%{transform:rotate(0deg)}
+  30%,46%{transform:rotate(-9deg) translateY(2px)}
+  62%,100%{transform:rotate(3deg) translateY(-1px)}
 }
-@keyframes faceWorryShow{
-  0%,26%{opacity:0}
-  36%,56%{opacity:1}
-  70%,100%{opacity:0}
+@keyframes rightFaceTilt{
+  0%,50%{transform:rotate(0deg)}
+  66%,100%{transform:rotate(9deg) translateY(2px)}
 }
-@keyframes faceCalmHide{
-  0%,26%{opacity:1}
-  36%,56%{opacity:0}
-  70%,100%{opacity:1}
+@keyframes leftWorry{0%,24%{opacity:0}32%,48%{opacity:1}58%,100%{opacity:0}}
+@keyframes leftHappy{0%,24%{opacity:1}32%,48%{opacity:0}58%,100%{opacity:1}}
+@keyframes rightWorry{0%,54%{opacity:0}64%,100%{opacity:1}}
+@keyframes rightHappy{0%,54%{opacity:1}64%,100%{opacity:0}}
+@keyframes yardGlow{
+  0%,18%{opacity:.45;transform:scale(.96)}
+  34%,46%{opacity:.14;transform:scale(.88)}
+  66%,78%{opacity:.96;transform:scale(1.08)}
+  88%,100%{opacity:.68;transform:scale(1.02)}
 }
-@keyframes stakeGlow{
-  0%,24%{opacity:.22;transform:scale(.94)}
-  42%,56%{opacity:.9;transform:scale(1.08)}
-  74%,100%{opacity:.5;transform:scale(1)}
+@keyframes yardPotBright{
+  0%,18%{opacity:.55}
+  34%,46%{opacity:.22}
+  66%,78%{opacity:1}
+  88%,100%{opacity:.78}
 }
 @keyframes pulseRing{0%,100%{transform:scale(.88);opacity:.32}50%{transform:scale(1.18);opacity:.88}}
 @keyframes mistFall{0%{transform:translate(10px,-18px);opacity:0}25%{opacity:.25}85%{opacity:.2}100%{transform:translate(-18px,90px);opacity:0}}
@@ -320,39 +378,50 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .playing .shot-g.active .anim-hr{animation:drumArmR .56s ease-in-out infinite;transform-box:fill-box;transform-origin:left top}
 .playing .shot-g.active .anim-ripple-l{animation:drumRippleL .56s ease-out infinite;transform-box:fill-box;transform-origin:center}
 .playing .shot-g.active .anim-ripple-r{animation:drumRippleR .56s ease-out infinite;transform-box:fill-box;transform-origin:center}
-.playing .shot-g.active .anim-scrub{animation:scrubMove .56s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.playing .shot-g.active .anim-glimpse{animation:giroSilhouette 3.8s cubic-bezier(.22,1,.36,1) forwards;transform-box:fill-box;transform-origin:center}
+.playing .shot-g.active .anim-scrub{animation:scrubPause 4.0s ease-in-out forwards;transform-box:fill-box;transform-origin:left top}
+.playing .shot-g.active .anim-woman-look{animation:womanLookUp 4.0s ease-in-out forwards;transform-box:fill-box;transform-origin:center}
+.playing .shot-g.active .anim-glimpse{animation:giroGlimpse 3.8s cubic-bezier(.22,1,.36,1) forwards;transform-box:fill-box;transform-origin:center}
 .playing .shot-g.active .anim-spin-face{animation:spinFace 2.2s linear infinite;transform-box:fill-box;transform-origin:center}
 .playing .shot-g.active .anim-sun{animation:sunPulse 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 .playing .shot-g.active .anim-cloud-slow{animation:cloudSlideSlow 4.5s ease-in-out forwards}
 .playing .shot-g.active .anim-darken{animation:stormDarken 4.5s ease-in-out forwards}
 .playing .shot-g.active .anim-storm{animation:stormSway 4.5s ease-in-out forwards}
+.playing .shot-g.active .anim-s3-happy{animation:s3HappyHide 4.5s linear forwards}
+.playing .shot-g.active .anim-s3-sad{animation:s3SadShow 4.5s linear forwards}
 .playing .shot-g.active .anim-rain1{animation:rainStreak .75s linear 2.35s infinite}
 .playing .shot-g.active .anim-rain2{animation:rainStreak .75s linear 2.58s infinite}
 .playing .shot-g.active .anim-rain3{animation:rainStreak .75s linear 2.80s infinite}
 .playing .shot-g.active .anim-bolt{animation:lightningFlash 4.5s linear forwards}
-.playing .shot-g.active .anim-slider-choice{animation:sliderChoice 4.8s ease-in-out forwards}
-.playing .shot-g.active .anim-slider-counter{animation:sliderCounter 4.8s ease-in-out forwards}
-.playing .shot-g.active .anim-face-tilt{animation:faceTilt 4.8s ease-in-out forwards;transform-box:fill-box;transform-origin:center}
-.playing .shot-g.active .anim-worry{animation:faceWorryShow 4.8s ease-in-out forwards}
-.playing .shot-g.active .anim-calm{animation:faceCalmHide 4.8s ease-in-out forwards}
-.playing .shot-g.active .anim-stake{animation:stakeGlow 4.8s ease-in-out forwards;transform-box:fill-box;transform-origin:center}
+.playing .shot-g.active .anim-slider-choice{animation:sliderChoice 5.0s ease-in-out forwards}
+.playing .shot-g.active .anim-slider-counter{animation:sliderCounter 5.0s ease-in-out forwards}
+.playing .shot-g.active .anim-left-tilt{animation:leftFaceTilt 5.0s ease-in-out forwards;transform-box:fill-box;transform-origin:center}
+.playing .shot-g.active .anim-right-tilt{animation:rightFaceTilt 5.0s ease-in-out forwards;transform-box:fill-box;transform-origin:center}
+.playing .shot-g.active .anim-left-worry{animation:leftWorry 5.0s ease-in-out forwards}
+.playing .shot-g.active .anim-left-happy{animation:leftHappy 5.0s ease-in-out forwards}
+.playing .shot-g.active .anim-right-worry{animation:rightWorry 5.0s ease-in-out forwards}
+.playing .shot-g.active .anim-right-happy{animation:rightHappy 5.0s ease-in-out forwards}
+.playing .shot-g.active .anim-yard-glow{animation:yardGlow 5.0s ease-in-out forwards;transform-box:fill-box;transform-origin:center}
+.playing .shot-g.active .anim-yard-pot{animation:yardPotBright 5.0s ease-in-out forwards}
 .playing .shot-g.active .anim-pulse{animation:pulseRing 1.3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 .playing .shot-g.active .anim-mist{animation:mistFall 1.1s linear infinite}
 
 .paused *{animation-play-state:paused!important}
 
 @media (prefers-reduced-motion:reduce){
-  .start-sun-glide,.start-fade-in,.playing .shot-g.active [class*="anim-"],.end-screen.show-end .end-meta{animation:none!important;opacity:1!important}
+  .start-sun-glide,.start-fade-in,.start-title.run-in,.start-sub .tw-ch,.playing .shot-g.active [class*="anim-"],.end-screen.show-end *{animation:none!important;opacity:1!important;transform:none!important}
   .shot-g,.caption-pill{transition:opacity .25s ease!important;transform:none!important}
 }
 
 @media (max-height:660px){
   .app{padding:6px 8px 6px;gap:4px}
-  .end-screen{gap:10px;padding:16px 14px 14px}
-  .end-sun-orb{width:42px;height:42px}
-  .end-title{font-size:27px}
-  .end-honest{font-size:16.5px}
+  .start-head{top:148px}
+  .start-title{font-size:26px}
+  .start-sub{font-size:20px}
+  .end-screen{gap:8px;padding:16px 14px 12px}
+  .end-sun-orb{width:40px;height:40px}
+  .end-title{font-size:29px}
+  .end-credit{font-size:18px}
+  .end-honest-line{font-size:19.5px}
   .caption-pill{font-size:22px;padding:7px 13px}
   .q-screen{gap:8px;padding:12px}
   .q-opt{min-height:44px;padding:7px 10px;font-size:14px}
@@ -375,7 +444,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   </header>
 
   <main class="stage-card" id="stage-card">
-    <!-- SHOT 0: Calm 3.2s Cold Open -->
+    <!-- SHOT 0: Unhurried 5.2s Cold Open with centered drum, Try-out Festival + letter-by-letter subtitle -->
     <section class="screen start-screen" id="scr-start" aria-label="Start">
       <svg class="start-bg" viewBox="0 0 340 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Blauw vat en warme zon">
         <defs>
@@ -389,7 +458,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
           <path d="M0 375 V240 L74 212 L148 240 V375 M196 375 V225 L270 202 L340 230 V375" fill="#e5d8be"/>
           <rect x="0" y="375" width="340" height="165" fill="#dfd3bc"/>
           <rect x="0" y="375" width="340" height="12" fill="url(#pat-city-start)" opacity=".75"/>
-          <g transform="translate(154,300)">
+          <!-- Centered blue drum under the sun for a calm, balanced cold open -->
+          <g transform="translate(90,308)">
             <ellipse cx="82" cy="94" rx="82" ry="12" fill="#bfb195"/>
             <rect x="8" y="14" width="144" height="78" rx="18" fill="#1e6ab8" stroke="#13457a" stroke-width="3.5"/>
             <rect x="44" y="12" width="12" height="82" rx="4" fill="#13457a"/>
@@ -410,6 +480,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
           </g>
         </g>
       </svg>
+      <div class="start-head" aria-live="polite">
+        <h1 class="start-title run-in" id="start-title">Try-out Festival</h1>
+        <p class="start-sub" id="start-sub">Wat als we…?</p>
+      </div>
       <div class="start-cta" id="start-cta">
         <button type="button" class="play-big" id="btn-start">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
@@ -418,7 +492,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       </div>
     </section>
 
-    <!-- SHOTS 1-4: TRUE 18-SECOND CINEMA TEASER (Rhythm, mystery, storm-silence, choice-tension cliffhanger — NO spoilers, NO robotic TTS) -->
+    <!-- SHOTS 1-4: TRUE 18-SECOND CINEMA TEASER (Rhythm, mystery, storm-silence, true dilemma cliffhanger — NO spoilers, NO robotic TTS) -->
     <section class="screen play-screen" id="scr-play" hidden aria-label="Teaser">
       <div class="prog-wrap"><div class="prog-bar" id="prog-bar"></div></div>
       <div class="pause-badge" id="pause-badge" hidden>
@@ -466,6 +540,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
                 <rect x="30" y="122" width="104" height="78" rx="18" fill="#e1efff" stroke="#1868b2" stroke-width="6.5"/>
               </g>
             </g>
+            <!-- Standard Giro face on plastic drum (consistent with rainy face: light circle, 4 arc segments, 2 dot eyes, minimalist mouth) -->
+            <g id="giro-face-happy">
+              <circle cx="0" cy="0" r="28" fill="#f4f9ff" stroke="#1868b2" stroke-width="6" stroke-dasharray="26 18"/>
+              <circle cx="-10" cy="-6" r="4" fill="#1d2433"/>
+              <circle cx="10" cy="-6" r="4" fill="#1d2433"/>
+              <path d="M-10 7 Q0 16 10 7" fill="none" stroke="#1d2433" stroke-width="3.8" stroke-linecap="round"/>
+            </g>
             <g id="giro-face-stop">
               <circle cx="0" cy="0" r="28" fill="#eef4fb" stroke="#475569" stroke-width="6" stroke-dasharray="26 18"/>
               <circle cx="-10" cy="-5" r="4" fill="#1d2433"/>
@@ -496,35 +577,39 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
               <g transform="translate(30,14)"><ellipse class="anim-ripple-l" cx="0" cy="0" rx="22" ry="6" fill="none" stroke="#ffd84d" stroke-width="4" opacity="0"/></g>
               <g transform="translate(64,14)"><ellipse class="anim-ripple-r" cx="0" cy="0" rx="22" ry="6" fill="none" stroke="#ffd84d" stroke-width="4" opacity="0"/></g>
             </g>
-            <!-- Drumming man at exact match-cut anchor (26,204); NO abrupt clothing color flash -->
+            <!-- Drumming man at exact match-cut anchor (26,204); natural elbows/hands & confident challenging grin -->
             <g transform="translate(26,204)">
               <g class="anim-enter-l">
                 <ellipse cx="64" cy="196" rx="40" ry="8" fill="#bfb195"/>
-                <!-- Back arm behind torso & head so it never overlaps face -->
-                <g transform="translate(114,82)">
+                <!-- Back arm: natural downward-bent elbow and relaxed flat drumming hand -->
+                <g transform="translate(112,84)">
                   <g class="anim-hr">
-                    <path d="M0 0 L34 -2 L68 24" fill="none" stroke="#4a2c1c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-                    <ellipse cx="74" cy="27" rx="12" ry="7" fill="#4a2c1c"/>
+                    <path d="M0 0 L18 18 L54 24" fill="none" stroke="#4a2c1c" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M50 21 C57 19 66 20 69 24 C70 27 64 29 57 29 C51 29 48 25 50 21 Z" fill="#4a2c1c"/>
                   </g>
                 </g>
                 <path d="M44 138 L38 190 M74 138 L80 190" stroke="#1e3a5f" stroke-width="14" stroke-linecap="round"/>
                 <path d="M36 142 C32 98 54 64 90 60 C114 58 128 72 134 90 L108 116 C92 106 80 114 78 142 Z" fill="#0f7a8a" stroke="#084c57" stroke-width="3"/>
                 <circle cx="128" cy="54" r="22" fill="#5c3824"/>
-                <path d="M108 46 C112 28 144 28 148 44 C138 38 118 38 108 46 Z" fill="#1d2433"/>
-                <circle cx="136" cy="53" r="2.6" fill="#fff"/>
-                <line x1="132" y1="63" x2="142" y2="63" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
-                <!-- Front arm raised & drumming downward onto barrel top -->
-                <g transform="translate(104,86)">
+                <!-- Clean high hairline so brow never looks angry -->
+                <path d="M108 42 C113 26 143 26 147 41 C138 34 118 34 108 42 Z" fill="#1d2433"/>
+                <!-- Playful, confident ("uitdagend") expression: relaxed raised brow, bright eye, inviting grin -->
+                <path d="M131 46 Q137 42.5 143 46" fill="none" stroke="#1d2433" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="136" cy="52" r="3" fill="#fff"/>
+                <circle cx="137" cy="52" r="1.4" fill="#1d2433"/>
+                <path d="M130 61.5 Q138 67.5 145 59.5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Front arm: natural downward-bent elbow and relaxed flat drumming hand -->
+                <g transform="translate(98,88)">
                   <g class="anim-hl">
-                    <path d="M0 0 L24 -4 L46 22" fill="none" stroke="#5c3824" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-                    <ellipse cx="52" cy="25" rx="13" ry="7.5" fill="#5c3824"/>
+                    <path d="M0 0 L15 20 L43 22" fill="none" stroke="#5c3824" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M39 19 C46 17 56 18 59 22 C60 25 54 27 46 27 C40 27 37 23 39 19 Z" fill="#5c3824"/>
                   </g>
                 </g>
               </g>
             </g>
           </g>
 
-          <!-- SHOT 2 (4.5 - 8.5s): HET CONTRAST — Exact match-cut (26,204) + mysterious silhouette glimpse of spinning Giro detail -->
+          <!-- SHOT 2 (4.5 - 8.5s): HET CONTRAST — Exact match-cut (26,204) + washerwoman pauses & looks up toward Giro (standard face on drum) -->
           <g class="shot-g" id="shot-2">
             <rect width="340" height="540" fill="url(#sky-warm)"/>
             <path d="M0 375 V240 L74 212 L148 240 V375 M196 375 V225 L270 202 L340 230 V375" fill="#ede4d2"/>
@@ -536,31 +621,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
                 <circle r="36" fill="#f0b429"/>
               </g>
             </g>
-            <!-- Mysterious silhouette & spinning 4-arc detail of Giro (does NOT give away the full smiling machine!) -->
+            <!-- Giro glides in from right in warm golden aura with standard circular face on the plastic drum -->
             <g transform="translate(176,158)">
               <g class="anim-glimpse" opacity="0">
-                <circle cx="82" cy="156" r="82" fill="#fde047" opacity=".26"/>
-                <ellipse cx="82" cy="242" rx="68" ry="10" fill="#bfb39a" opacity=".7"/>
-                <!-- Silhouette frame -->
-                <path d="M26 238 V66 M138 238 V78 M26 202 H138" fill="none" stroke="#1e293b" stroke-width="7.5" stroke-linecap="round" opacity=".78"/>
-                <!-- Rim-lit solar panel silhouette with faint golden glint & grid -->
-                <polygon points="-2,48 164,66 156,92 -10,74" fill="#1e293b" stroke="#f0b429" stroke-width="3.5" stroke-linejoin="round" opacity=".86"/>
-                <g stroke="#f0b429" stroke-width="1.3" opacity=".4">
-                  <line x1="-6" y1="61" x2="160" y2="79"/>
-                  <line x1="39" y1="52.5" x2="31" y2="78.5"/>
-                  <line x1="81" y1="57" x2="73" y2="83"/>
-                  <line x1="123" y1="61.5" x2="115" y2="87.5"/>
-                </g>
-                <!-- Shadowed drum shell -->
-                <g transform="rotate(-12 82 162)">
-                  <rect x="30" y="122" width="104" height="78" rx="18" fill="#1e293b" stroke="#38bdf8" stroke-width="4" opacity=".88"/>
-                </g>
-                <!-- Only the glowing 4-arc blue ring spinning in the shadows (no face reveal yet!) -->
+                <circle cx="82" cy="156" r="84" fill="#fde047" opacity=".28"/>
+                <use href="#giro-frame" opacity=".92"/>
+                <use href="#giro-drum-shell" opacity=".95"/>
                 <g transform="translate(82,161)">
-                  <g class="anim-spin-face">
-                    <circle cx="0" cy="0" r="28" fill="none" stroke="#38bdf8" stroke-width="6" stroke-dasharray="26 18"/>
-                    <circle cx="0" cy="0" r="14" fill="none" stroke="#fde047" stroke-width="2.2" stroke-dasharray="10 12" opacity=".7"/>
-                  </g>
+                  <g class="anim-spin-face"><use href="#giro-face-happy"/></g>
                 </g>
               </g>
             </g>
@@ -570,16 +638,21 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
               <path d="M0 12 L15 62 H105 L120 12 Z" fill="#5b6e8a" stroke="#2d3548" stroke-width="3.5"/>
               <ellipse cx="60" cy="12" rx="60" ry="13" fill="#9bc7f0" stroke="#2d3548" stroke-width="3.5"/>
             </g>
-            <!-- Pixel-exact match-cut with Shot 1 at (26,204); NO abrupt clothing color flash -->
+            <!-- Pixel-exact match-cut with Shot 1 at (26,204); pauses scrubbing & looks up at Giro -->
             <g transform="translate(26,204)">
               <ellipse cx="64" cy="196" rx="40" ry="8" fill="#cfc3a8"/>
               <path d="M44 138 L38 190 M74 138 L80 190" stroke="#5c3824" stroke-width="11" stroke-linecap="round"/>
               <path d="M36 142 C32 98 54 64 90 60 C114 58 128 72 134 90 L108 116 C92 106 80 114 78 142 Z" fill="url(#pat-blocks)" stroke="#8c270c" stroke-width="3.5" stroke-linejoin="round"/>
-              <circle cx="128" cy="54" r="22" fill="#5c3824"/>
-              <path d="M107 45 C111 26 145 26 149 45 C139 37 117 37 107 45 Z" fill="#d94e28" stroke="#8c270c" stroke-width="2.5"/>
-              <circle cx="121" cy="52" r="2.6" fill="#fff"/><circle cx="135" cy="52" r="2.6" fill="#fff"/>
-              <path d="M122 63 Q128 60 134 63" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
-              <path d="M142 46 C142 46 138 52 138 54 A4 4 0 0 0 146 54 C146 52 142 46 142 46 Z" fill="#93c5fd"/>
+              <!-- Head nested so transform + animation never collide; tilts up toward Giro -->
+              <g transform="translate(128,54)">
+                <g class="anim-woman-look">
+                  <circle cx="0" cy="0" r="22" fill="#5c3824"/>
+                  <path d="M-21 -9 C-17 -28 17 -28 21 -9 C11 -17 -11 -17 -21 -9 Z" fill="#d94e28" stroke="#8c270c" stroke-width="2.5"/>
+                  <circle cx="-7" cy="-2" r="2.6" fill="#fff"/><circle cx="7" cy="-2" r="2.6" fill="#fff"/>
+                  <path d="M-6 9 Q0 6 6 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M14 -8 C14 -8 10 -2 10 0 A4 4 0 0 0 18 0 C18 -2 14 -8 14 -8 Z" fill="#93c5fd"/>
+                </g>
+              </g>
               <g transform="translate(114,82)">
                 <g class="anim-scrub">
                   <path d="M0 0 L42 52" stroke="#5c3824" stroke-width="11" stroke-linecap="round"/>
@@ -590,7 +663,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
             </g>
           </g>
 
-          <!-- SHOT 3 (8.5 - 13.0s): DE SPANNING — Beat continues while cloud glides -> 1.0s hard silence -> lightning + thunder + caption drops in! -->
+          <!-- SHOT 3 (8.5 - 13.0s): DE SPANNING — Giro spins happy while sun shines -> cloud covers sun + 1.0s silence + caption + Giro stops sad -> lightning & rain UNDER the cloud -->
           <g class="shot-g" id="shot-3">
             <g class="anim-storm">
               <rect width="340" height="540" fill="url(#sky-rain)"/>
@@ -606,30 +679,40 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
                   <path d="M26 76 H178 C198 76 208 54 190 42 C188 16 156 2 134 18 C118 -4 76 0 66 28 C38 26 14 52 26 76 Z" fill="#334155" stroke="#1e293b" stroke-width="3.5"/>
                 </g>
               </g>
+              <!-- Lightning strikes directly out of the cloud on the right -->
               <g class="anim-bolt" opacity="0">
                 <rect width="340" height="365" fill="#fef08a" opacity=".32"/>
-                <polygon points="104,126 82,182 102,182 76,242 124,172 102,172 122,126" fill="#fde047" stroke="#f59e0b" stroke-width="2"/>
+                <polygon points="234,126 212,182 232,182 208,242 254,172 232,172 252,126" fill="#fde047" stroke="#f59e0b" stroke-width="2"/>
               </g>
+              <!-- Rain falls directly underneath the cloud (x = 178..330) -->
               <g stroke="#1d4ed8" stroke-width="3.2" stroke-linecap="round">
                 <g class="anim-rain1" opacity="0">
-                  <line x1="66" y1="146" x2="46" y2="184"/><line x1="138" y1="140" x2="118" y2="178"/><line x1="214" y1="148" x2="194" y2="186"/><line x1="284" y1="142" x2="264" y2="180"/>
+                  <line x1="184" y1="138" x2="168" y2="176"/><line x1="224" y1="134" x2="208" y2="172"/><line x1="268" y1="140" x2="252" y2="178"/><line x1="312" y1="136" x2="296" y2="174"/>
                 </g>
                 <g class="anim-rain2" opacity="0">
-                  <line x1="94" y1="166" x2="74" y2="204"/><line x1="172" y1="160" x2="152" y2="198"/><line x1="246" y1="168" x2="226" y2="206"/>
+                  <line x1="202" y1="158" x2="186" y2="196"/><line x1="248" y1="154" x2="232" y2="192"/><line x1="292" y1="160" x2="276" y2="198"/><line x1="328" y1="156" x2="312" y2="194"/>
                 </g>
                 <g class="anim-rain3" opacity="0">
-                  <line x1="48" y1="188" x2="28" y2="226"/><line x1="128" y1="196" x2="108" y2="234"/><line x1="206" y1="190" x2="186" y2="228"/><line x1="296" y1="194" x2="276" y2="232"/>
+                  <line x1="176" y1="182" x2="160" y2="220"/><line x1="220" y1="186" x2="204" y2="224"/><line x1="266" y1="182" x2="250" y2="220"/><line x1="310" y1="186" x2="294" y2="224"/>
                 </g>
               </g>
+              <!-- Giro: spins happy while sun shines (0-1.35s), then stops & looks sad when cloud covers sun (1.35s+) -->
               <g transform="translate(152,165)">
                 <use href="#giro-frame" opacity=".9"/>
                 <use href="#giro-drum-shell" opacity=".92"/>
-                <g transform="translate(82,161)"><use href="#giro-face-stop"/></g>
+                <g transform="translate(82,161)">
+                  <g class="anim-s3-happy">
+                    <g class="anim-spin-face"><use href="#giro-face-happy"/></g>
+                  </g>
+                  <g class="anim-s3-sad" opacity="0">
+                    <use href="#giro-face-stop"/>
+                  </g>
+                </g>
               </g>
             </g>
           </g>
 
-          <!-- SHOT 4 (13.0 - 18.0s): DE KEUZE-CLIFFHANGER — Hold storm tension! Slider moves -> face hesitates/tilts (stakes felt, zero numbers, zero party) -->
+          <!-- SHOT 4 (13.0 - 18.0s): TRUE DILEMMA CLIFFHANGER — Slider down: left worried / right calm / yard dims; Slider up: left happy / right WORRIED (trade-off!); ends on tension -->
           <g class="shot-g" id="shot-4">
             <rect width="340" height="540" fill="url(#sky-tension)"/>
             <!-- Subtle lingering rain mist in background (keeps Shot 3 tension alive) -->
@@ -643,45 +726,52 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
             <!-- Soft amber tension glow behind console -->
             <circle cx="170" cy="316" r="132" fill="#f0b429" opacity=".11"/>
 
-            <!-- Three minimalist compound faces reacting subtly to the slider (NO amounts, NO scoreboard text!) -->
-            <!-- Left medallion: Washerwoman (tilts & hesitates when slider dips) -->
+            <!-- Left medallion: Washerwoman (worried when slider dips, relieved/happy when slider rises) -->
             <g transform="translate(60,152)">
-              <g class="anim-stake" opacity=".3"><circle r="40" fill="none" stroke="#f0b429" stroke-width="2.5"/></g>
+              <g class="anim-left-worry" opacity="0"><circle r="39" fill="none" stroke="#f59e0b" stroke-width="2.8"/></g>
+              <g class="anim-left-happy"><circle r="38" fill="none" stroke="#34d399" stroke-width="2.4" opacity=".65"/></g>
               <circle r="33" fill="#17203a" stroke="#475569" stroke-width="2.5"/>
-              <g class="anim-face-tilt">
+              <g class="anim-left-tilt">
                 <circle cx="0" cy="2" r="19" fill="#5c3824"/>
                 <path d="M-19 -4 C-15 -21 15 -21 19 -4 C9 -12 -9 -12 -19 -4 Z" fill="#d94e28"/>
                 <circle cx="-6.5" cy="1" r="2.4" fill="#fff"/><circle cx="6.5" cy="1" r="2.4" fill="#fff"/>
-                <path class="anim-calm" d="M-6 10 Q0 14 6 10" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>
-                <path class="anim-worry" d="M-6.5 13 Q0 8 6.5 13" fill="none" stroke="#fde047" stroke-width="2.5" stroke-linecap="round" opacity="0"/>
+                <path class="anim-left-happy" d="M-6.5 9.5 Q0 15.5 6.5 9.5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+                <path class="anim-left-worry" d="M-6.5 13 Q0 7.5 6.5 13" fill="none" stroke="#fde047" stroke-width="2.5" stroke-linecap="round" opacity="0"/>
               </g>
             </g>
 
-            <!-- Center medallion (focal): Compound / Yard silhouette with amber pulse -->
+            <!-- Center medallion (focal): Compound Yard & Golden Pot — visibly dims/brightens in sync with the slider -->
             <g transform="translate(170,130)">
-              <g class="anim-stake" opacity=".35"><circle r="49" fill="none" stroke="#f0b429" stroke-width="3"/></g>
-              <circle r="41" fill="#17203a" stroke="#f0b429" stroke-width="3"/>
-              <g class="anim-face-tilt">
-                <!-- Compound roof & warm doorway -->
-                <path d="M-21 6 L0 -15 L21 6 V21 H-21 Z" fill="#334155" stroke="#cbd5e1" stroke-width="2.5" stroke-linejoin="round"/>
-                <rect x="-7" y="6" width="14" height="15" rx="2" fill="#f0b429"/>
-                <circle cx="0" cy="-21" r="5.5" fill="#fde047" opacity=".85"/>
+              <g class="anim-yard-glow" opacity=".45">
+                <circle r="50" fill="#f0b429" opacity=".2"/>
+                <circle r="48" fill="none" stroke="#f0b429" stroke-width="3"/>
+              </g>
+              <circle r="41" fill="#17203a" stroke="#f0b429" stroke-width="2.8"/>
+              <!-- Compound roof + glowing yard pot -->
+              <path d="M-23 2 L0 -18 L23 2" fill="none" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M-18 2 V22 H18 V2" fill="#1e293b" stroke="#94a3b8" stroke-width="2.2" stroke-linejoin="round"/>
+              <g class="anim-yard-pot" opacity=".55">
+                <!-- Golden yard pot / coin jar glowing inside compound -->
+                <ellipse cx="0" cy="14" rx="10" ry="7.5" fill="#f0b429" stroke="#fef08a" stroke-width="1.8"/>
+                <rect x="-5.5" y="4.5" width="11" height="4" rx="2" fill="#fde047"/>
+                <circle cx="0" cy="-2" r="4.2" fill="#fde047"/>
               </g>
             </g>
 
-            <!-- Right medallion: Giro's 4-arc face waiting in the rain -->
+            <!-- Right medallion: Standard Giro face on plastic drum (calm when slider dips, WORRIED when slider rises -> real trade-off!) -->
             <g transform="translate(280,152)">
-              <circle r="33" fill="#17203a" stroke="#38bdf8" stroke-width="2.5" opacity=".9"/>
-              <g transform="scale(.72)">
-                <circle cx="0" cy="0" r="28" fill="none" stroke="#38bdf8" stroke-width="5.5" stroke-dasharray="26 18"/>
-                <circle cx="-9" cy="-5" r="3.6" fill="#e2e8f0"/>
-                <circle cx="9" cy="-5" r="3.6" fill="#e2e8f0"/>
-                <path class="anim-calm" d="M-9 9 Q0 12 9 9" fill="none" stroke="#e2e8f0" stroke-width="3.4" stroke-linecap="round"/>
-                <path class="anim-worry" d="M-9 11 Q0 6 9 11" fill="none" stroke="#fde047" stroke-width="3.4" stroke-linecap="round" opacity="0"/>
+              <g class="anim-right-worry" opacity="0"><circle r="39" fill="none" stroke="#f59e0b" stroke-width="2.8"/></g>
+              <g class="anim-right-happy"><circle r="38" fill="none" stroke="#38bdf8" stroke-width="2.4" opacity=".65"/></g>
+              <circle r="33" fill="#17203a" stroke="#38bdf8" stroke-width="2.2"/>
+              <g class="anim-right-tilt">
+                <g transform="scale(.86)">
+                  <g class="anim-right-happy"><use href="#giro-face-happy"/></g>
+                  <g class="anim-right-worry" opacity="0"><use href="#giro-face-stop"/></g>
+                </g>
               </g>
             </g>
 
-            <!-- Subtle connecting tension lines from console up to the 3 faces -->
+            <!-- Subtle connecting tension lines from console up to the 3 medallions -->
             <g stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="4 6" opacity=".35">
               <line x1="88" y1="274" x2="60" y2="192"/>
               <line x1="170" y1="274" x2="170" y2="180"/>
@@ -747,8 +837,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
         <div class="end-sun-orb" aria-hidden="true"></div>
         <span class="end-kicker" id="txt-end-kicker">DE VOORSTELLING</span>
         <h1 class="end-title" id="txt-end-title">Hi Happy Electra</h1>
-        <p class="end-credit" id="txt-end-credit">John &amp; Viviana</p>
-        <p class="end-honest" id="txt-end-honest">Eerst jouw oordeel. Dan pas bouwen.</p>
+        <p class="end-credit" id="txt-end-credit">Electra &amp; Giro</p>
+        <div class="end-honest-wrap">
+          <p class="end-honest-line l1" id="txt-end-honest1">Eerst jouw oordeel.</p>
+          <p class="end-honest-line l2" id="txt-end-honest2">Dan pas bouwen.</p>
+        </div>
         <div class="end-meta">
           <span class="end-meta-item">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12,7 12,12 16,14"/></svg>
@@ -763,7 +856,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       </div>
       <div class="end-actions">
         <a class="btn primary" id="btn-go-show" href="index.html?lang=nl">
-          <span id="txt-go-show">Ontdek het zelf</span>
+          <span id="txt-go-show">Start</span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
         </a>
         <button type="button" class="btn sun" id="btn-go-test" hidden>
@@ -796,7 +889,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
           <span id="txt-q-next">Volgende</span>
         </button>
         <a class="btn primary" id="btn-q-start" href="index.html?lang=nl" hidden>
-          <span id="txt-q-start">Ontdek het zelf</span>
+          <span id="txt-q-start">Start</span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
         </a>
       </div>
@@ -804,7 +897,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   </main>
 
   <footer class="foot">
-    <a href="https://happyelectra.africa/" target="_blank" rel="noopener">happyelectra.africa</a> · <span id="foot-ver">versie 0.248</span>
+    <a href="https://happyelectra.africa/" target="_blank" rel="noopener">happyelectra.africa</a> · <span id="foot-ver">versie 0.249</span>
   </footer>
 </div>
 
@@ -812,22 +905,25 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 (function(){
   "use strict";
 
-  var VNUM = "0.248";
+  var VNUM = "0.249";
 
   var TXT = {
     nl: {
       code: "NL",
       name: "Nederlands",
+      startTitle: "Try-out Festival",
+      startSub: "Wat als we…?",
       startBtn: "Tik om te kijken, met geluid",
       paused: "Gepauzeerd",
       skip: "Overslaan",
       endKicker: "DE VOORSTELLING",
       endTitle: "Hi Happy Electra",
-      endCredit: "John & Viviana",
+      endCredit: "Electra & Giro",
       endDur: "12–15 min",
       endData: "< 1 MB data",
-      endHonest: "Eerst jouw oordeel. Dan pas bouwen.",
-      startShow: "Ontdek het zelf",
+      endHonest1: "Eerst jouw oordeel.",
+      endHonest2: "Dan pas bouwen.",
+      startShow: "Start",
       goTest: "Verder: 2 korte vragen",
       replay: "Nog een keer kijken",
       backSite: "Terug naar de site",
@@ -835,7 +931,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       shots: [
         { cap: "Eén vat. Eén zon.", delayCapMs: 320 },
         { cap: "Wat als het anders kan?", delayCapMs: 280 },
-        { cap: "Tot de zon wegvalt.", delayCapMs: 2250 },
+        { cap: "Tot de zon wegvalt.", delayCapMs: 1350 },
         { cap: "Red jij het erf?", delayCapMs: 550 }
       ],
       qStep: ["Vraag 1 van 2", "Vraag 2 van 2"],
@@ -858,7 +954,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       },
       q2: {
         rij: 971,
-        title: "Wil je nu de voorstelling starten?",
+        title: "Druk je nu op Start?",
         opts: [
           "Ja, meteen",
           "Ja, maar later, als ik tijd of data heb",
@@ -871,16 +967,19 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     en: {
       code: "EN",
       name: "English",
+      startTitle: "Try-out Festival",
+      startSub: "What if we…?",
       startBtn: "Tap to watch, with sound",
       paused: "Paused",
       skip: "Skip",
       endKicker: "THE SHOW",
       endTitle: "Hi Happy Electra",
-      endCredit: "John & Viviana",
+      endCredit: "Electra & Giro",
       endDur: "12–15 min",
       endData: "< 1 MB data",
-      endHonest: "Your verdict first. Then we build.",
-      startShow: "Find out yourself",
+      endHonest1: "Your verdict first.",
+      endHonest2: "Then we build.",
+      startShow: "Start",
       goTest: "Next: 2 short questions",
       replay: "Watch again",
       backSite: "Back to site",
@@ -888,7 +987,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       shots: [
         { cap: "One drum. One sun.", delayCapMs: 320 },
         { cap: "What if it could change?", delayCapMs: 280 },
-        { cap: "Until the sun disappears.", delayCapMs: 2250 },
+        { cap: "Until the sun disappears.", delayCapMs: 1350 },
         { cap: "Can you save the yard?", delayCapMs: 550 }
       ],
       qStep: ["Question 1 of 2", "Question 2 of 2"],
@@ -911,7 +1010,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       },
       q2: {
         rij: 971,
-        title: "Do you want to start the show now?",
+        title: "Do you press Start now?",
         opts: [
           "Yes, right away",
           "Yes, later when I have time or data",
@@ -923,7 +1022,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     }
   };
 
-  /* True 18.0-second cinema teaser: pulse (4.5s) -> contrast/silhouette (4.0s) -> storm & 1s hard silence (4.5s) -> choice cliffhanger (5.0s) = 18.0s */
+  /* True 18.0-second cinema teaser: pulse (4.5s) -> contrast/reaction (4.0s) -> storm & 1s hard silence (4.5s) -> true dilemma cliffhanger (5.0s) = 18.0s */
   var SHOT_MS = [4500, 4000, 4500, 5000];
   var TOTAL_MS = 18000;
 
@@ -982,10 +1081,26 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 
   function T(){ return TXT[lang] || TXT.en; }
 
+  function renderStartSubtitle(){
+    var el = $("start-sub");
+    if (!el) return;
+    var str = T().startSub || "Wat als we…?";
+    el.innerHTML = "";
+    for (var i = 0; i < str.length; i++) {
+      var sp = document.createElement("span");
+      sp.className = "tw-ch";
+      sp.style.animationDelay = (1.55 + i * 0.145).toFixed(3) + "s";
+      sp.textContent = str.charAt(i) === " " ? "\u00A0" : str.charAt(i);
+      el.appendChild(sp);
+    }
+  }
+
   function applyLangUI(){
     var t = T();
     document.documentElement.lang = lang;
     $("lang-code").textContent = t.code;
+    $("start-title").textContent = t.startTitle;
+    renderStartSubtitle();
     $("txt-start-btn").textContent = t.startBtn;
     $("txt-paused").textContent = t.paused;
     $("txt-skip").textContent = t.skip;
@@ -994,7 +1109,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     $("txt-end-credit").textContent = t.endCredit;
     $("txt-end-dur").textContent = t.endDur;
     $("txt-end-data").textContent = t.endData;
-    $("txt-end-honest").textContent = t.endHonest;
+    $("txt-end-honest1").textContent = t.endHonest1;
+    $("txt-end-honest2").textContent = t.endHonest2;
     $("txt-go-show").textContent = t.startShow;
     $("txt-go-test").textContent = t.goTest;
     $("txt-replay").textContent = t.replay;
@@ -1276,9 +1392,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   }
 
   function resetStartIntro(){
-    var s = $("start-sun-el"), f = $("start-fade-el");
+    var s = $("start-sun-el"), f = $("start-fade-el"), t = $("start-title");
     if (s) { s.classList.remove("start-sun-glide"); void s.offsetWidth; s.classList.add("start-sun-glide"); }
     if (f) { f.classList.remove("start-fade-in"); void f.offsetWidth; f.classList.add("start-fade-in"); }
+    if (t) { t.classList.remove("run-in"); void t.offsetWidth; t.classList.add("run-in"); }
+    renderStartSubtitle();
   }
 
   function updateProgress(shotIdx, elapsedInShot, dur){
