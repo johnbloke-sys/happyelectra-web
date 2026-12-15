@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-192.png">
-<title>Wat als we…? DJ Electra en DJ Giro, Mengpaneel Festival 0.248 (Hi Happy Electra)</title>
+<title>Wat als we…? DJ Electra en DJ Giro, Mengpaneel Festival 0.249 (Hi Happy Electra)</title>
 <meta name="claude:search" content="Een muzikaal verhaal met een mengpaneel over een zonne-wasmachine op een binnenplaats. Je kijkt eerst een korte show met DJ Electra en DJ Giro, zin voor zin voorgelezen, en schuift later zelf aan prijs, huur en vergoedingen om te zien wat wasvrouwen, Mama en dochter en de groeipot overhouden. Dansende figuurtjes, schuiven, sterren en stappen naar een akkoord. Ook te zien als festival, rekenbord of mengpaneel.">
 <style>
 /* v5 (08-12-2026): geen tekst onder 14 px voor bezoekers; knoppen en pijltjes minstens 44 px; geen rood voor bezoekers (alleen in de reviewstand). */
@@ -56,6 +56,8 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:16px/1.4
 .start-p{margin:0;font-size:15px;color:var(--muted)}
 .start-choice{display:flex;flex-direction:column;gap:9px;align-items:stretch;width:100%;max-width:360px}
 .start-choice .btn{width:100%}
+.start-previews{display:flex;gap:8px;width:100%;max-width:360px;justify-content:center}
+.start-previews .btn{flex:1 1 0;min-height:46px;font-size:14.5px;font-weight:700}
 
 /* SMAAK-KNOP: Ontspannen meegaan / Nerd (subtiel) */
 .topline{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
@@ -996,6 +998,16 @@ html.nerd-pauze #btn-nerd-start, html.nerd-pauze #c-nerd{display:none!important}
       <button type="button" class="btn soft again-btn" id="btn-again"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 4.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4 4v6h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Show opnieuw beleven</button>
       <button type="button" class="btn ghost" id="btn-fresh" hidden>Begin opnieuw</button>
     </div>
+    <div class="start-previews" id="start-previews">
+      <a class="btn soft" id="btn-teaser" href="teaser.html?lang=nl">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor"/></svg>
+        <span id="txt-btn-teaser">Teaser (18 s)</span>
+      </a>
+      <a class="btn soft" id="btn-trailer" href="trailer.html?lang=nl">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor"/></svg>
+        <span id="txt-btn-trailer">Trailer (32 s)</span>
+      </a>
+    </div>
     <div class="type-wrap" aria-live="polite">
       <p class="type-l1" id="type1"></p>
       <p class="type-l2" id="type2"></p>
@@ -1161,7 +1173,7 @@ html.nerd-pauze #btn-nerd-start, html.nerd-pauze #c-nerd{display:none!important}
     <!-- 8. Nerd extra's: weken tot nieuwe Giro, alle 12 knoppen, jaaroverzicht per stad, link en kopieerknop -->
     <div class="nerd-extras" id="nerd-extras" hidden></div>
   </section>
-  <p class="foot page-foot"><a href="https://happyelectra.africa/" target="_blank" rel="noopener">https://happyelectra.africa/</a> · <span id="foot-ver">versie 0.248</span></p>
+  <p class="foot page-foot"><a href="https://happyelectra.africa/" target="_blank" rel="noopener">https://happyelectra.africa/</a> · <span id="foot-ver">versie 0.249</span></p>
 </div>
 
 <!-- WOORDCORRECTIE-VENSTER (Susu, Swahili, Twi en alle andere talen) -->
@@ -1185,9 +1197,9 @@ html.nerd-pauze #btn-nerd-start, html.nerd-pauze #c-nerd{display:none!important}
   </div>
 </div>
 
-<script src="../rekenhart.js?v=0.248"></script>
-<script src="../wassom.js?v=0.248"></script>
-<script src="i18n.js?v=0.248"></script>
+<script src="../rekenhart.js?v=0.249"></script>
+<script src="../wassom.js?v=0.249"></script>
+<script src="i18n.js?v=0.249"></script>
 <script>
 (function(){
   "use strict";
@@ -5272,7 +5284,10 @@ html.nerd-pauze #btn-nerd-start, html.nerd-pauze #c-nerd{display:none!important}
     set("fl-nerd", FT("Nerd"));
     set("f-edit", FT("Eigen getal"));
     set("custom-lbl", FT("Eigen getal"));
-    set("foot-ver", FT("versie") + " 0.248");
+    set("foot-ver", FT("versie") + " 0.249");
+    var pLang = (lg === "nl") ? "nl" : "en";
+    var bTeaser = $("btn-teaser"); if(bTeaser) bTeaser.href = "teaser.html?v=0.249&lang=" + pLang;
+    var bTrailer = $("btn-trailer"); if(bTrailer) bTrailer.href = "trailer.html?v=0.249&lang=" + pLang;
     var cper = $("c-per"); if(cper) cper.textContent = PER === "j" ? FT("Jaar") : (PER === "d" ? FT("Dag") : FT("Week"));
     var fper = $("f-per"); if(fper) fper.textContent = PER === "j" ? FT("Per jaar") : (PER === "d" ? FT("Per dag") : FT("Per week"));
     var wp = $("week-pill"); if(wp) wp.textContent = WV === 1 ? FT("Regenweek") : (WV === 2 ? FT("Topweek") : FT("Gewone week"));
