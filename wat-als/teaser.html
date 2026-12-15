@@ -54,7 +54,6 @@ html,body{
 }
 .lang-pop button[aria-current="true"]{background:var(--indigo-soft);color:var(--indigo);font-weight:800}
 
-/* Main stage card */
 .stage-card{
   flex:1 1 auto;min-height:0;
   background:var(--panel);border:2px solid var(--indigo);border-radius:18px;
@@ -66,7 +65,6 @@ html,body{
   padding:12px;overflow:hidden;
 }
 
-/* Progress bar */
 .prog-wrap{
   position:absolute;top:0;left:0;right:0;height:5px;background:rgba(42,58,143,.16);z-index:12;
 }
@@ -75,7 +73,7 @@ html,body{
   transform-origin:left center;transform:scaleX(0);
 }
 
-/* SHOT 0: Full-screen impactful start screen */
+/* SHOT 0: Start screen */
 .start-screen{padding:0;background:#fffdf7}
 .start-bg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .start-cta{
@@ -100,19 +98,17 @@ html,body{
 }
 .stage-svg{width:100%;height:100%;display:block}
 
-/* Crisp non-overlapping transitions */
 .shot-g{opacity:0;pointer-events:none;transition:opacity .08s ease}
 .shot-g.active{opacity:1}
 
-/* Caption pill bottom-center (F3: >=22px, bold, black on light pill) */
 .caption-box{
   position:absolute;left:10px;right:10px;bottom:62px;z-index:10;
   display:flex;justify-content:center;pointer-events:none;
 }
 .caption-pill{
   background:rgba(255,253,247,.96);color:#111827;
-  border:2px solid rgba(29,36,51,.18);border-radius:14px;
-  padding:8px 16px;font-size:23px;font-weight:800;line-height:1.18;
+  border:2px solid rgba(29,36,51,.2);border-radius:14px;
+  padding:8px 16px;font-size:22.5px;font-weight:800;line-height:1.18;
   text-align:center;box-shadow:0 4px 16px rgba(29,36,51,.16);
   opacity:0;transform:translateY(4px);
   transition:opacity .12s ease,transform .12s ease;
@@ -138,7 +134,7 @@ html,body{
 }
 .ctrl-btn[aria-pressed="true"]{background:var(--indigo-soft);border-color:var(--indigo);color:var(--indigo)}
 
-/* End card — compact & balanced */
+/* End card */
 .end-screen{justify-content:center;padding:16px 14px;gap:14px}
 .end-top{display:flex;flex-direction:column;gap:9px}
 .end-title{margin:0;font-size:25px;font-weight:800;color:var(--indigo);line-height:1.15}
@@ -202,75 +198,93 @@ html.in-site .btn-back-site{display:none!important}
 
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 
-/* Smooth ease-in-out SVG Animations — ALL scoped to .playing .shot-g.active (ONLY transform & opacity per B5) */
-@keyframes handTapL{0%,100%{transform:translateY(-10px) rotate(-10deg)}50%{transform:translateY(4px) rotate(3deg)}}
-@keyframes handTapR{0%,100%{transform:translateY(4px) rotate(-3deg)}50%{transform:translateY(-10px) rotate(10deg)}}
-@keyframes drumRipple{0%{transform:scale(.6);opacity:.85}100%{transform:scale(1.5);opacity:0}}
+/* Smooth SVG Animations — ALL scoped to .playing .shot-g.active (ONLY transform & opacity per B5) */
+@keyframes handTapL{0%,100%{transform:translateY(-9px) rotate(-8deg)}50%{transform:translateY(4px) rotate(4deg)}}
+@keyframes handTapR{0%,100%{transform:translateY(4px) rotate(-4deg)}50%{transform:translateY(-9px) rotate(8deg)}}
+@keyframes drumRipple{0%{transform:scale(.6);opacity:.85}100%{transform:scale(1.55);opacity:0}}
 @keyframes scrubMove{0%,100%{transform:translateX(-4px) rotate(-4deg)}50%{transform:translateX(10px) rotate(6deg)}}
 @keyframes coinArc{0%{transform:translate(0,0) scale(.85);opacity:0}18%{opacity:1}50%{transform:translate(58px,-36px) scale(1.08);opacity:1}85%{opacity:1}100%{transform:translate(116px,-2px) scale(.95);opacity:0}}
 @keyframes flyOut{0%{transform:translate(0,0) scale(.7);opacity:0}22%{opacity:1}85%{opacity:1}100%{transform:translate(86px,-18px) scale(1.06);opacity:0}}
-@keyframes pileGrow{0%{transform:scaleY(.22);opacity:.3}100%{transform:scaleY(1);opacity:1}}
+@keyframes sockTumble{0%{transform:translate(0,0) rotate(0deg) scale(.7);opacity:0}20%{opacity:1}65%{transform:translate(74px,-28px) rotate(220deg) scale(1.1);opacity:1}100%{transform:translate(112px,18px) rotate(390deg) scale(1);opacity:1}}
+@keyframes pileGrow{0%{transform:scaleY(.24);opacity:.35}100%{transform:scaleY(1);opacity:1}}
 @keyframes spinDrum{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @keyframes sunPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
-@keyframes cloudSlide{0%{transform:translateX(-175px);opacity:.4}45%,100%{transform:translateX(0);opacity:1}}
-@keyframes rainStreak{0%{transform:translate(8px,-24px);opacity:0}20%{opacity:.95}85%{opacity:.9}100%{transform:translate(-18px,110px);opacity:0}}
-@keyframes haulSway{0%,100%{transform:translateX(-7px) rotate(-3.5deg)}50%{transform:translateX(7px) rotate(3.5deg)}}
-@keyframes dropFall{0%{transform:translateY(-8px);opacity:0}25%{opacity:1}100%{transform:translateY(42px);opacity:0}}
-@keyframes lateReveal{0%,42%{opacity:0;transform:scale(.88)}64%,100%{opacity:1;transform:scale(1)}}
+@keyframes cloudSlide{0%{transform:translateX(-175px);opacity:.4}35%,100%{transform:translateX(0);opacity:1}}
+@keyframes stormSway{0%,34%{transform:translateX(0)}45%{transform:translateX(-4px)}58%{transform:translateX(4px)}72%{transform:translateX(-3px)}86%,100%{transform:translateX(0)}}
+@keyframes rainStreak{0%{transform:translate(16px,-26px);opacity:0}18%{opacity:.95}85%{opacity:.9}100%{transform:translate(-34px,120px);opacity:0}}
+@keyframes lightningFlash{0%,34%,40%,44%,100%{opacity:0}36%{opacity:.92}42%{opacity:.65}}
+/* Shot 7: Water container tips off head -> splash -> hands on hips -> sun & Giro return! */
+@keyframes bucketTip{0%,16%{transform:translate(0,0) rotate(0deg);opacity:1}32%{transform:translate(38px,20px) rotate(58deg);opacity:1}48%{transform:translate(64px,138px) rotate(130deg);opacity:1}100%{transform:translate(64px,138px) rotate(130deg);opacity:1}}
+@keyframes splashPop{0%,44%{opacity:0;transform:scale(.3)}54%{opacity:1;transform:scale(1.15)}70%,100%{opacity:.9;transform:scale(1)}}
+@keyframes armsUpFade{0%,32%{opacity:1}38%,100%{opacity:0}}
+@keyframes armsHipsShow{0%,34%{opacity:0}42%,100%{opacity:1}}
+@keyframes lateReveal{0%,48%{opacity:0;transform:scale(.88)}68%,100%{opacity:1;transform:scale(1)}}
+/* Shot 8: Slider + reactions */
 @keyframes sliderMove{0%{transform:translateY(0)}30%{transform:translateY(-56px)}48%{transform:translateY(-56px)}76%{transform:translateY(54px)}100%{transform:translateY(54px)}}
 @keyframes sbUpGlow{0%,14%{opacity:0}32%,48%{opacity:.78}56%,100%{opacity:0}}
 @keyframes sbWarn{0%,56%{opacity:0}68%,100%{opacity:.85}}
 @keyframes sbShake{0%,56%,100%{transform:translateX(0)}62%{transform:translateX(-5px)}68%{transform:translateX(5px)}74%{transform:translateX(-3px)}80%{transform:translateX(0)}}
-@keyframes palmGrow{0%{transform:scale(.35)}42%,100%{transform:scale(1)}}
-@keyframes cocoFall{0%,28%{transform:translate(0,0);opacity:0}32%{opacity:1}54%{transform:translate(62px,182px);opacity:1}58%,100%{transform:translate(62px,182px);opacity:0}}
-@keyframes cocoCrack{0%,54%{opacity:0;transform:scale(.5)}62%,100%{opacity:1;transform:scale(1)}}
-@keyframes cookerPop{0%,56%{opacity:0;transform:translateY(26px) scale(.35)}72%{opacity:1;transform:translateY(-6px) scale(1.06)}82%,100%{opacity:1;transform:translateY(0) scale(1)}}
+/* Shot 9: Palm grows in pot -> wrench falls out first -> coconut falls & cracks -> electric cooker pops out! */
+@keyframes palmGrow{0%{transform:scale(.38)}36%,100%{transform:scale(1)}}
+@keyframes wrenchDrop{0%,22%{transform:translate(0,0) rotate(0deg);opacity:0}26%{opacity:1}44%{transform:translate(-48px,196px) rotate(-145deg);opacity:1}50%,100%{transform:translate(-56px,198px) rotate(-170deg);opacity:1}}
+@keyframes cocoFall{0%,36%{transform:translate(0,0);opacity:0}40%{opacity:1}60%{transform:translate(62px,182px);opacity:1}64%,100%{transform:translate(62px,182px);opacity:0}}
+@keyframes cocoCrack{0%,60%{opacity:0;transform:scale(.5)}68%,100%{opacity:1;transform:scale(1)}}
+@keyframes cookerPop{0%,62%{opacity:0;transform:translateY(26px) scale(.35)}76%{opacity:1;transform:translateY(-6px) scale(1.06)}86%,100%{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes steamRise{0%{transform:translateY(4px);opacity:.2}50%{transform:translateY(-7px);opacity:.95}100%{transform:translateY(-14px);opacity:.1}}
-@keyframes djBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+/* Shot 10: DJ bounce + sunglasses drop on final hit + crowd cheers! */
+@keyframes djBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes shadesDrop{0%,44%{transform:translateY(-64px);opacity:0}52%{transform:translateY(3px);opacity:1}57%,100%{transform:translateY(0);opacity:1}}
+@keyframes crowdWave{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes crowdCheer{0%,45%{transform:translateY(0)}55%{transform:translateY(-18px)}70%,100%{transform:translateY(-12px)}}
 @keyframes faderWave1{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
 @keyframes faderWave2{0%,100%{transform:translateY(0)}50%{transform:translateY(16px)}}
-@keyframes goldGlow{0%{opacity:0}28%{opacity:.82}62%{opacity:.72}100%{opacity:0}}
+@keyframes goldGlow{0%{opacity:0}22%{opacity:.92}58%{opacity:.82}100%{opacity:0}}
 
-.playing .shot-g.active .anim-hl{animation:handTapL .48s ease-in-out infinite;transform-box:fill-box;transform-origin:left center}
-.playing .shot-g.active .anim-hr{animation:handTapR .48s ease-in-out infinite;transform-box:fill-box;transform-origin:left center}
-.playing .shot-g.active .anim-ripple{animation:drumRipple .48s ease-out infinite;transform-box:fill-box;transform-origin:center}
-.playing .shot-g.active .anim-scrub{animation:scrubMove .58s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.playing .shot-g.active .anim-coin1{animation:coinArc 1.15s ease-in-out infinite}
-.playing .shot-g.active .anim-coin2{animation:coinArc 1.15s .42s ease-in-out infinite}
-.playing .shot-g.active .anim-fly1{animation:flyOut 1.15s ease-in-out infinite}
-.playing .shot-g.active .anim-fly2{animation:flyOut 1.15s .4s ease-in-out infinite}
-.playing .shot-g.active .anim-fly3{animation:flyOut 1.15s .78s ease-in-out infinite}
-.playing .shot-g.active .anim-pile{animation:pileGrow 1.8s ease-in-out forwards;transform-box:fill-box;transform-origin:bottom center}
-.playing .shot-g.active .anim-drum{animation:spinDrum 1.8s linear infinite;transform-box:fill-box;transform-origin:center}
-.playing .shot-g.active .anim-sun{animation:sunPulse 1.15s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.playing .shot-g.active .anim-cloud{animation:cloudSlide 1.35s ease-in-out forwards}
-.playing .shot-g.active .anim-rain1{animation:rainStreak .95s linear .45s infinite}
-.playing .shot-g.active .anim-rain2{animation:rainStreak .95s linear .75s infinite}
-.playing .shot-g.active .anim-rain3{animation:rainStreak .95s linear 1.05s infinite}
-.playing .shot-g.active .anim-haul{animation:haulSway .68s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
-.playing .shot-g.active .anim-drop1{animation:dropFall .95s linear infinite}
-.playing .shot-g.active .anim-drop2{animation:dropFall .95s .32s linear infinite}
-.playing .shot-g.active .anim-drop3{animation:dropFall .95s .64s linear infinite}
+.playing .shot-g.active .anim-hl{animation:handTapL .45s ease-in-out infinite;transform-box:fill-box;transform-origin:left center}
+.playing .shot-g.active .anim-hr{animation:handTapR .45s ease-in-out infinite;transform-box:fill-box;transform-origin:left center}
+.playing .shot-g.active .anim-ripple{animation:drumRipple .45s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.playing .shot-g.active .anim-scrub{animation:scrubMove .56s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.playing .shot-g.active .anim-coin1{animation:coinArc 1.12s ease-in-out infinite}
+.playing .shot-g.active .anim-coin2{animation:coinArc 1.12s .4s ease-in-out infinite}
+.playing .shot-g.active .anim-fly1{animation:flyOut 1.1s ease-in-out infinite}
+.playing .shot-g.active .anim-fly2{animation:flyOut 1.1s .38s ease-in-out infinite}
+.playing .shot-g.active .anim-sock{animation:sockTumble 1.95s ease-out forwards;transform-box:fill-box;transform-origin:center}
+.playing .shot-g.active .anim-pile{animation:pileGrow 1.7s ease-in-out forwards;transform-box:fill-box;transform-origin:bottom center}
+.playing .shot-g.active .anim-drum{animation:spinDrum 1.75s linear infinite;transform-box:fill-box;transform-origin:center}
+.playing .shot-g.active .anim-sun{animation:sunPulse 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.playing .shot-g.active .anim-cloud{animation:cloudSlide 1.1s ease-in-out forwards}
+.playing .shot-g.active .anim-storm{animation:stormSway 2.9s ease-in-out forwards}
+.playing .shot-g.active .anim-rain1{animation:rainStreak .75s linear 1.05s infinite}
+.playing .shot-g.active .anim-rain2{animation:rainStreak .75s linear 1.28s infinite}
+.playing .shot-g.active .anim-rain3{animation:rainStreak .75s linear 1.52s infinite}
+.playing .shot-g.active .anim-bolt{animation:lightningFlash 2.9s linear forwards}
+.playing .shot-g.active .anim-bucket-tip{animation:bucketTip 2.9s ease-in forwards;transform-box:fill-box;transform-origin:center}
+.playing .shot-g.active .anim-splash{animation:splashPop 2.9s ease-out forwards;transform-box:fill-box;transform-origin:bottom center}
+.playing .shot-g.active .anim-arms-up{animation:armsUpFade 2.9s linear forwards}
+.playing .shot-g.active .anim-arms-hips{animation:armsHipsShow 2.9s linear forwards}
 .playing .shot-g.active .anim-late{animation:lateReveal 2.9s ease-in-out forwards;transform-box:fill-box;transform-origin:center}
 .playing .shot-g.active .anim-slider{animation:sliderMove 2.8s ease-in-out forwards}
 .playing .shot-g.active .anim-sb-up{animation:sbUpGlow 2.8s ease-in-out forwards}
 .playing .shot-g.active .anim-sb-warn{animation:sbWarn 2.8s ease-in-out forwards}
 .playing .shot-g.active .anim-sb-shake{animation:sbShake 2.8s ease-in-out forwards;transform-box:fill-box;transform-origin:center}
-.playing .shot-g.active .anim-palm{animation:palmGrow 1.4s ease-in-out forwards;transform-box:fill-box;transform-origin:bottom center}
-.playing .shot-g.active .anim-coco-fall{animation:cocoFall 3.2s ease-in forwards}
-.playing .shot-g.active .anim-coco-crack{animation:cocoCrack 3.2s ease-out forwards;transform-box:fill-box;transform-origin:center}
-.playing .shot-g.active .anim-cooker{animation:cookerPop 3.2s ease-out forwards;transform-box:fill-box;transform-origin:bottom center}
+.playing .shot-g.active .anim-palm{animation:palmGrow 1.3s ease-in-out forwards;transform-box:fill-box;transform-origin:bottom center}
+.playing .shot-g.active .anim-wrench{animation:wrenchDrop 3.3s ease-in forwards;transform-box:fill-box;transform-origin:center}
+.playing .shot-g.active .anim-coco-fall{animation:cocoFall 3.3s ease-in forwards}
+.playing .shot-g.active .anim-coco-crack{animation:cocoCrack 3.3s ease-out forwards;transform-box:fill-box;transform-origin:center}
+.playing .shot-g.active .anim-cooker{animation:cookerPop 3.3s ease-out forwards;transform-box:fill-box;transform-origin:bottom center}
 .playing .shot-g.active .anim-steam{animation:steamRise 1.1s ease-in-out infinite}
-.playing .shot-g.active .anim-dj{animation:djBounce .66s ease-in-out infinite}
-.playing .shot-g.active .anim-f1{animation:faderWave1 1.1s ease-in-out infinite}
-.playing .shot-g.active .anim-f2{animation:faderWave2 1.1s .25s ease-in-out infinite}
-.playing .shot-g.active .gold-flash{animation:goldGlow 1.35s ease-in-out 1}
+.playing .shot-g.active .anim-dj{animation:djBounce .62s ease-in-out infinite}
+.playing .shot-g.active .anim-shades{animation:shadesDrop 4.2s cubic-bezier(.22,1,.36,1) forwards}
+.playing .shot-g.active .anim-crowd{animation:crowdCheer 4.2s ease-out forwards}
+.playing .shot-g.active .anim-f1{animation:faderWave1 1.05s ease-in-out infinite}
+.playing .shot-g.active .anim-f2{animation:faderWave2 1.05s .25s ease-in-out infinite}
+.playing .shot-g.active .gold-flash{animation:goldGlow 1.5s ease-in-out 1}
 
 .paused *{animation-play-state:paused!important}
 
 @media (prefers-reduced-motion:reduce){
   .playing .shot-g.active [class*="anim-"],.playing .shot-g.active .gold-flash{animation:none!important}
-  .playing .shot-g.active .anim-late,.playing .shot-g.active .anim-coco-crack,.playing .shot-g.active .anim-cooker{opacity:1!important}
+  .playing .shot-g.active .anim-late,.playing .shot-g.active .anim-coco-crack,.playing .shot-g.active .anim-cooker,.playing .shot-g.active .anim-shades{opacity:1!important}
   .shot-g,.caption-pill{transition:opacity .25s ease!important;transform:none!important}
 }
 
@@ -302,7 +316,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   </header>
 
   <main class="stage-card" id="stage-card">
-    <!-- SHOT 0: FULL-SCREEN IMPACTFUL START SCREEN -->
+    <!-- SHOT 0: FULL-SCREEN START SCREEN -->
     <section class="screen start-screen" id="scr-start" aria-label="Start">
       <svg class="start-bg" viewBox="0 0 340 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Blauw vat en warme zon">
         <defs>
@@ -312,11 +326,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
           <pattern id="pat-city-start" width="24" height="24" patternUnits="userSpaceOnUse"></pattern>
         </defs>
         <rect width="340" height="540" fill="url(#sky-start)"/>
-        <!-- Courtyard houses -->
         <path d="M0 375 V268 L68 242 L136 268 V375 M144 375 V282 L212 256 L280 282 V375 M284 375 V258 L340 276 V375" fill="#ede4d2" stroke="#dfd3bc" stroke-width="2"/>
         <rect x="0" y="375" width="340" height="165" fill="#e6dcc6"/>
         <rect x="0" y="375" width="340" height="14" fill="url(#pat-city-start)" opacity=".75"/>
-        <!-- Large warm sun -->
         <g transform="translate(262,104)">
           <circle r="66" fill="#ffe999" opacity=".55"/>
           <circle r="44" fill="#f0b429"/>
@@ -327,13 +339,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
             <line x1="49" y1="-49" x2="36" y2="-36"/><line x1="-36" y1="36" x2="-49" y2="49"/>
           </g>
         </g>
-        <!-- Prominent blue barrel centered -->
-        <g transform="translate(95,186)">
-          <ellipse cx="75" cy="222" rx="74" ry="15" fill="#cfc3a8"/>
-          <rect x="14" y="24" width="122" height="184" rx="22" fill="#1e6ab8" stroke="#13457a" stroke-width="4.5"/>
-          <rect x="10" y="72" width="130" height="16" rx="6" fill="#13457a"/>
-          <rect x="10" y="142" width="130" height="16" rx="6" fill="#13457a"/>
-          <ellipse cx="75" cy="26" rx="61" ry="16" fill="#3a8ee6" stroke="#13457a" stroke-width="4.5"/>
+        <!-- Blue barrel centered horizontally (matches Shot 1 drumming) -->
+        <g transform="translate(80,256)">
+          <ellipse cx="90" cy="128" rx="88" ry="14" fill="#cfc3a8"/>
+          <rect x="12" y="18" width="156" height="104" rx="22" fill="#1e6ab8" stroke="#13457a" stroke-width="4.5"/>
+          <rect x="52" y="15" width="14" height="110" rx="5" fill="#13457a"/>
+          <rect x="114" y="15" width="14" height="110" rx="5" fill="#13457a"/>
+          <ellipse cx="164" cy="70" rx="14" ry="48" fill="#3a8ee6" stroke="#13457a" stroke-width="4"/>
         </g>
       </svg>
       <div class="start-cta">
@@ -361,13 +373,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
               <stop offset="0%" stop-color="#f3d5a5"/><stop offset="65%" stop-color="#f7ebd4"/>
             </linearGradient>
             <linearGradient id="sky-rain" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#94a3b8"/><stop offset="60%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#e2e8f0"/>
+              <stop offset="0%" stop-color="#64748b"/><stop offset="60%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#cbd5e1"/>
             </linearGradient>
             <linearGradient id="sky-green" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#dcfce7"/><stop offset="65%" stop-color="#fffdf7"/>
             </linearGradient>
             <linearGradient id="sky-dj" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#dbe4ff"/><stop offset="62%" stop-color="#fffbeb"/>
+              <stop offset="0%" stop-color="#1e293b"/><stop offset="55%" stop-color="#312e81"/><stop offset="100%" stop-color="#1e1b4b"/>
             </linearGradient>
             <pattern id="pat-city" width="24" height="24" patternUnits="userSpaceOnUse"></pattern>
             <pattern id="pat-blocks" width="14" height="14" patternUnits="userSpaceOnUse">
@@ -389,7 +401,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
               </g>
               <circle cx="11" cy="11" r="4.2" fill="#fff7c2"/>
             </pattern>
-            <!-- Reusable 3D-style ZonTon / Giro (without face so each shot sets spinning/happy or stopped/neutral face) -->
+            <!-- Reusable 3D-style ZonTon / Giro body (minimalist mature face added per shot!) -->
             <g id="zonton-body">
               <ellipse cx="82" cy="242" rx="76" ry="13" fill="#cfc3a8"/>
               <path d="M24 236 V64 M140 236 V78 M24 196 H140 M14 236 H34 M130 236 H150" fill="none" stroke="#2a3a8f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -408,73 +420,79 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
             </g>
           </defs>
 
-          <!-- SHOT 1: Courtyard silhouette, recognizable bent boy with two real arms/hands drumming on blue barrel -->
+          <!-- SHOT 1: Man in full character style (NOT black silhouette) bent over a HORIZONTAL blue barrel on the ground, drumming -->
           <g class="shot-g" id="shot-1">
             <rect width="340" height="540" fill="url(#sky-dusk)"/>
-            <path d="M0 375 V230 L74 200 L148 230 V375 M196 375 V215 L270 190 L340 220 V375" fill="#d8cab0"/>
+            <path d="M0 375 V240 L74 212 L148 240 V375 M196 375 V225 L270 202 L340 230 V375" fill="#e5d8be"/>
             <rect x="0" y="375" width="340" height="165" fill="#dfd3bc"/>
             <rect x="0" y="375" width="340" height="12" fill="url(#pat-city)" opacity=".75"/>
-            <!-- Blue barrel -->
-            <g transform="translate(174,230)">
-              <ellipse cx="64" cy="176" rx="64" ry="12" fill="#bfb195"/>
-              <rect x="10" y="18" width="108" height="150" rx="18" fill="#1e6ab8" stroke="#13457a" stroke-width="4"/>
-              <rect x="7" y="58" width="114" height="14" rx="5" fill="#13457a"/>
-              <rect x="7" y="114" width="114" height="14" rx="5" fill="#13457a"/>
-              <ellipse cx="64" cy="20" rx="54" ry="14" fill="#3a8ee6" stroke="#13457a" stroke-width="4"/>
-              <!-- Beat ripple ring on barrel top -->
-              <g transform="translate(64,20)"><ellipse class="anim-ripple" cx="0" cy="0" rx="34" ry="9" fill="none" stroke="#ffd84d" stroke-width="4"/></g>
+            <!-- Horizontal blue barrel lying on the ground -->
+            <g transform="translate(154,300)">
+              <ellipse cx="82" cy="94" rx="82" ry="12" fill="#bfb195"/>
+              <rect x="8" y="14" width="144" height="78" rx="18" fill="#1e6ab8" stroke="#13457a" stroke-width="3.5"/>
+              <rect x="44" y="12" width="12" height="82" rx="4" fill="#13457a"/>
+              <rect x="104" y="12" width="12" height="82" rx="4" fill="#13457a"/>
+              <ellipse cx="148" cy="53" rx="11" ry="36" fill="#3a8ee6" stroke="#13457a" stroke-width="3"/>
+              <!-- Beat ripple on top side of horizontal barrel -->
+              <g transform="translate(76,14)"><ellipse class="anim-ripple" cx="0" cy="0" rx="34" ry="8" fill="none" stroke="#ffd84d" stroke-width="4"/></g>
             </g>
-            <!-- Clearly recognizable human boy silhouette bent over drumming with BOTH arms connected to his shoulders -->
-            <g transform="translate(26,184)">
-              <ellipse cx="78" cy="222" rx="46" ry="9" fill="#bfb195"/>
-              <!-- Legs & shoes -->
-              <path d="M46 154 L36 214 H56 M80 156 L84 214 H104" fill="none" stroke="#222a3d" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-              <!-- Curved bent torso -->
-              <path d="M42 156 C38 112 58 72 96 66 C118 62 134 74 140 94 L112 126 C98 114 86 122 84 156 Z" fill="#222a3d"/>
-              <!-- Head leaning forward looking at barrel -->
-              <circle cx="132" cy="54" r="24" fill="#222a3d"/>
-              <!-- Back arm + hand (right hand tapping further side of barrel) -->
-              <g transform="translate(124,78)">
+            <!-- Man in full character style, bent forward in same posture as washerwoman, focused expression -->
+            <g transform="translate(26,204)">
+              <ellipse cx="64" cy="196" rx="40" ry="8" fill="#bfb195"/>
+              <!-- Legs & pants -->
+              <path d="M44 138 L38 190 M74 138 L80 190" stroke="#1e3a5f" stroke-width="14" stroke-linecap="round"/>
+              <!-- Bent shirt/torso (teal-indigo tee) -->
+              <path d="M36 142 C32 98 54 64 90 60 C114 58 128 72 134 90 L108 116 C92 106 80 114 78 142 Z" fill="#0f7a8a" stroke="#084c57" stroke-width="3"/>
+              <!-- Head with focused expression (not grinning!) -->
+              <circle cx="128" cy="54" r="22" fill="#5c3824"/>
+              <path d="M108 46 C112 28 144 28 148 44 C138 38 118 38 108 46 Z" fill="#1d2433"/>
+              <circle cx="136" cy="53" r="2.6" fill="#fff"/>
+              <line x1="132" y1="63" x2="142" y2="63" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+              <!-- Back arm & hand tapping barrel -->
+              <g transform="translate(116,80)">
                 <g class="anim-hr">
-                  <path d="M0 0 L48 -14 L82 -4" fill="none" stroke="#364159" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-                  <ellipse cx="90" cy="-2" rx="14" ry="8" fill="#364159"/>
+                  <path d="M0 0 L42 18 L76 26" fill="none" stroke="#4a2c1c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                  <ellipse cx="82" cy="28" rx="12" ry="7" fill="#4a2c1c"/>
                 </g>
               </g>
-              <!-- Front arm + hand (left hand tapping near side of barrel) -->
-              <g transform="translate(114,88)">
+              <!-- Front arm & hand tapping barrel -->
+              <g transform="translate(106,86)">
                 <g class="anim-hl">
-                  <path d="M0 0 L42 -12 L68 -2" fill="none" stroke="#222a3d" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
-                  <ellipse cx="76" cy="0" rx="15" ry="9" fill="#222a3d"/>
+                  <path d="M0 0 L34 22 L58 28" fill="none" stroke="#5c3824" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                  <ellipse cx="64" cy="30" rx="13" ry="7.5" fill="#5c3824"/>
                 </g>
               </g>
             </g>
           </g>
 
-          <!-- SHOT 2: Washerwoman bent over tub scrubbing, row of buckets, full portrait courtyard -->
+          <!-- SHOT 2: Bent washerwoman (focused/tired expression, NOT smiling!), gold clothing highlight -->
           <g class="shot-g" id="shot-2">
             <rect width="340" height="540" fill="url(#sky-warm)"/>
             <path d="M0 365 V258 L80 232 L160 258 V365 M172 365 V248 L256 226 L340 254 V365" fill="#ede4d2"/>
             <rect x="0" y="365" width="340" height="175" fill="#e6dcc6"/>
             <rect x="0" y="365" width="340" height="12" fill="url(#pat-city)" opacity=".75"/>
-            <!-- Row of water buckets -->
             <g transform="translate(216,326)">
               <path d="M0 0 L7 52 H39 L46 0 Z" fill="#3a8ee6" stroke="#154c87" stroke-width="2.5"/>
               <path d="M48 6 L54 52 H82 L88 6 Z" fill="#2a78d6" stroke="#154c87" stroke-width="2.5"/>
               <path d="M90 12 L95 52 H119 L124 12 Z" fill="#1e6ab8" stroke="#154c87" stroke-width="2.5"/>
             </g>
-            <!-- Wash tub -->
             <g transform="translate(22,320)">
               <ellipse cx="64" cy="64" rx="64" ry="10" fill="#cfc3a8"/>
               <path d="M0 12 L16 64 H112 L128 12 Z" fill="#5b6e8a" stroke="#2d3548" stroke-width="3.5"/>
               <ellipse cx="64" cy="12" rx="64" ry="13" fill="#9bc7f0" stroke="#2d3548" stroke-width="3.5"/>
             </g>
-            <!-- Bent washerwoman (orange-red block dress + headwrap + scrubbing arm + gold flash) -->
             <g transform="translate(104,202)">
               <path d="M56 144 L54 188 M86 144 L88 188" stroke="#5c3824" stroke-width="11" stroke-linecap="round"/>
               <path d="M36 62 C64 52 94 74 102 114 L94 156 H46 L52 108 L26 88 Z" fill="url(#pat-blocks)" stroke="#8c270c" stroke-width="3.5" stroke-linejoin="round"/>
-              <path class="gold-flash" d="M36 62 C64 52 94 74 102 114 L94 156 H46 L52 108 L26 88 Z" fill="#ffd84d" stroke="#f59e0b" stroke-width="4" opacity="0"/>
+              <!-- Visible gold clothing highlight (F2) -->
+              <path class="gold-flash" d="M36 62 C64 52 94 74 102 114 L94 156 H46 L52 108 L26 88 Z" fill="#ffd84d" stroke="#f59e0b" stroke-width="6" opacity="0"/>
               <circle cx="26" cy="48" r="23" fill="#5c3824"/>
               <path d="M6 38 C10 18 44 18 48 38 C38 30 16 30 6 38 Z" fill="#d94e28" stroke="#8c270c" stroke-width="2.5"/>
+              <!-- Focused / tired face (not smiling!) -->
+              <line x1="14" y1="45" x2="21" y2="47" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="15" y1="56" x2="24" y2="55" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+              <!-- Sweat drop -->
+              <path d="M36 42 C36 42 32 48 32 50 A4 4 0 0 0 40 50 C40 48 36 42 36 42 Z" fill="#93c5fd"/>
               <g class="anim-scrub">
                 <path d="M30 76 L-12 124" stroke="#5c3824" stroke-width="11" stroke-linecap="round"/>
                 <circle cx="-16" cy="128" r="10" fill="#ffffff" opacity=".9"/>
@@ -483,43 +501,39 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
             </g>
           </g>
 
-          <!-- SHOT 3: Customers carrying laundry tubs ON THEIR HEADS + high clear coin arc to washerwoman -->
+          <!-- SHOT 3: Customers with laundry tubs ON THEIR HEADS + clear coin arc -->
           <g class="shot-g" id="shot-3">
             <rect width="340" height="540" fill="url(#sky-warm)"/>
             <path d="M0 365 V260 L85 236 L170 260 V365 M180 365 V250 L265 232 L340 258 V365" fill="#ede4d2"/>
             <rect x="0" y="365" width="340" height="175" fill="#e6dcc6"/>
             <rect x="0" y="365" width="340" height="12" fill="url(#pat-city)" opacity=".75"/>
-            <!-- Customer 1 with overflowing laundry tub ON HER HEAD -->
             <g transform="translate(16,160)">
               <ellipse cx="44" cy="242" rx="30" ry="7" fill="#cfc3a8"/>
               <path d="M12 44 C16 20 34 18 44 26 C56 14 74 22 76 44 Z" fill="#f59e0b" stroke="#92400e" stroke-width="2.5"/>
               <path d="M22 44 C26 26 48 22 62 44 Z" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
               <path d="M6 44 H82 L72 72 H16 Z" fill="#60a5fa" stroke="#1e40af" stroke-width="3" stroke-linejoin="round"/>
               <circle cx="44" cy="96" r="21" fill="#5c3824"/>
-              <circle cx="37" cy="94" r="2.7" fill="#fff"/><circle cx="51" cy="94" r="2.7" fill="#fff"/>
-              <path d="M36 103 Q44 110 52 103" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="37" cy="94" r="2.4" fill="#fff"/><circle cx="51" cy="94" r="2.4" fill="#fff"/>
+              <path d="M38 103 Q44 107 50 103" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
               <path d="M24 130 L12 88 L20 68 M64 130 L76 88 L68 68" fill="none" stroke="#5c3824" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
               <path d="M22 122 H66 L74 212 H14 Z" fill="url(#pat-stripes)" stroke="#1d4ed8" stroke-width="3"/>
               <path d="M32 212 V238 M56 212 V238" stroke="#5c3824" stroke-width="10" stroke-linecap="round"/>
             </g>
-            <!-- Customer 2 with tub ON HER HEAD -->
             <g transform="translate(102,184) scale(0.84)">
               <path d="M12 44 C18 22 36 20 46 28 C58 18 72 24 76 44 Z" fill="#10b981" stroke="#065f46" stroke-width="2.5"/>
               <path d="M6 44 H82 L72 72 H16 Z" fill="#93c5fd" stroke="#1e40af" stroke-width="3" stroke-linejoin="round"/>
               <circle cx="44" cy="96" r="21" fill="#6b422a"/>
-              <circle cx="37" cy="94" r="2.7" fill="#fff"/><circle cx="51" cy="94" r="2.7" fill="#fff"/>
-              <path d="M36 103 Q44 110 52 103" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="37" cy="94" r="2.4" fill="#fff"/><circle cx="51" cy="94" r="2.4" fill="#fff"/>
+              <line x1="38" y1="103" x2="50" y2="103" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
               <path d="M24 130 L14 90 L20 68 M64 130 L74 90 L68 68" fill="none" stroke="#6b422a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
               <path d="M22 122 H66 L74 212 H14 Z" fill="#3b82f6" stroke="#1d4ed8" stroke-width="3"/>
               <path d="M32 212 V238 M56 212 V238" stroke="#6b422a" stroke-width="10" stroke-linecap="round"/>
             </g>
-            <!-- High, unobstructed golden coin arc from customers to washerwoman -->
             <path d="M114 236 Q178 176 232 276" fill="none" stroke="#e0a019" stroke-width="3.5" stroke-dasharray="8 7" stroke-linecap="round" opacity=".75"/>
             <g transform="translate(114,236)">
               <g class="anim-coin1"><circle cx="0" cy="0" r="13" fill="#ffd15c" stroke="#a16207" stroke-width="3"/></g>
               <g class="anim-coin2"><circle cx="0" cy="0" r="12" fill="#f0b429" stroke="#a16207" stroke-width="3"/></g>
             </g>
-            <!-- Washerwoman receiving with open hand & big smile -->
             <g transform="translate(226,198)">
               <ellipse cx="48" cy="204" rx="32" ry="7" fill="#cfc3a8"/>
               <path d="M36 164 V198 M60 164 V198" stroke="#5c3824" stroke-width="10" stroke-linecap="round"/>
@@ -527,18 +541,17 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
               <path d="M24 88 L-6 100 M72 88 L86 124" stroke="#5c3824" stroke-width="9.5" stroke-linecap="round"/>
               <circle cx="48" cy="40" r="23" fill="#5c3824"/>
               <path d="M25 32 C28 12 68 12 71 32 C61 24 35 24 25 32 Z" fill="#d94e28" stroke="#8c270c" stroke-width="2.5"/>
-              <circle cx="40" cy="39" r="2.8" fill="#fff"/><circle cx="56" cy="39" r="2.8" fill="#fff"/>
-              <path d="M38 49 Q48 57 58 49" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+              <circle cx="40" cy="39" r="2.5" fill="#fff"/><circle cx="56" cy="39" r="2.5" fill="#fff"/>
+              <path d="M40 49 Q48 55 56 49" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
             </g>
           </g>
 
-          <!-- SHOT 4: Phone with John & Viviana, flying hearts & coins, growing mountain of hardware/materials -->
+          <!-- SHOT 4: Phone with John & Viviana + flying hearts, coins & STRAY STRIPED SOCK (funny detail!) -> growing material pile -->
           <g class="shot-g" id="shot-4">
             <rect width="340" height="540" fill="url(#sky-warm)"/>
             <path d="M0 365 V262 L84 238 L168 262 V365 M176 365 V250 L260 230 L340 258 V365" fill="#ede4d2"/>
             <rect x="0" y="365" width="340" height="175" fill="#e6dcc6"/>
             <rect x="0" y="365" width="340" height="12" fill="url(#pat-city)" opacity=".75"/>
-            <!-- Phone -->
             <g transform="translate(18,166)">
               <rect x="0" y="0" width="118" height="196" rx="20" fill="#1d2433" stroke="#4c566a" stroke-width="3.5"/>
               <rect x="9" y="18" width="100" height="158" rx="11" fill="#f3f5f8"/>
@@ -546,14 +559,22 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
               <rect x="23" y="82" width="34" height="48" rx="9" fill="#e2e6ee" stroke="#9aa3b2" stroke-width="1.5"/>
               <circle cx="78" cy="70" r="13" fill="#d9b296" stroke="#9aa3b2" stroke-width="1.5"/>
               <rect x="63" y="86" width="30" height="44" rx="8" fill="#eef1f6" stroke="#9aa3b2" stroke-width="1.5"/>
-              <rect class="gold-flash" x="15" y="42" width="88" height="94" rx="10" fill="#ffd84d" stroke="#f59e0b" stroke-width="3" opacity="0"/>
+              <rect class="gold-flash" x="15" y="42" width="88" height="94" rx="10" fill="#ffd84d" stroke="#f59e0b" stroke-width="5" opacity="0"/>
               <text id="svg-jv-label" x="59" y="158" text-anchor="middle" font-size="11" font-weight="800" fill="#1d2433">John en Viviana</text>
             </g>
-            <!-- Flying hearts & coins -->
+            <!-- Flying hearts, coins, AND one tumbling stray striped sock! -->
             <g transform="translate(136,246)">
               <g class="anim-fly1"><path d="M0 6 C0 0 8 -4 12 2 C16 -4 24 0 24 6 C24 14 12 22 12 22 C12 22 0 14 0 6 Z" fill="#e04f5f"/></g>
               <g class="anim-fly2"><circle cx="10" cy="24" r="11" fill="#f0b429" stroke="#9e6d00" stroke-width="2.5"/></g>
-              <g class="anim-fly3"><circle cx="2" cy="-14" r="9" fill="#ffd15c" stroke="#9e6d00" stroke-width="2.5"/></g>
+              <!-- Stray striped sock tumbling onto the material pile! -->
+              <g transform="translate(6,-18)">
+                <g class="anim-sock">
+                  <path d="M0 0 H14 V18 L24 24 C28 27 26 34 20 34 L6 30 C1 28 0 23 0 18 Z" fill="#ffffff" stroke="#1d2433" stroke-width="2.2" stroke-linejoin="round"/>
+                  <line x1="1" y1="6" x2="13" y2="6" stroke="#d94e28" stroke-width="3"/>
+                  <line x1="1" y1="12" x2="13" y2="12" stroke="#2a3a8f" stroke-width="3"/>
+                  <circle cx="20" cy="29" r="3" fill="#e0a019"/>
+                </g>
+              </g>
             </g>
             <!-- Growing mountain of hardware/materials -->
             <g transform="translate(192,238)">
@@ -575,7 +596,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
             </g>
           </g>
 
-          <!-- SHOT 5: Full-screen Zon + 3D-style ZonTon/Giro spinning with separate smiling face + proud washerwoman -->
+          <!-- SHOT 5: Full sun + 3D ZonTon spinning with sleek minimalist face (no childish cheeks!) + relieved upright washerwoman -->
           <g class="shot-g" id="shot-5">
             <rect width="340" height="540" fill="url(#sky-warm)"/>
             <path d="M0 365 V255 L62 232 L124 255 V365 M128 365 V272 L195 248 L262 272 V365 M266 365 V246 L340 264 V365" fill="#ede4d2" stroke="#dfd3bc" stroke-width="2"/>
@@ -593,168 +614,195 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
                 </g>
               </g>
             </g>
-            <!-- 3D ZonTon/Giro -->
             <g transform="translate(152,165)">
               <use href="#zonton-body"/>
-              <!-- Spinning dashed ring ONLY (separate from face!) -->
               <g transform="translate(82,152)">
-                <circle class="anim-drum" cx="0" cy="0" r="36" fill="#eff8ff" stroke="#0f7a8a" stroke-width="5" stroke-dasharray="14 8"/>
+                <circle class="anim-drum" cx="0" cy="0" r="35" fill="#eff8ff" stroke="#0f7a8a" stroke-width="5" stroke-dasharray="14 8"/>
               </g>
-              <!-- Crisp upright smiling face -->
-              <circle cx="82" cy="152" r="27" fill="#ffffff"/>
-              <circle cx="71" cy="146" r="4.2" fill="#1d2433"/><circle cx="93" cy="146" r="4.2" fill="#1d2433"/>
-              <path d="M68 158 Q82 172 96 158" fill="none" stroke="#1d2433" stroke-width="4.2" stroke-linecap="round"/>
-              <circle cx="62" cy="155" r="4" fill="#fca5a5" opacity=".55"/><circle cx="102" cy="155" r="4" fill="#fca5a5" opacity=".55"/>
+              <!-- Sleek, minimalist mature face (same clean design language as Shot 6, subtle confident smile) -->
+              <circle cx="82" cy="152" r="27" fill="#f8fbff"/>
+              <line x1="68" y1="146" x2="76" y2="146" stroke="#1d2433" stroke-width="3.6" stroke-linecap="round"/>
+              <line x1="88" y1="146" x2="96" y2="146" stroke="#1d2433" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M72 160 Q82 167 92 160" fill="none" stroke="#1d2433" stroke-width="3.6" stroke-linecap="round"/>
               <path d="M12 216 h42 l-5 24 h-32 z" fill="#d7f2ee" stroke="#0f7a8a" stroke-width="3" stroke-linejoin="round"/>
             </g>
-            <!-- Proud washerwoman -->
             <g transform="translate(26,204)">
               <ellipse cx="52" cy="204" rx="34" ry="8" fill="#cfc3a8"/>
               <path d="M38 164 L36 198 M66 164 L68 198" stroke="#5c3824" stroke-width="11" stroke-linecap="round"/>
               <path d="M26 76 C26 64 78 64 78 76 L88 170 H16 Z" fill="url(#pat-blocks)" stroke="#8c270c" stroke-width="3.5" stroke-linejoin="round"/>
-              <path class="gold-flash" d="M26 76 C26 64 78 64 78 76 L88 170 H16 Z" fill="#ffd84d" stroke="#f59e0b" stroke-width="4" opacity="0"/>
+              <path class="gold-flash" d="M26 76 C26 64 78 64 78 76 L88 170 H16 Z" fill="#ffd84d" stroke="#f59e0b" stroke-width="6" opacity="0"/>
               <path d="M26 84 L12 128 M78 84 L96 118" stroke="#5c3824" stroke-width="10" stroke-linecap="round"/>
               <circle cx="52" cy="40" r="24" fill="#5c3824"/>
               <path d="M28 32 C30 12 74 12 76 32 C66 24 38 24 28 32 Z" fill="#d94e28" stroke="#8c270c" stroke-width="2.5"/>
-              <circle cx="44" cy="39" r="3" fill="#fff"/><circle cx="60" cy="39" r="3" fill="#fff"/>
-              <path d="M42 49 Q52 57 62 49" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="44" cy="39" r="2.6" fill="#fff"/><circle cx="60" cy="39" r="2.6" fill="#fff"/>
+              <path d="M44 49 Q52 55 60 49" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
             </g>
           </g>
 
-          <!-- SHOT 6: Darkening rain sky, cloud slides RIGHT IN FRONT OF sun, falling rain streaks, 3D ZonTon stopped -->
+          <!-- SHOT 6: 1s DEAD SILENCE as cloud covers sun -> THEN wind sway, heavy angled rain & lightning flash! -->
           <g class="shot-g" id="shot-6">
-            <rect width="340" height="540" fill="url(#sky-rain)"/>
-            <path d="M0 365 V265 L85 240 L170 265 V365 M180 365 V255 L265 235 L340 260 V365" fill="#cbd5e1"/>
-            <rect x="0" y="365" width="340" height="175" fill="#d1d5db"/>
-            <!-- Sun being covered -->
-            <g transform="translate(216,102)">
-              <circle r="44" fill="#ffe999" opacity=".8"/>
-              <circle r="29" fill="#f0b429"/>
-              <g stroke="#e09a10" stroke-width="4" stroke-linecap="round">
-                <line x1="0" y1="-50" x2="0" y2="-36"/><line x1="0" y1="36" x2="0" y2="50"/>
-                <line x1="-50" y1="0" x2="-36" y2="0"/><line x1="36" y1="0" x2="50" y2="0"/>
+            <g class="anim-storm">
+              <rect width="340" height="540" fill="url(#sky-rain)"/>
+              <path d="M0 365 V265 L85 240 L170 265 V365 M180 365 V255 L265 235 L340 260 V365" fill="#94a3b8"/>
+              <rect x="0" y="365" width="340" height="175" fill="#cbd5e1"/>
+              <!-- Sun covered by cloud -->
+              <g transform="translate(216,102)">
+                <circle r="44" fill="#ffe999" opacity=".8"/>
+                <circle r="29" fill="#f0b429"/>
               </g>
-            </g>
-            <!-- Dark rain cloud sliding right in front of the sun -->
-            <g transform="translate(114,66)">
-              <g class="anim-cloud">
-                <path d="M26 76 H178 C198 76 208 54 190 42 C188 16 156 2 134 18 C118 -4 76 0 66 28 C38 26 14 52 26 76 Z" fill="#475569" stroke="#334155" stroke-width="3.5"/>
+              <g transform="translate(114,66)">
+                <g class="anim-cloud">
+                  <path d="M26 76 H178 C198 76 208 54 190 42 C188 16 156 2 134 18 C118 -4 76 0 66 28 C38 26 14 52 26 76 Z" fill="#334155" stroke="#1e293b" stroke-width="3.5"/>
+                </g>
               </g>
-            </g>
-            <!-- Clearly falling angled rain streaks -->
-            <g stroke="#2563eb" stroke-width="3.5" stroke-linecap="round">
-              <g class="anim-rain1">
-                <line x1="86" y1="154" x2="76" y2="182"/><line x1="150" y1="148" x2="140" y2="176"/><line x1="214" y1="156" x2="204" y2="184"/><line x1="274" y1="150" x2="264" y2="178"/>
+              <!-- Lightning bolt + brief sky flash AFTER 1s silence! -->
+              <g class="anim-bolt" opacity="0">
+                <rect width="340" height="365" fill="#fef08a" opacity=".28"/>
+                <polygon points="194,132 172,188 192,188 166,248 214,178 192,178 212,132" fill="#fde047" stroke="#f59e0b" stroke-width="2"/>
               </g>
-              <g class="anim-rain2">
-                <line x1="114" y1="168" x2="104" y2="196"/><line x1="182" y1="162" x2="172" y2="190"/><line x1="246" y1="170" x2="236" y2="198"/>
+              <!-- Heavy windy angled rain streaks (start at 1.05s) -->
+              <g stroke="#1d4ed8" stroke-width="3.2" stroke-linecap="round">
+                <g class="anim-rain1" opacity="0">
+                  <line x1="86" y1="146" x2="66" y2="184"/><line x1="150" y1="140" x2="130" y2="178"/><line x1="214" y1="148" x2="194" y2="186"/><line x1="274" y1="142" x2="254" y2="180"/>
+                </g>
+                <g class="anim-rain2" opacity="0">
+                  <line x1="114" y1="166" x2="94" y2="204"/><line x1="182" y1="160" x2="162" y2="198"/><line x1="246" y1="168" x2="226" y2="206"/>
+                </g>
+                <g class="anim-rain3" opacity="0">
+                  <line x1="68" y1="188" x2="48" y2="226"/><line x1="138" y1="196" x2="118" y2="234"/><line x1="206" y1="190" x2="186" y2="228"/><line x1="286" y1="194" x2="266" y2="232"/>
+                </g>
               </g>
-              <g class="anim-rain3">
-                <line x1="68" y1="186" x2="58" y2="214"/><line x1="138" y1="194" x2="128" y2="222"/><line x1="206" y1="188" x2="196" y2="216"/><line x1="286" y1="192" x2="276" y2="220"/>
+              <!-- Stopped 3D ZonTon with sleek minimalist neutral face -->
+              <g transform="translate(92,168)">
+                <use href="#zonton-body" opacity=".88"/>
+                <circle cx="82" cy="152" r="34" fill="#dbe3ec" stroke="#475569" stroke-width="4.5"/>
+                <line x1="67" y1="145" x2="76" y2="145" stroke="#1d2433" stroke-width="3.8" stroke-linecap="round"/>
+                <line x1="88" y1="145" x2="97" y2="145" stroke="#1d2433" stroke-width="3.8" stroke-linecap="round"/>
+                <line x1="72" y1="162" x2="92" y2="162" stroke="#1d2433" stroke-width="3.8" stroke-linecap="round"/>
               </g>
-            </g>
-            <!-- Stopped 3D ZonTon/Giro centered -->
-            <g transform="translate(92,168)">
-              <use href="#zonton-body" opacity=".88"/>
-              <circle cx="82" cy="152" r="34" fill="#dbe3ec" stroke="#475569" stroke-width="4.5"/>
-              <line x1="66" y1="144" x2="75" y2="144" stroke="#1d2433" stroke-width="4" stroke-linecap="round"/>
-              <line x1="89" y1="144" x2="98" y2="144" stroke="#1d2433" stroke-width="4" stroke-linecap="round"/>
-              <line x1="71" y1="162" x2="93" y2="162" stroke="#1d2433" stroke-width="4" stroke-linecap="round"/>
             </g>
           </g>
 
-          <!-- SHOT 7 (J4): Water — hauling heavy buckets + drops FIRST, then warm sun & spinning 3D ZonTon return -->
+          <!-- SHOT 7 (J4 + FUNNY ELEMENT 1): Water container tips off head -> splash -> hands on hips -> sun breaks through & Giro spins effortlessly! -->
           <g class="shot-g" id="shot-7">
             <rect width="340" height="540" fill="url(#sky-warm)"/>
             <path d="M0 365 V260 L85 236 L170 260 V365 M180 365 V250 L265 232 L340 258 V365" fill="#ede4d2"/>
             <rect x="0" y="365" width="340" height="175" fill="#e6dcc6"/>
             <rect x="0" y="365" width="340" height="12" fill="url(#pat-city)" opacity=".75"/>
-            <!-- Falling water drops -->
-            <g fill="#2a78d6">
-              <path class="anim-drop1" d="M56 108 C56 108 44 128 44 135 A12 12 0 0 0 68 135 C68 128 56 108 56 108 Z"/>
-              <path class="anim-drop2" d="M108 92 C108 92 98 108 98 114 A10 10 0 0 0 118 114 C118 108 108 92 108 92 Z"/>
-              <path class="anim-drop3" d="M148 116 C148 116 138 132 138 138 A10 10 0 0 0 158 138 C158 132 148 116 148 116 Z"/>
-            </g>
-            <!-- Washerwoman actively hauling two heavy buckets -->
-            <g transform="translate(26,200)">
-              <g class="anim-haul">
-                <ellipse cx="54" cy="206" rx="38" ry="8" fill="#cfc3a8"/>
-                <path d="M40 166 V200 M68 166 V200" stroke="#5c3824" stroke-width="10" stroke-linecap="round"/>
-                <path d="M28 76 C28 64 80 64 80 76 L90 170 H18 Z" fill="url(#pat-blocks)" stroke="#8c270c" stroke-width="3.5"/>
-                <path class="gold-flash" d="M28 76 C28 64 80 64 80 76 L90 170 H18 Z" fill="#ffd84d" stroke="#f59e0b" stroke-width="4" opacity="0"/>
-                <circle cx="54" cy="40" r="23" fill="#5c3824"/>
-                <path d="M31 32 C34 12 74 12 77 32 C67 24 41 24 31 32 Z" fill="#d94e28" stroke="#8c270c" stroke-width="2.5"/>
-                <path d="M28 86 L12 130 M80 86 L96 130" stroke="#5c3824" stroke-width="9.5" stroke-linecap="round"/>
-                <path d="M-4 128 L2 168 H28 L34 128 Z" fill="#3a8ee6" stroke="#154c87" stroke-width="2.5"/>
-                <path d="M74 128 L80 168 H106 L112 128 Z" fill="#2a78d6" stroke="#154c87" stroke-width="2.5"/>
+            <!-- Washerwoman: container on head tips off -> she puts hands on her hips looking at puddle! -->
+            <g transform="translate(20,178)">
+              <ellipse cx="54" cy="224" rx="34" ry="8" fill="#cfc3a8"/>
+              <path d="M40 184 V218 M68 184 V218" stroke="#5c3824" stroke-width="10" stroke-linecap="round"/>
+              <path d="M28 96 C28 84 80 84 80 96 L90 188 H18 Z" fill="url(#pat-blocks)" stroke="#8c270c" stroke-width="3.5"/>
+              <path class="gold-flash" d="M28 96 C28 84 80 84 80 96 L90 188 H18 Z" fill="#ffd84d" stroke="#f59e0b" stroke-width="6" opacity="0"/>
+              <!-- Arms up holding container (first 1s) -->
+              <g class="anim-arms-up">
+                <path d="M30 104 L16 66 L26 42 M78 104 L92 66 L82 42" fill="none" stroke="#5c3824" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <!-- Arms on hips in dry disbelief (after spill!) -->
+              <g class="anim-arms-hips" opacity="0">
+                <path d="M30 106 L8 134 L26 154 M78 106 L100 134 L82 154" fill="none" stroke="#5c3824" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <!-- Head with raised eyebrow / dry disbelief -->
+              <circle cx="54" cy="60" r="22" fill="#5c3824"/>
+              <path d="M32 52 C35 32 73 32 76 52 C66 44 42 44 32 52 Z" fill="#d94e28" stroke="#8c270c" stroke-width="2.5"/>
+              <circle cx="47" cy="59" r="2.5" fill="#fff"/><circle cx="62" cy="59" r="2.5" fill="#fff"/>
+              <line x1="48" y1="69" x2="60" y2="69" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Water container tipping off head onto ground! -->
+              <g transform="translate(20,4)">
+                <g class="anim-bucket-tip">
+                  <rect x="4" y="6" width="60" height="36" rx="8" fill="#2563eb" stroke="#1e3a8a" stroke-width="3"/>
+                  <rect x="22" y="0" width="24" height="8" rx="3" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2"/>
+                </g>
+              </g>
+              <!-- Water splash & puddle on ground -->
+              <g transform="translate(106,204)">
+                <g class="anim-splash" opacity="0">
+                  <ellipse cx="0" cy="14" rx="44" ry="11" fill="#60a5fa" stroke="#2563eb" stroke-width="2.5"/>
+                  <path d="M-24 6 Q-32 -14 -16 -10 M0 4 Q0 -20 8 -10 M24 6 Q36 -12 20 -8" fill="none" stroke="#3b82f6" stroke-width="3.5" stroke-linecap="round"/>
+                </g>
               </g>
             </g>
-            <!-- Returning sun + 3D ZonTon spinning appear AFTER hauling/drops -->
-            <g transform="translate(274,94)">
+            <!-- Sun breaks through & Giro spins effortlessly on the right -->
+            <g transform="translate(274,92)">
               <g class="anim-late"><g class="anim-sun"><circle r="48" fill="#ffe999" opacity=".6"/><circle r="32" fill="#f0b429"/></g></g>
             </g>
             <g transform="translate(154,172)">
               <g class="anim-late">
                 <use href="#zonton-body"/>
                 <g transform="translate(82,152)"><circle class="anim-drum" cx="0" cy="0" r="35" fill="#eff8ff" stroke="#0f7a8a" stroke-width="5" stroke-dasharray="14 8"/></g>
-                <circle cx="82" cy="152" r="26" fill="#ffffff"/>
-                <circle cx="72" cy="146" r="4" fill="#1d2433"/><circle cx="92" cy="146" r="4" fill="#1d2433"/>
-                <path d="M69 158 Q82 170 95 158" fill="none" stroke="#1d2433" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="82" cy="152" r="26" fill="#f8fbff"/>
+                <line x1="69" y1="146" x2="77" y2="146" stroke="#1d2433" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="87" y1="146" x2="95" y2="146" stroke="#1d2433" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M72 159 Q82 166 92 159" fill="none" stroke="#1d2433" stroke-width="3.5" stroke-linecap="round"/>
               </g>
             </g>
           </g>
 
-          <!-- SHOT 8 (J8): Scoreboard with 4 boxes (own SVG icon + big face + 1 word) + clear slider UP (glow+happy) & DOWN (warn+sad) -->
+          <!-- SHOT 8: 4 distinct realistic character portraits (NO yellow emojis!) reacting to slider -->
           <g class="shot-g" id="shot-8">
             <rect width="340" height="540" fill="#f5f3ec"/>
             <rect x="12" y="72" width="244" height="292" rx="18" fill="#ffffff" stroke="#2a3a8f" stroke-width="3"/>
-            <!-- Box 1: Wasvrouw + tub icon -->
+            <!-- Box 1: Wasvrouw (African woman with orange-red headwrap + tub icon) -->
             <g transform="translate(24,86)">
               <g class="anim-sb-shake">
                 <rect width="106" height="126" rx="14" fill="#fff3ee" stroke="#d94e28" stroke-width="3"/>
                 <rect class="anim-sb-up" width="106" height="126" rx="14" fill="#fde047" opacity="0"/>
                 <rect class="anim-sb-warn" width="106" height="126" rx="14" fill="#fecaca" stroke="#dc2626" stroke-width="4" opacity="0"/>
-                <path d="M12 18 L16 32 H34 L38 18 Z" fill="#d94e28"/><ellipse cx="25" cy="18" rx="13" ry="3.5" fill="#f7a07e"/>
-                <circle cx="64" cy="48" r="24" fill="#ffd966" stroke="#8c270c" stroke-width="2.8"/>
-                <circle cx="55" cy="43" r="3.2" fill="#1d2433"/><circle cx="73" cy="43" r="3.2" fill="#1d2433"/>
-                <path id="face-1" d="M53 55 Q64 65 75 55" fill="none" stroke="#1d2433" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M10 18 L14 31 H30 L34 18 Z" fill="#d94e28"/><ellipse cx="22" cy="18" rx="12" ry="3" fill="#f7a07e"/>
+                <!-- Portrait: Washerwoman -->
+                <circle cx="62" cy="52" r="23" fill="#5c3824" stroke="#3b2214" stroke-width="2"/>
+                <path d="M40 44 C43 24 81 24 84 44 C74 36 50 36 40 44 Z" fill="#d94e28" stroke="#8c270c" stroke-width="2"/>
+                <circle cx="54" cy="50" r="2.6" fill="#fff"/><circle cx="70" cy="50" r="2.6" fill="#fff"/>
+                <path id="face-1" d="M53 60 Q62 68 71 60" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
                 <text id="sb-lbl-1" x="53" y="108" text-anchor="middle" font-size="15" font-weight="800" fill="#1d2433">Wasvrouw</text>
               </g>
             </g>
-            <!-- Box 2: Mama + phone icon -->
+            <!-- Box 2: Mama & Dochter (two African portraits in purple/lilac + phone icon) -->
             <g transform="translate(138,86)">
               <rect width="106" height="126" rx="14" fill="#f5efff" stroke="#6b2fa0" stroke-width="3"/>
               <rect class="anim-sb-up" width="106" height="126" rx="14" fill="#fde047" opacity="0"/>
-              <rect x="14" y="14" width="16" height="26" rx="3" fill="#6b2fa0"/><rect x="17" y="18" width="10" height="16" rx="1" fill="#e9d8fd"/>
-              <circle cx="64" cy="48" r="24" fill="#ffd966" stroke="#6b2fa0" stroke-width="2.8"/>
-              <circle cx="55" cy="43" r="3.2" fill="#1d2433"/><circle cx="73" cy="43" r="3.2" fill="#1d2433"/>
-              <path id="face-2" d="M53 55 Q64 65 75 55" fill="none" stroke="#1d2433" stroke-width="3.5" stroke-linecap="round"/>
+              <rect x="10" y="14" width="14" height="24" rx="3" fill="#6b2fa0"/><rect x="13" y="18" width="8" height="14" rx="1" fill="#e9d8fd"/>
+              <!-- Mama portrait -->
+              <circle cx="52" cy="48" r="18" fill="#5c3824" stroke="#3b2214" stroke-width="1.8"/>
+              <path d="M35 42 C38 26 66 26 69 42 C61 36 43 36 35 42 Z" fill="#6b2fa0"/>
+              <circle cx="46" cy="47" r="2" fill="#fff"/><circle cx="58" cy="47" r="2" fill="#fff"/>
+              <path d="M46 55 Q52 60 58 55" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- Dochter portrait beside her -->
+              <circle cx="80" cy="58" r="15" fill="#6b422a" stroke="#3b2214" stroke-width="1.8"/>
+              <path d="M66 53 C68 41 92 41 94 53 C87 48 73 48 66 53 Z" fill="#a855f7"/>
+              <circle cx="75" cy="57" r="1.8" fill="#fff"/><circle cx="85" cy="57" r="1.8" fill="#fff"/>
+              <path d="M75 64 Q80 68 85 64" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
               <text id="sb-lbl-2" x="53" y="108" text-anchor="middle" font-size="15" font-weight="800" fill="#1d2433">Mama</text>
             </g>
-            <!-- Box 3: John + globe icon -->
+            <!-- Box 3: John & Viviana (two distinct portraits + globe icon) -->
             <g transform="translate(24,224)">
               <rect width="106" height="126" rx="14" fill="#eef4fb" stroke="#2a78d6" stroke-width="3"/>
               <rect class="anim-sb-up" width="106" height="126" rx="14" fill="#fde047" opacity="0"/>
-              <circle cx="23" cy="26" r="11" fill="none" stroke="#2a78d6" stroke-width="2.5"/><path d="M12 26 H34 M23 15 V37" stroke="#2a78d6" stroke-width="2"/>
-              <circle cx="64" cy="48" r="24" fill="#ffd966" stroke="#2a78d6" stroke-width="2.8"/>
-              <circle cx="55" cy="43" r="3.2" fill="#1d2433"/><circle cx="73" cy="43" r="3.2" fill="#1d2433"/>
-              <path id="face-3" d="M53 55 Q64 65 75 55" fill="none" stroke="#1d2433" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="20" cy="24" r="9.5" fill="none" stroke="#2a78d6" stroke-width="2.2"/><path d="M10.5 24 H29.5 M20 14.5 V33.5" stroke="#2a78d6" stroke-width="1.8"/>
+              <!-- John -->
+              <circle cx="50" cy="49" r="17" fill="#f0d8c8" stroke="#64748b" stroke-width="1.8"/>
+              <circle cx="44" cy="47" r="2" fill="#1d2433"/><circle cx="56" cy="47" r="2" fill="#1d2433"/>
+              <path d="M44 55 Q50 60 56 55" fill="none" stroke="#1d2433" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- Viviana -->
+              <circle cx="80" cy="58" r="15" fill="#d6a47e" stroke="#64748b" stroke-width="1.8"/>
+              <circle cx="75" cy="57" r="1.8" fill="#1d2433"/><circle cx="85" cy="57" r="1.8" fill="#1d2433"/>
+              <path d="M75 64 Q80 68 85 64" fill="none" stroke="#1d2433" stroke-width="2" stroke-linecap="round"/>
               <text id="sb-lbl-3" x="53" y="108" text-anchor="middle" font-size="15" font-weight="800" fill="#1d2433">John</text>
             </g>
-            <!-- Box 4: Groeipot + sprout icon -->
+            <!-- Box 4: Groeipot (growth pot emblem + leaf sprout, no yellow smiley!) -->
             <g transform="translate(138,224)">
               <rect width="106" height="126" rx="14" fill="#ebf8f2" stroke="#1b8f6a" stroke-width="3"/>
               <rect class="anim-sb-up" width="106" height="126" rx="14" fill="#fde047" opacity="0"/>
-              <path d="M14 26 L17 37 H29 L32 26 Z" fill="#1b8f6a"/><path d="M23 26 V18 M23 20 Q17 14 14 18 M23 20 Q29 14 32 18" fill="none" stroke="#1b8f6a" stroke-width="2.5" stroke-linecap="round"/>
-              <circle cx="64" cy="48" r="24" fill="#ffd966" stroke="#1b8f6a" stroke-width="2.8"/>
-              <circle cx="55" cy="43" r="3.2" fill="#1d2433"/><circle cx="73" cy="43" r="3.2" fill="#1d2433"/>
-              <path id="face-4" d="M53 55 Q64 65 75 55" fill="none" stroke="#1d2433" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- Growth pot icon large & clear -->
+              <path d="M53 56 V32 M53 38 Q38 22 30 34 Q42 36 53 38 M53 36 Q68 20 76 32 Q64 34 53 36" fill="#24a87e" stroke="#115e45" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M35 56 L40 82 H66 L71 56 Z" fill="#1b8f6a" stroke="#115e45" stroke-width="2.5"/>
+              <ellipse cx="53" cy="56" rx="19" ry="5" fill="#2cb68a" stroke="#115e45" stroke-width="2.5"/>
               <text id="sb-lbl-4" x="53" y="108" text-anchor="middle" font-size="15" font-weight="800" fill="#1d2433">Groeipot</text>
             </g>
-            <!-- Prominent vertical slider on right -->
+            <!-- Prominent vertical slider -->
             <g transform="translate(270,96)">
               <rect x="16" y="0" width="26" height="244" rx="13" fill="#e6e2d8" stroke="#8f8872" stroke-width="3"/>
-              <!-- Up & down arrows inside track -->
               <polygon points="29,12 22,24 36,24" fill="#1b8f6a"/>
               <polygon points="29,232 22,220 36,220" fill="#d94e28"/>
               <g class="anim-slider">
@@ -764,14 +812,16 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
             </g>
           </g>
 
-          <!-- SHOT 9: Growth-pot palm -> coconut drops ALL THE WAY to ground -> cracks open -> electric cooker pops out with steam! -->
+          <!-- SHOT 9: Palm trunk INSIDE green pot (soil + front rim in front!) -> WRENCH falls out first -> coconut drops & cracks -> electric cooker pops out! -->
           <g class="shot-g" id="shot-9">
             <rect width="340" height="540" fill="url(#sky-green)"/>
             <rect x="0" y="365" width="340" height="175" fill="#e6dcc6"/>
             <rect x="0" y="365" width="340" height="12" fill="url(#pat-city)" opacity=".75"/>
             <circle cx="278" cy="86" r="36" fill="#ffe999"/><circle cx="278" cy="86" r="24" fill="#f0b429"/>
-            <!-- Growth pot + growing palm -->
+            <!-- Pot back rim + dark soil (BEHIND palm trunk) -->
             <g transform="translate(46,126)">
+              <ellipse cx="62" cy="238" rx="46" ry="11" fill="#5c3a1d" stroke="#115e45" stroke-width="3.5"/>
+              <!-- Palm trunk rooted INSIDE the soil! -->
               <g transform="translate(62,240)">
                 <g class="anim-palm">
                   <path d="M0 0 Q-14 -95 10 -192" fill="none" stroke="#8a5a00" stroke-width="16" stroke-linecap="round"/>
@@ -783,26 +833,34 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
                   <circle cx="18" cy="-172" r="11" fill="#7c4a15" stroke="#4d2c0a" stroke-width="2.5"/>
                 </g>
               </g>
-              <path d="M18 238 L30 296 H94 L106 238 Z" fill="#1b8f6a" stroke="#115e45" stroke-width="3.5"/>
-              <ellipse cx="62" cy="238" rx="46" ry="11" fill="#2cb68a" stroke="#115e45" stroke-width="3.5"/>
+              <!-- Pot front body & front lip (IN FRONT of palm trunk!) -->
+              <path d="M16 238 A46 11 0 0 0 108 238 L94 296 H30 Z" fill="#1b8f6a" stroke="#115e45" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M16 238 A46 11 0 0 0 108 238" fill="none" stroke="#2cb68a" stroke-width="5" stroke-linecap="round"/>
             </g>
-            <!-- Falling coconut all the way to the ground -->
+            <!-- Funny element: Heavy silver WRENCH falling out of the palm tree first! -->
+            <g transform="translate(102,190)">
+              <g class="anim-wrench" opacity="0">
+                <path d="M-9 -16 L-5 -8 L3 -8 L7 -16 C12 -12 12 -3 6 1 L6 24 L-2 24 L-2 1 C-8 -3 -12 -12 -9 -16 Z" fill="#cbd5e1" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+                <circle cx="2" cy="19" r="2.6" fill="#475569"/>
+              </g>
+            </g>
+            <!-- Falling coconut -->
             <g transform="translate(132,196)">
-              <g class="anim-coco-fall">
+              <g class="anim-coco-fall" opacity="0">
                 <circle cx="0" cy="0" r="15" fill="#7c4a15" stroke="#4d2c0a" stroke-width="3"/>
                 <circle cx="-4" cy="-3" r="2.2" fill="#3a2006"/><circle cx="3" cy="-4" r="2.2" fill="#3a2006"/>
               </g>
             </g>
-            <!-- Cracked coconut halves on ground -->
+            <!-- Cracked coconut halves -->
             <g transform="translate(154,392)">
-              <g class="anim-coco-crack">
+              <g class="anim-coco-crack" opacity="0">
                 <path d="M0 16 A24 24 0 0 1 46 16 Z" fill="#fffdf7" stroke="#7c4a15" stroke-width="5"/>
                 <path d="M106 16 A24 24 0 0 1 152 16 Z" fill="#fffdf7" stroke="#7c4a15" stroke-width="5"/>
               </g>
             </g>
-            <!-- Electric cooker popping out of the cracked coconut with clean rising steam! -->
+            <!-- Electric cooker popping out -->
             <g transform="translate(174,292)">
-              <g class="anim-cooker">
+              <g class="anim-cooker" opacity="0">
                 <circle cx="56" cy="70" r="58" fill="#fef08a" opacity=".6"/>
                 <g class="anim-steam" stroke="#1b8f6a" stroke-width="4" stroke-linecap="round" fill="none">
                   <path d="M38 22 Q30 6 40 -8 M56 18 Q48 2 58 -12 M74 22 Q66 6 76 -8"/>
@@ -819,48 +877,74 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
             </g>
           </g>
 
-          <!-- SHOT 10 (J6): DJ Electra (sun pattern + headphones) & DJ Giro (REAL 3D ZonTon with headphones!) behind mixing console -->
+          <!-- SHOT 10: Festival crowd silhouettes waving in background + DJ Electra & DJ Giro (with SUNGLASSES dropping on final hit!) behind mixer -->
           <g class="shot-g" id="shot-10">
             <rect width="340" height="540" fill="url(#sky-dj)"/>
-            <polygon points="170,220 20,0 110,0" fill="#fef08a" opacity=".36"/>
-            <polygon points="170,220 230,0 320,0" fill="#fef08a" opacity=".36"/>
+            <polygon points="170,260 10,0 110,0" fill="#fde047" opacity=".18"/>
+            <polygon points="170,260 230,0 330,0" fill="#38bdf8" opacity=".18"/>
+            <!-- Cheering festival crowd silhouettes in background (throw hands up on final hit!) -->
+            <g transform="translate(0,226)">
+              <g class="anim-crowd" fill="#0f172a" opacity=".52">
+                <!-- Person 1 -->
+                <circle cx="32" cy="36" r="14"/><path d="M12 104 L18 54 H46 L52 104 Z"/><path d="M18 62 L2 18 M46 62 L58 20" stroke="#0f172a" stroke-width="9" stroke-linecap="round"/>
+                <!-- Person 2 -->
+                <circle cx="96" cy="44" r="13"/><path d="M78 104 L84 60 H108 L114 104 Z"/><path d="M84 66 L72 24 M108 66 L122 22" stroke="#0f172a" stroke-width="8.5" stroke-linecap="round"/>
+                <!-- Person 3 -->
+                <circle cx="170" cy="38" r="14"/><path d="M152 104 L158 56 H182 L188 104 Z"/><path d="M158 62 L144 16 M182 62 L198 18" stroke="#0f172a" stroke-width="9" stroke-linecap="round"/>
+                <!-- Person 4 -->
+                <circle cx="244" cy="44" r="13"/><path d="M226 104 L232 60 H256 L262 104 Z"/><path d="M232 66 L220 22 M256 66 L270 24" stroke="#0f172a" stroke-width="8.5" stroke-linecap="round"/>
+                <!-- Person 5 -->
+                <circle cx="308" cy="36" r="14"/><path d="M288 104 L294 54 H322 L328 104 Z"/><path d="M294 62 L280 20 M322 62 L336 18" stroke="#0f172a" stroke-width="9" stroke-linecap="round"/>
+              </g>
+            </g>
             <!-- DJ Electra -->
             <g transform="translate(22,110)">
               <g class="anim-dj">
                 <circle cx="62" cy="48" r="28" fill="#5c3824"/>
-                <path d="M32 48 A30 30 0 0 1 92 48" fill="none" stroke="#2a3a8f" stroke-width="8"/>
-                <rect x="24" y="38" width="12" height="24" rx="5" fill="#f0b429" stroke="#2a3a8f" stroke-width="2.5"/>
-                <rect x="88" y="38" width="12" height="24" rx="5" fill="#f0b429" stroke="#2a3a8f" stroke-width="2.5"/>
-                <circle cx="52" cy="46" r="3.4" fill="#fff"/><circle cx="72" cy="46" r="3.4" fill="#fff"/>
-                <path d="M50 58 Q62 68 74 58" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M32 48 A30 30 0 0 1 92 48" fill="none" stroke="#38bdf8" stroke-width="8"/>
+                <rect x="24" y="38" width="12" height="24" rx="5" fill="#f0b429" stroke="#1e293b" stroke-width="2.5"/>
+                <rect x="88" y="38" width="12" height="24" rx="5" fill="#f0b429" stroke="#1e293b" stroke-width="2.5"/>
+                <circle cx="52" cy="46" r="3.2" fill="#fff"/><circle cx="72" cy="46" r="3.2" fill="#fff"/>
+                <path d="M52 58 Q62 65 72 58" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
                 <path d="M28 84 C28 74 96 74 96 84 L106 226 H18 Z" fill="url(#pat-sun)" stroke="#b37c00" stroke-width="3.5"/>
-                <path class="gold-flash" d="M28 84 C28 74 96 74 96 84 L106 226 H18 Z" fill="#fff3b0" stroke="#f59e0b" stroke-width="4" opacity="0"/>
+                <path class="gold-flash" d="M28 84 C28 74 96 74 96 84 L106 226 H18 Z" fill="#fff3b0" stroke="#f59e0b" stroke-width="6" opacity="0"/>
                 <path d="M28 96 L8 156 L30 184 M96 96 L116 154 L94 184" fill="none" stroke="#5c3824" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
               </g>
             </g>
-            <!-- DJ Giro: REAL 3D-style ZonTon with DJ headphones! -->
+            <!-- DJ Giro: REAL 3D ZonTon with sleek face + SUNGLASSES dropping on final drum hit! -->
             <g transform="translate(174,106)">
               <g class="anim-dj">
-                <path d="M20 230 V66 M128 230 V78 M20 188 H128" fill="none" stroke="#2a3a8f" stroke-width="7.5" stroke-linecap="round"/>
-                <polygon points="0,48 144,64 136,88 -8,72" fill="#1d4ed8" stroke="#1e2b6b" stroke-width="3.5"/>
+                <path d="M20 230 V66 M128 230 V78 M20 188 H128" fill="none" stroke="#60a5fa" stroke-width="7.5" stroke-linecap="round"/>
+                <polygon points="0,48 144,64 136,88 -8,72" fill="#1d4ed8" stroke="#93c5fd" stroke-width="3"/>
                 <line x1="46" y1="53" x2="38" y2="77" stroke="#93c5fd" stroke-width="2"/>
                 <line x1="94" y1="58" x2="86" y2="82" stroke="#93c5fd" stroke-width="2"/>
-                <path d="M32 132 A42 42 0 0 1 116 132" fill="none" stroke="#0f7a8a" stroke-width="7"/>
-                <rect x="22" y="122" width="12" height="24" rx="5" fill="#f0b429" stroke="#08525e" stroke-width="2.5"/>
-                <rect x="114" y="122" width="12" height="24" rx="5" fill="#f0b429" stroke="#08525e" stroke-width="2.5"/>
+                <path d="M32 132 A42 42 0 0 1 116 132" fill="none" stroke="#38bdf8" stroke-width="7"/>
+                <rect x="22" y="122" width="12" height="24" rx="5" fill="#f0b429" stroke="#1e293b" stroke-width="2.5"/>
+                <rect x="114" y="122" width="12" height="24" rx="5" fill="#f0b429" stroke="#1e293b" stroke-width="2.5"/>
                 <g transform="rotate(-10 74 146)">
                   <rect x="28" y="106" width="92" height="76" rx="16" fill="#1e6ab8" stroke="#13457a" stroke-width="3.5"/>
                   <rect class="gold-flash" x="28" y="106" width="92" height="76" rx="16" fill="#ffd84d" opacity="0"/>
                 </g>
                 <g transform="translate(74,146)"><circle class="anim-drum" cx="0" cy="0" r="32" fill="#eff8ff" stroke="#0f7a8a" stroke-width="4.5" stroke-dasharray="12 7"/></g>
-                <circle cx="74" cy="146" r="24" fill="#ffffff"/>
-                <circle cx="64" cy="141" r="3.8" fill="#1d2433"/><circle cx="84" cy="141" r="3.8" fill="#1d2433"/>
-                <path d="M62 152 Q74 164 86 152" fill="none" stroke="#1d2433" stroke-width="3.8" stroke-linecap="round"/>
+                <circle cx="74" cy="146" r="24" fill="#f8fbff"/>
+                <line x1="62" y1="141" x2="70" y2="141" stroke="#1d2433" stroke-width="3.4" stroke-linecap="round"/>
+                <line x1="78" y1="141" x2="86" y2="141" stroke="#1d2433" stroke-width="3.4" stroke-linecap="round"/>
+                <path d="M64 154 Q74 161 84 154" fill="none" stroke="#1d2433" stroke-width="3.4" stroke-linecap="round"/>
+                <!-- Sleek black SUNGLASSES dropping onto Giro's face on final hit! -->
+                <g transform="translate(48,133)">
+                  <g class="anim-shades" opacity="0">
+                    <rect x="0" y="0" width="23" height="14" rx="3" fill="#0f172a" stroke="#f0b429" stroke-width="1.8"/>
+                    <rect x="29" y="0" width="23" height="14" rx="3" fill="#0f172a" stroke="#f0b429" stroke-width="1.8"/>
+                    <line x1="23" y1="5" x2="29" y2="5" stroke="#f0b429" stroke-width="2.5"/>
+                    <line x1="5" y1="4" x2="11" y2="4" stroke="#ffffff" stroke-width="1.6" opacity=".65"/>
+                    <line x1="34" y1="4" x2="40" y2="4" stroke="#ffffff" stroke-width="1.6" opacity=".65"/>
+                  </g>
+                </g>
               </g>
             </g>
             <!-- Foreground mixing console -->
             <g transform="translate(14,316)">
-              <polygon points="12,0 300,0 312,126 0,126" fill="#1d2433" stroke="#2a3a8f" stroke-width="4" stroke-linejoin="round"/>
+              <polygon points="12,0 300,0 312,126 0,126" fill="#0f172a" stroke="#38bdf8" stroke-width="3.5" stroke-linejoin="round"/>
               <rect x="40" y="18" width="14" height="78" rx="7" fill="#334155"/>
               <g class="anim-f1"><rect x="30" y="42" width="34" height="20" rx="6" fill="#f0b429"/></g>
               <rect x="112" y="18" width="14" height="78" rx="7" fill="#334155"/>
@@ -873,25 +957,24 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
           </g>
         </svg>
 
-        <!-- Caption pill (F3) -->
         <div class="caption-box">
           <div class="caption-pill" id="caption-pill" aria-live="polite"></div>
         </div>
       </div>
 
-      <!-- Playback controls bottom-right (F6 + J14) -->
+      <!-- Playback controls bottom-right (J14: clear icon toggles for Mute & Pause/Play!) -->
       <div class="ctrl-bar" id="ctrl-bar">
         <button type="button" class="ctrl-btn" id="btn-mute" aria-pressed="false" aria-label="Geluid aan of uit">
-          <svg id="ico-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <svg id="ico-sound-on" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <polygon points="11,5 6,9 2,9 2,15 6,15 11,19" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>
           </svg>
-          <svg id="ico-sound-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" hidden aria-hidden="true">
-            <polygon points="11,5 6,9 2,9 2,15 6,15 11,19" fill="currentColor"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/>
+          <svg id="ico-sound-off" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#c0182b" stroke-width="2.4" hidden aria-hidden="true">
+            <polygon points="11,5 6,9 2,9 2,15 6,15 11,19" fill="currentColor" stroke="currentColor"/><line x1="22" y1="8" x2="15" y2="16"/><line x1="15" y1="8" x2="22" y2="16"/><line x1="3" y1="3" x2="21" y2="21"/>
           </svg>
         </button>
-        <button type="button" class="ctrl-btn" id="btn-pause" aria-pressed="false" aria-label="Pauze">
-          <svg id="ico-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>
-          <svg id="ico-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" hidden aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
+        <button type="button" class="ctrl-btn" id="btn-pause" aria-pressed="false" aria-label="Pauze of hervat">
+          <svg id="ico-pause" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>
+          <svg id="ico-play" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" hidden aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
         </button>
         <button type="button" class="ctrl-btn" id="btn-skip">
           <span id="txt-skip">Overslaan</span>
@@ -900,7 +983,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       </div>
     </section>
 
-    <!-- END CARD (Blok D + J9 + J10 + J11) -->
+    <!-- END CARD -->
     <section class="screen end-screen" id="scr-end" hidden aria-label="De voorstelling">
       <div class="end-top">
         <h1 class="end-title" id="txt-end-title">De voorstelling</h1>
@@ -942,7 +1025,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       </div>
     </section>
 
-    <!-- TEST QUESTIONS (?test=1, Blok E + J11) -->
+    <!-- TEST QUESTIONS (?test=1) -->
     <section class="screen q-screen" id="scr-q" hidden aria-label="Testvraag">
       <div>
         <div class="q-step" id="q-step">Vraag 1 van 2</div>
@@ -963,7 +1046,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   </main>
 
   <footer class="foot">
-    <a href="https://happyelectra.africa/" target="_blank" rel="noopener">happyelectra.africa</a> · <span id="foot-ver">versie 0.243</span>
+    <a href="https://happyelectra.africa/" target="_blank" rel="noopener">happyelectra.africa</a> · <span id="foot-ver">versie 0.244</span>
   </footer>
 </div>
 
@@ -971,8 +1054,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 (function(){
   "use strict";
 
-  var VNUM = "0.243";
+  var VNUM = "0.244";
 
+  /* Option B texts (short & rhythmic, max 5 words, mature 15-30 tone) */
   var TXT = {
     nl: {
       code: "NL",
@@ -995,13 +1079,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       sb: ["Wasvrouw", "Mama", "John", "Groeipot"],
       shots: [
         { cap: "", voice: "" },
-        { cap: "Elke dag gebogen", voice: "" },
+        { cap: "Zwaar werk. Elke dag.", voice: "" },
         { cap: "", voice: "" },
-        { cap: "Een berg materiaal", voice: "" },
-        { cap: "Zon", voice: "Zon." },
-        { cap: "Regen", voice: "Regen." },
-        { cap: "Water", voice: "Water." },
-        { cap: "Geld", voice: "Geld." },
+        { cap: "Eerst bouwen. Dan draaien.", voice: "" },
+        { cap: "Volle zon. Volle kracht.", voice: "Volle zon. Volle kracht." },
+        { cap: "Wolk ervoor. Alles stil.", voice: "Wolk ervoor. Alles stil.", delayVoiceMs: 1080 },
+        { cap: "Sjouwen met water.", voice: "Sjouwen met water." },
+        { cap: "Jouw prijs. Jouw keus.", voice: "Jouw prijs. Jouw keus." },
         { cap: "Werkt dit op jouw erf?", voice: "Werkt dit op jouw erf?" },
         { cap: "Jij zit aan de knoppen.", voice: "Jij zit aan de knoppen." }
       ],
@@ -1056,13 +1140,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       sb: ["Washer", "Mama", "John", "Growth"],
       shots: [
         { cap: "", voice: "" },
-        { cap: "Bent over every day", voice: "" },
+        { cap: "Hard work. Every day.", voice: "" },
         { cap: "", voice: "" },
-        { cap: "A mountain of materials", voice: "" },
-        { cap: "Sun", voice: "Sun." },
-        { cap: "Rain", voice: "Rain." },
-        { cap: "Water", voice: "Water." },
-        { cap: "Money", voice: "Money." },
+        { cap: "Build first. Then spin.", voice: "" },
+        { cap: "Full sun. Full power.", voice: "Full sun. Full power." },
+        { cap: "Cloud hits. Everything stops.", voice: "Cloud hits. Everything stops.", delayVoiceMs: 1080 },
+        { cap: "Hauling heavy water.", voice: "Hauling heavy water." },
+        { cap: "Your price. Your choice.", voice: "Your price. Your choice." },
         { cap: "Does this work on your yard?", voice: "Does this work on your yard?" },
         { cap: "You are at the controls.", voice: "You are at the controls." }
       ],
@@ -1222,11 +1306,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     }
   });
 
-  /* === WEB AUDIO ENGINE === */
+  /* === AFROBEAT SWING WEB AUDIO ENGINE (~60% swing on 16th notes, strong ducking, musical marimba) === */
   var actx = null, masterGain = null, musicGain = null, fxGain = null;
   var muted = false;
-  var audioTimer = null;
   var audioTimeouts = [];
+  var swingActive = false;
 
   function ensureAudio(){
     try {
@@ -1235,12 +1319,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       if (!actx) {
         actx = new AC();
         masterGain = actx.createGain();
-        masterGain.gain.value = muted ? 0 : 0.9;
+        masterGain.gain.value = muted ? 0 : 0.92;
         masterGain.connect(actx.destination);
         musicGain = actx.createGain();
-        musicGain.gain.value = 0.72;
+        musicGain.gain.value = 0.78;
         musicGain.connect(masterGain);
-        /* Dedicated FX bus (stays loud & clear for Shot 8 slider feedback & Shot 9/10 accents!) */
         fxGain = actx.createGain();
         fxGain.gain.value = 0.95;
         fxGain.connect(masterGain);
@@ -1249,22 +1332,34 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     } catch(e){}
   }
 
+  /* Clear, unmistakable ducking when speechSynthesis speaks (F4) */
   function duckMusic(on){
     if (!actx || !musicGain) return;
     try {
       var now = actx.currentTime;
       musicGain.gain.cancelScheduledValues(now);
-      musicGain.gain.setTargetAtTime(on ? 0.14 : 0.72, now, 0.04);
+      musicGain.gain.setTargetAtTime(on ? 0.10 : 0.78, now, 0.035);
     } catch(e){}
+  }
+
+  function setVis(id, show){
+    var el = $(id);
+    if (!el) return;
+    if (show) { el.removeAttribute("hidden"); el.style.display = "block"; }
+    else { el.setAttribute("hidden", ""); el.style.display = "none"; }
+  }
+
+  function syncMuteUI(){
+    $("btn-mute").setAttribute("aria-pressed", muted ? "true" : "false");
+    setVis("ico-sound-on", !muted);
+    setVis("ico-sound-off", muted);
   }
 
   function setMuted(m){
     muted = m;
-    $("btn-mute").setAttribute("aria-pressed", m ? "true" : "false");
-    $("ico-sound-on").hidden = m;
-    $("ico-sound-off").hidden = !m;
+    syncMuteUI();
     if (actx && masterGain) {
-      try { masterGain.gain.setTargetAtTime(m ? 0 : 0.9, actx.currentTime, 0.04); } catch(e){}
+      try { masterGain.gain.setTargetAtTime(m ? 0 : 0.92, actx.currentTime, 0.03); } catch(e){}
     }
     if (m) cancelSpeech();
   }
@@ -1280,113 +1375,188 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       osc.frequency.setValueAtTime(freq, now);
       if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
       g.gain.setValueAtTime(0.001, now);
-      g.gain.linearRampToValueAtTime(vol || 0.25, now + 0.012);
+      g.gain.linearRampToValueAtTime(vol || 0.25, now + 0.01);
       g.gain.exponentialRampToValueAtTime(0.001, now + dur);
       osc.connect(g); g.connect(useFx && fxGain ? fxGain : musicGain);
       osc.start(now); osc.stop(now + dur + 0.03);
     } catch(e){}
   }
 
-  function playDrum(accent, useFx){
-    playTone(accent ? 160 : 120, 0.14, "triangle", accent ? 0.44 : 0.28, 50, useFx);
+  /* Warm wooden marimba note (fundamental + harmonic overtone) */
+  function playMarimba(freq, vol, dur, useFx){
+    playTone(freq, dur || 0.22, "sine", vol || 0.26, null, useFx);
+    playTone(freq * 3.98, (dur || 0.22) * 0.28, "sine", (vol || 0.26) * 0.22, null, useFx);
   }
-  function playFinalHit(){
-    playTone(170, 0.36, "triangle", 0.75, 42, true);
-    playTone(92, 0.42, "sine", 0.65, 36, true);
-    playScrub(0.32, 2200, 0.15, true);
+
+  /* Horizontal barrel percussion (bass boom, open tone, crisp slap) */
+  function playBarrel(kind, useFx){
+    if (kind === "bass") {
+      playTone(135, 0.16, "triangle", 0.46, 48, useFx);
+      playTone(74, 0.18, "sine", 0.34, 42, useFx);
+    } else if (kind === "slap") {
+      playTone(260, 0.08, "triangle", 0.30, 140, useFx);
+      playNoise(0.16, 1850, 0.055, useFx);
+    } else {
+      playTone(175, 0.13, "triangle", 0.36, 95, useFx);
+    }
   }
-  function playFestiveHit(){
-    playDrum(true, true);
-    setTimeout(function(){ playDrum(true, true); }, 75);
-    playTone(523.25, 0.42, "triangle", 0.42, null, true);
-    playTone(659.25, 0.42, "triangle", 0.36, null, true);
-    playTone(783.99, 0.48, "sine", 0.34, null, true);
-    setTimeout(function(){ playTone(1046.5, 0.35, "sine", 0.28, null, true); }, 110);
-  }
-  function playBass(freq){
-    playTone(freq || 78, 0.26, "sine", 0.30, (freq || 78) * 0.92);
-  }
-  function playBell(){
-    playTone(1180, 0.17, "sine", 0.20);
-    setTimeout(function(){ playTone(1560, 0.14, "sine", 0.14); }, 65);
-  }
-  function playScrub(vol, freq, durSec, useFx){
+
+  function playNoise(vol, freq, durSec, useFx){
     if (!actx || !musicGain || muted) return;
     try {
-      var len = Math.floor(actx.sampleRate * (durSec || 0.09));
+      var len = Math.floor(actx.sampleRate * (durSec || 0.06));
       var buf = actx.createBuffer(1, len, actx.sampleRate);
       var data = buf.getChannelData(0);
       for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
       var src = actx.createBufferSource();
       src.buffer = buf;
       var flt = actx.createBiquadFilter();
-      flt.type = "bandpass"; flt.frequency.value = freq || 1400;
-      var g = actx.createGain(); g.gain.value = vol || 0.18;
+      flt.type = "bandpass"; flt.frequency.value = freq || 4200;
+      var g = actx.createGain(); g.gain.value = vol || 0.14;
       src.connect(flt); flt.connect(g); g.connect(useFx && fxGain ? fxGain : musicGain);
       src.start();
     } catch(e){}
   }
 
+  function playShaker(accent){ playNoise(accent ? 0.16 : 0.08, accent ? 5400 : 4200, 0.045); }
+  function playBass(freq){ playTone(freq || 78, 0.26, "sine", 0.36, (freq || 78) * 0.94); }
+  function playBell(){ playTone(1180, 0.16, "sine", 0.18); schedAudio(function(){ playTone(1560, 0.13, "sine", 0.12); }, 60); }
+  function playSplash(){ playNoise(0.32, 950, 0.24, true); playTone(240, 0.18, "sine", 0.22, 85, true); }
+  function playThunder(){ playNoise(0.38, 160, 0.65, true); playTone(75, 0.55, "sawtooth", 0.14, 34, true); }
+  function playWrenchClank(){ playTone(840, 0.12, "triangle", 0.26, 620, true); playTone(1420, 0.10, "sine", 0.18, null, true); }
+
+  function playFestiveHit(){
+    playBarrel("bass", true);
+    schedAudio(function(){ playBarrel("slap", true); }, 80);
+    playMarimba(523.25, 0.38, 0.45, true);
+    playMarimba(659.25, 0.34, 0.45, true);
+    playMarimba(783.99, 0.32, 0.48, true);
+    schedAudio(function(){ playMarimba(1046.5, 0.30, 0.40, true); }, 110);
+  }
+
+  function playFinalHit(){
+    playTone(170, 0.38, "triangle", 0.78, 40, true);
+    playTone(90, 0.44, "sine", 0.68, 34, true);
+    playNoise(0.34, 2100, 0.16, true);
+  }
+
   function stopShotAudio(){
-    if (audioTimer) { clearInterval(audioTimer); audioTimer = null; }
+    swingActive = false;
     while (audioTimeouts.length) clearTimeout(audioTimeouts.pop());
   }
   function schedAudio(fn, ms){ audioTimeouts.push(setTimeout(fn, ms)); }
 
+  /* 60% Swing 16th-note scheduler: pairs of [140ms, 92ms] (~129 BPM Afrobeat bounce!) */
+  function startSwingLoop(stepFn){
+    swingActive = true;
+    var step = 0;
+    function next(){
+      if (!swingActive) return;
+      stepFn(step);
+      var delay = (step % 2 === 0) ? 140 : 92; /* 60.3% swing ratio! */
+      step++;
+      schedAudio(next, delay);
+    }
+    next();
+  }
+
   function startShotAudio(idx){
     stopShotAudio();
-    var step = 0;
     if (idx === 0) {
-      playDrum(true);
-      audioTimer = setInterval(function(){ step++; playDrum(step <= 2 || step % 2 === 0); }, 340);
+      /* Shot 1: Horizontal barrel percussion only (syncopated Afrobeat clave!) */
+      var p1 = ["bass", "", "", "tone", "", "", "slap", "", "bass", "", "tone", "", "slap", "", "tone", ""];
+      startSwingLoop(function(s){
+        var k = p1[s % 16];
+        if (k) playBarrel(k);
+      });
     } else if (idx === 1) {
-      playDrum(true); playScrub();
-      audioTimer = setInterval(function(){ step++; playDrum(step % 2 === 0); if (step % 2 === 1) playScrub(); }, 330);
+      /* Shot 2: Barrel + swung 16th shaker + scrub groove */
+      var p2 = ["bass", "", "", "tone", "", "", "slap", "", "bass", "", "tone", "", "slap", "", "", "tone"];
+      startSwingLoop(function(s){
+        var i = s % 16;
+        if (p2[i]) playBarrel(p2[i]);
+        playShaker(i % 4 === 2);
+        if (i === 4 || i === 12) playNoise(0.14, 1500, 0.08);
+      });
     } else if (idx === 2) {
-      playDrum(true); playBell();
-      audioTimer = setInterval(function(){ step++; playDrum(step % 2 === 0); if (step % 2 === 0) playBell(); }, 350);
+      /* Shot 3: Swung groove + coin bell accents on off-beats */
+      var p3 = ["bass", "", "", "tone", "", "", "slap", "", "bass", "", "tone", "", "slap", "", "tone", ""];
+      startSwingLoop(function(s){
+        var i = s % 16;
+        if (p3[i]) playBarrel(p3[i]);
+        playShaker(i % 4 === 2);
+        if (i === 3 || i === 11) playBell();
+      });
     } else if (idx === 3) {
-      playDrum(true); playBass(82);
-      audioTimer = setInterval(function(){ step++; playDrum(step % 2 === 0); if (step % 2 === 0) playBass(step % 4 === 0 ? 98 : 82); }, 330);
+      /* Shot 4: Rolling Afrobeat bassline enters! */
+      var bass4 = [82, 0, 0, 82, 0, 0, 98, 0, 110, 0, 0, 98, 0, 82, 0, 0];
+      var p4 = ["bass", "", "", "tone", "", "", "slap", "", "bass", "", "tone", "", "slap", "", "", "tone"];
+      startSwingLoop(function(s){
+        var i = s % 16;
+        if (p4[i]) playBarrel(p4[i]);
+        playShaker(i % 4 === 2);
+        if (bass4[i]) playBass(bass4[i]);
+      });
     } else if (idx === 4) {
-      var notes = [262, 330, 392, 440, 392, 330];
-      playDrum(true); playBass(98); playTone(392, 0.14, "triangle", 0.18);
-      audioTimer = setInterval(function(){
-        step++; playDrum(step % 2 === 0);
-        if (step % 2 === 0) playBass(step % 4 === 0 ? 110 : 98);
-        playTone(notes[step % notes.length], 0.13, "triangle", 0.15);
-      }, 280);
+      /* Shot 5: FULL swinging Afrobeat groove with warm marimba riff! */
+      var bass5 = [98, 0, 0, 98, 0, 0, 110, 0, 131, 0, 0, 110, 0, 98, 0, 0];
+      var riff5 = [392, 0, 440, 0, 523, 0, 440, 0, 392, 0, 330, 0, 392, 0, 0, 0];
+      var p5 = ["bass", "", "", "tone", "", "", "slap", "", "bass", "", "tone", "", "slap", "", "tone", ""];
+      startSwingLoop(function(s){
+        var i = s % 16;
+        if (p5[i]) playBarrel(p5[i]);
+        playShaker(i % 4 === 2);
+        if (bass5[i]) playBass(bass5[i]);
+        if (riff5[i]) playMarimba(riff5[i], 0.18, 0.18);
+      });
     } else if (idx === 5) {
-      /* 1 second silence, then gentle rain patter */
-      schedAudio(function(){ playScrub(0.10, 2600, 0.45); }, 1150);
+      /* Shot 6: ABRUPT 1.0 FULL SECOND OF DEAD SILENCE! Then thunder + wind/rain burst! */
+      schedAudio(function(){ playThunder(); }, 1050);
+      schedAudio(function(){ playNoise(0.16, 2200, 0.55); }, 1180);
+      schedAudio(function(){ playNoise(0.14, 1800, 0.55); }, 1750);
     } else if (idx === 6) {
+      /* Shot 7: Water splash at 1.25s, concerned low bass, then swinging Afrobeat groove kicks back in at 1.55s! */
       playBass(73);
-      audioTimer = setInterval(function(){
-        step++;
-        if (step < 4) playBass(step % 2 === 0 ? 73 : 69);
-        else { playDrum(step % 2 === 0); playTone(330 + (step % 3) * 65, 0.14, "triangle", 0.16); }
-      }, 340);
+      schedAudio(function(){ playBass(69); }, 550);
+      schedAudio(function(){ playSplash(); }, 1150);
+      schedAudio(function(){
+        var p7 = ["bass", "", "", "tone", "", "", "slap", "", "bass", "", "tone", "", "slap", "", "", ""];
+        var r7 = [330, 0, 392, 0, 440, 0, 523, 0];
+        startSwingLoop(function(s){
+          var i = s % 16;
+          if (p7[i]) playBarrel(p7[i]);
+          playShaker(i % 4 === 2);
+          if (r7[s % 8]) playMarimba(r7[s % 8], 0.18, 0.16);
+        });
+      }, 1520);
     } else if (idx === 7) {
-      /* Unmistakable loud FX tones synced directly to slider UP (bright rising) -> pause -> DOWN (sad descending)! */
-      schedAudio(function(){ playTone(392, 0.18, "triangle", 0.42, 494, true); }, 250);
-      schedAudio(function(){ playTone(523, 0.18, "triangle", 0.46, 659, true); }, 580);
-      schedAudio(function(){ playTone(659, 0.26, "triangle", 0.48, 784, true); }, 880);
-      /* Slider moves down -> clear descending sad interval */
-      schedAudio(function(){ playTone(440, 0.20, "triangle", 0.44, 349, true); }, 1600);
-      schedAudio(function(){ playTone(330, 0.34, "sawtooth", 0.26, 220, true); }, 1920);
+      /* Shot 8: Musical marimba/percussion chords (NO cartoon blieps!) */
+      /* Slider UP -> warm rising major marimba chord */
+      schedAudio(function(){ playMarimba(392, 0.34, 0.28, true); playMarimba(493.88, 0.28, 0.28, true); }, 260);
+      schedAudio(function(){ playMarimba(523.25, 0.36, 0.30, true); playMarimba(659.25, 0.30, 0.30, true); playBarrel("tone", true); }, 640);
+      schedAudio(function(){ playMarimba(659.25, 0.38, 0.36, true); playMarimba(783.99, 0.34, 0.36, true); }, 960);
+      /* Slider DOWN -> low damped minor marimba chord */
+      schedAudio(function(){ playMarimba(329.63, 0.34, 0.26, true); playMarimba(392, 0.26, 0.26, true); }, 1620);
+      schedAudio(function(){ playMarimba(220, 0.38, 0.40, true); playMarimba(261.63, 0.30, 0.40, true); playBarrel("bass", true); }, 1920);
     } else if (idx === 8) {
-      /* Rhythmic build -> festive chord & drum flam right when coconut cracks open into electric cooker (~1.8s) */
-      playDrum(true); playBass(98);
-      audioTimer = setInterval(function(){ step++; if (step < 5) playDrum(step % 2 === 0); }, 340);
-      schedAudio(function(){ stopShotAudio(); playFestiveHit(); }, 1800);
+      /* Shot 9: Swung groove -> wrench clank (1.2s) -> festive chord & drum flam when cooker pops (2.0s) */
+      var p9 = ["bass", "", "", "tone", "", "", "slap", "", "bass", "", "tone", "", "slap", "", "", ""];
+      startSwingLoop(function(s){
+        var i = s % 16;
+        if (p9[i]) playBarrel(p9[i]);
+        playShaker(i % 4 === 2);
+      });
+      schedAudio(function(){ playWrenchClank(); }, 1180);
+      schedAudio(function(){ stopShotAudio(); playFestiveHit(); }, 1980);
     } else if (idx === 9) {
-      /* Tight drum build -> ONE strong final hit, then clean silence */
-      playDrum(true);
-      audioTimer = setInterval(function(){
-        step++;
-        if (step <= 4) playDrum(step % 2 === 0);
-        else if (step === 5) { stopShotAudio(); playFinalHit(); }
-      }, 380);
+      /* Shot 10: Swung build -> ONE unmistakable hard final drum hit right as sunglasses drop (2.05s), then clean silence */
+      var p10 = ["bass", "", "", "tone", "", "", "slap", "", "bass", "", "tone", "", "slap", "", "tone", ""];
+      startSwingLoop(function(s){
+        var i = s % 16;
+        if (p10[i]) playBarrel(p10[i]);
+        playShaker(i % 4 === 2);
+      });
+      schedAudio(function(){ stopShotAudio(); playFinalHit(); }, 2050);
     }
   }
 
@@ -1422,7 +1592,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     if (synth) { try { synth.cancel(); } catch(e){} }
   }
 
-  function speakLine(text, onDone){
+  function speakLine(text, delayMs, onDone){
     if (!text || muted || !synth || typeof SpeechSynthesisUtterance === "undefined") {
       onDone(false);
       return;
@@ -1445,8 +1615,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
         var u = new SpeechSynthesisUtterance(text);
         u.lang = T().speechLang;
         if (v) u.voice = v;
-        u.rate = 0.88;
-        u.pitch = 1.02;
+        u.rate = 0.89;
+        u.pitch = 1.0;
         u.onstart = function(){ duckMusic(true); };
         u.onend = done;
         u.onerror = done;
@@ -1456,7 +1626,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       } catch(e) {
         done();
       }
-    }, 60);
+    }, Math.max(60, delayMs || 60));
   }
 
   /* === PLAYBACK STATE MACHINE === */
@@ -1469,6 +1639,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   var runTok = 0;
   var playStartTime = 0;
 
+  function syncPauseUI(){
+    $("pause-badge").hidden = !isPaused;
+    $("btn-pause").setAttribute("aria-pressed", isPaused ? "true" : "false");
+    setVis("ico-pause", !isPaused);
+    setVis("ico-play", isPaused);
+  }
+
   function showScreen(id){
     ["scr-start", "scr-play", "scr-end", "scr-q"].forEach(function(s){
       $(s).hidden = (s !== id);
@@ -1477,10 +1654,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   }
 
   function resetShot8Faces(){
-    ["face-1", "face-2", "face-3", "face-4"].forEach(function(id){
-      var el = $(id);
-      if (el) el.setAttribute("d", "M53 55 Q64 65 75 55");
-    });
+    var f1 = $("face-1");
+    if (f1) f1.setAttribute("d", "M53 60 Q62 68 71 60");
   }
 
   function animateShot8Faces(tok){
@@ -1489,7 +1664,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     faceTimer = setTimeout(function(){
       if (tok !== runTok || isPaused) return;
       var f1 = $("face-1");
-      if (f1) f1.setAttribute("d", "M53 63 Q64 52 75 63");
+      if (f1) f1.setAttribute("d", "M53 67 Q62 58 71 67");
     }, 1620);
   }
 
@@ -1509,12 +1684,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     var tok = runTok;
     curShot = idx;
     isPaused = false;
-    $("pause-badge").hidden = true;
+    syncPauseUI();
     $("stage-card").classList.add("playing");
     $("stage-card").classList.remove("paused");
-    $("btn-pause").setAttribute("aria-pressed", "false");
-    $("ico-pause").hidden = false;
-    $("ico-play").hidden = true;
 
     for (var i = 1; i <= 10; i++) {
       var g = $("shot-" + i);
@@ -1566,7 +1738,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     }, targetMs - 100);
 
     if (sdata.voice) {
-      speakLine(sdata.voice, function(spoke){
+      speakLine(sdata.voice, sdata.delayVoiceMs || 60, function(spoke){
         if (tok !== runTok || isPaused) return;
         if (!spoke) {
           speechDone = true;
@@ -1600,10 +1772,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     stopShotAudio();
     cancelSpeech();
     $("stage-card").classList.add("paused");
-    $("pause-badge").hidden = false;
-    $("btn-pause").setAttribute("aria-pressed", "true");
-    $("ico-pause").hidden = true;
-    $("ico-play").hidden = false;
+    syncPauseUI();
   }
 
   function resumePlayback(){
@@ -1630,6 +1799,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     cancelSpeech();
     $("stage-card").classList.remove("playing", "paused");
     $("prog-bar").style.transform = "scaleX(1)";
+    syncPauseUI();
     window.__teaserLastDurationMs = Math.round(performance.now() - playStartTime);
     openEndCard();
   }
@@ -1811,6 +1981,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     finish: finishPlayback
   };
 
+  syncMuteUI();
+  syncPauseUI();
   applyLangUI();
   showScreen("scr-start");
 })();
