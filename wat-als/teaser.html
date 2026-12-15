@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f3ec">
+<title>Teaser — Hi Happy Electra</title>
+<style>
+:root{
+  --bg:#f6f3ec;--panel:#ffffff;--ink:#1d2433;--muted:#4c566a;--line:#d5d0c3;
+  --indigo:#2a3a8f;--indigo-soft:#eef0fb;--sun:#e0a019;--sun-soft:#fff7e0;
+  --teal:#0f7a8a;--green:#1b8f6a;--orange:#d94e28;--purple:#6b2fa0;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{
+  margin:0;padding:0;width:100%;height:100%;height:100dvh;overflow:hidden;
+  background:var(--bg);color:var(--ink);
+  font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  -webkit-text-size-adjust:100%;user-select:none;-webkit-user-select:none;
+}
+.app{
+  width:100%;max-width:480px;height:100%;margin:0 auto;
+  display:flex;flex-direction:column;position:relative;
+  padding:8px 10px max(8px,env(safe-area-inset-bottom));
+  gap:6px;
+}
+/* Header bar (top-right language button on start/end/test) */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  min-height:44px;flex:0 0 auto;position:relative;z-index:20;
+}
+.brand-pill{
+  font-size:13px;font-weight:700;color:var(--indigo);
+  background:var(--indigo-soft);border:1px solid rgba(42,58,143,.2);
+  border-radius:999px;padding:5px 10px;letter-spacing:.01em;
+}
+.lang-wrap{position:relative}
+.lang-btn{
+  min-height:44px;min-width:44px;padding:6px 11px;border-radius:12px;
+  border:1.5px solid var(--line);background:var(--panel);color:var(--ink);
+  font:700 14px/1 inherit;display:inline-flex;align-items:center;gap:6px;
+  cursor:pointer;touch-action:manipulation;
+}
+.lang-pop{
+  position:absolute;right:0;top:calc(100% + 4px);z-index:30;
+  background:var(--panel);border:1.5px solid var(--indigo);border-radius:12px;
+  padding:4px;box-shadow:0 6px 20px rgba(29,36,51,.15);
+  display:flex;flex-direction:column;gap:4px;min-width:136px;
+}
+.lang-pop button{
+  min-height:44px;padding:8px 12px;border:0;border-radius:8px;
+  background:transparent;color:var(--ink);font:600 14px/1.2 inherit;
+  text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+}
+.lang-pop button[aria-current="true"]{background:var(--indigo-soft);color:var(--indigo);font-weight:800}
+
+/* Main card container */
+.stage-card{
+  flex:1 1 auto;min-height:0;
+  background:var(--panel);border:2px solid var(--indigo);border-radius:18px;
+  position:relative;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 2px 12px rgba(29,36,51,.06);
+}
+.screen{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  padding:12px;overflow:hidden;
+}
+
+/* Progress bar during playback */
+.prog-wrap{
+  position:absolute;top:0;left:0;right:0;height:5px;background:rgba(42,58,143,.12);z-index:12;
+}
+.prog-bar{
+  height:100%;width:100%;background:var(--sun);
+  transform-origin:left center;transform:scaleX(0);
+}
+
+/* Start screen (Shot 0) */
+.start-screen{align-items:center;justify-content:space-between;text-align:center;padding:14px 14px 16px}
+.start-art{flex:1 1 auto;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.start-art svg{width:100%;height:100%;max-height:300px;display:block}
+.start-cta{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;flex:0 0 auto}
+.play-big{
+  width:100%;max-width:320px;min-height:58px;padding:12px 18px;
+  border-radius:16px;border:2px solid #c48810;background:var(--sun);color:var(--ink);
+  font:800 18px/1.2 inherit;cursor:pointer;touch-action:manipulation;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 4px 14px rgba(224,160,25,.32);
+  transition:transform .14s ease;
+}
+.play-big:active{transform:scale(.97)}
+
+/* Play screen (Shots 1-10) */
+.play-screen{padding:0;background:#fffdf7}
+.stage-tap{
+  position:relative;flex:1 1 auto;min-height:0;width:100%;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
+.stage-svg{width:100%;height:100%;display:block}
+
+/* Shot layers: only animate transform & opacity (B5) */
+.shot-g{opacity:0;pointer-events:none;transition:opacity .28s ease}
+.shot-g.active{opacity:1}
+
+/* Caption bottom-center (F3: >=22px, bold, black on light pill, max 5 words) */
+.caption-box{
+  position:absolute;left:12px;right:12px;bottom:64px;z-index:10;
+  display:flex;justify-content:center;pointer-events:none;
+}
+.caption-pill{
+  background:rgba(255,253,247,.95);color:#111827;
+  border:2px solid rgba(29,36,51,.16);border-radius:14px;
+  padding:8px 16px;font-size:23px;font-weight:800;line-height:1.18;
+  text-align:center;box-shadow:0 4px 14px rgba(29,36,51,.12);
+  opacity:0;transform:translateY(6px);
+  transition:opacity .2s ease,transform .2s ease;
+  max-width:100%;
+}
+.caption-pill.show{opacity:1;transform:translateY(0)}
+
+/* Pause overlay badge */
+.pause-badge{
+  position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:14;
+  background:rgba(29,36,51,.86);color:#fff;border-radius:999px;
+  padding:6px 14px;font:700 14px/1 inherit;display:inline-flex;align-items:center;gap:6px;
+}
+
+/* Playback controls bottom-right (F6 + J14) */
+.ctrl-bar{
+  position:absolute;right:8px;bottom:8px;z-index:15;
+  display:flex;align-items:center;gap:6px;
+}
+.ctrl-btn{
+  min-height:44px;min-width:44px;padding:6px 10px;border-radius:12px;
+  border:1.5px solid var(--line);background:rgba(255,255,255,.94);color:var(--ink);
+  font:700 13px/1 inherit;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  cursor:pointer;touch-action:manipulation;
+}
+.ctrl-btn[aria-pressed="true"]{background:var(--indigo-soft);border-color:var(--indigo);color:var(--indigo)}
+
+/* End card (Blok D + J9 + J10 + J11) */
+.end-screen{justify-content:space-between;padding:16px 14px 14px;gap:10px}
+.end-top{display:flex;flex-direction:column;gap:10px}
+.end-title{margin:0;font-size:25px;font-weight:800;color:var(--indigo);line-height:1.15}
+.end-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.end-list li{
+  display:flex;align-items:center;gap:10px;
+  background:#f8f6f0;border:1px solid var(--line);border-radius:12px;
+  padding:9px 12px;font-size:15px;font-weight:600;color:var(--ink);line-height:1.25;
+}
+.end-list li svg{flex:0 0 22px}
+.end-honest{
+  margin:2px 0 0;padding:10px 12px;border-radius:12px;
+  background:var(--sun-soft);border:1.5px solid #e6be5a;
+  font-size:15px;font-weight:700;color:var(--ink);line-height:1.3;
+}
+.end-actions{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.btn{
+  min-height:46px;min-width:44px;padding:10px 14px;border-radius:13px;
+  border:1.5px solid var(--line);background:var(--panel);color:var(--ink);
+  font:700 15px/1.2 inherit;cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  touch-action:manipulation;width:100%;
+}
+.btn.primary{background:var(--indigo);border-color:var(--indigo);color:#fff;min-height:54px;font-size:17px}
+.btn.sun{background:var(--sun);border-color:#c48810;color:var(--ink);min-height:54px;font-size:17px}
+.btn.soft{background:#f5f2ea}
+.end-row{display:flex;gap:8px}
+.end-row .btn{flex:1 1 0;font-size:14px;padding:8px 10px}
+html.in-site .btn-back-site{display:none!important}
+
+/* Test question screens (Blok E + J11) */
+.q-screen{justify-content:space-between;padding:14px;gap:8px}
+.q-step{font-size:13px;font-weight:700;color:var(--indigo);text-transform:uppercase;letter-spacing:.04em}
+.q-title{margin:2px 0 6px;font-size:19px;font-weight:800;line-height:1.25;color:var(--ink)}
+.q-opts{display:flex;flex-direction:column;gap:7px;flex:1 1 auto;min-height:0;justify-content:center}
+.q-opt{
+  min-height:46px;padding:9px 12px;border-radius:12px;
+  border:1.5px solid var(--line);background:#fff;color:var(--ink);
+  font:600 14.5px/1.25 inherit;text-align:left;cursor:pointer;
+  display:flex;align-items:center;gap:10px;touch-action:manipulation;
+}
+.q-opt[aria-checked="true"]{border-color:var(--indigo);background:var(--indigo-soft);color:var(--indigo);font-weight:700}
+.q-dot{
+  width:18px;height:18px;border-radius:50%;border:2px solid var(--line);
+  flex:0 0 18px;display:inline-flex;align-items:center;justify-content:center;
+}
+.q-opt[aria-checked="true"] .q-dot{border-color:var(--indigo);background:var(--indigo)}
+.q-other{
+  width:100%;padding:9px 11px;border-radius:10px;border:1.5px solid var(--indigo);
+  font:15px/1.3 inherit;color:var(--ink);background:#fff;margin-top:2px;
+}
+.q-foot{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
+.q-status{font-size:13px;font-weight:600;color:var(--green);min-height:18px;text-align:center}
+
+/* Footer (B9: only site address & version, small) */
+.foot{
+  flex:0 0 auto;text-align:center;font-size:12px;color:var(--muted);
+  line-height:1.2;padding:2px 0 0;
+}
+.foot a{color:var(--muted);text-decoration:none}
+
+/* Focus rings */
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+/* SVG Animations (ONLY transform & opacity per B5) */
+@keyframes handTapL{0%,100%{transform:translateY(0)}40%{transform:translateY(9px)}}
+@keyframes handTapR{0%,100%{transform:translateY(9px)}40%{transform:translateY(0)}}
+@keyframes scrubMove{0%,100%{transform:translateX(0) rotate(0deg)}50%{transform:translateX(8px) rotate(4deg)}}
+@keyframes coinArc{0%{transform:translate(0,0);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translate(72px,-16px);opacity:0}}
+@keyframes flyOut{0%{transform:translate(0,0) scale(.6);opacity:0}25%{opacity:1}85%{opacity:1}100%{transform:translate(88px,-18px) scale(1.05);opacity:0}}
+@keyframes pileGrow{0%{transform:scaleY(.2)}100%{transform:scaleY(1)}}
+@keyframes spinDrum{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes sunPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes cloudIn{0%{transform:translateX(-110px);opacity:0}35%,100%{transform:translateX(0);opacity:1}}
+@keyframes dropFall{0%{transform:translateY(-8px);opacity:0}30%{opacity:1}100%{transform:translateY(34px);opacity:0}}
+@keyframes sliderMove{0%{transform:translateY(0)}38%{transform:translateY(-26px)}72%{transform:translateY(22px)}100%{transform:translateY(-10px)}}
+@keyframes palmGrow{0%{transform:scale(.32)}65%,100%{transform:scale(1)}}
+@keyframes cocoDrop{0%,55%{transform:translateY(0);opacity:0}60%{opacity:1}88%,100%{transform:translateY(76px);opacity:1}}
+@keyframes djBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes goldGlow{0%,100%{opacity:0}35%,65%{opacity:.85}}
+
+.playing .anim-hl{animation:handTapL .5s ease-in-out infinite}
+.playing .anim-hr{animation:handTapR .5s ease-in-out infinite}
+.playing .anim-scrub{animation:scrubMove .55s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.playing .anim-coin1{animation:coinArc 1.1s ease-in-out infinite}
+.playing .anim-coin2{animation:coinArc 1.1s .45s ease-in-out infinite}
+.playing .anim-fly1{animation:flyOut 1.15s ease-out infinite}
+.playing .anim-fly2{animation:flyOut 1.15s .45s ease-out infinite}
+.playing .anim-pile{animation:pileGrow 2s ease-out forwards;transform-box:fill-box;transform-origin:bottom center}
+.playing .anim-drum{animation:spinDrum 1.8s linear infinite;transform-box:fill-box;transform-origin:center}
+.playing .anim-sun{animation:sunPulse 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.playing .anim-cloud{animation:cloudIn 1.4s ease-out forwards}
+.playing .anim-drop1{animation:dropFall .95s linear infinite}
+.playing .anim-drop2{animation:dropFall .95s .35s linear infinite}
+.playing .anim-drop3{animation:dropFall .95s .65s linear infinite}
+.playing .anim-slider{animation:sliderMove 2.6s ease-in-out forwards}
+.playing .anim-palm{animation:palmGrow 2.1s ease-out forwards;transform-box:fill-box;transform-origin:bottom center}
+.playing .anim-coco{animation:cocoDrop 2.6s ease-in forwards}
+.playing .anim-dj{animation:djBounce .6s ease-in-out infinite}
+.playing .gold-flash{animation:goldGlow 1.3s ease-in-out 1}
+
+.paused *{animation-play-state:paused!important}
+
+@media (prefers-reduced-motion:reduce){
+  .playing .anim-hl,.playing .anim-hr,.playing .anim-scrub,.playing .anim-coin1,.playing .anim-coin2,
+  .playing .anim-fly1,.playing .anim-fly2,.playing .anim-pile,.playing .anim-drum,.playing .anim-sun,
+  .playing .anim-cloud,.playing .anim-drop1,.playing .anim-drop2,.playing .anim-drop3,.playing .anim-slider,
+  .playing .anim-palm,.playing .anim-coco,.playing .anim-dj,.playing .gold-flash{
+    animation:none!important;
+  }
+  .shot-g,.caption-pill{transition:opacity .35s ease!important;transform:none!important}
+}
+
+/* Compact adjustments for 360x640 */
+@media (max-height:660px){
+  .app{padding:6px 8px 6px;gap:4px}
+  .end-title{font-size:22px}
+  .end-list li{padding:7px 10px;font-size:14px}
+  .end-honest{padding:8px 10px;font-size:14px}
+  .caption-pill{font-size:22px;padding:7px 13px}
+  .q-opt{min-height:44px;padding:7px 10px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar" id="topbar">
+    <span class="brand-pill">Hi Happy Electra</span>
+    <div class="lang-wrap" id="lang-wrap">
+      <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Taal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/>
+        </svg>
+        <span id="lang-code">NL</span>
+      </button>
+      <div class="lang-pop" id="lang-pop" hidden role="menu"></div>
+    </div>
+  </header>
+
+  <main class="stage-card" id="stage-card">
+    <!-- SHOT 0: START SCREEN -->
+    <section class="screen start-screen" id="scr-start" aria-label="Start">
+      <div class="start-art">
+        <svg viewBox="0 0 320 280" role="img" aria-label="Blauw vat en zachte zon">
+          <defs>
+            <pattern id="pat-city-start" width="24" height="24" patternUnits="userSpaceOnUse"></pattern>
+          </defs>
+          <rect x="0" y="0" width="320" height="280" rx="14" fill="#fffdf7"/>
+          <rect x="0" y="212" width="320" height="68" fill="#efe9da"/>
+          <rect x="0" y="212" width="320" height="12" fill="url(#pat-city-start)" opacity=".55"/>
+          <!-- Soft sun -->
+          <g transform="translate(248,62)">
+            <circle r="34" fill="#fff1c2"/>
+            <circle r="22" fill="#e0a019"/>
+          </g>
+          <!-- Blue barrel centered -->
+          <g transform="translate(115,104)">
+            <ellipse cx="45" cy="126" rx="46" ry="10" fill="#d8d1be"/>
+            <rect x="8" y="14" width="74" height="108" rx="14" fill="#1e6ab8" stroke="#154c87" stroke-width="3"/>
+            <rect x="6" y="42" width="78" height="10" rx="4" fill="#154c87"/>
+            <rect x="6" y="84" width="78" height="10" rx="4" fill="#154c87"/>
+            <ellipse cx="45" cy="16" rx="37" ry="10" fill="#3a8ee6" stroke="#154c87" stroke-width="3"/>
+          </g>
+        </svg>
+      </div>
+      <div class="start-cta">
+        <button type="button" class="play-big" id="btn-start">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
+          <span id="txt-start-btn">Tik om te kijken, met geluid</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SHOTS 1-10: PLAY SCREEN -->
+    <section class="screen play-screen" id="scr-play" hidden aria-label="Teaser">
+      <div class="prog-wrap"><div class="prog-bar" id="prog-bar"></div></div>
+      <div class="pause-badge" id="pause-badge" hidden>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>
+        <span id="txt-paused">Gepauzeerd</span>
+      </div>
+      <div class="stage-tap" id="stage-tap" role="button" tabindex="0" aria-label="Pauzeer of hervat">
+        <svg class="stage-svg" id="stage-svg" viewBox="0 0 360 440" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animatie">
+          <defs>
+            <!-- City pattern injected dynamically via JS (B7 / J13) -->
+            <pattern id="pat-city" width="24" height="24" patternUnits="userSpaceOnUse"></pattern>
+            <!-- Character patterns (Draaiboek v4 blok D) -->
+            <pattern id="pat-blocks" width="12" height="12" patternUnits="userSpaceOnUse">
+              <rect width="12" height="12" fill="#d94e28"/>
+              <rect x="0" y="0" width="6" height="6" fill="#f27a44"/>
+              <rect x="6" y="6" width="6" height="6" fill="#b33818"/>
+            </pattern>
+            <pattern id="pat-stripes" width="10" height="10" patternUnits="userSpaceOnUse">
+              <rect width="10" height="10" fill="#2a78d6"/>
+              <rect x="0" y="0" width="4" height="10" fill="#5da0ec"/>
+            </pattern>
+            <pattern id="pat-sun" width="14" height="14" patternUnits="userSpaceOnUse">
+              <rect width="14" height="14" fill="#f0b429"/>
+              <circle cx="7" cy="7" r="3" fill="#fff2b2"/>
+            </pattern>
+            <pattern id="pat-wave" width="14" height="12" patternUnits="userSpaceOnUse">
+              <rect width="14" height="12" fill="#0f7a8a"/>
+              <path d="M0 6 Q3.5 2 7 6 T14 6" fill="none" stroke="#68d1df" stroke-width="2"/>
+            </pattern>
+          </defs>
+
+          <!-- Shared courtyard sky & ground -->
+          <rect x="0" y="0" width="360" height="440" fill="#fffdf7"/>
+          <rect x="0" y="305" width="360" height="135" fill="#efe9da"/>
+          <rect x="0" y="305" width="360" height="14" fill="url(#pat-city)" opacity=".65"/>
+
+          <!-- SHOT 1: Courtyard silhouette, hands drumming on blue barrel, bent boy -->
+          <g class="shot-g" id="shot-1">
+            <rect x="0" y="0" width="360" height="305" fill="#e8e2d2"/>
+            <path d="M18 305 V150 L95 126 V305 M265 305 V138 L342 155 V305" fill="#cfc7b4"/>
+            <!-- Bent boy silhouette -->
+            <g transform="translate(68,185)">
+              <circle cx="52" cy="18" r="16" fill="#2d3548"/>
+              <path d="M22 115 L36 62 Q48 34 72 44 L86 72" fill="none" stroke="#2d3548" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M22 115 L44 115" stroke="#2d3548" stroke-width="12" stroke-linecap="round"/>
+            </g>
+            <!-- Blue barrel -->
+            <g transform="translate(155,190)">
+              <rect x="8" y="14" width="84" height="106" rx="14" fill="#1e6ab8" stroke="#154c87" stroke-width="3"/>
+              <rect x="6" y="45" width="88" height="10" rx="4" fill="#154c87"/>
+              <rect x="6" y="84" width="88" height="10" rx="4" fill="#154c87"/>
+              <ellipse cx="50" cy="16" rx="42" ry="11" fill="#3a8ee6" stroke="#154c87" stroke-width="3"/>
+              <!-- Drumming hands -->
+              <g class="anim-hl"><ellipse cx="32" cy="6" rx="12" ry="8" fill="#4a3123"/></g>
+              <g class="anim-hr"><ellipse cx="68" cy="4" rx="12" ry="8" fill="#4a3123"/></g>
+            </g>
+          </g>
+
+          <!-- SHOT 2: Washerwoman (orange-red, block pattern) bent over tub, row of buckets -->
+          <g class="shot-g" id="shot-2">
+            <!-- Row of buckets -->
+            <g transform="translate(222,258)">
+              <path d="M0 0 L6 42 H32 L38 0 Z" fill="#3a8ee6" stroke="#154c87" stroke-width="2"/>
+              <path d="M44 4 L49 42 H73 L78 4 Z" fill="#2a78d6" stroke="#154c87" stroke-width="2"/>
+              <path d="M84 8 L88 42 H110 L114 8 Z" fill="#1e6ab8" stroke="#154c87" stroke-width="2"/>
+            </g>
+            <!-- Wash tub -->
+            <g transform="translate(46,248)">
+              <path d="M0 10 L14 56 H98 L112 10 Z" fill="#5b6e8a" stroke="#2d3548" stroke-width="3"/>
+              <ellipse cx="56" cy="10" rx="56" ry="11" fill="#9bc7f0" stroke="#2d3548" stroke-width="3"/>
+            </g>
+            <!-- Bent washerwoman -->
+            <g transform="translate(115,156)">
+              <circle cx="28" cy="28" r="18" fill="#5c3824"/>
+              <path d="M16 14 Q28 4 42 16" fill="none" stroke="#d94e28" stroke-width="7" stroke-linecap="round"/>
+              <path d="M32 48 Q64 46 78 86 L62 146 H36 L44 92 L22 72 Z" fill="url(#pat-blocks)" stroke="#8c270c" stroke-width="2.5"/>
+              <!-- Gold flash overlay (F2) -->
+              <path class="gold-flash" d="M32 48 Q64 46 78 86 L62 146 H36 L44 92 L22 72 Z" fill="#ffd84d" opacity="0"/>
+              <g class="anim-scrub">
+                <path d="M26 60 L-8 98" stroke="#5c3824" stroke-width="11" stroke-linecap="round"/>
+                <circle cx="-12" cy="102" r="8" fill="#ffffff" opacity=".85"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- SHOT 3: Customers (blue tones) bringing tubs, coins hopping, happy faces -->
+          <g class="shot-g" id="shot-3">
+            <!-- Customer 1 -->
+            <g transform="translate(36,158)">
+              <circle cx="32" cy="24" r="18" fill="#5c3824"/>
+              <circle cx="26" cy="22" r="2.2" fill="#fff"/><circle cx="38" cy="22" r="2.2" fill="#fff"/>
+              <path d="M25 30 Q32 36 39 30" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+              <rect x="14" y="46" width="36" height="96" rx="12" fill="url(#pat-stripes)" stroke="#1b4d8c" stroke-width="2.5"/>
+              <path d="M46 66 H84 L78 88 H52 Z" fill="#7da7d9" stroke="#1b4d8c" stroke-width="2"/>
+            </g>
+            <!-- Customer 2 -->
+            <g transform="translate(114,174)">
+              <circle cx="26" cy="22" r="16" fill="#6b422a"/>
+              <circle cx="21" cy="20" r="2" fill="#fff"/><circle cx="31" cy="20" r="2" fill="#fff"/>
+              <path d="M20 27 Q26 32 32 27" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+              <rect x="10" y="42" width="32" height="86" rx="11" fill="#4f93e0" stroke="#1b4d8c" stroke-width="2.5"/>
+            </g>
+            <!-- Coins hopping -->
+            <g transform="translate(152,208)">
+              <g class="anim-coin1"><circle cx="0" cy="0" r="10" fill="#f0b429" stroke="#9e6d00" stroke-width="2"/></g>
+              <g class="anim-coin2"><circle cx="14" cy="14" r="9" fill="#ffd15c" stroke="#9e6d00" stroke-width="2"/></g>
+            </g>
+            <!-- Washerwoman receiving -->
+            <g transform="translate(244,154)">
+              <circle cx="32" cy="24" r="18" fill="#5c3824"/>
+              <path d="M18 12 Q32 2 46 12" fill="none" stroke="#d94e28" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="26" cy="22" r="2.2" fill="#fff"/><circle cx="38" cy="22" r="2.2" fill="#fff"/>
+              <path d="M25 30 Q32 36 39 30" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+              <rect x="12" y="46" width="40" height="100" rx="13" fill="url(#pat-blocks)" stroke="#8c270c" stroke-width="2.5"/>
+            </g>
+          </g>
+
+          <!-- SHOT 4: Phone showing John & Viviana (small label J7), hearts & coins fly out, pile grows -->
+          <g class="shot-g" id="shot-4">
+            <!-- Phone frame -->
+            <g transform="translate(28,112)">
+              <rect x="0" y="0" width="114" height="176" rx="18" fill="#1d2433" stroke="#4c566a" stroke-width="3"/>
+              <rect x="8" y="16" width="98" height="142" rx="10" fill="#f3f5f8"/>
+              <!-- John & Viviana (grey-white, distant) -->
+              <circle cx="38" cy="58" r="14" fill="#f0d8c8" stroke="#9aa3b2" stroke-width="1.5"/>
+              <rect x="22" y="75" width="32" height="44" rx="9" fill="#e2e6ee" stroke="#9aa3b2" stroke-width="1.5"/>
+              <circle cx="76" cy="64" r="12" fill="#d9b296" stroke="#9aa3b2" stroke-width="1.5"/>
+              <rect x="62" y="79" width="28" height="40" rx="8" fill="#eef1f6" stroke="#9aa3b2" stroke-width="1.5"/>
+              <rect class="gold-flash" x="14" y="38" width="86" height="86" rx="8" fill="#ffd84d" opacity="0"/>
+              <!-- Small names on phone (J7) -->
+              <text id="svg-jv-label" x="57" y="144" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d2433">John en Viviana</text>
+            </g>
+            <!-- Flying hearts & coins -->
+            <g transform="translate(148,184)">
+              <g class="anim-fly1">
+                <path d="M0 6 C0 0 8 -4 12 2 C16 -4 24 0 24 6 C24 14 12 22 12 22 C12 22 0 14 0 6 Z" fill="#e04f5f"/>
+              </g>
+              <g class="anim-fly2">
+                <circle cx="10" cy="24" r="10" fill="#f0b429" stroke="#9e6d00" stroke-width="2"/>
+              </g>
+            </g>
+            <!-- Growing mountain of materials -->
+            <g transform="translate(212,175)"><g class="anim-pile">
+              <rect x="10" y="76" width="108" height="54" rx="8" fill="#8b9bb0" stroke="#4c566a" stroke-width="2.5"/>
+              <rect x="26" y="44" width="76" height="38" rx="6" fill="#2a78d6" stroke="#154c87" stroke-width="2.5"/>
+              <polygon points="18,48 64,6 110,48" fill="#c98b32" stroke="#7d5214" stroke-width="2.5"/>
+              <circle cx="64" cy="64" r="12" fill="#ffd15c" stroke="#9e6d00" stroke-width="2"/>
+            </g>            </g>
+          </g>
+
+          <!-- SHOT 5: Giro spinning in the sun, washerwoman standing straight -->
+          <g class="shot-g" id="shot-5">
+            <!-- Sun with pulsing rays -->
+            <g transform="translate(284,78)"><g class="anim-sun">
+              <circle r="44" fill="#fff0b8"/>
+              <circle r="28" fill="#e0a019"/>
+              <g stroke="#e0a019" stroke-width="4" stroke-linecap="round">
+                <line x1="0" y1="-48" x2="0" y2="-36"/><line x1="0" y1="36" x2="0" y2="48"/>
+                <line x1="-48" y1="0" x2="-36" y2="0"/><line x1="36" y1="0" x2="48" y2="0"/>
+                <line x1="-34" y1="-34" x2="-25" y2="-25"/><line x1="25" y1="25" x2="34" y2="34"/>
+                <line x1="34" y1="-34" x2="25" y2="-25"/><line x1="-25" y1="25" x2="-34" y2="34"/>
+              </g>
+            </g>            </g>
+            <!-- Solar panel + Giro -->
+            <g transform="translate(154,136)">
+              <polygon points="10,20 110,4 122,42 22,58" fill="#1e40af" stroke="#0f256e" stroke-width="3"/>
+              <line x1="40" y1="15" x2="52" y2="53" stroke="#60a5fa" stroke-width="1.5"/>
+              <line x1="78" y1="9" x2="90" y2="47" stroke="#60a5fa" stroke-width="1.5"/>
+              <!-- Frame & blue barrel drum -->
+              <rect x="24" y="64" width="84" height="106" rx="14" fill="#1e6ab8" stroke="#154c87" stroke-width="3"/>
+              <g class="anim-drum">
+                <circle cx="66" cy="116" r="28" fill="#e6f4ff" stroke="#0f7a8a" stroke-width="4"/>
+                <path d="M44 116 Q55 102 66 116 T88 116" fill="none" stroke="#1e6ab8" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="57" cy="108" r="3" fill="#1d2433"/><circle cx="75" cy="108" r="3" fill="#1d2433"/>
+              </g>
+            </g>
+            <!-- Washerwoman standing upright & proud -->
+            <g transform="translate(52,146)">
+              <circle cx="34" cy="24" r="19" fill="#5c3824"/>
+              <path d="M18 12 Q34 0 50 12" fill="none" stroke="#d94e28" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="28" cy="22" r="2.3" fill="#fff"/><circle cx="40" cy="22" r="2.3" fill="#fff"/>
+              <path d="M26 30 Q34 37 42 30" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+              <rect x="14" y="48" width="40" height="110" rx="13" fill="url(#pat-blocks)" stroke="#8c270c" stroke-width="2.5"/>
+              <rect class="gold-flash" x="14" y="48" width="40" height="110" rx="13" fill="#ffd84d" opacity="0"/>
+            </g>
+          </g>
+
+          <!-- SHOT 6: Cloud slides over sun, Giro stops, everything still -->
+          <g class="shot-g" id="shot-6">
+            <rect x="0" y="0" width="360" height="305" fill="#dfe5ee"/>
+            <!-- Hidden sun behind cloud -->
+            <circle cx="240" cy="82" r="26" fill="#e0a019" opacity=".45"/>
+            <g transform="translate(150,48)"><g class="anim-cloud">
+              <path d="M26 62 H138 C154 62 162 44 148 34 C146 14 122 4 104 16 C92 0 60 2 52 24 C30 22 14 42 26 62 Z" fill="#64748b" stroke="#475569" stroke-width="3"/>
+            </g>            </g>
+            <!-- Stopped Giro -->
+            <g transform="translate(128,154)">
+              <rect x="12" y="40" width="84" height="106" rx="14" fill="#4b6b8f" stroke="#2d435c" stroke-width="3"/>
+              <circle cx="54" cy="92" r="28" fill="#d4dde8" stroke="#475569" stroke-width="4"/>
+              <line x1="42" y1="84" x2="48" y2="84" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/>
+              <line x1="60" y1="84" x2="66" y2="84" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/>
+              <line x1="46" y1="102" x2="62" y2="102" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/>
+            </g>
+          </g>
+
+          <!-- SHOT 7 (J4): Water — buckets & hauling water, drops; then sun returns and Giro spins again. NO calabash/coins! -->
+          <g class="shot-g" id="shot-7">
+            <!-- Returning sun -->
+            <g transform="translate(292,72)"><g class="anim-sun">
+              <circle r="34" fill="#fff0b8"/><circle r="22" fill="#e0a019"/>
+            </g>            </g>
+            <!-- Falling water drops -->
+            <g fill="#2a78d6">
+              <path class="anim-drop1" d="M74 72 C74 72 64 88 64 94 A10 10 0 0 0 84 94 C84 88 74 72 74 72 Z"/>
+              <path class="anim-drop2" d="M120 56 C120 56 112 70 112 75 A8 8 0 0 0 128 75 C128 70 120 56 120 56 Z"/>
+              <path class="anim-drop3" d="M158 76 C158 76 150 90 150 95 A8 8 0 0 0 166 95 C166 90 158 76 158 76 Z"/>
+            </g>
+            <!-- Buckets + washerwoman carrying water -->
+            <g transform="translate(38,162)">
+              <circle cx="32" cy="22" r="17" fill="#5c3824"/>
+              <rect x="14" y="42" width="36" height="98" rx="12" fill="url(#pat-blocks)" stroke="#8c270c" stroke-width="2.5"/>
+              <rect class="gold-flash" x="14" y="42" width="36" height="98" rx="12" fill="#ffd84d" opacity="0"/>
+              <!-- Buckets in hand & on ground -->
+              <path d="M56 88 L62 128 H92 L98 88 Z" fill="#3a8ee6" stroke="#154c87" stroke-width="2.5"/>
+              <path d="M104 98 L109 134 H135 L140 98 Z" fill="#2a78d6" stroke="#154c87" stroke-width="2.5"/>
+            </g>
+            <!-- Giro spinning again on right -->
+            <g transform="translate(216,164)">
+              <rect x="8" y="34" width="84" height="106" rx="14" fill="#1e6ab8" stroke="#154c87" stroke-width="3"/>
+              <g class="anim-drum">
+                <circle cx="50" cy="86" r="26" fill="#e6f4ff" stroke="#0f7a8a" stroke-width="4"/>
+                <path d="M30 86 Q40 74 50 86 T70 86" fill="none" stroke="#1e6ab8" stroke-width="4" stroke-linecap="round"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- SHOT 8 (J8): 4 scoreboard boxes (icon + 1 word + clear face on 360px, NO amounts) + moving slider -->
+          <g class="shot-g" id="shot-8">
+            <rect x="18" y="34" width="244" height="256" rx="16" fill="#ffffff" stroke="#2a3a8f" stroke-width="2.5"/>
+            <!-- Box 1: Wasvrouw -->
+            <g transform="translate(30,48)">
+              <rect width="104" height="108" rx="12" fill="#fff3ee" stroke="#d94e28" stroke-width="2.5"/>
+              <circle cx="52" cy="40" r="22" fill="#ffd966" stroke="#8c270c" stroke-width="2.5"/>
+              <circle cx="44" cy="36" r="3" fill="#1d2433"/><circle cx="60" cy="36" r="3" fill="#1d2433"/>
+              <path id="face-1" d="M42 46 Q52 55 62 46" fill="none" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/>
+              <text id="sb-lbl-1" x="52" y="92" text-anchor="middle" font-size="14" font-weight="800" fill="#1d2433">Wasvrouw</text>
+            </g>
+            <!-- Box 2: Mama -->
+            <g transform="translate(146,48)">
+              <rect width="104" height="108" rx="12" fill="#f5efff" stroke="#6b2fa0" stroke-width="2.5"/>
+              <circle cx="52" cy="40" r="22" fill="#ffd966" stroke="#6b2fa0" stroke-width="2.5"/>
+              <circle cx="44" cy="36" r="3" fill="#1d2433"/><circle cx="60" cy="36" r="3" fill="#1d2433"/>
+              <path id="face-2" d="M42 46 Q52 55 62 46" fill="none" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/>
+              <text id="sb-lbl-2" x="52" y="92" text-anchor="middle" font-size="14" font-weight="800" fill="#1d2433">Mama</text>
+            </g>
+            <!-- Box 3: John -->
+            <g transform="translate(30,168)">
+              <rect width="104" height="108" rx="12" fill="#eef4fb" stroke="#2a78d6" stroke-width="2.5"/>
+              <circle cx="52" cy="40" r="22" fill="#ffd966" stroke="#2a78d6" stroke-width="2.5"/>
+              <circle cx="44" cy="36" r="3" fill="#1d2433"/><circle cx="60" cy="36" r="3" fill="#1d2433"/>
+              <path id="face-3" d="M42 46 Q52 55 62 46" fill="none" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/>
+              <text id="sb-lbl-3" x="52" y="92" text-anchor="middle" font-size="14" font-weight="800" fill="#1d2433">John</text>
+            </g>
+            <!-- Box 4: Groeipot -->
+            <g transform="translate(146,168)">
+              <rect width="104" height="108" rx="12" fill="#ebf8f2" stroke="#1b8f6a" stroke-width="2.5"/>
+              <circle cx="52" cy="40" r="22" fill="#ffd966" stroke="#1b8f6a" stroke-width="2.5"/>
+              <circle cx="44" cy="36" r="3" fill="#1d2433"/><circle cx="60" cy="36" r="3" fill="#1d2433"/>
+              <path id="face-4" d="M42 46 Q52 55 62 46" fill="none" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/>
+              <text id="sb-lbl-4" x="52" y="92" text-anchor="middle" font-size="14" font-weight="800" fill="#1d2433">Groeipot</text>
+            </g>
+            <!-- Vertical slider on right -->
+            <g transform="translate(284,68)">
+              <rect x="14" y="0" width="24" height="184" rx="12" fill="#e6e2d8" stroke="#8f8872" stroke-width="2.5"/>
+              <g class="anim-slider">
+                <rect x="2" y="76" width="48" height="34" rx="10" fill="#2a3a8f" stroke="#1d2433" stroke-width="2"/>
+                <line x1="14" y1="93" x2="38" y2="93" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- SHOT 9 (J5): ONLY growth-pot palm growing + coconut falling (no smoke/charcoal/coughing) -->
+          <g class="shot-g" id="shot-9">
+            <g transform="translate(278,68)">
+              <circle r="32" fill="#fff0b8"/><circle r="20" fill="#e0a019"/>
+            </g>
+            <!-- Growth pot base -->
+            <g transform="translate(128,258)">
+              <path d="M12 0 L22 48 H82 L92 0 Z" fill="#1b8f6a" stroke="#115e45" stroke-width="3"/>
+              <ellipse cx="52" cy="0" rx="42" ry="9" fill="#2cb68a" stroke="#115e45" stroke-width="3"/>
+            </g>
+            <!-- Growing palm -->
+            <g transform="translate(180,256)"><g class="anim-palm">
+              <path d="M0 0 Q-10 -68 6 -136" fill="none" stroke="#8a5a00" stroke-width="11" stroke-linecap="round"/>
+              <path d="M6 -136 Q-46 -156 -72 -118 Q-36 -124 6 -136 Z" fill="#1b8f6a"/>
+              <path d="M6 -136 Q-24 -184 22 -176 Q10 -154 6 -136 Z" fill="#24a87e"/>
+              <path d="M6 -136 Q58 -164 82 -124 Q42 -126 6 -136 Z" fill="#1b8f6a"/>
+              <path d="M6 -136 Q48 -116 64 -84 Q34 -104 6 -136 Z" fill="#147052"/>
+              <circle cx="0" cy="-124" r="10" fill="#7c4a15" stroke="#4d2c0a" stroke-width="2"/>
+            </g>            </g>
+            <!-- Falling coconut -->
+            <g transform="translate(206,138)"><g class="anim-coco">
+              <circle cx="0" cy="0" r="14" fill="#7c4a15" stroke="#4d2c0a" stroke-width="2.5"/>
+              <circle cx="-4" cy="-3" r="2" fill="#3a2006"/><circle cx="3" cy="-4" r="2" fill="#3a2006"/>
+            </g>            </g>
+          </g>
+
+          <!-- SHOT 10 (J6): DJ Electra (yellow, sun pattern) & DJ Giro (blue-green, wave pattern) pointing at viewer -->
+          <g class="shot-g" id="shot-10">
+            <!-- DJ Electra -->
+            <g transform="translate(52,112)"><g class="anim-dj">
+              <circle cx="52" cy="36" r="24" fill="#5c3824"/>
+              <!-- Headphones -->
+              <path d="M26 36 A26 26 0 0 1 78 36" fill="none" stroke="#2a3a8f" stroke-width="6"/>
+              <rect x="20" y="28" width="9" height="18" rx="4" fill="#e0a019"/>
+              <rect x="75" y="28" width="9" height="18" rx="4" fill="#e0a019"/>
+              <circle cx="44" cy="34" r="2.8" fill="#fff"/><circle cx="60" cy="34" r="2.8" fill="#fff"/>
+              <path d="M43 44 Q52 52 61 44" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+              <rect x="24" y="66" width="56" height="122" rx="16" fill="url(#pat-sun)" stroke="#b37c00" stroke-width="3"/>
+              <rect class="gold-flash" x="24" y="66" width="56" height="122" rx="16" fill="#fff3b0" opacity="0"/>
+              <!-- Pointing hand forward -->
+              <circle cx="90" cy="108" r="14" fill="#5c3824" stroke="#fffdf7" stroke-width="3"/>
+            </g>            </g>
+            <!-- DJ Giro -->
+            <g transform="translate(200,118)"><g class="anim-dj">
+              <rect x="16" y="42" width="84" height="134" rx="16" fill="url(#pat-wave)" stroke="#08525e" stroke-width="3"/>
+              <rect class="gold-flash" x="16" y="42" width="84" height="134" rx="16" fill="#ffd84d" opacity="0"/>
+              <!-- Headphones -->
+              <path d="M24 44 A34 34 0 0 1 92 44" fill="none" stroke="#1d2433" stroke-width="6"/>
+              <circle cx="58" cy="104" r="28" fill="#e6f7fa" stroke="#08525e" stroke-width="3.5"/>
+              <circle cx="49" cy="98" r="3.5" fill="#1d2433"/><circle cx="67" cy="98" r="3.5" fill="#1d2433"/>
+              <path d="M47 110 Q58 120 69 110" fill="none" stroke="#1d2433" stroke-width="3.2" stroke-linecap="round"/>
+              <!-- Pointing hand forward -->
+              <circle cx="10" cy="104" r="14" fill="#0f7a8a" stroke="#fffdf7" stroke-width="3"/>
+            </g>            </g>
+          </g>
+        </svg>
+
+        <!-- Caption pill (F3) -->
+        <div class="caption-box">
+          <div class="caption-pill" id="caption-pill" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- Playback controls bottom-right (F6 + J14) -->
+      <div class="ctrl-bar" id="ctrl-bar">
+        <button type="button" class="ctrl-btn" id="btn-mute" aria-pressed="false" aria-label="Geluid aan of uit">
+          <svg id="ico-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <polygon points="11,5 6,9 2,9 2,15 6,15 11,19" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>
+          </svg>
+          <svg id="ico-sound-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" hidden aria-hidden="true">
+            <polygon points="11,5 6,9 2,9 2,15 6,15 11,19" fill="currentColor"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/>
+          </svg>
+        </button>
+        <button type="button" class="ctrl-btn" id="btn-pause" aria-pressed="false" aria-label="Pauze">
+          <svg id="ico-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>
+          <svg id="ico-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" hidden aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
+        </button>
+        <button type="button" class="ctrl-btn" id="btn-skip">
+          <span id="txt-skip">Overslaan</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5,4 19,12 5,20"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- END CARD (Blok D + J9 + J10 + J11) -->
+    <section class="screen end-screen" id="scr-end" hidden aria-label="De voorstelling">
+      <div class="end-top">
+        <h1 class="end-title" id="txt-end-title">De voorstelling</h1>
+        <ul class="end-list">
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2a3a8f" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12,7 12,12 16,14"/></svg>
+            <span id="txt-end-dur">Duur: ongeveer 10 minuten</span>
+          </li>
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b8f6a" stroke-width="2.2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            <span id="txt-end-data">De voorstelling gebruikt minder dan 1 MB data</span>
+          </li>
+          <li>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c48810" stroke-width="2.2" aria-hidden="true"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+            <span id="txt-end-sound">Zet je geluid aan</span>
+          </li>
+        </ul>
+        <p class="end-honest" id="txt-end-honest">We bouwen niets voordat jij je eerlijke mening hebt gegeven.</p>
+      </div>
+      <div class="end-actions">
+        <a class="btn primary" id="btn-go-show" href="index.html?lang=nl">
+          <span id="txt-go-show">Start de voorstelling</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
+        </a>
+        <button type="button" class="btn sun" id="btn-go-test" hidden>
+          <span id="txt-go-test">Verder: 2 korte vragen</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
+        </button>
+        <div class="end-row">
+          <button type="button" class="btn soft" id="btn-replay">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3,3 3,8 8,8"/></svg>
+            <span id="txt-replay">Nog een keer kijken</span>
+          </button>
+          <a class="btn soft btn-back-site" id="btn-back-site" href="../?lang=nl">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="15,18 9,12 15,6"/></svg>
+            <span id="txt-back-site">Terug naar de site</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEST QUESTIONS (Blok E + J11, only with ?test=1) -->
+    <section class="screen q-screen" id="scr-q" hidden aria-label="Testvraag">
+      <div>
+        <div class="q-step" id="q-step">Vraag 1 van 2</div>
+        <h2 class="q-title" id="q-title"></h2>
+      </div>
+      <div class="q-opts" id="q-opts" role="radiogroup"></div>
+      <div class="q-foot">
+        <div class="q-status" id="q-status" role="status"></div>
+        <button type="button" class="btn primary" id="btn-q-next" disabled>
+          <span id="txt-q-next">Volgende</span>
+        </button>
+        <a class="btn primary" id="btn-q-start" href="index.html?lang=nl" hidden>
+          <span id="txt-q-start">Start de voorstelling</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a href="https://happyelectra.africa/" target="_blank" rel="noopener">happyelectra.africa</a> · <span id="foot-ver">versie 0.241</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var VNUM = "0.241";
+
+  /* B6 / J12: All texts in one object per language (first release: NL & EN) */
+  var TXT = {
+    nl: {
+      code: "NL",
+      name: "Nederlands",
+      speechLang: "nl-NL",
+      startBtn: "Tik om te kijken, met geluid",
+      paused: "Gepauzeerd",
+      skip: "Overslaan",
+      endTitle: "De voorstelling",
+      endDur: "Duur: ongeveer 10 minuten",
+      endData: "De voorstelling gebruikt minder dan 1 MB data",
+      endSound: "Zet je geluid aan",
+      endHonest: "We bouwen niets voordat jij je eerlijke mening hebt gegeven.",
+      startShow: "Start de voorstelling",
+      goTest: "Verder: 2 korte vragen",
+      replay: "Nog een keer kijken",
+      backSite: "Terug naar de site",
+      ver: "versie",
+      jvLabel: "John en Viviana",
+      sb: ["Wasvrouw", "Mama", "John", "Groeipot"],
+      shots: [
+        { cap: "", voice: "" },
+        { cap: "Elke dag gebogen", voice: "" },
+        { cap: "", voice: "" },
+        { cap: "Een berg materiaal", voice: "" },
+        { cap: "Zon", voice: "Zon." },
+        { cap: "Regen", voice: "Regen." },
+        { cap: "Water", voice: "Water." },
+        { cap: "Geld", voice: "Geld." },
+        { cap: "Werkt dit op jouw erf?", voice: "Werkt dit op jouw erf?" },
+        { cap: "Jij zit aan de knoppen.", voice: "Jij zit aan de knoppen." }
+      ],
+      qStep: ["Vraag 1 van 2", "Vraag 2 van 2"],
+      qNext: "Volgende",
+      qDone: "Verstuur antwoord",
+      qOtherPh: "Typ kort je antwoord...",
+      qSentOk: "Bedankt! Je antwoorden zijn anoniem verstuurd.",
+      qSentQueue: "Opgeslagen op deze telefoon; wordt verstuurd zodra er internet is.",
+      q1: {
+        rij: 970,
+        title: "Wat denk je dat er gebeurt in de voorstelling?",
+        opts: [
+          "Een verhaal over wassen en geld",
+          "Een spel waarin ik zelf mag kiezen",
+          "Een les of reclame",
+          "Ik weet het niet",
+          "Anders, namelijk …"
+        ]
+      },
+      q2: {
+        rij: 971,
+        title: "Wil je nu de voorstelling starten?",
+        opts: [
+          "Ja, meteen",
+          "Ja, maar later, als ik tijd of data heb",
+          "Misschien",
+          "Nee",
+          "Anders, namelijk …"
+        ]
+      }
+    },
+    en: {
+      code: "EN",
+      name: "English",
+      speechLang: "en-US",
+      startBtn: "Tap to watch, with sound",
+      paused: "Paused",
+      skip: "Skip",
+      endTitle: "The show",
+      endDur: "Duration: about 10 minutes",
+      endData: "The show uses less than 1 MB of data",
+      endSound: "Turn your sound on",
+      endHonest: "We build nothing until you have given your honest opinion.",
+      startShow: "Start the show",
+      goTest: "Next: 2 short questions",
+      replay: "Watch again",
+      backSite: "Back to site",
+      ver: "version",
+      jvLabel: "John & Viviana",
+      sb: ["Washer", "Mama", "John", "Growth"],
+      shots: [
+        { cap: "", voice: "" },
+        { cap: "Bent over every day", voice: "" },
+        { cap: "", voice: "" },
+        { cap: "A mountain of materials", voice: "" },
+        { cap: "Sun", voice: "Sun." },
+        { cap: "Rain", voice: "Rain." },
+        { cap: "Water", voice: "Water." },
+        { cap: "Money", voice: "Money." },
+        { cap: "Does this work on your yard?", voice: "Does this work on your yard?" },
+        { cap: "You are at the controls.", voice: "You are at the controls." }
+      ],
+      qStep: ["Question 1 of 2", "Question 2 of 2"],
+      qNext: "Next",
+      qDone: "Send answer",
+      qOtherPh: "Type a short answer...",
+      qSentOk: "Thank you! Your answers were sent anonymously.",
+      qSentQueue: "Saved on this phone; will be sent when internet is back.",
+      q1: {
+        rij: 970,
+        title: "What do you think happens in the show?",
+        opts: [
+          "A story about washing and money",
+          "A game where I can choose myself",
+          "A lesson or an ad",
+          "I do not know",
+          "Other, namely …"
+        ]
+      },
+      q2: {
+        rij: 971,
+        title: "Do you want to start the show now?",
+        opts: [
+          "Yes, right away",
+          "Yes, later when I have time or data",
+          "Maybe",
+          "No",
+          "Other, namely …"
+        ]
+      }
+    }
+  };
+
+  /* J2: Target durations per shot (ms), sum = 30,000 ms */
+  var SHOT_MS = [2500, 2500, 2500, 2500, 3000, 3000, 3000, 3000, 3500, 4500];
+  var TOTAL_MS = 30000;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var qs = new URLSearchParams(location.search);
+  var isTest = qs.get("test") === "1";
+  var testCode = (qs.get("t") || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 16);
+
+  /* Detect iframe inside main site (D2) */
+  try {
+    if (window.parent && window.parent !== window) {
+      document.documentElement.classList.add("in-site");
+    }
+  } catch(e){}
+
+  /* J12: Language detection order: ?lang= -> he_lang -> he_fest_lang/wash_lang -> navigator.language -> en */
+  function detectLang(){
+    var q = (qs.get("lang") || "").toLowerCase().slice(0, 2);
+    if (TXT[q]) return q;
+    try {
+      var st = (localStorage.getItem("he_lang") || localStorage.getItem("he_fest_lang") || localStorage.getItem("wash_lang") || "").toLowerCase().slice(0, 2);
+      if (TXT[st]) return st;
+    } catch(e){}
+    var nav = ((navigator.language || "") + "").toLowerCase().slice(0, 2);
+    if (TXT[nav]) return nav;
+    return "en";
+  }
+  var lang = detectLang();
+
+  /* J13: City detection: ?stad= -> sessionStorage he_fest_v5_state currency -> neutral */
+  function detectCity(){
+    var s = (qs.get("stad") || "").toLowerCase();
+    if (s === "kumasi" || s === "kitale" || s === "conakry" || s === "dakar") return s;
+    try {
+      var raw = sessionStorage.getItem("he_fest_v5_state");
+      if (raw) {
+        var obj = JSON.parse(raw);
+        var map = { ghs: "kumasi", kes: "kitale", gnf: "conakry", xof: "dakar" };
+        if (obj && obj.cur && map[obj.cur]) return map[obj.cur];
+      }
+    } catch(e){}
+    return "";
+  }
+  var city = detectCity();
+
+  /* B7 / J13: Custom inline SVG patterns per city */
+  function applyCityPatterns(){
+    var pats = {
+      "": '<rect width="24" height="24" fill="#e6dfd0"/><path d="M0 12 H24 M12 0 V24" stroke="#cfc5b0" stroke-width="1.5"/>',
+      kumasi: '<rect width="24" height="24" fill="#d99a1e"/><rect x="0" y="0" width="12" height="6" fill="#b83227"/><rect x="12" y="6" width="12" height="6" fill="#1b7a4a"/><rect x="0" y="12" width="12" height="6" fill="#1d2433"/><rect x="12" y="18" width="12" height="6" fill="#b83227"/>',
+      kitale: '<rect width="24" height="24" fill="#c7432a"/><polygon points="12,2 22,12 12,22 2,12" fill="#f2b705"/><circle cx="12" cy="12" r="3.5" fill="#1b7a4a"/>',
+      conakry: '<rect width="24" height="24" fill="#23488e"/><circle cx="12" cy="12" r="8" fill="#d97a29"/><circle cx="12" cy="12" r="3.5" fill="#f7e7c4"/>',
+      dakar: '<rect width="24" height="24" fill="#183668"/><polygon points="0,0 12,12 0,24" fill="#2b5ca8"/><polygon points="24,0 12,12 24,24" fill="#1f8a70"/><path d="M0 12 L12 0 L24 12 L12 24 Z" fill="none" stroke="#e8eef8" stroke-width="1.4"/>'
+    };
+    var markup = pats[city] || pats[""];
+    var p1 = $("pat-city"); if (p1) p1.innerHTML = markup;
+    var p2 = $("pat-city-start"); if (p2) p2.innerHTML = markup;
+  }
+  applyCityPatterns();
+
+  function T(){ return TXT[lang] || TXT.en; }
+
+  function applyLangUI(){
+    var t = T();
+    document.documentElement.lang = lang;
+    $("lang-code").textContent = t.code;
+    $("txt-start-btn").textContent = t.startBtn;
+    $("txt-paused").textContent = t.paused;
+    $("txt-skip").textContent = t.skip;
+    $("txt-end-title").textContent = t.endTitle;
+    $("txt-end-dur").textContent = t.endDur;
+    $("txt-end-data").textContent = t.endData;
+    $("txt-end-sound").textContent = t.endSound;
+    $("txt-end-honest").textContent = t.endHonest;
+    $("txt-go-show").textContent = t.startShow;
+    $("txt-go-test").textContent = t.goTest;
+    $("txt-replay").textContent = t.replay;
+    $("txt-back-site").textContent = t.backSite;
+    $("txt-q-start").textContent = t.startShow;
+    $("foot-ver").textContent = t.ver + " " + VNUM;
+    $("svg-jv-label").textContent = t.jvLabel;
+    for (var i = 0; i < 4; i++) {
+      var el = $("sb-lbl-" + (i + 1));
+      if (el) el.textContent = t.sb[i];
+    }
+    var showHref = "index.html?lang=" + encodeURIComponent(lang);
+    $("btn-go-show").href = showHref;
+    $("btn-q-start").href = showHref;
+    $("btn-back-site").href = "../?lang=" + encodeURIComponent(lang);
+    renderLangMenu();
+    if (!$("scr-q").hidden) renderQuestion();
+  }
+
+  function renderLangMenu(){
+    var pop = $("lang-pop");
+    pop.innerHTML = "";
+    ["nl", "en"].forEach(function(k){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("role", "menuitem");
+      b.setAttribute("aria-current", k === lang ? "true" : "false");
+      b.textContent = TXT[k].name;
+      b.onclick = function(){
+        lang = k;
+        try { localStorage.setItem("he_lang", k); } catch(e){}
+        pop.hidden = true;
+        $("lang-btn").setAttribute("aria-expanded", "false");
+        applyLangUI();
+      };
+      pop.appendChild(b);
+    });
+  }
+
+  $("lang-btn").onclick = function(e){
+    e.stopPropagation();
+    var pop = $("lang-pop");
+    var open = pop.hidden;
+    pop.hidden = !open;
+    $("lang-btn").setAttribute("aria-expanded", open ? "true" : "false");
+  };
+  document.addEventListener("click", function(){
+    var pop = $("lang-pop");
+    if (!pop.hidden) {
+      pop.hidden = true;
+      $("lang-btn").setAttribute("aria-expanded", "false");
+    }
+  });
+
+  /* === WEB AUDIO ENGINE (B2, F4, J14) === */
+  var actx = null, masterGain = null, musicGain = null;
+  var muted = false;
+  var audioTimer = null;
+
+  function ensureAudio(){
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!actx) {
+        actx = new AC();
+        masterGain = actx.createGain();
+        masterGain.gain.value = muted ? 0 : 0.85;
+        masterGain.connect(actx.destination);
+        musicGain = actx.createGain();
+        musicGain.gain.value = 0.7;
+        musicGain.connect(masterGain);
+      }
+      if (actx.state === "suspended") actx.resume();
+    } catch(e){}
+  }
+
+  function duckMusic(on){
+    if (!actx || !musicGain) return;
+    try {
+      var now = actx.currentTime;
+      musicGain.gain.cancelScheduledValues(now);
+      musicGain.gain.setTargetAtTime(on ? 0.24 : 0.7, now, 0.06);
+    } catch(e){}
+  }
+
+  function setMuted(m){
+    muted = m;
+    $("btn-mute").setAttribute("aria-pressed", m ? "true" : "false");
+    $("ico-sound-on").hidden = m;
+    $("ico-sound-off").hidden = !m;
+    if (actx && masterGain) {
+      try { masterGain.gain.setTargetAtTime(m ? 0 : 0.85, actx.currentTime, 0.04); } catch(e){}
+    }
+    if (m) cancelSpeech();
+  }
+  $("btn-mute").onclick = function(e){ e.stopPropagation(); setMuted(!muted); };
+
+  function playTone(freq, dur, type, vol, slideTo){
+    if (!actx || !musicGain || muted) return;
+    try {
+      var now = actx.currentTime;
+      var osc = actx.createOscillator();
+      var g = actx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(vol || 0.25, now + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(g); g.connect(musicGain);
+      osc.start(now); osc.stop(now + dur + 0.02);
+    } catch(e){}
+  }
+
+  function playDrum(accent){
+    playTone(accent ? 155 : 120, 0.14, "triangle", accent ? 0.42 : 0.28, 52);
+  }
+  function playBass(freq){
+    playTone(freq || 78, 0.28, "sine", 0.32, (freq || 78) * 0.92);
+  }
+  function playBell(){
+    playTone(1180, 0.18, "sine", 0.18);
+    setTimeout(function(){ playTone(1560, 0.14, "sine", 0.12); }, 65);
+  }
+  function playScrub(){
+    if (!actx || !musicGain || muted) return;
+    try {
+      var len = Math.floor(actx.sampleRate * 0.09);
+      var buf = actx.createBuffer(1, len, actx.sampleRate);
+      var data = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      var src = actx.createBufferSource();
+      src.buffer = buf;
+      var flt = actx.createBiquadFilter();
+      flt.type = "bandpass"; flt.frequency.value = 1400;
+      var g = actx.createGain(); g.gain.value = 0.18;
+      src.connect(flt); flt.connect(g); g.connect(musicGain);
+      src.start();
+    } catch(e){}
+  }
+
+  function stopShotAudio(){
+    if (audioTimer) { clearInterval(audioTimer); audioTimer = null; }
+  }
+
+  function startShotAudio(idx){
+    stopShotAudio();
+    var step = 0;
+    if (idx === 0) {
+      playDrum(true);
+      audioTimer = setInterval(function(){
+        step++;
+        if (step <= 2) playDrum(true);
+        else playDrum(step % 2 === 0);
+      }, 360);
+    } else if (idx === 1) {
+      playDrum(true); playScrub();
+      audioTimer = setInterval(function(){
+        step++;
+        playDrum(step % 2 === 0);
+        if (step % 2 === 1) playScrub();
+      }, 340);
+    } else if (idx === 2) {
+      playDrum(true); playBell();
+      audioTimer = setInterval(function(){
+        step++;
+        playDrum(step % 2 === 0);
+        if (step % 2 === 0) playBell();
+      }, 360);
+    } else if (idx === 3) {
+      playDrum(true); playBass(82);
+      audioTimer = setInterval(function(){
+        step++;
+        playDrum(step % 2 === 0);
+        if (step % 2 === 0) playBass(step % 4 === 0 ? 98 : 82);
+      }, 340);
+    } else if (idx === 4) {
+      var notes = [262, 330, 392, 440, 392, 330];
+      playDrum(true); playBass(98); playTone(392, 0.15, "triangle", 0.22);
+      audioTimer = setInterval(function(){
+        step++;
+        playDrum(step % 2 === 0);
+        if (step % 2 === 0) playBass(step % 4 === 0 ? 110 : 98);
+        playTone(notes[step % notes.length], 0.14, "triangle", 0.18);
+      }, 280);
+    } else if (idx === 5) {
+      /* 1 second silence, then single soft rain drop tone */
+      audioTimer = setInterval(function(){
+        step++;
+        if (step === 4) playTone(520, 0.12, "sine", 0.12, 380);
+      }, 320);
+    } else if (idx === 6) {
+      playBass(73);
+      audioTimer = setInterval(function(){
+        step++;
+        if (step < 4) playBass(step % 2 === 0 ? 73 : 69);
+        else { playDrum(step % 2 === 0); playTone(330 + (step % 3) * 65, 0.15, "triangle", 0.16); }
+      }, 350);
+    } else if (idx === 7) {
+      var tones = [392, 494, 587, 330, 262, 440];
+      playTone(tones[0], 0.14, "sine", 0.22);
+      audioTimer = setInterval(function(){
+        step++;
+        playTone(tones[step % tones.length], 0.14, "sine", 0.2);
+      }, 420);
+    } else if (idx === 8) {
+      playDrum(true); playBass(98);
+      audioTimer = setInterval(function(){
+        step++;
+        playDrum(step % 2 === 0);
+        if (step === 6) { playTone(523, 0.25, "triangle", 0.28); playBell(); }
+        else if (step > 6) playTone(392, 0.14, "triangle", 0.18);
+      }, 340);
+    } else if (idx === 9) {
+      playDrum(true); playBass(110);
+      audioTimer = setInterval(function(){
+        step++;
+        if (step < 6) { playDrum(step % 2 === 0); playTone(392, 0.12, "triangle", 0.15); }
+        else if (step === 6) { playDrum(true); playBass(65); playTone(523, 0.35, "triangle", 0.28); stopShotAudio(); }
+      }, 380);
+    }
+  }
+
+  /* === SPEECH ENGINE (B2, F4, J2, J3) === */
+  var synth = window.speechSynthesis || null;
+  var hasVoice = false;
+
+  function pickVoice(speechLang){
+    if (!synth || !synth.getVoices) return null;
+    var vs = synth.getVoices() || [];
+    if (!vs.length) return null;
+    var prefix = speechLang.slice(0, 2).toLowerCase();
+    for (var i = 0; i < vs.length; i++) {
+      if ((vs[i].lang || "").toLowerCase().indexOf(prefix) === 0) return vs[i];
+    }
+    return null;
+  }
+
+  function cancelSpeech(){
+    duckMusic(false);
+    if (synth) { try { synth.cancel(); } catch(e){} }
+  }
+
+  function speakLine(text, onDone){
+    if (!text || muted || !synth || typeof SpeechSynthesisUtterance === "undefined") {
+      hasVoice = false;
+      onDone(false);
+      return;
+    }
+    var v = pickVoice(T().speechLang);
+    if (!v && synth.getVoices && synth.getVoices().length === 0) {
+      /* Headless or no voices installed: follow J3 (no voice = exact target timing) */
+      hasVoice = false;
+      onDone(false);
+      return;
+    }
+    hasVoice = true;
+    cancelSpeech();
+    var finished = false;
+    var done = function(){
+      if (finished) return;
+      finished = true;
+      duckMusic(false);
+      onDone(true);
+    };
+    try {
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = T().speechLang;
+      if (v) u.voice = v;
+      u.rate = 0.88; /* F4: slightly slower than normal, calm */
+      u.pitch = 1.02;
+      u.onstart = function(){ duckMusic(true); };
+      u.onend = done;
+      u.onerror = done;
+      duckMusic(true);
+      synth.speak(u);
+      /* Safety fallback if browser TTS hangs */
+      setTimeout(done, 5200);
+    } catch(e) {
+      done();
+    }
+  }
+
+  /* === PLAYBACK STATE MACHINE (J2, J3, J14) === */
+  var curShot = -1;
+  var isPlaying = false;
+  var isPaused = false;
+  var shotTimer = null;
+  var faceTimer = null;
+  var progRaf = null;
+  var runTok = 0;
+  var playStartTime = 0;
+
+  function showScreen(id){
+    ["scr-start", "scr-play", "scr-end", "scr-q"].forEach(function(s){
+      $(s).hidden = (s !== id);
+    });
+    /* Hide language switcher during active playback so screen stays calm (J12: start & end card) */
+    $("lang-wrap").hidden = (id === "scr-play");
+  }
+
+  function resetShot8Faces(){
+    ["face-1", "face-2", "face-3", "face-4"].forEach(function(id){
+      var el = $(id);
+      if (el) el.setAttribute("d", "M42 46 Q52 55 62 46");
+    });
+  }
+
+  function animateShot8Faces(tok){
+    resetShot8Faces();
+    if (faceTimer) clearTimeout(faceTimer);
+    faceTimer = setTimeout(function(){
+      if (tok !== runTok || isPaused) return;
+      /* Slider goes down -> one face sad */
+      var f1 = $("face-1");
+      if (f1) f1.setAttribute("d", "M42 53 Q52 44 62 53");
+    }, 1550);
+  }
+
+  function updateProgress(shotIdx, elapsedInShot, dur){
+    var before = 0;
+    for (var i = 0; i < shotIdx; i++) before += SHOT_MS[i];
+    var frac = Math.min(1, (before + Math.min(elapsedInShot, dur)) / TOTAL_MS);
+    $("prog-bar").style.transform = "scaleX(" + frac.toFixed(4) + ")";
+  }
+
+  function runShot(idx){
+    if (idx >= SHOT_MS.length) {
+      finishPlayback();
+      return;
+    }
+    runTok++;
+    var tok = runTok;
+    curShot = idx;
+    isPaused = false;
+    $("pause-badge").hidden = true;
+    $("stage-card").classList.add("playing");
+    $("stage-card").classList.remove("paused");
+    $("btn-pause").setAttribute("aria-pressed", "false");
+    $("ico-pause").hidden = false;
+    $("ico-play").hidden = true;
+
+    /* Activate only this shot layer */
+    for (var i = 1; i <= 10; i++) {
+      var g = $("shot-" + i);
+      if (g) g.classList.toggle("active", i === idx + 1);
+    }
+    if (idx === 7) animateShot8Faces(tok);
+
+    /* Caption (F3: disappears cleanly before next caption) */
+    var sdata = T().shots[idx];
+    var pill = $("caption-pill");
+    pill.classList.remove("show");
+    if (sdata.cap) {
+      pill.textContent = sdata.cap;
+      /* J3: Show immediately for full shot duration */
+      requestAnimationFrame(function(){
+        if (tok === runTok) pill.classList.add("show");
+      });
+    } else {
+      pill.textContent = "";
+    }
+
+    startShotAudio(idx);
+
+    var targetMs = SHOT_MS[idx];
+    var startT = performance.now();
+    var minDone = false;
+    var speechDone = !sdata.voice;
+    var advance = function(){
+      if (tok !== runTok || isPaused) return;
+      if (minDone && speechDone) {
+        pill.classList.remove("show");
+        setTimeout(function(){
+          if (tok === runTok && !isPaused) runShot(idx + 1);
+        }, 90);
+      }
+    };
+
+    if (progRaf) cancelAnimationFrame(progRaf);
+    var tick = function(){
+      if (tok !== runTok || isPaused) return;
+      updateProgress(idx, performance.now() - startT, targetMs);
+      progRaf = requestAnimationFrame(tick);
+    };
+    progRaf = requestAnimationFrame(tick);
+
+    shotTimer = setTimeout(function(){
+      minDone = true;
+      advance();
+    }, targetMs - 90);
+
+    if (sdata.voice) {
+      speakLine(sdata.voice, function(spoke){
+        if (tok !== runTok || isPaused) return;
+        if (!spoke) {
+          speechDone = true;
+          advance();
+        } else {
+          /* J2: Wait until voice is finished + 0.3s */
+          setTimeout(function(){
+            speechDone = true;
+            advance();
+          }, 300);
+        }
+      });
+    }
+  }
+
+  function startPlayback(){
+    ensureAudio();
+    isPlaying = true;
+    playStartTime = performance.now();
+    showScreen("scr-play");
+    runShot(0);
+  }
+
+  function pausePlayback(){
+    if (!isPlaying || isPaused) return;
+    isPaused = true;
+    runTok++;
+    if (shotTimer) { clearTimeout(shotTimer); shotTimer = null; }
+    if (faceTimer) { clearTimeout(faceTimer); faceTimer = null; }
+    if (progRaf) { cancelAnimationFrame(progRaf); progRaf = null; }
+    stopShotAudio();
+    cancelSpeech(); /* J14: pause = stop speech */
+    $("stage-card").classList.add("paused");
+    $("pause-badge").hidden = false;
+    $("btn-pause").setAttribute("aria-pressed", "true");
+    $("ico-pause").hidden = true;
+    $("ico-play").hidden = false;
+  }
+
+  function resumePlayback(){
+    if (!isPlaying || !isPaused) return;
+    ensureAudio();
+    /* J14: on resume, restart current shot cleanly */
+    runShot(Math.max(0, curShot));
+  }
+
+  function togglePause(){
+    if (!isPlaying) return;
+    if (isPaused) resumePlayback(); else pausePlayback();
+  }
+
+  function finishPlayback(){
+    isPlaying = false;
+    isPaused = false;
+    runTok++;
+    if (shotTimer) { clearTimeout(shotTimer); shotTimer = null; }
+    if (faceTimer) { clearTimeout(faceTimer); faceTimer = null; }
+    if (progRaf) { cancelAnimationFrame(progRaf); progRaf = null; }
+    stopShotAudio();
+    cancelSpeech();
+    $("stage-card").classList.remove("playing", "paused");
+    $("prog-bar").style.transform = "scaleX(1)";
+    /* Record elapsed duration for automated testing (G1 / J2 / J15) */
+    window.__teaserLastDurationMs = Math.round(performance.now() - playStartTime);
+    openEndCard();
+  }
+
+  function openEndCard(){
+    showScreen("scr-end");
+    /* J11: With ?test=1, primary button is 'Verder: 2 korte vragen' instead of Start */
+    $("btn-go-show").hidden = isTest;
+    $("btn-go-test").hidden = !isTest;
+  }
+
+  $("btn-start").onclick = startPlayback;
+  $("btn-replay").onclick = startPlayback;
+  $("btn-skip").onclick = function(e){ e.stopPropagation(); finishPlayback(); };
+  $("btn-pause").onclick = function(e){ e.stopPropagation(); togglePause(); };
+  $("stage-tap").onclick = togglePause;
+  $("stage-tap").onkeydown = function(e){
+    if (e.key === " " || e.key === "Enter") { e.preventDefault(); togglePause(); }
+  };
+
+  /* === TEST QUESTIONS (?test=1, Blok E + J11) === */
+  var qIdx = 0;
+  var qAns = {};
+  var qSubmitted = false;
+
+  function visitorCode(){
+    if (testCode) return testCode;
+    var c = "";
+    try {
+      c = JSON.parse(localStorage.getItem("wash_visitor_code") || "null") || JSON.parse(localStorage.getItem("wash_scoutcode") || "null") || "";
+    } catch(e){}
+    if (!/^[A-Z0-9]{4,8}$/.test(c)) {
+      var A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      c = "";
+      for (var i = 0; i < 4; i++) c += A.charAt(Math.floor(Math.random() * A.length));
+      try { localStorage.setItem("wash_visitor_code", JSON.stringify(c)); } catch(e){}
+    }
+    return c;
+  }
+
+  function openQuestions(){
+    qIdx = 0;
+    qAns = {};
+    qSubmitted = false;
+    $("q-status").textContent = "";
+    $("btn-q-next").hidden = false;
+    $("btn-q-start").hidden = true;
+    showScreen("scr-q");
+    renderQuestion();
+  }
+
+  function renderQuestion(){
+    var t = T();
+    var q = qIdx === 0 ? t.q1 : t.q2;
+    $("q-step").textContent = t.qStep[qIdx];
+    $("q-title").textContent = q.title;
+    $("txt-q-next").textContent = qIdx === 0 ? t.qNext : t.qDone;
+
+    var box = $("q-opts");
+    box.innerHTML = "";
+    var cur = qAns[q.rij] || null;
+
+    q.opts.forEach(function(label, i){
+      var nr = i + 1;
+      var isOther = (i === q.opts.length - 1);
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "q-opt";
+      btn.setAttribute("role", "radio");
+      btn.setAttribute("aria-checked", cur && cur.nr === nr ? "true" : "false");
+      btn.innerHTML = '<span class="q-dot"></span><span></span>';
+      btn.lastChild.textContent = label;
+      btn.onclick = function(){
+        qAns[q.rij] = { nr: nr, label: label, other: (cur && cur.other) || "" };
+        renderQuestion();
+      };
+      box.appendChild(btn);
+
+      if (isOther && cur && cur.nr === nr) {
+        var inp = document.createElement("input");
+        inp.type = "text";
+        inp.className = "q-other";
+        inp.maxLength = 200; /* J11: max 200 chars */
+        inp.placeholder = t.qOtherPh;
+        inp.value = cur.other || "";
+        inp.oninput = function(){
+          qAns[q.rij].other = inp.value.slice(0, 200);
+        };
+        box.appendChild(inp);
+        setTimeout(function(){ try { inp.focus(); } catch(e){} }, 20);
+      }
+    });
+
+    $("btn-q-next").disabled = !qAns[q.rij];
+  }
+
+  function submitTestAnswers(){
+    if (qSubmitted) return;
+    qSubmitted = true;
+    var now = new Date().toISOString();
+    var c = visitorCode();
+    var t = T();
+    var rows = [t.q1, t.q2].map(function(q){
+      var a = qAns[q.rij] || { nr: 0, label: "", other: "" };
+      var txt = (a.nr === 5 && a.other && a.other.trim()) ? (a.label + " " + a.other.trim()) : a.label;
+      return { rij: q.rij, antwoord: txt, nr: a.nr, tijd: now };
+    });
+    var rec = {
+      id: "TV1-" + c + "-" + String(Date.now()).slice(-6),
+      versie: "wash-v2",
+      blok: "festival",
+      rol: "festival",
+      onderdeel: "teaser-v1-test",
+      code: c,
+      stad: city,
+      munt: "",
+      taal: t.name,
+      start: now,
+      einde: now,
+      status: "nieuw",
+      antwoorden: rows
+    };
+
+    /* Queue in localStorage wash_q (E4 / J11) */
+    try {
+      var q = JSON.parse(localStorage.getItem("wash_q") || "[]") || [];
+      q.push({ rec: rec, hetzner: false });
+      localStorage.setItem("wash_q", JSON.stringify(q));
+    } catch(e){}
+
+    $("btn-q-next").hidden = true;
+    $("btn-q-start").hidden = false;
+    $("q-status").textContent = t.qSentQueue;
+
+    if (navigator.onLine !== false) {
+      fetch("/wash/ontvang.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sleutel: "", bron: "teaser-v1-test", items: [rec] })
+      }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+        if (j && j.ok) {
+          try {
+            var q2 = JSON.parse(localStorage.getItem("wash_q") || "[]") || [];
+            q2.forEach(function(x){ if (x.rec && x.rec.id === rec.id) x.hetzner = true; });
+            localStorage.setItem("wash_q", JSON.stringify(q2));
+          } catch(e){}
+          $("q-status").textContent = t.qSentOk;
+        }
+      }).catch(function(){});
+    }
+  }
+
+  $("btn-go-test").onclick = openQuestions;
+  $("btn-q-next").onclick = function(){
+    if (qIdx === 0) {
+      qIdx = 1;
+      renderQuestion();
+    } else {
+      submitTestAnswers();
+    }
+  };
+
+  /* Expose tiny test hook for automated shot inspection (no side effects for users) */
+  window.__teaserDebug = {
+    version: VNUM,
+    getLang: function(){ return lang; },
+    getCity: function(){ return city; },
+    jumpShot: function(i){
+      showScreen("scr-play");
+      isPlaying = true;
+      runShot(i);
+    },
+    finish: finishPlayback
+  };
+
+  /* Init */
+  applyLangUI();
+  showScreen("scr-start");
+})();
+</script>
+</body>
+</html>
