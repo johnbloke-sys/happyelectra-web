@@ -129,7 +129,7 @@ html,body{
 .start-sun-glide{animation:introSunGlide 5.2s cubic-bezier(.25,.8,.25,1) forwards;transform-box:fill-box;transform-origin:center}
 .start-fade-in{animation:introFadeIn 5.2s ease-out forwards}
 
-/* SHOTS 1-4: Full-bleed portrait stage */
+/* SHOTS 1-4: Full-bleed portrait stage with smooth cinema cross-dissolves */
 .play-screen{padding:0;background:#0f172a}
 .stage-tap{
   position:relative;flex:1 1 auto;min-height:0;width:100%;height:100%;
@@ -137,8 +137,9 @@ html,body{
 }
 .stage-svg{width:100%;height:100%;display:block}
 
-.shot-g{opacity:0;pointer-events:none;transition:opacity .12s ease}
-.shot-g.active{opacity:1}
+.shot-g{opacity:0;pointer-events:none;transition:opacity .62s cubic-bezier(.4,0,.2,1)}
+.shot-g.leaving{opacity:1;transition:opacity .62s cubic-bezier(.4,0,.2,1)}
+.shot-g.active{opacity:1;transition:opacity .62s cubic-bezier(.4,0,.2,1)}
 
 .caption-box{
   position:absolute;left:10px;right:10px;bottom:62px;z-index:10;
@@ -149,8 +150,8 @@ html,body{
   border:2px solid rgba(29,36,51,.22);border-radius:14px;
   padding:8px 16px;font-size:22.5px;font-weight:800;line-height:1.18;
   text-align:center;box-shadow:0 4px 16px rgba(15,23,42,.28);
-  opacity:0;transform:translateY(5px);
-  transition:opacity .14s ease,transform .14s ease;
+  opacity:0;transform:translateY(7px);
+  transition:opacity .38s cubic-bezier(.22,1,.36,1),transform .38s cubic-bezier(.22,1,.36,1);
   max-width:100%;
 }
 .caption-pill.show{opacity:1;transform:translateY(0)}
@@ -292,9 +293,12 @@ html.in-site .btn-back-site{display:none!important}
 
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 
-/* Smooth SVG Animations — ALL scoped to .playing .shot-g.active (ONLY transform & opacity per B5) */
+/* Smooth Cinema SVG Animations — ALL scoped to .playing .shot-g.active (ONLY transform & opacity per B5) */
+@keyframes camDriftIn{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.045) translate(-4px,-4px)}}
+@keyframes camDriftPan{0%{transform:scale(1.03) translate(4px,0)}100%{transform:scale(1) translate(-3px,-3px)}}
+@keyframes camDriftZoom{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.05) translate(0,-6px)}}
 @keyframes coldOpenSun{0%,18%{transform:translate(-98px,118px) scale(1.65)}100%{transform:translate(0,0) scale(1)}}
-@keyframes enterFromLeft{0%{transform:translateX(-48px);opacity:0}100%{transform:translateX(0);opacity:1}}
+@keyframes enterFromLeft{0%{transform:translateX(-42px);opacity:0}100%{transform:translateX(0);opacity:1}}
 /* Shot 1: Natural downward drumming beats on top of barrel */
 @keyframes drumArmL{
   0%,100%{transform:rotate(-10deg) translateY(-4px)}
@@ -321,18 +325,23 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   0%,44%{transform:rotate(0deg) translate(0,0)}
   58%,100%{transform:rotate(-16deg) translate(2px,-3px)}
 }
-@keyframes giroGlimpse{0%,30%{opacity:0;transform:translateX(36px) scale(.92)}62%,100%{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes giroGlimpse{0%,24%{opacity:0;transform:translateX(38px) scale(.94)}58%,100%{opacity:1;transform:translateX(0) scale(1)}}
 @keyframes spinFace{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @keyframes sunPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
-/* Shot 3: Sun shines & Giro spins happy (0-30%) -> cloud covers sun + 1.0s silence + Giro stops sad (30%+) -> lightning & rain under cloud (52%+) */
-@keyframes cloudSlideSlow{0%{transform:translateX(-240px);opacity:.72}30%,100%{transform:translateX(0);opacity:1}}
-@keyframes stormDarken{0%,22%{opacity:0}34%,100%{opacity:.42}}
-@keyframes stormSway{0%,50%{transform:translateX(0)}58%{transform:translateX(-4px)}66%{transform:translateX(4px)}78%{transform:translateX(-3px)}100%{transform:translateX(0)}}
-@keyframes s3HappyHide{0%,28%{opacity:1}33%,100%{opacity:0}}
-@keyframes s3SadShow{0%,28%{opacity:0}33%,100%{opacity:1}}
-@keyframes rainStreak{0%{transform:translate(10px,-22px);opacity:0}18%{opacity:.95}85%{opacity:.9}100%{transform:translate(-26px,125px);opacity:0}}
-@keyframes lightningFlash{0%,51%,57%,62%,100%{opacity:0}53%{opacity:.95}59%{opacity:.68}}
-/* Shot 4: TRUE DILEMMA — Slider down -> left worried, right calm, yard dims; Slider up -> left happy, right WORRIED (trade-off!), ends on tension! */
+/* Shot 3 (5.0s): 0-34% (0-1.7s) cloud slides in front of sun -> 34-54% (1.7-2.7s) 1s silence + Giro stops sad -> 54-60% lightning -> 60-100% rain on solar panel + man laughs dry underneath */
+@keyframes cloudSlideSlow{0%{transform:translateX(-255px);opacity:.78}34%,100%{transform:translateX(0);opacity:1}}
+@keyframes stormDarken{0%,22%{opacity:0}38%,100%{opacity:.46}}
+@keyframes stormSway{0%,53%{transform:translateX(0)}58%{transform:translateX(-3.5px)}64%{transform:translateX(3.5px)}72%{transform:translateX(-2px)}100%{transform:translateX(0)}}
+@keyframes s3HappyHide{0%,32%{opacity:1}37%,100%{opacity:0}}
+@keyframes s3SadShow{0%,32%{opacity:0}37%,100%{opacity:1}}
+@keyframes manLaughPop{0%,58%{opacity:0}64%,100%{opacity:1}}
+@keyframes manCalmHide{0%,58%{opacity:1}64%,100%{opacity:0}}
+@keyframes manChuckle{0%,60%{transform:translateY(0)}70%,86%{transform:translateY(-2.5px)}78%,94%{transform:translateY(1px)}100%{transform:translateY(0)}}
+@keyframes rainStreak{0%{transform:translate(8px,-24px);opacity:0}18%{opacity:.95}85%{opacity:.9}100%{transform:translate(-22px,130px);opacity:0}}
+@keyframes panelRainDrop{0%{transform:translate(6px,-42px);opacity:0}20%{opacity:.95}86%{opacity:.92}100%{transform:translate(-8px,4px);opacity:0}}
+@keyframes panelSplash{0%,68%{transform:scale(.3) translateY(0);opacity:0}78%{transform:scale(1.1) translateY(-6px);opacity:.95}100%{transform:scale(1.5) translateY(-10px);opacity:0}}
+@keyframes lightningFlash{0%,53%,58%,63%,100%{opacity:0}55%{opacity:.96}60%{opacity:.66}}
+/* Shot 4 (5.0s): TRUE DILEMMA — Slider down -> left worried, right calm, yard dims; Slider up -> left happy, right WORRIED (trade-off!), ends on tension! */
 @keyframes sliderChoice{
   0%,16%{transform:translateY(0)}
   34%,46%{transform:translateY(28px)}
@@ -372,8 +381,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 @keyframes pulseRing{0%,100%{transform:scale(.88);opacity:.32}50%{transform:scale(1.18);opacity:.88}}
 @keyframes mistFall{0%{transform:translate(10px,-18px);opacity:0}25%{opacity:.25}85%{opacity:.2}100%{transform:translate(-18px,90px);opacity:0}}
 
+.playing .shot-g.active .anim-cam-1{animation:camDriftIn 4.6s linear forwards;transform-box:fill-box;transform-origin:center}
+.playing .shot-g.active .anim-cam-2{animation:camDriftIn 4.2s linear forwards;transform-box:fill-box;transform-origin:center}
+.playing .shot-g.active .anim-cam-3{animation:camDriftPan 5.1s ease-in-out forwards;transform-box:fill-box;transform-origin:center}
+.playing .shot-g.active .anim-cam-4{animation:camDriftZoom 5.1s ease-out forwards;transform-box:fill-box;transform-origin:center}
 .playing .shot-g.active .anim-sun-open{animation:coldOpenSun 2.2s cubic-bezier(.25,.8,.25,1) forwards;transform-box:fill-box;transform-origin:center}
-.playing .shot-g.active .anim-enter-l{animation:enterFromLeft .44s ease-out forwards}
+.playing .shot-g.active .anim-enter-l{animation:enterFromLeft .52s cubic-bezier(.22,1,.36,1) forwards}
 .playing .shot-g.active .anim-hl{animation:drumArmL .56s ease-in-out infinite;transform-box:fill-box;transform-origin:left top}
 .playing .shot-g.active .anim-hr{animation:drumArmR .56s ease-in-out infinite;transform-box:fill-box;transform-origin:left top}
 .playing .shot-g.active .anim-ripple-l{animation:drumRippleL .56s ease-out infinite;transform-box:fill-box;transform-origin:center}
@@ -383,15 +396,22 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .playing .shot-g.active .anim-glimpse{animation:giroGlimpse 3.8s cubic-bezier(.22,1,.36,1) forwards;transform-box:fill-box;transform-origin:center}
 .playing .shot-g.active .anim-spin-face{animation:spinFace 2.2s linear infinite;transform-box:fill-box;transform-origin:center}
 .playing .shot-g.active .anim-sun{animation:sunPulse 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.playing .shot-g.active .anim-cloud-slow{animation:cloudSlideSlow 4.5s ease-in-out forwards}
-.playing .shot-g.active .anim-darken{animation:stormDarken 4.5s ease-in-out forwards}
-.playing .shot-g.active .anim-storm{animation:stormSway 4.5s ease-in-out forwards}
-.playing .shot-g.active .anim-s3-happy{animation:s3HappyHide 4.5s linear forwards}
-.playing .shot-g.active .anim-s3-sad{animation:s3SadShow 4.5s linear forwards}
-.playing .shot-g.active .anim-rain1{animation:rainStreak .75s linear 2.35s infinite}
-.playing .shot-g.active .anim-rain2{animation:rainStreak .75s linear 2.58s infinite}
-.playing .shot-g.active .anim-rain3{animation:rainStreak .75s linear 2.80s infinite}
-.playing .shot-g.active .anim-bolt{animation:lightningFlash 4.5s linear forwards}
+.playing .shot-g.active .anim-cloud-slow{animation:cloudSlideSlow 5.0s ease-in-out forwards}
+.playing .shot-g.active .anim-darken{animation:stormDarken 5.0s ease-in-out forwards}
+.playing .shot-g.active .anim-storm{animation:stormSway 5.0s ease-in-out forwards}
+.playing .shot-g.active .anim-s3-happy{animation:s3HappyHide 5.0s linear forwards}
+.playing .shot-g.active .anim-s3-sad{animation:s3SadShow 5.0s linear forwards}
+.playing .shot-g.active .anim-man-laugh{animation:manLaughPop 5.0s linear forwards}
+.playing .shot-g.active .anim-man-calm{animation:manCalmHide 5.0s linear forwards}
+.playing .shot-g.active .anim-man-chuckle{animation:manChuckle 5.0s ease-in-out forwards}
+.playing .shot-g.active .anim-rain1{animation:rainStreak .72s linear 3.0s infinite}
+.playing .shot-g.active .anim-rain2{animation:rainStreak .72s linear 3.22s infinite}
+.playing .shot-g.active .anim-rain3{animation:rainStreak .72s linear 3.44s infinite}
+.playing .shot-g.active .anim-prain1{animation:panelRainDrop .62s linear 3.0s infinite}
+.playing .shot-g.active .anim-prain2{animation:panelRainDrop .62s linear 3.28s infinite}
+.playing .shot-g.active .anim-splash1{animation:panelSplash .62s ease-out 3.0s infinite;transform-box:fill-box;transform-origin:center}
+.playing .shot-g.active .anim-splash2{animation:panelSplash .62s ease-out 3.28s infinite;transform-box:fill-box;transform-origin:center}
+.playing .shot-g.active .anim-bolt{animation:lightningFlash 5.0s linear forwards}
 .playing .shot-g.active .anim-slider-choice{animation:sliderChoice 5.0s ease-in-out forwards}
 .playing .shot-g.active .anim-slider-counter{animation:sliderCounter 5.0s ease-in-out forwards}
 .playing .shot-g.active .anim-left-tilt{animation:leftFaceTilt 5.0s ease-in-out forwards;transform-box:fill-box;transform-origin:center}
@@ -521,6 +541,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
               <rect x="7" y="7" width="7" height="7" fill="#a82f12"/>
             </pattern>
 
+            <!-- Standalone yellow solar panel (held above head by man next to washing machine, NOT mounted on top of Giro!) -->
             <g id="solar-panel-yellow">
               <polygon points="-2,48 164,66 156,92 -10,74" fill="#ffd54f" stroke="#2a3a8f" stroke-width="5.5" stroke-linejoin="round"/>
               <g stroke="#2a3a8f" stroke-width="1.6" opacity=".55">
@@ -530,276 +551,333 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
                 <line x1="123" y1="61.5" x2="115" y2="87.5"/>
               </g>
             </g>
+            <!-- Clean Giro stand WITHOUT solar panel on top -->
             <g id="giro-frame">
-              <ellipse cx="82" cy="242" rx="74" ry="12" fill="#cfc3a8"/>
-              <path d="M26 238 V66 M138 238 V78 M26 202 H138" fill="none" stroke="#2a3a8f" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <use href="#solar-panel-yellow"/>
+              <ellipse cx="82" cy="242" rx="70" ry="11" fill="#cfc3a8"/>
+              <path d="M28 238 V108 M136 238 V118 M28 202 H136" fill="none" stroke="#2a3a8f" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
             </g>
             <g id="giro-drum-shell">
               <g transform="rotate(-12 82 162)">
                 <rect x="30" y="122" width="104" height="78" rx="18" fill="#e1efff" stroke="#1868b2" stroke-width="6.5"/>
               </g>
             </g>
-            <!-- Standard Giro face on plastic drum (consistent with rainy face: light circle, 4 arc segments, 2 dot eyes, minimalist mouth) -->
+            <!-- ONE consistent, simple washing machine face style everywhere -->
             <g id="giro-face-happy">
-              <circle cx="0" cy="0" r="28" fill="#f4f9ff" stroke="#1868b2" stroke-width="6" stroke-dasharray="26 18"/>
-              <circle cx="-10" cy="-6" r="4" fill="#1d2433"/>
-              <circle cx="10" cy="-6" r="4" fill="#1d2433"/>
-              <path d="M-10 7 Q0 16 10 7" fill="none" stroke="#1d2433" stroke-width="3.8" stroke-linecap="round"/>
+              <circle cx="0" cy="0" r="28" fill="#f4f9ff" stroke="#1868b2" stroke-width="5.5" stroke-dasharray="26 18"/>
+              <circle cx="-10" cy="-5" r="3.8" fill="#1d2433"/>
+              <circle cx="10" cy="-5" r="3.8" fill="#1d2433"/>
+              <path d="M-10 7 Q0 15 10 7" fill="none" stroke="#1d2433" stroke-width="3.6" stroke-linecap="round"/>
             </g>
             <g id="giro-face-stop">
-              <circle cx="0" cy="0" r="28" fill="#eef4fb" stroke="#475569" stroke-width="6" stroke-dasharray="26 18"/>
-              <circle cx="-10" cy="-5" r="4" fill="#1d2433"/>
-              <circle cx="10" cy="-5" r="4" fill="#1d2433"/>
-              <path d="M-10 10 Q0 6 10 10" fill="none" stroke="#1d2433" stroke-width="3.8" stroke-linecap="round"/>
+              <circle cx="0" cy="0" r="28" fill="#f4f9ff" stroke="#475569" stroke-width="5.5" stroke-dasharray="26 18"/>
+              <circle cx="-10" cy="-5" r="3.8" fill="#1d2433"/>
+              <circle cx="10" cy="-5" r="3.8" fill="#1d2433"/>
+              <path d="M-10 11 Q0 6 10 11" fill="none" stroke="#1d2433" stroke-width="3.6" stroke-linecap="round"/>
             </g>
           </defs>
 
           <!-- SHOT 1 (0 - 4.5s): DE PULS — "Eén vat. Eén zon." -->
           <g class="shot-g" id="shot-1">
-            <rect width="340" height="540" fill="url(#sky-dusk)"/>
-            <path d="M0 375 V240 L74 212 L148 240 V375 M196 375 V225 L270 202 L340 230 V375" fill="#e5d8be"/>
-            <rect x="0" y="375" width="340" height="165" fill="#dfd3bc"/>
-            <rect x="0" y="375" width="340" height="12" fill="url(#pat-city)" opacity=".75"/>
-            <g transform="translate(268,94)">
-              <g id="shot1-sun-g">
-                <circle r="56" fill="#ffe999" opacity=".55"/>
-                <circle r="38" fill="#f0b429"/>
-              </g>
-            </g>
-            <!-- Horizontal blue drum with dual alternating impact ripples -->
-            <g transform="translate(154,300)">
-              <ellipse cx="82" cy="94" rx="82" ry="12" fill="#bfb195"/>
-              <rect x="8" y="14" width="144" height="78" rx="18" fill="#1e6ab8" stroke="#13457a" stroke-width="3.5"/>
-              <rect x="44" y="12" width="12" height="82" rx="4" fill="#13457a"/>
-              <rect x="104" y="12" width="12" height="82" rx="4" fill="#13457a"/>
-              <ellipse cx="148" cy="53" rx="11" ry="36" fill="#3a8ee6" stroke="#13457a" stroke-width="3"/>
-              <g transform="translate(30,14)"><ellipse class="anim-ripple-l" cx="0" cy="0" rx="22" ry="6" fill="none" stroke="#ffd84d" stroke-width="4" opacity="0"/></g>
-              <g transform="translate(64,14)"><ellipse class="anim-ripple-r" cx="0" cy="0" rx="22" ry="6" fill="none" stroke="#ffd84d" stroke-width="4" opacity="0"/></g>
-            </g>
-            <!-- Drumming man at exact match-cut anchor (26,204); natural elbows/hands & confident challenging grin -->
-            <g transform="translate(26,204)">
-              <g class="anim-enter-l">
-                <ellipse cx="64" cy="196" rx="40" ry="8" fill="#bfb195"/>
-                <!-- Back arm: natural downward-bent elbow and relaxed flat drumming hand -->
-                <g transform="translate(112,84)">
-                  <g class="anim-hr">
-                    <path d="M0 0 L18 18 L54 24" fill="none" stroke="#4a2c1c" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M50 21 C57 19 66 20 69 24 C70 27 64 29 57 29 C51 29 48 25 50 21 Z" fill="#4a2c1c"/>
-                  </g>
-                </g>
-                <path d="M44 138 L38 190 M74 138 L80 190" stroke="#1e3a5f" stroke-width="14" stroke-linecap="round"/>
-                <path d="M36 142 C32 98 54 64 90 60 C114 58 128 72 134 90 L108 116 C92 106 80 114 78 142 Z" fill="#0f7a8a" stroke="#084c57" stroke-width="3"/>
-                <circle cx="128" cy="54" r="22" fill="#5c3824"/>
-                <!-- Clean high hairline so brow never looks angry -->
-                <path d="M108 42 C113 26 143 26 147 41 C138 34 118 34 108 42 Z" fill="#1d2433"/>
-                <!-- Playful, confident ("uitdagend") expression: relaxed raised brow, bright eye, inviting grin -->
-                <path d="M131 46 Q137 42.5 143 46" fill="none" stroke="#1d2433" stroke-width="2.2" stroke-linecap="round"/>
-                <circle cx="136" cy="52" r="3" fill="#fff"/>
-                <circle cx="137" cy="52" r="1.4" fill="#1d2433"/>
-                <path d="M130 61.5 Q138 67.5 145 59.5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
-                <!-- Front arm: natural downward-bent elbow and relaxed flat drumming hand -->
-                <g transform="translate(98,88)">
-                  <g class="anim-hl">
-                    <path d="M0 0 L15 20 L43 22" fill="none" stroke="#5c3824" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M39 19 C46 17 56 18 59 22 C60 25 54 27 46 27 C40 27 37 23 39 19 Z" fill="#5c3824"/>
-                  </g>
-                </g>
-              </g>
-            </g>
-          </g>
-
-          <!-- SHOT 2 (4.5 - 8.5s): HET CONTRAST — Exact match-cut (26,204) + washerwoman pauses & looks up toward Giro (standard face on drum) -->
-          <g class="shot-g" id="shot-2">
-            <rect width="340" height="540" fill="url(#sky-warm)"/>
-            <path d="M0 375 V240 L74 212 L148 240 V375 M196 375 V225 L270 202 L340 230 V375" fill="#ede4d2"/>
-            <rect x="0" y="375" width="340" height="165" fill="#e6dcc6"/>
-            <rect x="0" y="375" width="340" height="12" fill="url(#pat-city)" opacity=".75"/>
-            <g transform="translate(268,94)">
-              <g class="anim-sun">
-                <circle r="54" fill="#ffe999" opacity=".55"/>
-                <circle r="36" fill="#f0b429"/>
-              </g>
-            </g>
-            <!-- Giro glides in from right in warm golden aura with standard circular face on the plastic drum -->
-            <g transform="translate(176,158)">
-              <g class="anim-glimpse" opacity="0">
-                <circle cx="82" cy="156" r="84" fill="#fde047" opacity=".28"/>
-                <use href="#giro-frame" opacity=".92"/>
-                <use href="#giro-drum-shell" opacity=".95"/>
-                <g transform="translate(82,161)">
-                  <g class="anim-spin-face"><use href="#giro-face-happy"/></g>
-                </g>
-              </g>
-            </g>
-            <!-- Wash tub -->
-            <g transform="translate(124,330)">
-              <ellipse cx="60" cy="62" rx="60" ry="10" fill="#cfc3a8"/>
-              <path d="M0 12 L15 62 H105 L120 12 Z" fill="#5b6e8a" stroke="#2d3548" stroke-width="3.5"/>
-              <ellipse cx="60" cy="12" rx="60" ry="13" fill="#9bc7f0" stroke="#2d3548" stroke-width="3.5"/>
-            </g>
-            <!-- Pixel-exact match-cut with Shot 1 at (26,204); pauses scrubbing & looks up at Giro -->
-            <g transform="translate(26,204)">
-              <ellipse cx="64" cy="196" rx="40" ry="8" fill="#cfc3a8"/>
-              <path d="M44 138 L38 190 M74 138 L80 190" stroke="#5c3824" stroke-width="11" stroke-linecap="round"/>
-              <path d="M36 142 C32 98 54 64 90 60 C114 58 128 72 134 90 L108 116 C92 106 80 114 78 142 Z" fill="url(#pat-blocks)" stroke="#8c270c" stroke-width="3.5" stroke-linejoin="round"/>
-              <!-- Head nested so transform + animation never collide; tilts up toward Giro -->
-              <g transform="translate(128,54)">
-                <g class="anim-woman-look">
-                  <circle cx="0" cy="0" r="22" fill="#5c3824"/>
-                  <path d="M-21 -9 C-17 -28 17 -28 21 -9 C11 -17 -11 -17 -21 -9 Z" fill="#d94e28" stroke="#8c270c" stroke-width="2.5"/>
-                  <circle cx="-7" cy="-2" r="2.6" fill="#fff"/><circle cx="7" cy="-2" r="2.6" fill="#fff"/>
-                  <path d="M-6 9 Q0 6 6 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
-                  <path d="M14 -8 C14 -8 10 -2 10 0 A4 4 0 0 0 18 0 C18 -2 14 -8 14 -8 Z" fill="#93c5fd"/>
-                </g>
-              </g>
-              <g transform="translate(114,82)">
-                <g class="anim-scrub">
-                  <path d="M0 0 L42 52" stroke="#5c3824" stroke-width="11" stroke-linecap="round"/>
-                  <circle cx="46" cy="56" r="10" fill="#ffffff" opacity=".92"/>
-                  <circle cx="34" cy="50" r="6" fill="#ffffff" opacity=".82"/>
-                </g>
-              </g>
-            </g>
-          </g>
-
-          <!-- SHOT 3 (8.5 - 13.0s): DE SPANNING — Giro spins happy while sun shines -> cloud covers sun + 1.0s silence + caption + Giro stops sad -> lightning & rain UNDER the cloud -->
-          <g class="shot-g" id="shot-3">
-            <g class="anim-storm">
-              <rect width="340" height="540" fill="url(#sky-rain)"/>
-              <rect class="anim-darken" width="340" height="540" fill="#0f172a" opacity="0"/>
-              <path d="M0 365 V255 L62 232 L124 255 V365 M128 365 V272 L195 248 L262 272 V365 M266 365 V246 L340 264 V365" fill="#94a3b8"/>
-              <rect x="0" y="365" width="340" height="175" fill="#cbd5e1"/>
+            <g class="anim-cam-1">
+              <rect width="340" height="540" fill="url(#sky-dusk)"/>
+              <path d="M0 375 V240 L74 212 L148 240 V375 M196 375 V225 L270 202 L340 230 V375" fill="#e5d8be"/>
+              <rect x="0" y="375" width="340" height="165" fill="#dfd3bc"/>
+              <rect x="0" y="375" width="340" height="12" fill="url(#pat-city)" opacity=".75"/>
               <g transform="translate(268,94)">
-                <circle r="44" fill="#ffe999" opacity=".85"/>
-                <circle r="29" fill="#f0b429"/>
-              </g>
-              <g transform="translate(148,58)">
-                <g class="anim-cloud-slow">
-                  <path d="M26 76 H178 C198 76 208 54 190 42 C188 16 156 2 134 18 C118 -4 76 0 66 28 C38 26 14 52 26 76 Z" fill="#334155" stroke="#1e293b" stroke-width="3.5"/>
+                <g id="shot1-sun-g">
+                  <circle r="56" fill="#ffe999" opacity=".55"/>
+                  <circle r="38" fill="#f0b429"/>
                 </g>
               </g>
-              <!-- Lightning strikes directly out of the cloud on the right -->
-              <g class="anim-bolt" opacity="0">
-                <rect width="340" height="365" fill="#fef08a" opacity=".32"/>
-                <polygon points="234,126 212,182 232,182 208,242 254,172 232,172 252,126" fill="#fde047" stroke="#f59e0b" stroke-width="2"/>
+              <!-- Horizontal blue drum with dual alternating impact ripples -->
+              <g transform="translate(154,300)">
+                <ellipse cx="82" cy="94" rx="82" ry="12" fill="#bfb195"/>
+                <rect x="8" y="14" width="144" height="78" rx="18" fill="#1e6ab8" stroke="#13457a" stroke-width="3.5"/>
+                <rect x="44" y="12" width="12" height="82" rx="4" fill="#13457a"/>
+                <rect x="104" y="12" width="12" height="82" rx="4" fill="#13457a"/>
+                <ellipse cx="148" cy="53" rx="11" ry="36" fill="#3a8ee6" stroke="#13457a" stroke-width="3"/>
+                <g transform="translate(30,14)"><ellipse class="anim-ripple-l" cx="0" cy="0" rx="22" ry="6" fill="none" stroke="#ffd84d" stroke-width="4" opacity="0"/></g>
+                <g transform="translate(64,14)"><ellipse class="anim-ripple-r" cx="0" cy="0" rx="22" ry="6" fill="none" stroke="#ffd84d" stroke-width="4" opacity="0"/></g>
               </g>
-              <!-- Rain falls directly underneath the cloud (x = 178..330) -->
-              <g stroke="#1d4ed8" stroke-width="3.2" stroke-linecap="round">
-                <g class="anim-rain1" opacity="0">
-                  <line x1="184" y1="138" x2="168" y2="176"/><line x1="224" y1="134" x2="208" y2="172"/><line x1="268" y1="140" x2="252" y2="178"/><line x1="312" y1="136" x2="296" y2="174"/>
-                </g>
-                <g class="anim-rain2" opacity="0">
-                  <line x1="202" y1="158" x2="186" y2="196"/><line x1="248" y1="154" x2="232" y2="192"/><line x1="292" y1="160" x2="276" y2="198"/><line x1="328" y1="156" x2="312" y2="194"/>
-                </g>
-                <g class="anim-rain3" opacity="0">
-                  <line x1="176" y1="182" x2="160" y2="220"/><line x1="220" y1="186" x2="204" y2="224"/><line x1="266" y1="182" x2="250" y2="220"/><line x1="310" y1="186" x2="294" y2="224"/>
+              <!-- Drumming man at exact match-cut anchor (26,204); natural elbows/hands & confident challenging grin -->
+              <g transform="translate(26,204)">
+                <g class="anim-enter-l">
+                  <ellipse cx="64" cy="196" rx="40" ry="8" fill="#bfb195"/>
+                  <g transform="translate(112,84)">
+                    <g class="anim-hr">
+                      <path d="M0 0 L18 18 L54 24" fill="none" stroke="#4a2c1c" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M50 21 C57 19 66 20 69 24 C70 27 64 29 57 29 C51 29 48 25 50 21 Z" fill="#4a2c1c"/>
+                    </g>
+                  </g>
+                  <path d="M44 138 L38 190 M74 138 L80 190" stroke="#1e3a5f" stroke-width="14" stroke-linecap="round"/>
+                  <path d="M36 142 C32 98 54 64 90 60 C114 58 128 72 134 90 L108 116 C92 106 80 114 78 142 Z" fill="#0f7a8a" stroke="#084c57" stroke-width="3"/>
+                  <circle cx="128" cy="54" r="22" fill="#5c3824"/>
+                  <path d="M108 42 C113 26 143 26 147 41 C138 34 118 34 108 42 Z" fill="#1d2433"/>
+                  <path d="M131 46 Q137 42.5 143 46" fill="none" stroke="#1d2433" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="136" cy="52" r="3" fill="#fff"/>
+                  <circle cx="137" cy="52" r="1.4" fill="#1d2433"/>
+                  <path d="M130 61.5 Q138 67.5 145 59.5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+                  <g transform="translate(98,88)">
+                    <g class="anim-hl">
+                      <path d="M0 0 L15 20 L43 22" fill="none" stroke="#5c3824" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M39 19 C46 17 56 18 59 22 C60 25 54 27 46 27 C40 27 37 23 39 19 Z" fill="#5c3824"/>
+                    </g>
+                  </g>
                 </g>
               </g>
-              <!-- Giro: spins happy while sun shines (0-1.35s), then stops & looks sad when cloud covers sun (1.35s+) -->
-              <g transform="translate(152,165)">
-                <use href="#giro-frame" opacity=".9"/>
-                <use href="#giro-drum-shell" opacity=".92"/>
-                <g transform="translate(82,161)">
-                  <g class="anim-s3-happy">
+            </g>
+          </g>
+
+          <!-- SHOT 2 (4.5 - 8.5s): HET CONTRAST — Exact match-cut (26,204) + washerwoman pauses & looks up toward Giro (NO panel on Giro, simple consistent face) -->
+          <g class="shot-g" id="shot-2">
+            <g class="anim-cam-2">
+              <rect width="340" height="540" fill="url(#sky-warm)"/>
+              <path d="M0 375 V240 L74 212 L148 240 V375 M196 375 V225 L270 202 L340 230 V375" fill="#ede4d2"/>
+              <rect x="0" y="375" width="340" height="165" fill="#e6dcc6"/>
+              <rect x="0" y="375" width="340" height="12" fill="url(#pat-city)" opacity=".75"/>
+              <g transform="translate(268,94)">
+                <g class="anim-sun">
+                  <circle r="54" fill="#ffe999" opacity=".55"/>
+                  <circle r="36" fill="#f0b429"/>
+                </g>
+              </g>
+              <!-- Giro glides in from right (clean stand without solar panel on top, simple spinning face) -->
+              <g transform="translate(176,158)">
+                <g class="anim-glimpse" opacity="0">
+                  <circle cx="82" cy="160" r="82" fill="#fde047" opacity=".26"/>
+                  <use href="#giro-frame" opacity=".95"/>
+                  <use href="#giro-drum-shell" opacity=".96"/>
+                  <g transform="translate(82,161)">
                     <g class="anim-spin-face"><use href="#giro-face-happy"/></g>
                   </g>
-                  <g class="anim-s3-sad" opacity="0">
-                    <use href="#giro-face-stop"/>
+                </g>
+              </g>
+              <!-- Wash tub -->
+              <g transform="translate(124,330)">
+                <ellipse cx="60" cy="62" rx="60" ry="10" fill="#cfc3a8"/>
+                <path d="M0 12 L15 62 H105 L120 12 Z" fill="#5b6e8a" stroke="#2d3548" stroke-width="3.5"/>
+                <ellipse cx="60" cy="12" rx="60" ry="13" fill="#9bc7f0" stroke="#2d3548" stroke-width="3.5"/>
+              </g>
+              <!-- Pixel-exact match-cut with Shot 1 at (26,204); pauses scrubbing & looks up at Giro -->
+              <g transform="translate(26,204)">
+                <ellipse cx="64" cy="196" rx="40" ry="8" fill="#cfc3a8"/>
+                <path d="M44 138 L38 190 M74 138 L80 190" stroke="#5c3824" stroke-width="11" stroke-linecap="round"/>
+                <path d="M36 142 C32 98 54 64 90 60 C114 58 128 72 134 90 L108 116 C92 106 80 114 78 142 Z" fill="url(#pat-blocks)" stroke="#8c270c" stroke-width="3.5" stroke-linejoin="round"/>
+                <g transform="translate(128,54)">
+                  <g class="anim-woman-look">
+                    <circle cx="0" cy="0" r="22" fill="#5c3824"/>
+                    <path d="M-21 -9 C-17 -28 17 -28 21 -9 C11 -17 -11 -17 -21 -9 Z" fill="#d94e28" stroke="#8c270c" stroke-width="2.5"/>
+                    <circle cx="-7" cy="-2" r="2.6" fill="#fff"/><circle cx="7" cy="-2" r="2.6" fill="#fff"/>
+                    <path d="M-6 9 Q0 6 6 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M14 -8 C14 -8 10 -2 10 0 A4 4 0 0 0 18 0 C18 -2 14 -8 14 -8 Z" fill="#93c5fd"/>
+                  </g>
+                </g>
+                <g transform="translate(114,82)">
+                  <g class="anim-scrub">
+                    <path d="M0 0 L42 52" stroke="#5c3824" stroke-width="11" stroke-linecap="round"/>
+                    <circle cx="46" cy="56" r="10" fill="#ffffff" opacity=".92"/>
+                    <circle cx="34" cy="50" r="6" fill="#ffffff" opacity=".82"/>
                   </g>
                 </g>
               </g>
             </g>
           </g>
 
-          <!-- SHOT 4 (13.0 - 18.0s): TRUE DILEMMA CLIFFHANGER — Slider down: left worried / right calm / yard dims; Slider up: left happy / right WORRIED (trade-off!); ends on tension -->
-          <g class="shot-g" id="shot-4">
-            <rect width="340" height="540" fill="url(#sky-tension)"/>
-            <!-- Subtle lingering rain mist in background (keeps Shot 3 tension alive) -->
-            <g stroke="#94a3b8" stroke-width="2" stroke-linecap="round">
-              <g class="anim-mist" opacity="0">
-                <line x1="48" y1="30" x2="34" y2="62"/><line x1="142" y1="18" x2="128" y2="50"/><line x1="268" y1="26" x2="254" y2="58"/><line x1="306" y1="90" x2="292" y2="122"/>
-              </g>
-            </g>
-            <!-- Dim storm-cloud edge at top -->
-            <path d="M-20 48 H210 C228 48 236 28 218 16 C204 -4 162 -6 142 10 C122 -10 74 -8 62 18 C34 14 0 28 -20 48 Z" fill="#1e293b" opacity=".82"/>
-            <!-- Soft amber tension glow behind console -->
-            <circle cx="170" cy="316" r="132" fill="#f0b429" opacity=".11"/>
+          <!-- SHOT 3 (8.5 - 13.5s): DE SPANNING — Cloud slides in front of sun first (0-1.7s) -> 1s silence + Giro stops sad (1.7-2.7s) -> lightning (2.7s) -> rain falls on solar panel held ABOVE head by laughing man LEFT of Giro (3.0s+) -->
+          <g class="shot-g" id="shot-3">
+            <g class="anim-cam-3">
+              <g class="anim-storm">
+                <rect width="340" height="540" fill="url(#sky-rain)"/>
+                <rect class="anim-darken" width="340" height="540" fill="#0f172a" opacity="0"/>
+                <path d="M0 365 V255 L62 232 L124 255 V365 M128 365 V272 L195 248 L262 272 V365 M266 365 V246 L340 264 V365" fill="#94a3b8"/>
+                <rect x="0" y="365" width="340" height="175" fill="#cbd5e1"/>
+                <!-- Sun top-right (visible first until cloud covers it!) -->
+                <g transform="translate(268,94)">
+                  <circle r="44" fill="#ffe999" opacity=".85"/>
+                  <circle r="29" fill="#f0b429"/>
+                </g>
+                <!-- Storm cloud glides smoothly from left to cover sun BEFORE lightning & rain -->
+                <g transform="translate(132,56)">
+                  <g class="anim-cloud-slow">
+                    <path d="M26 76 H188 C208 76 218 54 200 42 C198 16 166 2 144 18 C128 -4 86 0 76 28 C48 26 14 52 26 76 Z" fill="#334155" stroke="#1e293b" stroke-width="3.5"/>
+                  </g>
+                </g>
+                <!-- Lightning bolt flashes AFTER cloud covers sun (2.7s) -->
+                <g class="anim-bolt" opacity="0">
+                  <rect width="340" height="365" fill="#fef08a" opacity=".32"/>
+                  <polygon points="224,126 202,182 222,182 198,242 244,172 222,172 242,126" fill="#fde047" stroke="#f59e0b" stroke-width="2"/>
+                </g>
 
-            <!-- Left medallion: Washerwoman (worried when slider dips, relieved/happy when slider rises) -->
-            <g transform="translate(60,152)">
-              <g class="anim-left-worry" opacity="0"><circle r="39" fill="none" stroke="#f59e0b" stroke-width="2.8"/></g>
-              <g class="anim-left-happy"><circle r="38" fill="none" stroke="#34d399" stroke-width="2.4" opacity=".65"/></g>
-              <circle r="33" fill="#17203a" stroke="#475569" stroke-width="2.5"/>
-              <g class="anim-left-tilt">
-                <circle cx="0" cy="2" r="19" fill="#5c3824"/>
-                <path d="M-19 -4 C-15 -21 15 -21 19 -4 C9 -12 -9 -12 -19 -4 Z" fill="#d94e28"/>
-                <circle cx="-6.5" cy="1" r="2.4" fill="#fff"/><circle cx="6.5" cy="1" r="2.4" fill="#fff"/>
-                <path class="anim-left-happy" d="M-6.5 9.5 Q0 15.5 6.5 9.5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
-                <path class="anim-left-worry" d="M-6.5 13 Q0 7.5 6.5 13" fill="none" stroke="#fde047" stroke-width="2.5" stroke-linecap="round" opacity="0"/>
-              </g>
-            </g>
+                <!-- Power cable from man's solar panel to washing machine -->
+                <path d="M132 230 Q158 310 198 322" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="6 3" opacity=".75"/>
 
-            <!-- Center medallion (focal): Compound Yard & Golden Pot — visibly dims/brightens in sync with the slider -->
-            <g transform="translate(170,130)">
-              <g class="anim-yard-glow" opacity=".45">
-                <circle r="50" fill="#f0b429" opacity=".2"/>
-                <circle r="48" fill="none" stroke="#f0b429" stroke-width="3"/>
-              </g>
-              <circle r="41" fill="#17203a" stroke="#f0b429" stroke-width="2.8"/>
-              <!-- Compound roof + glowing yard pot -->
-              <path d="M-23 2 L0 -18 L23 2" fill="none" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M-18 2 V22 H18 V2" fill="#1e293b" stroke="#94a3b8" stroke-width="2.2" stroke-linejoin="round"/>
-              <g class="anim-yard-pot" opacity=".55">
-                <!-- Golden yard pot / coin jar glowing inside compound -->
-                <ellipse cx="0" cy="14" rx="10" ry="7.5" fill="#f0b429" stroke="#fef08a" stroke-width="1.8"/>
-                <rect x="-5.5" y="4.5" width="11" height="4" rx="2" fill="#fde047"/>
-                <circle cx="0" cy="-2" r="4.2" fill="#fde047"/>
-              </g>
-            </g>
+                <!-- MAN STANDING LEFT OF WASHING MACHINE HOLDING SOLAR PANEL ABOVE HIS HEAD (laughs dry underneath when rain hits panel!) -->
+                <g transform="translate(14,174)">
+                  <ellipse cx="66" cy="226" rx="34" ry="7" fill="#94a3b8" opacity=".8"/>
+                  <g class="anim-man-chuckle">
+                    <!-- Legs -->
+                    <path d="M52 164 L48 220 M80 164 L84 220" stroke="#1e3a5f" stroke-width="13" stroke-linecap="round"/>
+                    <!-- Torso (teal shirt) -->
+                    <rect x="44" y="102" width="44" height="68" rx="16" fill="#0f7a8a" stroke="#084c57" stroke-width="3"/>
+                    <!-- Both arms raised holding the yellow solar panel above his head -->
+                    <path d="M46 112 L28 78 L34 44" fill="none" stroke="#5c3824" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M86 112 L106 80 L102 48" fill="none" stroke="#5c3824" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Head dry under the solar panel -->
+                    <circle cx="66" cy="80" r="20" fill="#5c3824"/>
+                    <path d="M48 70 C53 56 79 56 84 70 C74 63 58 63 48 70 Z" fill="#1d2433"/>
+                    <!-- Calm smile before rain -->
+                    <g class="anim-man-calm">
+                      <circle cx="59" cy="78" r="2.4" fill="#fff"/>
+                      <circle cx="73" cy="78" r="2.4" fill="#fff"/>
+                      <path d="M59 87 Q66 92 73 87" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+                    </g>
+                    <!-- Big cheerful LAUGHING face when rain hits the panel above him! -->
+                    <g class="anim-man-laugh" opacity="0">
+                      <path d="M55 78 Q59 73 63 78" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+                      <path d="M69 78 Q73 73 77 78" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+                      <path d="M56 85 Q66 98 76 85 Z" fill="#fff"/>
+                    </g>
+                    <!-- Yellow solar panel held overhead like an umbrella -->
+                    <g transform="translate(0,4) scale(0.84)">
+                      <polygon points="-2,34 162,48 154,74 -10,60" fill="#ffd54f" stroke="#2a3a8f" stroke-width="5.5" stroke-linejoin="round"/>
+                      <g stroke="#2a3a8f" stroke-width="1.6" opacity=".6">
+                        <line x1="-6" y1="47" x2="158" y2="61"/>
+                        <line x1="39" y1="38" x2="31" y2="64"/>
+                        <line x1="81" y1="41.5" x2="73" y2="67.5"/>
+                        <line x1="123" y1="45" x2="115" y2="71"/>
+                      </g>
+                    </g>
+                    <!-- Rain splashes bouncing right off top of the yellow solar panel! -->
+                    <g stroke="#60a5fa" stroke-width="2.6" stroke-linecap="round" fill="none">
+                      <g transform="translate(36,34)"><path class="anim-splash1" d="M-7 0 L-3 -7 M0 0 L0 -9 M7 0 L3 -7" opacity="0"/></g>
+                      <g transform="translate(82,38)"><path class="anim-splash2" d="M-7 0 L-3 -7 M0 0 L0 -9 M7 0 L3 -7" opacity="0"/></g>
+                      <g transform="translate(114,42)"><path class="anim-splash1" d="M-6 0 L-2 -6 M0 0 L0 -8 M6 0 L2 -6" opacity="0"/></g>
+                    </g>
+                  </g>
+                </g>
 
-            <!-- Right medallion: Standard Giro face on plastic drum (calm when slider dips, WORRIED when slider rises -> real trade-off!) -->
-            <g transform="translate(280,152)">
-              <g class="anim-right-worry" opacity="0"><circle r="39" fill="none" stroke="#f59e0b" stroke-width="2.8"/></g>
-              <g class="anim-right-happy"><circle r="38" fill="none" stroke="#38bdf8" stroke-width="2.4" opacity=".65"/></g>
-              <circle r="33" fill="#17203a" stroke="#38bdf8" stroke-width="2.2"/>
-              <g class="anim-right-tilt">
-                <g transform="scale(.86)">
-                  <g class="anim-right-happy"><use href="#giro-face-happy"/></g>
-                  <g class="anim-right-worry" opacity="0"><use href="#giro-face-stop"/></g>
+                <!-- WASHING MACHINE (GIRO) ON THE RIGHT — NO solar panel on top; spins happy -> stops sad when cloud covers sun -->
+                <g transform="translate(174,174) scale(0.92)">
+                  <use href="#giro-frame" opacity=".95"/>
+                  <use href="#giro-drum-shell" opacity=".96"/>
+                  <g transform="translate(82,161)">
+                    <g class="anim-s3-happy">
+                      <g class="anim-spin-face"><use href="#giro-face-happy"/></g>
+                    </g>
+                    <g class="anim-s3-sad" opacity="0">
+                      <use href="#giro-face-stop"/>
+                    </g>
+                  </g>
+                </g>
+
+                <!-- Rain streaks falling AFTER cloud & lightning (3.0s+): hitting the solar panel on the left AND falling over sad Giro on the right -->
+                <g stroke="#2563eb" stroke-width="3.2" stroke-linecap="round">
+                  <!-- Rain hitting the solar panel (stops at panel height so man underneath stays visibly dry!) -->
+                  <g class="anim-prain1" opacity="0">
+                    <line x1="48" y1="158" x2="40" y2="196"/>
+                    <line x1="94" y1="162" x2="86" y2="200"/>
+                    <line x1="132" y1="166" x2="124" y2="204"/>
+                  </g>
+                  <g class="anim-prain2" opacity="0">
+                    <line x1="70" y1="160" x2="62" y2="198"/>
+                    <line x1="114" y1="164" x2="106" y2="202"/>
+                  </g>
+                  <!-- Rain falling from cloud on the right over Giro -->
+                  <g class="anim-rain1" opacity="0">
+                    <line x1="186" y1="138" x2="170" y2="176"/><line x1="226" y1="134" x2="210" y2="172"/><line x1="270" y1="140" x2="254" y2="178"/><line x1="312" y1="136" x2="296" y2="174"/>
+                  </g>
+                  <g class="anim-rain2" opacity="0">
+                    <line x1="204" y1="158" x2="188" y2="196"/><line x1="250" y1="154" x2="234" y2="192"/><line x1="294" y1="160" x2="278" y2="198"/><line x1="328" y1="156" x2="312" y2="194"/>
+                  </g>
+                  <g class="anim-rain3" opacity="0">
+                    <line x1="178" y1="182" x2="162" y2="220"/><line x1="222" y1="186" x2="206" y2="224"/><line x1="268" y1="182" x2="252" y2="220"/><line x1="310" y1="186" x2="294" y2="224"/>
+                  </g>
                 </g>
               </g>
             </g>
+          </g>
 
-            <!-- Subtle connecting tension lines from console up to the 3 medallions -->
-            <g stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="4 6" opacity=".35">
-              <line x1="88" y1="274" x2="60" y2="192"/>
-              <line x1="170" y1="274" x2="170" y2="180"/>
-              <line x1="252" y1="274" x2="280" y2="192"/>
-            </g>
+          <!-- SHOT 4 (13.5 - 18.5s): TRUE DILEMMA CLIFFHANGER — Consistent simple Giro face + brighter tones synced to slider -->
+          <g class="shot-g" id="shot-4">
+            <g class="anim-cam-4">
+              <rect width="340" height="540" fill="url(#sky-tension)"/>
+              <g stroke="#94a3b8" stroke-width="2" stroke-linecap="round">
+                <g class="anim-mist" opacity="0">
+                  <line x1="48" y1="30" x2="34" y2="62"/><line x1="142" y1="18" x2="128" y2="50"/><line x1="268" y1="26" x2="254" y2="58"/><line x1="306" y1="90" x2="292" y2="122"/>
+                </g>
+              </g>
+              <path d="M-20 48 H210 C228 48 236 28 218 16 C204 -4 162 -6 142 10 C122 -10 74 -8 62 18 C34 14 0 28 -20 48 Z" fill="#1e293b" opacity=".82"/>
+              <circle cx="170" cy="316" r="132" fill="#f0b429" opacity=".11"/>
 
-            <!-- Sleek glowing choice console in lower-mid foreground (3 tactile sliders, ZERO text/numbers) -->
-            <g transform="translate(24,274)">
-              <polygon points="14,0 278,0 292,150 0,150" fill="#0b1222" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round"/>
-              <line x1="22" y1="14" x2="270" y2="14" stroke="#1e293b" stroke-width="2"/>
-              <!-- Left slider (teal) -->
-              <rect x="59" y="28" width="14" height="96" rx="7" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
-              <g class="anim-slider-counter">
-                <rect x="46" y="64" width="40" height="22" rx="7" fill="#0f7a8a" stroke="#5eead4" stroke-width="2"/>
-                <line x1="56" y1="75" x2="76" y2="75" stroke="#e0f2fe" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- Left medallion: Washerwoman -->
+              <g transform="translate(60,152)">
+                <g class="anim-left-worry" opacity="0"><circle r="39" fill="none" stroke="#f59e0b" stroke-width="2.8"/></g>
+                <g class="anim-left-happy"><circle r="38" fill="none" stroke="#34d399" stroke-width="2.4" opacity=".65"/></g>
+                <circle r="33" fill="#17203a" stroke="#475569" stroke-width="2.5"/>
+                <g class="anim-left-tilt">
+                  <circle cx="0" cy="2" r="19" fill="#5c3824"/>
+                  <path d="M-19 -4 C-15 -21 15 -21 19 -4 C9 -12 -9 -12 -19 -4 Z" fill="#d94e28"/>
+                  <circle cx="-6.5" cy="1" r="2.4" fill="#fff"/><circle cx="6.5" cy="1" r="2.4" fill="#fff"/>
+                  <path class="anim-left-happy" d="M-6.5 9.5 Q0 15.5 6.5 9.5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+                  <path class="anim-left-worry" d="M-6.5 13 Q0 7.5 6.5 13" fill="none" stroke="#fde047" stroke-width="2.5" stroke-linecap="round" opacity="0"/>
+                </g>
               </g>
-              <!-- Center active choice slider (glowing amber/gold + pulsing focus ring) -->
-              <rect x="139" y="28" width="14" height="96" rx="7" fill="#1e293b" stroke="#f0b429" stroke-width="2"/>
-              <g class="anim-slider-choice">
-                <g transform="translate(146,72)"><circle class="anim-pulse" r="28" fill="none" stroke="#f0b429" stroke-width="2.5"/></g>
-                <rect x="124" y="60" width="44" height="24" rx="8" fill="#f0b429" stroke="#fef08a" stroke-width="2.4"/>
-                <line x1="135" y1="72" x2="157" y2="72" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>
+
+              <!-- Center medallion (focal): Compound Yard & Golden Pot -->
+              <g transform="translate(170,130)">
+                <g class="anim-yard-glow" opacity=".45">
+                  <circle r="50" fill="#f0b429" opacity=".2"/>
+                  <circle r="48" fill="none" stroke="#f0b429" stroke-width="3"/>
+                </g>
+                <circle r="41" fill="#17203a" stroke="#f0b429" stroke-width="2.8"/>
+                <path d="M-23 2 L0 -18 L23 2" fill="none" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M-18 2 V22 H18 V2" fill="#1e293b" stroke="#94a3b8" stroke-width="2.2" stroke-linejoin="round"/>
+                <g class="anim-yard-pot" opacity=".55">
+                  <ellipse cx="0" cy="14" rx="10" ry="7.5" fill="#f0b429" stroke="#fef08a" stroke-width="1.8"/>
+                  <rect x="-5.5" y="4.5" width="11" height="4" rx="2" fill="#fde047"/>
+                  <circle cx="0" cy="-2" r="4.2" fill="#fde047"/>
+                </g>
               </g>
-              <!-- Right slider (indigo-blue) -->
-              <rect x="219" y="28" width="14" height="96" rx="7" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
-              <g class="anim-slider-counter">
-                <rect x="206" y="72" width="40" height="22" rx="7" fill="#2a3a8f" stroke="#93c5fd" stroke-width="2"/>
-                <line x1="216" y1="83" x2="236" y2="83" stroke="#e0f2fe" stroke-width="2.2" stroke-linecap="round"/>
+
+              <!-- Right medallion: Same consistent simple Giro washing machine face -->
+              <g transform="translate(280,152)">
+                <g class="anim-right-worry" opacity="0"><circle r="39" fill="none" stroke="#f59e0b" stroke-width="2.8"/></g>
+                <g class="anim-right-happy"><circle r="38" fill="none" stroke="#38bdf8" stroke-width="2.4" opacity=".65"/></g>
+                <circle r="33" fill="#17203a" stroke="#38bdf8" stroke-width="2.2"/>
+                <g class="anim-right-tilt">
+                  <g transform="scale(.92)">
+                    <g class="anim-right-happy"><use href="#giro-face-happy"/></g>
+                    <g class="anim-right-worry" opacity="0"><use href="#giro-face-stop"/></g>
+                  </g>
+                </g>
+              </g>
+
+              <g stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="4 6" opacity=".35">
+                <line x1="88" y1="274" x2="60" y2="192"/>
+                <line x1="170" y1="274" x2="170" y2="180"/>
+                <line x1="252" y1="274" x2="280" y2="192"/>
+              </g>
+
+              <!-- Sleek glowing choice console -->
+              <g transform="translate(24,274)">
+                <polygon points="14,0 278,0 292,150 0,150" fill="#0b1222" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round"/>
+                <line x1="22" y1="14" x2="270" y2="14" stroke="#1e293b" stroke-width="2"/>
+                <rect x="59" y="28" width="14" height="96" rx="7" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+                <g class="anim-slider-counter">
+                  <rect x="46" y="64" width="40" height="22" rx="7" fill="#0f7a8a" stroke="#5eead4" stroke-width="2"/>
+                  <line x1="56" y1="75" x2="76" y2="75" stroke="#e0f2fe" stroke-width="2.2" stroke-linecap="round"/>
+                </g>
+                <rect x="139" y="28" width="14" height="96" rx="7" fill="#1e293b" stroke="#f0b429" stroke-width="2"/>
+                <g class="anim-slider-choice">
+                  <g transform="translate(146,72)"><circle class="anim-pulse" r="28" fill="none" stroke="#f0b429" stroke-width="2.5"/></g>
+                  <rect x="124" y="60" width="44" height="24" rx="8" fill="#f0b429" stroke="#fef08a" stroke-width="2.4"/>
+                  <line x1="135" y1="72" x2="157" y2="72" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>
+                </g>
+                <rect x="219" y="28" width="14" height="96" rx="7" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+                <g class="anim-slider-counter">
+                  <rect x="206" y="72" width="40" height="22" rx="7" fill="#2a3a8f" stroke="#93c5fd" stroke-width="2"/>
+                  <line x1="216" y1="83" x2="236" y2="83" stroke="#e0f2fe" stroke-width="2.2" stroke-linecap="round"/>
+                </g>
               </g>
             </g>
           </g>
@@ -897,7 +975,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   </main>
 
   <footer class="foot">
-    <a href="https://happyelectra.africa/" target="_blank" rel="noopener">happyelectra.africa</a> · <span id="foot-ver">versie 0.249</span>
+    <a href="https://happyelectra.africa/" target="_blank" rel="noopener">happyelectra.africa</a> · <span id="foot-ver">versie 0.250</span>
   </footer>
 </div>
 
@@ -905,7 +983,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 (function(){
   "use strict";
 
-  var VNUM = "0.249";
+  var VNUM = "0.250";
 
   var TXT = {
     nl: {
@@ -930,8 +1008,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       ver: "versie",
       shots: [
         { cap: "Eén vat. Eén zon.", delayCapMs: 320 },
-        { cap: "Wat als het anders kan?", delayCapMs: 280 },
-        { cap: "Tot de zon wegvalt.", delayCapMs: 1350 },
+        { cap: "Wat als het anders kan?", delayCapMs: 360 },
+        { cap: "Tot de zon wegvalt.", delayCapMs: 1700 },
         { cap: "Red jij het erf?", delayCapMs: 550 }
       ],
       qStep: ["Vraag 1 van 2", "Vraag 2 van 2"],
@@ -986,8 +1064,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       ver: "version",
       shots: [
         { cap: "One drum. One sun.", delayCapMs: 320 },
-        { cap: "What if it could change?", delayCapMs: 280 },
-        { cap: "Until the sun disappears.", delayCapMs: 1350 },
+        { cap: "What if it could change?", delayCapMs: 360 },
+        { cap: "Until the sun disappears.", delayCapMs: 1700 },
         { cap: "Can you save the yard?", delayCapMs: 550 }
       ],
       qStep: ["Question 1 of 2", "Question 2 of 2"],
@@ -1022,9 +1100,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     }
   };
 
-  /* True 18.0-second cinema teaser: pulse (4.5s) -> contrast/reaction (4.0s) -> storm & 1s hard silence (4.5s) -> true dilemma cliffhanger (5.0s) = 18.0s */
-  var SHOT_MS = [4500, 4000, 4500, 5000];
-  var TOTAL_MS = 18000;
+  /* Smooth 18.5-second cinema teaser: pulse (4.5s) -> contrast/reaction (4.0s) -> cloud->silence->lightning->rain+panel (5.0s) -> true dilemma cliffhanger (5.0s) */
+  var SHOT_MS = [4500, 4000, 5000, 5000];
+  var TOTAL_MS = 18500;
 
   var $ = function(id){ return document.getElementById(id); };
   var qs = new URLSearchParams(location.search);
@@ -1283,10 +1361,18 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   function playThunder(){ playNoise(0.48, 150, 0.78, true); playTone(74, 0.62, "sawtooth", 0.17, 32, true); }
   function playHeartbeat(){ playTone(68, 0.16, "sine", 0.42, 42, true); schedAudio(function(){ playTone(60, 0.14, "sine", 0.28, 38, true); }, 170); }
 
+  function playBrightChime(freq, vol, dur){
+    playTone(freq, dur || 0.34, "triangle", vol || 0.44, null, true);
+    playTone(freq * 2, (dur || 0.34) * 0.65, "sine", (vol || 0.44) * 0.48, null, true);
+    playTone(freq * 3, (dur || 0.34) * 0.32, "sine", (vol || 0.44) * 0.22, null, true);
+  }
+
   function playFinalHit(){
-    playTone(165, 0.42, "triangle", 0.76, 38, true);
-    playTone(86, 0.52, "sine", 0.66, 32, true);
-    playNoise(0.30, 1900, 0.16, true);
+    playTone(175, 0.44, "triangle", 0.78, 40, true);
+    playTone(88, 0.54, "sine", 0.68, 34, true);
+    playBrightChime(880, 0.56, 0.68);
+    playBrightChime(587.33, 0.42, 0.62);
+    playNoise(0.32, 2200, 0.16, true);
   }
 
   function stopShotAudio(){
@@ -1320,7 +1406,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
         startSwingLoop(function(s){ var k = p1[s % 16]; if (k) playBarrel(k); }, true);
       }, 240);
     } else if (idx === 1) {
-      /* Shot 2: Contrast — shaker + bassline + mysterious marimba sparkle when Giro silhouette wakes */
+      /* Shot 2: Contrast — shaker + bassline + marimba sparkle when Giro glides in */
       var p2 = ["bass", "", "", "tone", "", "", "slap", "", "bass", "", "tone", "", "slap", "", "", "tone"];
       var b2 = [82, 0, 0, 82, 0, 0, 98, 0, 110, 0, 0, 98, 0, 82, 0, 0];
       var m2 = [0, 0, 0, 0, 392, 0, 440, 0, 523, 0, 440, 0, 392, 0, 0, 0];
@@ -1329,10 +1415,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
         if (p2[i]) playBarrel(p2[i]);
         playShaker(i % 4 === 2);
         if (s >= 6 && b2[i]) playBass(b2[i]);
-        if (s >= 8 && m2[i]) playMarimba(m2[i], 0.16, 0.18);
+        if (s >= 8 && m2[i]) playMarimba(m2[i], 0.18, 0.20);
       }, false);
     } else if (idx === 2) {
-      /* Shot 3: Groove continues 1.35s while cloud slides -> HARD CUT to 1.0 FULL SECOND DEAD SILENCE (1.35-2.35s) -> thunder + rain! */
+      /* Shot 3 (5.0s): Groove plays 1.7s while cloud slides -> HARD CUT to 1.0s DEAD SILENCE (1.7-2.7s) -> thunder (2.7s) -> rain on panel & yard (3.0s+) */
       var p3 = ["bass", "", "", "tone", "", "", "slap", "", "bass", "", "tone", "", "slap", "", "", "tone"];
       var b3 = [82, 0, 0, 82, 0, 0, 98, 0, 110, 0, 0, 98, 0, 82, 0, 0];
       startSwingLoop(function(s){
@@ -1341,28 +1427,29 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
         playShaker(i % 4 === 2);
         if (b3[i]) playBass(b3[i]);
       }, false);
-      schedAudio(function(){ hardCutMusic(); }, 1350);
-      schedAudio(function(){ playThunder(); }, 2350);
-      schedAudio(function(){ playNoise(0.20, 2200, 0.78, true); }, 2520);
-      schedAudio(function(){ playNoise(0.16, 1800, 0.85, true); }, 3250);
+      schedAudio(function(){ hardCutMusic(); }, 1700);
+      schedAudio(function(){ playThunder(); }, 2700);
+      schedAudio(function(){ playNoise(0.22, 2300, 0.90, true); }, 3000);
+      schedAudio(function(){ playNoise(0.18, 1900, 0.95, true); }, 3850);
     } else if (idx === 3) {
-      /* Shot 4: Tense heartbeat + minor marimba hesitation -> ONE crisp final hit at 3.4s -> cliffhanger stillness */
+      /* Shot 4: Bright, punchy tones synced to slider dip -> lift -> trade-off -> bold cliffhanger accent */
       playHeartbeat();
-      schedAudio(function(){ playMarimba(293.66, 0.18, 0.34, true); }, 650);
-      schedAudio(function(){ playHeartbeat(); }, 1050);
-      schedAudio(function(){ playMarimba(261.63, 0.20, 0.36, true); }, 1650);
-      schedAudio(function(){ playHeartbeat(); }, 2100);
-      schedAudio(function(){ playMarimba(329.63, 0.22, 0.34, true); }, 2650);
-      schedAudio(function(){ playFinalHit(); }, 3400);
+      schedAudio(function(){ playBrightChime(523.25, 0.42, 0.34); }, 650);
+      schedAudio(function(){ playHeartbeat(); playBrightChime(440.00, 0.44, 0.38); }, 1450);
+      schedAudio(function(){ playHeartbeat(); playBrightChime(659.25, 0.48, 0.38); }, 2450);
+      schedAudio(function(){ playBrightChime(783.99, 0.52, 0.42); }, 3150);
+      schedAudio(function(){ playFinalHit(); }, 3750);
     }
   }
 
-  /* === PLAYBACK STATE MACHINE === */
+  /* === PLAYBACK STATE MACHINE (Smooth cinema cross-dissolves, zero black gaps) === */
   var curShot = -1;
   var isPlaying = false;
   var isPaused = false;
   var shotTimer = null;
   var capTimer = null;
+  var capOutTimer = null;
+  var leaveTimer = null;
   var startDelayTimer = null;
   var progRaf = null;
   var runTok = 0;
@@ -1413,6 +1500,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     }
     runTok++;
     var tok = runTok;
+    var prevShot = curShot;
     curShot = idx;
     isPaused = false;
     syncPauseUI();
@@ -1420,17 +1508,32 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     $("stage-card").classList.remove("paused");
 
     if (capTimer) { clearTimeout(capTimer); capTimer = null; }
+    if (capOutTimer) { clearTimeout(capOutTimer); capOutTimer = null; }
+    if (leaveTimer) { clearTimeout(leaveTimer); leaveTimer = null; }
+
+    var prevEl = (prevShot >= 0 && prevShot !== idx) ? $("shot-" + (prevShot + 1)) : null;
 
     for (var i = 1; i <= SHOT_MS.length; i++) {
       var g = $("shot-" + i);
       if (!g) continue;
+      g.classList.remove("leaving");
       if (i === idx + 1) {
         g.classList.remove("active");
         void g.offsetWidth;
         g.classList.add("active");
+      } else if (g === prevEl && idx > prevShot) {
+        /* Keep previous shot visible underneath during smooth 620ms cross-dissolve */
+        g.classList.remove("active");
+        g.classList.add("leaving");
       } else {
         g.classList.remove("active");
       }
+    }
+
+    if (prevEl && idx > prevShot) {
+      leaveTimer = setTimeout(function(){
+        prevEl.classList.remove("leaving");
+      }, 660);
     }
 
     var s1Sun = $("shot1-sun-g");
@@ -1474,15 +1577,15 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     };
     progRaf = requestAnimationFrame(tick);
 
+    /* Fade caption smoothly just before the next shot dissolves in */
+    capOutTimer = setTimeout(function(){
+      if (tok === runTok && !isPaused) pill.classList.remove("show");
+    }, Math.max(400, targetMs - 420));
+
     shotTimer = setTimeout(function(){
       if (tok !== runTok || isPaused) return;
-      pill.classList.remove("show");
-      var curG = $("shot-" + (idx + 1));
-      if (curG) curG.classList.remove("active");
-      setTimeout(function(){
-        if (tok === runTok && !isPaused) runShot(idx + 1, false);
-      }, 90);
-    }, targetMs - 90);
+      runShot(idx + 1, false);
+    }, targetMs);
   }
 
   function startPlayback(fromReplay){
@@ -1491,6 +1594,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     /* Immediately hide start button & start screen BEFORE Shot 1 enters */
     $("start-cta").hidden = true;
     $("scr-start").hidden = true;
+    curShot = -1;
     isPlaying = true;
     playStartTime = performance.now();
     if (fromReplay) {
@@ -1510,6 +1614,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     runTok++;
     if (shotTimer) { clearTimeout(shotTimer); shotTimer = null; }
     if (capTimer) { clearTimeout(capTimer); capTimer = null; }
+    if (capOutTimer) { clearTimeout(capOutTimer); capOutTimer = null; }
+    if (leaveTimer) { clearTimeout(leaveTimer); leaveTimer = null; }
     if (progRaf) { cancelAnimationFrame(progRaf); progRaf = null; }
     stopShotAudio();
     $("stage-card").classList.add("paused");
@@ -1530,11 +1636,18 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   function finishPlayback(){
     isPlaying = false;
     isPaused = false;
+    curShot = -1;
     runTok++;
     if (shotTimer) { clearTimeout(shotTimer); shotTimer = null; }
     if (capTimer) { clearTimeout(capTimer); capTimer = null; }
+    if (capOutTimer) { clearTimeout(capOutTimer); capOutTimer = null; }
+    if (leaveTimer) { clearTimeout(leaveTimer); leaveTimer = null; }
     if (startDelayTimer) { clearTimeout(startDelayTimer); startDelayTimer = null; }
     if (progRaf) { cancelAnimationFrame(progRaf); progRaf = null; }
+    for (var i = 1; i <= SHOT_MS.length; i++) {
+      var g = $("shot-" + i);
+      if (g) g.classList.remove("active", "leaving");
+    }
     stopShotAudio();
     $("stage-card").classList.remove("playing", "paused");
     $("prog-bar").style.transform = "scaleX(1)";
