@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-192.png">
-<title>Wat als we…? DJ Electra en DJ Giro, Mengpaneel Festival 0.249 (Hi Happy Electra)</title>
+<title>Wat als we…? DJ Electra en DJ Giro, Mengpaneel Festival 0.250 (Hi Happy Electra)</title>
 <meta name="claude:search" content="Een muzikaal verhaal met een mengpaneel over een zonne-wasmachine op een binnenplaats. Je kijkt eerst een korte show met DJ Electra en DJ Giro, zin voor zin voorgelezen, en schuift later zelf aan prijs, huur en vergoedingen om te zien wat wasvrouwen, Mama en dochter en de groeipot overhouden. Dansende figuurtjes, schuiven, sterren en stappen naar een akkoord. Ook te zien als festival, rekenbord of mengpaneel.">
 <style>
 /* v5 (08-12-2026): geen tekst onder 14 px voor bezoekers; knoppen en pijltjes minstens 44 px; geen rood voor bezoekers (alleen in de reviewstand). */
@@ -50,7 +50,7 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:16px/1.4
 .start-art{width:112px;height:112px;border-radius:50%;background:var(--sun-soft);border:2px solid #f0d68a;display:flex;align-items:center;justify-content:center}
 .start h1{font-size:1.7rem;margin:0;line-height:1.15;cursor:default;user-select:none;-webkit-user-select:none}
 .playbig{min-height:58px;padding:14px 34px;font-size:19px;font-weight:800;border-radius:999px;box-shadow:0 6px 18px rgba(42,58,143,.22)}
-.type-wrap{min-height:4.3em;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center}
+.type-wrap{min-height:1.8em;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center}
 .type-l1{font-size:19px;font-weight:700;color:var(--indigo);margin:0;min-height:1.4em}
 .type-l2{font-size:17px;font-weight:600;color:#8a5a00;margin:0;min-height:1.4em}
 .start-p{margin:0;font-size:15px;color:var(--muted)}
@@ -969,7 +969,6 @@ html.nerd-pauze #btn-nerd-start, html.nerd-pauze #c-nerd{display:none!important}
   <section class="card start" id="v-start">
     <div class="start-top">
       <a class="btn soft" id="s-back" href="../index.html" style="min-height:44px;padding:4px 10px" aria-label="Terug naar happyelectra.africa">◀ Terug</a>
-      <span class="start-brand">Hi Happy Electra</span>
       <div style="display:flex;gap:6px;align-items:center">
         <button type="button" class="btn" id="s-lang" aria-label="Taal kiezen">NL</button>
         <button type="button" class="btn" id="s-cur" aria-label="Wissel munteenheid">GH₵</button>
@@ -1009,12 +1008,10 @@ html.nerd-pauze #btn-nerd-start, html.nerd-pauze #c-nerd{display:none!important}
       </a>
     </div>
     <div class="type-wrap" aria-live="polite">
-      <p class="type-l1" id="type1"></p>
       <p class="type-l2" id="type2"></p>
     </div>
-    <p class="start-benefit" id="start-benefit">Minder zwaar werk en extra geld op jullie erf.</p>
     <p class="start-p" id="start-first">Eerst leunen we achterover en kijken we. Daarna mixen we zelf.</p>
-    <button type="button" class="fix-hint-btn" id="s-fixword">✎ Woord verbeteren</button>
+    <button type="button" class="fix-hint-btn" id="s-fixword" hidden>✎ Woord verbeteren</button>
     <p class="start-p" id="start-msg" hidden></p>
     <div class="rv" id="rv-start">Reviewstand staat aan. Rode tekst met een nummer is een voorstel van Claude. Gewone bezoekers zien dit nooit. Onderaan de finale staat de lijst met ja en nee.</div>
   </section>
@@ -1173,7 +1170,7 @@ html.nerd-pauze #btn-nerd-start, html.nerd-pauze #c-nerd{display:none!important}
     <!-- 8. Nerd extra's: weken tot nieuwe Giro, alle 12 knoppen, jaaroverzicht per stad, link en kopieerknop -->
     <div class="nerd-extras" id="nerd-extras" hidden></div>
   </section>
-  <p class="foot page-foot"><a href="https://happyelectra.africa/" target="_blank" rel="noopener">https://happyelectra.africa/</a> · <span id="foot-ver">versie 0.249</span></p>
+  <p class="foot page-foot"><a href="https://happyelectra.africa/" target="_blank" rel="noopener">https://happyelectra.africa/</a> · <span id="foot-ver">versie 0.250</span></p>
 </div>
 
 <!-- WOORDCORRECTIE-VENSTER (Susu, Swahili, Twi en alle andere talen) -->
@@ -1197,9 +1194,9 @@ html.nerd-pauze #btn-nerd-start, html.nerd-pauze #c-nerd{display:none!important}
   </div>
 </div>
 
-<script src="../rekenhart.js?v=0.249"></script>
-<script src="../wassom.js?v=0.249"></script>
-<script src="i18n.js?v=0.249"></script>
+<script src="../rekenhart.js?v=0.250"></script>
+<script src="../wassom.js?v=0.250"></script>
+<script src="i18n.js?v=0.250"></script>
 <script>
 (function(){
   "use strict";
@@ -1243,8 +1240,7 @@ html.nerd-pauze #btn-nerd-start, html.nerd-pauze #c-nerd{display:none!important}
 
   /* ---------- Startscherm: begroeting in gekozen taal ---------- */
   function runTypewriter(){
-    var l1 = document.getElementById("type1"), l2 = document.getElementById("type2");
-    if(l1) l1.textContent = FT("Iedereen blij?");
+    var l2 = document.getElementById("type2");
     if(l2) l2.textContent = FT("Ik ben jullie DJ Electra!");
   }
   runTypewriter();
@@ -4207,7 +4203,7 @@ html.nerd-pauze #btn-nerd-start, html.nerd-pauze #c-nerd{display:none!important}
         + '<p class="dank-msg">' + esc(FT('Dank jullie wel voor jullie bezoek aan het Festival!')) + '</p>'
         + '<p class="send-status' + (sentInfo && sentInfo.server ? ' ok' : '') + '" role="status">' + esc(sentInfo && sentInfo.server ? FT('Verstuurd: jullie antwoorden zijn anoniem bij John en Viviana.') : FT('Wacht op internet, gaat vanzelf. Jullie antwoorden staan veilig op deze telefoon.')) + '</p>'
         + '<div class="footacts" style="width:100%;justify-content:center">'
-        + '<button type="button" class="fix-hint-btn" id="fin-fixword">' + esc(FT('✎ Woord verbeteren')) + '</button>'
+        + ((FI18N.getLang() === "su" || FI18N.getLang() === "sw" || FI18N.getLang() === "tw") ? ('<button type="button" class="fix-hint-btn" id="fin-fixword">' + esc(FT('✎ Woord verbeteren')) + '</button>') : '')
         + '<button type="button" class="btn primary" id="b-replay"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor"/></svg>' + esc(FT('Show opnieuw beleven')) + '</button>'
         + '<a class="btn soft" href="../index.html">' + esc(FT('◀ Terug naar happyelectra.africa')) + '</a></div></div>';
     }
@@ -5274,7 +5270,6 @@ html.nerd-pauze #btn-nerd-start, html.nerd-pauze #c-nerd{display:none!important}
     var bk = $("btn-keep"); if(bk){ var s3 = bk.querySelector("svg"); bk.innerHTML = (s3 ? s3.outerHTML : "") + esc(FT("Verder")); }
     var ba = $("btn-again"); if(ba){ var s4 = ba.querySelector("svg"); ba.innerHTML = (s4 ? s4.outerHTML : "") + esc(FT("Show opnieuw beleven")); }
     set("btn-fresh", FT("Begin opnieuw"));
-    set("start-benefit", FT("Minder zwaar werk en extra geld op jullie erf."));
     set("start-first", FT("Eerst leunen we achterover en kijken we. Daarna mixen we zelf."));
     set("s-fixword", FT("✎ Woord verbeteren"));
     set("sub-fix-hint", FT("Zie je een fout vertaald woord? Tik hier om het voor John te verbeteren!"));
@@ -5284,10 +5279,10 @@ html.nerd-pauze #btn-nerd-start, html.nerd-pauze #c-nerd{display:none!important}
     set("fl-nerd", FT("Nerd"));
     set("f-edit", FT("Eigen getal"));
     set("custom-lbl", FT("Eigen getal"));
-    set("foot-ver", FT("versie") + " 0.249");
+    set("foot-ver", FT("versie") + " 0.250");
     var pLang = (lg === "nl") ? "nl" : "en";
-    var bTeaser = $("btn-teaser"); if(bTeaser) bTeaser.href = "teaser.html?v=0.249&lang=" + pLang;
-    var bTrailer = $("btn-trailer"); if(bTrailer) bTrailer.href = "trailer.html?v=0.249&lang=" + pLang;
+    var bTeaser = $("btn-teaser"); if(bTeaser) bTeaser.href = "teaser.html?v=0.250&lang=" + pLang;
+    var bTrailer = $("btn-trailer"); if(bTrailer) bTrailer.href = "trailer.html?v=0.250&lang=" + pLang;
     var cper = $("c-per"); if(cper) cper.textContent = PER === "j" ? FT("Jaar") : (PER === "d" ? FT("Dag") : FT("Week"));
     var fper = $("f-per"); if(fper) fper.textContent = PER === "j" ? FT("Per jaar") : (PER === "d" ? FT("Per dag") : FT("Per week"));
     var wp = $("week-pill"); if(wp) wp.textContent = WV === 1 ? FT("Regenweek") : (WV === 2 ? FT("Topweek") : FT("Gewone week"));
@@ -5295,8 +5290,10 @@ html.nerd-pauze #btn-nerd-start, html.nerd-pauze #c-nerd{display:none!important}
     if(nb && sc && sc.nextLbl) nb.textContent = FT(sc.nextLbl);
     document.querySelectorAll("#c-back .nav-qlbl").forEach(function(e){ e.textContent = FT("Vorige vraag"); });
     document.querySelectorAll("#c-verder .nav-qlbl").forEach(function(e){ e.textContent = FT("Volgende vraag"); });
+    var isFixLang = (lg === "su" || lg === "sw" || lg === "tw");
+    var sfix = $("s-fixword"); if(sfix) sfix.hidden = !isFixLang;
     var hint = $("sub-fix-hint");
-    if(hint) hint.hidden = !(lg === "su" || lg === "sw" || lg === "tw");
+    if(hint) hint.hidden = !isFixLang;
     runTypewriter();
     syncLangPops();
     if(sc && !$("v-main").hidden){
