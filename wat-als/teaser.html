@@ -137,9 +137,9 @@ html,body{
 }
 .stage-svg{width:100%;height:100%;display:block}
 
-.shot-g{opacity:0;pointer-events:none;transition:opacity .62s cubic-bezier(.4,0,.2,1)}
-.shot-g.leaving{opacity:1;transition:opacity .62s cubic-bezier(.4,0,.2,1)}
-.shot-g.active{opacity:1;transition:opacity .62s cubic-bezier(.4,0,.2,1)}
+.shot-g{opacity:0;pointer-events:none;transition:opacity .92s cubic-bezier(.37,0,.63,1)}
+.shot-g.leaving{opacity:1;transition:opacity .92s cubic-bezier(.37,0,.63,1)}
+.shot-g.active{opacity:1;transition:opacity .92s cubic-bezier(.37,0,.63,1)}
 
 .caption-box{
   position:absolute;left:10px;right:10px;bottom:62px;z-index:10;
@@ -151,7 +151,7 @@ html,body{
   padding:8px 16px;font-size:22.5px;font-weight:800;line-height:1.18;
   text-align:center;box-shadow:0 4px 16px rgba(15,23,42,.28);
   opacity:0;transform:translateY(7px);
-  transition:opacity .38s cubic-bezier(.22,1,.36,1),transform .38s cubic-bezier(.22,1,.36,1);
+  transition:opacity .42s cubic-bezier(.22,1,.36,1),transform .42s cubic-bezier(.22,1,.36,1);
   max-width:100%;
 }
 .caption-pill.show{opacity:1;transform:translateY(0)}
@@ -174,44 +174,44 @@ html,body{
 }
 .ctrl-btn[aria-pressed="true"]{background:var(--indigo-soft);border-color:var(--indigo);color:var(--indigo)}
 
-/* CINEMA END CARD — Large, theatrical, sentence-by-sentence reveal */
+/* CINEMA END CARD — Large, theatrical, generous line spacing, sentence-by-sentence reveal */
 .end-screen{
-  justify-content:space-between;padding:22px 18px 16px;gap:12px;text-align:center;
+  justify-content:space-between;padding:24px 18px 16px;gap:14px;text-align:center;
   background:radial-gradient(circle at 50% 10%, #2a3a8f 0%, #17203a 46%, #0f172a 100%);
   color:#f8fafc;
 }
 .end-top{
-  flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
 }
 .end-sun-orb{
-  width:48px;height:48px;border-radius:50%;
+  width:46px;height:46px;border-radius:50%;
   background:radial-gradient(circle, #fde047 0%, #e0a019 65%, rgba(224,160,25,0) 100%);
   box-shadow:0 0 36px rgba(240,180,41,.48);
   margin-bottom:2px;opacity:0;
 }
 .end-kicker{
-  font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
   color:#fde047;opacity:0;
 }
 .end-title{
-  margin:0;font-size:34px;font-weight:900;color:#ffffff;
-  line-height:1.05;letter-spacing:-.02em;opacity:0;
+  margin:0;font-size:33px;font-weight:900;color:#ffffff;
+  line-height:1.08;letter-spacing:-.02em;opacity:0;
 }
 .end-credit{
-  margin:2px 0 0;font-size:20px;font-weight:800;color:#93c5fd;
+  margin:0;font-size:20px;font-weight:800;color:#93c5fd;
   letter-spacing:.01em;opacity:0;
 }
 .end-honest-wrap{
-  margin:8px 0 0;display:flex;flex-direction:column;align-items:center;gap:4px;
+  margin:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:8px;
 }
 .end-honest-line{
-  margin:0;font-size:22px;font-weight:800;color:#fef3c7;
-  line-height:1.22;opacity:0;
+  margin:0;font-size:21.5px;font-weight:800;color:#fef3c7;
+  line-height:1.25;opacity:0;
 }
 .end-honest-line.l2{color:#ffffff}
 .end-meta{
   display:inline-flex;align-items:center;justify-content:center;gap:12px;
-  margin-top:6px;padding:6px 14px;border-radius:999px;
+  margin-top:8px;padding:7px 15px;border-radius:999px;
   background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
   font-size:13.5px;font-weight:700;color:#e2e8f0;
   opacity:0;
@@ -574,6 +574,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
               <circle cx="10" cy="-5" r="3.8" fill="#1d2433"/>
               <path d="M-10 11 Q0 6 10 11" fill="none" stroke="#1d2433" stroke-width="3.6" stroke-linecap="round"/>
             </g>
+            <clipPath id="clip-yard-med"><circle cx="0" cy="0" r="39"/></clipPath>
           </defs>
 
           <!-- SHOT 1 (0 - 4.5s): DE PULS — "Eén vat. Eén zon." -->
@@ -823,29 +824,51 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
                 </g>
               </g>
 
-              <!-- Center medallion (focal): Compound Yard & Golden Pot -->
+              <!-- Center medallion (focal): African compound courtyard (binnenplaats) with big city skyline silhouette behind -->
               <g transform="translate(170,130)">
                 <g class="anim-yard-glow" opacity=".45">
                   <circle r="50" fill="#f0b429" opacity=".2"/>
                   <circle r="48" fill="none" stroke="#f0b429" stroke-width="3"/>
                 </g>
                 <circle r="41" fill="#17203a" stroke="#f0b429" stroke-width="2.8"/>
-                <path d="M-23 2 L0 -18 L23 2" fill="none" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M-18 2 V22 H18 V2" fill="#1e293b" stroke="#94a3b8" stroke-width="2.2" stroke-linejoin="round"/>
-                <g class="anim-yard-pot" opacity=".55">
-                  <ellipse cx="0" cy="14" rx="10" ry="7.5" fill="#f0b429" stroke="#fef08a" stroke-width="1.8"/>
-                  <rect x="-5.5" y="4.5" width="11" height="4" rx="2" fill="#fde047"/>
-                  <circle cx="0" cy="-2" r="4.2" fill="#fde047"/>
+                <g clip-path="url(#clip-yard-med)">
+                  <!-- Twilight sky glow -->
+                  <rect x="-42" y="-42" width="84" height="52" fill="#1e2948"/>
+                  <!-- Big African city skyline silhouette in background -->
+                  <path d="M-42 6 V-12 H-34 V-22 H-25 V-6 H-20 V-28 H-11 V-14 H-6 V-32 H3 V-10 H8 V-24 H17 V-8 H22 V-20 H31 V-11 H42 V6 Z" fill="#0f172a" opacity=".88"/>
+                  <!-- Tiny warm city window lights -->
+                  <g fill="#fde047" opacity=".45">
+                    <rect x="-17" y="-24" width="2" height="2"/><rect x="-17" y="-19" width="2" height="2"/>
+                    <rect x="-3" y="-28" width="2" height="2"/><rect x="0" y="-22" width="2" height="2"/>
+                    <rect x="11" y="-20" width="2" height="2"/><rect x="25" y="-16" width="2" height="2"/>
+                  </g>
+                  <!-- Open African compound courtyard ground (binnenplaats) -->
+                  <rect x="-42" y="10" width="84" height="34" fill="#c9a978"/>
+                  <!-- Left & right low flat/corrugated-roof compound walls framing the open inner yard -->
+                  <path d="M-42 18 V-1 H-17 V14 H-42 Z" fill="#8b5a3c" stroke="#5c3824" stroke-width="1.6"/>
+                  <line x1="-42" y1="-1" x2="-16" y2="-1" stroke="#cbd5e1" stroke-width="2.6"/>
+                  <path d="M17 14 V-2 H42 V18 H17 Z" fill="#8b5a3c" stroke="#5c3824" stroke-width="1.6"/>
+                  <line x1="16" y1="-2" x2="42" y2="-2" stroke="#cbd5e1" stroke-width="2.6"/>
+                  <!-- Tiny clothesline across the compound courtyard -->
+                  <path d="M-17 3 Q0 8 17 3" fill="none" stroke="#e2e8f0" stroke-width="1.2" opacity=".85"/>
+                  <rect x="-10" y="5" width="5" height="6" rx="1" fill="#d94e28"/>
+                  <rect x="-2" y="6" width="5" height="6" rx="1" fill="#38bdf8"/>
+                  <rect x="6" y="5" width="5" height="6" rx="1" fill="#fde047"/>
+                  <!-- Glowing golden yard pot in center of the courtyard (reacts to slider) -->
+                  <g class="anim-yard-pot" opacity=".55">
+                    <ellipse cx="0" cy="24" rx="11" ry="7.5" fill="#f0b429" stroke="#fef08a" stroke-width="1.8"/>
+                    <rect x="-5.5" y="14.5" width="11" height="4" rx="2" fill="#fde047"/>
+                  </g>
                 </g>
               </g>
 
-              <!-- Right medallion: Same consistent simple Giro washing machine face -->
+              <!-- Right medallion: Consistent simple Giro washing machine face on matching light-blue drum backdrop -->
               <g transform="translate(280,152)">
                 <g class="anim-right-worry" opacity="0"><circle r="39" fill="none" stroke="#f59e0b" stroke-width="2.8"/></g>
-                <g class="anim-right-happy"><circle r="38" fill="none" stroke="#38bdf8" stroke-width="2.4" opacity=".65"/></g>
-                <circle r="33" fill="#17203a" stroke="#38bdf8" stroke-width="2.2"/>
+                <g class="anim-right-happy"><circle r="38" fill="none" stroke="#38bdf8" stroke-width="2.4" opacity=".75"/></g>
+                <circle r="33" fill="#e1efff" stroke="#1868b2" stroke-width="3"/>
                 <g class="anim-right-tilt">
-                  <g transform="scale(.92)">
+                  <g transform="scale(.78)">
                     <g class="anim-right-happy"><use href="#giro-face-happy"/></g>
                     <g class="anim-right-worry" opacity="0"><use href="#giro-face-stop"/></g>
                   </g>
@@ -910,10 +933,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     </section>
 
     <!-- CINEMA END CARD -->
-    <section class="screen end-screen" id="scr-end" hidden aria-label="De voorstelling">
+    <section class="screen end-screen" id="scr-end" hidden aria-label="Het optreden">
       <div class="end-top">
         <div class="end-sun-orb" aria-hidden="true"></div>
-        <span class="end-kicker" id="txt-end-kicker">DE VOORSTELLING</span>
+        <span class="end-kicker" id="txt-end-kicker">HET OPTREDEN</span>
         <h1 class="end-title" id="txt-end-title">Hi Happy Electra</h1>
         <p class="end-credit" id="txt-end-credit">Electra &amp; Giro</p>
         <div class="end-honest-wrap">
@@ -975,7 +998,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   </main>
 
   <footer class="foot">
-    <a href="https://happyelectra.africa/" target="_blank" rel="noopener">happyelectra.africa</a> · <span id="foot-ver">versie 0.250</span>
+    <a href="https://happyelectra.africa/" target="_blank" rel="noopener">happyelectra.africa</a> · <span id="foot-ver">versie 0.251</span>
   </footer>
 </div>
 
@@ -983,7 +1006,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 (function(){
   "use strict";
 
-  var VNUM = "0.250";
+  var VNUM = "0.251";
 
   var TXT = {
     nl: {
@@ -994,7 +1017,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       startBtn: "Tik om te kijken, met geluid",
       paused: "Gepauzeerd",
       skip: "Overslaan",
-      endKicker: "DE VOORSTELLING",
+      endKicker: "HET OPTREDEN",
       endTitle: "Hi Happy Electra",
       endCredit: "Electra & Giro",
       endDur: "12–15 min",
@@ -1021,7 +1044,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       qSentQueue: "Opgeslagen op deze telefoon; wordt verstuurd zodra er internet is.",
       q1: {
         rij: 970,
-        title: "Wat denk je dat er gebeurt in de voorstelling?",
+        title: "Wat denk je dat er gebeurt in het optreden?",
         opts: [
           "Een verhaal over wassen en geld",
           "Een spel waarin ik zelf mag kiezen",
@@ -1050,7 +1073,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       startBtn: "Tap to watch, with sound",
       paused: "Paused",
       skip: "Skip",
-      endKicker: "THE SHOW",
+      endKicker: "THE PERFORMANCE",
       endTitle: "Hi Happy Electra",
       endCredit: "Electra & Giro",
       endDur: "12–15 min",
@@ -1533,7 +1556,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     if (prevEl && idx > prevShot) {
       leaveTimer = setTimeout(function(){
         prevEl.classList.remove("leaving");
-      }, 660);
+      }, 960);
     }
 
     var s1Sun = $("shot1-sun-g");
