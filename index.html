@@ -132,6 +132,8 @@ body.tts-plain .tts-s.tts-now{font-weight:inherit;font-size:inherit}
 .s7calm{display:none}.s7zonder .s7calm{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:42vh;text-align:center;padding:24px 16px;border:2px solid var(--line,#CBD5E1);border-radius:16px;margin:12px 0}
 .s7calm .hico{width:56px;height:56px;margin:0;background:var(--sun)}.s7calm b{font-size:1.25em}.s7calm p{margin:0;color:var(--muted,#5d6278)}
 .s7zonder .s7sec{display:none!important}
+.s7zin .s7calm b{font-size:clamp(24px,6.6vw,40px);line-height:1.35;font-weight:700;max-width:22em}.s7zin .s7calm b:not(:empty)+p,.s7zin .s7calm:has(b:not(:empty)) .hico{display:none}
+body.tts-groot #story7 .s7sec{font-size:1.3em;line-height:1.6}body.tts-groot #story7 .s7sec p,body.tts-groot #story7 .s7sec li{font-size:max(1em,21px)!important;line-height:1.6!important}
 </style><style>/* 20-11-2026: icoon bij Alle details even groot als de andere iconen */
 .btn .ic svg.hi,.btn[data-r] .ic svg.hi{font-size:30px}.btn[data-r] .ic{display:inline-flex;align-items:center}
 #pagefoot #reset,#pagefoot button[data-r="john"],#pagefoot .btn[data-r="john"]{min-height:56px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important}
@@ -247,8 +249,8 @@ details summary{min-height:44px;display:list-item;padding-top:10px;padding-botto
 .s7star.on{color:#f2a900;background:#fff3cc}
 .s7ok{margin:12px 0 0;font-weight:600}
 </style>
-<script src="rekenhart.js?v=0.254"></script>
-<script src="games/punten.js?v=0.254"></script><script src="wassom.js?v=0.254"></script><script src="veranderd.js?v=0.254"></script><script src="mijlpalen.js?v=0.254"></script>
+<script src="rekenhart.js?v=0.255"></script>
+<script src="games/punten.js?v=0.255"></script><script src="wassom.js?v=0.255"></script><script src="veranderd.js?v=0.255"></script><script src="mijlpalen.js?v=0.255"></script>
 <script>/* 0.176 (besluit John 12-12): één bron. RKB(blok, sleutel, reserve) = basis uit het Rekenhart; RKnl/RKen = getal met komma of punt */
 window.RKB=function(b,k,d){ try{ var x=window.HE_REKENHART[b][k]; return (x&&typeof x.basis==="number"&&isFinite(x.basis))?x.basis:d; }catch(e){ return d; } };
 window.RKK=function(){ try{ var k=window.HE_REKENHART.algemeen.koers.basis; if(k>0) return k; }catch(e){} try{ var k2=window.HE_REKENHART.koers; if(k2>0) return k2; }catch(e){} return 13; };
@@ -1094,6 +1096,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
 </div>
 <div id="pagefoot" class="tools" style="background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important"><div id="hecontact"></div><div style="display:flex;justify-content:center;width:100%"><button type="button" id="changelogbtn" class="btn" aria-expanded="false" style="min-height:44px;border-radius:14px;padding:10px 18px;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:10px;width:auto!important;max-width:100%;flex-wrap:wrap;text-align:center"><span class="hico hico-document" aria-hidden="true" style="margin:0;flex:0 0 auto;width:30px;height:30px;background:var(--sun)"></span><span id="modelstamp"></span></button></div><div id="changelogbox" class="rbox kblauw" hidden style="max-width:720px;margin:12px auto 0;text-align:left"></div></div>
 <script>
+(function(){var c=document.createElement('style');c.textContent='#hecontact .heci{width:68px!important;height:60px;min-height:60px;padding:0!important;display:inline-flex;align-items:center;justify-content:center;color:var(--sun,#e0a019);text-decoration:none}#hecontact .heci svg,#hecontact .heci .hico{width:34px!important;height:34px!important;margin:0!important;flex:none;background-color:transparent}#hecontact .heci .hico{background:var(--sun,#e0a019)!important}';document.head.appendChild(c);})();
 /* 0.226 (verzoek John 13-12): contactgegevens makkelijk vindbaar: knop 'Contact' bovenaan + blok onder 'Begin opnieuw' */
 (function(){
   var MAIL='happyelectra.africa@gmail.com', WA='https://wa.me/31623164839';
@@ -1128,12 +1131,13 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
         +'<p style="margin:0 0 6px">'+t(1)+' <b>John Loke</b>.</p>'
         +'<p style="margin:0 0 14px">'+belzin().replace(/^(Elke dinsdag|Every Tuesday|Chaque mardi|Cada martes|Kila Jumanne|Benada biara|Talaata o talaata)/,'<b>$1</b>')+'</p>'
         +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">'
-        +'<a class="btn primary" href="'+WA+'" target="_blank" rel="noopener" style="'+BS+'"><span class="hico hico-ballon" aria-hidden="true" style="width:18px;height:18px;margin:0;flex:none;background:currentColor"></span>WhatsApp</a>'
-        +'<a class="btn" href="mailto:'+MAIL+'" style="'+BS+'"><span class="hico hico-envelop" aria-hidden="true" style="width:26px;height:26px;margin:0;flex:none;background:var(--sun)"></span>'+MAIL+'</a>'
-        +'<a class="btn" href="https://t.me/JohnHappyElectraAfrica" target="_blank" rel="noopener" translate="no" style="'+BS+'"><span class="hico hico-ballon" aria-hidden="true" style="width:22px;height:22px;margin:0;flex:none;background:var(--sun)"></span><span>Telegram<br><small>@JohnHappyElectraAfrica</small></span></a>' /* 0.254 (verzoek John 17-12) */
+        /* 0.255 (John 17-12): alleen iconen in onze eigen stijl; de naam staat voor de voorleeshulp in aria-label */
+        +'<a class="btn heci" href="'+WA+'" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 2.8 9.4 2.2 11 6.6 8.9 8.3c1 2.3 2.7 4.2 5 5.4l1.9-2 4.2 2-.8 3c-.4 1.500-1.700 2.400-3.200 2.200C9.600 18 4.700 12.700 4.200 6c-.1-1.500 1-2.900 2.400-3.200z"/><path fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" d="M14 3.200a7 7 0 0 1 6.800 6.800M14 6.600a3.600 3.600 0 0 1 3.400 3.400"/></svg></a>'
+        +'<a class="btn heci" href="mailto:'+MAIL+'" aria-label="E-mail" title="E-mail"><span class="hico hico-envelop" aria-hidden="true"></span></a>'
+        +'<a class="btn heci" href="https://t.me/JohnHappyElectraAfrica" target="_blank" rel="noopener" translate="no" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2.500 11.500 21.500 3 16 21l-4.600-5.200L8.500 20l-.6-6.300 9-7.500-11 6.600z"/></svg></a>'
         +'</div></div>';
     }
-    var j=document.getElementById('contactjump'); if(j&&j.dataset.l!==lg()){ j.dataset.l=lg(); j.innerHTML='<span class="hico hico-ballon" aria-hidden="true" style="margin:0"></span>'+t(0); }
+    var j=document.getElementById('contactjump'); if(j&&j.dataset.l!==lg()){ j.dataset.l=lg(); j.innerHTML='<span class="hico hico-ballon" aria-hidden="true" style="margin:0;width:24px;height:24px;background:var(--sun,#e0a019)"></span>'+t(0); }
   }
   function hook(){
     var j=document.getElementById('contactjump');
@@ -1154,8 +1158,9 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
  function datum(d,l){ var p=d.split('-'), m=(MND[l]||MND.en)[(+p[1])-1]; var t=p[2]?((+p[2])+' '+m+' '+p[0]):(m+' '+p[0]); return t.charAt(0).toUpperCase()+t.slice(1); }
  var UPD={nl:'Bijgewerkt',en:'Updated',fr:'Mis à jour',es:'Actualizado',sw:'Imesasishwa',tw:'Wɔasiesie',su:'Masaraxi'};
  var VER={nl:'Versie',en:'Version',fr:'Version',es:'Versión',sw:'Toleo',tw:'Version',su:'Version'};
- var DT={nl:"13:48 17 dec. 2026",en:"13:48 17 Dec 2026",fr:"13:48 17 déc. 2026",es:"13:48 17 dic. 2026",sw:"13:48 17 Des 2026",tw:"13:48 17 Ɔpɛnimma 2026",su:"13:48 17 Des 2026"};
- var VNUM='0.254';
+ var DT={nl:"16:50 17 dec. 2026",en:"16:50 17 Dec 2026",fr:"16:50 17 déc. 2026",es:"16:50 17 dic. 2026",sw:"16:50 17 Des 2026",tw:"16:50 17 Ɔpɛnimma 2026",su:"16:50 17 Des 2026"};
+ var VNUM='0.255';
+ window.__heStamp=function(){ var l=lg(); return (DT[l]||DT.en).replace(/^\S+\s/,''); };
  /* 0.189 (besluit John 12-12): alleen mijlpalen die bezoekers merken; bron tabblad '04.19 Mijlpalen site (bezoekers)', bestand mijlpalen.js */
  var LOG=window.HE_MIJLPALEN||[];
  function lg(){ return (window.curUILang&&window.curUILang())||((document.querySelector('.seg.lang button[aria-pressed="true"]')||{}).id||'').replace('lang-','')||'en'; }
@@ -1521,7 +1526,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
  function lab(){ var b=document.getElementById('bb-3d'); if(b){ var T={nl:'Onze machines in 3D',es:'Nuestras máquinas en 3D',fr:'Nos machines en 3D',sw:'Mashine zetu katika 3D',tw:'Yɛn mfiri wɔ 3D mu',su:'Muxu xa masinie 3D kui'}; var t=T[lg()]||'Our machines in 3D'; if(b.textContent!==t)b.textContent=t; } }
  var b3=document.getElementById('bb-3d'); 
  /* 21-11-2026: 3D-pagina opent in een scherm boven de pagina (claude.ai blokkeert 3d.html als eigen tabblad) */
- var D3=null; var D3_SL={pers:'press',was:'washer',besch:'all-protector',start:'all-cooker-start',prem:'all-cooker-premium',kist:'sun-cooker',tap:'suntap'}; function open3d(h){ if(window.__heRouter&&!window.__heRouter.busy()) window.__heRouter.push(h&&D3_SL[h]?('3d/'+D3_SL[h]):'3d'); var tx=function(s){ var old0=document.getElementById('d3ov'); if(old0) old0.remove(); var o=document.createElement('div'); o.id='d3ov'; o.dataset.m=h||''; o.style.cssText='position:fixed;inset:0;z-index:100000;background:#fff;display:flex;flex-direction:column'; var bar=document.createElement('div'); bar.style.cssText='flex:none;padding:8px 10px;background:#eef2ff;border-bottom:1px solid #9aa7b8;display:flex;justify-content:flex-start'; var x=document.createElement('button'); x.type='button'; x.textContent=(nl()?'◀ Terug':'◀ Back'); x.style.cssText='font:inherit;font-weight:700;min-height:44px;padding:0 16px;border:2px solid #1e293b;border-radius:12px;background:#fff;color:#1e293b'; var cl=function(){ if(window.__heRouter&&!window.__heRouter.busy()&&/^3d(\/|$)/.test(window.__heRouter.cur())){ window.__heRouter.back(); return; } if(o.parentNode)o.parentNode.removeChild(o); document.body.style.overflow=''; }; x.onclick=cl; bar.appendChild(x); var f=document.createElement('iframe'); f.style.cssText='flex:1;border:0;width:100%'; f.setAttribute('title','3D'); var _lg=lg(); s=s.replace(/location\.hash\.slice\(1\)/g,'(window.__H||"")').replace('history.replaceState(null,"","#"+b.dataset.m);','try{history.replaceState(null,"","#"+b.dataset.m)}catch(_){}').replace('<head>','<head><script>window.__H='+JSON.stringify(h||'')+';window.__LANG='+JSON.stringify(_lg)+';<\/script>'); f.srcdoc=s; o.appendChild(bar); o.appendChild(f); document.body.appendChild(o); document.body.style.overflow='hidden'; }; if(D3){ tx(D3); } else { fetch('3d.html').then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(s){ D3=s; tx(s); }).catch(function(){ var m={nl:'Dit werkt nog niet zonder internet. Probeer het opnieuw als je weer internet hebt.',en:'This does not work without internet yet. Try again when you are back online.',fr:'Ceci ne fonctionne pas encore sans internet. Réessayez quand vous aurez de nouveau internet.',es:'Esto todavía no funciona sin internet. Inténtalo de nuevo cuando tengas internet.',sw:'Hii bado haifanyi kazi bila intaneti. Jaribu tena ukipata intaneti.',tw:'Intanɛt nni hɔ a, eyi nnya nyɛ adwuma. San sɔ hwɛ berɛ a wowɔ intanɛt.',su:'Yi mu walima fɔlɔ xa ɛntɛrɛnɛti mu na. A matɔ sɔnɔn xa ɛntɛrɛnɛti na.'}; tx('<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;padding:32px 20px;font:700 17px/1.5 system-ui,sans-serif;text-align:center;color:#1d2433"><p role="status">'+(m[lg()]||m.en)+'</p></body></html>'); }); } }
+ var D3=null; var D3_SL={pers:'press',was:'washer',besch:'all-protector',start:'all-cooker-start',prem:'all-cooker-premium',kist:'sun-cooker',tap:'suntap'}; function open3d(h){ if(window.__heRouter&&!window.__heRouter.busy()) window.__heRouter.push(h&&D3_SL[h]?('3d/'+D3_SL[h]):'3d'); var tx=function(s){ var old0=document.getElementById('d3ov'); if(old0) old0.remove(); var o=document.createElement('div'); o.id='d3ov'; o.dataset.m=h||''; o.style.cssText='position:fixed;inset:0;z-index:100000;background:#fff;display:flex;flex-direction:column'; var bar=document.createElement('div'); bar.style.cssText='flex:none;padding:8px 10px;background:#eef2ff;border-bottom:1px solid #9aa7b8;display:flex;justify-content:flex-start'; var x=document.createElement('button'); x.type='button'; x.textContent=(nl()?'◀ Terug':'◀ Back'); x.style.cssText='font:inherit;font-weight:700;min-height:44px;padding:0 16px;border:2px solid #1e293b;border-radius:12px;background:#fff;color:#1e293b'; var cl=function(){ if(window.__heRouter&&!window.__heRouter.busy()&&/^3d(\/|$)/.test(window.__heRouter.cur())){ window.__heRouter.back(); return; } if(o.parentNode)o.parentNode.removeChild(o); document.body.style.overflow=''; }; x.onclick=cl; bar.appendChild(x); var f=document.createElement('iframe'); f.style.cssText='flex:1;border:0;width:100%'; f.setAttribute('title','3D'); var _lg=lg(); s=s.replace(/location\.hash\.slice\(1\)/g,'(window.__H||"")').replace('history.replaceState(null,"","#"+b.dataset.m);','try{history.replaceState(null,"","#"+b.dataset.m)}catch(_){}').replace('<head>','<head><script>window.__H='+JSON.stringify(h||'')+';window.__LANG='+JSON.stringify(_lg)+';<\/script>'); f.srcdoc=s; o.appendChild(bar); o.appendChild(f); document.body.appendChild(o); document.body.style.overflow='hidden'; }; if(D3){ tx(D3); } else { fetch('3d.html?v=0.255').then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(s){ D3=s; tx(s); }).catch(function(){ var m={nl:'Dit werkt nog niet zonder internet. Probeer het opnieuw als je weer internet hebt.',en:'This does not work without internet yet. Try again when you are back online.',fr:'Ceci ne fonctionne pas encore sans internet. Réessayez quand vous aurez de nouveau internet.',es:'Esto todavía no funciona sin internet. Inténtalo de nuevo cuando tengas internet.',sw:'Hii bado haifanyi kazi bila intaneti. Jaribu tena ukipata intaneti.',tw:'Intanɛt nni hɔ a, eyi nnya nyɛ adwuma. San sɔ hwɛ berɛ a wowɔ intanɛt.',su:'Yi mu walima fɔlɔ xa ɛntɛrɛnɛti mu na. A matɔ sɔnɔn xa ɛntɛrɛnɛti na.'}; tx('<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;padding:32px 20px;font:700 17px/1.5 system-ui,sans-serif;text-align:center;color:#1d2433"><p role="status">'+(m[lg()]||m.en)+'</p></body></html>'); }); } }
  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href^="3d.html"]'); if(a){ e.preventDefault(); open3d((a.getAttribute('href').split('#')[1])||''); } },true);
  window.__open3d=open3d; if(b3) b3.onclick=function(e){ if(e&&e.preventDefault)e.preventDefault(); open3d(''); };
  document.addEventListener('click',function(){setTimeout(lab,0)}); window.addEventListener('load',function(){setTimeout(lab,100)}); setTimeout(lab,300); lab();
@@ -1741,7 +1746,7 @@ const TRL={}, TRLOAD={}, TRDONE=new Set();
 const trKey=s=>String(s).replace(/<[^>]*>/g,"").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim().replace(/(GH₵|GNF|KSh|€)/g,"¤").replace(/\d{1,3}(?:[   ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)*/g,"#"); /* 0.178: ook bedragen met een spatie als duizendteken (Frans: 1 142) zijn één getal */
 const trFill=(tpl,src)=>{ const s=String(src).replace(/<[^>]*>/g,""), cur=s.match(/GH₵|GNF|KSh|€/g)||[], nums=s.match(/\d{1,3}(?:[   ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)*/g)||[]; let ci=0,ni=0; return tpl.replace(/¤|#/g,m=>m==="¤"?(cur[ci++]||""):(nums[ni++]||"")); };
 const TRX=(src,l)=>{ if(!l||!TRL[l]||typeof src!=="string"||!src) return null; if(/<(li|ul|ol|table|tr|td|div|h3)\b/i.test(src)) return null; const e=TRL[l][trKey(src)]; return e?trFill(e,src):null; };
-function ensureTR(){ ["tw","sw","su","es","fr"].forEach(l=>{ if((uiLang===l||lang===l)&&!TRL[l]&&!TRLOAD[l]){ TRLOAD[l]=1; const s=document.createElement("script"); s.src="tr_"+l+".js?v=0.254"; s.onload=()=>{ try{ TRL[l]=(window.__TRL||{})[l]||{}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=true; ln.textContent=""; } applyAll(); if(window.__draw7) window.__draw7(); if(window.__heRouter) setTimeout(window.__heRouter.refreshTitle,60); }catch(e){} }; s.onerror=()=>{ TRL[l]={}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=false; ln.textContent=({fr:"La traduction n’a pas pu se charger sans internet. Connectez-vous une fois pour la garder sur votre téléphone.",es:"La traducción no se pudo cargar sin internet. Conéctate una vez para guardarla en tu teléfono.",sw:"Tafsiri haikuweza kupakia bila intaneti. Unganisha mara moja ili ihifadhiwe kwenye simu yako.",tw:"Nkyerɛaseɛ no antumi amma a intanɛt nni hɔ. Fa wo ho bɔ intanɛt mpɛn baako na ɛbɛtena wo telefon so.",su:"Xui maliga mu nɔxi faade internɛti mu na. Internɛti sɔtɔ sanya keren alako a xa lu i xa telefɔni ma."})[l]||"Translation file could not load offline. Reconnect once to keep it on your phone."; } }; document.head.appendChild(s); } }); }
+function ensureTR(){ ["tw","sw","su","es","fr"].forEach(l=>{ if((uiLang===l||lang===l)&&!TRL[l]&&!TRLOAD[l]){ TRLOAD[l]=1; const s=document.createElement("script"); s.src="tr_"+l+".js?v=0.255"; s.onload=()=>{ try{ TRL[l]=(window.__TRL||{})[l]||{}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=true; ln.textContent=""; } applyAll(); if(window.__draw7) window.__draw7(); if(window.__heRouter) setTimeout(window.__heRouter.refreshTitle,60); }catch(e){} }; s.onerror=()=>{ TRL[l]={}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=false; ln.textContent=({fr:"La traduction n’a pas pu se charger sans internet. Connectez-vous une fois pour la garder sur votre téléphone.",es:"La traducción no se pudo cargar sin internet. Conéctate una vez para guardarla en tu teléfono.",sw:"Tafsiri haikuweza kupakia bila intaneti. Unganisha mara moja ili ihifadhiwe kwenye simu yako.",tw:"Nkyerɛaseɛ no antumi amma a intanɛt nni hɔ. Fa wo ho bɔ intanɛt mpɛn baako na ɛbɛtena wo telefon so.",su:"Xui maliga mu nɔxi faade internɛti mu na. Internɛti sɔtɔ sanya keren alako a xa lu i xa telefɔni ma."})[l]||"Translation file could not load offline. Reconnect once to keep it on your phone."; } }; document.head.appendChild(s); } }); }
 function trDOM(){ TRDONE.forEach(n=>{ if(n.__o!==undefined&&n.isConnected&&n.nodeValue===n.__t) n.nodeValue=n.__o; }); TRDONE.clear(); const l=uiLang; if(!TRL[l]||l==="en"||l==="nl") return; const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const v=n.nodeValue; if(!v||v.trim().length<3) return NodeFilter.FILTER_REJECT; const p=n.parentNode; if(!p||/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(p.tagName)) return NodeFilter.FILTER_REJECT; if(p.closest&&p.closest('.notr')) return NodeFilter.FILTER_REJECT; return NodeFilter.FILTER_ACCEPT; }}); const list=[]; let n; while((n=w.nextNode())) list.push(n); list.forEach(n=>{ const v=n.nodeValue, lead=v.match(/^\s*/)[0], trail=v.match(/\s*$/)[0], core=v.trim(); let r=TRX(core,l); /* 19-11-2026: was const: de zin-voor-zin vertaling gaf een fout en brak alle vertalingen af */ if(!r&&core.length>18){ /* 30-10-2026: gemengde tekstknoop (deels vertaald, deels Engels): per zin vertalen */ const ps=core.split(/(?<=[.!?])(?=[A-ZÁÉÍÓÚÑÀÂÊÔÇ¡¿])|(?<=[.!?])\s+/); if(ps.length>1){ let ch=false; const o=ps.map(p=>{ const q=TRX(p.trim(),l); if(q){ ch=true; return q; } return p; }); if(ch) r=o.join(" "); } } if(r&&r!==core){ n.__o=v; n.nodeValue=lead+r+trail; n.__t=n.nodeValue; TRDONE.add(n); } }); document.querySelectorAll("[aria-label],[title],[placeholder]").forEach(el=>{ ["aria-label","title","placeholder"].forEach(at=>{ const cur=el.getAttribute(at); if(!cur||cur.trim().length<3) return; const ok="__oa_"+at; if(el[ok]===undefined) el[ok]=cur; const r=TRX(el[ok].trim(),l); if(r&&r!==cur) el.setAttribute(at,r); }); }); }
 const t = k => { if(TX[uiLang]&&TX[uiLang][k]!==undefined) return TX[uiLang][k]; if(lang==="tw"){ const x=TRX(T.en[k],"tw"); if(x) return x; if(T.tw[k]!==undefined) return T.tw[k]; twMiss("t:"+k); return T.en[k]||k; } if(lang==='en'&&uiLang!=='en'){ const x=TRX(T.en[k],uiLang); if(x) return x; } return (T[lang] && T[lang][k]) || T.nl[k] || k; };
 const Xl=(a,b,c)=>lang==="nl"?a:(lang==="tw"?(TRX(b,"tw")||((c===undefined||c==="")?(twMiss(a),b):c)):(TRX(b,uiLang)||b)); /* 30-10-2026: vertaalbestanden eerst; lege Twi-tekst valt terug op Engels */
@@ -6603,7 +6608,7 @@ window.__johnJump=function(mode){
           cb.style.cssText="min-height:44px;padding:6px 14px;border:2px solid #2a78d6;border-radius:10px;background:#fff;color:#1d2433;font:700 14.5px system-ui,sans-serif;cursor:pointer;flex:none";
           cb.onclick=function(){ if(window.__heStopAllAudio) window.__heStopAllAudio(); ov.remove(); document.body.style.overflow=""; if(window.__kruimel) setTimeout(window.__kruimel,40); };
           topBar.appendChild(cb);
-          var fr=document.createElement("iframe"); fr.id="tryout-frame"; fr.src="wat-als/index.html?v=0.254&lang="+encodeURIComponent(lg);
+          var fr=document.createElement("iframe"); fr.id="tryout-frame"; fr.src="wat-als/index.html?v=0.255&lang="+encodeURIComponent(lg);
           fr.setAttribute("title",tryLbls[lg]||tryLbls.en);
           fr.setAttribute("allow","autoplay; fullscreen");
           fr.style.cssText="border:0;width:100%;height:100%;flex:1 1 auto";
@@ -6611,7 +6616,7 @@ window.__johnJump=function(mode){
         } else {
           var cb2=document.getElementById("tryout-close"); if(cb2) cb2.textContent=bh;
           var fr2=document.getElementById("tryout-frame");
-          if(fr2) fr2.src="wat-als/index.html?v=0.254&lang="+encodeURIComponent(lg);
+          if(fr2) fr2.src="wat-als/index.html?v=0.255&lang="+encodeURIComponent(lg);
           ov.hidden=false;
         }
         document.body.style.overflow="hidden";
@@ -6775,7 +6780,7 @@ window.__johnJump=function(mode){
        Het bord wordt één keer opgebouwd en daarna alleen bijgewerkt, zodat het naamveld rustig te typen blijft. */
     var ESB2={
       top:{nl:"Top 10 van alle spelers",en:"Top 10 of all players",fr:"Top 10 de tous les joueurs",es:"Top 10 de todos los jugadores",sw:"Wachezaji 10 bora",tw:"Agorɔfoɔ 10 a wɔdi kan",su:"Agodie kɛɛ 10 singe"},
-      eerlijk:{nl:"Elk spel telt even zwaar. Goed 5 minuten spelen is ongeveer 500 punten; het hoogste is 1000 per spel.",en:"Every game counts the same. Playing well for 5 minutes is about 500 points; the most is 1000 per game."}, /* 0.254 */
+      eerlijk:{nl:"Elk spel telt even zwaar. Goed 5 minuten spelen is ongeveer 500 punten. Speel je langer of beter, dan krijg je meer. Er is geen maximum.",en:"Every game counts the same. Playing well for 5 minutes is about 500 points. Play longer or better and you get more. There is no maximum."}, /* 0.254 */
       mine:{nl:"Jouw scores",en:"Your scores",fr:"Vos scores",es:"Tus puntuaciones",sw:"Alama zako",tw:"Wo nsɛnkyerɛnne",su:"I ya tɔɔnɔe"},
       rec:{nl:"Record",en:"Record",fr:"Record",es:"Récord",sw:"Rekodi",tw:"Rekɔd",su:"Rekɔri"},
       you:{nl:"Jij",en:"You",fr:"Vous",es:"Tú",sw:"Wewe",tw:"Wo",su:"I tan"},
@@ -6926,7 +6931,7 @@ window.__johnJump=function(mode){
         cb.onclick=function(){ if(window.__heStopAllAudio) window.__heStopAllAudio(); ov.remove(); renderEscBoard(); document.body.style.overflow=(escBox&&!escBox.hidden)?"hidden":""; if(window.__kruimel) setTimeout(window.__kruimel,40); };
         topBar.appendChild(cb);
         var fr=document.createElement("iframe"); fr.id="groove-frame";
-        fr.src="groove/index.html?v=0.254&lang="+encodeURIComponent(curLang);
+        fr.src="groove/index.html?v=0.255&lang="+encodeURIComponent(curLang);
         fr.setAttribute("title","Solar Beat");
         fr.setAttribute("allow","autoplay; fullscreen");
         fr.style.cssText="border:0;width:100%;height:100%;flex:1 1 auto";
@@ -6950,7 +6955,7 @@ window.__johnJump=function(mode){
         cb.onclick=function(){ if(window.__heStopAllAudio) window.__heStopAllAudio(); ov.remove(); renderEscBoard(); document.body.style.overflow=(escBox&&!escBox.hidden)?"hidden":""; if(window.__kruimel) setTimeout(window.__kruimel,40); };
         topBar.appendChild(cb);
         var fr=document.createElement("iframe"); fr.id="bouwspel-frame";
-        fr.src="3d.html?mode=bouwspel&lang="+encodeURIComponent(curLang)+"#was";
+        fr.src="3d.html?v=0.255&mode=bouwspel&lang="+encodeURIComponent(curLang)+"#was";
         fr.setAttribute("title",bldLbls[curLang]||"3D Bouwspel");
         fr.style.cssText="border:0;width:100%;height:100%;flex:1 1 auto";
         ov.appendChild(topBar); ov.appendChild(fr); document.body.appendChild(ov);
@@ -6974,7 +6979,7 @@ window.__johnJump=function(mode){
         cb.onclick=function(){ if(window.__heStopAllAudio) window.__heStopAllAudio(); ov.remove(); renderEscBoard(); document.body.style.overflow=(escBox&&!escBox.hidden)?"hidden":""; if(window.__kruimel) setTimeout(window.__kruimel,40); };
         topBar.appendChild(cb);
         var fr=document.createElement("iframe"); fr.id="bdm-frame";
-        fr.src="games/breekt-de-muur.html?v=0.254&lang="+encodeURIComponent(curLang);
+        fr.src="games/breekt-de-muur.html?v=0.255&lang="+encodeURIComponent(curLang);
         fr.setAttribute("title",bdmLbls[curLang]||"Breek de muur");
         fr.style.cssText="border:0;width:100%;height:100%;flex:1 1 auto";
         ov.appendChild(topBar); ov.appendChild(fr); document.body.appendChild(ov);
@@ -6998,7 +7003,7 @@ window.__johnJump=function(mode){
         cb.onclick=function(){ if(window.__heStopAllAudio) window.__heStopAllAudio(); ov.remove(); renderEscBoard(); document.body.style.overflow=(escBox&&!escBox.hidden)?"hidden":""; if(window.__kruimel) setTimeout(window.__kruimel,40); };
         topBar.appendChild(cb);
         var fr=document.createElement("iframe"); fr.id="sdr-frame";
-        fr.src="games/zonne-runner.html?v=0.254&lang="+encodeURIComponent(curLang);
+        fr.src="games/zonne-runner.html?v=0.255&lang="+encodeURIComponent(curLang);
         fr.setAttribute("title",sdrLbls[curLang]||"Zonne-Runner");
         fr.style.cssText="border:0;width:100%;height:100%;flex:1 1 auto";
         ov.appendChild(topBar); ov.appendChild(fr); document.body.appendChild(ov);
@@ -7022,7 +7027,7 @@ window.__johnJump=function(mode){
         cb.onclick=function(){ if(window.__heStopAllAudio) window.__heStopAllAudio(); ov.remove(); renderEscBoard(); document.body.style.overflow=(escBox&&!escBox.hidden)?"hidden":""; if(window.__kruimel) setTimeout(window.__kruimel,40); };
         topBar.appendChild(cb);
         var fr=document.createElement("iframe"); fr.id="kfk-frame";
-        fr.src="games/zonne-flipper.html?v=0.254&lang="+encodeURIComponent(curLang);
+        fr.src="games/zonne-flipper.html?v=0.255&lang="+encodeURIComponent(curLang);
         fr.setAttribute("title",kfkLbls[curLang]||"Zonne-Flipper");
         fr.style.cssText="border:0;width:100%;height:100%;flex:1 1 auto";
         ov.appendChild(topBar); ov.appendChild(fr); document.body.appendChild(ov);
@@ -7866,8 +7871,8 @@ setTimeout(draw,400);
     const _sp = parseInt(localStorage.getItem('he_tts_spd'), 10);
     if (!isNaN(_sp) && _sp >= 0 && _sp < SPEEDS.length) spdIdx = _sp;
   } catch(_){}
-  let ttsMode = 'vet';
-  try { const _m = localStorage.getItem('he_tts_mode'); if (_m === 'tekst' || _m === 'zonder') ttsMode = _m; } catch(_){}
+  let ttsMode = 'vet'; const MODES = ['vet','groot','zin','tekst','zonder'];
+  try { const _m = localStorage.getItem('he_tts_mode'); if (MODES.indexOf(_m) >= 0) ttsMode = _m; } catch(_){}
   let curWrap = null, curBtn = null, paused = false;
   let curChunks = [], curIdx = 0, curVoice = null, runToken = 0;
 
@@ -8056,7 +8061,8 @@ setTimeout(draw,400);
     sg.spans.forEach(sp => sp.classList.add('tts-now'));
     curMark = i;
     try { const sec = sg.block && sg.block.closest && sg.block.closest('.s7sec'), hh = sec && sec.querySelector('h3'), cb = document.querySelector('#story7 .s7calm b'); if (cb && hh) cb.textContent = hh.textContent; } catch(_){}
-    if (ttsMode !== 'vet') return; /* 0.254: zelf rustig lezen: het scherm schuift dan niet mee */
+    try { if (ttsMode === 'zin'){ const z = document.querySelector('#story7 .s7calm b'); if (z) z.textContent = sg.spans.map(x => x.textContent).join(' ').replace(/\s+/g, ' ').trim(); } } catch(_){}
+    if (ttsMode !== 'vet' && ttsMode !== 'groot') return; /* 0.254: zelf rustig lezen: het scherm schuift dan niet mee */
     /* in beeld houden: alleen schuiven als de zin (bijna) buiten het scherm valt */
     try {
       const first = sg.spans[0], last = sg.spans[sg.spans.length - 1];
@@ -8299,14 +8305,14 @@ setTimeout(draw,400);
 
   /* 0.254 (verzoek John 17-12): zelf kiezen hoe je meeluistert: vette zin, gewone tekst of zonder tekst */
   const MODE_TXT = {
-    nl: { h:'Zo luister ik:', vet:'Vette zin loopt mee', tekst:'Gewone tekst', zonder:'Zonder tekst', calm:'De tekst staat uit. Tik op Luister en leun achterover.' },
-    en: { h:'How I listen:', vet:'Bold sentence moves along', tekst:'Plain text', zonder:'No text', calm:'The text is off. Tap Listen and sit back.' }
+    nl: { h:'Zo luister ik:', vet:'Vette zin loopt mee', groot:'Vette zin, grote letters', zin:'Alleen de zin die je hoort', tekst:'Gewone tekst', zonder:'Zonder tekst', calmZin:'Tik op Luister. Hier komt steeds de zin die je hoort.', calm:'De tekst staat uit. Tik op Luister en leun achterover.' },
+    en: { h:'How I listen:', vet:'Bold sentence moves along', groot:'Bold sentence, large letters', zin:'Only the sentence you hear', tekst:'Plain text', zonder:'No text', calmZin:'Tap Listen. The sentence you hear appears here.', calm:'The text is off. Tap Listen and sit back.' }
   };
   function mkModeRow(col){
     const T = MODE_TXT[uiCode()] || MODE_TXT.en;
     const row = document.createElement('div'); row.className = 's7mode tts-skip'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', T.h);
     const lb = document.createElement('span'); lb.className = 's7mode-h'; lb.textContent = T.h; row.appendChild(lb);
-    ['vet', 'tekst', 'zonder'].forEach(k => {
+    MODES.forEach(k => {
       const b = document.createElement('button'); b.type = 'button'; b.dataset.mode = k; b.textContent = T[k];
       b.onclick = (e) => { e.stopPropagation(); ttsMode = k; try { localStorage.setItem('he_tts_mode', k); } catch(_){} applyMode(); };
       row.appendChild(b);
@@ -8319,9 +8325,13 @@ setTimeout(draw,400);
     return box;
   }
   function applyMode(){
-    document.body.classList.toggle('tts-plain', ttsMode !== 'vet');
+    document.body.classList.toggle('tts-plain', ttsMode !== 'vet' && ttsMode !== 'groot');
+    document.body.classList.toggle('tts-groot', ttsMode === 'groot');
     const has = document.body.classList.contains('tts-on');
-    document.querySelectorAll('#story7 .s7col').forEach(c => c.classList.toggle('s7zonder', has && ttsMode === 'zonder'));
+    document.querySelectorAll('#story7 .s7col').forEach(c => { c.classList.toggle('s7zonder', has && (ttsMode === 'zonder' || ttsMode === 'zin')); c.classList.toggle('s7zin', ttsMode === 'zin'); });
+    const MT = MODE_TXT[uiCode()] || MODE_TXT.en;
+    document.querySelectorAll('.s7calm p').forEach(p => { p.textContent = ttsMode === 'zin' ? MT.calmZin : MT.calm; });
+    document.querySelectorAll('.s7calm b').forEach(b => { if (curMark >= 0 && curSegs && curSegs[curMark]) b.textContent = ttsMode === 'zin' ? curSegs[curMark].spans.map(x => x.textContent).join(' ').replace(/\s+/g, ' ').trim() : ''; else b.textContent = ''; });
     document.querySelectorAll('.s7mode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === ttsMode)));
   }
 
@@ -8485,15 +8495,17 @@ setTimeout(draw,400);
   var BASE_TITLE=document.title||'Hi Happy Electra';
   var routing=false;
   /* 0.234: toon = adres van wat nu in beeld is; weg = we gaan zelf een scherm terug (dan niet 'vorige vraag') */
+  var vervang=false;
   var toon='', weg=false, alleenAdres=false, SHIELD_N=2;
   function curShield(){ return (history.state&&typeof history.state.heShield==='number')?history.state.heShield:0; }
-  function houdAdres(){ if(toon&&cur()!==toon){ try{ history.pushState({heRoute:toon},'',baseUrl()+'#'+toon); }catch(_){} } }
+  function houdAdres(){ if(toon&&cur()!==toon){ try{ history.pushState({heRoute:toon,heN:diep()+1},'',baseUrl()+'#'+toon); }catch(_){} } }
+  function diep(){ return (history.state&&typeof history.state.heN==='number')?history.state.heN:0; }
   function ensureShield(){
     if(!toon||!isRoleKey(toon)||cur()!==toon||!prevQBtn()) return;
     var s=curShield();
     while(s<SHIELD_N){
       s++;
-      try{ history.pushState({heRoute:toon,heShield:s},'',baseUrl()+'#'+toon); }catch(_){ break; }
+      try{ history.pushState({heRoute:toon,heShield:s,heN:diep()+1},'',baseUrl()+'#'+toon); }catch(_){ break; }
     }
   }
   function inVragen(){ var c=document.body.classList; return c.contains('kfocus')||c.contains('focuson')||c.contains('washon')||vis(document.getElementById('roledia'))||vis(document.getElementById('washwrap')); }
@@ -8941,7 +8953,9 @@ setTimeout(draw,400);
     var target=r.key;
     toon=target;
     if(cur()===target){ setTitle(r); return; }
-    try{ history.pushState({heRoute:target},'',baseUrl()+(target?'#'+target:'')); }catch(_){}
+    /* 0.255 (John 17-12): een andere knop op het startscherm vervangt het vorige venster; terug gaat dan echt naar het startscherm */
+    var verv=vervang&&!!cur(); vervang=false;
+    try{ history[verv?'replaceState':'pushState']({heRoute:target,heN:verv?Math.max(1,diep()):diep()+1},'',baseUrl()+(target?'#'+target:'')); }catch(_){}
     setTitle(r);
   }
   function back(){
@@ -8952,16 +8966,40 @@ setTimeout(draw,400);
     try{ history.replaceState({heRoute:''},'',baseUrl()); }catch(_){}
     applyRoute('');
   }
+  /* 0.255 (John 17-12): in één keer naar het startscherm, zonder tussenscherm */
   function goHome(){
-    if(!cur()){ applyRoute(''); return; }
-    if(history.state&&typeof history.state.heRoute==='string'){
-      var r=resolve(cur()), sh=curShield();
-      if(r&&r.parent){ try{ weg=true; history.go(-(2+sh)); return; }catch(_){} }
-      try{ weg=true; if(sh>0) history.go(-(1+sh)); else history.back(); return; }catch(_){}
-    }
-    try{ history.replaceState({heRoute:''},'',baseUrl()); }catch(_){}
-    applyRoute('');
+    var pr=routing, n=diep(); routing=true;
+    try{ if(window.__heStopAllAudio) window.__heStopAllAudio(); closeAll(); }catch(_){} finally{ routing=pr; }
+    document.body.style.overflow=''; toon=''; weg=false; setTitle(null);
+    if(window.__kruimel) setTimeout(window.__kruimel,60);
+    if(!cur()) return;
+    if(n>0){ alleenAdres=true; try{ history.go(-n); }catch(_){} }
+    setTimeout(function(){ alleenAdres=false; if(cur()&&!toon){ try{ history.replaceState({heRoute:''},'',baseUrl()); }catch(_){} } },n>0?450:0);
   }
+  var THUIS=/^\s*[◀✕×←]?\s*(terug naar (het )?startscherm|back to (the )?(home|start) ?screen|retour à l.accueil|volver al inicio|rudi (kwenye )?ukurasa wa mwanzo|san kɔ mfiase|gbilen fɔlɔse)/i;
+  window.addEventListener('click',function(e){
+    if(routing||!e.isTrusted) return;
+    var b=e.target&&e.target.closest&&e.target.closest('button,a'); if(!b||!THUIS.test(b.textContent||'')) return;
+    if(isRoleKey(cur())||b.closest('#washwrap,#roledia')||b.id==='kfocusback'&&!/^all-details/.test(cur())){ /* vragenlijst: antwoorden blijven gepauzeerd bewaard; daarna nakijken of we echt thuis zijn */
+      setTimeout(function(){ if(cur()&&!toon||document.getElementById('panelfocus')) goHome(); },700); return; }
+    e.preventDefault(); e.stopImmediatePropagation(); goHome();
+  },true);
+  /* 0.255: staat er nog een venster open op het startscherm en tik je op een andere knop, dan gaat het eerste venster dicht */
+  var HUISKNOP={tourbtn:'tour',story7btn:'story7',r2werk:'earncity',tryoutbtn:'tryout',escapebtn:'relax',worktoggle:'werkplek',kennisbtn:'wash','bb-3d':'d3','bb-prijs':'panel','bb-faq':'panel','bb-part':'panel','bb-werk':'panel','bb-spel':'panel','bb-kaart':'sitekaart',changelogbtn:'changelog',washbtn:'roledia'};
+  window.addEventListener('click',function(e){
+    if(routing||!e.target||!e.target.closest) return;
+    vervang=false;
+    if(document.getElementById('panelfocus')||document.getElementById('sitekaart')) return;
+    var b=e.target.closest('button'); if(!b) return;
+    var k=HUISKNOP[b.id]||(b.closest('#johnslot')?'adNL':(b.closest('#rolegroups')&&b.dataset.r?'roledia':''));
+    if(!k||b.closest('#adNL,#tour,#story7,#washwrap,#escapebox')) return;
+    var y=b.getBoundingClientRect().top, was=cur();
+    routing=true; try{ closeAll(k); }catch(_){} finally{ routing=false; }
+    if(k!=='werkplek'&&e.isTrusted&&window.__workClose) window.__workClose();
+    if(was){ if(k==='werkplek'){ toon=''; try{ history.replaceState({heRoute:'',heN:diep()},'',baseUrl()); }catch(_){} setTitle(null); } else vervang=true; }
+    var b2=b.isConnected?b:document.getElementById(b.id); if(b2){ var dy=b2.getBoundingClientRect().top-y; if(Math.abs(dy)>4) window.scrollBy(0,dy); }
+    if(b2&&b2!==b){ e.preventDefault(); e.stopImmediatePropagation(); b2.click(); }
+  },true);
   window.addEventListener('popstate',function(){
     if(alleenAdres){ alleenAdres=false; return; }
     var zelf=weg; weg=false;
@@ -9025,8 +9063,8 @@ setTimeout(draw,400);
     }
     try{
       history.replaceState({heRoute:''},'',baseUrl());
-      if(r.parent) history.pushState({heRoute:r.parent},'',baseUrl()+'#'+r.parent);
-      history.pushState({heRoute:r.key},'',baseUrl()+'#'+r.key);
+      if(r.parent) history.pushState({heRoute:r.parent,heN:1},'',baseUrl()+'#'+r.parent);
+      history.pushState({heRoute:r.key,heN:r.parent?2:1},'',baseUrl()+'#'+r.key);
     }catch(_){}
     applyRoute(r.key);
   }
@@ -9127,6 +9165,10 @@ setTimeout(draw,400);
 #workwrap .wacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
 #workwrap .wacts button{min-height:44px;padding:8px 14px;border-radius:10px;font-size:14.5px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 #workwrap .wlist{margin:6px 0 10px;padding-left:20px}#workwrap .wlist li{margin:6px 0;line-height:1.45}#workwrap .wlist small{color:var(--muted,#55606e)}
+#workwrap .wcodeacts{margin:8px 0 10px}#workwrap .wcodeacts .btn{width:auto!important;text-decoration:none}
+#workwrap .wcode{font-size:1.25em;letter-spacing:.08em}
+#workwrap .wwipe{margin:22px 0 0;text-align:center}#workwrap .wwipe button{min-height:44px;background:none;border:0;color:var(--muted,#55606e);font:500 14px/1.3 inherit;text-decoration:underline;cursor:pointer}
+#workwrap .wwipebox{margin-top:8px;padding:14px;border:2px solid var(--line,#cbd5e1);border-radius:12px;background:var(--panel,#fff)}
 #workwrap .wstats{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}
 #workwrap .wpill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:var(--panel,#fff);border:1px solid var(--line,#cbd5e1);font-size:13.5px;font-weight:600}
 :root[data-theme="dark"] #workwrap .wshowbtn,:root[data-theme="dark"] #workwrap .wpill{background:#1e293b;color:#f1f5f9;border-color:#475569}
@@ -9137,14 +9179,14 @@ setTimeout(draw,400);
   const K_ON = 'he_workmode', K_HIDE = 'he_workmode_hide';
   const I18N = {
     nl: {
-      btn: 'Bouwhandboek', /* 0.254 (besluit John 17-12): alleen de naam; inhoud blijft */
+      btn: 'Mijn werkplek', /* 0.255 (besluit John 17-12) */
       title: 'Eén open werkplek',
       lead: 'Hier werk je met ons mee op dezelfde pagina als iedereen. Je ziet precies welke afspraken vaststaan, welke cijfers we nog testen en welke taken nu openstaan.',
       how: 'Zo werken we samen:',
       b1: '<b>Eén plek:</b> geen losse bestanden en minder misverstanden in losse chatberichten, want iedereen leest dezelfde tekst.',
       b2: '<b>Eerst meten:</b> we kijken op de binnenplaats wat echt werkt, en jij helpt om schattingen te verbeteren.',
       b3: '<b>Samen testen:</b> je kiest zelf wat je doet en je mag altijd stoppen. Er is niets toegezegd.',
-      foot: 'Tik nog een keer op Bouwhandboek als je weer rustig alleen het verhaal wilt lezen.',
+      foot: 'Tik nog een keer op Mijn werkplek als je weer rustig alleen het verhaal wilt lezen.',
       listen: 'Luister', stop: 'Stop', hide: 'Verberg uitleg', show: 'Toon uitleg',
       ovTitle: 'Jouw overzicht',
       ovLead: 'Geen oordeel, alleen een rustig beeld van wat jij op deze telefoon hebt bekeken of opgeslagen.',
@@ -9153,14 +9195,14 @@ setTimeout(draw,400);
       openTasks: 'Bekijk open taken ▶'
     },
     en: {
-      btn: 'Building handbook',
+      btn: 'My workspace',
       title: 'One open workspace',
       lead: 'Here you work with us on the same page as everyone else. You see which agreements are set, which numbers we are still testing and which tasks are open now.',
       how: 'How we work together:',
       b1: '<b>One place:</b> no loose files and fewer misunderstandings in separate chat messages, because everyone reads the same text.',
       b2: '<b>Measure first:</b> we check in the compound what really works, and you help improve our estimates.',
       b3: '<b>Test together:</b> you choose what you do and you can always stop. Nothing is promised.',
-      foot: 'Tap Building handbook again if you want to calmly read only the story.',
+      foot: 'Tap My workspace again if you want to calmly read only the story.',
       listen: 'Listen', stop: 'Stop', hide: 'Hide explanation', show: 'Show explanation',
       ovTitle: 'Your overview',
       ovLead: 'No judgement, just a calm view of what you have viewed or saved on this phone.',
@@ -9315,12 +9357,12 @@ setTimeout(draw,400);
   /* 0.135: uitleg per regel in Jouw overzicht, vaste code uit wash_visitor_code, tellers verversen vanzelf, Pauze/Verder bij Luister (besluit John 04-12) */
   const X2 = {
     nl:{codeT:'Jouw code', codeE:'Je vaste code op deze telefoon, zonder naam. Noem hem als je ons iets wilt vragen of iets wilt laten weghalen.', codeNone:'Je krijgt hem bij je eerste vraag.',
-        navT:'Startmenu', navV:function(a,b){return a+' van de '+b+' onderdelen bekeken';}, navE:'De knoppen onder Bouwhandboek die je al eens opende.',
+        navT:'Startmenu', navV:function(a,b){return a+' van de '+b+' onderdelen bekeken';}, navE:'De knoppen onder Mijn werkplek die je al eens opende.',
         adT:'Alle details!', adV:function(a,b){return a+' van de '+b+' hoofdstukken geopend';}, adE:'Hoeveel hoofdstukken van Alle details! je al las.',
         qT:'Opgeslagen antwoorden', qE0:'Nog niets opgeslagen.', qEall:'Alles is verstuurd.', qEwait:function(n){return n+' '+(n===1?'wacht':'wachten')+' nog op internet en '+(n===1?'gaat':'gaan')+' vanzelf weg zodra je online bent.';},
         busy:'Je bent nog bezig met een vragenlijst: tik op ▶ Terug naar je vragen bovenaan.', pause:'Pauze', resume:'Verder'},
     en:{codeT:'Your code', codeE:'Your personal code on this phone, with no name. Mention it if you want to ask us something or have something removed.', codeNone:'You get it at your first question.',
-        navT:'Home menu', navV:function(a,b){return a+' of the '+b+' parts viewed';}, navE:'The buttons below Building handbook that you have opened.',
+        navT:'Home menu', navV:function(a,b){return a+' of the '+b+' parts viewed';}, navE:'The buttons below My workspace that you have opened.',
         adT:'All details!', adV:function(a,b){return a+' of the '+b+' chapters opened';}, adE:'How many chapters of All details! you have read.',
         qT:'Saved answers', qE0:'Nothing saved yet.', qEall:'Everything has been sent.', qEwait:function(n){return n+' still '+(n===1?'waits':'wait')+' for internet and will be sent by itself once you are online.';},
         busy:'You are still busy with a questionnaire: tap ▶ Back to your questions at the top.', pause:'Pause', resume:'Resume'},
@@ -9350,6 +9392,29 @@ setTimeout(draw,400);
         qT:'Yabi ramaraxie', qE0:'Fe yo mu ramaraxi fɔlɔ.', qEall:'Birin bara xɛɛ.', qEwait:function(n){return n+' mamɛma internɛti ra, e xɛɛma e yɛtɛ ma i na internɛti sɔtɔ waxatin naxan yi.';},
         busy:'I mu maxɔrinyie raba fɔlɔ: ▶ Gbilen i maxɔrinɛɛ ma bɛlɛxɛ dɔxɔ a ma xun ma.', pause:'Ti dɔnxɔɛ', resume:'Siga a ra'}
   };
+  /* 0.255 (John 17-12): code kopiëren of meteen meesturen, datum bijgewerkt, geruststelling bij slecht bereik en zelf wissen. Andere talen: nog te vertalen, tot dan Engels. */
+  const X3 = {
+    nl:{copy:'Kopieer code', copied:'Gekopieerd', msg:'Stuur bericht met code', wa:function(c){return 'Hallo John, mijn code is '+c+'. Mijn vraag: ';},
+        upT:'Laatst bijgewerkt', upE:'Op deze dag zijn de afspraken, cijfers of taken op deze site voor het laatst aangepast.',
+        off:'Geen internet? Je antwoorden blijven op je telefoon staan tot je weer verbinding hebt.',
+        wipe:'Wis mijn gegevens op deze telefoon', wq:'Weet je het zeker?', wt:'Je code, antwoorden, punten en vinkjes verdwijnen van deze telefoon. Dit kun je niet terugdraaien.',
+        ww:function(n){return n+' '+(n===1?'antwoord is':'antwoorden zijn')+' nog niet verstuurd en '+(n===1?'gaat':'gaan')+' verloren.';},
+        ws:function(c){return 'Wat je al verstuurd hebt, staat bij ons. Wil je dat ook laten weghalen? Bewaar dan eerst je code '+c+' en stuur ons een bericht.';}, yes:'Ja, wis alles hier', no:'Nee, bewaar alles'},
+    en:{copy:'Copy code', copied:'Copied', msg:'Send message with code', wa:function(c){return 'Hello John, my code is '+c+'. My question: ';},
+        upT:'Last updated', upE:'On this day the agreements, numbers or tasks on this site were last changed.',
+        off:'No internet? Your answers stay on your phone until you are connected again.',
+        wipe:'Erase my data on this phone', wq:'Are you sure?', wt:'Your code, answers, points and ticks will disappear from this phone. You cannot undo this.',
+        ww:function(n){return n+' '+(n===1?'answer has':'answers have')+' not been sent yet and will be lost.';},
+        ws:function(c){return 'What you already sent is with us. Want that removed too? Then first keep your code '+c+' and send us a message.';}, yes:'Yes, erase everything here', no:'No, keep everything'}
+  };
+  function wisAlles(){
+    try{
+      var weg=[]; for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k && !/^(he_lang|electraTheme)$/.test(k)) weg.push(k); }
+      weg.forEach(function(k){ localStorage.removeItem(k); });
+      for(var j=sessionStorage.length-1;j>=0;j--) sessionStorage.removeItem(sessionStorage.key(j));
+    }catch(e){}
+    location.replace(location.pathname);
+  }
   function getCode2(){
     try{ var v = lsG('wash_visitor_code'); if(v){ try{ v = JSON.parse(v); }catch(e){} if(v) return String(v); } }catch(e){}
     return getCode();
@@ -9365,22 +9430,40 @@ setTimeout(draw,400);
   }
   function ovHTML(L, X){
     var code = getCode2(), navC = getCount('he_seen_nav'), adC = getCount('he_seen_ad'), qs = qStats();
+    var Z = X3[curLg()] || X3.en, up = (window.__heStamp && window.__heStamp()) || '';
     var li = function(t,v,e){ return '<li><b>'+t+':</b> '+v+'<br><small>'+e+'</small></li>'; };
     return '<h3><span class="hico hico-document" aria-hidden="true"></span>'+L.ovTitle+'</h3>'
       + '<p>'+L.ovLead+'</p>'
       + '<ul class="wlist">'
-      + li(X.codeT, code ? '<b>'+code+'</b>' : X.codeNone, X.codeE)
+      + li(X.codeT, code ? '<b class="wcode notr">'+code+'</b>' : X.codeNone, X.codeE + (code ? '</small><span class="wacts wcodeacts"><button type="button" class="btn" id="workcopy">'+Z.copy+'</button><a class="btn" id="workmsg" target="_blank" rel="noopener" href="https://wa.me/31623164839?text='+encodeURIComponent(Z.wa(code))+'">'+Z.msg+'</a></span><small>' : ''))
+      + (up ? li(Z.upT, up, Z.upE) : '')
       + li(X.navT, X.navV(Math.min(navC,8),8), X.navE)
       + li(X.adT, X.adV(Math.min(adC,11),11), X.adE) /* 0.180: 11 hoofdstukken (hoofdstuk 12 weg) */
-      + li(X.qT, String(qs.n), qs.n===0 ? X.qE0 : (qs.wait ? X.qEwait(qs.wait) : X.qEall))
+      + li(X.qT, String(qs.n), qs.n===0 ? X.qE0 : (qs.wait ? X.qEwait(qs.wait) : X.qEall) + '<br>' + Z.off)
       + '</ul>'
       + (qs.busy ? '<p><small>'+X.busy+'</small></p>' : '')
-      + '<div class="wacts"><button type="button" class="btn primary" id="workgotasks">'+L.openTasks+'</button></div>';
+      + '<div class="wacts"><button type="button" class="btn primary" id="workgotasks">'+L.openTasks+'</button></div>'
+      + '<p class="wwipe"><button type="button" id="workwipe" aria-expanded="false">'+Z.wipe+'</button></p>'
+      + '<div class="wwipebox" id="workwipebox" hidden role="group" aria-label="'+Z.wq+'"><p><b>'+Z.wq+'</b></p><p>'+Z.wt+'</p>'+(qs.wait ? '<p><b>'+Z.ww(qs.wait)+'</b></p>' : '')+(code ? '<p>'+Z.ws(code)+'</p>' : '')
+      + '<div class="wacts"><button type="button" class="btn primary" id="workwipeno">'+Z.no+'</button><button type="button" class="btn" id="workwipeyes">'+Z.yes+'</button></div></div>';
   }
   var lastSig = '';
   function sigNow(){ var qs=qStats(); return [getCode2(),getCount('he_seen_nav'),getCount('he_seen_ad'),qs.n,qs.wait,qs.busy,curLg()].join('|'); }
-  function bindGo(){ var gt = document.getElementById('workgotasks'); if(gt) gt.onclick = function(){ var wb = document.querySelector('#bi-werk button'); if(wb) wb.click(); }; }
-  function refreshOv(){
+  function bindGo(){ var gt = document.getElementById('workgotasks'); if(gt) gt.onclick = function(){ var wb = document.querySelector('#bi-werk button'); if(wb) wb.click(); };
+    var Z = X3[curLg()] || X3.en, cp = document.getElementById('workcopy'), code = getCode2();
+    if(cp) cp.onclick = function(){
+      var ok = function(){ cp.textContent = Z.copied; setTimeout(function(){ cp.textContent = Z.copy; }, 2500); };
+      var oud = function(){ var ta=document.createElement('textarea'); ta.value=code; ta.style.cssText='position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); try{ if(document.execCommand('copy')) ok(); }catch(e){} ta.remove(); };
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(ok, oud); else oud();
+    };
+    var ww = document.getElementById('workwipe'), bx = document.getElementById('workwipebox');
+    if(ww && bx){
+      ww.onclick = function(){ bx.hidden = !bx.hidden; ww.setAttribute('aria-expanded', String(!bx.hidden)); if(!bx.hidden) bx.scrollIntoView({behavior:'smooth', block:'center'}); };
+      document.getElementById('workwipeno').onclick = function(){ bx.hidden = true; ww.setAttribute('aria-expanded','false'); };
+      document.getElementById('workwipeyes').onclick = wisAlles;
+    }
+  }
+  function refreshOv(){ var bx0 = document.getElementById('workwipebox'); if(bx0 && !bx0.hidden) return;
     var ov = document.getElementById('workov'); if(!ov) return; var s2 = sigNow(); if(s2===lastSig) return; lastSig = s2;
     var lg = curLg(); ov.innerHTML = ovHTML(I18N[lg]||I18N.en, X2[lg]||X2.en); bindGo();
   }
@@ -9435,6 +9518,7 @@ setTimeout(draw,400);
     bindGo();
   }
   window.__drawWorkMode = drawWorkMode;
+  window.__workClose = function(){ if(lsG(K_ON) === '1'){ stopSpeak(); lsS(K_ON, '0'); drawWorkMode(); } };
   document.addEventListener('click', function(e){
     if(e.target && e.target.closest && e.target.closest('#reset, #bi-reset')){
       stopSpeak(); lsR(K_ON); lsR(K_HIDE); setTimeout(drawWorkMode, 50);
@@ -9464,7 +9548,7 @@ window.HE_PN={"fr": [["All-Cooker Premium", "Tout-Cuiseur Premium"], ["All-Cooke
 (function(){
   var ITEMS=[
     ['m','#bb-prijs','Price list'],['m','#bb-werk','Work with us'],['m','#bb-spel','Rules'],['m','#bb-faq','Frequently asked questions'],['m','#reset','Start again'],
-    ['m','#johnslot button','All details!'],['m','#kennisbtn','Get to know John and Hi Happy Electra'],['m','#story7btn','Our story (8 minutes to read)'],['m','#worktoggle','Building handbook'],
+    ['m','#johnslot button','All details!'],['m','#kennisbtn','Get to know John and Hi Happy Electra'],['m','#story7btn','Our story (8 minutes to read)'],['m','#worktoggle','My workspace'],
     ['p','SunSpin','Solar washing machine (we call ours Sun­Spin)'],['p','All-Protector','All-Protector (protects your own kettle)'],['p','All-Cooker','All-Cooker (for your own rice cooker)'],['p','Sun-Cooker','Sun-Cooker'],['p','SunTap','SunTap (hot water tap)'],
     ['k','Wet Clothes Press'],['k','solar washing machine'],['k','fixed fee'],['k','What does a subscription cost?'],['k','Do I have to pay a deposit or take a loan?'],['k','What if the machine breaks down?'],
     ['k','Washing on your compound'],['k','How many families live on your compound?'],['k','Washerwomen'],['k','Builder & young adult'],['k','Nothing has been promised:'],['k','Each task shows the amount in advance.'],
@@ -10236,5 +10320,5 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
  /* het mijlpaal-vinkje (#bbar > .bitem) blijft werken: tegels staan in #mtegels, daarom ook die selector */
 })();
 </script>
-<script src="wordfix.js?v=0.254"></script>
+<script src="wordfix.js?v=0.255"></script>
 </body></html>

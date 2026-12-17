@@ -56,7 +56,8 @@ body.bouwspel #d3crumb{display:none!important}
 #bs-cards svg{width:54px;height:54px;flex:none}
 #bs-cards button.ok{background:#e6f6ec;border-color:#1e8a4a}#bs-cards button.err{background:#fff3e6;border-color:#d97706;opacity:.6}
 .bs-slot.vast{background:#fff3c4;border-color:#c98a00}
-#isobar{position:absolute;left:10px;top:10px;z-index:5;min-height:44px;padding:8px 14px;font-weight:700;font-size:15px;background:#fff;border:2px solid #2a3a8f;border-radius:10px}
+#isomini{position:absolute;left:10px;top:10px;z-index:4;padding:0;margin:0;background:transparent;border:2px solid #2a3a8f;border-radius:4px;overflow:hidden;cursor:pointer;min-height:0;box-sizing:border-box}#isomini[hidden]{display:none}#isomini svg{position:absolute;inset:0;width:100%;height:100%}#isomini span{position:absolute;left:0;right:0;bottom:0;padding:2px 4px;background:rgba(255,255,255,.9);color:#1d2433;font:700 12.5px/1.25 system-ui,sans-serif;text-align:center}
+#isobar{position:absolute;left:10px;bottom:10px;z-index:5;min-height:44px;padding:8px 14px;font-weight:700;font-size:15px;background:#fff;border:2px solid #2a3a8f;border-radius:10px}
 #view{position:relative}
 body.bouwspel header,body.bouwspel #navwrap,body.bouwspel #info,body.bouwspel .bar,body.bouwspel #partlistwrap,body.bouwspel #titel,body.bouwspel #tekst,body.bouwspel #controle,body.bouwspel .sm{display:none!important}
 body.bouwspel{position:relative}
@@ -7832,6 +7833,11 @@ const Q=new URLSearchParams(location.search), SHOT=Q.get("shot");
 const view=document.getElementById("view"); if(SHOT){ view.style.height="100vh"; view.style.border="0"; document.body.style.background="transparent"; }
 const scene=new THREE.Scene(); if(!SHOT) scene.background=new THREE.Color(0xf6f3ec);
 const cam=new THREE.PerspectiveCamera(32,1,10,60000);
+/* 0.255: lukt 3D niet op dit toestel, dan een duidelijke melding in plaats van een leeg vak */
+let _ok=false; try{ const _t=document.createElement("canvas"); _ok=!!(_t.getContext("webgl2")||_t.getContext("webgl")); }catch(_){}
+if(!_ok){ const _l=(window.__LANG||new URLSearchParams(location.search).get("lang")||"nl"), _m=_l==="nl"?["Dit toestel kan de 3D-tekening nu niet laten zien.","Sluit andere apps of vensters en probeer het opnieuw, of open de site in Chrome of Safari.","Probeer opnieuw"]:["This device cannot show the 3D drawing right now.","Close other apps or windows and try again, or open the site in Chrome or Safari.","Try again"];
+ const _d=document.createElement("div"); _d.setAttribute("role","status"); _d.style.cssText="position:fixed;inset:0;z-index:99;background:#fff;color:#1d2433;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;font:600 18px/1.5 system-ui,sans-serif";
+ _d.innerHTML="<b>"+_m[0]+"</b><span style='font-weight:400'>"+_m[1]+"</span><button type='button' style='min-height:48px;padding:8px 20px;border:2px solid #2a3a8f;border-radius:12px;background:#fff;font:inherit;color:inherit'>"+_m[2]+"</button>"; _d.querySelector("button").onclick=()=>location.reload(); document.body.appendChild(_d); }
 const ren=new THREE.WebGLRenderer({antialias:true,alpha:!!SHOT,preserveDrawingBuffer:!!SHOT}); ren.setPixelRatio(SHOT?1:Math.min(2,window.devicePixelRatio||1)); if(SHOT) ren.setClearColor(0x000000,0);
 view.appendChild(ren.domElement);
 scene.add(new THREE.HemisphereLight(0xffffff,0xb8a98e,1.15)); const sun=new THREE.DirectionalLight(0xffffff,0.55); sun.position.set(1200,2600,1800); scene.add(sun);
@@ -8196,6 +8202,35 @@ function isoleer(o){
  ISO=o||null; PARTS.forEach(p=>{ p.visible=!o||p===o; });
  const lb=document.getElementById("maten"); if(LAB) LAB.visible=!o&&!!(lb&&lb.checked); if(grid) grid.visible=!o;
  const b=document.getElementById("isobar"); if(b) b.hidden=!o;
+ miniZet();
+}
+/* 0.255 (verzoek John 17-12): bij één onderdeel staat links boven klein de hele machine, met een pijl naar dit onderdeel */
+let MINI=null; const mcam=new THREE.PerspectiveCamera(34,1,10,90000);
+function miniMaat(){ const W=view.clientWidth,H=view.clientHeight, breed=W>H*1.15; return {W,H,breed,s:Math.round(breed?Math.min(W*0.36,H-20,460):Math.min(W*0.46,H*0.42,230))}; }
+function miniZet(){
+ if(SHOT||document.body.classList.contains("bouwspel")) return;
+ if(!MINI){ MINI=document.createElement("button"); MINI.type="button"; MINI.id="isomini"; MINI.innerHTML='<svg aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path class="p"/><path class="k"/><circle class="c"/></g><g fill="none" stroke="#d9480f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path class="p"/><path class="k"/><circle class="c"/></g></svg><span></span>'; MINI.onclick=e=>{ e.stopPropagation(); heleMachine(); }; view.appendChild(MINI); }
+ MINI.hidden=!ISO; MINI._ver=false; cam.clearViewOffset(); if(!ISO) return;
+ const l=(window.__LANG||Q.get("lang")||"nl"); MINI.querySelector("span").textContent=l==="nl"?"Hier zit dit onderdeel":"This part is here"; MINI.setAttribute("aria-label",l==="nl"?"Hele machine tonen":"Show whole machine");
+ const bb=new THREE.Box3(); PARTS.forEach(p=>bb.expandByObject(p)); const sp=bb.getBoundingSphere(new THREE.Sphere()); MINI._c=sp.center.clone(); MINI._r=sp.radius; MINI._o=new THREE.Box3().setFromObject(ISO).getCenter(new THREE.Vector3());
+}
+function miniTeken(){
+ if(!ISO||!MINI||MINI.hidden) return;
+ const m=miniMaat(), s=m.s; if(s<60) return; MINI.style.width=MINI.style.height=s+"px";
+ if(m.breed) cam.setViewOffset(m.W,m.H,-s/2,0,m.W,m.H); else cam.setViewOffset(m.W,m.H,-m.W*0.14,-m.H*0.14-s*0.4,m.W*1.28,m.H*1.28);
+ const a0=window.__th0!==undefined?window.__th0:-0.85, p0=window.__ph0!==undefined?window.__ph0:1.08, c=MINI._ver?MINI._c:(window.__c0||MINI._c), d=MINI._ver?MINI._r/Math.sin(17*Math.PI/180)*0.93:(window.__R0||MINI._r*3)*Math.tan(cam.fov*Math.PI/360)/Math.tan(17*Math.PI/180);
+ mcam.position.set(c.x+d*Math.sin(p0)*Math.sin(a0),c.y+d*Math.cos(p0),c.z+d*Math.sin(p0)*Math.cos(a0)); mcam.lookAt(c); mcam.updateMatrixWorld();
+ if(!MINI._ver){ const t=MINI._o.clone().project(mcam); if(Math.abs(t.x)>0.86||Math.abs(t.y)>0.8){ MINI._ver=true; return miniTeken(); } }
+ PARTS.forEach(p=>{ p.visible=true; });
+ ren.setScissorTest(true); ren.setScissor(10,m.H-10-s,s,s); ren.setViewport(10,m.H-10-s,s,s); ren.render(scene,mcam);
+ ren.setScissorTest(false); ren.setViewport(0,0,m.W,m.H); PARTS.forEach(p=>{ p.visible=p===ISO; });
+ const v=MINI._o.clone().project(mcam), x=(v.x+1)/2*s, y=(1-v.y)/2*s; let dx=x-s/2, dy=y-s/2, n=Math.hypot(dx,dy); if(n<8){ dx=0.7; dy=-0.7; n=1; } dx/=n; dy/=n;
+ const L=Math.max(34,s*0.24); let bx=x+dx*L, by=y+dy*L; if(bx<8||by<8||bx>s-8||by>s-26){ bx=x-dx*L; by=y-dy*L; }
+ const q=Math.hypot(x-bx,y-by)||1, ux=(x-bx)/q, uy=(y-by)/q, ex=x-ux*9, ey=y-uy*9, h=11;
+ const sig=[s,Math.round(x),Math.round(y)].join(); if(MINI._sig===sig) return; MINI._sig=sig;
+ MINI.querySelector("svg").setAttribute("viewBox","0 0 "+s+" "+s);
+ MINI.querySelectorAll(".p").forEach(e=>e.setAttribute("d","M"+bx+" "+by+" L"+ex+" "+ey)); MINI.querySelectorAll(".k").forEach(e=>e.setAttribute("d","M"+(ex-ux*h-uy*h*0.7)+" "+(ey-uy*h+ux*h*0.7)+" L"+ex+" "+ey+" L"+(ex-ux*h+uy*h*0.7)+" "+(ey-uy*h-ux*h*0.7)));
+ MINI.querySelectorAll(".c").forEach(e=>{ e.setAttribute("cx",x); e.setAttribute("cy",y); e.setAttribute("r",5); });
 }
 function heleMachine(){ isoleer(null); if(window.__c0) tgt.copy(window.__c0); if(window.__R0) R=window.__R0; const l=document.getElementById("partlist"); if(l) l.querySelectorAll("button").forEach(x=>x.classList.remove("active")); }
 function persAnim(rows){ const f=n=>PARTS[rows.findIndex(r=>r.nm.startsWith(n))];
@@ -8815,7 +8850,7 @@ if(BOUW && !SHOT){
  window.__BS={game:()=>game,icon:()=>GAMES[game].icons[curStep],step:()=>curStep,total:()=>STEPS.length,word:()=>curStep<STEPS.length?BS_WORDS[curStep][0]:"",inst:()=>INSTS[instIdx],womanShown:()=>womanShown,skipToEnd:()=>{ anim=null; STEPS.forEach(st=>st.items.forEach(it=>{ it.o.visible=true; it.o.position.copy(it.origPos); it.o.rotation.copy(it.origRot); it.o.scale.copy(it.origScale); })); curStep=STEPS.length; startRound(); }};
 }
 if(SHOT){ LAB.visible=Q.get("lab")==="1"; grid.visible=false; const v=Q.get("v"); if(v==="zij"){th=0;ph=Math.PI/2;} else if(v==="boven"){th=0;ph=0.06;} else if(v==="voor"){th=-Math.PI/2;ph=Math.PI/2;} }
-(function loop(){ if(bsTick) bsTick(); place(); ren.render(scene,cam); if(!SHOT) requestAnimationFrame(loop); else window.__done=true; })();
+(function loop(){ if(bsTick) bsTick(); place(); ren.render(scene,cam); miniTeken(); if(!SHOT) requestAnimationFrame(loop); else window.__done=true; })();
 })();
 </script>
 

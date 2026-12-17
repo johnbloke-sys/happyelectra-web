@@ -13,11 +13,11 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
 $GAMES = ['bouw', 'groove', 'bdm', 'runner', 'flipper'];
-// 17-12-2026 (verzoek John): elk spel telt even zwaar. Zelfde som als games/punten.js: de score van ongeveer 5 minuten spelen is 500 punten, hoogstens 1000.
+// 17-12-2026 (verzoek John): elk spel telt even zwaar. Zelfde som als games/punten.js: de score van ongeveer 5 minuten spelen is 500 punten, zonder maximum (0.255).
 // Opgeslagen blijft de spelscore zelf; omrekenen gebeurt alleen bij het tonen, dus oude scores tellen eerlijk mee.
-$REF = ['bouw' => 500, 'groove' => 450, 'bdm' => 1200, 'runner' => 1300, 'flipper' => 25000];
-function he_punten($g, $v) { global $REF; return (isset($REF[$g]) && $v > 0) ? (int)round(1000 * $v / ($v + $REF[$g])) : 0; }
-$MAXSCORE = 1000000;   // grens per spel tegen onzin-getallen
+$REF = ['bouw' => 500, 'groove' => 450, 'bdm' => 2500, 'runner' => 1300, 'flipper' => 25000];
+function he_punten($g, $v) { global $REF; return (isset($REF[$g]) && $v > 0) ? (int)round(500 * $v / $REF[$g]) : 0; }
+$MAXSCORE = 10000000;   // grens per spel tegen onzin-getallen
 $MAXPLAYERS = 5000;    // daarna vallen de oudste spelers zonder punten weg
 $BLOCK = ['fuck', 'shit', 'kut', 'hoer', 'nigger', 'nigga', 'kanker', 'putain', 'merde', 'connard', 'pute']; // ruwe woorden (uitbreidbaar)
 

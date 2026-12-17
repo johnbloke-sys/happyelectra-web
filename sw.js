@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zonton-pwa-v2-0254';
+const CACHE_NAME = 'zonton-pwa-v2-0255';
 /* 0.163: alleen wat nodig is om de site te openen; de 3D-pagina en de vertalingen worden pas geladen als iemand ze kiest.
    0.165 (besluit John 11-12): de startpagina maar één keer opslaan, en de Try-out Show pas als iemand hem opent (dan bewaart de offline-opslag hem vanzelf). 
    0.176: hersteld (was per ongeluk leeg sinds 0.169); het bestand met de getallen (rekenhart.js) ook meteen opslaan.
@@ -7,11 +7,11 @@ const CORE_ASSETS = [
   './',
   './manifest.json',
   './icon-192.png',
-  './rekenhart.js?v=0.254',
-  './games/punten.js?v=0.254',
-  './wassom.js?v=0.254',
-  './veranderd.js?v=0.254',
-  './mijlpalen.js?v=0.254',
+  './rekenhart.js?v=0.255',
+  './games/punten.js?v=0.255',
+  './wassom.js?v=0.255',
+  './veranderd.js?v=0.255',
+  './mijlpalen.js?v=0.255',
   './wat-als/teaser.html',
   './wat-als/trailer.html'
 ];
@@ -58,7 +58,8 @@ self.addEventListener('fetch', (event) => {
 
   // Network-first: updates are visible immediately when online, with offline cache fallback
   event.respondWith(
-    fetch(req)
+    /* 0.255: pagina's altijd vers bij de server navragen, zodat een oude 3D-pagina of film niet uit de browser-opslag komt */
+    (req.mode === 'navigate' ? fetch(req.url, { cache: 'no-cache', credentials: 'same-origin', redirect: 'manual' }).then((r) => (r.type === 'opaqueredirect' ? fetch(req) : r)) : fetch(req))
       .then((res) => {
         if (res && res.status === 200 && res.type === 'basic') {
           const copy = res.clone();

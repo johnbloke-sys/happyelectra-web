@@ -46,7 +46,7 @@
 <style id="ios-game">button{touch-action:manipulation;-webkit-user-select:none;user-select:none}@supports (-webkit-touch-callout: none){input,select,textarea{font-size:max(16px,1em)!important}}</style><script>(function(){function s(){var h=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;if(h)document.documentElement.style.setProperty("--vh",(h*0.01)+"px");}s();window.addEventListener("resize",s);window.addEventListener("orientationchange",s);if(window.visualViewport)window.visualViewport.addEventListener("resize",s);})();</script>
 </head>
 <body>
-<script src="punten.js?v=0.254"></script>
+<script src="punten.js?v=0.255"></script>
 
 <!-- === START: BREEK DE MUUR (AFRIKAANSE STREET-ART EDITIE) === -->
 <section id="bdm-root" aria-label="Breek de muur - Giro Breakout">
@@ -645,6 +645,15 @@
       let running = false;
       /* 0.219 (Stijlgids: betere spelers meer punten): reeks stenen zonder het paneel te raken telt op, snelle winst en overgebleven levens geven bonus */
       let chain = 0;
+      /* 0.255 (John 17-12): elke ronde sneller, en binnen een ronde van rustig naar snel. Snelheid gaat per seconde, dus op elke telefoon gelijk */
+      let round = 1, nextT = null;
+      const R_TXT = { nl:['Ronde','sneller!'], en:['Round','faster!'], fr:['Manche','plus vite !'], es:['Ronda','¡más rápido!'], sw:['Raundi','haraka zaidi!'], tw:['Round','ntɛmntɛm!'], su:['Round','mafuren!'] }[UI_LANG] || ['Round','faster!'];
+      function snelheid() { const weg = bricks.length ? bricks.filter(b => !b.alive).length / bricks.length : 0; return Math.min(10.5, 3.7 * (1 + 0.16 * (round - 1)) * (1 + 0.55 * weg)); }
+      function zetSnelheid() {
+        const v = snelheid(); let a = Math.hypot(ball.vx, ball.vy) || 1;
+        ball.vx *= v / a; ball.vy *= v / a;
+        const min = v * 0.42; if (Math.abs(ball.vy) < min) { ball.vy = (ball.vy < 0 ? -1 : 1) * min; ball.vx = (ball.vx < 0 ? -1 : 1) * Math.sqrt(v * v - min * min); }
+      }
       let playMs = 0, lastTs = 0;
       let rafId = null;
 
@@ -679,7 +688,7 @@
       function resetGame() {
         score = 0;
         lives = 3;
-        chain = 0; playMs = 0; lastTs = 0;
+        chain = 0; playMs = 0; lastTs = 0; round = 1; clearTimeout(nextT); nextT = null;
         initBricks();
         paddle.x = (W - paddle.w) / 2;
         resetBall();
@@ -689,7 +698,7 @@
       }
 
       function updateHud(text) {
-        scoreEl.textContent = score + ' pt';
+        scoreEl.textContent = score + ' pt · ' + R_TXT[0] + ' ' + round;
         if (score > 0) {
           try {
             const k = 'he_game_scores_v1';
@@ -801,9 +810,18 @@
       function step(ts) {
         if (typeof ts === 'number') { if (lastTs && ts - lastTs < 250) playMs += ts - lastTs; lastTs = ts; }
         if (!running) return;
-
-        ball.x += ball.vx;
-        ball.y += ball.vy;
+        const dt = (typeof ts === 'number' && prevTs && ts - prevTs < 250) ? (ts - prevTs) / 16.667 : 1; prevTs = typeof ts === 'number' ? ts : 0;
+        const deel = Math.max(1, Math.ceil(snelheid() * dt / 5));
+        for (let k = 0; k < deel; k++) { if (!beweeg(dt / deel)) return; }
+        draw();
+        rafId = requestAnimationFrame(step);
+      }
+      let prevTs = 0;
+      /* één klein stapje van de bal; geeft false als het spel of de ronde stopt */
+      function beweeg(f) {
+        zetSnelheid();
+        ball.x += ball.vx * f;
+        ball.y += ball.vy * f;
 
         // Zijwanden & plafond
         if (ball.x - ball.r < 0) { ball.x = ball.r; ball.vx *= -1; beep(260, 0.05); }
@@ -839,7 +857,7 @@
             b.alive = false;
             ball.vy *= -1;
             chain = Math.min(5, chain + 1);
-            score += 13 * chain; /* 30 stenen in plaats van 40: samen evenveel punten */
+            score += Math.round(13 * chain * (1 + 0.25 * (round - 1))); /* 30 stenen in plaats van 40: samen evenveel punten */
             const c = concepts[b.conceptIndex];
             const baseWord = c[pair.baseKey];
             const localWord = c[pair.localKey];
@@ -851,16 +869,16 @@
 
         // Gewonnen?
         if (bricks.every(b => !b.alive)) {
-          running = false;
-          playBtn.textContent = U.again;
           beep(660, 0.15);
           setTimeout(() => beep(880, 0.25), 140);
           const secs = Math.round(playMs / 1000);
           const bonus = lives * 100 + Math.max(0, 240 - secs) * 2;
           score += bonus;
-          updateHud(U.win + bonus + U.pt + bordTekst());
-          draw();
-          return;
+          round++; playMs = 0; chain = 0; lives = Math.min(5, lives + 1);
+          updateHud(U.win + bonus + U.pt + '. ' + R_TXT[0] + ' ' + round + ': ' + R_TXT[1]);
+          draw(); running = false; playBtn.disabled = true;
+          nextT = setTimeout(() => { nextT = null; playBtn.disabled = false; initBricks(); resetBall(); lastTs = 0; prevTs = 0; running = true; updateHud(R_TXT[0] + ' ' + round + ' · ' + R_TXT[1] + bordTekst()); rafId = requestAnimationFrame(step); }, 2200);
+          return false;
         }
 
         // Bal gemist
@@ -873,15 +891,14 @@
             playBtn.textContent = U.again;
             updateHud(U.rain + bordTekst());
             draw();
-            return;
+            return false;
           } else {
             resetBall();
             updateHud(U.miss);
           }
         }
 
-        draw();
-        rafId = requestAnimationFrame(step);
+        return true;
       }
 
       // Besturing: touch, muis en pijltjestoetsen
@@ -929,6 +946,7 @@
         running = !running;
         playBtn.textContent = running ? U.pause : U.start;
         if (running) {
+          prevTs = 0; lastTs = 0;
           beep(500, 0.06);
           rafId = requestAnimationFrame(step);
         } else {
