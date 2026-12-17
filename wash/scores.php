@@ -13,6 +13,10 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
 $GAMES = ['bouw', 'groove', 'bdm', 'runner', 'flipper'];
+// 17-12-2026 (verzoek John): elk spel telt even zwaar. Zelfde som als games/punten.js: de score van ongeveer 5 minuten spelen is 500 punten, hoogstens 1000.
+// Opgeslagen blijft de spelscore zelf; omrekenen gebeurt alleen bij het tonen, dus oude scores tellen eerlijk mee.
+$REF = ['bouw' => 500, 'groove' => 450, 'bdm' => 1200, 'runner' => 1300, 'flipper' => 25000];
+function he_punten($g, $v) { global $REF; return (isset($REF[$g]) && $v > 0) ? (int)round(1000 * $v / ($v + $REF[$g])) : 0; }
 $MAXSCORE = 1000000;   // grens per spel tegen onzin-getallen
 $MAXPLAYERS = 5000;    // daarna vallen de oudste spelers zonder punten weg
 $BLOCK = ['fuck', 'shit', 'kut', 'hoer', 'nigger', 'nigga', 'kanker', 'putain', 'merde', 'connard', 'pute']; // ruwe woorden (uitbreidbaar)
@@ -105,7 +109,7 @@ flock($fp, LOCK_UN); fclose($fp);
 $rows = [];
 foreach ($db['p'] as $k => $p) {
   $tot = 0; $s = [];
-  foreach ($GAMES as $g) { $v = isset($p['s'][$g]) ? (int)$p['s'][$g] : 0; $s[$g] = $v; $tot += $v; }
+  foreach ($GAMES as $g) { $v = he_punten($g, isset($p['s'][$g]) ? (int)$p['s'][$g] : 0); $s[$g] = $v; $tot += $v; }
   if ($tot <= 0) continue;
   $rows[] = ['k' => $k, 'n' => (isset($p['n']) && $p['n'] !== '') ? $p['n'] : '', 'tot' => $tot, 's' => $s];
 }

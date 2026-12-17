@@ -35,7 +35,7 @@
       min-height: 100vh;
       min-height: calc(var(--vh, 1vh) * 100);
       min-height: 100dvh;
-      padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
       background: #e7decb;
       display: flex;
       align-items: center;
@@ -46,6 +46,7 @@
 <style id="ios-game">button{touch-action:manipulation;-webkit-user-select:none;user-select:none}@supports (-webkit-touch-callout: none){input,select,textarea{font-size:max(16px,1em)!important}}</style><script>(function(){function s(){var h=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;if(h)document.documentElement.style.setProperty("--vh",(h*0.01)+"px");}s();window.addEventListener("resize",s);window.addEventListener("orientationchange",s);if(window.visualViewport)window.visualViewport.addEventListener("resize",s);})();</script>
 </head>
 <body>
+<script src="punten.js?v=0.254"></script>
 
 <!-- === START: BREEK DE MUUR (AFRIKAANSE STREET-ART EDITIE) === -->
 <section id="bdm-root" aria-label="Breek de muur - Giro Breakout">
@@ -250,7 +251,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-top: 8px;
+      margin-top: 6px;
     }
     .bdm-btn {
       min-height: 44px;
@@ -354,16 +355,21 @@
       font-size: 11px;
       line-height: 1.45;
     }
-  </style>
 
-  <!-- Eén enkele taalknop (geen 3 losse knoppen) -->
-  <div class="bdm-lang-wrap">
-    <select id="bdm-lang-select" class="bdm-lang-select" aria-label="Kies taalcombinatie">
-      <option value="en-sw">EN – Swahili</option>
-      <option value="fr-su">FR – Susu</option>
-      <option value="en-tw">EN – Twi</option>
-    </select>
-  </div>
+    /* 0.254: minder ruimte boven en onder het speelveld, zodat de woorden groot genoeg zijn */
+    #bdm-root { margin: 4px auto; padding: 6px; max-width: 440px; }
+    .bdm-legend, .bdm-offline { display: none !important; }
+    .bdm-header { margin-bottom: 6px; }
+    .bdm-title { font-size: 16px; }
+    .bdm-badge { font-size: 14px; }
+    .bdm-ticker { margin-top: 6px; padding: 5px 10px; font-size: 14px; }
+    .bdm-controls { grid-template-columns: 1fr 1fr 1.15fr !important; gap: 6px; }
+    .bdm-controls .bdm-btn { padding: 6px 4px; }
+    .bdm-controls .bdm-lang-wrap { margin: 0; }
+    .bdm-controls .bdm-lang-wrap::before { display: none; }
+    .bdm-controls .bdm-lang-wrap::after { right: 6px; }
+    .bdm-controls .bdm-lang-select { padding: 6px 18px 6px 7px; letter-spacing: 0; text-transform: none; height: 100%; }
+  </style>
 
   <!-- HUD -->
   <div class="bdm-header">
@@ -392,7 +398,7 @@
 
   <!-- Speelveld -->
   <div class="bdm-canvas-wrap">
-    <canvas id="bdm-canvas" width="360" height="440"></canvas>
+    <canvas id="bdm-canvas" width="360" height="500"></canvas>
   </div>
 
   <!-- Ticker & Groeipot -->
@@ -405,6 +411,14 @@
   <div class="bdm-controls">
     <button type="button" class="bdm-btn bdm-btn-play" id="bdm-play-btn">▶ Start</button>
     <button type="button" class="bdm-btn bdm-btn-fix" id="bdm-fix-btn"><span class="he-ico he-ico-edit" aria-hidden="true"></span>Fix woord</button>
+  <!-- Woordenpaar (niet de taal van de site) -->
+  <div class="bdm-lang-wrap">
+    <select id="bdm-lang-select" class="bdm-lang-select" aria-label="Kies taalcombinatie">
+      <option value="en-sw">EN – Swahili</option>
+      <option value="fr-su">FR – Susu</option>
+      <option value="en-tw">EN – Twi</option>
+    </select>
+  </div>
   </div>
 
   <!-- Correctie Modal -->
@@ -455,14 +469,15 @@
       const BDM_UI = {
         nl: { title:'Breek de muur', offline:'Offline klaar', online:'Online', row1:'Rij 1:', row2:'Rij 2:', start:'▶ Start', pause:'II Pauze', again:'↻ Opnieuw', fix:'Fix woord', modalTitle:'Corrigeer woord', concept:'Begrip', lang:'Taal', word:'Jouw verbetering', ph:'Typ het juiste woord...', save:'Opslaan', close:'Sluit', noFixes:'Nog geen correcties opgeslagen.', ready:'klaar! Tik op START.', win:'✓ Muur open! Bonus +', pt:' pt', rain:'Regenweek! Tik op OPNIEUW.', miss:'Bal gemist — focus!', langLbl:'Taal: ', saved:'Bedankt! "{w}" opgeslagen.', unlock:{water:'Water in Giro',soap:'Zeep & sop',sun:'Zonnestroom',wash:'Trommel draait',team:'Groeipot!'} },
         en: { title:'Break the Wall', offline:'Offline ready', online:'Online', row1:'Row 1:', row2:'Row 2:', start:'▶ Start', pause:'II Pause', again:'↻ Again', fix:'Fix word', modalTitle:'Correct word', concept:'Concept', lang:'Language', word:'Your improvement', ph:'Type the right word...', save:'Save', close:'Close', noFixes:'No corrections saved yet.', ready:'ready! Tap START.', win:'✓ Wall broken! Bonus +', pt:' pt', rain:'Rainy week! Tap AGAIN.', miss:'Ball missed — focus!', langLbl:'Language: ', saved:'Thank you! "{w}" saved.', unlock:{water:'Water in Giro',soap:'Soap & suds',sun:'Solar power',wash:'Drum spinning',team:'Growth pot!'} },
-        fr: { title:'Brise le mur', offline:'Prêt hors ligne', online:'En ligne', row1:'Ligne 1 :', row2:'Ligne 2 :', start:'▶ Démarrer', pause:'II Pause', again:'↻ Rejouer', fix:'Corriger mot', modalTitle:'Corriger le mot', concept:'Mot', lang:'Langue', word:'Ta correction', ph:'Écris le bon mot...', save:'Enregistrer', close:'Fermer', noFixes:'Aucune correction enregistrée.', ready:'prêt ! Touche DÉMARRER.', win:'✓ Mur ouvert ! Bonus +', pt:' pt', rain:'Semaine de pluie ! Touche REJOUER.', miss:'Balle ratée — concentre-toi !', langLbl:'Langue : ', saved:'Merci ! "{w}" enregistré.', unlock:{water:'Eau dans Giro',soap:'Savon & mousse',sun:'Énergie solaire',wash:'Tambour tourne',team:'Cagnotte !'} },
+        fr: { title:'Casse le mur', offline:'Prêt hors ligne', online:'En ligne', row1:'Ligne 1 :', row2:'Ligne 2 :', start:'▶ Démarrer', pause:'II Pause', again:'↻ Rejouer', fix:'Corriger mot', modalTitle:'Corriger le mot', concept:'Mot', lang:'Langue', word:'Ta correction', ph:'Écris le bon mot...', save:'Enregistrer', close:'Fermer', noFixes:'Aucune correction enregistrée.', ready:'prêt ! Touche DÉMARRER.', win:'✓ Mur ouvert ! Bonus +', pt:' pt', rain:'Semaine de pluie ! Touche REJOUER.', miss:'Balle ratée — concentre-toi !', langLbl:'Langue : ', saved:'Merci ! "{w}" enregistré.', unlock:{water:'Eau dans Giro',soap:'Savon & mousse',sun:'Énergie solaire',wash:'Tambour tourne',team:'Cagnotte !'} },
         es: { title:'Rompe el muro', offline:'Listo sin conexión', online:'En línea', row1:'Fila 1:', row2:'Fila 2:', start:'▶ Empezar', pause:'II Pausa', again:'↻ Otra vez', fix:'Corregir palabra', modalTitle:'Corregir palabra', concept:'Concepto', lang:'Idioma', word:'Tu mejora', ph:'Escribe la palabra correcta...', save:'Guardar', close:'Cerrar', noFixes:'Aún no hay correcciones.', ready:'¡listo! Toca EMPEZAR.', win:'✓ ¡Muro abierto! Bono +', pt:' pt', rain:'¡Semana de lluvia! Toca OTRA VEZ.', miss:'¡Pelota perdida — concéntrate!', langLbl:'Idioma: ', saved:'¡Gracias! "{w}" guardado.', unlock:{water:'Agua en Giro',soap:'Jabón y espuma',sun:'Energía solar',wash:'Tambor girando',team:'¡Fondo común!'} },
         sw: { title:'Vunja Ukuta', offline:'Tayari bila intaneti', online:'Mtandaoni', row1:'Mstari 1:', row2:'Mstari 2:', start:'▶ Anza', pause:'II Simama', again:'↻ Tena', fix:'Rekebisha neno', modalTitle:'Rekebisha neno', concept:'Neno', lang:'Lugha', word:'Marekebisho yako', ph:'Andika neno sahihi...', save:'Hifadhi', close:'Funga', noFixes:'Hakuna marekebisho bado.', ready:'tayari! Gusa ANZA.', win:'✓ Ukuta umefunguka! Bonasi +', pt:' pt', rain:'Wiki ya mvua! Gusa TENA.', miss:'Mpira umepita — makini!', langLbl:'Lugha: ', saved:'Asante! "{w}" imehifadhiwa.', unlock:{water:'Maji katika Giro',soap:'Sabuni na povu',sun:'Umeme wa jua',wash:'Pipa linazunguka',team:'Mfuko wa pamoja!'} },
-        tw: { title:'Bubu Ɔfasuo no', offline:'Intanɛt nni hɔ a ɛyɛ adwuma', online:'Intanɛt so', row1:'Santen 1:', row2:'Santen 2:', start:'▶ Fi ase', pause:'II Gyina', again:'↻ San bɔ', fix:'Siesie asɛmfua', modalTitle:'Siesie asɛmfua', concept:'Asɛmfua', lang:'Kasa', word:'Wo nsiesie', ph:'Twerɛ asɛmfua pa no...', save:'Kora', close:'To mu', noFixes:'Wɔnkoraa nsiesie biara ɛ.', ready:'ayɛ krado! Mia FI ASE.', win:'✓ Ɔfasuo no abue! Akyɛdeɛ +', pt:' pt', rain:'Osuo nawɔtwe! Mia SAN BƆ.', miss:'Bɔɔl no afiri — hwɛ yie!', langLbl:'Kasa: ', saved:'Meda wo ase! "{w}" akora.', unlock:{water:'Nsuo wɔ Giro mu',soap:'Samina ne ahuro',sun:'Owia ahoɔden',wash:'Tɔn no retwa',team:'Nkɔsoɔ sikakorabea!'} },
-        su: { title:'Tɛɛta kana', offline:'A walima internɛti mu na', online:'Internɛti ma', row1:'Safa 1:', row2:'Safa 2:', start:'▶ Fɔlɔ', pause:'II Dɔxɔ', again:'↻ Gbilen', fix:'Wɔyɛnyi masara', modalTitle:'Wɔyɛnyi masara', concept:'Wɔyɛnyi', lang:'Xui', word:'I xa masarafe', ph:'Wɔyɛnyi fanyi sɛbɛ...', save:'A maraba', close:'A balan', noFixes:'Masarafe yo mu marabaxi.', ready:'a bara laban! FƆLƆ matɔ.', win:'✓ Tɛɛta bara rabi! Sɛɛwa +', pt:' pt', rain:'Tule lɔxɔ! GBILEN matɔ.', miss:'Bɔli bara dɛngɛ — i xa xaxili sa!', langLbl:'Xui: ', saved:'Inuwali! "{w}" bara maraba.', unlock:{water:'Ye Giro kui',soap:'Safuna nun yɛxɛ',sun:'Soge kuran',wash:'Tɔn na gbilende',team:'Kɛrɛn kɔbiri!'} }
+        tw: { title:'Bubu Ɔfasuo No', offline:'Intanɛt nni hɔ a ɛyɛ adwuma', online:'Intanɛt so', row1:'Santen 1:', row2:'Santen 2:', start:'▶ Fi ase', pause:'II Gyina', again:'↻ San bɔ', fix:'Siesie asɛmfua', modalTitle:'Siesie asɛmfua', concept:'Asɛmfua', lang:'Kasa', word:'Wo nsiesie', ph:'Twerɛ asɛmfua pa no...', save:'Kora', close:'To mu', noFixes:'Wɔnkoraa nsiesie biara ɛ.', ready:'ayɛ krado! Mia FI ASE.', win:'✓ Ɔfasuo no abue! Akyɛdeɛ +', pt:' pt', rain:'Osuo nawɔtwe! Mia SAN BƆ.', miss:'Bɔɔl no afiri — hwɛ yie!', langLbl:'Kasa: ', saved:'Meda wo ase! "{w}" akora.', unlock:{water:'Nsuo wɔ Giro mu',soap:'Samina ne ahuro',sun:'Owia ahoɔden',wash:'Tɔn no retwa',team:'Nkɔsoɔ sikakorabea!'} },
+        su: { title:'Kɔtɛɛ Kana', offline:'A walima internɛti mu na', online:'Internɛti ma', row1:'Safa 1:', row2:'Safa 2:', start:'▶ Fɔlɔ', pause:'II Dɔxɔ', again:'↻ Gbilen', fix:'Wɔyɛnyi masara', modalTitle:'Wɔyɛnyi masara', concept:'Wɔyɛnyi', lang:'Xui', word:'I xa masarafe', ph:'Wɔyɛnyi fanyi sɛbɛ...', save:'A maraba', close:'A balan', noFixes:'Masarafe yo mu marabaxi.', ready:'a bara laban! FƆLƆ matɔ.', win:'✓ Tɛɛta bara rabi! Sɛɛwa +', pt:' pt', rain:'Tule lɔxɔ! GBILEN matɔ.', miss:'Bɔli bara dɛngɛ — i xa xaxili sa!', langLbl:'Xui: ', saved:'Inuwali! "{w}" bara maraba.', unlock:{water:'Ye Giro kui',soap:'Safuna nun yɛxɛ',sun:'Soge kuran',wash:'Tɔn na gbilende',team:'Kɛrɛn kɔbiri!'} }
       };
       const U = BDM_UI[UI_LANG] || BDM_UI.en;
       document.documentElement.lang = UI_LANG;
+      document.title = U.title + ' - Hi Happy Electra';
       const _t = root.querySelector('.bdm-title'); if (_t) _t.textContent = U.title;
       const _l1 = root.querySelectorAll('.bdm-legend-item');
       if (_l1[0] && _l1[0].children[0]) _l1[0].children[0].textContent = U.row1;
@@ -583,7 +598,7 @@
 
       // Canvas setup (retina-scherp op 360x440 logische pixels)
       const W = 360;
-      const H = 440;
+      const H = 500; /* 0.254 (verzoek John 17-12): hoger speelveld, 3 brede stenen per rij, grote letters */
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = W * dpr;
       canvas.height = H * dpr;
@@ -615,11 +630,11 @@
 
       // Spelvariabelen
       // Spelvariabelen (10 compacte rijen x 4 stenen)
-      const COLS = 4;
+      const COLS = 3;
       const ROWS = 10;
-      const BRICK_PAD = 4;
+      const BRICK_PAD = 5;
       const BRICK_TOP = 10;
-      const BRICK_H = 20;
+      const BRICK_H = 27;
       const BRICK_W = (W - BRICK_PAD * (COLS + 1)) / COLS;
 
       let bricks = [];
@@ -633,6 +648,7 @@
       let playMs = 0, lastTs = 0;
       let rafId = null;
 
+      function bordTekst() { return window.hePunten ? ' ' + hePunten.tekst('bdm', score, UI_LANG) : ''; }
       function initBricks() {
         bricks = [];
         for (let r = 0; r < ROWS; r++) {
@@ -743,8 +759,10 @@
 
           // Woord op steen (schaalt mee bij langere woorden)
           ctx.fillStyle = concept.text;
-          const fontSize = word.length > 8 ? 9.5 : (word.length > 6 ? 10.5 : 11.5);
+          let fontSize = 21;
           ctx.font = '900 ' + fontSize + 'px "Trebuchet MS", sans-serif';
+          const tw = ctx.measureText(word).width, ruimte = b.w - 22;
+          if (tw > ruimte) { fontSize = Math.max(11, fontSize * ruimte / tw); ctx.font = '900 ' + fontSize + 'px "Trebuchet MS", sans-serif'; }
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText(word, b.x + b.w / 2, b.y + b.h / 2 + 0.5);
@@ -821,7 +839,7 @@
             b.alive = false;
             ball.vy *= -1;
             chain = Math.min(5, chain + 1);
-            score += 10 * chain;
+            score += 13 * chain; /* 30 stenen in plaats van 40: samen evenveel punten */
             const c = concepts[b.conceptIndex];
             const baseWord = c[pair.baseKey];
             const localWord = c[pair.localKey];
@@ -840,7 +858,7 @@
           const secs = Math.round(playMs / 1000);
           const bonus = lives * 100 + Math.max(0, 240 - secs) * 2;
           score += bonus;
-          updateHud(U.win + bonus + U.pt);
+          updateHud(U.win + bonus + U.pt + bordTekst());
           draw();
           return;
         }
@@ -853,7 +871,7 @@
           if (lives <= 0) {
             running = false;
             playBtn.textContent = U.again;
-            updateHud(U.rain);
+            updateHud(U.rain + bordTekst());
             draw();
             return;
           } else {

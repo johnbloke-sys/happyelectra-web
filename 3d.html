@@ -36,7 +36,30 @@ label{display:flex;gap:6px;align-items:center}input[type=range]{width:180px}
 /* 0.165: vakje Namen tonen groter aan te tikken */ input[type=checkbox]{width:22px;height:22px} label:has(input[type=checkbox]){display:inline-flex;align-items:center;gap:8px;min-height:44px}
 /* 0.187: Bouwspel — rustig woordenspel met 3D wasmachine op de binnenplaats */
 body.bouwspel{display:flex!important;flex-direction:column!important;min-height:100vh;min-height:calc(var(--vh,1vh)*100);min-height:100dvh;height:100vh;height:calc(var(--vh,1vh)*100);height:100dvh;overflow:hidden;padding:0 0 env(safe-area-inset-bottom,0px) 0!important;background:#f6f3ec}
+@media(min-width:960px){body:not(.bouwspel){display:block!important;max-width:860px;margin-left:auto!important;margin-right:auto!important}body:not(.bouwspel) #view{height:60vh;margin:4px 14px 10px;width:auto}body:not(.bouwspel) #navwrap,body:not(.bouwspel) #info,body:not(.bouwspel) .bar,body:not(.bouwspel) #partlistwrap,body:not(.bouwspel) #controle,body:not(.bouwspel) .sm{margin-left:14px;margin-right:14px}}
+@media(max-width:480px){#bs-top-btns{flex-wrap:nowrap!important;gap:5px!important;width:100%}.bs-tbtn{flex:1 1 auto;padding:4px 3px!important;font-size:12.5px!important}} /* 0.254 (verzoek John 17-12): netjes in het midden op een groot scherm */
+body.bouwspel{align-items:stretch!important;max-width:760px;margin-left:auto!important;margin-right:auto!important}
+body.bouwspel #d3crumb{display:none!important}
+#bs-start{position:absolute;inset:0;z-index:30;background:rgba(246,243,236,.97);overflow:auto;display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 14px 20px;text-align:center}
+#bs-start h2{margin:0;font-size:21px;line-height:1.25}#bs-start h3{margin:6px 0 0;font-size:16px}
+.bs-modes{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.bs-modes button{min-height:48px;padding:8px 16px;border:2px solid #2a78d6;border-radius:12px;background:#fff;color:#1d2433;font-weight:700;font-size:16px}
+.bs-modes button[aria-pressed=true]{background:#2a78d6;color:#fff}
+.bs-games{display:flex;flex-direction:column;gap:10px;width:100%;max-width:420px}
+.bs-games button{display:flex;align-items:center;gap:14px;min-height:76px;padding:8px 14px;border:2px solid #1e8a4a;border-radius:14px;background:#fff;color:#1d2433;text-align:left;font-size:17px;font-weight:800}
+.bs-games button small{display:block;font-size:14px;font-weight:500;color:#4a5164;margin-top:2px}
+.bs-games svg{width:56px;height:56px;flex:none}
+#bs-cluerow{display:flex;align-items:center;justify-content:center;gap:12px}#bs-cluerow #bs-clue{margin:0;text-align:left;font-size:15.5px;color:#1d2433}
+#bs-pic{flex:none;width:60px;height:60px;border:2px solid #cfd6e6;border-radius:12px;background:#f6f8ff;padding:3px}#bs-pic svg{width:100%;height:100%;display:block}
+#bs-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#bs-cards button{display:flex;align-items:center;gap:10px;min-height:72px;padding:6px 10px;border:2px solid #2a78d6;border-radius:12px;background:#fff;color:#1d2433;font-weight:800;font-size:clamp(13px,3.7vw,16px);text-align:left;min-width:0;overflow-wrap:anywhere}
+#bs-cards svg{width:54px;height:54px;flex:none}
+#bs-cards button.ok{background:#e6f6ec;border-color:#1e8a4a}#bs-cards button.err{background:#fff3e6;border-color:#d97706;opacity:.6}
+.bs-slot.vast{background:#fff3c4;border-color:#c98a00}
+#isobar{position:absolute;left:10px;top:10px;z-index:5;min-height:44px;padding:8px 14px;font-weight:700;font-size:15px;background:#fff;border:2px solid #2a3a8f;border-radius:10px}
+#view{position:relative}
 body.bouwspel header,body.bouwspel #navwrap,body.bouwspel #info,body.bouwspel .bar,body.bouwspel #partlistwrap,body.bouwspel #titel,body.bouwspel #tekst,body.bouwspel #controle,body.bouwspel .sm{display:none!important}
+body.bouwspel{position:relative}
 body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!important;min-height:200px!important;margin:0!important;border:0!important;border-radius:0!important;grid-column:auto!important;grid-row:auto!important;position:relative}
 #bs-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:6px 10px;background:#eef3fc;border-bottom:2px solid #2a78d6;flex:0 0 auto}
 #bs-top .bs-title{font-weight:800;font-size:15.5px;color:#1d2433;display:flex;align-items:center;gap:8px}
@@ -70,12 +93,12 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
 <div id="d3homebar" hidden style="padding:6px 10px;background:#eef2ff;border-bottom:1px solid #9aa7b8;display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:8px;z-index:25"><select id="d3langsel" aria-label="Taal / Language" style="min-height:44px;max-width:74px;border-radius:999px;border:1px solid #cfd6e6;padding:4px 8px;font:inherit;font-size:13.5px;background:#fff;color:#1d2433"><option value="nl">NL</option><option value="en">EN</option><option value="fr">FR</option><option value="es">ES</option><option value="sw">SW</option><option value="tw">TW</option><option value="su">SU</option></select><a id="d3homelink" href="index.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid #1e293b;border-radius:12px;background:#fff;color:#1e293b;font-weight:700;text-decoration:none;white-space:nowrap;flex:0 0 auto">◀ Terug</a></div>
 <nav id="d3crumb" hidden aria-label="Kruimelpad" style="padding:4px 14px 2px;font-size:14.5px;line-height:1.3;color:#1d2433"></nav>
 <script>(function(){try{if(window.self===window.top){var b=document.getElementById('d3homebar'),a=document.getElementById('d3homelink'),cr=document.getElementById('d3crumb'),ls=document.getElementById('d3langsel');if(b){b.hidden=false;if(cr)cr.hidden=false;var p=new URLSearchParams(location.search);var lg=(p.get('lang')||'nl').toLowerCase();var BK={nl:'◀ Terug',en:'◀ Back',fr:'◀ Retour',es:'◀ Volver',sw:'◀ Rudi',tw:'◀ San kɔ',su:'◀ Gbilen'};var HM={nl:'Start',en:'Home',fr:'Accueil',es:'Inicio',sw:'Mwanzo',tw:'Mfiaseɛ',su:'Fɔlɔse'};var D3={nl:'Onze machines in 3D',en:'Our machines in 3D',fr:'Nos machines en 3D',es:'Nuestras máquinas en 3D',sw:'Mashine zetu katika 3D',tw:'Yɛn mfiri wɔ 3D mu',su:'Muxu xa masinie 3D kui'};var LAB={nl:'Kruimelpad',en:'Breadcrumb',fr:'Fil d’Ariane',es:'Ruta de navegación',sw:'Njia ya ukurasa',tw:'Kwan a wofaa so',su:'Kira'};if(cr)cr.setAttribute('aria-label',LAB[lg]||LAB.en);if(a){a.textContent=BK[lg]||BK.en;a.onclick=function(e){if(history.length>1){e.preventDefault();history.back();}};}if(ls){ls.value=lg;ls.onchange=function(){var u=new URL(location.href);u.searchParams.set('lang',ls.value);location.href=u.toString();};}function syncBarAndFoot(){var h1=document.getElementById('d3h1');if(h1&&cr&&!cr.hidden)h1.classList.add('d3-sr-only');var isLong=(document.documentElement.scrollHeight>(window.innerHeight||800)*2);b.style.position=isLong?'sticky':'static';b.style.top=isLong?'0':'';var ft=document.getElementById('d3foot');if(!ft){ft=document.createElement('div');ft.id='d3foot';document.body.appendChild(ft);}ft.textContent='';if(isLong&&a){var a2=a.cloneNode(true);a2.id='d3homelink2';a2.onclick=a.onclick;ft.appendChild(a2);}var u=document.createElement('a');u.className='d3url';u.href='https://happyelectra.africa/';u.setAttribute('translate','no');u.textContent='https://happyelectra.africa/';ft.appendChild(u);}function drawCr(){if(!cr)return;var act=document.querySelector('#nav [data-m][aria-pressed="true"]');var m=act?act.textContent.trim():'';var ol=document.createElement('ol');var li1=document.createElement('li'),a1=document.createElement('a');a1.href='index.html';a1.textContent=HM[lg]||HM.en;li1.appendChild(a1);ol.appendChild(li1);if(m){var li2=document.createElement('li'),s2=document.createElement('span');s2.textContent=D3[lg]||D3.en;li2.appendChild(s2);ol.appendChild(li2);var li3=document.createElement('li'),s3=document.createElement('span');s3.setAttribute('aria-current','page');s3.textContent=m;li3.appendChild(s3);ol.appendChild(li3);}else{var li2b=document.createElement('li'),s2b=document.createElement('span');s2b.setAttribute('aria-current','page');s2b.textContent=D3[lg]||D3.en;li2b.appendChild(s2b);ol.appendChild(li2b);}cr.textContent='';cr.appendChild(ol);syncBarAndFoot();}setTimeout(drawCr,120);setTimeout(drawCr,500);window.addEventListener('resize',syncBarAndFoot);document.addEventListener('click',function(){setTimeout(drawCr,80);},true);}}}catch(_){}})();</script>
-<div id="bs-top" hidden><div class="bs-title"><span id="bs-title-txt">3D Bouwspel</span><span id="bs-prog">0 / 19</span></div><div id="bs-top-btns"><button type="button" class="bs-tbtn" id="bs-snd">Geluid: aan</button><button type="button" class="bs-tbtn" id="bs-inst">Marimba</button><button type="button" class="bs-tbtn" id="bs-resetcam">Startstand</button></div></div>
+<div id="bs-top" hidden><div class="bs-title"><span id="bs-title-txt">3D Bouwspel</span><span id="bs-prog">0 / 19</span></div><div id="bs-top-btns"><button type="button" class="bs-tbtn" id="bs-snd">Geluid: aan</button><button type="button" class="bs-tbtn" id="bs-inst">Marimba</button><button type="button" class="bs-tbtn" id="bs-resetcam">Startstand</button><button type="button" class="bs-tbtn" id="bs-menu">Ander spel</button></div></div>
 <header style="padding:8px 14px 2px"><h1 id="d3h1">Onze machines in 3D</h1><p id="d3sub" style="font-size:13.5px;margin:2px 0 4px">Draai met één vinger, knijp om in te zoomen, verschuif met twee vingers (of met de knop Verschuiven) en tik op een onderdeel voor de naam en de maat.</p></header>
 <details id="navwrap"><summary id="navsum">Kies een machine</summary><div id="nav" role="group" aria-label="Kies een machine"></div></details>
 <div id="view" aria-label="Draaibare 3D-tekening"></div>
 <div id="bs-bubble" hidden>Top! Nu vliegt de was erdoorheen.</div>
-<div id="bs-panel" hidden><div id="bs-inner"><div id="bs-soundhint"></div><div id="bs-step"></div><div id="bs-clue"></div><div id="bs-slots" aria-live="polite"></div><div id="bs-letters"></div><div id="bs-status" aria-live="polite"></div><div id="bs-actions"><button type="button" class="bs-act" id="bs-hint">Tip</button><button type="button" class="bs-act" id="bs-clear">Wis</button><button type="button" class="bs-act primary" id="bs-replay" hidden>Opnieuw bouwen</button></div></div></div>
+<div id="bs-panel" hidden><div id="bs-inner"><div id="bs-soundhint"></div><div id="bs-step"></div><div id="bs-cluerow"><div id="bs-pic" hidden></div><div id="bs-clue"></div></div><div id="bs-slots" aria-live="polite"></div><div id="bs-letters"></div><div id="bs-cards" hidden></div><div id="bs-status" aria-live="polite"></div><div id="bs-actions"><button type="button" class="bs-act" id="bs-hint">Tip</button><button type="button" class="bs-act" id="bs-clear">Wis</button><button type="button" class="bs-act primary" id="bs-replay" hidden>Opnieuw bouwen</button></div></div></div>
 <div id="info" style="margin-top:8px">Kies een onderdeel voor naam en maat.</div>
 <div class="bar"><button type="button" id="midden">Terug naar startstand</button><button type="button" id="schuif" aria-pressed="false">Verschuiven</button><label><input type="checkbox" id="maten"> <span id="matenlbl">Namen tonen</span></label></div>
 <div class="bar" id="persbar"><label><span id="persarmlbl">Persarm</span> <input type="range" id="hoek" min="-6" max="24" step="0.5" value="21" aria-label="Hoek van de persarm"></label><span id="hoekout"></span></div>
@@ -8150,8 +8173,9 @@ function load(k){ if(G) scene.remove(G); if(LAB) scene.remove(LAB); PARTS=[]; AN
     const o=PARTS[i]; if(!o) return;
     const bb=new THREE.Box3().setFromObject(o);
     const cc=bb.getCenter(new THREE.Vector3()), sz=bb.getSize(new THREE.Vector3());
+    isoleer(o);
     tgt.copy(cc);
-    R=Math.max(450, Math.min(25000, Math.max(sz.x,sz.y,sz.z)*3.2));
+    R=Math.max(90, Math.min(25000, Math.max(sz.x,sz.y,sz.z)*Math.max(2.3,2.3/Math.min(1,cam.aspect)))); /* 0.254: alleen dit onderdeel, beeldvullend */
     pl.querySelectorAll("button").forEach(x=>x.classList.remove("active"));
     b.classList.add("active");
     if(inf) inf.innerHTML='<b>'+schoon(r.nm)+'</b><br>'+maat(r);
@@ -8161,8 +8185,19 @@ function load(k){ if(G) scene.remove(G); if(LAB) scene.remove(LAB); PARTS=[]; AN
   });
  }
  const za=document.getElementById("zoomall");
- if(za) za.onclick=()=>{ if(window.__c0) tgt.copy(window.__c0); if(window.__R0) R=window.__R0; if(pl) pl.querySelectorAll("button").forEach(x=>x.classList.remove("active")); };
+ if(za) za.onclick=heleMachine;
+ let ib=document.getElementById("isobar"); if(!ib){ ib=document.createElement("button"); ib.type="button"; ib.id="isobar"; view.appendChild(ib); ib.onclick=e=>{ e.stopPropagation(); heleMachine(); }; }
+ const _l3=(window.__LANG||Q.get("lang")||"nl"); ib.textContent="◀ "+({nl:"Hele machine tonen",en:"Show whole machine",fr:"Afficher toute la machine",es:"Mostrar toda la máquina",sw:"Onyesha mashine yote",tw:"Kyerɛ afiri no nyinaa",su:"Masini birin masen"}[_l3]||"Show whole machine");
+ isoleer(null);
 }
+/* 0.254 (verzoek John 17-12): een gekozen onderdeel staat apart, zonder de rest van de machine */
+let ISO=null;
+function isoleer(o){
+ ISO=o||null; PARTS.forEach(p=>{ p.visible=!o||p===o; });
+ const lb=document.getElementById("maten"); if(LAB) LAB.visible=!o&&!!(lb&&lb.checked); if(grid) grid.visible=!o;
+ const b=document.getElementById("isobar"); if(b) b.hidden=!o;
+}
+function heleMachine(){ isoleer(null); if(window.__c0) tgt.copy(window.__c0); if(window.__R0) R=window.__R0; const l=document.getElementById("partlist"); if(l) l.querySelectorAll("button").forEach(x=>x.classList.remove("active")); }
 function persAnim(rows){ const f=n=>PARTS[rows.findIndex(r=>r.nm.startsWith(n))];
  const arm=f("Persarm"), kop=f("Losse ronde kop"), st=f("Stamper"), sch=f("Persschijf"), was=f("Natte was"), lab=rows.find(r=>r.nm.startsWith("Persarm"))._lab;
  const ar=rows.find(r=>r.nm.startsWith("Persarm")), wr=rows.find(r=>r.nm.startsWith("Natte was"));
@@ -8178,22 +8213,22 @@ const ORDER=["pers","was","besch","start","prem","kist","tap"];
 if(!SHOT){
  const nav=document.getElementById("nav"); nav.innerHTML=ORDER.map(o=>'<button type="button" data-m="'+o+'">'+TITEL[o].replace(" op de binnenplaats","")+'</button>').join(""); nav.onclick=e=>{ const b=e.target.closest("[data-m]"); if(b){ load(b.dataset.m); history.replaceState(null,"","#"+b.dataset.m); const nw=document.getElementById("navwrap"); if(nw) nw.open=false; } };
  document.getElementById("hoek").oninput=e=>{ if(ANIM) document.getElementById("hoekout").textContent=ANIM(parseFloat(e.target.value)); };
- document.getElementById("maten").onchange=e=>{ LAB.visible=e.target.checked; };
+ document.getElementById("maten").onchange=e=>{ LAB.visible=e.target.checked&&!ISO; };
  const el=ren.domElement; let P={}, pinch=0, down=null;
  el.addEventListener("pointerdown",e=>{ el.setPointerCapture(e.pointerId); P[e.pointerId]={x:e.clientX,y:e.clientY}; down={x:e.clientX,y:e.clientY}; });
  let SCH=false, mid=null; const sb=document.getElementById("schuif"); sb.onclick=()=>{ SCH=!SCH; sb.setAttribute("aria-pressed",SCH); sb.classList.toggle("on",SCH); };
- document.getElementById("midden").onclick=()=>{ if(window.__c0) tgt.copy(window.__c0); if(window.__R0) R=window.__R0; if(window.__th0!==undefined) th=window.__th0; if(window.__ph0!==undefined) ph=window.__ph0; };
+ document.getElementById("midden").onclick=()=>{ heleMachine(); if(window.__c0) tgt.copy(window.__c0); if(window.__R0) R=window.__R0; if(window.__th0!==undefined) th=window.__th0; if(window.__ph0!==undefined) ph=window.__ph0; };
  el.addEventListener("contextmenu",e=>e.preventDefault());
  /* verschuiven: knop Verschuiven + 1 vinger, 2 vingers slepen, rechtermuisknop of shift + slepen */
  function pan(dx,dy){ cam.updateMatrixWorld(); const k=R*0.0011, r=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,0), u=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,1); tgt.addScaledVector(r,-dx*k).addScaledVector(u,dy*k); }
  el.addEventListener("pointermove",e=>{ if(!P[e.pointerId]) return; const ids=Object.keys(P); if(ids.length===1){ const d=P[e.pointerId], dx=e.clientX-d.x, dy=e.clientY-d.y; if(SCH||e.shiftKey||(e.buttons&2)) pan(dx,dy); else { th-=dx*0.008; ph=Math.min(Math.PI-0.05,Math.max(0.05,ph-dy*0.008)); } }
-  P[e.pointerId]={x:e.clientX,y:e.clientY}; if(ids.length===2){ const a=P[ids[0]], b=P[ids[1]], dist=Math.hypot(a.x-b.x,a.y-b.y), m={x:(a.x+b.x)/2,y:(a.y+b.y)/2}; if(pinch) R=Math.min(40000,Math.max(400,R*pinch/dist)); if(mid) pan(m.x-mid.x,m.y-mid.y); pinch=dist; mid=m; } });
+  P[e.pointerId]={x:e.clientX,y:e.clientY}; if(ids.length===2){ const a=P[ids[0]], b=P[ids[1]], dist=Math.hypot(a.x-b.x,a.y-b.y), m={x:(a.x+b.x)/2,y:(a.y+b.y)/2}; if(pinch) R=Math.min(40000,Math.max(ISO?60:400,R*pinch/dist)); if(mid) pan(m.x-mid.x,m.y-mid.y); pinch=dist; mid=m; } });
  const ray=new THREE.Raycaster(), mv=new THREE.Vector2();
  el.addEventListener("pointerup",e=>{ delete P[e.pointerId]; pinch=0; mid=null; if(!down||Math.hypot(e.clientX-down.x,e.clientY-down.y)>6) return; const r=el.getBoundingClientRect(); mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1); ray.setFromCamera(mv,cam);
-  const hit=ray.intersectObjects(PARTS,true)[0]; let o=hit&&hit.object; while(o&&!o.userData.nm&&o.parent) o=o.parent; const u=o&&o.userData;
+  const hit=ray.intersectObjects(PARTS.filter(p=>p.visible),true)[0]; let o=hit&&hit.object; while(o&&!o.userData.nm&&o.parent) o=o.parent; const u=o&&o.userData;
   document.getElementById("info").innerHTML=u&&u.nm?'<b>'+schoon(u.nm)+'</b><br>'+maat(u)+'':(isEN3()?'Choose a part for its name and size.':'Kies een onderdeel voor naam en maat.'); });
  el.addEventListener("pointercancel",e=>{ delete P[e.pointerId]; pinch=0; mid=null; });
- el.addEventListener("wheel",e=>{ e.preventDefault(); R=Math.min(40000,Math.max(400,R*(1+Math.sign(e.deltaY)*0.1))); },{passive:false});
+ el.addEventListener("wheel",e=>{ e.preventDefault(); R=Math.min(40000,Math.max(ISO?60:400,R*(1+Math.sign(e.deltaY)*0.1))); },{passive:false});
  window.addEventListener("resize",resize);
 }
 resize(); const BOUW=(Q.get("mode")==="bouwspel");
@@ -8217,7 +8252,7 @@ if(BOUW && !SHOT){
   tw:{title:"3D Nsi-agodie",reset:"Mfiase mfonini",hint:"Mmoa",clear:"Popa",replay:"Si no bio",sndOn:"Nnyigyei: bue",sndOff:"Nnyigyei: dum",sndHint:"Mmoa: bue wo nnyigyei na tie marimba nnwom.",step:"Anammɔn {i} wɔ {n} mu: {name}",cutMsg:"Ɛyɛ! Yɛretwa dade no de asisi hɔ…",pickMsg:"Ɛyɛ! Yɛrefa ade no de abɔ so…",doneTitle:"Awie! Ntoma-horo bea no nyinaa asisi.",doneMsg:"Afiri no, ntoma-mia ne ntoma-hama nyinaa awie.",bubble:"Ɛyɛ papa! Afei ntoma-horo no bɛkɔ ntɛm.",tryAgain:"Ɛnnyɛɛ pɛpɛɛpɛ, bɔ mmɔden bio."},
   su:{title:"3D Tixɛ agodie",reset:"Fɔlɔ matofe",hint:"Mali",clear:"Raxɔn",replay:"Tixɛ gbɛtɛ",sndOn:"Xui: a bɛ",sndOff:"Xui: a mu na",sndHint:"Mali: i xa xui rabi alako i marimba sigi mɛ.",step:"Kɛrɛn {i} / {n}: {name}",cutMsg:"A fan! Nɛgɛɛ xɔrɔma a rasigafe a dɛxɔn ma…",pickMsg:"A fan! Sɛkɛɛ tɔngɔma a rabafe a dɛxɔn ma…",doneTitle:"A bara gbo! Dugi maxa dɛxɔn birin bara tixɛ.",doneMsg:"Masini, dugi-mɔtɔ nun dugi yulɛe birin bara rafelen.",bubble:"A fan gbo! Yakɔsi dugi maxafe xa siga mafuren.",tryAgain:"A mu lan fɔlɔ, a matɔxɔ gbɛtɛ."}
  }[bLang];
- const BS_WORDS={
+ let BS_WORDS={
   nl:[["ZON","Geeft gratis stroom voor de was"],["STAAL","Sterk metaal voor het frame"],["HOEK","L-vormig ijzer dat we afzagen"],["SCHOOR","Houdt het frame stevig recht"],["KRUIS","Stevige banden aan de zijkant"],["BEUGEL","Draagt de stalen besturingskast"],["PANEEL","Vangt zonlicht op boven het frame"],["WIEG","De houder waarin de trommel ligt"],["BALK","Dwarsstuk voor motoren en wielen"],["WIEL","Laat de waston soepel draaien"],["MOTOR","Drijft de trommel rustig aan"],["TON","Hier gaat de was met water in"],["KAST","Beschermt de elektronica en accu"],["EMMER","Vangt het waswater op voor de ton"],["PAAL","Twee stalen buizen voor de pers"],["PERS","Knijpt het water uit de natte was"],["WATER","Voorweken en vullen naast de machine"],["LIJN","Touw waaraan de was hangt te drogen"],["DROOG","De schone was wappert in de zon"]],
   en:[["SUN","Gives free power for laundry"],["STEEL","Strong metal for the frame"],["ANGLE","L-shaped iron we saw to size"],["BRACE","Keeps the frame sturdy and straight"],["CROSS","Diagonal strips on the sides"],["MOUNT","Holds the steel control box"],["PANEL","Catches sunlight above the frame"],["CRADLE","The holder where the drum sits"],["BEAM","Crossbar for motors and wheels"],["WHEEL","Lets the drum turn smoothly"],["MOTOR","Gently drives the washing drum"],["DRUM","Holds the laundry and water"],["BOX","Protects the electronics and battery"],["BUCKET","Catches the wash water in front"],["POLE","Two steel pipes for the press"],["PRESS","Squeezes water from wet laundry"],["WATER","Soaking tubs and tap beside it"],["LINE","Rope where the laundry hangs to dry"],["DRY","Clean clothes fluttering in the sun"]],
   fr:[["SOLEIL","Donne de l’énergie gratuite pour laver"],["ACIER","Métal solide pour le cadre"],["ANGLE","Fer en L que l’on scie sur mesure"],["RENFORT","Garde le cadre bien droit et solide"],["CROIX","Bandes croisées sur les côtés"],["SUPPORT","Porte le coffret de commande"],["PANNEAU","Capte la lumière du soleil en haut"],["BERCEAU","Le cadre où repose le tambour"],["POUTRE","Traverse pour les moteurs et roues"],["ROUE","Fait tourner le tambour en douceur"],["MOTEUR","Entraîne doucement le tambour"],["TAMBOUR","Contient le linge et l’eau"],["COFFRET","Protège l’électronique et la batterie"],["SEAU","Récupère l’eau devant la machine"],["POTEAU","Deux tubes d’acier pour la presse"],["PRESSE","Essore l’eau du linge mouillé"],["EAU","Bacs de trempage et robinet à côté"],["FIL","Le linge y est pendu pour sécher"],["SEC","Le linge propre sèche au soleil"]],
@@ -8226,7 +8261,7 @@ if(BOUW && !SHOT){
   tw:[["OWIA","Ma ahoɔden kwa ma ntoma-horo"],["DADE","Dade a ɛyɛ den ma afiri no"],["TWITWA","Yɛtwa L-dade no ma ɛfata"],["GYINA","Ma afiri no gyina hɔ pintinn"],["NKWA","Dade a ɛkyekyere nkyɛnmu"],["KURA","Kura kuran adaka no"],["PANƐL","Gye owia hann wɔ soro"],["DABEA","Baabi a tɔn no da"],["KURADE","Dade a ɛkura mɔtɔ ne ntwahonan"],["NANO","Ma tɔn no twa ne ho bɔkɔɔ"],["MOTO","Twitwa tɔn no bɔkɔɔ"],["TON","Ntoma ne nsu kɔ ha"],["ADAKA","Bɔ kuran ne batere ho ban"],["BOKITI","Gye nsu no wɔ afiri no anim"],["DUA","Dade abien ma ntoma-mia no"],["MIA","Mia nsu fi ntoma a afɔw mu"],["NSU","Pɔmpɔ ne nsugu-nkuku wɔ nkyɛn"],["HAMA","Hama a wɔsɛn ntoma wɔ so ma ɛwo"],["WO","Ntoma fɛfɛ no rewo wɔ owia mu"]],
   su:[["SOGE","A kuran fima gbansan dugi maxafe"],["NƐGƐ","Nɛgɛ xɔrɔxɔ masini tixɛfe"],["XƆRƆ","Nɛgɛ L naxan xɔrɔma a mankɛ ma"],["SEMBƐ","A masini rawalima a xa tin"],["KURU","Nɛgɛe naxan na a xun ma"],["KANTAN","A kuran kankira rasuxuma"],["PANƐLI","A soge yalan sɔtɔma fari"],["DƐXƆN","Tɔn dɛxɔn naxan na a kui"],["BARƐ","Nɛgɛ naxan mɔtɔe rasuxuma"],["RƆLƐ","A tɔn ragbilenma sɔnɔn"],["MƆTƆ","A tɔn rawalima bɔkɔɔ"],["TƆN","Dugi nun ye dɔxɔma a kui"],["KANKIRA","A kuran nun batiri kantanma"],["BOKITI","A ye sɔtɔma masini ya ra"],["SANYI","Nɛgɛ firin dugi-mɔtɔ bɛ"],["PƐRƐSI","A ye bama dugi sɔrɔxi kui"],["YE","Robine nun ye bokitie a xun ma"],["YULƐ","Yulɛ naxan ma dugi xarama"],["XARA","Dugi sɛniɛnxie xarama soge ma"]]
  }[bLang];
- const STEP_NAMES={
+ let STEP_NAMES={
   nl:["Hoekijzer 40 × 40 zagen: 4 frame-stijlen","Hoekijzer 40 × 40 zagen: onderrails en achterbalk","Hoekijzer 40 × 40 zagen: draagbalken van de wieg","Hoekijzer 40 × 40 zagen: V-schoren en knoopplaten","Plat staal zagen: kruisverband van het frame","Hoekijzer 40 × 40 zagen: dragers voor de kast","Hoekijzer 40 × 40 zagen: liggers voor het paneel","Hoekijzer 40 × 40 zagen: het wiegframe","Hoekijzer zagen: dwarsbalken en aanslagen","Steunwielen, drukrollen en kantelas plaatsen","Twee 24 V motoren met frictiewielen monteren","De 120 L waston in de wieg leggen","Stalen kast, accu’s, noodstop en kabels plaatsen","Zonnepaneel 200 Wp en opvangemmer plaatsen","Pers bouwen: stalen staanders in beton","Pers bouwen: emmer, persschijf, stamper en arm","Waterpunt, slang, afvoerput en voorweekbakken","Waslijn bouwen: paal, schoor en hoekprofiel","Zes waslijnen spannen met T-shirt en jurk"],
   en:["Saw 40 × 40 angle iron: 4 frame posts","Saw 40 × 40 angle iron: lower rails & back beam","Saw 40 × 40 angle iron: cradle support beams","Saw 40 × 40 angle iron: V-braces & gusset plates","Saw flat steel: frame cross-bracing","Saw 40 × 40 angle iron: control box brackets","Saw 40 × 40 angle iron: solar panel crossbars","Saw 40 × 40 angle iron: cradle frame","Saw angle iron: crossbars & cradle stops","Place support wheels, rollers & tilt axle","Mount the two 24 V motors & friction wheels","Place the 120 L washing drum in the cradle","Mount steel control box, batteries & cables","Place the 200 Wp solar panel & drain bucket","Build the press: steel posts in concrete","Build the press: bucket, disc, stamper & arm","Water point, hose, soakaway & soaking tubs","Build the washing line: pole, brace & bar","Hang six washing lines with T-shirt & dress"],
   fr:["Scier la cornière 40 × 40 : 4 poteaux du cadre","Scier la cornière 40 × 40 : rails bas et traverse","Scier la cornière 40 × 40 : poutres du berceau","Scier la cornière 40 × 40 : renforts en V et goussets","Scier l’acier plat : croisillons du cadre","Scier la cornière 40 × 40 : supports du coffret","Scier la cornière 40 × 40 : barres du panneau","Scier la cornière 40 × 40 : cadre du berceau","Scier la cornière : traverses et butées","Poser les roues, galets et l’axe de bascule","Monter les deux moteurs 24 V et galets","Déposer le tambour 120 L dans le berceau","Poser le coffret, les batteries et les câbles","Poser le panneau 200 Wp et le seau de vidange","Monter la presse : poteaux en acier dans le béton","Monter la presse : seau, disque, piston et bras","Point d’eau, tuyau, puisard et bacs de trempage","Monter l’étendage : poteau, jambe et cornière","Tendre les six fils avec T-shirt et robe"],
@@ -8238,7 +8273,7 @@ if(BOUW && !SHOT){
  const rowsWas=MATEN.filter(r=>r.m==="was");
  const KEEP_BG=/^(Woning|Dak van golfplaat|Gevel|Strook|Kabelclip op het dak|Kabelclip op de muur|Montagerail|Zonnepaneel 410|Aansluitdoos|Zonnekabel van het dak)/;
  const WOMAN_RE=/^(Vrouw|Eigen wasteil)/;
- const STEPS=[
+ let STEPS=[
   {cut:"40",re:/^(Stijl van het frame|Beton rond de stijl)/}, /* 0.190: staanders 40 × 40 (besluit John 12-12) */
   {cut:"40",re:/^(Onderrail van het frame|Achterbalk onder)/},
   {cut:"40",re:/^Draagbalk van de wieg/},
@@ -8271,6 +8306,68 @@ if(BOUW && !SHOT){
   if(!st) st=STEPS[13];
   st.items.push(item);
  });
+ /* 0.254 (verzoek John 17-12): naast het lange spel ook 2 korte spellen (pers en waslijn), en plaatjes kiezen in plaats van woord raden.
+    Nieuwe teksten in NL en EN; andere talen tonen Engels tot de vertaalronde (Takenlijst 45.228). */
+ const BX={
+  nl:{start:"Wat wil je bouwen?",how:"Hoe wil je spelen?",word:"Woord raden",pic:"Plaatje kiezen",menu:"Ander spel",pickAsk:"Welk onderdeel past bij deze zin?",wrong:"Dat is een ander onderdeel. Probeer gerust opnieuw.",
+   g:{lijn:["Waslijn","Kort: 6 stappen"],pers:["Natte Kleding Pers","Kort: 6 stappen"],all:["Hele wasplaats","Lang: wasmachine, pers en waslijn in 19 stappen"]},
+   done:{pers:["Klaar! De Natte Kleding Pers staat.","Duw de arm omlaag en het water loopt uit de was."],lijn:["Klaar! De waslijn staat.","De was hangt te drogen in de zon."]}},
+  en:{start:"What do you want to build?",how:"How do you want to play?",word:"Guess the word",pic:"Choose a picture",menu:"Other game",pickAsk:"Which part fits this sentence?",wrong:"That is another part. Feel free to try again.",
+   g:{lijn:["Washing line","Short: 6 steps"],pers:["Wet Clothes Press","Short: 6 steps"],all:["Whole wash yard","Long: washing machine, press and washing line in 19 steps"]},
+   done:{pers:["Done! The Wet Clothes Press is ready.","Push the arm down and the water runs out of the laundry."],lijn:["Done! The washing line is ready.","The laundry hangs drying in the sun."]}}
+ }; const BT=BX[bLang]||BX.en, kl=bLang==="nl"?"nl":"en";
+ const ALLES={steps:STEPS,words:BS_WORDS,names:STEP_NAMES,icons:["zon","staal","hoek","schoor","kruis","beugel","paneel","wieg","balk","wiel","motor","ton","kast","emmer","paal","pers","water","lijn","droog"]};
+ const poolItems=STEPS.reduce((a,st)=>a.concat(st.items),[]);
+ const KORT={
+  pers:{cam:"press",def:[
+   {cut:null,re:/^(Staander van de pers|Afstandsbus tussen|Bout vork)/,ic:"paal",nl:["PAAL","Twee stalen buizen die de pers dragen","De twee palen van de pers"],en:["POLE","Two steel pipes that carry the press","The two poles of the press"]},
+   {cut:null,re:/^Beton rond de twee buizen/,ic:"beton",nl:["BETON","Houdt de palen stevig vast in de grond","Beton om de palen gieten"],en:["CONCRETE","Holds the poles firmly in the ground","Pour concrete around the poles"]},
+   {cut:null,re:/^(Opvangbak|Emmer met gaatjes|Natte was)/,ic:"emmer",nl:["EMMER","Hier gaat de natte was in; het water loopt door de gaatjes","Emmer met gaatjes neerzetten"],en:["BUCKET","The wet laundry goes in here; the water runs out of the holes","Place the bucket with holes"]},
+   {cut:null,re:/^(Persschijf|Losse ronde kop)/,ic:"schijf",nl:["SCHIJF","Ronde plaat die boven op de was ligt","Persschijf op de was leggen"],en:["DISC","Round plate that lies on top of the laundry","Put the disc on the laundry"]},
+   {cut:null,re:/^(Stamper|Tussenblok|Schuine kop)/,ic:"stamper",nl:["STAMPER","Blok dat de schijf omlaag duwt","Stamper op de schijf zetten"],en:["STAMPER","Block that pushes the disc down","Put the stamper on the disc"]},
+   {cut:null,re:/^(Persarm|Handgreep)/,ic:"arm",nl:["ARM","Lange hefboom die jij met je handen omlaag duwt","Persarm vastmaken"],en:["ARM","Long lever that you push down with your hands","Attach the press arm"]}]},
+  lijn:{cam:"line",def:[
+   {cut:null,re:/^(Staander van de pers|Afstandsbus tussen|Bout vork|Paal voor de waslijn|Hoekprofiel|Bout M10|Bout M8 × 80 door het hoekprofiel)/,ic:"paal",nl:["PAAL","Lange stalen buis die rechtop staat","De palen neerzetten"],en:["POLE","Long steel pipe that stands upright","Put up the poles"]},
+   {cut:null,re:/^(Beton rond de twee buizen|Beton rond de buis|Beton rond de voet van de schoor)/,ic:"beton",nl:["BETON","Houdt de palen stevig vast in de grond","Beton om de palen gieten"],en:["CONCRETE","Holds the poles firmly in the ground","Pour concrete around the poles"]},
+   {cut:null,re:/^(Schoor van de waslijnpaal|Bout M8 × 90 klasse 8\.8 door de schoor)/,ic:"schoor",nl:["SCHOOR","Schuine steun, zodat de paal niet omtrekt","Schuine steun vastmaken"],en:["BRACE","Slanted support that keeps the pole upright","Attach the slanted support"]},
+   {cut:null,re:/^Waslijn/,ic:"lijn",nl:["TOUW","Span je tussen de palen","Zes touwen spannen"],en:["ROPE","You stretch this between the poles","Stretch six ropes"]},
+   {cut:null,re:/^(Ghanese jurk|T-shirt|Mouw)/,ic:"jurk",nl:["JURK","Kleding die je na het wassen ophangt","De was ophangen"],en:["DRESS","Clothes you hang up after washing","Hang up the laundry"]},
+   {cut:null,re:/^Wasknijper/,ic:"knijper",nl:["KNIJPER","Klein klemmetje, zodat de was niet wegwaait","De was vastzetten"],en:["PEG","Small clip that stops the laundry blowing away","Clip the laundry on"]}]}
+ };
+ const GAMES={all:ALLES};
+ Object.keys(KORT).forEach(k=>{ const K=KORT[k]; GAMES[k]={cam:K.cam,icons:K.def.map(d=>d.ic),words:K.def.map(d=>[d[kl][0],d[kl][1]]),names:K.def.map(d=>d[kl][2]),
+  steps:K.def.map((d,i)=>({cut:d.cut,re:d.re,cam:K.cam,idx:100+i,items:poolItems.filter(it=>d.re.test(it.nm))}))}; });
+ let game="all", pickMode=false; try{ pickMode=localStorage.getItem("he_bouw_mode")==="pic"; }catch(_){}
+ /* eenvoudige eigen plaatjes (64 × 64) */
+ const ST='fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"', sta='fill="#94a3b8" stroke="#334155" stroke-width="2.4" stroke-linejoin="round"', geel='fill="#f0b429" stroke="#8a5a00" stroke-width="2.4" stroke-linejoin="round"', blw='fill="#2f80d0" stroke="#13457a" stroke-width="2.4" stroke-linejoin="round"';
+ const PIC={
+  zon:'<circle cx="32" cy="32" r="13" '+geel+'/><path d="M32 5v9M32 50v9M5 32h9M50 32h9M13 13l6 6M45 45l6 6M51 13l-6 6M19 45l-6 6" fill="none" stroke="#e09a10" stroke-width="4" stroke-linecap="round"/>',
+  staal:'<path d="M6 44l38-10 14 5-38 11zM6 33l38-10 14 5-38 11zM6 22l38-10 14 5-38 11z" '+sta+'/>',
+  hoek:'<path d="M14 8h9v33h33v9H14z" '+sta+'/><path d="M14 8l5-4h9l-5 4M56 41l4-4v9l-4 4M23 41l5-5h32" '+ST+'/>',
+  schoor:'<path d="M18 6v52M8 58h50" stroke="#64748b" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M20 22l32 34" stroke="#d94e28" stroke-width="7" stroke-linecap="round"/>',
+  kruis:'<rect x="9" y="9" width="46" height="46" fill="none" stroke="#64748b" stroke-width="6"/><path d="M12 12l40 40M52 12L12 52" stroke="#d94e28" stroke-width="5" stroke-linecap="round"/>',
+  beugel:'<path d="M10 8h10v30h34v10H10z" '+sta+'/><path d="M20 28l12 10" '+ST+'/><circle cx="15" cy="16" r="2.6" fill="#1d2433"/><circle cx="15" cy="30" r="2.6" fill="#1d2433"/><rect x="28" y="16" width="24" height="20" rx="2" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>',
+  paneel:'<path d="M14 14h42l-8 28H6z" fill="#1e3a8a" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/><path d="M28 14l-8 28M42 14l-8 28M11 23h42M8 33h42" stroke="#93c5fd" stroke-width="1.6"/><path d="M28 42v14M18 56h20" '+ST+'/>',
+  wieg:'<path d="M8 30v22M56 30v22M8 46h48" stroke="#64748b" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M10 28a22 18 0 0 0 44 0" fill="none" stroke="#d94e28" stroke-width="5"/><ellipse cx="32" cy="22" rx="18" ry="13" fill="#bfdbfe" stroke="#13457a" stroke-width="2" stroke-dasharray="4 3"/>',
+  balk:'<path d="M5 34l44-16 10 5-44 17z" '+sta+'/><path d="M5 34v8l10 6v-8M15 48l44-17v-8" '+sta+'/>',
+  wiel:'<circle cx="32" cy="32" r="24" fill="#334155" stroke="#0f172a" stroke-width="2"/><circle cx="32" cy="32" r="14" fill="#cbd5e1"/><circle cx="32" cy="32" r="5" fill="#334155"/><path d="M32 18v9M32 37v9M18 32h9M37 32h9" stroke="#64748b" stroke-width="3"/>',
+  motor:'<rect x="8" y="20" width="32" height="26" rx="5" '+sta+'/><path d="M15 20v26M22 20v26M29 20v26" stroke="#475569" stroke-width="2"/><rect x="40" y="30" width="10" height="6" fill="#334155"/><circle cx="54" cy="33" r="7" fill="#334155"/><path d="M14 20v-8M22 20v-8" stroke="#c0182b" stroke-width="3" stroke-linecap="round"/><path d="M12 46v6h24v-6" '+ST+'/>',
+  ton:'<path d="M14 12v40a18 6 0 0 0 36 0V12" '+blw+'/><ellipse cx="32" cy="12" rx="18" ry="6" fill="#7db8ee" stroke="#13457a" stroke-width="2.4"/><path d="M14 26a18 6 0 0 0 36 0M14 40a18 6 0 0 0 36 0" fill="none" stroke="#13457a" stroke-width="2"/>',
+  kast:'<rect x="12" y="8" width="40" height="48" rx="3" '+sta+'/><path d="M35 16L24 34h8l-3 14 12-19h-8z" '+geel+'/><circle cx="46" cy="32" r="2.4" fill="#1d2433"/>',
+  emmer:'<path d="M13 22l6 34h26l6-34z" fill="#0f9a8a" stroke="#075e55" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="32" cy="22" rx="19" ry="5" fill="#7de0d4" stroke="#075e55" stroke-width="2.4"/><path d="M13 22C14 2 50 2 51 22" fill="none" stroke="#334155" stroke-width="2.6"/>',
+  paal:'<path d="M18 6h8v48h-8zM38 6h8v48h-8z" '+sta+'/><path d="M6 55h52" stroke="#8b5a3c" stroke-width="5" stroke-linecap="round"/>',
+  pers:'<path d="M12 10v44" stroke="#64748b" stroke-width="7" stroke-linecap="round"/><path d="M12 18l46-8" stroke="#9c6b3b" stroke-width="6" stroke-linecap="round"/><path d="M34 15v17" stroke="#9c6b3b" stroke-width="7"/><path d="M22 34l3 22h20l3-22z" fill="#0f9a8a" stroke="#075e55" stroke-width="2.4"/><rect x="24" y="30" width="22" height="5" rx="2" fill="#f0b429"/><path d="M20 58h30" stroke="#2f80d0" stroke-width="3.5" stroke-linecap="round"/>',
+  water:'<path d="M8 14h24a10 10 0 0 1 10 10v6h-10v-5H8z" '+sta+'/><path d="M18 14V7M11 7h14" '+ST+'/><path d="M37 36c-6 8-8 11-8 15a8 8 0 0 0 16 0c0-4-2-7-8-15z" '+blw+'/>',
+  lijn:'<path d="M8 8v50M56 8v50" stroke="#64748b" stroke-width="5" stroke-linecap="round"/><path d="M8 14q24 9 48 0M8 26q24 9 48 0M8 38q24 9 48 0" fill="none" stroke="#d94e28" stroke-width="2.6"/>',
+  droog:'<circle cx="50" cy="12" r="8" '+geel+'/><path d="M4 22q28 8 56 2" fill="none" stroke="#334155" stroke-width="2.4"/><path d="M12 26l7-2h8l7 2 6 9-6 4-3-3v20H15V36l-3 3-6-4z" fill="#38bdf8" stroke="#0f5c86" stroke-width="2.2" stroke-linejoin="round"/><path d="M44 27h12v24H44z" fill="#fff" stroke="#64748b" stroke-width="2.2"/>',
+  beton:'<path d="M4 34h56v26H4z" fill="#b98a5e"/><path d="M20 34h24v24H20z" fill="#cbd5e1" stroke="#475569" stroke-width="2.4"/><circle cx="26" cy="42" r="2" fill="#64748b"/><circle cx="38" cy="47" r="2.4" fill="#64748b"/><circle cx="27" cy="53" r="2" fill="#64748b"/><path d="M28 4h8v36h-8z" '+sta+'/>',
+  schijf:'<ellipse cx="32" cy="38" rx="26" ry="13" fill="#c98f52" stroke="#6b4423" stroke-width="2.4"/><ellipse cx="32" cy="32" rx="26" ry="13" fill="#e0ac70" stroke="#6b4423" stroke-width="2.4"/>',
+  stamper:'<path d="M25 6h14v36H25z" fill="#c98f52" stroke="#6b4423" stroke-width="2.4"/><rect x="14" y="42" width="36" height="12" rx="3" fill="#e0ac70" stroke="#6b4423" stroke-width="2.4"/><path d="M8 20v22M4 37l4 6 4-6" '+ST+'/>',
+  arm:'<path d="M10 14v44" stroke="#64748b" stroke-width="7" stroke-linecap="round"/><path d="M10 34L56 16" stroke="#c98f52" stroke-width="8" stroke-linecap="round"/><circle cx="11" cy="33" r="3.4" fill="#1d2433"/><path d="M54 28v18M49 41l5 6 5-6" '+ST+'/>',
+  jurk:'<path d="M23 8h18l3 15 12 33H8l12-33z" fill="#d94e28" stroke="#8c270c" stroke-width="2.4" stroke-linejoin="round"/><path d="M18 34h28M14 45h36" stroke="#f0b429" stroke-width="4"/>',
+  knijper:'<path d="M22 6h8l2 20-4 32h-8l4-32zM42 6h-8l-2 20 4 32h8l-4-32z" fill="#e0ac70" stroke="#6b4423" stroke-width="2.4" stroke-linejoin="round"/><rect x="20" y="22" width="24" height="7" rx="3" fill="#94a3b8" stroke="#334155" stroke-width="2"/>'
+ };
+ const picSvg=n=>'<svg viewBox="0 0 64 64" aria-hidden="true">'+(PIC[n]||"")+'</svg>';
  // Courtyard staging area (tidy mat + build footprint + wooden sawhorses + uncut steel stock + animated saw)
  const STG=new THREE.Group(); scene.add(STG);
  const matFloor=new THREE.Mesh(new THREE.BoxGeometry(2700,8,2100),new THREE.MeshStandardMaterial({color:0xe8dec8,roughness:0.95}));
@@ -8416,7 +8513,16 @@ if(BOUW && !SHOT){
   16:{x:-650,z:-6900,dx:110}
  };
  let womanShown=false, womanAnimT0=null, camGoal=null;
+ const pasCam=g=>{ /* 0.254: korte spellen: alles wat gebouwd wordt, staat in beeld */
+  const B=new THREE.Box3(); GAMES[g].steps.forEach(st=>st.items.forEach(it=>{ const p=it.o.position.clone(), q=it.o.rotation.clone(), c=it.o.scale.clone(); it.o.position.copy(it.origPos); it.o.rotation.copy(it.origRot); it.o.scale.copy(it.origScale); it.o.updateMatrixWorld(true); B.expandByObject(it.o); it.o.position.copy(p); it.o.rotation.copy(q); it.o.scale.copy(c); }));
+  if(B.min.y<-60) B.min.y=-60;
+  const ce=B.getCenter(new THREE.Vector3()), sz=B.getSize(new THREE.Vector3()), t=Math.tan(16*Math.PI/180), as=Math.max(0.6,cam.aspect);
+  const hoek=g==="lijn"?-1.15:-0.55, br=Math.abs(sz.x*Math.cos(hoek))+Math.abs(sz.z*Math.sin(hoek));
+  tgt.copy(ce); th=hoek; ph=1.2; R=Math.max(sz.y/2/t,br/2/(t*as))*1.12+Math.max(sz.x,sz.z)*0.35;
+  window.__c0=tgt.clone(); window.__R0=R; window.__th0=th; window.__ph0=ph;
+ };
  const setBsCam=(preset)=>{
+  if(game!=="all"){ pasCam(game); return; }
   if(preset==="press"){ tgt.set(1100,650,-10400); R=4300; th=-0.55; ph=1.10; }
   else if(preset==="line"){ tgt.set(1150,820,-7500); R=7600; th=-0.82; ph=1.12; }
   else if(preset==="finale"){ tgt.set(620,860,-9400); R=5600; th=-0.72; ph=1.12; }
@@ -8428,6 +8534,8 @@ if(BOUW && !SHOT){
   camGoal={t0:performance.now(),dur:1.1,from:{x:tgt.x,y:tgt.y,z:tgt.z,R,th,ph},to:g};
  }
  function resetBoard(){
+  STG.visible=game==="all";
+  poolItems.forEach(it=>{ it.o.visible=false; it.o.position.copy(it.origPos); it.o.rotation.copy(it.origRot); it.o.scale.copy(it.origScale); it.stagePos=null; it.stageRot=null; });
   Object.keys(STOCKS).forEach(k=>{ STOCKS[k].frac=1; STOCKS[k].g.scale.x=1; STOCKS[k].g.visible=true; });
   sawG.visible=false; womanShown=false; womanAnimT0=null; camGoal=null;
   if(bubEl) bubEl.hidden=true;
@@ -8466,17 +8574,19 @@ if(BOUW && !SHOT){
  }
  setBsCam("start");
  const rcBtn=document.getElementById("bs-resetcam");
- if(rcBtn){ rcBtn.textContent=BS_UI.reset; rcBtn.onclick=()=>setBsCam(womanShown?"finale":"start"); }
+ if(rcBtn){ rcBtn.textContent=BS_UI.reset; rcBtn.onclick=()=>setBsCam(womanShown?"finale":(GAMES[game].cam||"start")); }
  const tTxt=document.getElementById("bs-title-txt"); if(tTxt) tTxt.textContent=BS_UI.title;
  const hBtn=document.getElementById("bs-hint"); if(hBtn) hBtn.textContent=BS_UI.hint;
  const cBtn=document.getElementById("bs-clear"); if(cBtn) cBtn.textContent=BS_UI.clear;
  const repBtn=document.getElementById("bs-replay"); if(repBtn) repBtn.textContent=BS_UI.replay;
  if(bubEl) bubEl.textContent=BS_UI.bubble;
+ /* 0.254: eerste letter staat er al, behalve bij een heel makkelijk woord (3 letters of minder) */
+ let vast=0; const eersteLetter=w=>Array.from(w).length>3?1:0;
  let curStep=0, chosen=[], tiles=[], anim=null, locked=false;
  /* 0.219 (Stijlgids: betere spelers meer punten): punten per woord; minder bij hulp of fouten, bonus voor foutloos en snel */
  let bsPoints=0, bsHints=0, bsWrong=0, bsT0=0;
  const progEl=document.getElementById("bs-prog"), stepEl=document.getElementById("bs-step"), clueEl=document.getElementById("bs-clue");
- const slotsEl=document.getElementById("bs-slots"), lettersEl=document.getElementById("bs-letters"), statusEl=document.getElementById("bs-status");
+ const slotsEl=document.getElementById("bs-slots"), lettersEl=document.getElementById("bs-letters"), statusEl=document.getElementById("bs-status"), picEl=document.getElementById("bs-pic"), cardsEl=document.getElementById("bs-cards");
  const ease=t=>t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
  function scramble(word){
   const arr=word.split("");
@@ -8485,13 +8595,14 @@ if(BOUW && !SHOT){
   return arr;
  }
  function triggerFinale(){
+  if(game!=="all"){ womanShown=true; playChord(true); pasCam(game); return; }
   womanShown=true; womanAnimT0=performance.now();
   womanItems.forEach(it=>{ it.o.visible=true; it.o.position.set(it.origPos.x-600,it.origPos.y,it.origPos.z); });
   smoothCam("finale");
   playChord(true);
  }
  function updateBubblePos(){
-  if(!bubEl||!womanShown){ if(bubEl) bubEl.hidden=true; return; }
+  if(!bubEl||!womanShown||game!=="all"){ if(bubEl) bubEl.hidden=true; return; }
   const vr=view.getBoundingClientRect();
   const headPos=new THREE.Vector3(-200,1760,-10750);
   headPos.project(cam);
@@ -8510,24 +8621,28 @@ if(BOUW && !SHOT){
    try{ if(window.parent&&window.parent!==window) window.parent.postMessage({type:"he-game-score",game:"bouw",score:bScore},"*"); }catch(e){}
   }
   if(curStep>=STEPS.length){
-   stepEl.textContent=BS_UI.doneTitle;
-   clueEl.textContent=BS_UI.doneMsg;
+   const dn=BT.done[game]; picEl.hidden=true; cardsEl.hidden=true; slotsEl.hidden=false;
+   stepEl.textContent=dn?dn[0]:BS_UI.doneTitle;
+   clueEl.textContent=dn?dn[1]:BS_UI.doneMsg;
    slotsEl.innerHTML=""; lettersEl.innerHTML=""; statusEl.textContent="";
    hBtn.hidden=true; cBtn.hidden=true; repBtn.hidden=false;
    if(!womanShown) triggerFinale();
    return;
   }
-  hBtn.hidden=false; cBtn.hidden=false; repBtn.hidden=true;
+  hBtn.hidden=pickMode; cBtn.hidden=pickMode; repBtn.hidden=true;
+  slotsEl.hidden=lettersEl.hidden=pickMode; cardsEl.hidden=!pickMode;
+  picEl.hidden=pickMode; if(!pickMode) picEl.innerHTML=picSvg(GAMES[game].icons[curStep]);
   const w=BS_WORDS[curStep][0], clue=BS_WORDS[curStep][1];
   stepEl.textContent=BS_UI.step.replace("{i}",curStep+1).replace("{n}",STEPS.length).replace("{name}",STEP_NAMES[curStep]);
   clueEl.textContent=clue;
   slotsEl.innerHTML="";
   for(let i=0;i<w.length;i++){
-   const sp=document.createElement("span"); sp.className="bs-slot"+(chosen[i]?" filled":"");
+   const sp=document.createElement("span"); sp.className="bs-slot"+(chosen[i]?" filled":"")+(i<vast?" vast":"");
    sp.textContent=chosen[i]?chosen[i].ch:"";
    slotsEl.appendChild(sp);
   }
   lettersEl.innerHTML="";
+  if(pickMode) return;
   tiles.forEach((t,idx)=>{
    const b=document.createElement("button"); b.type="button"; b.className="bs-tile"+(t.used?" used":"");
    b.textContent=t.ch;
@@ -8540,8 +8655,33 @@ if(BOUW && !SHOT){
   if(curStep>=STEPS.length){ renderWord(); return; }
   const w=BS_WORDS[curStep][0];
   chosen=[]; tiles=scramble(w).map(ch=>({ch,used:false}));
+  vast=eersteLetter(w);
+  if(vast){ const i0=tiles.findIndex(t=>t.ch===w[0]); tiles[i0].used=true; chosen.push({idx:i0,ch:w[0]}); }
   bsHints=0; bsWrong=0; bsT0=performance.now();
   renderWord();
+  if(pickMode) maakKaarten();
+ }
+ /* wissen en fout: de vaste eerste letter blijft staan */
+ function leeg(){ chosen=chosen.slice(0,vast); tiles.forEach((x,i)=>{ x.used=chosen.some(c=>c.idx===i); }); }
+ function maakKaarten(){
+  const G=GAMES[game], goed=curStep, opts=[goed], seen={[G.icons[goed]]:1};
+  const rest=G.words.map((_,i)=>i).filter(i=>i!==goed); for(let i=rest.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [rest[i],rest[j]]=[rest[j],rest[i]]; }
+  /* hoekijzer, staal, balk en schoor lijken op elkaar: nooit 2 daarvan naast elkaar */
+  const LIJKT={staal:1,hoek:1,balk:1,beugel:1}; let metaal=!!LIJKT[G.icons[goed]];
+  rest.forEach(i=>{ const ic=G.icons[i]; if(opts.length>=4||seen[ic]) return; if(LIJKT[ic]){ if(metaal) return; metaal=true; } if((ic==="droog"&&seen.lijn)||(ic==="lijn"&&seen.droog)||(ic==="schoor"&&seen.kruis)||(ic==="kruis"&&seen.schoor)) return; seen[ic]=1; opts.push(i); });
+  for(let i=opts.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [opts[i],opts[j]]=[opts[j],opts[i]]; }
+  cardsEl.innerHTML="";
+  opts.forEach(i=>{ const b=document.createElement("button"); b.type="button"; b.dataset.i=i; b.innerHTML=picSvg(G.icons[i]); const t=document.createElement("span"); t.textContent=G.words[i][0]; b.appendChild(t);
+   b.onclick=()=>{ if(locked||b.disabled) return; 
+    if(i!==goed){ playKeyNote(curStep); b.classList.add("err"); b.disabled=true; bsWrong++; statusEl.style.color="#b45309"; statusEl.textContent=BT.wrong; return; }
+    b.classList.add("ok"); locked=true; goedGedaan(Math.max(3,15-5*bsWrong)+(performance.now()-bsT0<8000&&!bsWrong?5:0)); };
+   cardsEl.appendChild(b); });
+ }
+ function goedGedaan(pts){
+  const st=STEPS[curStep]; statusEl.style.color="#1e8a4a";
+  if(curStep===STEPS.length-1) pts+=game==="all"?50:15;
+  bsPoints+=pts; statusEl.textContent=(st.cut?BS_UI.cutMsg:BS_UI.pickMsg)+"  +"+pts+" ⭐";
+  playChord(false); triggerStepAnim(st);
  }
  function pickTile(idx){
   if(locked || curStep>=STEPS.length) return;
@@ -8556,22 +8696,16 @@ if(BOUW && !SHOT){
    if(guess===w){
     locked=true;
     slotsEl.querySelectorAll(".bs-slot").forEach(s=>s.classList.add("ok"));
-    const st=STEPS[curStep];
-    statusEl.style.color="#1e8a4a";
     let pts=Math.max(3,10+3*w.length-5*bsHints-3*bsWrong);
     if(!bsHints&&!bsWrong) pts+=10;
     if(performance.now()-bsT0<12000) pts+=5;
-    if(curStep===STEPS.length-1) pts+=50;
-    bsPoints+=pts;
-    statusEl.textContent=(st.cut?BS_UI.cutMsg:BS_UI.pickMsg)+"  +"+pts+" ⭐";
-    playChord(false);
-    triggerStepAnim(st);
+    goedGedaan(pts);
    }else{
     slotsEl.querySelectorAll(".bs-slot").forEach(s=>s.classList.add("err"));
     statusEl.style.color="#b45309";
     bsWrong++;
     statusEl.textContent=BS_UI.tryAgain;
-    setTimeout(()=>{ chosen=[]; tiles.forEach(x=>x.used=false); renderWord(); },650);
+    setTimeout(()=>{ leeg(); renderWord(); },650);
    }
   }
  }
@@ -8585,17 +8719,33 @@ if(BOUW && !SHOT){
   const ti=tiles.findIndex(t=>!t.used && t.ch===need);
   if(ti>=0) pickTile(ti);
  };
- cBtn.onclick=()=>{ if(locked) return; chosen=[]; tiles.forEach(x=>x.used=false); statusEl.textContent=""; renderWord(); };
- repBtn.onclick=()=>{ anim=null; curStep=0; bsPoints=0; resetBoard(); setBsCam("start"); startRound(); };
+ cBtn.onclick=()=>{ if(locked) return; leeg(); statusEl.textContent=""; renderWord(); };
+ function kies(g){ game=g; const G=GAMES[g]; STEPS=G.steps; BS_WORDS=G.words; STEP_NAMES=G.names; opnieuw(); }
+ function opnieuw(){ anim=null; curStep=0; bsPoints=0; resetBoard(); setBsCam(GAMES[game].cam||"start"); startRound(); }
+ repBtn.onclick=opnieuw;
+ let startEl=null;
+ function toonStart(){
+  if(startEl) startEl.remove(); anim=null;
+  startEl=document.createElement("div"); startEl.id="bs-start";
+  const h2=(t,x)=>{ const e=document.createElement(t); e.textContent=x; startEl.appendChild(e); };
+  h2("h3",BT.how);
+  const md=document.createElement("div"); md.className="bs-modes"; startEl.appendChild(md);
+  [[false,BT.word],[true,BT.pic]].forEach(([v,t])=>{ const b=document.createElement("button"); b.type="button"; b.textContent=t; b.setAttribute("aria-pressed",String(pickMode===v)); b.onclick=()=>{ pickMode=v; try{ localStorage.setItem("he_bouw_mode",v?"pic":"word"); }catch(_){} md.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); }; md.appendChild(b); });
+  h2("h2",BT.start);
+  const gs=document.createElement("div"); gs.className="bs-games"; startEl.appendChild(gs);
+  [["lijn","lijn"],["pers","pers"],["all","ton"]].forEach(([g,ic])=>{ const b=document.createElement("button"); b.type="button"; b.dataset.g=g; b.innerHTML=picSvg(ic); const s=document.createElement("span"), m=document.createElement("small"); s.textContent=BT.g[g][0]; m.textContent=BT.g[g][1]; s.appendChild(m); b.appendChild(s); b.onclick=()=>{ startEl.remove(); startEl=null; ensureAudio(); kies(g); }; gs.appendChild(b); });
+  document.body.appendChild(startEl);
+ }
+ const mBtn=document.getElementById("bs-menu"); if(mBtn){ mBtn.textContent=BT.menu; mBtn.onclick=toonStart; }
  window.addEventListener("keydown",e=>{
-  if(locked || curStep>=STEPS.length) return;
-  if(e.key==="Backspace" && chosen.length){ const c=chosen.pop(); tiles[c.idx].used=false; renderWord(); return; }
+  if(locked || pickMode || startEl || curStep>=STEPS.length) return;
+  if(e.key==="Backspace" && chosen.length>vast){ const c=chosen.pop(); tiles[c.idx].used=false; renderWord(); return; }
   const ch=e.key.toUpperCase();
   if(ch.length===1){ const ti=tiles.findIndex(t=>!t.used && t.ch===ch); if(ti>=0) pickTile(ti); }
  });
  const cutCounts={"50":2,"40":8,"flat":1};
  function triggerStepAnim(st){
-  if(st.cam) smoothCam(st.cam);
+  if(st.cam&&game==="all") smoothCam(st.cam);
   const stock=st.cut?STOCKS[st.cut]:null;
   const oldFrac=stock?stock.frac:1;
   const dec=st.cut?(0.85/(cutCounts[st.cut]||1)):0;
@@ -8661,8 +8811,8 @@ if(BOUW && !SHOT){
    anim=null; curStep++; startRound();
   }
  };
- resetBoard(); startRound();
- window.__BS={step:()=>curStep,total:()=>STEPS.length,word:()=>curStep<STEPS.length?BS_WORDS[curStep][0]:"",inst:()=>INSTS[instIdx],womanShown:()=>womanShown,skipToEnd:()=>{ anim=null; STEPS.forEach(st=>st.items.forEach(it=>{ it.o.visible=true; it.o.position.copy(it.origPos); it.o.rotation.copy(it.origRot); it.o.scale.copy(it.origScale); })); curStep=STEPS.length; startRound(); }};
+ resetBoard(); startRound(); toonStart();
+ window.__BS={game:()=>game,icon:()=>GAMES[game].icons[curStep],step:()=>curStep,total:()=>STEPS.length,word:()=>curStep<STEPS.length?BS_WORDS[curStep][0]:"",inst:()=>INSTS[instIdx],womanShown:()=>womanShown,skipToEnd:()=>{ anim=null; STEPS.forEach(st=>st.items.forEach(it=>{ it.o.visible=true; it.o.position.copy(it.origPos); it.o.rotation.copy(it.origRot); it.o.scale.copy(it.origScale); })); curStep=STEPS.length; startRound(); }};
 }
 if(SHOT){ LAB.visible=Q.get("lab")==="1"; grid.visible=false; const v=Q.get("v"); if(v==="zij"){th=0;ph=Math.PI/2;} else if(v==="boven"){th=0;ph=0.06;} else if(v==="voor"){th=-Math.PI/2;ph=Math.PI/2;} }
 (function loop(){ if(bsTick) bsTick(); place(); ren.render(scene,cam); if(!SHOT) requestAnimationFrame(loop); else window.__done=true; })();

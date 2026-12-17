@@ -36,6 +36,8 @@ html,body{
   border-radius:999px;padding:5px 10px;letter-spacing:.01em;
 }
 .lang-wrap{position:relative}
+html.in-site .lang-wrap{display:none} /* 0.254: in het venster van de site staat de taalknop al in de balk */
+.sound-hint{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:25;min-height:48px;padding:8px 18px;border-radius:999px;border:2px solid #7a5200;background:var(--sun);color:#1d2433;font-family:inherit;font-weight:800;font-size:17px;line-height:1.2;display:inline-flex;align-items:center;gap:10px;white-space:nowrap;cursor:pointer;box-shadow:0 4px 16px rgba(29,36,51,.3)}
 .lang-btn{
   min-height:44px;min-width:44px;padding:6px 11px;border-radius:12px;
   border:1.5px solid var(--line);background:var(--panel);color:var(--ink);
@@ -55,8 +57,10 @@ html,body{
 }
 .lang-pop button[aria-current="true"]{background:var(--indigo-soft);color:var(--indigo);font-weight:800}
 
+.app{justify-content:center}
+/* 0.254: hoogte begrensd, zodat links en rechts niets wegvalt op een smalle telefoon */
 .stage-card{
-  flex:1 1 auto;min-height:0;
+  flex:1 1 auto;min-height:0;max-height:calc(min(100vw,480px)*1.7);
   background:#0f172a;border:2px solid var(--indigo);border-radius:18px;
   position:relative;overflow:hidden;display:flex;flex-direction:column;
   box-shadow:0 2px 12px rgba(29,36,51,.08);
@@ -479,7 +483,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 
   <main class="stage-card" id="stage-card">
     <!-- SHOT 0: Unhurried 5.2s Cold Open with centered drum, Try-out Festival + letter-by-letter subtitle -->
-    <section class="screen start-screen" id="scr-start" aria-label="Start">
+    <section class="screen start-screen" id="scr-start" aria-label="Start" hidden>
       <svg class="start-bg" viewBox="0 0 340 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Blauw vat en warme zon">
         <defs>
           <linearGradient id="sky-start" x1="0" y1="0" x2="0" y2="1">
@@ -603,6 +607,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
                   <circle r="56" fill="#ffe999" opacity=".55"/>
                   <circle r="38" fill="#f0b429"/>
                 </g>
+              </g>
+              <!-- 0.254: waslijn, zodat meteen duidelijk is dat het over wassen gaat -->
+              <path d="M0 196 Q170 226 340 190" fill="none" stroke="#475569" stroke-width="2.5"/>
+              <g stroke-width="2.2" stroke-linejoin="round">
+                <path d="M178 212 l12 -4 h14 l12 4 8 13 -9 6 -4 -5 v30 h-28 v-30 l-4 5 -9 -6z" fill="#38bdf8" stroke="#0f5c86"/>
+                <path d="M244 207 h22 l4 18 14 34 h-58 l14 -34z" fill="#d94e28" stroke="#8c270c"/>
+                <path d="M296 203 h26 v32 h-26z" fill="#fffdf7" stroke="#94a3b8"/>
               </g>
               <!-- Horizontal blue drum with dual alternating impact ripples -->
               <g transform="translate(154,300)">
@@ -902,6 +913,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
                 <line x1="252" y1="274" x2="280" y2="192"/>
               </g>
 
+              <g transform="translate(170,228)">
+                <rect x="-70" y="-23" width="140" height="46" rx="14" fill="#0b1222" stroke="#f0b429" stroke-width="2.6"/>
+                <path id="s4-arrow" d="M0 -9 L9 6 H-9Z" transform="translate(-48,0)" fill="#34d399"/>
+                <text id="s4-money" x="10" y="8.5" text-anchor="middle" font-size="24" font-weight="900" fill="#fde047">GH₵ 45</text>
+              </g>
               <!-- Sleek glowing choice console -->
               <g transform="translate(24,274)">
                 <polygon points="14,0 278,0 292,150 0,150" fill="#0b1222" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round"/>
@@ -911,11 +927,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
                   <rect x="46" y="64" width="40" height="22" rx="7" fill="#0f7a8a" stroke="#5eead4" stroke-width="2"/>
                   <line x1="56" y1="75" x2="76" y2="75" stroke="#e0f2fe" stroke-width="2.2" stroke-linecap="round"/>
                 </g>
-                <rect x="139" y="28" width="14" height="96" rx="7" fill="#1e293b" stroke="#f0b429" stroke-width="2"/>
-                <g class="anim-slider-choice">
-                  <g transform="translate(146,72)"><circle class="anim-pulse" r="28" fill="none" stroke="#f0b429" stroke-width="2.5"/></g>
-                  <rect x="124" y="60" width="44" height="24" rx="8" fill="#f0b429" stroke="#fef08a" stroke-width="2.4"/>
-                  <line x1="135" y1="72" x2="157" y2="72" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>
+                <!-- 0.254 (verzoek John 17-12): draaiknop; de score in cedi gaat mee omhoog en omlaag -->
+                <g transform="translate(146,84)">
+                  <path d="M-34 24 A42 42 0 1 1 34 24" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+                  <circle class="anim-pulse" r="34" fill="none" stroke="#f0b429" stroke-width="2.5"/>
+                  <g id="s4-knob"><circle r="31" fill="#f0b429" stroke="#fef08a" stroke-width="3"/><circle r="21" fill="#d99a1e"/><line x1="0" y1="-10" x2="0" y2="-27" stroke="#111827" stroke-width="5.5" stroke-linecap="round"/></g>
                 </g>
                 <rect x="219" y="28" width="14" height="96" rx="7" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
                 <g class="anim-slider-counter">
@@ -932,6 +948,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
         </div>
       </div>
 
+      <!-- 0.254: alleen zichtbaar als de telefoon geluid pas na een tik toelaat -->
+      <button type="button" class="sound-hint" id="sound-hint" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="11,5 6,9 2,9 2,15 6,15 11,19" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+        <span id="txt-sound-hint">Tik voor geluid</span>
+      </button>
       <!-- Playback controls bottom-right -->
       <div class="ctrl-bar" id="ctrl-bar">
         <button type="button" class="ctrl-btn" id="btn-mute" aria-pressed="false" aria-label="Geluid aan of uit">
@@ -967,7 +988,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
         <div class="end-meta">
           <span class="end-meta-item">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12,7 12,12 16,14"/></svg>
-            <span id="txt-end-dur">12–15 min</span>
+            <span id="txt-end-dur">± 10 min</span>
           </span>
           <span class="end-meta-sep" aria-hidden="true">·</span>
           <span class="end-meta-item">
@@ -978,7 +999,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       </div>
       <div class="end-actions">
         <a class="btn primary" id="btn-go-show" href="index.html?lang=nl">
-          <span id="txt-go-show">Start</span>
+          <span id="txt-go-show">Start het festival</span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
         </a>
         <button type="button" class="btn sun" id="btn-go-test" hidden>
@@ -1019,7 +1040,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   </main>
 
   <footer class="foot">
-    <a href="https://happyelectra.africa/" target="_blank" rel="noopener">happyelectra.africa</a> · <span id="foot-ver">versie 0.253</span>
+    <a href="https://happyelectra.africa/" target="_blank" rel="noopener">happyelectra.africa</a> · <span id="foot-ver">versie 0.254</span>
   </footer>
 </div>
 
@@ -1027,7 +1048,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 (function(){
   "use strict";
 
-  var VNUM = "0.253";
+  var VNUM = "0.254";
 
   var TXT = {
     nl: {
@@ -1036,16 +1057,17 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       startTitle: "Try-out Festival",
       startSub: "Wat als we…?",
       startBtn: "Tik om te kijken, met geluid",
+      soundHint: "Tik voor geluid",
       paused: "Gepauzeerd",
       skip: "Overslaan",
       endKicker: "HET FESTIVAL",
       endTitle: "Hi Happy Electra",
       endCredit: "Electra & Giro",
-      endDur: "12–15 min",
+      endDur: "± 10 min",
       endData: "< 1 MB data",
       endHonest1: "Eerst jouw oordeel.",
       endHonest2: "Dan pas bouwen.",
-      startShow: "Start",
+      startShow: "Start het festival",
       goTest: "Verder: 2 korte vragen",
       replay: "Nog een keer kijken",
       backSite: "Terug naar de site",
@@ -1092,16 +1114,17 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       startTitle: "Try-out Festival",
       startSub: "What if we…?",
       startBtn: "Tap to watch, with sound",
+      soundHint: "Tap for sound",
       paused: "Paused",
       skip: "Skip",
       endKicker: "THE FESTIVAL",
       endTitle: "Hi Happy Electra",
       endCredit: "Electra & Giro",
-      endDur: "12–15 min",
+      endDur: "± 10 min",
       endData: "< 1 MB data",
       endHonest1: "Your verdict first.",
       endHonest2: "Then we build.",
-      startShow: "Start",
+      startShow: "Start the festival",
       goTest: "Next: 2 short questions",
       replay: "Watch again",
       backSite: "Back to site",
@@ -1224,6 +1247,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     $("start-title").textContent = t.startTitle;
     renderStartSubtitle();
     $("txt-start-btn").textContent = t.startBtn;
+    $("txt-sound-hint").textContent = t.soundHint;
     $("txt-paused").textContent = t.paused;
     $("txt-skip").textContent = t.skip;
     $("txt-end-kicker").textContent = t.endKicker;
@@ -1350,7 +1374,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   $("btn-mute").onclick = function(e){ e.stopPropagation(); setMuted(!muted); };
 
   function playTone(freq, dur, type, vol, slideTo, useFx){
-    if (!actx || !musicGain || muted) return;
+    if (!actx || !musicGain || muted || actx.state !== 'running') return;
     try {
       var now = actx.currentTime;
       var osc = actx.createOscillator();
@@ -1384,7 +1408,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   }
 
   function playNoise(vol, freq, durSec, useFx){
-    if (!actx || !musicGain || muted) return;
+    if (!actx || !musicGain || muted || actx.state !== 'running') return;
     try {
       var len = Math.floor(actx.sampleRate * (durSec || 0.06));
       var buf = actx.createBuffer(1, len, actx.sampleRate);
@@ -1609,6 +1633,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     }
 
     startShotAudio(idx);
+    if (idx === 3) startScore(tok);
 
     var targetMs = SHOT_MS[idx];
     var startT = performance.now();
@@ -1630,6 +1655,24 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       if (tok !== runTok || isPaused) return;
       runShot(idx + 1, false);
     }, targetMs);
+  }
+
+  /* 0.254: draaiknop en score (zelfde tijden als de gezichtjes: eerst omlaag, dan omhoog) */
+  var S4 = [[0,45],[.16,45],[.34,20],[.46,20],[.66,60],[.78,60],[.9,50],[1,50]];
+  function startScore(tok){
+    var sym = ({ kumasi: "GH₵", kitale: "KSh", conakry: "GNF", dakar: "FCFA" })[city] || "GH₵";
+    var t0 = performance.now(), last = 45;
+    (function step(){
+      if (tok !== runTok) return;
+      var p = Math.min(1, (performance.now() - t0) / SHOT_MS[3]), v = 45;
+      for (var i = 1; i < S4.length; i++) if (p <= S4[i][0]) { var a = S4[i-1], b = S4[i], u = (p - a[0]) / (b[0] - a[0]); u = u*u*(3-2*u); v = a[1] + (b[1]-a[1])*u; break; }
+      var n = Math.round(v), down = n < 45;
+      $("s4-money").textContent = sym + " " + n;
+      $("s4-money").setAttribute("fill", down ? "#fca5a5" : "#fde047");
+      if (n !== last) { $("s4-arrow").setAttribute("transform", "translate(-48,0)" + (n < last ? " rotate(180)" : "")); $("s4-arrow").setAttribute("fill", n < last ? "#f87171" : "#34d399"); last = n; }
+      $("s4-knob").setAttribute("transform", "rotate(" + ((v - 40) * 4).toFixed(1) + ")");
+      if (p < 1) requestAnimationFrame(step);
+    })();
   }
 
   function startPlayback(fromReplay){
@@ -1880,7 +1923,26 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   syncMuteUI();
   syncPauseUI();
   applyLangUI();
-  showScreen("scr-start");
+
+  /* 0.254 (verzoek John 17-12): in een venster van de site: alleen de taalknop van de site */
+  var EMB = false; try { EMB = window.self !== window.top; } catch(e){ EMB = true; }
+  if (EMB) {
+    window.addEventListener("message", function(ev){
+      if (ev.origin !== location.origin || !ev.data || ev.data.type !== "he-lang") return;
+      lang = ev.data.lang === "nl" ? "nl" : "en"; applyLangUI();
+    });
+  }
+  window.addEventListener("message", function(ev){ if (ev.data && ev.data.type === "he-stop-audio" && isPlaying && !isPaused) pausePlayback(); });
+
+  /* 0.254 (verzoek John 17-12): de film begint meteen. Laat de telefoon nog geen geluid toe, dan vragen we 1 tik. */
+  function soundLocked(){ return !!actx && actx.state !== "running"; }
+  function syncSoundHint(){ $("sound-hint").hidden = !(isPlaying && !muted && soundLocked()); }
+  function unlockSound(){ if (!actx) return; try { var p = actx.resume(); if (p && p.then) p.then(syncSoundHint, syncSoundHint); } catch(e){} setTimeout(syncSoundHint, 120); }
+  $("sound-hint").onclick = function(e){ e.stopPropagation(); unlockSound(); };
+  $("stage-tap").addEventListener("click", function(e){ if (soundLocked() && !muted) { e.stopImmediatePropagation(); e.preventDefault(); unlockSound(); } }, true);
+  startPlayback(false);
+  setTimeout(syncSoundHint, 450);
+  setInterval(syncSoundHint, 900);
 })();
 </script>
 </body>

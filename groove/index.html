@@ -1460,6 +1460,8 @@
 
       const langSelectEl = document.getElementById("langSelect");
       langSelectEl.value = currentLang;
+      /* 0.254 (verzoek John 17-12): in het venster van de site staan taalknop en Terug al in de balk */
+      try { if (window.self !== window.top) { langSelectEl.style.display = "none"; document.getElementById("backBtn").style.display = "none"; } } catch (e) {}
       langSelectEl.onchange = function () { setLanguage(langSelectEl.value); };
 
       const bridgeSelectEl = document.getElementById("bridgeSelect");

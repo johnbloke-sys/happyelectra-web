@@ -45,6 +45,7 @@
 <style id="ios-game">button{touch-action:manipulation;-webkit-user-select:none;user-select:none}@supports (-webkit-touch-callout: none){input,select,textarea{font-size:max(16px,1em)!important}}</style><script>(function(){function s(){var h=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;if(h)document.documentElement.style.setProperty("--vh",(h*0.01)+"px");}s();window.addEventListener("resize",s);window.addEventListener("orientationchange",s);if(window.visualViewport)window.visualViewport.addEventListener("resize",s);})();</script>
 </head>
 <body>
+<script src="punten.js?v=0.254"></script>
 
 <!-- === START: ZONNE-FLIPPER (INDIGO ROYAL & KOPER-GOUD 24V DC EDITIE) === -->
 <section id="kfk-root" aria-label="Zonne-Flipper - 24V DC Solar Tech">
@@ -355,16 +356,18 @@
       color: var(--kfk-white);
       padding: 10px;
     }
-  </style>
 
-  <!-- Taalkeuze (Stijlgids 15.1) -->
-  <div class="kfk-lang-wrap">
-    <select id="kfk-lang-select" class="kfk-lang-select" aria-label="Kies taalcombinatie">
-      <option value="en-sw">EN – Swahili</option>
-      <option value="fr-su">FR – Susu</option>
-      <option value="en-tw">EN – Twi</option>
-    </select>
-  </div>
+    /* 0.254: minder ruimte boven en onder, zodat het speelveld en de plaatjes groter zijn */
+    #kfk-root { margin: 4px auto !important; padding: 8px !important; }
+    .kfk-offline { display: none !important; }
+    .kfk-header, .kfk-powerbar { margin-bottom: 5px !important; }
+    .kfk-ticker { margin-top: 5px !important; min-height: 0 !important; padding: 4px 8px !important; }
+    .kfk-flipper-row, .kfk-sub-row { margin-top: 6px !important; gap: 6px !important; }
+    .kfk-sub-row { display: grid !important; grid-template-columns: 1fr 1fr !important; }
+    .kfk-sub-row > * { grid-column: auto !important; margin: 0 !important; min-width: 0; }
+    .kfk-sub-row .kfk-btn { padding: 4px 6px !important; font-size: 11.5px !important; }
+    .kfk-sub-row .kfk-lang-select { height: 100%; padding: 4px 20px 4px 30px !important; font-size: 12px !important; letter-spacing: 0 !important; }
+  </style>
 
   <!-- Bovenbalk -->
   <div class="kfk-header">
@@ -408,6 +411,14 @@
     <button type="button" class="kfk-btn kfk-btn-tech" id="kfk-tech-btn"><span class="he-ico he-ico-zon" aria-hidden="true"></span>24V DC &amp; Motor Tech-Gids (<span id="kfk-fact-count">0/8</span>)</button>
     <button type="button" class="kfk-btn kfk-btn-fix" id="kfk-fix-btn"><span class="he-ico he-ico-edit" aria-hidden="true"></span>Fix woord</button>
     <button type="button" class="kfk-btn kfk-btn-tips" id="kfk-tips-btn">Tips &amp; tricks</button>
+  <!-- Taalkeuze (Stijlgids 15.1) -->
+  <div class="kfk-lang-wrap">
+    <select id="kfk-lang-select" class="kfk-lang-select" aria-label="Kies taalcombinatie">
+      <option value="en-sw">EN – Swahili</option>
+      <option value="fr-su">FR – Susu</option>
+      <option value="en-tw">EN – Twi</option>
+    </select>
+  </div>
   </div>
 
   <!-- Tech-Gids Modal -->
@@ -1113,7 +1124,7 @@
             reportFlipperScore(score);
             launchBtn.textContent = '↻ Opnieuw';
             tagEl.textContent = 'KLAAR';
-            msgEl.textContent = 'Score: ' + score + ' • Record: ' + bestScore + '! Tik op OPNIEUW.';
+            msgEl.textContent = 'Score: ' + score + ' • Record: ' + bestScore + '! Tik op OPNIEUW.' + (window.hePunten ? ' ' + hePunten.tekst('flipper', score) : '');
             updateHud();
           } else {
             multiplier = 1;
@@ -1122,6 +1133,48 @@
             msgEl.textContent = 'Nog ' + ballsLeft + ' zonne-bal(len) over. Tik op SCHIET!';
             updateHud();
           }
+        }
+      }
+
+      /* 0.254: wat het plaatje betekent: [regel 1, regel 2, lettergrootte 1, lettergrootte 2] */
+      const FL = (new URLSearchParams(location.search).get('lang') || 'nl').toLowerCase() === 'nl';
+      const BUMPER_TEKST = FL
+        ? { solar: ['ZONNE', 'PANEEL', 12, 12], motor1: ['MOTOR', '1', 11.5, 14], motor2: ['MOTOR', '2', 11.5, 14], giro: ['GIRO', 'TROMMEL', 12, 7.6] }
+        : { solar: ['SOLAR', 'PANEL', 13, 13], motor1: ['MOTOR', '1', 11.5, 14], motor2: ['MOTOR', '2', 11.5, 14], giro: ['GIRO', 'DRUM', 12, 11] };
+      function tekenPlaatje(id) {
+        ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.strokeStyle = '#141414'; ctx.lineWidth = 2;
+        if (id === 'solar') {
+          ctx.fillStyle = '#fde047';
+          ctx.beginPath(); ctx.arc(11, -13, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#12264f';
+          ctx.beginPath(); ctx.moveTo(-12, -7); ctx.lineTo(18, -7); ctx.lineTo(11, 10); ctx.lineTo(-19, 10); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.strokeStyle = '#93c5fd'; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(-2, -7); ctx.lineTo(-9, 10); ctx.moveTo(8, -7); ctx.lineTo(1, 10); ctx.moveTo(-15.5, 1.5); ctx.lineTo(14.5, 1.5); ctx.stroke();
+          ctx.strokeStyle = '#141414'; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.moveTo(-3, 10); ctx.lineTo(-3, 18); ctx.moveTo(-9, 18); ctx.lineTo(3, 18); ctx.stroke();
+        } else if (id === 'motor1' || id === 'motor2') {
+          ctx.fillStyle = '#e2e8f0';
+          ctx.beginPath(); ctx.rect(-18, -10, 22, 20); ctx.fill(); ctx.stroke();
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); for (let x = -13; x <= 0; x += 4.5) { ctx.moveTo(x, -10); ctx.lineTo(x, 10); } ctx.stroke();
+          ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(4, 0); ctx.lineTo(12, 0); ctx.stroke();
+          /* het frictiewiel draait mee met de motor */
+          ctx.save(); ctx.translate(13, 0); ctx.rotate(id === 'motor1' ? motorAngle : -motorAngle);
+          ctx.fillStyle = '#ffd000'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(0, 0, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(-8, 0); ctx.lineTo(8, 0); ctx.moveTo(0, -8); ctx.lineTo(0, 8); ctx.stroke();
+          ctx.restore();
+        } else {
+          ctx.save(); ctx.rotate(-0.35);
+          ctx.fillStyle = '#7db8ee';
+          ctx.beginPath(); ctx.rect(-12, -14, 24, 30); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#e0f2fe';
+          ctx.beginPath(); ctx.ellipse(0, -14, 12, 5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.lineWidth = 1.5; ctx.strokeStyle = '#13457a';
+          ctx.beginPath(); ctx.moveTo(-12, -2); ctx.lineTo(12, -2); ctx.moveTo(-12, 8); ctx.lineTo(12, 8); ctx.stroke();
+          ctx.restore();
+          ctx.fillStyle = '#fff'; ctx.strokeStyle = '#141414'; ctx.lineWidth = 1.3;
+          [[-9, -19, 3], [2, -22, 3.6], [10, -18, 2.6]].forEach(q => { ctx.beginPath(); ctx.arc(q[0], q[1], q[2], 0, Math.PI * 2); ctx.fill(); ctx.stroke(); });
         }
       }
 
@@ -1246,14 +1299,30 @@
             ctx.restore();
           }
 
-          // Tekst op bumper
-          ctx.fillStyle = b.hit > 0.25 ? '#141414' : b.text;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.font = '900 11px "Trebuchet MS", sans-serif';
-          ctx.fillText(b.label, b.x, b.y - 4);
-          ctx.font = '800 7.5px "Trebuchet MS", sans-serif';
-          ctx.fillText(b.sub, b.x, b.y + 8);
+          // 0.254 (verzoek John 17-12): plaatje en tekst wisselen elkaar af (om de 2,4 seconde, met een zachte overgang)
+          const fase = (performance.now() % 4800) / 4800, rand = 0.05;
+          const pl = fase < rand ? fase / rand : (fase < 0.5 ? 1 : (fase < 0.5 + rand ? 1 - (fase - 0.5) / rand : 0));
+          if (pl > 0) {
+            ctx.save();
+            ctx.globalAlpha = pl;
+            ctx.translate(b.x, b.y);
+            ctx.scale(rr / 29, rr / 29);
+            tekenPlaatje(b.id);
+            ctx.restore();
+          }
+          if (pl < 1) {
+            ctx.save();
+            ctx.globalAlpha = 1 - pl;
+            ctx.fillStyle = b.hit > 0.25 ? '#141414' : b.text;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            const naam = BUMPER_TEKST[b.id];
+            ctx.font = '900 ' + naam[2] + 'px "Trebuchet MS", sans-serif';
+            ctx.fillText(naam[0], b.x, b.y - 5);
+            ctx.font = '900 ' + naam[3] + 'px "Trebuchet MS", sans-serif';
+            ctx.fillText(naam[1], b.x, b.y + 8);
+            ctx.restore();
+          }
         });
 
         // 2 Flippers tekenen (zonnepaneel-armen)
@@ -1544,6 +1613,7 @@
   window.addEventListener('load',fit); setTimeout(fit,300); fit();
 })();
 </script>
+<script>/* 0.254: titel in de taal van de site */(function(){var T={nl:'Zonne-Flipper',en:'Solar Pinball',fr:'Flipper Solaire',es:'Pinball Solar',sw:'Pini ya Jua',tw:'Owia Flipper',su:'Soge Flipper'},l=(new URLSearchParams(location.search).get('lang')||'nl').toLowerCase(),e=document.querySelector('.kfk-title');if(e&&T[l]){e.textContent=T[l];document.title=T[l]+' - Hi Happy Electra';document.documentElement.lang=l;}})();</script>
 <script src="stuurfix.js?v=0.220"></script>
 </body>
 </html>
