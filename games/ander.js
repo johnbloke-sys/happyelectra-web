@@ -1,7 +1,7 @@
 /* ander.js (0.259, John 17-12): knop 'Ander spel spelen' naast 'Opnieuw' zodra een spel klaar is. Gaat terug naar de lijst met spellen. */
 (function(){
   'use strict';
-  var T={nl:'Ander spel spelen',en:'Play another game',fr:'Jouer à un autre jeu',es:'Jugar a otro juego',sw:'Cheza mchezo mwingine',tw:'Di agorɔ foforɔ'};
+  var T={nl:'Ander spel spelen',en:'Play another game',fr:'Jouer à un autre jeu',es:'Jugar a otro juego',sw:'Cheza mchezo mwingine',tw:'Di agorɔ foforɔ',su:'Tulun gbɛtɛ raba'};
   function taal(){ var l=''; try{ l=new URLSearchParams(location.search).get('lang')||window.__LANG||localStorage.getItem('he_lang')||''; }catch(_){} return String(l||document.documentElement.lang||'nl').slice(0,2); }
   function ga(){ if(window.parent&&window.parent!==window) window.parent.postMessage({type:'he-ander-spel'},location.origin); else location.href=(/\/games\//.test(location.pathname)?'../':'./')+'?lang='+taal()+'#relax'; }
   window.heAnderSpel={ tekst:function(){ return T[taal()]||T.en; }, ga:ga };

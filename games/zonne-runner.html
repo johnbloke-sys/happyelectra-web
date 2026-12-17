@@ -48,7 +48,7 @@
 <style id="ios-game">button{touch-action:manipulation;-webkit-user-select:none;user-select:none}@supports (-webkit-touch-callout: none){input,select,textarea{font-size:max(16px,1em)!important}}</style><script>(function(){function s(){var h=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;if(h)document.documentElement.style.setProperty("--vh",(h*0.01)+"px");}s();window.addEventListener("resize",s);window.addEventListener("orientationchange",s);if(window.visualViewport)window.visualViewport.addEventListener("resize",s);})();</script>
 </head>
 <body>
-<script src="punten.js?v=0.259"></script><script src="../teller.js?v=0.259"></script>
+<script src="punten.js?v=0.260"></script><script src="../teller.js?v=0.260"></script>
 
 <!-- === START: ZONNE-RUNNER (SAVANNA TEAL & SUNSET MANGO EDITIE) === -->
 <section id="sdr-root" aria-label="Zonne-Runner - Eindeloze Solar Runner">
@@ -438,6 +438,129 @@
       if (!root || root.dataset.sdrMounted === '1') return;
       root.dataset.sdrMounted = '1';
 
+      const UI_LANG = (function(){
+        const q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+        return ['nl','en','fr','es','sw','tw','su'].includes(q) ? q : 'nl';
+      })();
+      const SDR_UI = {
+        nl: {
+          title:'Zonne-Runner', offline:'Offline klaar', online:'Online',
+          msgInit:'Tik ergens om te rennen en te springen!', jump:'▲ Spring', again:'↻ Opnieuw',
+          fix:'Fix woord', tips:'Tips & tricks', gotit:'Begrepen',
+          modalTitle:'Corrigeer woord', item:'Obstakel / Begrip', lang:'Taal', word:'Jouw verbetering',
+          ph:'Typ het juiste woord...', save:'Opslaan', close:'Sluit',
+          noFixes:'Nog geen correcties opgeslagen.',
+          run:'Ren! Spring over de obstakels ({l})',
+          tip1:'Tik op het scherm, op <strong>Spring</strong> of druk op Spatie om over obstakels te springen.',
+          tip2:'Voor elk obstakel waar je overheen springt krijg je <strong>10 meter bonus</strong>.',
+          tip3:'Ken je een beter woord in Swahili, Susu of Twi? Tik op <strong>Fix woord</strong> en help andere spelers mee.',
+          tip4:'Speel samen: geef de telefoon door na een ronde en verbeter samen jullie anonieme score op het scorebord!'
+        },
+        en: {
+          title:'Solar Runner', offline:'Offline ready', online:'Online',
+          msgInit:'Tap anywhere to run and jump!', jump:'▲ Jump', again:'↻ Again',
+          fix:'Fix word', tips:'Tips & tricks', gotit:'Got it',
+          modalTitle:'Correct word', item:'Obstacle / Concept', lang:'Language', word:'Your improvement',
+          ph:'Type the right word...', save:'Save', close:'Close',
+          noFixes:'No corrections saved yet.',
+          run:'Run! Jump over the obstacles ({l})',
+          tip1:'Tap the screen, tap <strong>Jump</strong> or press Space to jump over obstacles.',
+          tip2:'For every obstacle you jump over you get a <strong>10 metre bonus</strong>.',
+          tip3:'Know a better word in Swahili, Susu or Twi? Tap <strong>Fix word</strong> and help other players.',
+          tip4:'Play together: pass the phone after a round and beat your anonymous score on the scoreboard together!'
+        },
+        fr: {
+          title:'Coureur Solaire', offline:'Prêt hors ligne', online:'En ligne',
+          msgInit:'Touchez n’importe où pour courir et sauter !', jump:'▲ Sauter', again:'↻ Rejouer',
+          fix:'Corriger mot', tips:'Astuces', gotit:'Compris',
+          modalTitle:'Corriger le mot', item:'Obstacle / Mot', lang:'Langue', word:'Votre correction',
+          ph:'Écrivez le bon mot...', save:'Enregistrer', close:'Fermer',
+          noFixes:'Aucune correction enregistrée.',
+          run:'Courez ! Sautez par-dessus les obstacles ({l})',
+          tip1:'Touchez l’écran, touchez <strong>Sauter</strong> ou appuyez sur Espace pour sauter par-dessus les obstacles.',
+          tip2:'Pour chaque obstacle franchi, vous gagnez <strong>10 mètres de bonus</strong>.',
+          tip3:'Vous connaissez un meilleur mot en swahili, susu ou twi ? Touchez <strong>Corriger mot</strong> et aidez les autres joueurs.',
+          tip4:'Jouez ensemble : passez le téléphone après une manche et améliorez ensemble votre score anonyme !'
+        },
+        es: {
+          title:'Corredor Solar', offline:'Listo sin conexión', online:'En línea',
+          msgInit:'¡Toca en cualquier parte para correr y saltar!', jump:'▲ Saltar', again:'↻ Otra vez',
+          fix:'Corregir palabra', tips:'Consejos', gotit:'Entendido',
+          modalTitle:'Corregir palabra', item:'Obstáculo / Concepto', lang:'Idioma', word:'Tu mejora',
+          ph:'Escribe la palabra correcta...', save:'Guardar', close:'Cerrar',
+          noFixes:'Aún no hay correcciones.',
+          run:'¡Corre! Salta los obstáculos ({l})',
+          tip1:'Toca la pantalla, toca <strong>Saltar</strong> o pulsa Espacio para saltar los obstáculos.',
+          tip2:'Por cada obstáculo que saltas recibes <strong>10 metros de bono</strong>.',
+          tip3:'¿Conoces una palabra mejor en suajili, susu o twi? Toca <strong>Corregir palabra</strong> y ayuda a otros jugadores.',
+          tip4:'Juega en grupo: pasa el teléfono tras cada ronda y mejora vuestra puntuación anónima en el marcador.'
+        },
+        sw: {
+          title:'Mkimbiaji wa Jua', offline:'Tayari bila intaneti', online:'Mtandaoni',
+          msgInit:'Gusa popote kukimbia na kuruka!', jump:'▲ Ruka', again:'↻ Tena',
+          fix:'Rekebisha neno', tips:'Vidokezo', gotit:'Nimeelewa',
+          modalTitle:'Rekebisha neno', item:'Kikwazo / Neno', lang:'Lugha', word:'Marekebisho yako',
+          ph:'Andika neno sahihi...', save:'Hifadhi', close:'Funga',
+          noFixes:'Hakuna marekebisho bado.',
+          run:'Kimbia! Ruka vikwazo ({l})',
+          tip1:'Gusa skrini, gusa <strong>Ruka</strong> au bonyeza Space kuruka vikwazo.',
+          tip2:'Kwa kila kikwazo unachoruka unapata <strong>bonasi ya mita 10</strong>.',
+          tip3:'Unajua neno bora kwa Kiswahili, Susu au Twi? Gusa <strong>Rekebisha neno</strong> uwasaidie wachezaji wengine.',
+          tip4:'Chezeni pamoja: pitisha simu baada ya raundi na mboreshe alama zenu bila jina kwenye ubao wa alama!'
+        },
+        tw: {
+          title:'Owia Mirikatufoɔ', offline:'Intanɛt nni hɔ a ɛyɛ adwuma', online:'Intanɛt so',
+          msgInit:'Mia baabiara tu mmirika na huri!', jump:'▲ Huri', again:'↻ San bɔ',
+          fix:'Siesie asɛmfua', tips:'Afotu', gotit:'Mate aseɛ',
+          modalTitle:'Siesie asɛmfua', item:'Akwansideɛ / Asɛmfua', lang:'Kasa', word:'Wo nsiesie',
+          ph:'Kyerɛw asɛmfua pa no...', save:'Kora', close:'To mu',
+          noFixes:'Wɔnkoraa nsiesie biara ɛ.',
+          run:'Tu mmirika! Huri tra akwansideɛ ({l})',
+          tip1:'Mia skrini so, mia <strong>Huri</strong> anaa mia Space de huri tra akwansideɛ.',
+          tip2:'Akwansideɛ biara a wohuri tra no ma wo <strong>mita 10 akyɛdeɛ</strong>.',
+          tip3:'Wonim asɛmfua pa wɔ Swahili, Susu anaa Twi mu? Mia <strong>Siesie asɛmfua</strong> na boa afoforɔ.',
+          tip4:'Di agorɔ bom: fa fon no ma obi foforɔ wɔ ɔfa biara akyi na momma mo akonta nyini!'
+        },
+        su: {
+          title:'Soge Gimaa', offline:'A walima internɛti mu na', online:'Internɛti ma',
+          msgInit:'Yire birin makɔrɛ giyɛ nun yɛrɛfe!', jump:'▲ Yɛrɛ', again:'↻ Gbilen',
+          fix:'Xui rasɔɔsɛ', tips:'Xaxili fanyi', gotit:'N bara a kolon',
+          modalTitle:'Xui rasɔɔsɛ', item:'Kira-tɛɛ / Xui', lang:'Xui', word:'I xa rasɔɔsɛfe',
+          ph:'Xui fanyi sɛbɛ...', save:'A makanta', close:'A balan',
+          noFixes:'Rasɔɔsɛfe yo mu makantaxi.',
+          run:'Gi! Yɛrɛ kira-tɛɛ fari ({l})',
+          tip1:'Ekeran makɔrɛ, <strong>Yɛrɛ</strong> makɔrɛ xa na mu Space makɔrɛ yɛrɛfe kira-tɛɛ fari.',
+          tip2:'Kira-tɛɛ birin i yɛrɛma naxan fari, i <strong>mɛtɛrɛ 10 sɛɛwa</strong> sɔtɔma.',
+          tip3:'I xui fanyi kɔlɔn Swahili, Susu xa na mu Twi kui? <strong>Xui rasɔɔsɛ</strong> makɔrɛ i tulunɛɛ mali.',
+          tip4:'Tulun bode xɔn: telefɔni dangi sanya keren xanbi wo xa konti rasɔɔsɛ bode xɔn!'
+        }
+      };
+      const U = SDR_UI[UI_LANG] || SDR_UI.en;
+      document.documentElement.lang = UI_LANG;
+      document.title = U.title + ' - Hi Happy Electra';
+      root.setAttribute('aria-label', U.title);
+      const _q = s => root.querySelector(s);
+      if (_q('.sdr-title')) _q('.sdr-title').textContent = U.title;
+      if (_q('#sdr-msg')) _q('#sdr-msg').textContent = U.msgInit;
+      if (_q('#sdr-jump-btn')) _q('#sdr-jump-btn').textContent = U.jump;
+      if (_q('#sdr-fix-btn')) _q('#sdr-fix-btn').innerHTML = '<span class="he-ico he-ico-edit" aria-hidden="true"></span>' + U.fix;
+      if (_q('#sdr-tips-btn')) _q('#sdr-tips-btn').textContent = U.tips;
+      if (_q('#sdr-tips-title')) _q('#sdr-tips-title').textContent = U.tips;
+      if (_q('#sdr-close-tips')) _q('#sdr-close-tips').textContent = U.gotit;
+      const _tli = root.querySelectorAll('.sdr-tips-list li');
+      if (_tli[0]) _tli[0].innerHTML = U.tip1;
+      if (_tli[1]) _tli[1].innerHTML = U.tip2;
+      if (_tli[2]) _tli[2].innerHTML = U.tip3;
+      if (_tli[3]) _tli[3].innerHTML = U.tip4;
+      if (_q('#sdr-modal-title')) _q('#sdr-modal-title').innerHTML = '<span class="he-ico he-ico-edit" aria-hidden="true"></span>' + U.modalTitle;
+      if (_q('label[for="sdr-select-item"]')) _q('label[for="sdr-select-item"]').textContent = U.item;
+      if (_q('label[for="sdr-select-lang"]')) _q('label[for="sdr-select-lang"]').textContent = U.lang;
+      if (_q('label[for="sdr-input-word"]')) _q('label[for="sdr-input-word"]').textContent = U.word;
+      if (_q('#sdr-input-word')) _q('#sdr-input-word').placeholder = U.ph;
+      if (_q('#sdr-save-fix')) _q('#sdr-save-fix').textContent = U.save;
+      if (_q('#sdr-close-fix')) _q('#sdr-close-fix').textContent = U.close;
+      if (_q('#sdr-saved-list')) _q('#sdr-saved-list').textContent = U.noFixes;
+
       // Koppel deze sleutels op happyelectra.africa aan de bestaande localStorage-sleutels
       const STORAGE_VISITOR = 'he_visitor_id';
       const STORAGE_FIXES   = 'he_sdr_word_corrections';
@@ -535,7 +658,7 @@
       }));
       const offlineBadge = root.querySelector('#sdr-offline-badge');
       if (offlineBadge) {
-        offlineBadge.textContent = cachedOk ? 'Offline klaar' : 'Online';
+        offlineBadge.textContent = cachedOk ? U.offline : U.online;
       }
 
       // Taalcombinatie & highscore laden
@@ -693,10 +816,10 @@
         player.grounded = true;
         player.runFrame = 0;
         state = autoStart ? 'running' : 'ready';
-        jumpBtn.textContent = '▲ Spring';
+        jumpBtn.textContent = U.jump;
         const pair = LANG_PAIRS[activePairId];
         updateHud(autoStart
-          ? 'Ren! Spring over de obstakels (' + pair.localName + ')'
+          ? U.run.replace('{l}', pair.localName)
           : 'Tik ergens om te rennen en te springen!'
         );
         if (autoStart) {
@@ -1363,7 +1486,7 @@
               safeSet(STORAGE_BEST, String(bestScore));
             }
             reportRunnerScore(finalM);
-            jumpBtn.textContent = '↻ Opnieuw';
+            jumpBtn.textContent = U.again;
             playTone(210, 90, 0.24, 'sawtooth', 0.2);
             spawnParticles(player.x + 14, player.y - 18, '#fb5607', 12);
             const tpl = obstacleTypes.find(o => o.id === obs.typeId);
@@ -1476,7 +1599,7 @@
       function renderFixesList() {
         const fixes = loadFixes();
         if (!fixes.length) {
-          savedList.textContent = 'Nog geen correcties opgeslagen.';
+          savedList.textContent = U.noFixes;
           return;
         }
         savedList.textContent = '';
@@ -1602,6 +1725,6 @@
 </script>
 <script>/* 0.254: titel in de taal van de site */(function(){var T={nl:'Zonne-Runner',en:'Solar Runner',fr:'Coureur Solaire',es:'Corredor Solar',sw:'Mkimbiaji wa Jua',tw:'Owia Mirikatufoɔ',su:'Soge Gimaa'},l=(new URLSearchParams(location.search).get('lang')||'nl').toLowerCase(),e=document.querySelector('.sdr-title');if(e&&T[l]){e.textContent=T[l];document.title=T[l]+' - Hi Happy Electra';document.documentElement.lang=l;}})();</script>
 <script src="stuurfix.js?v=0.220"></script>
-<script src="ander.js?v=0.259"></script>
+<script src="ander.js?v=0.260"></script>
 </body>
 </html>

@@ -45,7 +45,7 @@
 <style id="ios-game">button{touch-action:manipulation;-webkit-user-select:none;user-select:none}@supports (-webkit-touch-callout: none){input,select,textarea{font-size:max(16px,1em)!important}}</style><script>(function(){function s(){var h=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;if(h)document.documentElement.style.setProperty("--vh",(h*0.01)+"px");}s();window.addEventListener("resize",s);window.addEventListener("orientationchange",s);if(window.visualViewport)window.visualViewport.addEventListener("resize",s);})();</script>
 </head>
 <body>
-<script src="punten.js?v=0.259"></script><script src="../teller.js?v=0.259"></script>
+<script src="punten.js?v=0.260"></script><script src="../teller.js?v=0.260"></script>
 
 <!-- === START: ZONNE-FLIPPER (INDIGO ROYAL & KOPER-GOUD 24V DC EDITIE) === -->
 <section id="kfk-root" aria-label="Zonne-Flipper - 24V DC Solar Tech">
@@ -492,6 +492,161 @@
       if (!root || root.dataset.kfkMounted === '1') return;
       root.dataset.kfkMounted = '1';
 
+      const UI_LANG = (function(){
+        const q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+        return ['nl','en','fr','es','sw','tw','su'].includes(q) ? q : 'nl';
+      })();
+      const KFK_UI = {
+        nl: {
+          title:'Zonne-Flipper', offline:'Offline klaar', online:'Online',
+          msgInit:'Tik op SCHIET om de DC-bal de binnenplaats in te lanceren!',
+          msgGo:'Zonnestroom aan! Raak Paneel, Motor 1 & Motor 2!',
+          msgBalls:'Nog {n} zonne-bal(len) over. Tik op SCHIET!',
+          msgEnd:'Score: {s} • Record: {b}! Tik op OPNIEUW.',
+          left:'◀ Links', right:'Rechts ▶', launch:'▶ Schiet', again:'↻ Opnieuw',
+          tech:'24V DC & Motor Tech-Gids', fix:'Fix woord', tips:'Tips & tricks',
+          closePlay:'Sluit & Speel verder', gotit:'Begrepen',
+          modalTitle:'Corrigeer woord', item:'Onderdeel', lang:'Taal', word:'Jouw verbetering',
+          ph:'Typ het juiste woord...', save:'Opslaan', close:'Sluit',
+          noFixes:'Nog geen correcties opgeslagen.',
+          tip1:'Gebruik <strong>Links</strong> en <strong>Rechts</strong> (of de pijltjestoetsen) om de 24V-bal hoog te houden.',
+          tip2:'Raak alle 3 de linker doelen (<strong>24V</strong>, <strong>DC</strong>, <strong>ZON</strong>) voor <strong>2× punten</strong>!',
+          tip3:'Elke bumper ontgrendelt een echt technisch weetje over onze 24V zonne-wasmachine.',
+          tip4:'Speel samen: geef de telefoon door na elke bal en verbeter samen jullie anonieme score op het scorebord!'
+        },
+        en: {
+          title:'Solar Pinball', offline:'Offline ready', online:'Online',
+          msgInit:'Tap LAUNCH to fire the 24V ball into the compound!',
+          msgGo:'Solar power on! Hit Panel, Motor 1 & Motor 2!',
+          msgBalls:'{n} solar ball(s) left. Tap LAUNCH!',
+          msgEnd:'Score: {s} • Best: {b}! Tap AGAIN.',
+          left:'◀ Left', right:'Right ▶', launch:'▶ Launch', again:'↻ Again',
+          tech:'24V DC & Motor Tech Guide', fix:'Fix word', tips:'Tips & tricks',
+          closePlay:'Close & Keep playing', gotit:'Got it',
+          modalTitle:'Correct word', item:'Part', lang:'Language', word:'Your improvement',
+          ph:'Type the right word...', save:'Save', close:'Close',
+          noFixes:'No corrections saved yet.',
+          tip1:'Use <strong>Left</strong> and <strong>Right</strong> (or arrow keys) to keep the 24V ball up.',
+          tip2:'Hit all 3 left targets (<strong>24V</strong>, <strong>DC</strong>, <strong>SUN</strong>) for <strong>2× points</strong>!',
+          tip3:'Every bumper unlocks a real technical fact about our 24V solar washing machine.',
+          tip4:'Play together: pass the phone after each ball and beat your anonymous score on the scoreboard together!'
+        },
+        fr: {
+          title:'Flipper Solaire', offline:'Prêt hors ligne', online:'En ligne',
+          msgInit:'Touchez LANCER pour envoyer la balle 24V dans la concession !',
+          msgGo:'Énergie solaire activée ! Touchez Panneau, Moteur 1 & Moteur 2 !',
+          msgBalls:'Encore {n} balle(s) solaire(s). Touchez LANCER !',
+          msgEnd:'Score : {s} • Record : {b} ! Touchez REJOUER.',
+          left:'◀ Gauche', right:'Droite ▶', launch:'▶ Lancer', again:'↻ Rejouer',
+          tech:'Guide technique 24V DC & Moteur', fix:'Corriger mot', tips:'Astuces',
+          closePlay:'Fermer & Continuer', gotit:'Compris',
+          modalTitle:'Corriger le mot', item:'Pièce', lang:'Langue', word:'Votre correction',
+          ph:'Écrivez le bon mot...', save:'Enregistrer', close:'Fermer',
+          noFixes:'Aucune correction enregistrée.',
+          tip1:'Utilisez <strong>Gauche</strong> et <strong>Droite</strong> (ou les flèches) pour garder la balle 24V en jeu.',
+          tip2:'Touchez les 3 cibles de gauche (<strong>24V</strong>, <strong>DC</strong>, <strong>SOL</strong>) pour <strong>2× points</strong> !',
+          tip3:'Chaque bumper débloque une vraie info technique sur notre machine à laver solaire 24V.',
+          tip4:'Jouez ensemble : passez le téléphone après chaque balle et améliorez ensemble votre score anonyme !'
+        },
+        es: {
+          title:'Pinball Solar', offline:'Listo sin conexión', online:'En línea',
+          msgInit:'¡Toca LANZAR para disparar la bola 24V al patio!',
+          msgGo:'¡Energía solar activa! ¡Golpea Panel, Motor 1 y Motor 2!',
+          msgBalls:'Quedan {n} bola(s) solar(es). ¡Toca LANZAR!',
+          msgEnd:'Puntos: {s} • Récord: {b} ¡Toca OTRA VEZ.',
+          left:'◀ Izq.', right:'Der. ▶', launch:'▶ Lanzar', again:'↻ Otra vez',
+          tech:'Guía técnica 24V DC y Motor', fix:'Corregir palabra', tips:'Consejos',
+          closePlay:'Cerrar y seguir jugando', gotit:'Entendido',
+          modalTitle:'Corregir palabra', item:'Pieza', lang:'Idioma', word:'Tu mejora',
+          ph:'Escribe la palabra correcta...', save:'Guardar', close:'Cerrar',
+          noFixes:'Aún no hay correcciones.',
+          tip1:'Usa <strong>Izquierda</strong> y <strong>Derecha</strong> (o las flechas) para mantener la bola 24V arriba.',
+          tip2:'¡Golpea los 3 objetivos izquierdos (<strong>24V</strong>, <strong>DC</strong>, <strong>SOL</strong>) para <strong>2× puntos</strong>!',
+          tip3:'Cada bumper desbloquea un dato técnico real sobre nuestra lavadora solar de 24V.',
+          tip4:'Juega en grupo: pasa el teléfono tras cada bola y mejora vuestra puntuación anónima en el marcador.'
+        },
+        sw: {
+          title:'Pini ya Jua', offline:'Tayari bila intaneti', online:'Mtandaoni',
+          msgInit:'Gusa RUSHA kurusha mpira wa 24V bomani!',
+          msgGo:'Umeme wa jua umewaka! Piga Paneli, Mota 1 na Mota 2!',
+          msgBalls:'Bado mpira {n} wa jua. Gusa RUSHA!',
+          msgEnd:'Alama: {s} • Rekodi: {b}! Gusa TENA.',
+          left:'◀ Kushoto', right:'Kulia ▶', launch:'▶ Rusha', again:'↻ Tena',
+          tech:'Mwongozo wa 24V DC na Mota', fix:'Rekebisha neno', tips:'Vidokezo',
+          closePlay:'Funga na endelea kucheza', gotit:'Nimeelewa',
+          modalTitle:'Rekebisha neno', item:'Sehemu', lang:'Lugha', word:'Marekebisho yako',
+          ph:'Andika neno sahihi...', save:'Hifadhi', close:'Funga',
+          noFixes:'Hakuna marekebisho bado.',
+          tip1:'Tumia <strong>Kushoto</strong> na <strong>Kulia</strong> (au vitufe vya mishale) kuweka mpira wa 24V juu.',
+          tip2:'Piga shabaha zote 3 za kushoto (<strong>24V</strong>, <strong>DC</strong>, <strong>JUA</strong>) upate <strong>alama 2×</strong>!',
+          tip3:'Kila bumper inafungua ukweli halisi wa kiufundi kuhusu mashine yetu ya kufulia ya jua 24V.',
+          tip4:'Chezeni pamoja: pitisha simu baada ya kila mpira na mboreshe alama zenu bila jina!'
+        },
+        tw: {
+          title:'Owia Flipper', offline:'Intanɛt nni hɔ a ɛyɛ adwuma', online:'Intanɛt so',
+          msgInit:'Mia TOW de 24V bɔɔl no kɔ fie adiwo no mu!',
+          msgGo:'Owia ahoɔden abue! Bɔ Panel, Motor 1 ne Motor 2!',
+          msgBalls:'Owia bɔɔl {n} aka. Mia TOW!',
+          msgEnd:'Akonta: {s} • Kɛseɛ: {b}! Mia SAN BƆ.',
+          left:'◀ Benkum', right:'Nifa ▶', launch:'▶ Tow', again:'↻ San bɔ',
+          tech:'24V DC ne Motor Akwankyerɛ', fix:'Siesie asɛmfua', tips:'Afotu',
+          closePlay:'To mu na toa so', gotit:'Mate aseɛ',
+          modalTitle:'Siesie asɛmfua', item:'Afiri fã', lang:'Kasa', word:'Wo nsiesie',
+          ph:'Kyerɛw asɛmfua pa no...', save:'Kora', close:'To mu',
+          noFixes:'Wɔnkoraa nsiesie biara ɛ.',
+          tip1:'Fa <strong>Benkum</strong> ne <strong>Nifa</strong> ma 24V bɔɔl no ntena soro.',
+          tip2:'Bɔ benkum botaeɛ 3 no nyinaa (<strong>24V</strong>, <strong>DC</strong>, <strong>OWIA</strong>) ma <strong>2× akonta</strong>!',
+          tip3:'Bumper biara bue nokware nsɛm fa yɛn 24V owia ntoma-horo afiri ho.',
+          tip4:'Di agorɔ bom: fa fon no ma obi foforɔ wɔ bɔɔl biara akyi na momma mo akonta nyini!'
+        },
+        su: {
+          title:'Soge Flipper', offline:'A walima internɛti mu na', online:'Internɛti ma',
+          msgInit:'XƐƐ makɔrɛ 24V bɔli xɛɛfe tandɛ kui!',
+          msgGo:'Soge kuran rabixi! Panɔ, Mɔtɛri 1 nun Mɔtɛri 2 bɔ!',
+          msgBalls:'Soge bɔli {n} dɔngɔxi. XƐƐ makɔrɛ!',
+          msgEnd:'Konti: {s} • Gbo: {b}! GBILEN makɔrɛ.',
+          left:'◀ Kɔlɔn', right:'Yigi ▶', launch:'▶ Xɛɛ', again:'↻ Gbilen',
+          tech:'24V DC nun Mɔtɛri Xibaru', fix:'Xui rasɔɔsɛ', tips:'Xaxili fanyi',
+          closePlay:'A balan nun tulun kɔntini', gotit:'N bara a kolon',
+          modalTitle:'Xui rasɔɔsɛ', item:'Masini bun', lang:'Xui', word:'I xa rasɔɔsɛfe',
+          ph:'Xui fanyi sɛbɛ...', save:'A makanta', close:'A balan',
+          noFixes:'Rasɔɔsɛfe yo mu makantaxi.',
+          tip1:'<strong>Kɔlɔn</strong> nun <strong>Yigi</strong> makɔrɛ 24V bɔli lude fari.',
+          tip2:'Kɔlɔn yire saxan birin bɔ (<strong>24V</strong>, <strong>DC</strong>, <strong>SOGE</strong>) <strong>konti 2×</strong> bɛ!',
+          tip3:'Bumper birin xibaru tinxin rabima won xa 24V soge dugi maxa masini ma.',
+          tip4:'Tulun bode xɔn: telefɔni dangi bɔli keren xanbi wo xa konti rasɔɔsɛ bode xɔn!'
+        }
+      };
+      const U = KFK_UI[UI_LANG] || KFK_UI.en;
+      document.documentElement.lang = UI_LANG;
+      document.title = U.title + ' - Hi Happy Electra';
+      root.setAttribute('aria-label', U.title);
+      const _q = s => root.querySelector(s);
+      if (_q('.kfk-title')) _q('.kfk-title').textContent = U.title;
+      if (_q('#kfk-msg')) _q('#kfk-msg').textContent = U.msgInit;
+      if (_q('#kfk-left-btn')) _q('#kfk-left-btn').textContent = U.left;
+      if (_q('#kfk-right-btn')) _q('#kfk-right-btn').textContent = U.right;
+      if (_q('#kfk-launch-btn')) _q('#kfk-launch-btn').textContent = U.launch;
+      if (_q('#kfk-tech-btn')) { const cnt = _q('#kfk-fact-count') ? _q('#kfk-fact-count').textContent : '0/8'; _q('#kfk-tech-btn').innerHTML = '<span class="he-ico he-ico-zon" aria-hidden="true"></span>' + U.tech + ' (<span id="kfk-fact-count">' + cnt + '</span>)'; }
+      if (_q('#kfk-fix-btn')) _q('#kfk-fix-btn').innerHTML = '<span class="he-ico he-ico-edit" aria-hidden="true"></span>' + U.fix;
+      if (_q('#kfk-tips-btn')) _q('#kfk-tips-btn').textContent = U.tips;
+      if (_q('#kfk-tips-title')) _q('#kfk-tips-title').textContent = U.tips;
+      if (_q('#kfk-close-tech')) _q('#kfk-close-tech').textContent = U.closePlay;
+      if (_q('#kfk-close-tips')) _q('#kfk-close-tips').textContent = U.gotit;
+      const _tli = root.querySelectorAll('.kfk-tips-list li');
+      if (_tli[0]) _tli[0].innerHTML = U.tip1;
+      if (_tli[1]) _tli[1].innerHTML = U.tip2;
+      if (_tli[2]) _tli[2].innerHTML = U.tip3;
+      if (_tli[3]) _tli[3].innerHTML = U.tip4;
+      if (_q('#kfk-fix-title')) _q('#kfk-fix-title').innerHTML = '<span class="he-ico he-ico-edit" aria-hidden="true"></span>' + U.modalTitle;
+      if (_q('label[for="kfk-fix-item"]')) _q('label[for="kfk-fix-item"]').textContent = U.item;
+      if (_q('label[for="kfk-fix-lang"]')) _q('label[for="kfk-fix-lang"]').textContent = U.lang;
+      if (_q('label[for="kfk-fix-input"]')) _q('label[for="kfk-fix-input"]').textContent = U.word;
+      if (_q('#kfk-fix-input')) _q('#kfk-fix-input').placeholder = U.ph;
+      if (_q('#kfk-save-fix')) _q('#kfk-save-fix').textContent = U.save;
+      if (_q('#kfk-close-fix')) _q('#kfk-close-fix').textContent = U.close;
+      if (_q('#kfk-saved-list')) _q('#kfk-saved-list').textContent = U.noFixes;
+
       const STORAGE_BEST  = 'he_kfk_highscore';
       const STORAGE_FACTS = 'he_kfk_unlocked_facts_v1';
 
@@ -626,7 +781,7 @@
       const offlineOk = safeSet('he_kfk_offline_ready', '1');
       const offlineBadge = root.querySelector('#kfk-offline-badge');
       if (offlineBadge) {
-        offlineBadge.textContent = offlineOk ? 'Offline klaar' : 'Online';
+        offlineBadge.textContent = offlineOk ? U.offline : U.online;
       }
 
       // DOM-elementen
@@ -666,7 +821,7 @@
       function renderWordFixes() {
         if (!savedListEl) return;
         const list = loadWordFixes();
-        if (!list.length) { savedListEl.textContent = 'Nog geen correcties opgeslagen.'; return; }
+        if (!list.length) { savedListEl.textContent = U.noFixes; return; }
         savedListEl.textContent = '';
         list.slice(-4).reverse().forEach(f => {
           const row = document.createElement('div');
@@ -869,7 +1024,7 @@
         ball.vy = 0;
         ball.inLane = true;
         gateClosed = false;
-        launchBtn.textContent = '▶ Schiet';
+        launchBtn.textContent = U.launch;
       }
 
       function resetGame() {
@@ -884,7 +1039,7 @@
         popups = [];
         placeBallInLane();
         tagEl.textContent = '24V DC';
-        msgEl.textContent = 'Tik op SCHIET om de DC-bal de binnenplaats in te lanceren!';
+        msgEl.textContent = U.msgInit;
         updateHud();
       }
 
@@ -900,7 +1055,7 @@
           playSound(240, 680, 0.16, 'triangle', 0.18);
           spawnSparks(ball.x, ball.y + 8, '#ffd000', 8);
           tagEl.textContent = 'START';
-          msgEl.textContent = 'Zonnestroom aan! Raak Paneel, Motor 1 & Motor 2!';
+          msgEl.textContent = U.msgGo;
         }
       }
 
@@ -1122,15 +1277,15 @@
               safeSet(STORAGE_BEST, String(bestScore));
             }
             reportFlipperScore(score);
-            launchBtn.textContent = '↻ Opnieuw';
+            launchBtn.textContent = U.again;
             tagEl.textContent = 'KLAAR';
-            msgEl.textContent = 'Score: ' + score + ' • Record: ' + bestScore + '! Tik op OPNIEUW.' + (window.hePunten ? ' ' + hePunten.tekst('flipper', score) : '');
+            msgEl.textContent = U.msgEnd.replace('{s}', score).replace('{b}', bestScore) + (window.hePunten ? ' ' + hePunten.tekst('flipper', score) : '');
             updateHud();
           } else {
             multiplier = 1;
             placeBallInLane();
             tagEl.textContent = 'VOLGENDE';
-            msgEl.textContent = 'Nog ' + ballsLeft + ' zonne-bal(len) over. Tik op SCHIET!';
+            msgEl.textContent = U.msgBalls.replace('{n}', ballsLeft);
             updateHud();
           }
         }
@@ -1615,6 +1770,6 @@
 </script>
 <script>/* 0.254: titel in de taal van de site */(function(){var T={nl:'Zonne-Flipper',en:'Solar Pinball',fr:'Flipper Solaire',es:'Pinball Solar',sw:'Pini ya Jua',tw:'Owia Flipper',su:'Soge Flipper'},l=(new URLSearchParams(location.search).get('lang')||'nl').toLowerCase(),e=document.querySelector('.kfk-title');if(e&&T[l]){e.textContent=T[l];document.title=T[l]+' - Hi Happy Electra';document.documentElement.lang=l;}})();</script>
 <script src="stuurfix.js?v=0.220"></script>
-<script src="ander.js?v=0.259"></script>
+<script src="ander.js?v=0.260"></script>
 </body>
 </html>
