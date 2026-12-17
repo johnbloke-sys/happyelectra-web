@@ -1,0 +1,53 @@
+/* teller.js (besluit John 17-12-2026): telt alleen hoe vaak een scherm of knop per dag is gebruikt.
+   Geen cookies, geen code per bezoeker, niets op de telefoon opslaan, geen antwoorden en geen ingevulde tekst.
+   De server telt op in dagtotalen (wash/teller.php). Vraagt de browser om niet gevolgd te worden, dan tellen we niet. */
+(function(){
+  'use strict';
+  var n = navigator, w = window;
+  if(w.__teller) return;
+  var basis = (document.currentScript && document.currentScript.src || '').replace(/teller\.js.*$/, '');
+  var uit = !basis || !/^https?:/.test(location.protocol) || n.webdriver || n.globalPrivacyControl || n.doNotTrack === '1' || w.doNotTrack === '1';
+  try{ if(localStorage.getItem('he_telniet') === '1') uit = true; }catch(_){}
+  try{
+    var q = new URLSearchParams(location.search).get('telniet');
+    if(q === '1'){ localStorage.setItem('he_telniet', '1'); uit = true; }
+    if(q === '0') localStorage.removeItem('he_telniet');
+  }catch(_){}
+  var rij = [], klok = 0, laatste = '', taal = '', stad = '';
+  function zend(){
+    clearTimeout(klok); klok = 0;
+    if(!rij.length) return;
+    var pak = JSON.stringify({ t: rij.splice(0, 40) });
+    try{ if(n.sendBeacon && n.sendBeacon(basis + 'wash/teller.php', new Blob([pak], { type: 'text/plain' }))) return; }catch(_){}
+    try{ fetch(basis + 'wash/teller.php', { method: 'POST', body: pak, keepalive: true, credentials: 'omit' }).catch(function(){}); }catch(_){}
+  }
+  function tel(soort, naam){
+    if(uit || !naam) return;
+    rij.push([soort, String(naam).toLowerCase().slice(0, 60)]);
+    if(rij.length >= 30) zend(); else if(!klok) klok = setTimeout(zend, 10000);
+  }
+  /* een scherm telt pas als het een halve seconde open blijft; tussenstappen tellen dus niet */
+  var wacht = 0;
+  function scherm(k){ k = k || 'start'; clearTimeout(wacht); wacht = setTimeout(function(){ if(k === laatste) return; laatste = k; tel('s', k); }, 500); }
+  function keuze(){
+    var t = String(w.__LANG || document.documentElement.lang || 'nl').slice(0, 2); if(t !== taal){ taal = t; tel('t', t); }
+    var s = ''; try{ s = localStorage.getItem('he_stad') || ''; }catch(_){} if(s && s !== stad){ stad = s; tel('p', s); }
+  }
+  w.__teller = { scherm: scherm, knop: function(k){ tel('k', k); } };
+  if(uit) return;
+  document.addEventListener('click', function(e){
+    if(!e.isTrusted) return;
+    var b = e.target && e.target.closest && e.target.closest('button,a,[role="button"]'); if(!b) return;
+    var d = b.dataset || {}, h = b.getAttribute('href') || '', k = b.id;
+    if(/^https:\/\/wa\.me\//.test(h)) k = k && k !== 'wa' ? k : 'contact-whatsapp'; else if(/^https:\/\/t\.me\//.test(h)) k = 'contact-telegram'; else if(/^mailto:/.test(h)) k = 'contact-mail';
+    if(!k) k = d.c ? 'stad-' + d.c : d.earncity ? 'verdienstad-' + d.earncity : d.r && b.classList.contains('role') ? 'rol-' + d.r : '';
+    if(k) tel('k', k);
+    setTimeout(keuze, 400);
+  }, true);
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'hidden') zend(); });
+  w.addEventListener('pagehide', zend);
+  var pad = location.pathname, eigen = /3d\.html/.test(pad) ? '3d-pagina' : /teaser/.test(pad) ? 'teaser' : /trailer/.test(pad) ? 'trailer' : /wat-als/.test(pad) ? 'film-startscherm' : (pad.match(/games\/([a-z-]+)\.html/) || [])[1];
+  if(w.top === w) tel('b', eigen || 'site');
+  if(w.top === w) setTimeout(keuze, 1500);
+  if(eigen) scherm(eigen); else scherm(location.hash.replace(/^#/, '') || 'start');
+})();
