@@ -397,7 +397,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 @keyframes pulseRing{0%,100%{transform:scale(.88);opacity:.32}50%{transform:scale(1.18);opacity:.88}}
 @keyframes mistFall{0%{transform:translate(10px,-18px);opacity:0}25%{opacity:.25}85%{opacity:.2}100%{transform:translate(-18px,90px);opacity:0}}
 
-.playing .shot-g:is(.active,.leaving) .anim-cam-1{animation:camDriftIn 4.6s ease-in-out forwards;transform-box:fill-box;transform-origin:center}
+/* 0.262: teaser opent dichtbij (handen en water) en de camera trekt langzaam terug */
+.anim-cam-1{transform-box:view-box;transform-origin:0 0}
+.playing .shot-g:is(.active,.leaving) .anim-cam-1{animation:camTerug 4.4s cubic-bezier(.3,0,.25,1) forwards}
+@keyframes camTerug{0%{transform:translate(-330px,-560px) scale(2.6)}100%{transform:translate(0,0) scale(1)}}
+.anim-druppel{animation:druppel 1.1s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes druppel{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),-26px);opacity:0}}
 .playing .shot-g:is(.active,.leaving) .anim-cam-2{animation:camDriftIn 4.2s ease-in-out forwards;transform-box:fill-box;transform-origin:center}
 .playing .shot-g:is(.active,.leaving) .anim-cam-3{animation:camDriftPan 5.1s ease-in-out forwards;transform-box:fill-box;transform-origin:center}
 .playing .shot-g:is(.active,.leaving) .anim-cam-4{animation:camDriftZoom 5.1s ease-out forwards;transform-box:fill-box;transform-origin:center}
@@ -568,6 +573,7 @@ html.in-site .topbar{display:none}
             <linearGradient id="sky-warm" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#cfe8ff"/><stop offset="62%" stop-color="#fff7e2"/><stop offset="100%" stop-color="#fffdf7"/>
             </linearGradient>
+            <linearGradient id="sky-licht" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9fdcff"/><stop offset="60%" stop-color="#fff6cf"/></linearGradient>
             <linearGradient id="sky-dusk" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#f3d5a5"/><stop offset="65%" stop-color="#f7ebd4"/>
             </linearGradient>
@@ -623,7 +629,7 @@ html.in-site .topbar{display:none}
           <!-- SHOT 1 (0 - 4.5s): DE PULS — "Eén vat. Eén zon." -->
           <g class="shot-g" id="shot-1">
             <g class="anim-cam-1">
-              <rect width="340" height="540" fill="url(#sky-dusk)"/>
+              <rect width="340" height="540" fill="url(#sky-licht)"/>
               <path d="M0 375 V240 L74 212 L148 240 V375 M196 375 V225 L270 202 L340 230 V375" fill="#e5d8be"/>
               <rect x="0" y="375" width="340" height="165" fill="#dfd3bc"/>
               <rect x="0" y="375" width="340" height="12" fill="url(#pat-city)" opacity=".75"/>
@@ -648,6 +654,8 @@ html.in-site .topbar{display:none}
                 <rect x="104" y="12" width="12" height="82" rx="4" fill="#13457a"/>
                 <ellipse cx="148" cy="53" rx="11" ry="36" fill="#3a8ee6" stroke="#13457a" stroke-width="3"/>
                 <g transform="translate(30,14)"><ellipse class="anim-ripple-l" cx="0" cy="0" rx="22" ry="6" fill="none" stroke="#ffd84d" stroke-width="4" opacity="0"/></g>
+                <!-- 0.262: waterdruppels die opspatten onder de handen -->
+                <g fill="#7dd3fc" stroke="#0f5c86" stroke-width=".6"><circle class="anim-druppel" cx="34" cy="10" r="2.6" style="--dx:-8px"/><circle class="anim-druppel" cx="46" cy="9" r="2.2" style="--dx:4px;animation-delay:.35s"/><circle class="anim-druppel" cx="62" cy="10" r="2.6" style="--dx:9px;animation-delay:.7s"/><circle class="anim-druppel" cx="72" cy="9" r="2" style="--dx:-5px;animation-delay:.2s"/></g>
                 <g transform="translate(64,14)"><ellipse class="anim-ripple-r" cx="0" cy="0" rx="22" ry="6" fill="none" stroke="#ffd84d" stroke-width="4" opacity="0"/></g>
               </g>
               <!-- Drumming man at exact match-cut anchor (26,204); natural elbows/hands & confident challenging grin -->
@@ -1804,10 +1812,12 @@ html.in-site .topbar{display:none}
     stopShotAudio();
     restoreMusicGain();
     if (idx === 0) {
-      /* Shot 1: Hypnotic barrel pulse synced to drumming hands */
+      /* Shot 1 (0.262): vrolijk en licht — hoge marimba-belletjes boven de vatenpuls */
       var p1 = ["bass", "", "", "tone", "", "", "slap", "", "bass", "", "tone", "", "slap", "", "tone", ""];
+      var v1 = [784, 0, 880, 0, 1047, 0, 880, 0, 784, 0, 659, 0, 784, 0, 0, 0];
+      playBrightChime(1047, 0.16, 0.5);
       schedAudio(function(){
-        startSwingLoop(function(s){ var k = p1[s % 16]; if (k) playBarrel(k); }, true);
+        startSwingLoop(function(s){ var i = s % 16, k = p1[i]; if (k) playBarrel(k); if (v1[i]) playMarimba(v1[i], 0.15, 0.22); if (i % 4 === 2) playShaker(false); }, true);
       }, 240);
     } else if (idx === 1) {
       /* Shot 2: Contrast — shaker + bassline + marimba sparkle when Giro glides in */
@@ -2299,6 +2309,6 @@ html.in-site .topbar{display:none}
   setInterval(syncSoundHint, 900);
 })();
 </script>
-<script src="../teller.js?v=0.261"></script>
+<script src="../teller.js?v=0.262"></script>
 </body>
 </html>

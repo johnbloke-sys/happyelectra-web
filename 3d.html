@@ -65,6 +65,7 @@ body.bouwspel #d3crumb{display:none!important}
 #uitleg{margin:8px 14px;padding:12px 14px;border:2px solid #2a3a8f;border-radius:12px;background:#fff}
 #ul-kop{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:18px}#ul-tel{font-size:14px;color:#4a5164;white-space:nowrap}
 #ul-tekst{margin:6px 0 10px;font-size:16.5px;line-height:1.45;min-height:3em}#ul-knoppen,#ul-onder{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}#ul-knoppen button{flex:1 1 0;font-weight:700;padding:6px 3px;font-size:15px;white-space:nowrap}#ul-volgende{background:#1e8a4a;border-color:#1e8a4a;color:#fff}#ul-knoppen button:disabled{opacity:.35}#ul-onder button{flex:1 1 0}
+#ul-auto{display:block;width:100%;margin-top:8px;min-height:48px;font-weight:800;background:#2a3a8f;border-color:#2a3a8f;color:#fff}#ul-auto.aan{background:#fff;color:#2a3a8f}
 #ul-schuif input{flex:1;width:auto;min-height:44px}#ul-schuif{margin:4px 0}
 body.uitleg #navwrap,body.uitleg #wasbar,body.uitleg .bar,body.uitleg #partlistwrap,body.uitleg #persbar,body.uitleg header,body.uitleg #controle,body.uitleg .sm{display:none!important}body.uitleg.werk #info{display:none!important}
 body.uitleg #view{height:50vh;min-height:300px}body.uitleg.expl #view{height:60vh}body.bouwspel #uitleg,body.bouwspel #wasbar{display:none!important}
@@ -108,7 +109,7 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
 <details id="navwrap"><summary id="navsum">Kies een machine</summary><div id="nav" role="group" aria-label="Kies een machine"></div></details>
 <div class="bar" id="wasbar" hidden><button type="button" id="uw-btn"></button><button type="button" id="ue-btn"></button></div>
 <div id="view" aria-label="Draaibare 3D-tekening"></div>
-<section id="uitleg" hidden aria-live="polite"><div id="ul-kop"><b id="ul-titel"></b><span id="ul-tel"></span></div><p id="ul-tekst"></p><label id="ul-schuif"><span id="ul-schuiflbl"></span><input type="range" id="ul-e" min="0" max="100" value="100"></label><div id="ul-knoppen"><button type="button" id="ul-vorige"></button><button type="button" id="ul-opnieuw"></button><button type="button" id="ul-volgende"></button></div><div id="ul-onder"><button type="button" id="ul-stem"></button><button type="button" id="ul-sluit"></button></div></section>
+<section id="uitleg" hidden aria-live="polite"><div id="ul-kop"><b id="ul-titel"></b><span id="ul-tel"></span></div><p id="ul-tekst"></p><label id="ul-schuif"><span id="ul-schuiflbl"></span><input type="range" id="ul-e" min="0" max="100" value="100"></label><div id="ul-knoppen"><button type="button" id="ul-vorige"></button><button type="button" id="ul-opnieuw"></button><button type="button" id="ul-volgende"></button></div><button type="button" id="ul-auto"></button><div id="ul-onder"><button type="button" id="ul-stem"></button><button type="button" id="ul-sluit"></button></div></section>
 <div id="bs-bubble" hidden>Top! Nu vliegt de was erdoorheen.</div>
 <div id="bs-panel" hidden><div id="bs-inner"><div id="bs-soundhint"></div><div id="bs-step"></div><div id="bs-cluerow"><div id="bs-pic" hidden></div><div id="bs-clue"></div></div><div id="bs-slots" aria-live="polite"></div><div id="bs-letters"></div><div id="bs-cards" hidden></div><div id="bs-status" aria-live="polite"></div><div id="bs-actions"><button type="button" class="bs-act" id="bs-hint">Tip</button><button type="button" class="bs-act" id="bs-clear">Wis</button><button type="button" class="bs-act primary" id="bs-replay" hidden>Opnieuw bouwen</button><button type="button" class="bs-act" id="bs-ander" hidden>Ander spel spelen</button></div></div></div>
 <div id="info" style="margin-top:8px">Kies een onderdeel voor naam en maat.</div>
@@ -118,7 +119,7 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
 <h2 id="titel" hidden></h2><p id="tekst" hidden></p>
 <div id="controle" hidden></div>
 <p class="sm" hidden>Alle maten komen uit één maatlijst (stand 21-11-2026). De pers en de wasmachine volgen de zaaglijsten; bij de kookapparaten zijn veel maten nog een aanname. Eenvoudige tekeningen om het idee te zien, geen bouwtekeningen.</p>
-<script src="games/ander.js?v=0.261"></script><script>const MATEN=[
+<script src="games/ander.js?v=0.262"></script><script>const MATEN=[
  {
   "m": "pers",
   "nm": "Staander van de pers (lang, buitenkant) = paal van de waslijn: buis 50,8 mm (2 inch), wand 2,0 mm, staal",
@@ -6303,35 +6304,13 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
  },
  {
   "m": "was",
-  "nm": "Draagbrug achter (behuizing): hoekijzer 40 × 40 × 3 mm, vlak tegen de achterkant van de twee achterstijlen gebout",
+  "nm": "Draagbrug achter (behuizing): hoekijzer 40 × 40 × 3 mm (806 mm), aan de binnenkant van de twee achterstijlen gebout; de liggende poot wijst naar binnen",
   "vorm": "hoek",
   "lx": 40.0,
   "ly": 40.0,
-  "lz": 816.0,
+  "lz": 806.0,
   "d2": "",
-  "x": 110.0,
-  "y": 1310.0,
-  "z": -10000.0,
-  "rx": 0,
-  "ry": 0,
-  "rz": 0,
-  "hoek": 180.0,
-  "pts": "",
-  "kleur": "staal",
-  "label": "",
-  "bron": "Zaaglijst_Frame*",
-  "zek": "bewezen",
-  "mag": "Zijligger;Kantelas;As wiel"
- },
- {
-  "m": "was",
-  "nm": "Draagbrug voor (behuizing): hoekijzer 40 × 40 × 3 mm, vlak tegen de voorkant van de twee voorstijlen gebout",
-  "vorm": "hoek",
-  "lx": 40.0,
-  "ly": 40.0,
-  "lz": 816.0,
-  "d2": "",
-  "x": 990.0,
+  "x": 153.0,
   "y": 1310.0,
   "z": -10000.0,
   "rx": 0,
@@ -6341,15 +6320,37 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "pts": "",
   "kleur": "staal",
   "label": "",
-  "bron": "Zaaglijst_Frame*",
+  "bron": "besluit John 18-12-2026 (14:01)",
   "zek": "bewezen",
   "mag": "Zijligger;Kantelas;As wiel"
  },
  {
   "m": "was",
-  "nm": "Draagbeugel van de behuizing: hoekijzer 40 × 40 × 3 mm (920 mm), ligt met de onderste poot plat op beide draagbruggen (4 bouten); de behuizing staat op de onderste poot en zit vast aan de staande poot",
+  "nm": "Draagbrug voor (behuizing): hoekijzer 40 × 40 × 3 mm (806 mm), aan de binnenkant van de twee voorstijlen gebout; de liggende poot wijst naar binnen",
   "vorm": "hoek",
-  "lx": 920.0,
+  "lx": 40.0,
+  "ly": 40.0,
+  "lz": 806.0,
+  "d2": "",
+  "x": 947.0,
+  "y": 1310.0,
+  "z": -10000.0,
+  "rx": 0,
+  "ry": 0,
+  "rz": 0,
+  "hoek": 180.0,
+  "pts": "",
+  "kleur": "staal",
+  "label": "",
+  "bron": "besluit John 18-12-2026 (14:01)",
+  "zek": "bewezen",
+  "mag": "Zijligger;Kantelas;As wiel"
+ },
+ {
+  "m": "was",
+  "nm": "Draagbeugel van de behuizing: hoekijzer 40 × 40 × 3 mm (826 mm, korter dan eerst: 920 mm), ligt met de onderste poot plat op beide draagbruggen (4 bouten); de behuizing staat op de onderste poot en zit vast aan de staande poot",
+  "vorm": "hoek",
+  "lx": 826.0,
   "ly": 40.0,
   "lz": 40.0,
   "d2": "",
@@ -6363,15 +6364,15 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "pts": "",
   "kleur": "staal",
   "label": "",
-  "bron": "besluit John 18-12-2026",
+  "bron": "besluit John 18-12-2026 (14:01)",
   "zek": "bewezen",
   "mag": "Zijligger;Kantelas;As wiel"
  },
  {
   "m": "was",
-  "nm": "Draagbeugel van de behuizing: hoekijzer 40 × 40 × 3 mm (920 mm), ligt met de onderste poot plat op beide draagbruggen (4 bouten); de behuizing staat op de onderste poot en zit vast aan de staande poot",
+  "nm": "Draagbeugel van de behuizing: hoekijzer 40 × 40 × 3 mm (826 mm, korter dan eerst: 920 mm), ligt met de onderste poot plat op beide draagbruggen (4 bouten); de behuizing staat op de onderste poot en zit vast aan de staande poot",
   "vorm": "hoek",
-  "lx": 920.0,
+  "lx": 826.0,
   "ly": 40.0,
   "lz": 40.0,
   "d2": "",
@@ -6385,7 +6386,7 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "pts": "",
   "kleur": "staal",
   "label": "",
-  "bron": "besluit John 18-12-2026",
+  "bron": "besluit John 18-12-2026 (14:01)",
   "zek": "bewezen",
   "mag": "Zijligger;Kantelas;As wiel"
  },
@@ -8347,8 +8348,19 @@ function infoHtml(r){ let h='<b>'+schoon(r.nm)+'</b><br>'+maat(r); if(r.vorm==="
 let INFO_R=null; function zetInfo(r){ INFO_R=r; const inf=document.getElementById("info"); if(inf) inf.innerHTML=infoHtml(r); }
 function draaiZet(r,x){ const a=draaiAlle(), k=draaiSleutel(r); x=((x%360)+360)%360; if(x) a[k]=x; else delete a[k]; try{ localStorage.setItem(DRAAI_KEY,JSON.stringify(a)); }catch(_){} const o=PARTS.find(p=>p.userData===r); if(o){ o.geometry.dispose(); o.geometry=hoekGeom(r); } zetInfo(r); }
 document.addEventListener("click",e=>{ const t=e.target; if(!INFO_R||!t.closest||!t.closest("#info")) return; if(t.classList.contains("draai90")) draaiZet(INFO_R,draaiExtra(INFO_R)+90); else if(t.classList.contains("draai0")) draaiZet(INFO_R,0); });
+/* 0.262 (besluit John 18-12): hoekijzers waarvan de uiteinden vrij steken krijgen afgevijlde ronde hoeken (straal 10 mm), zodat niemand zich snijdt */
+const RONDE_HOEK=/^(Draagbalk van de wieg|Onderrail van het frame|Draagbeugel van de behuizing|Achterbalk onder|Draagbrug|Dwarsligger onder het paneel|Wiegarm: (bovenrail|onderrail|steundwarsbalk|voorste dwarsbalk|achterste dwarsbalk|motorbalk)|Rust-aanslag|Schoor van de waslijnpaal)/;
+function rondeHoek(r){ return r.vorm==="hoek"&&RONDE_HOEK.test(r.nm||""); }
+function plaatRond(L,B,rad){ const s=new THREE.Shape(), a=-L/2, b=L/2; s.moveTo(a,0); s.lineTo(b,0); s.lineTo(b,B-rad); s.quadraticCurveTo(b,B,b-rad,B); s.lineTo(a+rad,B); s.quadraticCurveTo(a,B,a,B-rad); s.closePath(); return s; }
+function hoekGeomRond(r,L,ax,o,sa,sb,an){ const t=3, rad=Math.min(10,sa/3,sb/3), c=Math.cos(an), sn=Math.sin(an), pos=[];
+ const g1=new THREE.ExtrudeGeometry(plaatRond(L,sa,rad),{depth:t,bevelEnabled:false,curveSegments:6}).toNonIndexed(), g2=new THREE.ExtrudeGeometry(plaatRond(L,sb-t,rad),{depth:t,bevelEnabled:false,curveSegments:6}).toNonIndexed();
+ const put=(l,u,w)=>{ const uu=u*c-w*sn, ww=u*sn+w*c, q=[0,0,0]; q[o[0]]=uu; q[o[1]]=ww; q[ax]=l; pos.push(q[0],q[1],q[2]); };
+ let P=g1.attributes.position; for(let i=0;i<P.count;i++) put(P.getX(i),-sa/2+P.getY(i),-sb/2+P.getZ(i));
+ P=g2.attributes.position; for(let i=0;i<P.count;i++) put(P.getX(i),-sa/2+P.getZ(i),-sb/2+t+P.getY(i));
+ const g=new THREE.BufferGeometry(); g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3)); g.computeVertexNormals(); return g; }
 function hoekGeom(r){ const d=[+r.lx,+r.ly,+r.lz], L=Math.max(d[0],d[1],d[2]), ax=d.indexOf(L), o=[0,1,2].filter(i=>i!==ax), sa=d[o[0]], sb=d[o[1]], t=3;
  const base=[[-sa/2,-sb/2],[sa/2,-sb/2],[sa/2,-sb/2+t],[-sa/2+t,-sb/2+t],[-sa/2+t,sb/2],[-sa/2,sb/2]], an=((+r.hoek||0)+((!BOUW&&!SHOT)?draaiExtra(r):0))*D2R, c=Math.cos(an), sn=Math.sin(an);
+ if(rondeHoek(r)) return hoekGeomRond(r,L,ax,o,sa,sb,an);
  const sh=new THREE.Shape(); base.forEach((p,i)=>{ const u=p[0]*c-p[1]*sn, w=p[0]*sn+p[1]*c; if(i===0) sh.moveTo(u,w); else sh.lineTo(u,w); }); sh.closePath();
  const g=new THREE.ExtrudeGeometry(sh,{depth:L,bevelEnabled:false}); const P=g.attributes.position; for(let i=0;i<P.count;i++){ const u=P.getX(i), w=P.getY(i), l=P.getZ(i)-L/2, q=[0,0,0]; q[o[0]]=u; q[o[1]]=w; q[ax]=l; P.setXYZ(i,q[0],q[1],q[2]); } P.needsUpdate=true; g.computeVertexNormals(); return g; }
 const HMAT={}; function hoekMat(k){ return HMAT[k]||(HMAT[k]=new THREE.MeshLambertMaterial({color:K[k]!=null?K[k]:0x999999,side:THREE.DoubleSide})); }
@@ -8682,7 +8694,7 @@ function persAnim(rows){ const f=n=>PARTS[rows.findIndex(r=>r.nm.startsWith(n))]
 window.__PARTS=()=>PARTS; window.__LAB=()=>LAB; window.__CAM=(x,y,z,r,h,p)=>{ tgt.set(x,y,z); R=r; th=h; ph=p; place(); };
 function place(){ cam.position.set(tgt.x+R*Math.sin(ph)*Math.sin(th),tgt.y+R*Math.cos(ph),tgt.z+R*Math.sin(ph)*Math.cos(th)); cam.lookAt(tgt); }
 function resize(){ const w=view.clientWidth,h=view.clientHeight; ren.setSize(w,h); cam.aspect=w/h; cam.updateProjectionMatrix(); }
-const ORDER=["pers","was","besch","start","prem","kist","tap"];
+const ORDER=["was","pers","besch","start","prem","kist","tap"];
 if(!SHOT){
  const nav=document.getElementById("nav"); nav.innerHTML=ORDER.map(o=>'<button type="button" data-m="'+o+'">'+TITEL[o].replace(" op de binnenplaats","")+'</button>').join(""); nav.onclick=e=>{ const b=e.target.closest("[data-m]"); if(b){ load(b.dataset.m); history.replaceState(null,"","#"+b.dataset.m); const nw=document.getElementById("navwrap"); if(nw) nw.open=false; } };
  document.getElementById("hoek").oninput=e=>{ if(ANIM) document.getElementById("hoekout").textContent=ANIM(parseFloat(e.target.value)); };
@@ -8705,14 +8717,14 @@ if(!SHOT){
  window.addEventListener("resize",resize);
 }
 resize(); const BOUW=(Q.get("mode")==="bouwspel");
-const _h=(window.__H||location.hash.slice(1)); const start=BOUW?"was":(SHOT||(ORDER.includes(_h)?_h:"pers")); load(start);
+const _h=(window.__H||location.hash.slice(1)); const start=BOUW?"was":(SHOT||(ORDER.includes(_h)?_h:"was")); load(start);
 let bsTick=null, ulTick=null;
 /* 0.260 (besluit John 17-12): twee knoppen bij de wasmachine: 'Zo werkt de wasmachine' (bediening in stappen, met beweging) en 'Onderdelen uit elkaar' (explosieweergave) */
 if(!BOUW && !SHOT) (function(){
  const $=i=>document.getElementById(i), nl=(window.__LANG||Q.get("lang")||"nl")==="nl", T=(a,b)=>nl?a:b, V3=THREE.Vector3;
  const BUITEN=/^(Voorweekbak|Deksel$|Vrouw|Afvoerput|Pluiszeefje|Emmer|Waterpunt|Kraan|Slang|Staander van de pers|Beton rond de (twee|buis|voet)|Afstandsbus tussen|Bout vork|Opvangbak|Natte was|Persschijf|Losse ronde kop|Tussenblok|Stamper|Schuine kop|Persarm|Handgreep|Paal voor|Hoekprofiel|Bout M8|Waslijn|Ghanese|Wasknijper|T-shirt|Mouw|Schoor van)/;
  let modus=null, oud=null, machine=start, EX=null, W=null, camG=null, stem=false;
- $("uw-btn").textContent=T("▶ Zo werkt de wasmachine","▶ How the washing machine works"); $("ue-btn").textContent=T("Onderdelen uit elkaar","Take the parts apart");
+ function knopTekst(){ $("uw-btn").textContent=machine==="pers"?T("▶ Zo werkt de Natte Kleding Pers","▶ How the Wet Clothes Press works"):T("▶ Zo werkt de wasmachine","▶ How the washing machine works"); } knopTekst(); $("ue-btn").textContent=T("Onderdelen uit elkaar","Take the parts apart");
  $("ul-vorige").textContent=T("◀ Vorige","◀ Previous"); $("ul-opnieuw").textContent=T("Nog een keer","Again"); $("ul-sluit").textContent=T("Sluiten","Close"); $("ul-schuiflbl").textContent=T("In elkaar – uit elkaar","Together – apart");
  const nm=p=>String(p.userData.nm||""), vind=re=>PARTS.filter(p=>re.test(nm(p))), ease=u=>u<=0?0:u>=1?1:u*u*(3-2*u), lerp=(a,b,u)=>a+(b-a)*u, deel=(u,a,b)=>ease((u-a)/(b-a));
  function cam1(x,y,z,r,h,p){ const a=cam.aspect; r*=a<1?Math.min(1.75,0.92/a):1; let d=(h-th)%(2*Math.PI); if(d>Math.PI) d-=2*Math.PI; if(d<-Math.PI) d+=2*Math.PI; camG={t:performance.now(),f:[tgt.x,tgt.y,tgt.z,R,th,ph],g:[x,y,z,r,th+d,p]}; }
@@ -8721,11 +8733,14 @@ if(!BOUW && !SHOT) (function(){
  function herstel(){ if(!oud) return; oud.forEach(b=>{ if(b.p.parent!==b.o) b.o.add(b.p); b.p.position.copy(b.pos); b.p.quaternion.copy(b.q); b.p.scale.copy(b.s); b.p.material=b.m; b.p.visible=b.v; }); oud=null; [EX,W].forEach(x=>{ if(x&&x.g) scene.remove(x.g); }); EX=null; W=null; if(grid) grid.visible=true; ren.localClippingEnabled=false; LAB.visible=$("maten").checked; }
  function zeg(t){ try{ speechSynthesis.cancel(); if(!stem||!t) return; const u=new SpeechSynthesisUtterance(t); u.lang=nl?"nl-NL":"en-GB"; u.rate=.92; speechSynthesis.speak(u); }catch(_){} }
  function stemUI(){ $("ul-stem").textContent=stem?T("Stem: aan","Voice: on"):T("Stem: uit","Voice: off"); $("ul-stem").setAttribute("aria-pressed",String(stem)); }
- function open(m){ if(modus) sluit(true); bewaar(); modus=m; document.body.classList.add("uitleg",m); $("uitleg").hidden=false; $("ul-schuif").hidden=m!=="expl"; $("ul-knoppen").hidden=m==="expl"; $("ul-stem").hidden=m==="expl"||!window.speechSynthesis; $("ul-tel").textContent=""; resize(); if(m==="expl") maakExpl(); else maakWerk(); try{ (window.self===window.top?$("view"):$("view")).scrollIntoView({block:"start"}); }catch(_){} }
+ function open(m){ if(modus) sluit(true); bewaar(); modus=m; document.body.classList.add("uitleg",m); $("uitleg").hidden=false; $("ul-schuif").hidden=m!=="expl"; $("ul-knoppen").hidden=m==="expl"; $("ul-stem").hidden=m==="expl"||!window.speechSynthesis; $("ul-auto").hidden=m==="expl"; $("ul-tel").textContent=""; resize(); if(m==="expl") maakExpl(machine==="pers"?CP:null); else (machine==="pers"?maakWerkP:maakWerk)(); autoUI(); try{ (window.self===window.top?$("view"):$("view")).scrollIntoView({block:"start"}); }catch(_){} }
  function sluit(stil){ if(!modus) return; zeg(""); herstel(); document.body.classList.remove("uitleg","expl","werk"); modus=null; camG=null; $("uitleg").hidden=true; resize(); if(!stil){ heleMachine(); th=window.__th0; ph=window.__ph0; } }
- $("uw-btn").onclick=()=>open("werk"); $("ue-btn").onclick=()=>open("expl"); $("ul-sluit").onclick=()=>sluit(); $("ul-stem").onclick=()=>{ stem=!stem; stemUI(); if(W) zeg(stem?STAP[W.i].tx:""); }; stemUI();
- window.__UL={laden:k=>{ if(modus){ zeg(""); oud=null; [EX,W].forEach(x=>{ if(x&&x.g) scene.remove(x.g); }); EX=W=null; document.body.classList.remove("uitleg","expl","werk"); modus=null; $("uitleg").hidden=true; } machine=k; $("wasbar").hidden=k!=="was"; }, stap:i=>zetStap(i), open, sluit, n:()=>STAP.length, zet:(i,u)=>{ zetStap(i); W.vast=u; }};
- $("wasbar").hidden=machine!=="was";
+ $("uw-btn").onclick=()=>open("werk"); $("ue-btn").onclick=()=>open("expl"); $("ul-sluit").onclick=()=>sluit(); $("ul-stem").onclick=()=>{ stem=!stem; stemUI(); if(W) zeg(stem?W.ST[W.i].tx:""); if(!stem&&W) W.auto=false; autoUI(); }; stemUI();
+ function autoUI(){ const a=!!(W&&W.auto); $("ul-auto").textContent=a?T("⏸ Pauze","⏸ Pause"):T("▶ Speel alles af, met stem","▶ Play everything, with voice"); $("ul-auto").classList.toggle("aan",a); $("ul-auto").setAttribute("aria-pressed",String(a)); }
+ $("ul-auto").onclick=()=>{ if(!W) return; W.auto=!W.auto; if(W.auto){ stem=!!window.speechSynthesis; stemUI(); zetStap(W.i===W.ST.length-1&&performance.now()-W.t0>W.ST[W.i].d*1000?0:W.i); } else zeg(""); autoUI(); };
+ function autoTik(){ if(!W||!W.auto||W.vast!=null) return; const s=W.ST[W.i], el=performance.now()-W.t0; if(el<s.d*1000+900) return; let sp=false; try{ sp=speechSynthesis.speaking; }catch(_){} if(sp&&el<s.d*1000+25000) return; if(W.i<W.ST.length-1) zetStap(W.i+1); else { W.auto=false; autoUI(); } }
+ window.__UL={laden:k=>{ if(modus){ zeg(""); oud=null; [EX,W].forEach(x=>{ if(x&&x.g) scene.remove(x.g); }); EX=W=null; document.body.classList.remove("uitleg","expl","werk"); modus=null; $("uitleg").hidden=true; } machine=k; $("wasbar").hidden=!(k==="was"||k==="pers"); knopTekst(); }, stap:i=>zetStap(i), open, sluit, n:()=>W?W.ST.length:STAP.length, auto:()=>W&&W.auto, zet:(i,u)=>{ zetStap(i); W.vast=u; }};
+ $("wasbar").hidden=!(machine==="was"||machine==="pers");
 
  /* ---------- uit elkaar ---------- */
  const C0=new V3(590,1000,-10000), WG=new V3(700,480,-10000);
@@ -8742,12 +8757,13 @@ if(!BOUW && !SHOT) (function(){
   if(/^Kantelas/.test(n)) return [0,0,sz*330]; if(/^Afstandsbus Ø 20/.test(n)) return [0,0,sz*240];
   const a=d=>[d*.866,d*.5,0]; if(/^Ton 120/.test(n)) return a(760); if(/^Deksel van de ton/.test(n)) return a(1080); if(/^Klemring/.test(n)) return a(1280);
   return [(c.x-WG.x)*.75,(c.y-WG.y)*.75-60,(c.z-WG.z)*.35]; }
- function maakExpl(){ const g=new THREE.Group(); scene.add(g); EX={g,e:0,doel:1,it:[],lab:[],t0:performance.now()}; if(grid) grid.visible=false;
-  const pts=[]; PARTS.forEach(p=>{ const n=nm(p); if(BUITEN.test(n)||/^(Kabel |Plastic kabelklem)/.test(n)){ p.visible=false; return; } const c=new THREE.Box3().setFromObject(p).getCenter(new V3()), o=new V3(...weg(n,c)); EX.it.push({p,b:p.position.clone(),o,c}); if(!/bout|Bout|veer|bus |Beton/.test(n)&&o.length()>90) pts.push({c,o}); });
+ function maakExpl(C){ C=C||CW; const g=new THREE.Group(); scene.add(g); EX={g,e:0,doel:1,it:[],lab:[],t0:performance.now()}; if(grid) grid.visible=false;
+  const pts=[]; PARTS.forEach(p=>{ const n=nm(p); if(C.hide.test(n)||/^(Kabel |Plastic kabelklem)/.test(n)){ p.visible=false; return; } const c=new THREE.Box3().setFromObject(p).getCenter(new V3()), o=new V3(...C.weg(n,c)); EX.it.push({p,b:p.position.clone(),o,c}); if(!/bout|Bout|veer|bus |Beton/.test(n)&&o.length()>90) pts.push({c,o}); });
   EX.pts=pts; const bg=new THREE.BufferGeometry(); bg.setAttribute("position",new THREE.Float32BufferAttribute(new Float32Array(pts.length*6),3)); EX.ln=new THREE.LineSegments(bg,new THREE.LineDashedMaterial({color:0x6b7a99,dashSize:26,gapSize:20,transparent:true,opacity:.75})); EX.ln.frustumCulled=false; g.add(EX.ln);
-  NAAM.forEach(n=>{ const i=EX.it.find(x=>n[0].test(nm(x.p))); if(!i) return; const sp=label(T(n[1],n[2]),0,0,0,cam.aspect<1?2.1:1.3); g.add(sp); const q=n[2]; EX.lab.push({sp,i,dy:q==="Lid"?-470:q==="Clamp ring"?420:q==="Drum"?-60:q==="Solar panel"?200:q==="Steel box"?230:q==="2 Motors"?-260:q==="Cradle"?-480:q==="Key"?-120:q==="4 Posts"?-900:90}); });
+  C.naam.forEach(n=>{ const i=EX.it.find(x=>n[0].test(nm(x.p))); if(!i) return; const sp=label(T(n[1],n[2]),0,0,0,cam.aspect<1?2.1:1.3); g.add(sp); const q=n[2]; EX.lab.push({sp,i,dy:C.dy(q)}); });
   $("ul-titel").textContent=T("Onderdelen uit elkaar","Parts apart"); $("ul-tekst").textContent=T("Dit heet een explosieweergave. Je ziet hoe alles in elkaar past. Schuif om de machine in en uit elkaar te zetten. Tik op een onderdeel voor de naam en de maat.","This is called an exploded view. You see how everything fits together. Slide to put the machine together and take it apart. Tap a part for its name and size."); $("ul-e").value=100; $("info").textContent=T("Tik op een onderdeel voor de naam en de maat.","Tap a part for its name and size.");
-  cam1(760,1330,-10000,6900,1.02,1.2); }
+  cam1(...C.cam); }
+ const CW={hide:BUITEN,weg:(n,c)=>weg(n,c),naam:NAAM,dy:q=>q==="Lid"?-470:q==="Clamp ring"?420:q==="Drum"?-60:q==="Solar panel"?200:q==="Steel box"?230:q==="2 Motors"?-260:q==="Cradle"?-480:q==="Key"?-120:q==="4 Posts"?-900:90,cam:[760,1330,-10000,6900,1.02,1.2]};
  $("ul-e").oninput=e=>{ if(EX){ EX.e=EX.doel=e.target.value/100; } };
  function tikExpl(){ if(EX.e!==EX.doel){ const u=Math.min(1,(performance.now()-EX.t0-500)/2200); if(u>0) EX.e=ease(u)*EX.doel; if(u>=1) EX.e=EX.doel; }
   const e=EX.e; EX.it.forEach(x=>x.p.position.copy(x.b).addScaledVector(x.o,e)); const P=EX.ln.geometry.attributes.position; EX.pts.forEach((x,i)=>{ P.setXYZ(i*2,x.c.x,x.c.y,x.c.z); P.setXYZ(i*2+1,x.c.x+x.o.x*e,x.c.y+x.o.y*e,x.c.z+x.o.z*e); }); P.needsUpdate=true; EX.ln.computeLineDistances(); EX.ln.visible=e>.05;
@@ -8778,7 +8794,7 @@ if(!BOUW && !SHOT) (function(){
  function hoogtes(fi){ const s=Math.sin(fi), c=Math.cos(fi); return MO.map(m=>m[1]*s+m[0]*c).sort((a,b)=>a-b); }
  const LIPR=170;
  function inhoud(fi){ const l=375*Math.sin(fi)-LIPR*Math.cos(fi), h=hoogtes(fi); let i=0; while(i<h.length&&h[i]<l) i++; return i/MN*VT; }
- function maakWerk(){ ren.localClippingEnabled=true; const g=new THREE.Group(); scene.add(g); W={g,i:0,t0:0,dr:0,last:performance.now(),vast:null};
+ function maakWerk(){ ren.localClippingEnabled=true; const g=new THREE.Group(); scene.add(g); W={g,i:0,t0:0,dr:0,last:performance.now(),vast:null,ST:STAP};
   const wieg=/^(Wiegarm|Steunwiel|Ton 120|Deksel van de ton|Klemring|Afstandsbus Ø 20|Kantelas)/, trommel=/^(Ton 120|Deksel van de ton|Klemring)/;
   const A=new THREE.Group(); A.position.copy(PV); g.add(A); const D=new THREE.Group(); D.position.copy(TC).sub(PV); D.rotation.z=-60*D2R; A.add(D); const S=new THREE.Group(); D.add(S); g.updateMatrixWorld(true);
   W.A=A; W.D=D; W.S=S; W.wiel=[]; PARTS.forEach(p=>{ const n=nm(p); if(trommel.test(n)) S.attach(p); else if(wieg.test(n)){ A.attach(p); if(/frictiewiel/.test(n)) W.wiel.push([p,3.2,p.quaternion.clone()]); if(/^Steunwiel Ø|binnenbus/.test(n)) W.wiel.push([p,3.2,p.quaternion.clone()]); } if(/^(Ghanese|T-shirt|Mouw|Wasknijper|Waslijn)/.test(n)) p.visible=false; });
@@ -8795,9 +8811,9 @@ if(!BOUW && !SHOT) (function(){
   W.kg=new THREE.Group(); W.kg.position.set(617,1493,-9890); g.add(W.kg); W.ck=new THREE.Group(); W.ck.position.set(621,1493,-10000); g.add(W.ck); g.updateMatrixWorld(true); vind(/^Sleutel in/).forEach(p=>W.kg.attach(p)); vind(/^Tijdklok/).forEach(p=>W.ck.attach(p));
   W.ns=vind(/^Noodstop/)[0]; W.nsx=W.ns.position.x; W.pin=vind(/^Rust-aanslag borgpen/).map(p=>[p,p.position.z,p.position.z<-10000?-1:1]); W.slang=vind(/^Slang/)[0]; W.hv=vind(/^Kraan: handvat/)[0]; W.kab=vind(/^Kabel van de behuizing naar/)[0];
   vind(/^Vrouw/).forEach(p=>{ p.position.x+=1960; p.position.z-=180; }); vind(/^(Kruisverband)/).forEach(p=>{}); zetStap(0); }
- function zetStap(i){ if(!W) return; i=Math.max(0,Math.min(STAP.length-1,i)); W.i=i; W.t0=performance.now(); W.vast=null; const s=STAP[i]; $("ul-titel").textContent=s.t; $("ul-tekst").textContent=s.tx; $("ul-tel").textContent=(i+1)+" / "+STAP.length; $("ul-vorige").disabled=i===0; $("ul-volgende").textContent=i===STAP.length-1?T("Opnieuw ▶","Restart ▶"):T("Volgende ▶","Next ▶"); cam1(...s.c); zeg(s.t+". "+s.tx);
+ function zetStap(i){ if(!W) return; i=Math.max(0,Math.min(W.ST.length-1,i)); W.i=i; W.t0=performance.now(); W.vast=null; const s=W.ST[i]; $("ul-titel").textContent=s.t; $("ul-tekst").textContent=s.tx; $("ul-tel").textContent=(i+1)+" / "+W.ST.length; $("ul-vorige").disabled=i===0; $("ul-volgende").textContent=i===W.ST.length-1?T("Opnieuw ▶","Restart ▶"):T("Volgende ▶","Next ▶"); cam1(...s.c); zeg(s.t+". "+s.tx);
   if(W.hl) W.hl.forEach(x=>{ x[0].material=x[1]; }); W.hl=s.hl?vind(s.hl).map(p=>{ const o=p.material, m=o.clone(); m.emissive=new THREE.Color(0xff7a00); p.material=m; return [p,o,m]; }):null; }
- $("ul-vorige").onclick=()=>zetStap(W.i-1); $("ul-opnieuw").onclick=()=>zetStap(W.i); $("ul-volgende").onclick=()=>zetStap(W.i===STAP.length-1?0:W.i+1);
+ $("ul-vorige").onclick=()=>zetStap(W.i-1); $("ul-opnieuw").onclick=()=>zetStap(W.i); $("ul-volgende").onclick=()=>zetStap(W.i===W.ST.length-1?0:W.i+1);
  const M4=new THREE.Matrix4(), bez=(a,b,c,u,o)=>o.set((1-u)*(1-u)*a.x+2*u*(1-u)*b.x+u*u*c.x,(1-u)*(1-u)*a.y+2*u*(1-u)*b.y+u*u*c.y,(1-u)*(1-u)*a.z+2*u*(1-u)*b.z+u*u*c.z);
  function tikWerk(){ const nu=performance.now(), dt=Math.min(.06,(nu-W.last)/1000); W.last=nu; const s=STAP[W.i], u=W.vast!=null?W.vast:Math.min(1,(nu-W.t0)/1000/s.d), tt=nu/1000, S=Object.assign({},B0,s.v||{}); s.a(S,u);
   /* kantelen en draaien */
@@ -8825,7 +8841,44 @@ if(!BOUW && !SHOT) (function(){
   else if(S.ek>70&&S.eV>.4){ const l=new V3(0,395,160).applyMatrix4(W.eg.matrixWorld); P=[]; for(let k=0;k<=8;k++){ const f=k/8; P.push(new V3(l.x+120*f,l.y-(l.y+250)*f*f,l.z+170*f)); } W.str.userData.r=22; }
   else if(W.i===3&&S.kr>.5){ P=[]; const l=new V3(938,895,-10000), b=Math.max(Y,480); for(let k=0;k<=6;k++){ const f=k/6; P.push(new V3(l.x-90*f,l.y-(l.y-b)*f*f,-10000)); } W.str.userData.r=11; }
   W.str.visible=!!P; if(P){ W.str.geometry.dispose(); W.str.geometry=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P),14,W.str.userData.r,8); } }
- ulTick=()=>{ if(camG){ const u=ease((performance.now()-camG.t)/1100), f=camG.f, g=camG.g; tgt.set(lerp(f[0],g[0],u),lerp(f[1],g[1],u),lerp(f[2],g[2],u)); R=lerp(f[3],g[3],u); th=lerp(f[4],g[4],u); ph=lerp(f[5],g[5],u); if(u>=1) camG=null; } if(EX) tikExpl(); if(W) tikWerk(); };
+ /* ---------- 0.262 (besluit John 18-12): Zo werkt de Natte Kleding Pers ---------- */
+ const CP={hide:/^(Paal voor de waslijn|Beton rond de buis|Hoekprofiel|Bout M8 × 80|Waslijn|Ghanese|Wasknijper|T-shirt|Mouw|Vrouw|Schoor van|Bout M8 × 90|Beton rond de voet|Eigen wasteil)/,
+  weg:(n,c)=>{ const W2={"Opvangbak":[0,0,0],"Emmer met gaatjes":[0,140,0],"Natte was":[0,330,0],"Persschijf":[0,520,0],"Losse ronde kop":[0,680,0],"Tussenblok":[0,840,0],"Stamper":[0,1060,0],"Schuine kop":[0,1320,0],"Persarm":[300,1700,0],"Handgreep":[300,1700,0],"Beton rond de twee":[0,-380,0],"Bout vork":[0,0,620],"Afstandsbus tussen":[-230,0,0]};
+   for(const k in W2) if(n.startsWith(k)) return W2[k]; if(/^Staander van de pers \(lang/.test(n)) return [0,0,320]; if(/^Staander van de pers/.test(n)) return [0,0,-320]; return [0,0,0]; },
+  naam:[[/^Persarm/,"Persarm","Lever arm"],[/^Stamper/,"Stamper","Rammer"],[/^Tussenblok/,"Tussenblok","Spacer block"],[/^Persschijf/,"Persschijf","Press disc"],[/^Natte was/,"Natte was","Wet laundry"],[/^Emmer met gaatjes/,"Emmer met gaatjes","Bucket with holes"],[/^Opvangbak/,"Opvangbak","Catch tray"],[/^Staander van de pers \(lang/,"2 Staanders","2 Posts"]],
+  dy:q=>q==="Lever arm"?160:q==="2 Posts"?-900:q==="Catch tray"?-40:60, cam:[760,1100,0,4600,0.95,1.25]};
+ const SP=[
+  {t:T("Dit is de Natte Kleding Pers","This is the Wet Clothes Press"),tx:T("Met de pers druk je het water uit de natte was. Dan droogt de was veel sneller.","With the press you push the water out of the wet laundry. Then the laundry dries much faster."),d:6,c:[800,700,0,3600,0.9,1.2],a:(S,u)=>{ S.a=21-6*Math.sin(u*Math.PI); }},
+  {t:T("Maak de emmer leeg","Empty the bucket"),tx:T("Til de arm op. Haal de stamper, het blok, de kop en de schijf eraf. Leg ze naast de pers.","Lift the arm. Take off the rammer, the block, the top piece and the disc. Put them next to the press."),d:7,c:[900,450,250,2600,0.85,1.15],hl:/^Handgreep/,a:(S,u)=>{ S.a=24; S.st=deel(u,.1,.35); S.tb=deel(u,.3,.5); S.kop=deel(u,.45,.65); S.sch=deel(u,.6,.8); S.f=1-deel(u,.8,.95); }},
+  {t:T("Doe de natte was erin","Put in the wet laundry"),tx:T("Doe de natte was uit je teil in de emmer met gaatjes. De emmer staat in de opvangbak.","Put the wet laundry from your tub into the bucket with holes. The bucket stands in the catch tray."),d:7,c:[1050,600,400,2900,0.8,1.15],v:{st:1,tb:1,kop:1,sch:1,f:0},a:(S,u)=>{ S.in=u; S.f=deel(u,.25,.95); }},
+  {t:T("Leg de schijf erop","Put the disc on top"),tx:T("Leg de ronde schijf plat op de was.","Lay the round disc flat on the laundry."),d:4,c:[800,450,250,2000,0.85,1.1],v:{st:1,tb:1,kop:1,sch:1},hl:/^Persschijf/,a:(S,u)=>{ S.sch=1-deel(u,.1,.75); }},
+  {t:T("Zet de kop, het blok en de stamper erop","Put on the top piece, the block and the rammer"),tx:T("Zet eerst de kop op de schijf. Dan het blok, en dan de stamper. Alles staat recht.","First put the top piece on the disc. Then the block, and then the rammer. Everything stands straight."),d:7,c:[800,500,250,2100,0.85,1.12],v:{st:1,tb:1,kop:1},hl:/^(Losse ronde kop|Tussenblok|Stamper)/,a:(S,u)=>{ S.kop=1-deel(u,.05,.3); S.tb=1-deel(u,.35,.6); S.st=1-deel(u,.65,.92); }},
+  {t:T("Duw de arm naar beneden","Push the arm down"),tx:T("Duw de handgreep rustig naar beneden. Het water loopt door de gaatjes in de opvangbak.","Push the handle down calmly. The water runs through the holes into the catch tray."),d:8,c:[900,520,200,2600,0.55,1.1],hl:/^Handgreep/,a:(S,u)=>{ const k=deel(u,.1,.8); S.a=lerp(21,-6,k); S.w=k>0&&k<1?1:(u<.95&&k>=1?.4:0); S.bw=.45*k; }},
+  {t:T("Duw nog een keer","Push once more"),tx:T("Til de arm op en duw nog een keer. Komt de arm te laag? Leg dan een tussenblok extra op de stamper.","Lift the arm and push once more. Does the arm go too low? Then put an extra spacer block on the rammer."),d:8,c:[900,520,200,2600,0.55,1.1],v:{bw:.45},hl:/^Tussenblok/,a:(S,u)=>{ S.a=u<.35?lerp(-6,21,deel(u,0,.35)):lerp(21,-6,deel(u,.4,.85)); S.w=u>.42&&u<.85?.6:0; S.bw=.45+.15*deel(u,.4,.85); }},
+  {t:T("Hang de was op","Hang up the laundry"),tx:T("Til de arm op en haal alles eraf. Haal de was uit de emmer en hang hem aan de waslijn.","Lift the arm and take everything off. Take the laundry out of the bucket and hang it on the washing line."),d:9,c:[800,1000,-900,4800,1.35,1.2],v:{bw:.6},a:(S,u)=>{ S.a=24; S.st=deel(u,0,.12); S.tb=deel(u,.08,.2); S.kop=deel(u,.16,.28); S.sch=deel(u,.24,.34); S.f=1-deel(u,.34,.45); S.uit=deel(u,.36,.95); S.lijn=u>.93?1:0; }},
+  {t:T("Leeg de opvangbak","Empty the catch tray"),tx:T("Giet het water uit de opvangbak weg. Je kunt het ook gebruiken om te spoelen.","Pour the water out of the catch tray. You can also use it for rinsing."),d:6,c:[850,350,300,2000,0.85,1.1],v:{st:1,tb:1,kop:1,sch:1,f:0,lijn:1},hl:/^Opvangbak/,a:(S,u)=>{ S.bw=.6*(1-deel(u,.2,.8)); }}];
+ const BP={a:21,st:0,tb:0,kop:0,sch:0,f:1,in:0,uit:0,w:0,bw:0,lijn:1};
+ function maakWerkP(){ const g=new THREE.Group(); scene.add(g); W={g,i:0,t0:0,last:performance.now(),vast:null,ST:SP,pers:1};
+  const f=n=>vind(new RegExp("^"+n))[0]; W.p={st:f("Stamper"),wg:f("Schuine kop"),tb:f("Tussenblok"),kop:f("Losse ronde kop"),sch:f("Persschijf"),was:f("Natte was")};
+  W.b0=Object.values(W.p).filter(Boolean).map(p=>[p,p.position.x,p.position.z]); vind(/^Vrouw/).forEach(p=>{ p.position.x+=700; p.position.z-=1100; }); W.lijn=vind(/^(Ghanese|T-shirt|Mouw|Wasknijper)/); const L=(c,o)=>new THREE.MeshLambertMaterial(Object.assign({color:c},o||{}));
+  W.grond={st:new V3(1320,0,420),tb:new V3(1160,40,420),kop:new V3(1040,20,420),sch:new V3(920,15,420)};
+  W.kl=[0xe07a5f,0xf2c200,0xd93a30,0x1baf7a,0xf7f7f7,0x7a4fb5].map(k=>{ const m=new THREE.Mesh(new THREE.SphereGeometry(55,14,10),L(k)); m.scale.set(1.1,.55,.85); g.add(m); return m; });
+  W.dr=[]; for(let i=0;i<40;i++){ const m=new THREE.Mesh(new THREE.SphereGeometry(7,8,6),L(0x3fa7e0,{transparent:true,opacity:.85})); g.add(m); W.dr.push(m); }
+  W.bak=new THREE.Mesh(new THREE.CylinderGeometry(182,182,1,32),L(0x3fa7e0,{transparent:true,opacity:.8})); W.bak.position.set(655,0,0); g.add(W.bak); zetStap(0); }
+ function tikPers(){ const nu=performance.now(); W.last=nu; const s=W.ST[W.i], u=W.vast!=null?W.vast:Math.min(1,(nu-W.t0)/1000/s.d), tt=nu/1000, S=Object.assign({},BP,s.v||{}); s.a(S,u);
+  W.b0.forEach(b=>{ b[0].position.x=b[1]; b[0].position.z=b[2]; }); if(ANIM) ANIM(S.a); const P=W.p;
+  const af=(p,k,gv,extra)=>{ if(!p) return; if(k<=0) return; const b=p.position.clone(); p.position.set(lerp(b.x,gv.x,k),lerp(b.y,gv.y+(extra||0),k)+Math.sin(k*Math.PI)*320,lerp(b.z,gv.z,k)); };
+  if(P.st&&P.wg){ const d=P.wg.position.y-P.st.position.y; af(P.st,S.st,new V3(W.grond.st.x,W.grond.st.y+(P.st.scale.y*157.5),W.grond.st.z)); if(S.st>0) P.wg.position.set(P.st.position.x,P.st.position.y+d,P.st.position.z); }
+  af(P.tb,S.tb,new V3(W.grond.tb.x,W.grond.tb.y,W.grond.tb.z)); af(P.kop,S.kop,W.grond.kop); af(P.sch,S.sch,W.grond.sch);
+  if(P.was){ const h=P.was.scale.y*311; const ff=Math.max(0,Math.min(1,S.f)); P.was.visible=ff>.02; P.was.scale.y=Math.max(.01,P.was.scale.y*ff); P.was.position.y=181+P.was.scale.y*311/2; }
+  const teil=new V3(1450,240,900), boven=new V3(1050,1000,450), emmer=new V3(655,330,0), top=new V3(600,1300,-600);
+  W.kl.forEach((m,i)=>{ let v=false; const k=Math.max(0,Math.min(1,S.in*(W.kl.length+2)/3-i/3)); if(S.in>0&&k<1&&k>0){ v=true; bez(teil,boven,emmer,k,m.position); }
+   const lijnP=new V3(255,1700,-1500-i*230); const k2=Math.max(0,Math.min(1,S.uit*(W.kl.length+2)/3-i/3)); if(S.uit>0&&k2>0&&k2<1){ v=true; bez(emmer,top,lijnP,k2,m.position); } m.visible=v; m.rotation.set(tt+i,tt*1.3,0); });
+  W.lijn.forEach(p=>{ p.visible=S.lijn>0; });
+  W.dr.forEach((m,i)=>{ const on=S.w>0&&i<W.dr.length*S.w; m.visible=on; if(!on) return; const f=((tt*1.4+i*.137)%1), h=i*2.399; const r=lerp(160,186,f); m.position.set(655+r*Math.cos(h),lerp(80+(i%5)*45,18,f*f),r*Math.sin(h)); });
+  W.bak.visible=S.bw>.01; W.bak.scale.y=Math.max(1,S.bw*90); W.bak.position.y=8+S.bw*45;
+  if(W.hl) W.hl.forEach(x=>{ x[2].emissiveIntensity=.35+.35*Math.sin(tt*5); }); }
+ ulTick=()=>{ if(camG){ const u=ease((performance.now()-camG.t)/1100), f=camG.f, g=camG.g; tgt.set(lerp(f[0],g[0],u),lerp(f[1],g[1],u),lerp(f[2],g[2],u)); R=lerp(f[3],g[3],u); th=lerp(f[4],g[4],u); ph=lerp(f[5],g[5],u); if(u>=1) camG=null; } if(EX) tikExpl(); if(W){ (W.pers?tikPers:tikWerk)(); autoTik(); } };
 })();
 
 if(BOUW && !SHOT){
@@ -9479,5 +9532,5 @@ if(SHOT){ LAB.visible=Q.get("lab")==="1"; grid.visible=false; const v=Q.get("v")
  function go(){ tree(document.body); mo.observe(document.body,{childList:true,subtree:true,characterData:true}); }
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go(); })();
 </script>
-<script src="teller.js?v=0.261"></script>
+<script src="teller.js?v=0.262"></script>
 </body></html>

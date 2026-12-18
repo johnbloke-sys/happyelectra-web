@@ -295,6 +295,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 @keyframes goldGlow{0%{opacity:0}22%{opacity:.9}58%{opacity:.8}100%{opacity:0}}
 
 .playing .shot-g:is(.active,.leaving) .anim-sun-open{animation:coldOpenSun 2.2s cubic-bezier(.25,.8,.25,1) forwards;transform-box:fill-box;transform-origin:center}
+/* 0.262: camera zakt rustig van hoog boven het woonerf naar beneden */
+.anim-cam-t1{transform-box:view-box;transform-origin:0 0}
+.playing .shot-g:is(.active,.leaving) .anim-cam-t1{animation:camDaal 4.6s cubic-bezier(.45,0,.3,1) forwards}
+@keyframes camDaal{0%{transform:translate(0,440px)}100%{transform:translate(0,0)}}
 .playing .shot-g:is(.active,.leaving) .anim-enter-l{animation:enterFromLeft .48s ease-out forwards}
 .playing .shot-g:is(.active,.leaving) .anim-rise-r{animation:riseToRight .52s ease-out forwards}
 .playing .shot-g:is(.active,.leaving) .anim-assemble{animation:assembleFrame .45s ease-out forwards;transform-box:fill-box;transform-origin:bottom center}
@@ -477,6 +481,7 @@ html.in-site .topbar{display:none}
             <linearGradient id="sky-warm" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#9dd4ff"/><stop offset="36%" stop-color="#d6ebff"/><stop offset="68%" stop-color="#fff7e2"/><stop offset="100%" stop-color="#fffdf7"/>
             </linearGradient>
+            <linearGradient id="sky-hoog" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8a4a2f"/><stop offset="40%" stop-color="#e9935a"/><stop offset="62%" stop-color="#f6c98f"/><stop offset="100%" stop-color="#f7e3c2"/></linearGradient>
             <linearGradient id="sky-dusk" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#f3d5a5"/><stop offset="65%" stop-color="#f7ebd4"/>
             </linearGradient>
@@ -589,37 +594,41 @@ html.in-site .topbar{display:none}
 
           <!-- SHOT 1: Cold Open (unhurried sun visible even on replay!) + bent drumming man at EXACT anchor (26,204) -->
           <g class="shot-g" id="shot-1">
-            <rect width="340" height="540" fill="url(#sky-dusk)"/>
-            <path d="M0 375 V240 L74 212 L148 240 V375 M196 375 V225 L270 202 L340 230 V375" fill="#e5d8be"/>
-            <rect x="0" y="375" width="340" height="165" fill="#dfd3bc"/>
-            <rect x="0" y="375" width="340" height="12" fill="url(#pat-city)" opacity=".75"/>
-            <!-- Sun glides cleanly on replay (and stays solid on first watch) -->
-            <g transform="translate(268,94)">
-              <g id="shot1-sun-g">
-                <circle r="56" fill="#ffe999" opacity=".55"/>
-                <circle r="38" fill="#f0b429"/>
+            <g class="anim-cam-t1">
+              <!-- 0.262: trailer begint hoog boven het woonerf en zakt rustig naar beneden -->
+              <rect y="-460" width="340" height="1000" fill="url(#sky-hoog)"/>
+              <g fill="#fff3d6" opacity=".55"><ellipse cx="80" cy="-330" rx="46" ry="9"/><ellipse cx="250" cy="-220" rx="58" ry="10"/><ellipse cx="130" cy="-110" rx="40" ry="8"/></g>
+              <path d="M0 375 V240 L74 212 L148 240 V375 M196 375 V225 L270 202 L340 230 V375" fill="#e5d8be"/>
+              <rect x="0" y="375" width="340" height="165" fill="#dfd3bc"/>
+              <rect x="0" y="375" width="340" height="12" fill="url(#pat-city)" opacity=".75"/>
+              <!-- Sun glides cleanly on replay (and stays solid on first watch) -->
+              <g transform="translate(268,94)">
+                <g id="shot1-sun-g">
+                  <circle r="56" fill="#ffe999" opacity=".55"/>
+                  <circle r="38" fill="#f0b429"/>
+                </g>
               </g>
-            </g>
-            <g transform="translate(154,300)">
-              <ellipse cx="82" cy="94" rx="82" ry="12" fill="#bfb195"/>
-              <rect x="8" y="14" width="144" height="78" rx="18" fill="#1e6ab8" stroke="#13457a" stroke-width="3.5"/>
-              <rect x="44" y="12" width="12" height="82" rx="4" fill="#13457a"/>
-              <rect x="104" y="12" width="12" height="82" rx="4" fill="#13457a"/>
-              <ellipse cx="148" cy="53" rx="11" ry="36" fill="#3a8ee6" stroke="#13457a" stroke-width="3"/>
-              <g transform="translate(76,14)"><ellipse class="anim-ripple" cx="0" cy="0" rx="34" ry="8" fill="none" stroke="#ffd84d" stroke-width="4"/></g>
-            </g>
-            <!-- EXACT MATCH-CUT ANCHOR (26,204): feet (38/80, 190), hip/back curve, head (128,54) -->
-            <g transform="translate(26,204)">
-              <g class="anim-enter-l">
-                <ellipse cx="64" cy="196" rx="40" ry="8" fill="#bfb195"/>
-                <path d="M44 138 L38 190 M74 138 L80 190" stroke="#1e3a5f" stroke-width="14" stroke-linecap="round"/>
-                <path d="M36 142 C32 98 54 64 90 60 C114 58 128 72 134 90 L108 116 C92 106 80 114 78 142 Z" fill="#0f7a8a" stroke="#084c57" stroke-width="3"/>
-                <circle cx="128" cy="54" r="22" fill="#5c3824"/>
-                <path d="M108 46 C112 28 144 28 148 44 C138 38 118 38 108 46 Z" fill="#1d2433"/>
-                <circle cx="136" cy="53" r="2.6" fill="#fff"/>
-                <line x1="132" y1="63" x2="142" y2="63" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
-                <g transform="translate(116,80)"><g class="anim-hr"><path d="M0 0 L42 18 L76 26" fill="none" stroke="#4a2c1c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="82" cy="28" rx="12" ry="7" fill="#4a2c1c"/></g></g>
-                <g transform="translate(106,86)"><g class="anim-hl"><path d="M0 0 L34 22 L58 28" fill="none" stroke="#5c3824" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="64" cy="30" rx="13" ry="7.5" fill="#5c3824"/></g></g>
+              <g transform="translate(154,300)">
+                <ellipse cx="82" cy="94" rx="82" ry="12" fill="#bfb195"/>
+                <rect x="8" y="14" width="144" height="78" rx="18" fill="#1e6ab8" stroke="#13457a" stroke-width="3.5"/>
+                <rect x="44" y="12" width="12" height="82" rx="4" fill="#13457a"/>
+                <rect x="104" y="12" width="12" height="82" rx="4" fill="#13457a"/>
+                <ellipse cx="148" cy="53" rx="11" ry="36" fill="#3a8ee6" stroke="#13457a" stroke-width="3"/>
+                <g transform="translate(76,14)"><ellipse class="anim-ripple" cx="0" cy="0" rx="34" ry="8" fill="none" stroke="#ffd84d" stroke-width="4"/></g>
+              </g>
+              <!-- EXACT MATCH-CUT ANCHOR (26,204): feet (38/80, 190), hip/back curve, head (128,54) -->
+              <g transform="translate(26,204)">
+                <g class="anim-enter-l">
+                  <ellipse cx="64" cy="196" rx="40" ry="8" fill="#bfb195"/>
+                  <path d="M44 138 L38 190 M74 138 L80 190" stroke="#1e3a5f" stroke-width="14" stroke-linecap="round"/>
+                  <path d="M36 142 C32 98 54 64 90 60 C114 58 128 72 134 90 L108 116 C92 106 80 114 78 142 Z" fill="#0f7a8a" stroke="#084c57" stroke-width="3"/>
+                  <circle cx="128" cy="54" r="22" fill="#5c3824"/>
+                  <path d="M108 46 C112 28 144 28 148 44 C138 38 118 38 108 46 Z" fill="#1d2433"/>
+                  <circle cx="136" cy="53" r="2.6" fill="#fff"/>
+                  <line x1="132" y1="63" x2="142" y2="63" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+                  <g transform="translate(116,80)"><g class="anim-hr"><path d="M0 0 L42 18 L76 26" fill="none" stroke="#4a2c1c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="82" cy="28" rx="12" ry="7" fill="#4a2c1c"/></g></g>
+                  <g transform="translate(106,86)"><g class="anim-hl"><path d="M0 0 L34 22 L58 28" fill="none" stroke="#5c3824" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="64" cy="30" rx="13" ry="7.5" fill="#5c3824"/></g></g>
+                </g>
               </g>
             </g>
           </g>
@@ -1798,7 +1807,7 @@ html.in-site .topbar{display:none}
   };
 
   /* Cinema pacing arc: slow start -> build/acceleration -> climax -> calm landing (sum = 32,000 ms, within 28-34s J2!) */
-  var SHOT_BASE = [3400, 3100, 2300, 2400, 2600, 6000, 2800, 3200, 3600, 5000];
+  var SHOT_BASE = [5000, 3100, 2300, 2400, 2600, 6000, 2800, 3200, 3600, 5000];
   var SHOT_MS = SHOT_BASE.slice(), TRAAG = 1;
   var TOTAL_MS = SHOT_MS.reduce(function(a, b){ return a + b; }, 0);
   /* 0.255 (John 17-12): tempo 1 = gewoon, 1,7 = langzamer (beeld, tekst en geluid samen) */
@@ -2085,11 +2094,13 @@ html.in-site .topbar{display:none}
   function startShotAudio(idx){
     stopShotAudio();
     if (idx === 0) {
-      /* Shot 1 (Cold Open): unhurried, slower low barrel strikes landing into the groove */
-      var p1 = ["bass", "", "", "tone", "", "", "slap", "", "bass", "", "tone", "", "slap", "", "tone", ""];
+      /* Shot 1 (0.262): rustig en warm — zachte lage akkoorden terwijl de camera daalt, daarna pas de vaten */
+      playTone(131, 3.2, "sine", 0.20); playTone(165, 3.2, "sine", 0.13); playTone(196, 3.2, "sine", 0.11);
+      schedAudio(function(){ playTone(147, 2.6, "sine", 0.16); playTone(185, 2.6, "sine", 0.10); playTone(220, 2.6, "sine", 0.09); }, 1500);
+      var p1 = ["bass", "", "", "", "", "", "tone", "", "bass", "", "", "", "tone", "", "", ""];
       schedAudio(function(){
         startSwingLoop(function(s){ var k = p1[s % 16]; if (k) playBarrel(k); }, true);
-      }, 380);
+      }, 2600);
     } else if (idx === 1) {
       var p2 = ["bass", "", "", "tone", "", "", "slap", "", "bass", "", "tone", "", "slap", "", "", "tone"];
       startSwingLoop(function(s){ var i = s % 16; if (p2[i]) playBarrel(p2[i]); playShaker(i % 4 === 2); if (i === 4 || i === 12) playNoise(0.14, 1500, 0.08); }, false);
@@ -2670,6 +2681,6 @@ html.in-site .topbar{display:none}
   setInterval(syncSoundHint, 900);
 })();
 </script>
-<script src="../teller.js?v=0.261"></script>
+<script src="../teller.js?v=0.262"></script>
 </body>
 </html>
