@@ -59,6 +59,15 @@ body.bouwspel #d3crumb{display:none!important}
 #isomini{position:absolute;left:10px;top:10px;z-index:4;padding:0;margin:0;background:transparent;border:2px solid #2a3a8f;border-radius:4px;overflow:hidden;cursor:pointer;min-height:0;box-sizing:border-box}#isomini[hidden]{display:none}#isomini svg{position:absolute;inset:0;width:100%;height:100%}#isomini span{position:absolute;left:0;right:0;bottom:0;padding:2px 4px;background:rgba(255,255,255,.9);color:#1d2433;font:700 12.5px/1.25 system-ui,sans-serif;text-align:center}
 #isobar{position:absolute;left:10px;bottom:10px;z-index:5;min-height:44px;padding:8px 14px;font-weight:700;font-size:15px;background:#fff;border:2px solid #2a3a8f;border-radius:10px}
 #view{position:relative}
+.draaibox{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.draaibox button{min-height:44px;font-weight:700;padding:6px 12px}.draai90{background:#2a3a8f!important;color:#fff!important;border-color:#2a3a8f!important}.draaitxt{flex-basis:100%;font-size:14px;color:#4a5164}
+/* 0.260 (besluit John 17-12): Zo werkt de wasmachine en Onderdelen uit elkaar */
+#wasbar button{flex:1 1 150px;min-height:48px;font-weight:700;background:#fff}#uw-btn{background:#1e8a4a!important;border-color:#1e8a4a;color:#fff}
+#uitleg{margin:8px 14px;padding:12px 14px;border:2px solid #2a3a8f;border-radius:12px;background:#fff}
+#ul-kop{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:18px}#ul-tel{font-size:14px;color:#4a5164;white-space:nowrap}
+#ul-tekst{margin:6px 0 10px;font-size:16.5px;line-height:1.45;min-height:3em}#ul-knoppen,#ul-onder{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}#ul-knoppen button{flex:1 1 0;font-weight:700;padding:6px 3px;font-size:15px;white-space:nowrap}#ul-volgende{background:#1e8a4a;border-color:#1e8a4a;color:#fff}#ul-knoppen button:disabled{opacity:.35}#ul-onder button{flex:1 1 0}
+#ul-schuif input{flex:1;width:auto;min-height:44px}#ul-schuif{margin:4px 0}
+body.uitleg #navwrap,body.uitleg #wasbar,body.uitleg .bar,body.uitleg #partlistwrap,body.uitleg #persbar,body.uitleg header,body.uitleg #controle,body.uitleg .sm{display:none!important}body.uitleg.werk #info{display:none!important}
+body.uitleg #view{height:50vh;min-height:300px}body.uitleg.expl #view{height:60vh}body.bouwspel #uitleg,body.bouwspel #wasbar{display:none!important}
 body.bouwspel header,body.bouwspel #navwrap,body.bouwspel #info,body.bouwspel .bar,body.bouwspel #partlistwrap,body.bouwspel #titel,body.bouwspel #tekst,body.bouwspel #controle,body.bouwspel .sm{display:none!important}
 body.bouwspel{position:relative}
 body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!important;min-height:200px!important;margin:0!important;border:0!important;border-radius:0!important;grid-column:auto!important;grid-row:auto!important;position:relative}
@@ -97,7 +106,9 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
 <div id="bs-top" hidden><div class="bs-title"><span id="bs-title-txt">3D Bouwspel</span><span id="bs-prog">0 / 19</span></div><div id="bs-top-btns"><button type="button" class="bs-tbtn" id="bs-snd">Geluid: aan</button><button type="button" class="bs-tbtn" id="bs-inst">Marimba</button><button type="button" class="bs-tbtn" id="bs-resetcam">Startstand</button><button type="button" class="bs-tbtn" id="bs-menu">Ander spel</button></div></div>
 <header style="padding:8px 14px 2px"><h1 id="d3h1">Onze machines in 3D</h1><p id="d3sub" style="font-size:13.5px;margin:2px 0 4px">Draai met één vinger, knijp om in te zoomen, verschuif met twee vingers (of met de knop Verschuiven) en tik op een onderdeel voor de naam en de maat.</p></header>
 <details id="navwrap"><summary id="navsum">Kies een machine</summary><div id="nav" role="group" aria-label="Kies een machine"></div></details>
+<div class="bar" id="wasbar" hidden><button type="button" id="uw-btn"></button><button type="button" id="ue-btn"></button></div>
 <div id="view" aria-label="Draaibare 3D-tekening"></div>
+<section id="uitleg" hidden aria-live="polite"><div id="ul-kop"><b id="ul-titel"></b><span id="ul-tel"></span></div><p id="ul-tekst"></p><label id="ul-schuif"><span id="ul-schuiflbl"></span><input type="range" id="ul-e" min="0" max="100" value="100"></label><div id="ul-knoppen"><button type="button" id="ul-vorige"></button><button type="button" id="ul-opnieuw"></button><button type="button" id="ul-volgende"></button></div><div id="ul-onder"><button type="button" id="ul-stem"></button><button type="button" id="ul-sluit"></button></div></section>
 <div id="bs-bubble" hidden>Top! Nu vliegt de was erdoorheen.</div>
 <div id="bs-panel" hidden><div id="bs-inner"><div id="bs-soundhint"></div><div id="bs-step"></div><div id="bs-cluerow"><div id="bs-pic" hidden></div><div id="bs-clue"></div></div><div id="bs-slots" aria-live="polite"></div><div id="bs-letters"></div><div id="bs-cards" hidden></div><div id="bs-status" aria-live="polite"></div><div id="bs-actions"><button type="button" class="bs-act" id="bs-hint">Tip</button><button type="button" class="bs-act" id="bs-clear">Wis</button><button type="button" class="bs-act primary" id="bs-replay" hidden>Opnieuw bouwen</button><button type="button" class="bs-act" id="bs-ander" hidden>Ander spel spelen</button></div></div></div>
 <div id="info" style="margin-top:8px">Kies een onderdeel voor naam en maat.</div>
@@ -107,7 +118,7 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
 <h2 id="titel" hidden></h2><p id="tekst" hidden></p>
 <div id="controle" hidden></div>
 <p class="sm" hidden>Alle maten komen uit één maatlijst (stand 21-11-2026). De pers en de wasmachine volgen de zaaglijsten; bij de kookapparaten zijn veel maten nog een aanname. Eenvoudige tekeningen om het idee te zien, geen bouwtekeningen.</p>
-<script src="games/ander.js?v=0.260"></script><script>const MATEN=[
+<script src="games/ander.js?v=0.261"></script><script>const MATEN=[
  {
   "m": "pers",
   "nm": "Staander van de pers (lang, buitenkant) = paal van de waslijn: buis 50,8 mm (2 inch), wand 2,0 mm, staal",
@@ -1056,7 +1067,7 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
  },
  {
   "m": "was",
-  "nm": "Ton 120 liter (open aan de bovenkant, de opening Ø 280 mm zit in de rand)",
+  "nm": "Ton 120 liter, blauw, open bovenkant met los zwart deksel (de lage kant is de bodem)",
   "vorm": "emmer",
   "lx": 480.0,
   "ly": 750.0,
@@ -1072,30 +1083,74 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "pts": "",
   "kleur": "ton",
   "label": "ton 120 liter",
-  "bron": "BOM* ZT07; Zaaglijst_Frame*",
+  "bron": "besluit John 17-12-2026",
   "zek": "bewezen",
   "mag": "Opening"
  },
  {
   "m": "was",
-  "nm": "Rand van de ton met de opening Ø 280 mm",
+  "nm": "Deksel van de ton: zwart kunststof, met een gat Ø 34 cm in het midden",
   "vorm": "schijfgat",
   "lx": 480.0,
-  "ly": 2.0,
-  "lz": 280.0,
+  "ly": 4.0,
+  "lz": 340.0,
   "d2": 280.0,
-  "x": 964.2,
-  "y": 910.2,
+  "x": 963.8,
+  "y": 910.0,
   "z": -10000.0,
   "rx": 0,
   "ry": 0,
   "rz": -60.0,
   "hoek": 0,
   "pts": "",
-  "kleur": "ton",
-  "label": "",
-  "bron": "BOM* ZT07",
+  "kleur": "zwart",
+  "label": "zwart deksel met gat",
+  "bron": "besluit John 17-12-2026",
   "zek": "bewezen",
+  "mag": "Ton"
+ },
+ {
+  "m": "was",
+  "nm": "Klemring van de ton: metalen sluiting die het deksel vastzet",
+  "vorm": "schijfgat",
+  "lx": 496.0,
+  "ly": 20.0,
+  "lz": 481.0,
+  "d2": "",
+  "x": 956.8,
+  "y": 906.0,
+  "z": -10000.0,
+  "rx": 0,
+  "ry": 0,
+  "rz": -60.0,
+  "hoek": 0,
+  "pts": "",
+  "kleur": "zink",
+  "label": "",
+  "bron": "besluit John 17-12-2026",
+  "zek": "voorstel",
+  "mag": "Ton"
+ },
+ {
+  "m": "was",
+  "nm": "Klemring: spanhendel, vastgezet met bout M8 × 50 en borgmoer",
+  "vorm": "balk",
+  "lx": 14.0,
+  "ly": 16.0,
+  "lz": 110.0,
+  "d2": "",
+  "x": 828.8,
+  "y": 1127.7,
+  "z": -10000.0,
+  "rx": 0,
+  "ry": 0,
+  "rz": -60.0,
+  "hoek": 0,
+  "pts": "",
+  "kleur": "zink",
+  "label": "",
+  "bron": "besluit John 17-12-2026",
+  "zek": "voorstel",
   "mag": "Ton"
  },
  {
@@ -5270,11 +5325,11 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "rx": 0,
   "ry": 0,
   "rz": 0,
-  "hoek": 180.0,
+  "hoek": 90.0,
   "pts": "",
   "kleur": "staal",
   "label": "",
-  "bron": "Zaaglijst_Frame*",
+  "bron": "besluit John 18-12-2026",
   "zek": "bewezen",
   "mag": "Zijligger;Kantelas;As wiel"
  },
@@ -5314,11 +5369,11 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "rx": 0,
   "ry": 0,
   "rz": 0,
-  "hoek": 90.0,
+  "hoek": 180.0,
   "pts": "",
   "kleur": "staal",
   "label": "",
-  "bron": "Zaaglijst_Frame*",
+  "bron": "besluit John 18-12-2026",
   "zek": "bewezen",
   "mag": "Zijligger;Kantelas;As wiel"
  },
@@ -5380,11 +5435,11 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "rx": 0,
   "ry": 0,
   "rz": 0,
-  "hoek": 270.0,
+  "hoek": 0,
   "pts": "",
   "kleur": "staal",
   "label": "",
-  "bron": "Zaaglijst_Frame*",
+  "bron": "besluit John 18-12-2026",
   "zek": "bewezen",
   "mag": "Zijligger;Kantelas;As wiel"
  },
@@ -5424,11 +5479,11 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "rx": 0,
   "ry": 0,
   "rz": 0,
-  "hoek": 0,
+  "hoek": 270.0,
   "pts": "",
   "kleur": "staal",
   "label": "",
-  "bron": "Zaaglijst_Frame*",
+  "bron": "besluit John 18-12-2026",
   "zek": "bewezen",
   "mag": "Zijligger;Kantelas;As wiel"
  },
@@ -5512,11 +5567,11 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "rx": 0,
   "ry": 0,
   "rz": 0,
-  "hoek": 0,
+  "hoek": 180.0,
   "pts": "",
   "kleur": "staal",
   "label": "",
-  "bron": "Zaaglijst_Frame*",
+  "bron": "besluit John 18-12-2026",
   "zek": "bewezen",
   "mag": "Zijligger;Kantelas;As wiel"
  },
@@ -5534,11 +5589,11 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "rx": 0,
   "ry": 0,
   "rz": 0,
-  "hoek": 180.0,
+  "hoek": 0,
   "pts": "",
   "kleur": "staal",
   "label": "",
-  "bron": "Zaaglijst_Frame*",
+  "bron": "besluit John 18-12-2026",
   "zek": "bewezen",
   "mag": "Zijligger;Kantelas;As wiel"
  },
@@ -5570,7 +5625,7 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "vorm": "hoek",
   "lx": 40.0,
   "ly": 40.0,
-  "lz": 896.0,
+  "lz": 816.0,
   "d2": "",
   "x": 110.0,
   "y": 200.0,
@@ -5582,7 +5637,7 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "pts": "",
   "kleur": "staal",
   "label": "",
-  "bron": "Zaaglijst_Frame*",
+  "bron": "besluit John 18-12-2026",
   "zek": "bewezen",
   "mag": "Zijligger;Kantelas;As wiel"
  },
@@ -6006,13 +6061,13 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
  },
  {
   "m": "was",
-  "nm": "Knoopplaat onder aan de V-schoor links (plaatstaal 3 mm, 110 × 120 mm) tegen de binnenkant van de onderrail",
+  "nm": "Knoopplaat onder aan de V-schoor links, laag 1 (plaatstaal 3 mm, 125 × 120 mm) tegen de binnenkant van de onderrail, sluit aan op de staander",
   "vorm": "balk",
-  "lx": 110.0,
+  "lx": 125.0,
   "ly": 120.0,
   "lz": 3.0,
   "d2": "",
-  "x": 240.0,
+  "x": 232.5,
   "y": 350.0,
   "z": -10406.5,
   "rx": 0,
@@ -6022,19 +6077,41 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "pts": "",
   "kleur": "staal",
   "label": "",
-  "bron": "Zaaglijst_Frame*",
+  "bron": "besluit John 17-12-2026",
   "zek": "bewezen",
   "mag": "Zijligger;Kantelas;As wiel"
  },
  {
   "m": "was",
-  "nm": "Knoopplaat onder aan de V-schoor rechts (plaatstaal 3 mm, 110 × 120 mm) tegen de binnenkant van de onderrail",
+  "nm": "Knoopplaat onder aan de V-schoor links, laag 2 (plaatstaal 3 mm, 162 × 120 mm) plat op laag 1 en plat tegen de staander, met bouten M8",
   "vorm": "balk",
-  "lx": 110.0,
+  "lx": 162.0,
   "ly": 120.0,
   "lz": 3.0,
   "d2": "",
-  "x": 860.0,
+  "x": 214.0,
+  "y": 350.0,
+  "z": -10403.5,
+  "rx": 0,
+  "ry": 0,
+  "rz": 0,
+  "hoek": 0,
+  "pts": "",
+  "kleur": "staal",
+  "label": "",
+  "bron": "besluit John 17-12-2026",
+  "zek": "voorstel",
+  "mag": "Zijligger;Kantelas;As wiel"
+ },
+ {
+  "m": "was",
+  "nm": "Knoopplaat onder aan de V-schoor rechts, laag 1 (plaatstaal 3 mm, 125 × 120 mm) tegen de binnenkant van de onderrail, sluit aan op de staander",
+  "vorm": "balk",
+  "lx": 125.0,
+  "ly": 120.0,
+  "lz": 3.0,
+  "d2": "",
+  "x": 867.5,
   "y": 350.0,
   "z": -10406.5,
   "rx": 0,
@@ -6044,8 +6121,30 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "pts": "",
   "kleur": "staal",
   "label": "",
-  "bron": "Zaaglijst_Frame*",
+  "bron": "besluit John 17-12-2026",
   "zek": "bewezen",
+  "mag": "Zijligger;Kantelas;As wiel"
+ },
+ {
+  "m": "was",
+  "nm": "Knoopplaat onder aan de V-schoor rechts, laag 2 (plaatstaal 3 mm, 162 × 120 mm) plat op laag 1 en plat tegen de staander, met bouten M8",
+  "vorm": "balk",
+  "lx": 162.0,
+  "ly": 120.0,
+  "lz": 3.0,
+  "d2": "",
+  "x": 886.0,
+  "y": 350.0,
+  "z": -10403.5,
+  "rx": 0,
+  "ry": 0,
+  "rz": 0,
+  "hoek": 0,
+  "pts": "",
+  "kleur": "staal",
+  "label": "",
+  "bron": "besluit John 17-12-2026",
+  "zek": "voorstel",
   "mag": "Zijligger;Kantelas;As wiel"
  },
  {
@@ -6116,13 +6215,13 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
  },
  {
   "m": "was",
-  "nm": "Knoopplaat onder aan de V-schoor links (plaatstaal 3 mm, 110 × 120 mm) tegen de binnenkant van de onderrail",
+  "nm": "Knoopplaat onder aan de V-schoor links, laag 1 (plaatstaal 3 mm, 125 × 120 mm) tegen de binnenkant van de onderrail, sluit aan op de staander",
   "vorm": "balk",
-  "lx": 110.0,
+  "lx": 125.0,
   "ly": 120.0,
   "lz": 3.0,
   "d2": "",
-  "x": 240.0,
+  "x": 232.5,
   "y": 350.0,
   "z": -9593.5,
   "rx": 0,
@@ -6132,19 +6231,41 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "pts": "",
   "kleur": "staal",
   "label": "",
-  "bron": "Zaaglijst_Frame*",
+  "bron": "besluit John 17-12-2026",
   "zek": "bewezen",
   "mag": "Zijligger;Kantelas;As wiel"
  },
  {
   "m": "was",
-  "nm": "Knoopplaat onder aan de V-schoor rechts (plaatstaal 3 mm, 110 × 120 mm) tegen de binnenkant van de onderrail",
+  "nm": "Knoopplaat onder aan de V-schoor links, laag 2 (plaatstaal 3 mm, 162 × 120 mm) plat op laag 1 en plat tegen de staander, met bouten M8",
   "vorm": "balk",
-  "lx": 110.0,
+  "lx": 162.0,
   "ly": 120.0,
   "lz": 3.0,
   "d2": "",
-  "x": 860.0,
+  "x": 214.0,
+  "y": 350.0,
+  "z": -9596.5,
+  "rx": 0,
+  "ry": 0,
+  "rz": 0,
+  "hoek": 0,
+  "pts": "",
+  "kleur": "staal",
+  "label": "",
+  "bron": "besluit John 17-12-2026",
+  "zek": "voorstel",
+  "mag": "Zijligger;Kantelas;As wiel"
+ },
+ {
+  "m": "was",
+  "nm": "Knoopplaat onder aan de V-schoor rechts, laag 1 (plaatstaal 3 mm, 125 × 120 mm) tegen de binnenkant van de onderrail, sluit aan op de staander",
+  "vorm": "balk",
+  "lx": 125.0,
+  "ly": 120.0,
+  "lz": 3.0,
+  "d2": "",
+  "x": 867.5,
   "y": 350.0,
   "z": -9593.5,
   "rx": 0,
@@ -6154,8 +6275,30 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "pts": "",
   "kleur": "staal",
   "label": "",
-  "bron": "Zaaglijst_Frame*",
+  "bron": "besluit John 17-12-2026",
   "zek": "bewezen",
+  "mag": "Zijligger;Kantelas;As wiel"
+ },
+ {
+  "m": "was",
+  "nm": "Knoopplaat onder aan de V-schoor rechts, laag 2 (plaatstaal 3 mm, 162 × 120 mm) plat op laag 1 en plat tegen de staander, met bouten M8",
+  "vorm": "balk",
+  "lx": 162.0,
+  "ly": 120.0,
+  "lz": 3.0,
+  "d2": "",
+  "x": 886.0,
+  "y": 350.0,
+  "z": -9596.5,
+  "rx": 0,
+  "ry": 0,
+  "rz": 0,
+  "hoek": 0,
+  "pts": "",
+  "kleur": "staal",
+  "label": "",
+  "bron": "besluit John 17-12-2026",
+  "zek": "voorstel",
   "mag": "Zijligger;Kantelas;As wiel"
  },
  {
@@ -6204,7 +6347,7 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
  },
  {
   "m": "was",
-  "nm": "Draagbeugel van de behuizing: hoekijzer 40 × 40 × 3 mm (920 mm), ligt met de onderste poot plat op beide draagbruggen (4 bouten); de behuizing steunt op de twee beugels",
+  "nm": "Draagbeugel van de behuizing: hoekijzer 40 × 40 × 3 mm (920 mm), ligt met de onderste poot plat op beide draagbruggen (4 bouten); de behuizing staat op de onderste poot en zit vast aan de staande poot",
   "vorm": "hoek",
   "lx": 920.0,
   "ly": 40.0,
@@ -6212,7 +6355,7 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "d2": "",
   "x": 550.0,
   "y": 1350.0,
-  "z": -10232.0,
+  "z": -10213.0,
   "rx": 0,
   "ry": 0,
   "rz": 0,
@@ -6220,13 +6363,13 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "pts": "",
   "kleur": "staal",
   "label": "",
-  "bron": "Zaaglijst_Frame*",
+  "bron": "besluit John 18-12-2026",
   "zek": "bewezen",
   "mag": "Zijligger;Kantelas;As wiel"
  },
  {
   "m": "was",
-  "nm": "Draagbeugel van de behuizing: hoekijzer 40 × 40 × 3 mm (920 mm), ligt met de onderste poot plat op beide draagbruggen (4 bouten); de behuizing steunt op de twee beugels",
+  "nm": "Draagbeugel van de behuizing: hoekijzer 40 × 40 × 3 mm (920 mm), ligt met de onderste poot plat op beide draagbruggen (4 bouten); de behuizing staat op de onderste poot en zit vast aan de staande poot",
   "vorm": "hoek",
   "lx": 920.0,
   "ly": 40.0,
@@ -6234,15 +6377,15 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "d2": "",
   "x": 550.0,
   "y": 1350.0,
-  "z": -9768.0,
+  "z": -9787.0,
   "rx": 0,
   "ry": 0,
   "rz": 0,
-  "hoek": 90.0,
+  "hoek": 270.0,
   "pts": "",
   "kleur": "staal",
   "label": "",
-  "bron": "Zaaglijst_Frame*",
+  "bron": "besluit John 18-12-2026",
   "zek": "bewezen",
   "mag": "Zijligger;Kantelas;As wiel"
  },
@@ -6255,7 +6398,7 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "lz": 460.0,
   "d2": "",
   "x": 395.0,
-  "y": 1490.0,
+  "y": 1453.0,
   "z": -10000.0,
   "rx": 0,
   "ry": 0,
@@ -6264,7 +6407,7 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "pts": "",
   "kleur": "behuizing",
   "label": "",
-  "bron": "Zaaglijst_Frame*",
+  "bron": "besluit John 17-12-2026",
   "zek": "bewezen",
   "mag": "Zijligger;Kantelas;As wiel"
  },
@@ -6277,7 +6420,7 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "lz": 160.0,
   "d2": "",
   "x": 515.0,
-  "y": 1445.0,
+  "y": 1400.0,
   "z": -10000.0,
   "rx": 0,
   "ry": 0,
@@ -6286,7 +6429,7 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "pts": "",
   "kleur": "wit",
   "label": "",
-  "bron": "Zaaglijst_Frame*",
+  "bron": "besluit John 17-12-2026",
   "zek": "bewezen",
   "mag": "Zijligger;Kantelas;As wiel"
  },
@@ -6299,7 +6442,7 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "lz": 65.0,
   "d2": "",
   "x": 270.0,
-  "y": 1412.0,
+  "y": 1382.0,
   "z": -10120.0,
   "rx": 0,
   "ry": 0,
@@ -6308,7 +6451,7 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "pts": "",
   "kleur": "zwart",
   "label": "",
-  "bron": "Zaaglijst_Frame*",
+  "bron": "besluit John 17-12-2026",
   "zek": "bewezen",
   "mag": "Zijligger;Kantelas;As wiel"
  },
@@ -6321,7 +6464,7 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "lz": 65.0,
   "d2": "",
   "x": 270.0,
-  "y": 1412.0,
+  "y": 1382.0,
   "z": -9880.0,
   "rx": 0,
   "ry": 0,
@@ -6330,7 +6473,7 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "pts": "",
   "kleur": "zwart",
   "label": "",
-  "bron": "Zaaglijst_Frame*",
+  "bron": "besluit John 17-12-2026",
   "zek": "bewezen",
   "mag": "Zijligger;Kantelas;As wiel"
  },
@@ -6343,7 +6486,7 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "lz": 40.0,
   "d2": "",
   "x": 621.0,
-  "y": 1460.0,
+  "y": 1423.0,
   "z": -10000.0,
   "rx": 0,
   "ry": 0,
@@ -6352,7 +6495,7 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "pts": "",
   "kleur": "geel",
   "label": "",
-  "bron": "Zaaglijst_Frame*",
+  "bron": "besluit John 17-12-2026",
   "zek": "bewezen",
   "mag": "Zijligger;Kantelas;As wiel"
  },
@@ -6365,7 +6508,7 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "lz": 30.0,
   "d2": "",
   "x": 617.0,
-  "y": 1530.0,
+  "y": 1493.0,
   "z": -9890.0,
   "rx": 0,
   "ry": 0,
@@ -6373,9 +6516,119 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "hoek": 0,
   "pts": "",
   "kleur": "zwart",
-  "label": "",
-  "bron": "Zaaglijst_Frame*",
+  "label": "contactslot met sleutel",
+  "bron": "besluit John 17-12-2026",
   "zek": "bewezen",
+  "mag": "Zijligger;Kantelas;As wiel"
+ },
+ {
+  "m": "was",
+  "nm": "Contactslot: metalen ring om het slot",
+  "vorm": "schijfgat",
+  "lx": 46.0,
+  "ly": 6.0,
+  "lz": 30.0,
+  "d2": "",
+  "x": 613.0,
+  "y": 1493.0,
+  "z": -9890.0,
+  "rx": 0,
+  "ry": 0,
+  "rz": 90.0,
+  "hoek": 0,
+  "pts": "",
+  "kleur": "zink",
+  "label": "",
+  "bron": "besluit John 17-12-2026",
+  "zek": "voorstel",
+  "mag": "Zijligger;Kantelas;As wiel"
+ },
+ {
+  "m": "was",
+  "nm": "Sleutel in het contactslot: baard",
+  "vorm": "balk",
+  "lx": 36.0,
+  "ly": 10.0,
+  "lz": 3.0,
+  "d2": "",
+  "x": 647.0,
+  "y": 1493.0,
+  "z": -9890.0,
+  "rx": 0,
+  "ry": 0,
+  "rz": 0,
+  "hoek": 0,
+  "pts": "",
+  "kleur": "geel",
+  "label": "",
+  "bron": "besluit John 17-12-2026",
+  "zek": "voorstel",
+  "mag": "Zijligger;Kantelas;As wiel"
+ },
+ {
+  "m": "was",
+  "nm": "Sleutel in het contactslot: kop",
+  "vorm": "schijfgat",
+  "lx": 34.0,
+  "ly": 5.0,
+  "lz": 12.0,
+  "d2": "",
+  "x": 680.0,
+  "y": 1493.0,
+  "z": -9890.0,
+  "rx": 90.0,
+  "ry": 0,
+  "rz": 0,
+  "hoek": 0,
+  "pts": "",
+  "kleur": "geel",
+  "label": "",
+  "bron": "besluit John 17-12-2026",
+  "zek": "voorstel",
+  "mag": "Zijligger;Kantelas;As wiel"
+ },
+ {
+  "m": "was",
+  "nm": "Tijdklok: draaiknop 0 tot 15 minuten, buiten op de behuizing",
+  "vorm": "cil",
+  "lx": 48.0,
+  "ly": 22.0,
+  "lz": 48.0,
+  "d2": "",
+  "x": 621.0,
+  "y": 1493.0,
+  "z": -10000.0,
+  "rx": 0,
+  "ry": 0,
+  "rz": 90.0,
+  "hoek": 0,
+  "pts": "",
+  "kleur": "wit",
+  "label": "",
+  "bron": "besluit John 17-12-2026",
+  "zek": "voorstel",
+  "mag": "Zijligger;Kantelas;As wiel"
+ },
+ {
+  "m": "was",
+  "nm": "Tijdklok: wijzer op de draaiknop",
+  "vorm": "balk",
+  "lx": 4.0,
+  "ly": 22.0,
+  "lz": 5.0,
+  "d2": "",
+  "x": 633.0,
+  "y": 1502.0,
+  "z": -10000.0,
+  "rx": 0,
+  "ry": 0,
+  "rz": 0,
+  "hoek": 0,
+  "pts": "",
+  "kleur": "zwart",
+  "label": "",
+  "bron": "besluit John 17-12-2026",
+  "zek": "voorstel",
   "mag": "Zijligger;Kantelas;As wiel"
  },
  {
@@ -6387,7 +6640,7 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "lz": 44.0,
   "d2": "",
   "x": 617.0,
-  "y": 1530.0,
+  "y": 1493.0,
   "z": -10110.0,
   "rx": 0,
   "ry": 0,
@@ -6396,7 +6649,7 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "pts": "",
   "kleur": "rood",
   "label": "",
-  "bron": "Zaaglijst_Frame*",
+  "bron": "besluit John 17-12-2026",
   "zek": "bewezen",
   "mag": "Zijligger;Kantelas;As wiel"
  },
@@ -6415,10 +6668,10 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "ry": 0,
   "rz": 0,
   "hoek": 0,
-  "pts": "60,2037,-9700;60,1990,-9700;60,1750,-9700;60,1570,-9720;110,1500,-9760;150,1490,-9810;182,1490,-9850",
+  "pts": "60,2037,-9700;60,1990,-9700;60,1750,-9700;60,1570,-9720;110,1463,-9745;150,1453,-9800;182,1453,-9850",
   "kleur": "zwart",
   "label": "",
-  "bron": "Zaaglijst_Frame*",
+  "bron": "besluit John 17-12-2026",
   "zek": "bewezen",
   "mag": "Zijligger;Kantelas;As wiel"
  },
@@ -7955,10 +8208,10 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
   "ry": 0,
   "rz": 0,
   "hoek": 0,
-  "pts": "330,1370,-9850;220,1200,-9670;200,800,-9660;300,520,-9660;400,300,-9700;430,250,-9940",
+  "pts": "330,1333,-9850;220,1200,-9670;200,800,-9660;300,520,-9660;400,300,-9700;430,250,-9940",
   "kleur": "zwart",
   "label": "",
-  "bron": "Zaaglijst_Frame*",
+  "bron": "besluit John 17-12-2026",
   "zek": "bewezen",
   "mag": "Zijligger;Kantelas;As wiel"
  },
@@ -8034,7 +8287,7 @@ const D2R=Math.PI/180;
  const q=(nm,vorm,lx,ly,lz,y,dz,d2,k,ry,dx,rx)=>out.push(Object.assign({},r,{nm:V+": "+nm,vorm,lx,ly,lz,d2:d2||"",x:x+(dx||0),y:y+y0,z:z+(dz||0),rx:rx||0,ry:ry||0,rz:0,kleur:k||"huid",label:nm==="rok"?r.label:""}));
  (GESP? (q("been","cil",110,530,110,305,-145,"","huid",0,0,16.4), q("been","cil",110,530,110,305,145,"","huid",0,0,-16.4), q("voet","balk",230,50,100,25,-250,"","huid",90,0), q("voet","balk",230,50,100,25,250,"","huid",90,0)) : (q("been","cil",110,510,110,305,-80), q("been","cil",110,510,110,305,80), q("voet","balk",230,50,100,25,-80,"","huid",0,-60), q("voet","balk",230,50,100,25,80,"","huid",0,-60))); q("rok","cil",300,480,440,790,0,440,"kleding"); q("bovenlijf","cil",330,330,290,1195,0,290,"kleding2");
  q("arm","cil",80,560,80,1080,-200); q("arm","cil",80,560,80,1080,200); q("hals","cil",90,60,90,1375); q("hoofd","bol",210,210,210,1495); }); MATEN.length=0; out.forEach(r=>MATEN.push(r)); })(); let G=null, LAB=null, PARTS=[], ANIM=null, BOX=new THREE.Box3();
-const LAB_EN={'2 draaiknoppen':'2 control knobs','4 bakken om kleding voor te weken':'4 soaking tubs','Alles-Beschermer, ca. 20 × 15 × 10 cm':'All-Protector, approx. 20 × 15 × 10 cm','aarde':'earth','draaiknop':'control knob','eigen waterkoker':'own kettle','emmer voor de pluizen, naast de machine':'lint bucket','handen op 114 cm':'hands at 114 cm','heetwatervat 5,7 liter met kraan':'hot water tank 5.7 litres with tap','opvangbak':'catch tray','palen waslijn = staanders pers':'washing line posts = press uprights','pan van 5 liter in de kist':'5 litre pot in the box','put onder de machine, 0,7 m diep':'pit, 0.7 m deep','regelaar en energiemeter':'controller and energy meter','regelaar met tijdschakelaar':'controller with timer','thermoskan 2 liter':'2 litre flask','ton 120 liter':'120 litre drum','waterpunt':'water point','zonnepaneel 200 Wp':'solar panel 200 Wp','zonnepaneel 410 Wp op het dak':'solar panel 410 Wp on the roof'};
+const LAB_EN={'zwart deksel met gat':'black lid with hole','contactslot met sleutel':'key switch with key','2 draaiknoppen':'2 control knobs','4 bakken om kleding voor te weken':'4 soaking tubs','Alles-Beschermer, ca. 20 × 15 × 10 cm':'All-Protector, approx. 20 × 15 × 10 cm','aarde':'earth','draaiknop':'control knob','eigen waterkoker':'own kettle','emmer voor de pluizen, naast de machine':'lint bucket','handen op 114 cm':'hands at 114 cm','heetwatervat 5,7 liter met kraan':'hot water tank 5.7 litres with tap','opvangbak':'catch tray','palen waslijn = staanders pers':'washing line posts = press uprights','pan van 5 liter in de kist':'5 litre pot in the box','put onder de machine, 0,7 m diep':'pit, 0.7 m deep','regelaar en energiemeter':'controller and energy meter','regelaar met tijdschakelaar':'controller with timer','thermoskan 2 liter':'2 litre flask','ton 120 liter':'120 litre drum','waterpunt':'water point','zonnepaneel 200 Wp':'solar panel 200 Wp','zonnepaneel 410 Wp op het dak':'solar panel 410 Wp on the roof'};
 function LG3(){ try{ return window.__LANG||new URLSearchParams(location.search).get('lang')||'nl'; }catch(e){ return 'nl'; } }
 /* 0.122: FR en ES gebruiken Engels als terugval (nooit Nederlands) en hebben eigen titels en uitleg */
 function isEN3(){ return /^(en|fr|es|sw|tw|su)$/.test(LG3()); }
@@ -8086,8 +8339,16 @@ function LXT(en,fr,es,sw,tw,su){ const l=LG3(); return l==='fr'?fr:(l==='es'?es:
 function LX3(w,k){ const d=D3L[LG3()]; return d&&d[w]&&d[w][k]||null; }
 function label(txt,x,y,z,k){ if(isEN3()&&LAB_EN[txt]) txt=LXL(LAB_EN[txt]); const c=document.createElement("canvas"), g=c.getContext("2d"); g.font="bold 44px system-ui,sans-serif"; const w=g.measureText(txt).width+40; c.width=w; c.height=72; g.font="bold 44px system-ui,sans-serif"; g.fillStyle="rgba(255,255,255,0.93)"; g.fillRect(0,0,w,72); g.strokeStyle="#2a3a8f"; g.lineWidth=4; g.strokeRect(2,2,w-4,68); g.fillStyle="#1d2433"; g.fillText(txt,20,50);
  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false})); sp.scale.set(w*1.1*k,79*k,1); sp.position.set(x,y,z); sp.renderOrder=9; LAB.add(sp); return sp; }
+/* 0.261 (besluit John 18-12): knop 'Draai 90°' bij elk hoekijzer; de stand blijft bewaard op dit toestel */
+const DRAAI_KEY="he3d_draai"; function draaiAlle(){ try{ return JSON.parse(localStorage.getItem(DRAAI_KEY)||"{}")||{}; }catch(_){ return {}; } }
+function draaiSleutel(r){ return (r.m||"")+"|"+r.nm+"|"+r.x+"|"+r.y+"|"+r.z; }
+function draaiExtra(r){ return +(draaiAlle()[draaiSleutel(r)]||0); }
+function infoHtml(r){ let h='<b>'+schoon(r.nm)+'</b><br>'+maat(r); if(r.vorm==="hoek"&&!BOUW&&!SHOT){ const x=draaiExtra(r), en=isEN3(); h+='<div class="draaibox"><button type="button" class="draai90">'+(en?LXT("↻ Turn 90°","↻ Tourner de 90°","↻ Girar 90°","↻ Zungusha 90°","↻ Dane 90°","↻ Maxetɛ 90°"):"↻ Draai 90°")+'</button>'+(x?'<button type="button" class="draai0">'+(en?"Back to the drawing":"Terug naar de tekening")+'</button><span class="draaitxt">'+(en?"You turned this angle iron "+x+"°. Saved on this device.":"Je hebt dit hoekijzer "+x+"° gedraaid. Dit blijft bewaard op dit toestel.")+'</span>':'')+'</div>'; } return h; }
+let INFO_R=null; function zetInfo(r){ INFO_R=r; const inf=document.getElementById("info"); if(inf) inf.innerHTML=infoHtml(r); }
+function draaiZet(r,x){ const a=draaiAlle(), k=draaiSleutel(r); x=((x%360)+360)%360; if(x) a[k]=x; else delete a[k]; try{ localStorage.setItem(DRAAI_KEY,JSON.stringify(a)); }catch(_){} const o=PARTS.find(p=>p.userData===r); if(o){ o.geometry.dispose(); o.geometry=hoekGeom(r); } zetInfo(r); }
+document.addEventListener("click",e=>{ const t=e.target; if(!INFO_R||!t.closest||!t.closest("#info")) return; if(t.classList.contains("draai90")) draaiZet(INFO_R,draaiExtra(INFO_R)+90); else if(t.classList.contains("draai0")) draaiZet(INFO_R,0); });
 function hoekGeom(r){ const d=[+r.lx,+r.ly,+r.lz], L=Math.max(d[0],d[1],d[2]), ax=d.indexOf(L), o=[0,1,2].filter(i=>i!==ax), sa=d[o[0]], sb=d[o[1]], t=3;
- const base=[[-sa/2,-sb/2],[sa/2,-sb/2],[sa/2,-sb/2+t],[-sa/2+t,-sb/2+t],[-sa/2+t,sb/2],[-sa/2,sb/2]], an=(+r.hoek||0)*D2R, c=Math.cos(an), sn=Math.sin(an);
+ const base=[[-sa/2,-sb/2],[sa/2,-sb/2],[sa/2,-sb/2+t],[-sa/2+t,-sb/2+t],[-sa/2+t,sb/2],[-sa/2,sb/2]], an=((+r.hoek||0)+((!BOUW&&!SHOT)?draaiExtra(r):0))*D2R, c=Math.cos(an), sn=Math.sin(an);
  const sh=new THREE.Shape(); base.forEach((p,i)=>{ const u=p[0]*c-p[1]*sn, w=p[0]*sn+p[1]*c; if(i===0) sh.moveTo(u,w); else sh.lineTo(u,w); }); sh.closePath();
  const g=new THREE.ExtrudeGeometry(sh,{depth:L,bevelEnabled:false}); const P=g.attributes.position; for(let i=0;i<P.count;i++){ const u=P.getX(i), w=P.getY(i), l=P.getZ(i)-L/2, q=[0,0,0]; q[o[0]]=u; q[o[1]]=w; q[ax]=l; P.setXYZ(i,q[0],q[1],q[2]); } P.needsUpdate=true; g.computeVertexNormals(); return g; }
 const HMAT={}; function hoekMat(k){ return HMAT[k]||(HMAT[k]=new THREE.MeshLambertMaterial({color:K[k]!=null?K[k]:0x999999,side:THREE.DoubleSide})); }
@@ -8314,7 +8575,7 @@ function mmToCmTxt(s){
  });
  return s;
 }
-const EN_NM={"Natte Kleding Pers": "Clothes Press", "Wasmachine": "Washing machine", "Alles-Beschermer": "All-Protector", "Alles-Koker Start": "All-Cooker Start", "Alles-Koker Premium": "All-Cooker Premium", "ZonKist": "Sun-Cooker", "ZonTap": "SunTap", "Verschuiven": "Move", "Hele machine tonen": "Show whole machine", "Staander van de pers (lang, buitenkant) = paal van de waslijn: buis 5,1 cm (2 inch), wand 2,0 mm, staal": "Press upright (long, outer side) = washing-line pole: pipe 5.1 cm (2 inch), 2.0 mm wall, steel", "Staander van de pers (kort, binnenkant onder de waslijn — steunt de lange paal tegen trekkracht): buis 5,1 cm (2 inch), wand 2,0 mm, staal": "Press upright (short, inner side under the washing line, holds the long pole against pulling): pipe 5.1 cm (2 inch), 2.0 mm wall, steel", "Beton rond de twee buizen in de grond (Ø 25 cm, 0,9 m diep)": "Concrete around the two pipes in the ground (Ø 25 cm, 0.9 m deep)", "Afstandsbus tussen de staanders (stuk buis 5 cm (2 inch), met bout M12)": "Spacer between the uprights (piece of pipe 5 cm (2 inch), with bolt M12)", "Bout vork M12 × 200 (door staander, klos en staander)": "Fork bolt M12 × 200 (through upright, block and upright)", "Opvangbak, laag en plat, op de grond (emmer staat erin)": "Catch tray, low and flat, on the ground (the bucket stands in it)", "Emmer met gaatjes 25 L": "Bucket with holes, 25 L", "Natte was": "Wet laundry", "Persschijf (optie 1): hardhouten schijf Ø 26 cm bekleed met gladde plastic jerrycan-plaat (HDPE) — sterk, licht, lokaal te maken en roest niet": "Press disc (option 1): hardwood disc Ø 26 cm covered with smooth plastic jerrycan sheet (HDPE): strong, light, made locally and does not rust", "Losse ronde kop (rechtop, hardhout 10 × 10 × 4 cm, roest niet en tast de kleding niet aan)": "Loose round block (upright, hardwood 10 × 10 × 4 cm, does not rust and does not harm the clothes)", "Tussenblok 8 cm (los, rechtop, hardhout 10 × 10 cm; na elke slag één erbij)": "Spacer block 8 cm (loose, upright, hardwood 10 × 10 cm; add one after each stroke)", "Stamper (rechtop, hardhout 10 × 10 cm; staat op de HDPE-schijf)": "Press ram (upright, hardwood 10 × 10 cm; stands on the HDPE disc)", "Schuine kop van de stamper (hardhout, bovenkant 21° schuin, gelijk aan de arm)": "Angled top of the press ram (hardwood, top cut at 21°, same angle as the arm)", "Persarm (vierkante buis 4 × 4 cm (3 mm), staal)": "Press arm (square steel tube 4 × 4 cm (3 mm))", "Handgreep (vierkante buis 4 × 4 cm (3 mm), 30 cm lang, rubber dop op het uiteinde)": "Handle (square tube 4 × 4 cm (3 mm), 30 cm long, rubber cap on the end)", "Paal voor de waslijn: buis 5,1 cm (2 inch), wand 2,0 mm, staal, met schoor": "Washing-line pole: pipe 5.1 cm (2 inch), 2.0 mm wall, steel, with brace", "Beton rond de buis in de grond (Ø 16 cm, 0,7 m diep)": "Concrete around the pipe in the ground (Ø 16 cm, 0.7 m deep)", "Hoekprofiel (angle iron) 5 × 5 cm, 3 mm (2 × 2 inch), 90 cm lang, rood geverfd, rust met de horizontale poot op de kopse bovenkant van de paal; 1 bout M8 door de paal; 6 gaten voor de 6 waslijnen (horizontale poot, op de paal)": "Angle iron 5 × 5 cm, 3 mm (2 × 2 inch), 90 cm long, painted red, horizontal leg rests on top of the pole; 1 bolt M8 through the pole; 6 holes for the 6 washing lines (horizontal leg, on the pole)", "Hoekprofiel (angle iron) 5 × 5 cm, 3 mm (2 × 2 inch), 90 cm lang, rood geverfd, rust met de horizontale poot op de kopse bovenkant van de paal; 1 bout M8 door de paal; 6 gaten voor de 6 waslijnen (verticale poot, aan de buitenkant van de paal)": "Angle iron 5 × 5 cm, 3 mm (2 × 2 inch), 90 cm long, painted red, horizontal leg rests on top of the pole; 1 bolt M8 through the pole; 6 holes for the 6 washing lines (vertical leg, on the outside of the pole)", "Bout M8 × 80 door het hoekprofiel en de paal": "Bolt M8 × 80 through the angle iron and the pole", "Waslijn (een van de zes, door een gat in het hoekprofiel, één stuk touw)": "Washing line (one of six, through a hole in the angle iron, one piece of rope)", "Ghanese jurk (bovenstuk, hangt met 2 knijpers aan de waslijn)": "Ghanaian dress (top, hangs on the washing line with 2 pegs)", "Ghanese jurk (rok)": "Ghanaian dress (skirt)", "Ghanese jurk (rode band)": "Ghanaian dress (red band)", "Ghanese jurk (zoomband)": "Ghanaian dress (hem band)", "Wasknijper (kunststof) (jurk)": "Clothes peg (plastic) (dress)", "T-shirt aan de waslijn (met 2 knijpers)": "T-shirt on the washing line (with 2 pegs)", "Mouw van het T-shirt": "T-shirt sleeve", "Wasknijper (kunststof) (T-shirt)": "Clothes peg (plastic) (T-shirt)", "Eigen wasteil van de wasvrouw (bestaat al)": "The washerwoman's own washing tub (already there)", "Vrouw: been": "Woman: leg", "Vrouw: voet": "Woman: foot", "Vrouw: rok": "Woman: skirt", "Vrouw: bovenlijf": "Woman: upper body", "Vrouw: arm": "Woman: arm", "Vrouw: hals": "Woman: neck", "Vrouw: hoofd": "Woman: head", "Schoor van de waslijnpaal: hoekijzer 4 × 4 cm (3 mm), aan de binnenkant van de paal (onder de waslijnen), halverwege de paal vastgebout, onderin beton": "Brace of the washing-line pole: angle iron 4 × 4 cm (3 mm), on the inside of the pole (under the washing lines), bolted halfway up the pole, set in concrete at the bottom", "Bout M8 × 90 klasse 8.8 door de schoor en de paal (halverwege de paal, met sluitring en moer): de schoor ligt tegen de paal, geen lucht": "Bolt M8 × 90 grade 8.8 through the brace and the pole (halfway up, with washer and nut): the brace lies tight against the pole", "Beton rond de voet van de schoor (Ø 25 cm, 0,5 m diep)": "Concrete around the foot of the brace (Ø 25 cm, 0.5 m deep)", "Ton 120 liter (open aan de bovenkant, de opening Ø 28 cm zit in de rand)": "Drum 120 litres (open at the top, the opening Ø 28 cm is in the rim)", "Rand van de ton met de opening Ø 28 cm": "Rim of the drum with the opening Ø 28 cm", "Zonnepaneel 200 Wp": "Solar panel 200 Wp", "Voorweekbak 25 L met deksel (de teilen die ontbreken; ook opslag tijdens het bouwen)": "Pre-soak tub 25 L with lid (for the missing tubs; also storage while building)", "Deksel": "Lid", "Afvoerput (gruisput) 1,2 × 1,2 m, 0,7 m diep, naast de machine: hier giet je de emmer leeg": "Soak-away pit (gravel pit) 1.2 × 1.2 m, 0.7 m deep, next to the machine: empty the bucket here", "Pluiszeefje op de emmer (uitneembaar, dagelijks leegkloppen)": "Lint strainer on the bucket (removable, knock it empty every day)", "Emmer 10 L voor de pluizen (naast de emmer voor het water)": "Bucket 10 L for the lint (next to the water bucket)", "Waterpunt: standpijp uit de grond": "Water point: standpipe from the ground", "Kraan: huis": "Tap: body", "Kraan: tuit naar beneden": "Tap: spout pointing down", "Kraan: steel": "Tap: stem", "Kraan: handvat": "Tap: handle", "Slang om de ton te vullen": "Hose to fill the drum", "Stijl van het frame: hoekijzer 4 × 4 cm (3 mm), 0,75 m in beton; staat BINNEN de liggende balken (de buitenhoek wijst naar buiten)": "Frame upright: angle iron 4 × 4 cm (3 mm), 0.75 m in concrete; stands INSIDE the horizontal beams (outer corner points outwards)", "Beton rond de stijl (Ø 20 cm, 0,75 m diep)": "Concrete around the upright (Ø 20 cm, 0.75 m deep)", "Dwarsligger onder het paneel: hoekijzer 4 × 4 cm (3 mm), vlak tegen de buitenkant van de twee stijlen gebout (verticale poot tegen de stijl, horizontale poot draagt het paneel)": "Cross beam under the panel: angle iron 4 × 4 cm (3 mm), bolted flat against the outside of the two uprights (vertical leg against the upright, horizontal leg carries the panel)", "Draagbalk van de wieg: hoekijzer 4 × 4 cm (3 mm), liggend aan de buitenkant van de stijlen gebout (kantelas door de balk)": "Cradle support beam: angle iron 4 × 4 cm (3 mm), bolted lying against the outside of the uprights (tilt axle through the beam)", "Onderrail van het frame: hoekijzer 4 × 4 cm (3 mm), liggend aan de buitenkant van de stijlen gebout; rust bovenop de achterbalk": "Bottom rail of the frame: angle iron 4 × 4 cm (3 mm), bolted lying against the outside of the uprights; rests on top of the rear beam", "Achterbalk onder: hoekijzer 4 × 4 cm (3 mm), vlak tegen de achterkant van de twee achterstijlen gebout (tussen de stijlen en de motor blijft ruimte, ook als de ton kantelt)": "Lower rear beam: angle iron 4 × 4 cm (3 mm), bolted flat against the back of the two rear uprights (space stays free between the uprights and the motor, also when the drum tilts)", "Kruisverband: plat staal 40 × 3 mm, plat tegen de buitenkant van de stijlen gebout, afgeronde uiteinden, nergens iets om aan te stoten": "Cross brace: flat steel 40 × 3 mm, bolted flat against the outside of the uprights, rounded ends, nothing to bump into", "Vulplaatje 3 mm (4 × 6 cm) tussen de stijl en het tweede kruisverband (de twee platen kruisen elkaar; zo ligt het tweede plat ook plat tegen de stijl)": "Filler plate 3 mm (4 × 6 cm) between the upright and the second cross brace (the two flats cross each other, so the second flat also lies flat against the upright)", "V-schoor van het frame (links): hoekijzer 4 × 4 cm (3 mm), schuin van de onderrail naar de draagbalk, in het vlak van de balken, met knoopplaten gebout": "V-brace of the frame (left): angle iron 4 × 4 cm (3 mm), slanting from the bottom rail to the support beam, in the plane of the beams, bolted with gusset plates", "V-schoor van het frame (rechts): hoekijzer 4 × 4 cm (3 mm), schuin van de onderrail naar de draagbalk, in het vlak van de balken, met knoopplaten gebout": "V-brace of the frame (right): angle iron 4 × 4 cm (3 mm), slanting from the bottom rail to the support beam, in the plane of the beams, bolted with gusset plates", "Knoopplaat (2 platen van 3 mm op elkaar = 6 mm, geboute, niet gelast) tegen de binnenkant van de draagbalk, met gat Ø 2,1 cm voor de HDPE-bus": "Gusset plate (2 plates of 3 mm on top of each other = 6 mm, bolted, not welded) against the inside of the support beam, with a hole Ø 2.1 cm for the HDPE bush", "Knoopplaat onder aan de V-schoor links (plaatstaal 3 mm, 11 × 12 cm) tegen de binnenkant van de onderrail": "Gusset plate at the bottom of the left V-brace (sheet steel 3 mm, 11 × 12 cm) against the inside of the bottom rail", "Knoopplaat onder aan de V-schoor rechts (plaatstaal 3 mm, 11 × 12 cm) tegen de binnenkant van de onderrail": "Gusset plate at the bottom of the right V-brace (sheet steel 3 mm, 11 × 12 cm) against the inside of the bottom rail", "Draagbrug achter (behuizing): hoekijzer 4 × 4 cm (3 mm), vlak tegen de achterkant van de twee achterstijlen gebout": "Rear support bridge (housing): angle iron 4 × 4 cm (3 mm), bolted flat against the back of the two rear uprights", "Draagbrug voor (behuizing): hoekijzer 4 × 4 cm (3 mm), vlak tegen de voorkant van de twee voorstijlen gebout": "Front support bridge (housing): angle iron 4 × 4 cm (3 mm), bolted flat against the front of the two front uprights", "Draagbeugel van de behuizing: hoekijzer 4 × 4 cm (3 mm) (92 cm), ligt met de onderste poot plat op beide draagbruggen (4 bouten); de behuizing steunt op de twee beugels": "Housing bracket: angle iron 4 × 4 cm (3 mm) (92 cm), lower leg lies flat on both support bridges (4 bolts); the housing rests on the two brackets", "Ijzeren behuizing (plaatstaal 2 mm) op ooghoogte, op de twee beugels gebout: accu's en besturing, één hangslot": "Steel housing (sheet steel 2 mm) at eye height, bolted on the two brackets: batteries and controls, one padlock", "Kleine plastic behuizing (IP65) in de ijzeren behuizing: laadregelaar, relais, zekering": "Small plastic box (IP65, splash-proof) inside the steel housing: charge controller, relay, fuse", "Accu 12 V 9 Ah (in de ijzeren behuizing)": "Battery 12 V 9 Ah (in the steel housing)", "Hangslot op de ijzeren behuizing": "Padlock on the steel housing", "Kontaktslot (sleutelschakelaar) om de machine aan en uit te zetten, buiten op de behuizing": "Key switch to turn the machine on and off, outside on the housing", "Noodstop (rode knop) buiten op de behuizing, op ooghoogte": "Emergency stop (red button) outside on the housing, at eye height", "Kabel van het paneel naar de behuizing 4 mm²: hangt vrij achter het frame (raakt nergens ijzer), vast met 3 kabelbinders aan een plastic kabelklem onder het paneel, met druppellus voor de wartel": "Cable from the panel to the housing 4 mm²: hangs free behind the frame (touches no iron), fixed with 3 cable ties to a plastic cable clamp under the panel, with a drip loop before the cable gland", "Plastic kabelklem onder het paneel (kabel hangt hieraan, niet aan het ijzer)": "Plastic cable clamp under the panel (the cable hangs on this, not on the iron)", "Wiegarm: bovenrail, hoekijzer 4 × 4 cm (3 mm) (84 cm), de verticale poot zit binnen; het lagerblok ligt op de onderste poot": "Cradle arm: top rail, angle iron 4 × 4 cm (3 mm) (84 cm), vertical leg on the inside; the bearing block lies on the lower leg", "Wiegarm: onderrail, hoekijzer 4 × 4 cm (3 mm) (84 cm), de verticale poot zit binnen; de twee buizen liggen op de bovenste poot": "Cradle arm: bottom rail, angle iron 4 × 4 cm (3 mm) (84 cm), vertical leg on the inside; the two pipes lie on the upper leg", "Wiegarm: stijl achter, hoekijzer 4 × 4 cm (3 mm) (46,5 cm), staat BINNEN de rails tegen de binnenkant; de achterste dwarsbalk en de motorbalk achter zijn er vlak tegenaan gebout": "Cradle arm: rear upright, angle iron 4 × 4 cm (3 mm) (46.5 cm), stands INSIDE the rails; the rear cross beam and the rear motor beam are bolted flat against it", "Wiegarm: stijl aan de opening, hoekijzer 4 × 4 cm (3 mm) (39,4 cm), staat BINNEN de rails tegen de binnenkant; de voorste dwarsbalk is er vlak tegenaan gebout": "Cradle arm: upright at the opening, angle iron 4 × 4 cm (3 mm) (39.4 cm), stands INSIDE the rails; the front cross beam is bolted flat against it", "Wiegarm: lagerblok van vierkante buis 4 × 4 cm (3 mm) (12 cm lang), ligt op de onderste poot van de bovenrail en tegen de verticale poot; de as draait erin met een vervangbare HDPE-bus (as steunt op twee wanden, 4 cm uit elkaar)": "Cradle arm: bearing block of square tube 4 × 4 cm (3 mm) (12 cm long), on the lower leg of the top rail and against the vertical leg; the axle turns in a replaceable HDPE bush (axle supported by two walls, 4 cm apart)", "Steunwiel as: bout M12 × 80 klasse 8.8 door de twee verticale poten van de hoekijzers (aan twee kanten gesteund), met sluitring en nyloc-moer": "Support wheel axle: bolt M12 × 80 grade 8.8 through the two vertical legs of the angle irons (supported on both sides), with washer and nyloc nut", "Steunwiel Ø 15 cm (massief rubber, breedte 4 cm, 2 kogellagers 6201-2RS, draait om de as, tussen de twee hoekijzers)": "Support wheel Ø 15 cm (solid rubber, 4 cm wide, 2 ball bearings 6201-2RS, turns on the axle, between the two angle irons)", "Wiegarm: binnenbus Ø 18 × 4,2 cm tussen de twee verticale poten (houdt ze op afstand, voorkomt platdrukken als je de as vastdraait)": "Cradle arm: inner sleeve Ø 18 × 4.2 cm between the two vertical legs (keeps them apart, stops them being squeezed when you tighten the axle)", "Wiegarm: steun voor de aanslag aan de opening, hoekijzer 2,5 × 2,5 cm (3 mm) (24 cm), vlak tegen de voorste dwarsbalk gebout (2 bouten M8)": "Cradle arm: support for the stop at the opening, angle iron 2.5 × 2.5 cm (3 mm) (24 cm), bolted flat against the front cross beam (2 bolts M8)", "Wiegarm: harde HDPE-aanslag aan de opening, 6 × 6 × 2,5 cm (stelbaar met sleufgaten; speling 3 mm; raakt alleen de randring)": "Cradle arm: hard HDPE stop at the opening, 6 × 6 × 2.5 cm (adjustable with slots; 3 mm play; only touches the rim ring)", "Wiegarm: drukrolsteun, hoekijzer 2,5 × 2,5 cm (3 mm) (43,3 cm), vlak tegen de motorbalk achter gebout (2 bouten M8) en houdt de as van de drukrol vast": "Cradle arm: pressure roller support, angle iron 2.5 × 2.5 cm (3 mm) (43.3 cm), bolted flat against the rear motor beam (2 bolts M8), holds the pressure roller axle", "Wiegarm: gelagerde drukrol Ø 5 × 2,5 cm tegen de bodem van de ton (draait mee, weinig wrijving; as dwars op de tonas)": "Cradle arm: pressure roller with bearings Ø 5 × 2.5 cm against the bottom of the drum (turns along, little friction; axle across the drum axis)", "Wiegarm: gelagerde drukrol as: bout M8 × 80 door de twee steunen": "Cradle arm: pressure roller axle: bolt M8 × 80 through the two supports", "Wiegarm: motorhanger, hoekijzer 4 × 4 cm (3 mm) (11,1 cm), staat BINNEN de onderrail tegen de binnenkant; de motorbalk voor is er vlak tegenaan gebout": "Cradle arm: motor hanger, angle iron 4 × 4 cm (3 mm) (11.1 cm), stands INSIDE the bottom rail; the front motor beam is bolted flat against it", "Wiegarm: steundwarsbalk links van het wiel, hoekijzer 4 × 4 cm (3 mm) (66 cm): de verticale poot draagt de as, de onderste poot ligt plat op de twee onderrails (2 bouten M10 per kant)": "Cradle arm: support cross beam left of the wheel, angle iron 4 × 4 cm (3 mm) (66 cm): the vertical leg carries the axle, the lower leg lies flat on the two bottom rails (2 bolts M10 per side)", "Wiegarm: steundwarsbalk rechts van het wiel, hoekijzer 4 × 4 cm (3 mm) (66 cm): de verticale poot draagt de as, de onderste poot ligt plat op de twee onderrails (2 bouten M10 per kant)": "Cradle arm: support cross beam right of the wheel, angle iron 4 × 4 cm (3 mm) (66 cm): the vertical leg carries the axle, the lower leg lies flat on the two bottom rails (2 bolts M10 per side)", "Wiegarm: voorste dwarsbalk, hoekijzer 4 × 4 cm (3 mm) (66 cm), vlak tegen de voorkant van de twee voorste stijlen gebout (4 bouten M10)": "Cradle arm: front cross beam, angle iron 4 × 4 cm (3 mm) (66 cm), bolted flat against the front of the two front uprights (4 bolts M10)", "Wiegarm: achterste dwarsbalk, hoekijzer 4 × 4 cm (3 mm) (66 cm), vlak tegen de achterkant van de twee achterste stijlen gebout (4 bouten M10)": "Cradle arm: rear cross beam, angle iron 4 × 4 cm (3 mm) (66 cm), bolted flat against the back of the two rear uprights (4 bolts M10)", "Wiegarm: motorbalk achter, hoekijzer 4 × 4 cm (3 mm) (58 cm), vlak tegen de achterkant van de twee achterste stijlen gebout; de motorplaat ligt erop": "Cradle arm: rear motor beam, angle iron 4 × 4 cm (3 mm) (58 cm), bolted flat against the back of the two rear uprights; the motor plate lies on it", "Wiegarm: motorbalk voor, hoekijzer 4 × 4 cm (3 mm) (58 cm), vlak tegen de voorkant van de twee motorhangers gebout; de motorplaat ligt erop": "Cradle arm: front motor beam, angle iron 4 × 4 cm (3 mm) (58 cm), bolted flat against the front of the two motor hangers; the motor plate lies on it", "Wiegarm: motorplaat (plaatstaal 3 mm) onder de eerste motor; scharniert om de achterrand van de motorbalk, twee drukveren op M8-bouten houden hem aangedrukt": "Cradle arm: motor plate (sheet steel 3 mm) under the first motor; hinges on the rear edge of the motor beam, two compression springs on M8 bolts keep it pressed down", "Wiegarm: motorplaat (plaatstaal 3 mm) onder de tweede motor; scharniert om de voorrand van de motorbalk, twee drukveren op M8-bouten houden hem aangedrukt": "Cradle arm: motor plate (sheet steel 3 mm) under the second motor; hinges on the front edge of the motor beam, two compression springs on M8 bolts keep it pressed down", "Wiegarm: motor 24 V (ruitenwissermotor), met slotbouten (moeren onderaan onder een stalen U-kap) op de motorplaat": "Cradle arm: motor 24 V (wiper motor), with carriage bolts (nuts underneath, under a steel U-cap) on the motor plate", "Wiegarm: frictiewiel op de motor (drijft de ton aan)": "Cradle arm: friction wheel on the motor (drives the drum)", "Wiegarm: frictiewiel op de tweede motor": "Cradle arm: friction wheel on the second motor", "Wiegarm: tweede motor 24 V (ruitenwissermotor), met slotbouten op de motorplaat": "Cradle arm: second motor 24 V (wiper motor), with carriage bolts on the motor plate", "Wiegarm: veerbout M8 × 70 door de motorplaat en de bovenste poot van de motorbalk (eerste motor, op de motorbalk achter), moer eronder; stelt de aandrukkracht in": "Cradle arm: spring bolt M8 × 70 through the motor plate and the upper leg of the motor beam (first motor, on the rear motor beam), nut underneath; sets the pressing force", "Wiegarm: drukveer Ø 2,2 × 3 cm op de veerbout (eerste motor, op de motorbalk achter): houdt de motorplaat aangedrukt; geeft mee als de ton niet precies rond is": "Cradle arm: compression spring Ø 2.2 × 3 cm on the spring bolt (first motor, on the rear motor beam): keeps the motor plate pressed down; gives way when the drum is not perfectly round", "Wiegarm: veerbout M8 × 70 door de motorplaat en de bovenste poot van de motorbalk (tweede motor, op de motorbalk voor), moer eronder; stelt de aandrukkracht in": "Cradle arm: spring bolt M8 × 70 through the motor plate and the upper leg of the motor beam (second motor, on the front motor beam), nut underneath; sets the pressing force", "Wiegarm: drukveer Ø 2,2 × 3 cm op de veerbout (tweede motor, op de motorbalk voor): houdt de motorplaat aangedrukt; geeft mee als de ton niet precies rond is": "Cradle arm: compression spring Ø 2.2 × 3 cm on the spring bolt (second motor, on the front motor beam): keeps the motor plate pressed down; gives way when the drum is not perfectly round", "Kantelas: bout M12 × 210 klasse 8.8 met deelschroefdraad (gladde schacht waar hij draait), grote sluitringen Ø 36 en dopmoer; door rail, lagerblok, bus, knoopplaat en draagbalk": "Tilt axle: bolt M12 × 210 grade 8.8, partly threaded (smooth shank where it turns), large washers Ø 36 and cap nut; through rail, bearing block, bush, gusset plate and support beam", "Afstandsbus Ø 2 cm om de kantelas (6,9 cm: houdt de wieg uit de buurt van het frame, geen vingers bekneld)": "Spacer bush Ø 2 cm on the tilt axle (6.9 cm: keeps the cradle away from the frame, no trapped fingers)", "Rust-aanslag (zit vast aan het frame): hoekijzer 4 × 4 cm (3 mm) (12 cm), de bovenkant raakt de onderkant van de onderrail van de wieg; hier rust de wieg in de wasstand (0 graden)": "Rest stop (fixed to the frame): angle iron 4 × 4 cm (3 mm) (12 cm), its top touches the underside of the cradle's bottom rail; the cradle rests here in the washing position (0 degrees)", "Rust-aanslag steun: hoekijzer 4 × 4 cm (3 mm) (10 cm), vlak tegen de binnenkant van de onderrail van het frame gebout (2 bouten M10) en vlak tegen de aanslag": "Rest stop support: angle iron 4 × 4 cm (3 mm) (10 cm), bolted flat against the inside of the frame's bottom rail (2 bolts M10) and flat against the stop", "Rust-aanslag borgpen: bout M12 × 170 met vleugelmoer (uitneembaar), door de binnenpoot van de onderrail van de wieg, de steun en de onderrail van het frame; vergrendelt de wieg in de wasstand. Haal hem eruit om te kantelen.": "Rest stop locking pin: bolt M12 × 170 with wing nut (removable), through the inner leg of the cradle's bottom rail, the support and the frame's bottom rail; locks the cradle in the washing position. Pull it out to tilt.", "Kabel van de behuizing naar de motoren: flexibele rubberkabel met een ruime S-lus bij de kantelas (buigstraal minstens 8 cm), met druppellus bij de wartel": "Cable from the housing to the motors: flexible rubber cable with a wide S-loop at the tilt axle (bend radius at least 8 cm), with a drip loop at the cable gland", "Emmer 25 L om de ton te ledigen (staat iets voorbij de opening: de waterstraal valt ver genoeg naar voren; testen met water)": "Bucket 25 L to empty the drum (stands just past the opening: the water jet falls far enough forward; test with water)", "Muur van de keuken": "Kitchen wall", "Stopcontact in de muur": "Wall socket", "Tafel van het gezin (bestaat al)": "The family's table (already there)", "Poot tafel": "Table leg", "Spatwaterdichte doos": "Splash-proof box", "Testknop aardlek": "Earth-leakage test button", "Draaiknop, vast op 450 W": "Knob, fixed at 450 W", "Stopcontact op de doos": "Socket on the box", "Voetstuk waterkoker": "Kettle base", "Eigen waterkoker (1500 tot 2200 W, nu op 450 W)": "The family's own kettle (1500 to 2200 W, now at 450 W)", "Handvat waterkoker": "Kettle handle", "Snoer waterkoker naar de doos": "Kettle cord to the box", "Snoer van de doos naar het stopcontact": "Cord from the box to the wall socket", "Stekker 13 A": "Plug 13 A", "Houten kooktafeltje": "Small wooden cooking table", "Eigen rijstkoker van het gezin": "The family's own rice cooker", "Deksel rijstkoker": "Rice cooker lid", "Regelaar met draaiknop": "Controller with knob", "Energiemeter met display": "Energy meter with display", "Draaiknop vermogen": "Power knob", "Wijzer op de draaiknop": "Pointer on the knob", "Stopcontact op de regelaar": "Socket on the controller", "Snoer van de rijstkoker naar de regelaar": "Cord from the rice cooker to the controller", "Snoer met aardlekstekker naar het stopcontact": "Cord with earth-leakage plug to the wall socket", "Stekker met aardlek": "Plug with earth-leakage protection", "Groter kooktafeltje": "Larger cooking table", "Tweede rijstkoker": "Second rice cooker", "Grote regelaar voor 2 rijstkokers": "Large controller for 2 rice cookers", "Draaiknop rijstkoker 1": "Knob for rice cooker 1", "Draaiknop rijstkoker 2": "Knob for rice cooker 2", "Tijdschakelaar 0 tot 60 minuten": "Timer switch 0 to 60 minutes", "Energiemeter": "Energy meter", "Stopcontact 1 op de regelaar": "Socket 1 on the controller", "Stopcontact 2 op de regelaar": "Socket 2 on the controller", "Eigen snoer rijstkoker 1": "Own cord of rice cooker 1", "Eigen snoer rijstkoker 2": "Own cord of rice cooker 2", "Bodem kist (multiplex 9 mm, geïsoleerd)": "Bottom of the box (plywood 9 mm, insulated)", "Wand voor (multiplex 9 mm, geïsoleerd)": "Front wall (plywood 9 mm, insulated)", "Wand achter (multiplex 9 mm, geïsoleerd)": "Back wall (plywood 9 mm, insulated)", "Wand links (multiplex 9 mm, geïsoleerd)": "Left wall (plywood 9 mm, insulated)", "Wand rechts (multiplex 9 mm, geïsoleerd)": "Right wall (plywood 9 mm, insulated)", "Isolatieblok": "Insulation block", "Verwarmingsplaat 36 V": "Heating plate 36 V", "Kookpan RVS 5 liter met deksel": "Stainless steel cooking pot 5 litres with lid", "Deksel van de kist (open, scharnier achter)": "Lid of the box (open, hinge at the back)", "Besturing en meter": "Controls and meter", "Woning (muren)": "House (walls)", "Dak van golfplaat (helling 10°)": "Corrugated roof (10° slope)", "Montagerail paneel": "Panel mounting rail", "Zonnepaneel 410 Wp op het dak": "Solar panel 410 Wp on the roof", "Aansluitdoos paneel": "Panel junction box", "Gevel tussen muur en dak (dicht)": "Gable between wall and roof (closed)", "Strook tussen muur en dak, achterkant (dicht)": "Strip between wall and roof, back (closed)", "Kabelclip op het dak": "Cable clip on the roof", "Kabelclip op de muur": "Cable clip on the wall", "Zonnekabel van het dak naar de besturing, met clips vast": "Solar cable from the roof to the controls, fixed with clips", "Poot standaard": "Stand leg", "Blad standaard": "Stand top", "Lage plank (thermoskan onder de kraan)": "Low shelf (thermos under the tap)", "Heetwatervat RVS 5,7 liter (binnenvat)": "Hot-water tank, stainless steel, 5.7 litres (inner tank)", "Isolatie rond het vat, 3 cm dik": "Insulation around the tank, 3 cm thick", "Kraan": "Tap", "Thermoskan 2 liter van het gezin": "The family's own 2-litre thermos", "Besturing en veiligheid": "Controls and safety", "Aardpen (koper op staal, het grootste deel zit in de grond)": "Earth rod (copper-coated steel, most of it is in the ground)", "Aardingsdraad 6 mm²": "Earth wire 6 mm²", "Kabel besturing naar vat": "Cable from the controls to the tank", "Kabelclip aan de poot": "Cable clip on the leg", "Staander van de pers (lang, buitenkant) = paal van de waslijn: buis 5.1 cm (2 inch), wand 2.0 mm, staal": "Press upright (long, outer side) = washing-line pole: pipe 5.1 cm (2 inch), 2.0 mm wall, steel", "Staander van de pers (kort, binnenkant onder de waslijn — steunt de lange paal tegen trekkracht): buis 5.1 cm (2 inch), wand 2.0 mm, staal": "Press upright (short, inner side under the washing line, holds the long pole against pulling): pipe 5.1 cm (2 inch), 2.0 mm wall, steel", "Beton rond de twee buizen in de grond (Ø 25 cm, 0.9 m diep)": "Concrete around the two pipes in the ground (Ø 25 cm, 0.9 m deep)", "Paal voor de waslijn: buis 5.1 cm (2 inch), wand 2.0 mm, staal, met schoor": "Washing-line pole: pipe 5.1 cm (2 inch), 2.0 mm wall, steel, with brace", "Beton rond de buis in de grond (Ø 16 cm, 0.7 m diep)": "Concrete around the pipe in the ground (Ø 16 cm, 0.7 m deep)", "Beton rond de voet van de schoor (Ø 25 cm, 0.5 m diep)": "Concrete around the foot of the brace (Ø 25 cm, 0.5 m deep)", "Afvoerput (gruisput) 1.2 × 1.2 m, 0.7 m diep, naast de machine: hier giet je de emmer leeg": "Soak-away pit (gravel pit) 1.2 × 1.2 m, 0.7 m deep, next to the machine: empty the bucket here", "Stijl van het frame: hoekijzer 4 × 4 cm (3 mm), 0.75 m in beton; staat BINNEN de liggende balken (de buitenhoek wijst naar buiten)": "Frame upright: angle iron 4 × 4 cm (3 mm), 0.75 m in concrete; stands INSIDE the horizontal beams (outer corner points outwards)", "Beton rond de stijl (Ø 20 cm, 0.75 m diep)": "Concrete around the upright (Ø 20 cm, 0.75 m deep)", "Knoopplaat (2 platen van 3 mm op elkaar = 6 mm, geboute, niet gelast) tegen de binnenkant van de draagbalk, met gat Ø 2.1 cm voor de HDPE-bus": "Gusset plate (2 plates of 3 mm on top of each other = 6 mm, bolted, not welded) against the inside of the support beam, with a hole Ø 2.1 cm for the HDPE bush", "Wiegarm: stijl achter, hoekijzer 4 × 4 cm (3 mm) (46.5 cm), staat BINNEN de rails tegen de binnenkant; de achterste dwarsbalk en de motorbalk achter zijn er vlak tegenaan gebout": "Cradle arm: rear upright, angle iron 4 × 4 cm (3 mm) (46.5 cm), stands INSIDE the rails; the rear cross beam and the rear motor beam are bolted flat against it", "Wiegarm: stijl aan de opening, hoekijzer 4 × 4 cm (3 mm) (39.4 cm), staat BINNEN de rails tegen de binnenkant; de voorste dwarsbalk is er vlak tegenaan gebout": "Cradle arm: upright at the opening, angle iron 4 × 4 cm (3 mm) (39.4 cm), stands INSIDE the rails; the front cross beam is bolted flat against it", "Wiegarm: binnenbus Ø 18 × 4.2 cm tussen de twee verticale poten (houdt ze op afstand, voorkomt platdrukken als je de as vastdraait)": "Cradle arm: inner sleeve Ø 18 × 4.2 cm between the two vertical legs (keeps them apart, stops them being squeezed when you tighten the axle)", "Wiegarm: steun voor de aanslag aan de opening, hoekijzer 2.5 × 2.5 cm (3 mm) (24 cm), vlak tegen de voorste dwarsbalk gebout (2 bouten M8)": "Cradle arm: support for the stop at the opening, angle iron 2.5 × 2.5 cm (3 mm) (24 cm), bolted flat against the front cross beam (2 bolts M8)", "Wiegarm: harde HDPE-aanslag aan de opening, 6 × 6 × 2.5 cm (stelbaar met sleufgaten; speling 3 mm; raakt alleen de randring)": "Cradle arm: hard HDPE stop at the opening, 6 × 6 × 2.5 cm (adjustable with slots; 3 mm play; only touches the rim ring)", "Wiegarm: drukrolsteun, hoekijzer 2.5 × 2.5 cm (3 mm) (43.3 cm), vlak tegen de motorbalk achter gebout (2 bouten M8) en houdt de as van de drukrol vast": "Cradle arm: pressure roller support, angle iron 2.5 × 2.5 cm (3 mm) (43.3 cm), bolted flat against the rear motor beam (2 bolts M8), holds the pressure roller axle", "Wiegarm: gelagerde drukrol Ø 5 × 2.5 cm tegen de bodem van de ton (draait mee, weinig wrijving; as dwars op de tonas)": "Cradle arm: pressure roller with bearings Ø 5 × 2.5 cm against the bottom of the drum (turns along, little friction; axle across the drum axis)", "Wiegarm: motorhanger, hoekijzer 4 × 4 cm (3 mm) (11.1 cm), staat BINNEN de onderrail tegen de binnenkant; de motorbalk voor is er vlak tegenaan gebout": "Cradle arm: motor hanger, angle iron 4 × 4 cm (3 mm) (11.1 cm), stands INSIDE the bottom rail; the front motor beam is bolted flat against it", "Wiegarm: drukveer Ø 2.2 × 3 cm op de veerbout (eerste motor, op de motorbalk achter): houdt de motorplaat aangedrukt; geeft mee als de ton niet precies rond is": "Cradle arm: compression spring Ø 2.2 × 3 cm on the spring bolt (first motor, on the rear motor beam): keeps the motor plate pressed down; gives way when the drum is not perfectly round", "Wiegarm: drukveer Ø 2.2 × 3 cm op de veerbout (tweede motor, op de motorbalk voor): houdt de motorplaat aangedrukt; geeft mee als de ton niet precies rond is": "Cradle arm: compression spring Ø 2.2 × 3 cm on the spring bolt (second motor, on the front motor beam): keeps the motor plate pressed down; gives way when the drum is not perfectly round", "Afstandsbus Ø 2 cm om de kantelas (6.9 cm: houdt de wieg uit de buurt van het frame, geen vingers bekneld)": "Spacer bush Ø 2 cm on the tilt axle (6.9 cm: keeps the cradle away from the frame, no trapped fingers)", "Heetwatervat RVS 5.7 liter (binnenvat)": "Hot-water tank, stainless steel, 5.7 litres (inner tank)", "Staander van de pers (lang, buitenkant) = paal van de waslijn: buis 5.1 cm (2 inch), wand 2,0 mm, staal": "Press upright (long, outer side) = washing-line pole: pipe 5.1 cm (2 inch), 2.0 mm wall, steel", "Staander van de pers (kort, binnenkant onder de waslijn — steunt de lange paal tegen trekkracht): buis 5.1 cm (2 inch), wand 2,0 mm, staal": "Press upright (short, inner side under the washing line, holds the long pole against pulling): pipe 5.1 cm (2 inch), 2.0 mm wall, steel", "Paal voor de waslijn: buis 5.1 cm (2 inch), wand 2,0 mm, staal, met schoor": "Washing-line pole: pipe 5.1 cm (2 inch), 2.0 mm wall, steel, with brace", "Hoekprofiel (angle iron) 5 × 5 cm (3 mm) (2 × 2 inch), 90 cm lang, rood geverfd, rust met de horizontale poot op de kopse bovenkant van de paal; 1 bout M8 door de paal; 6 gaten voor de 6 waslijnen (horizontale poot, op de paal)": "Angle iron 5 × 5 cm, 3 mm (2 × 2 inch), 90 cm long, painted red, horizontal leg rests on top of the pole; 1 bolt M8 through the pole; 6 holes for the 6 washing lines (horizontal leg, on the pole)", "Hoekprofiel (angle iron) 5 × 5 cm (3 mm) (2 × 2 inch), 90 cm lang, rood geverfd, rust met de horizontale poot op de kopse bovenkant van de paal; 1 bout M8 door de paal; 6 gaten voor de 6 waslijnen (verticale poot, aan de buitenkant van de paal)": "Angle iron 5 × 5 cm, 3 mm (2 × 2 inch), 90 cm long, painted red, horizontal leg rests on top of the pole; 1 bolt M8 through the pole; 6 holes for the 6 washing lines (vertical leg, on the outside of the pole)", "Vrouw": "Woman"}; /* 0.112: volledige Engelse namen per onderdeel (verzoek John 03-12) */
+const EN_NM={"Ton 120 liter, blauw, open bovenkant met los zwart deksel": "Drum 120 litres, blue, open top with a loose black lid", "Ton 120 liter, blauw, open bovenkant met los zwart deksel (de lage kant is de bodem)": "Drum 120 litres, blue, open top with a loose black lid (the low end is the bottom)", "Deksel van de ton: zwart kunststof, met een gat Ø 34 cm in het midden": "Drum lid: black plastic, with a hole Ø 34 cm in the middle", "Klemring van de ton: metalen sluiting die het deksel vastzet": "Clamp ring of the drum: metal closure that holds the lid", "Klemring: spanhendel, vastgezet met bout M8 × 50 en borgmoer": "Clamp ring: lever, secured with bolt M8 × 50 and lock nut", "Contactslot: metalen ring om het slot": "Key switch: metal ring around the lock", "Sleutel in het contactslot: baard": "Key in the key switch: blade", "Sleutel in het contactslot: kop": "Key in the key switch: head", "Tijdklok: draaiknop 0 tot 15 minuten, buiten op de behuizing": "Timer: knob 0 to 15 minutes, outside on the control box", "Tijdklok: wijzer op de draaiknop": "Timer: pointer on the knob", "Natte Kleding Pers": "Clothes Press", "Wasmachine": "Washing machine", "Alles-Beschermer": "All-Protector", "Alles-Koker Start": "All-Cooker Start", "Alles-Koker Premium": "All-Cooker Premium", "ZonKist": "Sun-Cooker", "ZonTap": "SunTap", "Verschuiven": "Move", "Hele machine tonen": "Show whole machine", "Staander van de pers (lang, buitenkant) = paal van de waslijn: buis 5,1 cm (2 inch), wand 2,0 mm, staal": "Press upright (long, outer side) = washing-line pole: pipe 5.1 cm (2 inch), 2.0 mm wall, steel", "Staander van de pers (kort, binnenkant onder de waslijn — steunt de lange paal tegen trekkracht): buis 5,1 cm (2 inch), wand 2,0 mm, staal": "Press upright (short, inner side under the washing line, holds the long pole against pulling): pipe 5.1 cm (2 inch), 2.0 mm wall, steel", "Beton rond de twee buizen in de grond (Ø 25 cm, 0,9 m diep)": "Concrete around the two pipes in the ground (Ø 25 cm, 0.9 m deep)", "Afstandsbus tussen de staanders (stuk buis 5 cm (2 inch), met bout M12)": "Spacer between the uprights (piece of pipe 5 cm (2 inch), with bolt M12)", "Bout vork M12 × 200 (door staander, klos en staander)": "Fork bolt M12 × 200 (through upright, block and upright)", "Opvangbak, laag en plat, op de grond (emmer staat erin)": "Catch tray, low and flat, on the ground (the bucket stands in it)", "Emmer met gaatjes 25 L": "Bucket with holes, 25 L", "Natte was": "Wet laundry", "Persschijf (optie 1): hardhouten schijf Ø 26 cm bekleed met gladde plastic jerrycan-plaat (HDPE) — sterk, licht, lokaal te maken en roest niet": "Press disc (option 1): hardwood disc Ø 26 cm covered with smooth plastic jerrycan sheet (HDPE): strong, light, made locally and does not rust", "Losse ronde kop (rechtop, hardhout 10 × 10 × 4 cm, roest niet en tast de kleding niet aan)": "Loose round block (upright, hardwood 10 × 10 × 4 cm, does not rust and does not harm the clothes)", "Tussenblok 8 cm (los, rechtop, hardhout 10 × 10 cm; na elke slag één erbij)": "Spacer block 8 cm (loose, upright, hardwood 10 × 10 cm; add one after each stroke)", "Stamper (rechtop, hardhout 10 × 10 cm; staat op de HDPE-schijf)": "Press ram (upright, hardwood 10 × 10 cm; stands on the HDPE disc)", "Schuine kop van de stamper (hardhout, bovenkant 21° schuin, gelijk aan de arm)": "Angled top of the press ram (hardwood, top cut at 21°, same angle as the arm)", "Persarm (vierkante buis 4 × 4 cm (3 mm), staal)": "Press arm (square steel tube 4 × 4 cm (3 mm))", "Handgreep (vierkante buis 4 × 4 cm (3 mm), 30 cm lang, rubber dop op het uiteinde)": "Handle (square tube 4 × 4 cm (3 mm), 30 cm long, rubber cap on the end)", "Paal voor de waslijn: buis 5,1 cm (2 inch), wand 2,0 mm, staal, met schoor": "Washing-line pole: pipe 5.1 cm (2 inch), 2.0 mm wall, steel, with brace", "Beton rond de buis in de grond (Ø 16 cm, 0,7 m diep)": "Concrete around the pipe in the ground (Ø 16 cm, 0.7 m deep)", "Hoekprofiel (angle iron) 5 × 5 cm, 3 mm (2 × 2 inch), 90 cm lang, rood geverfd, rust met de horizontale poot op de kopse bovenkant van de paal; 1 bout M8 door de paal; 6 gaten voor de 6 waslijnen (horizontale poot, op de paal)": "Angle iron 5 × 5 cm, 3 mm (2 × 2 inch), 90 cm long, painted red, horizontal leg rests on top of the pole; 1 bolt M8 through the pole; 6 holes for the 6 washing lines (horizontal leg, on the pole)", "Hoekprofiel (angle iron) 5 × 5 cm, 3 mm (2 × 2 inch), 90 cm lang, rood geverfd, rust met de horizontale poot op de kopse bovenkant van de paal; 1 bout M8 door de paal; 6 gaten voor de 6 waslijnen (verticale poot, aan de buitenkant van de paal)": "Angle iron 5 × 5 cm, 3 mm (2 × 2 inch), 90 cm long, painted red, horizontal leg rests on top of the pole; 1 bolt M8 through the pole; 6 holes for the 6 washing lines (vertical leg, on the outside of the pole)", "Bout M8 × 80 door het hoekprofiel en de paal": "Bolt M8 × 80 through the angle iron and the pole", "Waslijn (een van de zes, door een gat in het hoekprofiel, één stuk touw)": "Washing line (one of six, through a hole in the angle iron, one piece of rope)", "Ghanese jurk (bovenstuk, hangt met 2 knijpers aan de waslijn)": "Ghanaian dress (top, hangs on the washing line with 2 pegs)", "Ghanese jurk (rok)": "Ghanaian dress (skirt)", "Ghanese jurk (rode band)": "Ghanaian dress (red band)", "Ghanese jurk (zoomband)": "Ghanaian dress (hem band)", "Wasknijper (kunststof) (jurk)": "Clothes peg (plastic) (dress)", "T-shirt aan de waslijn (met 2 knijpers)": "T-shirt on the washing line (with 2 pegs)", "Mouw van het T-shirt": "T-shirt sleeve", "Wasknijper (kunststof) (T-shirt)": "Clothes peg (plastic) (T-shirt)", "Eigen wasteil van de wasvrouw (bestaat al)": "The washerwoman's own washing tub (already there)", "Vrouw: been": "Woman: leg", "Vrouw: voet": "Woman: foot", "Vrouw: rok": "Woman: skirt", "Vrouw: bovenlijf": "Woman: upper body", "Vrouw: arm": "Woman: arm", "Vrouw: hals": "Woman: neck", "Vrouw: hoofd": "Woman: head", "Schoor van de waslijnpaal: hoekijzer 4 × 4 cm (3 mm), aan de binnenkant van de paal (onder de waslijnen), halverwege de paal vastgebout, onderin beton": "Brace of the washing-line pole: angle iron 4 × 4 cm (3 mm), on the inside of the pole (under the washing lines), bolted halfway up the pole, set in concrete at the bottom", "Bout M8 × 90 klasse 8.8 door de schoor en de paal (halverwege de paal, met sluitring en moer): de schoor ligt tegen de paal, geen lucht": "Bolt M8 × 90 grade 8.8 through the brace and the pole (halfway up, with washer and nut): the brace lies tight against the pole", "Beton rond de voet van de schoor (Ø 25 cm, 0,5 m diep)": "Concrete around the foot of the brace (Ø 25 cm, 0.5 m deep)", "Ton 120 liter (open aan de bovenkant, de opening Ø 28 cm zit in de rand)": "Drum 120 litres (open at the top, the opening Ø 28 cm is in the rim)", "Rand van de ton met de opening Ø 28 cm": "Rim of the drum with the opening Ø 28 cm", "Zonnepaneel 200 Wp": "Solar panel 200 Wp", "Voorweekbak 25 L met deksel (de teilen die ontbreken; ook opslag tijdens het bouwen)": "Pre-soak tub 25 L with lid (for the missing tubs; also storage while building)", "Deksel": "Lid", "Afvoerput (gruisput) 1,2 × 1,2 m, 0,7 m diep, naast de machine: hier giet je de emmer leeg": "Soak-away pit (gravel pit) 1.2 × 1.2 m, 0.7 m deep, next to the machine: empty the bucket here", "Pluiszeefje op de emmer (uitneembaar, dagelijks leegkloppen)": "Lint strainer on the bucket (removable, knock it empty every day)", "Emmer 10 L voor de pluizen (naast de emmer voor het water)": "Bucket 10 L for the lint (next to the water bucket)", "Waterpunt: standpijp uit de grond": "Water point: standpipe from the ground", "Kraan: huis": "Tap: body", "Kraan: tuit naar beneden": "Tap: spout pointing down", "Kraan: steel": "Tap: stem", "Kraan: handvat": "Tap: handle", "Slang om de ton te vullen": "Hose to fill the drum", "Stijl van het frame: hoekijzer 4 × 4 cm (3 mm), 0,75 m in beton; staat BINNEN de liggende balken (de buitenhoek wijst naar buiten)": "Frame upright: angle iron 4 × 4 cm (3 mm), 0.75 m in concrete; stands INSIDE the horizontal beams (outer corner points outwards)", "Beton rond de stijl (Ø 20 cm, 0,75 m diep)": "Concrete around the upright (Ø 20 cm, 0.75 m deep)", "Dwarsligger onder het paneel: hoekijzer 4 × 4 cm (3 mm), vlak tegen de buitenkant van de twee stijlen gebout (verticale poot tegen de stijl, horizontale poot draagt het paneel)": "Cross beam under the panel: angle iron 4 × 4 cm (3 mm), bolted flat against the outside of the two uprights (vertical leg against the upright, horizontal leg carries the panel)", "Draagbalk van de wieg: hoekijzer 4 × 4 cm (3 mm), liggend aan de buitenkant van de stijlen gebout (kantelas door de balk)": "Cradle support beam: angle iron 4 × 4 cm (3 mm), bolted lying against the outside of the uprights (tilt axle through the beam)", "Onderrail van het frame: hoekijzer 4 × 4 cm (3 mm), liggend aan de buitenkant van de stijlen gebout; rust bovenop de achterbalk": "Bottom rail of the frame: angle iron 4 × 4 cm (3 mm), bolted lying against the outside of the uprights; rests on top of the rear beam", "Achterbalk onder: hoekijzer 4 × 4 cm (3 mm), vlak tegen de achterkant van de twee achterstijlen gebout (tussen de stijlen en de motor blijft ruimte, ook als de ton kantelt)": "Lower rear beam: angle iron 4 × 4 cm (3 mm), bolted flat against the back of the two rear uprights (space stays free between the uprights and the motor, also when the drum tilts)", "Kruisverband: plat staal 40 × 3 mm, plat tegen de buitenkant van de stijlen gebout, afgeronde uiteinden, nergens iets om aan te stoten": "Cross brace: flat steel 40 × 3 mm, bolted flat against the outside of the uprights, rounded ends, nothing to bump into", "Vulplaatje 3 mm (4 × 6 cm) tussen de stijl en het tweede kruisverband (de twee platen kruisen elkaar; zo ligt het tweede plat ook plat tegen de stijl)": "Filler plate 3 mm (4 × 6 cm) between the upright and the second cross brace (the two flats cross each other, so the second flat also lies flat against the upright)", "V-schoor van het frame (links): hoekijzer 4 × 4 cm (3 mm), schuin van de onderrail naar de draagbalk, in het vlak van de balken, met knoopplaten gebout": "V-brace of the frame (left): angle iron 4 × 4 cm (3 mm), slanting from the bottom rail to the support beam, in the plane of the beams, bolted with gusset plates", "V-schoor van het frame (rechts): hoekijzer 4 × 4 cm (3 mm), schuin van de onderrail naar de draagbalk, in het vlak van de balken, met knoopplaten gebout": "V-brace of the frame (right): angle iron 4 × 4 cm (3 mm), slanting from the bottom rail to the support beam, in the plane of the beams, bolted with gusset plates", "Knoopplaat (2 platen van 3 mm op elkaar = 6 mm, geboute, niet gelast) tegen de binnenkant van de draagbalk, met gat Ø 2,1 cm voor de HDPE-bus": "Gusset plate (2 plates of 3 mm on top of each other = 6 mm, bolted, not welded) against the inside of the support beam, with a hole Ø 2.1 cm for the HDPE bush", "Knoopplaat onder aan de V-schoor links (plaatstaal 3 mm, 11 × 12 cm) tegen de binnenkant van de onderrail": "Gusset plate at the bottom of the left V-brace (sheet steel 3 mm, 11 × 12 cm) against the inside of the bottom rail", "Knoopplaat onder aan de V-schoor rechts (plaatstaal 3 mm, 11 × 12 cm) tegen de binnenkant van de onderrail": "Gusset plate at the bottom of the right V-brace (sheet steel 3 mm, 11 × 12 cm) against the inside of the bottom rail", "Draagbrug achter (behuizing): hoekijzer 4 × 4 cm (3 mm), vlak tegen de achterkant van de twee achterstijlen gebout": "Rear support bridge (housing): angle iron 4 × 4 cm (3 mm), bolted flat against the back of the two rear uprights", "Draagbrug voor (behuizing): hoekijzer 4 × 4 cm (3 mm), vlak tegen de voorkant van de twee voorstijlen gebout": "Front support bridge (housing): angle iron 4 × 4 cm (3 mm), bolted flat against the front of the two front uprights", "Draagbeugel van de behuizing: hoekijzer 4 × 4 cm (3 mm) (92 cm), ligt met de onderste poot plat op beide draagbruggen (4 bouten); de behuizing steunt op de twee beugels": "Housing bracket: angle iron 4 × 4 cm (3 mm) (92 cm), lower leg lies flat on both support bridges (4 bolts); the housing rests on the two brackets", "Ijzeren behuizing (plaatstaal 2 mm) op ooghoogte, op de twee beugels gebout: accu's en besturing, één hangslot": "Steel housing (sheet steel 2 mm) at eye height, bolted on the two brackets: batteries and controls, one padlock", "Kleine plastic behuizing (IP65) in de ijzeren behuizing: laadregelaar, relais, zekering": "Small plastic box (IP65, splash-proof) inside the steel housing: charge controller, relay, fuse", "Accu 12 V 9 Ah (in de ijzeren behuizing)": "Battery 12 V 9 Ah (in the steel housing)", "Hangslot op de ijzeren behuizing": "Padlock on the steel housing", "Kontaktslot (sleutelschakelaar) om de machine aan en uit te zetten, buiten op de behuizing": "Key switch to turn the machine on and off, outside on the housing", "Noodstop (rode knop) buiten op de behuizing, op ooghoogte": "Emergency stop (red button) outside on the housing, at eye height", "Kabel van het paneel naar de behuizing 4 mm²: hangt vrij achter het frame (raakt nergens ijzer), vast met 3 kabelbinders aan een plastic kabelklem onder het paneel, met druppellus voor de wartel": "Cable from the panel to the housing 4 mm²: hangs free behind the frame (touches no iron), fixed with 3 cable ties to a plastic cable clamp under the panel, with a drip loop before the cable gland", "Plastic kabelklem onder het paneel (kabel hangt hieraan, niet aan het ijzer)": "Plastic cable clamp under the panel (the cable hangs on this, not on the iron)", "Wiegarm: bovenrail, hoekijzer 4 × 4 cm (3 mm) (84 cm), de verticale poot zit binnen; het lagerblok ligt op de onderste poot": "Cradle arm: top rail, angle iron 4 × 4 cm (3 mm) (84 cm), vertical leg on the inside; the bearing block lies on the lower leg", "Wiegarm: onderrail, hoekijzer 4 × 4 cm (3 mm) (84 cm), de verticale poot zit binnen; de twee buizen liggen op de bovenste poot": "Cradle arm: bottom rail, angle iron 4 × 4 cm (3 mm) (84 cm), vertical leg on the inside; the two pipes lie on the upper leg", "Wiegarm: stijl achter, hoekijzer 4 × 4 cm (3 mm) (46,5 cm), staat BINNEN de rails tegen de binnenkant; de achterste dwarsbalk en de motorbalk achter zijn er vlak tegenaan gebout": "Cradle arm: rear upright, angle iron 4 × 4 cm (3 mm) (46.5 cm), stands INSIDE the rails; the rear cross beam and the rear motor beam are bolted flat against it", "Wiegarm: stijl aan de opening, hoekijzer 4 × 4 cm (3 mm) (39,4 cm), staat BINNEN de rails tegen de binnenkant; de voorste dwarsbalk is er vlak tegenaan gebout": "Cradle arm: upright at the opening, angle iron 4 × 4 cm (3 mm) (39.4 cm), stands INSIDE the rails; the front cross beam is bolted flat against it", "Wiegarm: lagerblok van vierkante buis 4 × 4 cm (3 mm) (12 cm lang), ligt op de onderste poot van de bovenrail en tegen de verticale poot; de as draait erin met een vervangbare HDPE-bus (as steunt op twee wanden, 4 cm uit elkaar)": "Cradle arm: bearing block of square tube 4 × 4 cm (3 mm) (12 cm long), on the lower leg of the top rail and against the vertical leg; the axle turns in a replaceable HDPE bush (axle supported by two walls, 4 cm apart)", "Steunwiel as: bout M12 × 80 klasse 8.8 door de twee verticale poten van de hoekijzers (aan twee kanten gesteund), met sluitring en nyloc-moer": "Support wheel axle: bolt M12 × 80 grade 8.8 through the two vertical legs of the angle irons (supported on both sides), with washer and nyloc nut", "Steunwiel Ø 15 cm (massief rubber, breedte 4 cm, 2 kogellagers 6201-2RS, draait om de as, tussen de twee hoekijzers)": "Support wheel Ø 15 cm (solid rubber, 4 cm wide, 2 ball bearings 6201-2RS, turns on the axle, between the two angle irons)", "Wiegarm: binnenbus Ø 18 × 4,2 cm tussen de twee verticale poten (houdt ze op afstand, voorkomt platdrukken als je de as vastdraait)": "Cradle arm: inner sleeve Ø 18 × 4.2 cm between the two vertical legs (keeps them apart, stops them being squeezed when you tighten the axle)", "Wiegarm: steun voor de aanslag aan de opening, hoekijzer 2,5 × 2,5 cm (3 mm) (24 cm), vlak tegen de voorste dwarsbalk gebout (2 bouten M8)": "Cradle arm: support for the stop at the opening, angle iron 2.5 × 2.5 cm (3 mm) (24 cm), bolted flat against the front cross beam (2 bolts M8)", "Wiegarm: harde HDPE-aanslag aan de opening, 6 × 6 × 2,5 cm (stelbaar met sleufgaten; speling 3 mm; raakt alleen de randring)": "Cradle arm: hard HDPE stop at the opening, 6 × 6 × 2.5 cm (adjustable with slots; 3 mm play; only touches the rim ring)", "Wiegarm: drukrolsteun, hoekijzer 2,5 × 2,5 cm (3 mm) (43,3 cm), vlak tegen de motorbalk achter gebout (2 bouten M8) en houdt de as van de drukrol vast": "Cradle arm: pressure roller support, angle iron 2.5 × 2.5 cm (3 mm) (43.3 cm), bolted flat against the rear motor beam (2 bolts M8), holds the pressure roller axle", "Wiegarm: gelagerde drukrol Ø 5 × 2,5 cm tegen de bodem van de ton (draait mee, weinig wrijving; as dwars op de tonas)": "Cradle arm: pressure roller with bearings Ø 5 × 2.5 cm against the bottom of the drum (turns along, little friction; axle across the drum axis)", "Wiegarm: gelagerde drukrol as: bout M8 × 80 door de twee steunen": "Cradle arm: pressure roller axle: bolt M8 × 80 through the two supports", "Wiegarm: motorhanger, hoekijzer 4 × 4 cm (3 mm) (11,1 cm), staat BINNEN de onderrail tegen de binnenkant; de motorbalk voor is er vlak tegenaan gebout": "Cradle arm: motor hanger, angle iron 4 × 4 cm (3 mm) (11.1 cm), stands INSIDE the bottom rail; the front motor beam is bolted flat against it", "Wiegarm: steundwarsbalk links van het wiel, hoekijzer 4 × 4 cm (3 mm) (66 cm): de verticale poot draagt de as, de onderste poot ligt plat op de twee onderrails (2 bouten M10 per kant)": "Cradle arm: support cross beam left of the wheel, angle iron 4 × 4 cm (3 mm) (66 cm): the vertical leg carries the axle, the lower leg lies flat on the two bottom rails (2 bolts M10 per side)", "Wiegarm: steundwarsbalk rechts van het wiel, hoekijzer 4 × 4 cm (3 mm) (66 cm): de verticale poot draagt de as, de onderste poot ligt plat op de twee onderrails (2 bouten M10 per kant)": "Cradle arm: support cross beam right of the wheel, angle iron 4 × 4 cm (3 mm) (66 cm): the vertical leg carries the axle, the lower leg lies flat on the two bottom rails (2 bolts M10 per side)", "Wiegarm: voorste dwarsbalk, hoekijzer 4 × 4 cm (3 mm) (66 cm), vlak tegen de voorkant van de twee voorste stijlen gebout (4 bouten M10)": "Cradle arm: front cross beam, angle iron 4 × 4 cm (3 mm) (66 cm), bolted flat against the front of the two front uprights (4 bolts M10)", "Wiegarm: achterste dwarsbalk, hoekijzer 4 × 4 cm (3 mm) (66 cm), vlak tegen de achterkant van de twee achterste stijlen gebout (4 bouten M10)": "Cradle arm: rear cross beam, angle iron 4 × 4 cm (3 mm) (66 cm), bolted flat against the back of the two rear uprights (4 bolts M10)", "Wiegarm: motorbalk achter, hoekijzer 4 × 4 cm (3 mm) (58 cm), vlak tegen de achterkant van de twee achterste stijlen gebout; de motorplaat ligt erop": "Cradle arm: rear motor beam, angle iron 4 × 4 cm (3 mm) (58 cm), bolted flat against the back of the two rear uprights; the motor plate lies on it", "Wiegarm: motorbalk voor, hoekijzer 4 × 4 cm (3 mm) (58 cm), vlak tegen de voorkant van de twee motorhangers gebout; de motorplaat ligt erop": "Cradle arm: front motor beam, angle iron 4 × 4 cm (3 mm) (58 cm), bolted flat against the front of the two motor hangers; the motor plate lies on it", "Wiegarm: motorplaat (plaatstaal 3 mm) onder de eerste motor; scharniert om de achterrand van de motorbalk, twee drukveren op M8-bouten houden hem aangedrukt": "Cradle arm: motor plate (sheet steel 3 mm) under the first motor; hinges on the rear edge of the motor beam, two compression springs on M8 bolts keep it pressed down", "Wiegarm: motorplaat (plaatstaal 3 mm) onder de tweede motor; scharniert om de voorrand van de motorbalk, twee drukveren op M8-bouten houden hem aangedrukt": "Cradle arm: motor plate (sheet steel 3 mm) under the second motor; hinges on the front edge of the motor beam, two compression springs on M8 bolts keep it pressed down", "Wiegarm: motor 24 V (ruitenwissermotor), met slotbouten (moeren onderaan onder een stalen U-kap) op de motorplaat": "Cradle arm: motor 24 V (wiper motor), with carriage bolts (nuts underneath, under a steel U-cap) on the motor plate", "Wiegarm: frictiewiel op de motor (drijft de ton aan)": "Cradle arm: friction wheel on the motor (drives the drum)", "Wiegarm: frictiewiel op de tweede motor": "Cradle arm: friction wheel on the second motor", "Wiegarm: tweede motor 24 V (ruitenwissermotor), met slotbouten op de motorplaat": "Cradle arm: second motor 24 V (wiper motor), with carriage bolts on the motor plate", "Wiegarm: veerbout M8 × 70 door de motorplaat en de bovenste poot van de motorbalk (eerste motor, op de motorbalk achter), moer eronder; stelt de aandrukkracht in": "Cradle arm: spring bolt M8 × 70 through the motor plate and the upper leg of the motor beam (first motor, on the rear motor beam), nut underneath; sets the pressing force", "Wiegarm: drukveer Ø 2,2 × 3 cm op de veerbout (eerste motor, op de motorbalk achter): houdt de motorplaat aangedrukt; geeft mee als de ton niet precies rond is": "Cradle arm: compression spring Ø 2.2 × 3 cm on the spring bolt (first motor, on the rear motor beam): keeps the motor plate pressed down; gives way when the drum is not perfectly round", "Wiegarm: veerbout M8 × 70 door de motorplaat en de bovenste poot van de motorbalk (tweede motor, op de motorbalk voor), moer eronder; stelt de aandrukkracht in": "Cradle arm: spring bolt M8 × 70 through the motor plate and the upper leg of the motor beam (second motor, on the front motor beam), nut underneath; sets the pressing force", "Wiegarm: drukveer Ø 2,2 × 3 cm op de veerbout (tweede motor, op de motorbalk voor): houdt de motorplaat aangedrukt; geeft mee als de ton niet precies rond is": "Cradle arm: compression spring Ø 2.2 × 3 cm on the spring bolt (second motor, on the front motor beam): keeps the motor plate pressed down; gives way when the drum is not perfectly round", "Kantelas: bout M12 × 210 klasse 8.8 met deelschroefdraad (gladde schacht waar hij draait), grote sluitringen Ø 36 en dopmoer; door rail, lagerblok, bus, knoopplaat en draagbalk": "Tilt axle: bolt M12 × 210 grade 8.8, partly threaded (smooth shank where it turns), large washers Ø 36 and cap nut; through rail, bearing block, bush, gusset plate and support beam", "Afstandsbus Ø 2 cm om de kantelas (6,9 cm: houdt de wieg uit de buurt van het frame, geen vingers bekneld)": "Spacer bush Ø 2 cm on the tilt axle (6.9 cm: keeps the cradle away from the frame, no trapped fingers)", "Rust-aanslag (zit vast aan het frame): hoekijzer 4 × 4 cm (3 mm) (12 cm), de bovenkant raakt de onderkant van de onderrail van de wieg; hier rust de wieg in de wasstand (0 graden)": "Rest stop (fixed to the frame): angle iron 4 × 4 cm (3 mm) (12 cm), its top touches the underside of the cradle's bottom rail; the cradle rests here in the washing position (0 degrees)", "Rust-aanslag steun: hoekijzer 4 × 4 cm (3 mm) (10 cm), vlak tegen de binnenkant van de onderrail van het frame gebout (2 bouten M10) en vlak tegen de aanslag": "Rest stop support: angle iron 4 × 4 cm (3 mm) (10 cm), bolted flat against the inside of the frame's bottom rail (2 bolts M10) and flat against the stop", "Rust-aanslag borgpen: bout M12 × 170 met vleugelmoer (uitneembaar), door de binnenpoot van de onderrail van de wieg, de steun en de onderrail van het frame; vergrendelt de wieg in de wasstand. Haal hem eruit om te kantelen.": "Rest stop locking pin: bolt M12 × 170 with wing nut (removable), through the inner leg of the cradle's bottom rail, the support and the frame's bottom rail; locks the cradle in the washing position. Pull it out to tilt.", "Kabel van de behuizing naar de motoren: flexibele rubberkabel met een ruime S-lus bij de kantelas (buigstraal minstens 8 cm), met druppellus bij de wartel": "Cable from the housing to the motors: flexible rubber cable with a wide S-loop at the tilt axle (bend radius at least 8 cm), with a drip loop at the cable gland", "Emmer 25 L om de ton te ledigen (staat iets voorbij de opening: de waterstraal valt ver genoeg naar voren; testen met water)": "Bucket 25 L to empty the drum (stands just past the opening: the water jet falls far enough forward; test with water)", "Muur van de keuken": "Kitchen wall", "Stopcontact in de muur": "Wall socket", "Tafel van het gezin (bestaat al)": "The family's table (already there)", "Poot tafel": "Table leg", "Spatwaterdichte doos": "Splash-proof box", "Testknop aardlek": "Earth-leakage test button", "Draaiknop, vast op 450 W": "Knob, fixed at 450 W", "Stopcontact op de doos": "Socket on the box", "Voetstuk waterkoker": "Kettle base", "Eigen waterkoker (1500 tot 2200 W, nu op 450 W)": "The family's own kettle (1500 to 2200 W, now at 450 W)", "Handvat waterkoker": "Kettle handle", "Snoer waterkoker naar de doos": "Kettle cord to the box", "Snoer van de doos naar het stopcontact": "Cord from the box to the wall socket", "Stekker 13 A": "Plug 13 A", "Houten kooktafeltje": "Small wooden cooking table", "Eigen rijstkoker van het gezin": "The family's own rice cooker", "Deksel rijstkoker": "Rice cooker lid", "Regelaar met draaiknop": "Controller with knob", "Energiemeter met display": "Energy meter with display", "Draaiknop vermogen": "Power knob", "Wijzer op de draaiknop": "Pointer on the knob", "Stopcontact op de regelaar": "Socket on the controller", "Snoer van de rijstkoker naar de regelaar": "Cord from the rice cooker to the controller", "Snoer met aardlekstekker naar het stopcontact": "Cord with earth-leakage plug to the wall socket", "Stekker met aardlek": "Plug with earth-leakage protection", "Groter kooktafeltje": "Larger cooking table", "Tweede rijstkoker": "Second rice cooker", "Grote regelaar voor 2 rijstkokers": "Large controller for 2 rice cookers", "Draaiknop rijstkoker 1": "Knob for rice cooker 1", "Draaiknop rijstkoker 2": "Knob for rice cooker 2", "Tijdschakelaar 0 tot 60 minuten": "Timer switch 0 to 60 minutes", "Energiemeter": "Energy meter", "Stopcontact 1 op de regelaar": "Socket 1 on the controller", "Stopcontact 2 op de regelaar": "Socket 2 on the controller", "Eigen snoer rijstkoker 1": "Own cord of rice cooker 1", "Eigen snoer rijstkoker 2": "Own cord of rice cooker 2", "Bodem kist (multiplex 9 mm, geïsoleerd)": "Bottom of the box (plywood 9 mm, insulated)", "Wand voor (multiplex 9 mm, geïsoleerd)": "Front wall (plywood 9 mm, insulated)", "Wand achter (multiplex 9 mm, geïsoleerd)": "Back wall (plywood 9 mm, insulated)", "Wand links (multiplex 9 mm, geïsoleerd)": "Left wall (plywood 9 mm, insulated)", "Wand rechts (multiplex 9 mm, geïsoleerd)": "Right wall (plywood 9 mm, insulated)", "Isolatieblok": "Insulation block", "Verwarmingsplaat 36 V": "Heating plate 36 V", "Kookpan RVS 5 liter met deksel": "Stainless steel cooking pot 5 litres with lid", "Deksel van de kist (open, scharnier achter)": "Lid of the box (open, hinge at the back)", "Besturing en meter": "Controls and meter", "Woning (muren)": "House (walls)", "Dak van golfplaat (helling 10°)": "Corrugated roof (10° slope)", "Montagerail paneel": "Panel mounting rail", "Zonnepaneel 410 Wp op het dak": "Solar panel 410 Wp on the roof", "Aansluitdoos paneel": "Panel junction box", "Gevel tussen muur en dak (dicht)": "Gable between wall and roof (closed)", "Strook tussen muur en dak, achterkant (dicht)": "Strip between wall and roof, back (closed)", "Kabelclip op het dak": "Cable clip on the roof", "Kabelclip op de muur": "Cable clip on the wall", "Zonnekabel van het dak naar de besturing, met clips vast": "Solar cable from the roof to the controls, fixed with clips", "Poot standaard": "Stand leg", "Blad standaard": "Stand top", "Lage plank (thermoskan onder de kraan)": "Low shelf (thermos under the tap)", "Heetwatervat RVS 5,7 liter (binnenvat)": "Hot-water tank, stainless steel, 5.7 litres (inner tank)", "Isolatie rond het vat, 3 cm dik": "Insulation around the tank, 3 cm thick", "Kraan": "Tap", "Thermoskan 2 liter van het gezin": "The family's own 2-litre thermos", "Besturing en veiligheid": "Controls and safety", "Aardpen (koper op staal, het grootste deel zit in de grond)": "Earth rod (copper-coated steel, most of it is in the ground)", "Aardingsdraad 6 mm²": "Earth wire 6 mm²", "Kabel besturing naar vat": "Cable from the controls to the tank", "Kabelclip aan de poot": "Cable clip on the leg", "Staander van de pers (lang, buitenkant) = paal van de waslijn: buis 5.1 cm (2 inch), wand 2.0 mm, staal": "Press upright (long, outer side) = washing-line pole: pipe 5.1 cm (2 inch), 2.0 mm wall, steel", "Staander van de pers (kort, binnenkant onder de waslijn — steunt de lange paal tegen trekkracht): buis 5.1 cm (2 inch), wand 2.0 mm, staal": "Press upright (short, inner side under the washing line, holds the long pole against pulling): pipe 5.1 cm (2 inch), 2.0 mm wall, steel", "Beton rond de twee buizen in de grond (Ø 25 cm, 0.9 m diep)": "Concrete around the two pipes in the ground (Ø 25 cm, 0.9 m deep)", "Paal voor de waslijn: buis 5.1 cm (2 inch), wand 2.0 mm, staal, met schoor": "Washing-line pole: pipe 5.1 cm (2 inch), 2.0 mm wall, steel, with brace", "Beton rond de buis in de grond (Ø 16 cm, 0.7 m diep)": "Concrete around the pipe in the ground (Ø 16 cm, 0.7 m deep)", "Beton rond de voet van de schoor (Ø 25 cm, 0.5 m diep)": "Concrete around the foot of the brace (Ø 25 cm, 0.5 m deep)", "Afvoerput (gruisput) 1.2 × 1.2 m, 0.7 m diep, naast de machine: hier giet je de emmer leeg": "Soak-away pit (gravel pit) 1.2 × 1.2 m, 0.7 m deep, next to the machine: empty the bucket here", "Stijl van het frame: hoekijzer 4 × 4 cm (3 mm), 0.75 m in beton; staat BINNEN de liggende balken (de buitenhoek wijst naar buiten)": "Frame upright: angle iron 4 × 4 cm (3 mm), 0.75 m in concrete; stands INSIDE the horizontal beams (outer corner points outwards)", "Beton rond de stijl (Ø 20 cm, 0.75 m diep)": "Concrete around the upright (Ø 20 cm, 0.75 m deep)", "Knoopplaat (2 platen van 3 mm op elkaar = 6 mm, geboute, niet gelast) tegen de binnenkant van de draagbalk, met gat Ø 2.1 cm voor de HDPE-bus": "Gusset plate (2 plates of 3 mm on top of each other = 6 mm, bolted, not welded) against the inside of the support beam, with a hole Ø 2.1 cm for the HDPE bush", "Wiegarm: stijl achter, hoekijzer 4 × 4 cm (3 mm) (46.5 cm), staat BINNEN de rails tegen de binnenkant; de achterste dwarsbalk en de motorbalk achter zijn er vlak tegenaan gebout": "Cradle arm: rear upright, angle iron 4 × 4 cm (3 mm) (46.5 cm), stands INSIDE the rails; the rear cross beam and the rear motor beam are bolted flat against it", "Wiegarm: stijl aan de opening, hoekijzer 4 × 4 cm (3 mm) (39.4 cm), staat BINNEN de rails tegen de binnenkant; de voorste dwarsbalk is er vlak tegenaan gebout": "Cradle arm: upright at the opening, angle iron 4 × 4 cm (3 mm) (39.4 cm), stands INSIDE the rails; the front cross beam is bolted flat against it", "Wiegarm: binnenbus Ø 18 × 4.2 cm tussen de twee verticale poten (houdt ze op afstand, voorkomt platdrukken als je de as vastdraait)": "Cradle arm: inner sleeve Ø 18 × 4.2 cm between the two vertical legs (keeps them apart, stops them being squeezed when you tighten the axle)", "Wiegarm: steun voor de aanslag aan de opening, hoekijzer 2.5 × 2.5 cm (3 mm) (24 cm), vlak tegen de voorste dwarsbalk gebout (2 bouten M8)": "Cradle arm: support for the stop at the opening, angle iron 2.5 × 2.5 cm (3 mm) (24 cm), bolted flat against the front cross beam (2 bolts M8)", "Wiegarm: harde HDPE-aanslag aan de opening, 6 × 6 × 2.5 cm (stelbaar met sleufgaten; speling 3 mm; raakt alleen de randring)": "Cradle arm: hard HDPE stop at the opening, 6 × 6 × 2.5 cm (adjustable with slots; 3 mm play; only touches the rim ring)", "Wiegarm: drukrolsteun, hoekijzer 2.5 × 2.5 cm (3 mm) (43.3 cm), vlak tegen de motorbalk achter gebout (2 bouten M8) en houdt de as van de drukrol vast": "Cradle arm: pressure roller support, angle iron 2.5 × 2.5 cm (3 mm) (43.3 cm), bolted flat against the rear motor beam (2 bolts M8), holds the pressure roller axle", "Wiegarm: gelagerde drukrol Ø 5 × 2.5 cm tegen de bodem van de ton (draait mee, weinig wrijving; as dwars op de tonas)": "Cradle arm: pressure roller with bearings Ø 5 × 2.5 cm against the bottom of the drum (turns along, little friction; axle across the drum axis)", "Wiegarm: motorhanger, hoekijzer 4 × 4 cm (3 mm) (11.1 cm), staat BINNEN de onderrail tegen de binnenkant; de motorbalk voor is er vlak tegenaan gebout": "Cradle arm: motor hanger, angle iron 4 × 4 cm (3 mm) (11.1 cm), stands INSIDE the bottom rail; the front motor beam is bolted flat against it", "Wiegarm: drukveer Ø 2.2 × 3 cm op de veerbout (eerste motor, op de motorbalk achter): houdt de motorplaat aangedrukt; geeft mee als de ton niet precies rond is": "Cradle arm: compression spring Ø 2.2 × 3 cm on the spring bolt (first motor, on the rear motor beam): keeps the motor plate pressed down; gives way when the drum is not perfectly round", "Wiegarm: drukveer Ø 2.2 × 3 cm op de veerbout (tweede motor, op de motorbalk voor): houdt de motorplaat aangedrukt; geeft mee als de ton niet precies rond is": "Cradle arm: compression spring Ø 2.2 × 3 cm on the spring bolt (second motor, on the front motor beam): keeps the motor plate pressed down; gives way when the drum is not perfectly round", "Afstandsbus Ø 2 cm om de kantelas (6.9 cm: houdt de wieg uit de buurt van het frame, geen vingers bekneld)": "Spacer bush Ø 2 cm on the tilt axle (6.9 cm: keeps the cradle away from the frame, no trapped fingers)", "Heetwatervat RVS 5.7 liter (binnenvat)": "Hot-water tank, stainless steel, 5.7 litres (inner tank)", "Staander van de pers (lang, buitenkant) = paal van de waslijn: buis 5.1 cm (2 inch), wand 2,0 mm, staal": "Press upright (long, outer side) = washing-line pole: pipe 5.1 cm (2 inch), 2.0 mm wall, steel", "Staander van de pers (kort, binnenkant onder de waslijn — steunt de lange paal tegen trekkracht): buis 5.1 cm (2 inch), wand 2,0 mm, staal": "Press upright (short, inner side under the washing line, holds the long pole against pulling): pipe 5.1 cm (2 inch), 2.0 mm wall, steel", "Paal voor de waslijn: buis 5.1 cm (2 inch), wand 2,0 mm, staal, met schoor": "Washing-line pole: pipe 5.1 cm (2 inch), 2.0 mm wall, steel, with brace", "Hoekprofiel (angle iron) 5 × 5 cm (3 mm) (2 × 2 inch), 90 cm lang, rood geverfd, rust met de horizontale poot op de kopse bovenkant van de paal; 1 bout M8 door de paal; 6 gaten voor de 6 waslijnen (horizontale poot, op de paal)": "Angle iron 5 × 5 cm, 3 mm (2 × 2 inch), 90 cm long, painted red, horizontal leg rests on top of the pole; 1 bolt M8 through the pole; 6 holes for the 6 washing lines (horizontal leg, on the pole)", "Hoekprofiel (angle iron) 5 × 5 cm (3 mm) (2 × 2 inch), 90 cm lang, rood geverfd, rust met de horizontale poot op de kopse bovenkant van de paal; 1 bout M8 door de paal; 6 gaten voor de 6 waslijnen (verticale poot, aan de buitenkant van de paal)": "Angle iron 5 × 5 cm, 3 mm (2 × 2 inch), 90 cm long, painted red, horizontal leg rests on top of the pole; 1 bolt M8 through the pole; 6 holes for the 6 washing lines (vertical leg, on the outside of the pole)", "Vrouw": "Woman"}; /* 0.112: volledige Engelse namen per onderdeel (verzoek John 03-12) */
 const NL_FIX=[[/\bIjzeren\b/g,"IJzeren"],[/\bgeboute\b/g,"gebout"],[/\bKontaktslot\b/g,"Contactslot"]];
 function schoon(n){ const nl=n.replace(/;\s*in BOM\*[^)]*/,"").replace(/\s*\([^)]*(besluit|aanname|plek|tekening|BOM|DR\d|stuks)[^)]*\)/g,"").replace(/\s+/g," ").trim(); const nlS=mmToCmTxt(nl); if(isEN3()){ if(EN_NM[nlS]) return LXN(EN_NM[nlS]); return LXN(mmToCmTxt(enPart(nl))); } let o=nlS; NL_FIX.forEach(([a,b])=>{ o=o.replace(a,b); }); return o; }
 function maat(r){ const en=isEN3(); const W=(e,fr,es,sw,tw,su)=>LXT(e,fr,es,sw,tw,su); if(r.vorm==="kabel") return en?W("cable / line","câble / corde","cable / cuerda","waya / kamba","waya / hama","kabili / xɔri"):"kabel"; if(r.vorm==="hoek"){ const d=[+r.lx,+r.ly,+r.lz], L=Math.max(d[0],d[1],d[2]), sm=d.filter((x,i)=>i!==d.indexOf(L)); return (en?W("angle iron ","cornière ","angular ","chuma cha pembe ","dade a ɛwɔ ntwea ","xɛɛri kɔn "):"hoekijzer ")+fmtCm(sm[0])+" × "+fmtCm(sm[1])+" (3 mm), "+(en?W("length ","longueur ","largo ","urefu ","tenten ","kuya "):"lengte ")+fmtCm(L); } if(r.vorm==="schijfgat") return "Ø "+fmtCm(r.lx)+", "+(en?W("hole ","trou ","agujero ","tundu ","tokuru ","dɛ "):"gat ")+"Ø "+fmtCm(r.lz)+", "+(en?W("thickness ","épaisseur ","grosor ","unene ","pipri ","gbeera "):"dikte ")+fmtCm(r.ly); if(r.vorm==="ovaal") return fmtCm(r.lx)+" × "+fmtCm(r.lz)+", "+(en?W("length ","longueur ","largo ","urefu ","tenten ","kuya "):"lengte ")+fmtCm(r.ly); if(r.vorm==="balk"||r.vorm==="wig") return fmtCm(r.lx)+" × "+fmtCm(r.ly)+" × "+fmtCm(r.lz); return "Ø "+fmtCm(r.lx)+(r.d2?(en?W(" (bottom Ø "," (fond Ø "," (fondo Ø "," (chini Ø "," (ase Ø "," (bɔxɔ Ø "):" (onder Ø ")+fmtCm(r.d2)+")":"")+" × "+fmtCm(r.ly); }
@@ -8338,7 +8599,7 @@ function load(k){ if(G) scene.remove(G); if(LAB) scene.remove(LAB); PARTS=[]; AN
   const lp=new THREE.Vector3(fc.x+dx*outR, Math.max(b.max.y+220*lk2, topY+(140+(li%3)*170)*lk2), fc.z+dz*outR); li++;
   r._lab=label(mmToCmTxt(r.label),lp.x,lp.y,lp.z,lk2); r._an=an; const g=new THREE.BufferGeometry().setFromPoints([an,new THREE.Vector3(lp.x,lp.y-36*lk2,lp.z)]); const ln=new THREE.Line(g,LM); ln.renderOrder=8; LAB.add(ln); r._ln=ln;
   const dot=new THREE.Mesh(new THREE.SphereGeometry(12*lk2,10,8),new THREE.MeshBasicMaterial({color:0x2a3a8f,depthTest:false})); dot.position.copy(an); dot.renderOrder=8; LAB.add(dot); r._dot=dot; });
- if(k==="pers") persAnim(rows);
+ if(window.__UL) window.__UL.laden(k); if(k==="pers") persAnim(rows);
  const lb=document.getElementById("maten"); if(lb) LAB.visible=lb.checked;
  const tt=document.getElementById("titel"), tx=document.getElementById("tekst"); if(tt) tt.textContent=LX3("titel",k)||((isEN3()&&TITEL_EN[k])?TITEL_EN[k]:TITEL[k]); if(tx) tx.textContent=LX3("tekst",k)||((isEN3()&&TEKST_EN[k])?TEKST_EN[k]:TEKST[k]);
  const ns=document.getElementById("navsum"); if(ns){ const nmC=(isEN3()&&TITEL_EN[k])?TITEL_EN[k].replace(" in the Compound",""):TITEL[k].replace(" op de binnenplaats",""); ns.textContent=(isEN3()?"Machine: ":"Machine: ")+nmC+(isEN3()?" (tap to switch)":" (tik om te wisselen)"); }
@@ -8360,7 +8621,7 @@ function load(k){ if(G) scene.remove(G); if(LAB) scene.remove(LAB); PARTS=[]; AN
     R=Math.max(90, Math.min(25000, Math.max(sz.x,sz.y,sz.z)*Math.max(2.3,2.3/Math.min(1,cam.aspect)))); /* 0.254: alleen dit onderdeel, beeldvullend */
     pl.querySelectorAll("button").forEach(x=>x.classList.remove("active"));
     b.classList.add("active");
-    if(inf) inf.innerHTML='<b>'+schoon(r.nm)+'</b><br>'+maat(r);
+    zetInfo(r);
     try{ document.getElementById("view").scrollIntoView({behavior:"smooth",block:"nearest"}); }catch(e){}
    };
    pl.appendChild(b);
@@ -8418,7 +8679,7 @@ function persAnim(rows){ const f=n=>PARTS[rows.findIndex(r=>r.nm.startsWith(n))]
   const ab=PY+(D+(t>=0?-50:50))*Math.tan(t)-AH/Math.cos(t)-WH; if(wg) wg.position.y=ab+WH/2; if(tb) tb.position.y=ab-TB/2; const kb=ab-TB; kop.position.y=kb-20; st.position.y=kb-110; const sb=kb-210; sch.position.y=sb+15; const wh=Math.max(5,sb-181);
   was.scale.y=wh/wr.ly; was.position.y=181+wh/2; const hx=PX+1140*Math.cos(t), hy=PY+1140*Math.sin(t); if(lab){ lab.position.set(hx,hy+350,0); if(ar._ln){ ar._ln.geometry.setFromPoints([new THREE.Vector3(hx,hy+50,0),new THREE.Vector3(hx,hy+310,0)]); } if(ar._dot) ar._dot.position.set(hx,hy+50,0); }
   return (isEN3()?LXT((deg>0?"arm up":"arm down")+" · hands at "+fmtCm(hy)+" height · laundry "+fmtCm(wh),(deg>0?"bras levé":"bras baissé")+" · mains à "+fmtCm(hy)+" · linge "+fmtCm(wh),(deg>0?"brazo arriba":"brazo abajo")+" · manos a "+fmtCm(hy)+" · ropa "+fmtCm(wh),(deg>0?"mkono juu":"mkono chini")+" · mikono kwa "+fmtCm(hy)+" · nguo "+fmtCm(wh),(deg>0?"basa wɔ soro":"basa wɔ fam")+" · nsa wɔ "+fmtCm(hy)+" · ntoma "+fmtCm(wh),(deg>0?"bɛlɛxɛ fari":"bɛlɛxɛ bɔxɔ")+" · bɛlɛxɛe "+fmtCm(hy)+" · dugi "+fmtCm(wh)):(deg>0?"arm omhoog":"arm omlaag")+" · handen op "+fmtCm(hy)+" hoog · was "+fmtCm(wh)); }; }
-window.__CAM=(x,y,z,r,h,p)=>{ tgt.set(x,y,z); R=r; th=h; ph=p; place(); };
+window.__PARTS=()=>PARTS; window.__LAB=()=>LAB; window.__CAM=(x,y,z,r,h,p)=>{ tgt.set(x,y,z); R=r; th=h; ph=p; place(); };
 function place(){ cam.position.set(tgt.x+R*Math.sin(ph)*Math.sin(th),tgt.y+R*Math.cos(ph),tgt.z+R*Math.sin(ph)*Math.cos(th)); cam.lookAt(tgt); }
 function resize(){ const w=view.clientWidth,h=view.clientHeight; ren.setSize(w,h); cam.aspect=w/h; cam.updateProjectionMatrix(); }
 const ORDER=["pers","was","besch","start","prem","kist","tap"];
@@ -8438,14 +8699,135 @@ if(!SHOT){
  const ray=new THREE.Raycaster(), mv=new THREE.Vector2();
  el.addEventListener("pointerup",e=>{ delete P[e.pointerId]; pinch=0; mid=null; if(!down||Math.hypot(e.clientX-down.x,e.clientY-down.y)>6) return; const r=el.getBoundingClientRect(); mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1); ray.setFromCamera(mv,cam);
   const hit=ray.intersectObjects(PARTS.filter(p=>p.visible),true)[0]; let o=hit&&hit.object; while(o&&!o.userData.nm&&o.parent) o=o.parent; const u=o&&o.userData;
-  document.getElementById("info").innerHTML=u&&u.nm?'<b>'+schoon(u.nm)+'</b><br>'+maat(u)+'':(isEN3()?'Choose a part for its name and size.':'Kies een onderdeel voor naam en maat.'); });
+  if(u&&u.nm) zetInfo(u); else { INFO_R=null; document.getElementById("info").innerHTML=isEN3()?'Choose a part for its name and size.':'Kies een onderdeel voor naam en maat.'; } });
  el.addEventListener("pointercancel",e=>{ delete P[e.pointerId]; pinch=0; mid=null; });
  el.addEventListener("wheel",e=>{ e.preventDefault(); R=Math.min(40000,Math.max(ISO?60:400,R*(1+Math.sign(e.deltaY)*0.1))); },{passive:false});
  window.addEventListener("resize",resize);
 }
 resize(); const BOUW=(Q.get("mode")==="bouwspel");
 const _h=(window.__H||location.hash.slice(1)); const start=BOUW?"was":(SHOT||(ORDER.includes(_h)?_h:"pers")); load(start);
-let bsTick=null;
+let bsTick=null, ulTick=null;
+/* 0.260 (besluit John 17-12): twee knoppen bij de wasmachine: 'Zo werkt de wasmachine' (bediening in stappen, met beweging) en 'Onderdelen uit elkaar' (explosieweergave) */
+if(!BOUW && !SHOT) (function(){
+ const $=i=>document.getElementById(i), nl=(window.__LANG||Q.get("lang")||"nl")==="nl", T=(a,b)=>nl?a:b, V3=THREE.Vector3;
+ const BUITEN=/^(Voorweekbak|Deksel$|Vrouw|Afvoerput|Pluiszeefje|Emmer|Waterpunt|Kraan|Slang|Staander van de pers|Beton rond de (twee|buis|voet)|Afstandsbus tussen|Bout vork|Opvangbak|Natte was|Persschijf|Losse ronde kop|Tussenblok|Stamper|Schuine kop|Persarm|Handgreep|Paal voor|Hoekprofiel|Bout M8|Waslijn|Ghanese|Wasknijper|T-shirt|Mouw|Schoor van)/;
+ let modus=null, oud=null, machine=start, EX=null, W=null, camG=null, stem=false;
+ $("uw-btn").textContent=T("▶ Zo werkt de wasmachine","▶ How the washing machine works"); $("ue-btn").textContent=T("Onderdelen uit elkaar","Take the parts apart");
+ $("ul-vorige").textContent=T("◀ Vorige","◀ Previous"); $("ul-opnieuw").textContent=T("Nog een keer","Again"); $("ul-sluit").textContent=T("Sluiten","Close"); $("ul-schuiflbl").textContent=T("In elkaar – uit elkaar","Together – apart");
+ const nm=p=>String(p.userData.nm||""), vind=re=>PARTS.filter(p=>re.test(nm(p))), ease=u=>u<=0?0:u>=1?1:u*u*(3-2*u), lerp=(a,b,u)=>a+(b-a)*u, deel=(u,a,b)=>ease((u-a)/(b-a));
+ function cam1(x,y,z,r,h,p){ const a=cam.aspect; r*=a<1?Math.min(1.75,0.92/a):1; let d=(h-th)%(2*Math.PI); if(d>Math.PI) d-=2*Math.PI; if(d<-Math.PI) d+=2*Math.PI; camG={t:performance.now(),f:[tgt.x,tgt.y,tgt.z,R,th,ph],g:[x,y,z,r,th+d,p]}; }
+ ren.domElement.addEventListener("pointerdown",()=>{ camG=null; }); ren.domElement.addEventListener("wheel",()=>{ camG=null; });
+ function bewaar(){ isoleer(null); oud=PARTS.map(p=>({p,o:p.parent,pos:p.position.clone(),q:p.quaternion.clone(),s:p.scale.clone(),m:p.material,v:p.visible})); LAB.visible=false; }
+ function herstel(){ if(!oud) return; oud.forEach(b=>{ if(b.p.parent!==b.o) b.o.add(b.p); b.p.position.copy(b.pos); b.p.quaternion.copy(b.q); b.p.scale.copy(b.s); b.p.material=b.m; b.p.visible=b.v; }); oud=null; [EX,W].forEach(x=>{ if(x&&x.g) scene.remove(x.g); }); EX=null; W=null; if(grid) grid.visible=true; ren.localClippingEnabled=false; LAB.visible=$("maten").checked; }
+ function zeg(t){ try{ speechSynthesis.cancel(); if(!stem||!t) return; const u=new SpeechSynthesisUtterance(t); u.lang=nl?"nl-NL":"en-GB"; u.rate=.92; speechSynthesis.speak(u); }catch(_){} }
+ function stemUI(){ $("ul-stem").textContent=stem?T("Stem: aan","Voice: on"):T("Stem: uit","Voice: off"); $("ul-stem").setAttribute("aria-pressed",String(stem)); }
+ function open(m){ if(modus) sluit(true); bewaar(); modus=m; document.body.classList.add("uitleg",m); $("uitleg").hidden=false; $("ul-schuif").hidden=m!=="expl"; $("ul-knoppen").hidden=m==="expl"; $("ul-stem").hidden=m==="expl"||!window.speechSynthesis; $("ul-tel").textContent=""; resize(); if(m==="expl") maakExpl(); else maakWerk(); try{ (window.self===window.top?$("view"):$("view")).scrollIntoView({block:"start"}); }catch(_){} }
+ function sluit(stil){ if(!modus) return; zeg(""); herstel(); document.body.classList.remove("uitleg","expl","werk"); modus=null; camG=null; $("uitleg").hidden=true; resize(); if(!stil){ heleMachine(); th=window.__th0; ph=window.__ph0; } }
+ $("uw-btn").onclick=()=>open("werk"); $("ue-btn").onclick=()=>open("expl"); $("ul-sluit").onclick=()=>sluit(); $("ul-stem").onclick=()=>{ stem=!stem; stemUI(); if(W) zeg(stem?STAP[W.i].tx:""); }; stemUI();
+ window.__UL={laden:k=>{ if(modus){ zeg(""); oud=null; [EX,W].forEach(x=>{ if(x&&x.g) scene.remove(x.g); }); EX=W=null; document.body.classList.remove("uitleg","expl","werk"); modus=null; $("uitleg").hidden=true; } machine=k; $("wasbar").hidden=k!=="was"; }, stap:i=>zetStap(i), open, sluit, n:()=>STAP.length, zet:(i,u)=>{ zetStap(i); W.vast=u; }};
+ $("wasbar").hidden=machine!=="was";
+
+ /* ---------- uit elkaar ---------- */
+ const C0=new V3(590,1000,-10000), WG=new V3(700,480,-10000);
+ const NAAM=[[/^Zonnepaneel 200/,"Zonnepaneel","Solar panel"],[/^Ijzeren behuizing/,"IJzeren kast","Steel box"],[/^Accu/,"2 Accu's","2 Batteries"],[/^Sleutel.*baard/,"Sleutel","Key"],[/^Ton 120/,"Ton","Drum"],[/^Deksel van de ton/,"Deksel","Lid"],[/^Klemring van/,"Klemring","Clamp ring"],[/^Wiegarm: tweede motor/,"2 Motoren","2 Motors"],[/^Kruisverband/,"Kruisen","Crosses"],[/^Stijl van het frame/,"4 Staanders","4 Posts"],[/^Wiegarm: voorste dwarsbalk/,"Wieg","Cradle"]];
+ function weg(n,c){ const sx=Math.sign(c.x-550)||1, sz=Math.sign(c.z+10000)||1;
+  if(/^Zonnepaneel/.test(n)) return [0,900,0]; if(/^Dwarsligger onder/.test(n)) return [sx*260,600,0];
+  if(/^Ijzeren behuizing/.test(n)) return [0,600,0]; if(/^Kleine plastic/.test(n)) return [40,330,0]; if(/^Accu/.test(n)) return [-60,330,sz*130];
+  if(/^(Sleutel)/.test(n)) return [430,600,60]; if(/^(Contactslot)/.test(n)) return [330,600,60]; if(/^Kontaktslot/.test(n)) return [230,600,60]; if(/^(Tijdklok|Hangslot)/.test(n)) return [230,600,0]; if(/^Noodstop/.test(n)) return [230,600,-60];
+  if(/^Draagbeugel/.test(n)) return [0,180,sz*170]; if(/^Draagbrug/.test(n)) return [sx*560,120,0];
+  if(/^(Kruisverband|Vulplaatje)/.test(n)){ const zij=Math.abs(c.z+10000)>395, v=/^Vul/.test(n)?90:0; return zij?[0,0,sz*(760-v)]:[sx*(820-v),60,0]; }
+  if(/^(Stijl van|Beton rond de stijl)/.test(n)) return [sx*330,0,sz*330];
+  if(/^(Draagbalk|Onderrail)/.test(n)) return [0,/^Onder/.test(n)?-60:40,sz*600]; if(/^V-schoor/.test(n)) return [0,0,sz*700]; if(/^Knoopplaat/.test(n)) return [0,0,sz*(/laag 2/.test(n)?400:480)];
+  if(/^Achterbalk/.test(n)) return [-560,-60,0]; if(/^Rust-aanslag borg/.test(n)) return [0,-60,sz*330]; if(/^Rust-aanslag/.test(n)) return [-60,-60,sz*240];
+  if(/^Kantelas/.test(n)) return [0,0,sz*330]; if(/^Afstandsbus Ø 20/.test(n)) return [0,0,sz*240];
+  const a=d=>[d*.866,d*.5,0]; if(/^Ton 120/.test(n)) return a(760); if(/^Deksel van de ton/.test(n)) return a(1080); if(/^Klemring/.test(n)) return a(1280);
+  return [(c.x-WG.x)*.75,(c.y-WG.y)*.75-60,(c.z-WG.z)*.35]; }
+ function maakExpl(){ const g=new THREE.Group(); scene.add(g); EX={g,e:0,doel:1,it:[],lab:[],t0:performance.now()}; if(grid) grid.visible=false;
+  const pts=[]; PARTS.forEach(p=>{ const n=nm(p); if(BUITEN.test(n)||/^(Kabel |Plastic kabelklem)/.test(n)){ p.visible=false; return; } const c=new THREE.Box3().setFromObject(p).getCenter(new V3()), o=new V3(...weg(n,c)); EX.it.push({p,b:p.position.clone(),o,c}); if(!/bout|Bout|veer|bus |Beton/.test(n)&&o.length()>90) pts.push({c,o}); });
+  EX.pts=pts; const bg=new THREE.BufferGeometry(); bg.setAttribute("position",new THREE.Float32BufferAttribute(new Float32Array(pts.length*6),3)); EX.ln=new THREE.LineSegments(bg,new THREE.LineDashedMaterial({color:0x6b7a99,dashSize:26,gapSize:20,transparent:true,opacity:.75})); EX.ln.frustumCulled=false; g.add(EX.ln);
+  NAAM.forEach(n=>{ const i=EX.it.find(x=>n[0].test(nm(x.p))); if(!i) return; const sp=label(T(n[1],n[2]),0,0,0,cam.aspect<1?2.1:1.3); g.add(sp); const q=n[2]; EX.lab.push({sp,i,dy:q==="Lid"?-470:q==="Clamp ring"?420:q==="Drum"?-60:q==="Solar panel"?200:q==="Steel box"?230:q==="2 Motors"?-260:q==="Cradle"?-480:q==="Key"?-120:q==="4 Posts"?-900:90}); });
+  $("ul-titel").textContent=T("Onderdelen uit elkaar","Parts apart"); $("ul-tekst").textContent=T("Dit heet een explosieweergave. Je ziet hoe alles in elkaar past. Schuif om de machine in en uit elkaar te zetten. Tik op een onderdeel voor de naam en de maat.","This is called an exploded view. You see how everything fits together. Slide to put the machine together and take it apart. Tap a part for its name and size."); $("ul-e").value=100; $("info").textContent=T("Tik op een onderdeel voor de naam en de maat.","Tap a part for its name and size.");
+  cam1(760,1330,-10000,6900,1.02,1.2); }
+ $("ul-e").oninput=e=>{ if(EX){ EX.e=EX.doel=e.target.value/100; } };
+ function tikExpl(){ if(EX.e!==EX.doel){ const u=Math.min(1,(performance.now()-EX.t0-500)/2200); if(u>0) EX.e=ease(u)*EX.doel; if(u>=1) EX.e=EX.doel; }
+  const e=EX.e; EX.it.forEach(x=>x.p.position.copy(x.b).addScaledVector(x.o,e)); const P=EX.ln.geometry.attributes.position; EX.pts.forEach((x,i)=>{ P.setXYZ(i*2,x.c.x,x.c.y,x.c.z); P.setXYZ(i*2+1,x.c.x+x.o.x*e,x.c.y+x.o.y*e,x.c.z+x.o.z*e); }); P.needsUpdate=true; EX.ln.computeLineDistances(); EX.ln.visible=e>.05;
+  EX.lab.forEach(l=>{ l.sp.visible=e>.55; l.sp.position.copy(l.i.c).addScaledVector(l.i.o,e); l.sp.position.y+=l.dy; }); }
+
+ /* ---------- zo werkt de machine ---------- */
+ const PV=new V3(600,700,-10000), TC=new V3(639,722.5,-10000), RT=236, HT=740;
+ const B0={pin:1,kl:0,sl:0,kr:0,V:0,zp:0,sch:0,key:0,klok:0,spin:0,stop:0,kan:0,eV:0,ex:1330,ez:-10040,ey:0,ek:0,uit:0,kf:0};
+ /* elke stap: begin, beweging (u van 0 tot 1), tijd in seconden, camera, tekst */
+ const STAP=[
+  {t:T("Dit is de wasmachine","This is the washing machine"),tx:T("De zon geeft stroom. De motoren draaien de blauwe ton. Jij doet de was en het water erin.","The sun gives power. The motors turn the blue drum. You put in the laundry and the water."),d:6,c:[640,1050,-10000,4300,1.05,1.2],a:(S,u)=>{ S.spin=1; S.kl=1; }},
+  {t:T("Zet de ton vast","Lock the drum"),tx:T("Steek de 2 borgpennen erin, links en rechts. Dan kan de ton niet kantelen.","Put in the 2 locking pins, left and right. Then the drum cannot tilt."),d:4,c:[560,380,-9750,1500,0.45,1.2],hl:/^Rust-aanslag borgpen/,a:(S,u)=>{ S.pin=deel(u,.15,.75); }},
+  {t:T("Doe de kleding erin","Put in the clothes"),tx:T("Doe hooguit 5 kilo droge was in de ton. De sleutel staat uit.","Put at most 5 kilos of dry laundry in the drum. The key is off."),d:6,c:[900,800,-9900,2300,1.0,1.02],a:(S,u)=>{ S.kl=u/.92; }},
+  {t:T("Vul met water","Fill with water"),tx:T("Open de kraan. Doe ongeveer 35 liter water in de ton. Doe de kraan dicht en haal de slang eruit.","Open the tap. Put about 35 litres of water in the drum. Close the tap and take out the hose."),d:8,c:[1030,720,-9850,2400,1.15,1.1],v:{kl:1},hl:/^Kraan: handvat/,a:(S,u)=>{ S.sl=u<.95?1:0; S.kr=deel(u,.05,.15)-deel(u,.82,.9); S.V=35*Math.min(1,Math.max(0,(u-.13)/.71)); }},
+  {t:T("Doe de zeep erbij","Add the soap"),tx:T("Gebruik 50 gram zeep. Dat is genoeg.","Use 50 grams of soap. That is enough."),d:5,c:[980,860,-9950,1800,1.1,1.0],v:{kl:1,V:35},a:(S,u)=>{ S.zp=u; S.sch=deel(u,.6,1)*.25; }},
+  {t:T("Draai de sleutel om","Turn the key"),tx:T("Draai de sleutel in het contactslot. Nu staat de stroom aan. Alleen jij hebt de sleutel.","Turn the key in the key switch. Now the power is on. Only you have the key."),d:4,c:[620,1470,-9960,900,1.25,1.25],v:{kl:1,V:35,sch:.25},hl:/^Sleutel in/,a:(S,u)=>{ S.key=deel(u,.3,.65); }},
+  {t:T("Zet de tijdklok","Set the timer"),tx:T("Draai de knop naar 12 minuten. De klok telt af en stopt de machine.","Turn the knob to 12 minutes. The timer counts down and stops the machine."),d:4,c:[620,1470,-10000,900,1.35,1.25],v:{kl:1,V:35,sch:.25,key:1},hl:/^Tijdklok/,a:(S,u)=>{ S.klok=.8*deel(u,.25,.7); S.spin=deel(u,.75,1); }},
+  {t:T("De ton draait","The drum turns"),tx:T("De was valt steeds naar beneden en wordt zo schoon. Blijf met je handen uit de ton.","The laundry keeps falling down and gets clean. Keep your hands out of the drum."),d:9,c:[780,700,-10000,2300,1.0,1.1],v:{kl:1,V:35,key:1},a:(S,u)=>{ S.spin=1; S.klok=.8*(1-u*.9); S.sch=lerp(.25,1,ease(u)); }},
+  {t:T("Gevaar? Druk op rood","Danger? Press red"),tx:T("Druk op de rode noodstop. Alles stopt meteen.","Press the red emergency stop. Everything stops at once."),d:5,c:[700,1230,-10020,2300,1.15,1.15],v:{kl:1,V:35,key:1,klok:.5,sch:1},hl:/^Noodstop/,a:(S,u)=>{ S.stop=deel(u,.35,.45); S.spin=u<.42?1:0; }},
+  {t:T("Klaar met draaien","Finished turning"),tx:T("Draai de sleutel uit en haal hem eruit. Wacht tot de ton stilstaat.","Turn the key off and take it out. Wait until the drum stands still."),d:5,c:[620,1470,-9960,900,1.25,1.25],v:{kl:1,V:35,key:1,sch:.8},hl:/^Sleutel in/,a:(S,u)=>{ S.key=1-deel(u,.2,.45); S.kf=deel(u,.55,.9); }},
+  {t:T("Maak de ton los","Unlock the drum"),tx:T("Zet de emmer voor de ton. Haal de 2 borgpennen eruit. Houd de ton goed vast.","Put the bucket in front of the drum. Take out the 2 locking pins. Hold the drum firmly."),d:5,c:[800,450,-9800,2100,0.7,1.15],v:{kl:1,V:35,sch:.6,kf:1,ex:1330},hl:/^Rust-aanslag borgpen/,a:(S,u)=>{ S.ex=lerp(1800,1330,deel(u,0,.4)); S.pin=1-deel(u,.5,.9); }},
+  {t:T("Kantel de ton","Tilt the drum"),tx:T("Kantel de ton langzaam naar voren. Het water loopt in de emmer. Is de emmer vol? Stop dan.","Tilt the drum slowly forward. The water runs into the bucket. Is the bucket full? Then stop."),d:9,c:[900,560,-9950,2500,0.55,1.2],v:{kl:1,V:35,sch:.5,kf:1,pin:0},a:(S,u)=>{ S.kan=u<.3?18*deel(u,0,.3):lerp(18,29.5,(u-.3)/.66); if(S.kan>29.5) S.kan=29.5; }},
+  {t:T("Gooi de emmer leeg","Empty the bucket"),tx:T("Zet de ton weer recht. Giet de emmer leeg in de put.","Put the drum back up. Pour the bucket into the pit."),d:7,c:[1400,420,-9900,3100,0.75,1.02],v:{kl:1,V:12,sch:.4,kf:1,pin:0},a:(S,u)=>{ S.kan=29.5*(1-deel(u,0,.22)); const m=deel(u,.25,.5), b=deel(u,.84,1); S.ez=-10040+(m-b)*60; S.ex=1330+(m-b)*330; S.ey=(m-b)*190; S.ek=(deel(u,.5,.66)-deel(u,.78,.88))*112; S.eV=23*(1-deel(u,.54,.76)); }},
+  {t:T("Nog een keer kantelen","Tilt once more"),tx:T("Kantel verder, tot de ton leeg is. Spoel de was daarna in een aparte teil met schoon water.","Tilt further, until the drum is empty. Then rinse the laundry in a separate tub with clean water."),d:7,c:[900,560,-9950,2500,0.55,1.2],v:{kl:1,V:12,sch:.3,kf:1,pin:0},a:(S,u)=>{ S.kan=lerp(0,44,deel(u,0,.85)); }},
+  {t:T("Haal de was eruit","Take out the laundry"),tx:T("Zet de ton recht en zet hem vast met de 2 pennen. Haal de was eruit en breng hem naar de pers.","Put the drum up and lock it with the 2 pins. Take out the laundry and bring it to the press."),d:8,c:[1200,700,-10700,4300,1.55,1.05],v:{kl:1,kf:1,pin:0},a:(S,u)=>{ S.kan=44*(1-deel(u,0,.2)); S.pin=deel(u,.2,.32); S.uit=Math.max(0,(u-.34)/.64); }}
+ ];
+ const MN=3000, MO=(()=>{ let a=7; const r=()=>(a=(a*16807)%2147483647)/2147483647; const o=[]; for(let i=0;i<MN;i++) o.push([RT*Math.sqrt(r())*Math.cos(2*Math.PI*r()),(r()-.5)*HT]); return o; })(), VT=Math.PI*RT*RT*HT/1e6;
+ function hoogtes(fi){ const s=Math.sin(fi), c=Math.cos(fi); return MO.map(m=>m[1]*s+m[0]*c).sort((a,b)=>a-b); }
+ const LIPR=170;
+ function inhoud(fi){ const l=375*Math.sin(fi)-LIPR*Math.cos(fi), h=hoogtes(fi); let i=0; while(i<h.length&&h[i]<l) i++; return i/MN*VT; }
+ function maakWerk(){ ren.localClippingEnabled=true; const g=new THREE.Group(); scene.add(g); W={g,i:0,t0:0,dr:0,last:performance.now(),vast:null};
+  const wieg=/^(Wiegarm|Steunwiel|Ton 120|Deksel van de ton|Klemring|Afstandsbus Ø 20|Kantelas)/, trommel=/^(Ton 120|Deksel van de ton|Klemring)/;
+  const A=new THREE.Group(); A.position.copy(PV); g.add(A); const D=new THREE.Group(); D.position.copy(TC).sub(PV); D.rotation.z=-60*D2R; A.add(D); const S=new THREE.Group(); D.add(S); g.updateMatrixWorld(true);
+  W.A=A; W.D=D; W.S=S; W.wiel=[]; PARTS.forEach(p=>{ const n=nm(p); if(trommel.test(n)) S.attach(p); else if(wieg.test(n)){ A.attach(p); if(/frictiewiel/.test(n)) W.wiel.push([p,3.2,p.quaternion.clone()]); if(/^Steunwiel Ø|binnenbus/.test(n)) W.wiel.push([p,3.2,p.quaternion.clone()]); } if(/^(Ghanese|T-shirt|Mouw|Wasknijper|Waslijn)/.test(n)) p.visible=false; });
+  const ton=vind(/^Ton 120/)[0], tm=new THREE.MeshLambertMaterial({color:0x3d6fb3,transparent:true,opacity:.34,side:THREE.DoubleSide,depthWrite:false}); W.ton=ton; W.bodem=ton.children[0]; W.bodemM=W.bodem&&W.bodem.material; ton.material=tm; if(W.bodem) W.bodem.material=tm;
+  const L=(c,o)=>new THREE.MeshLambertMaterial(Object.assign({color:c},o||{}));
+  for(let i=0;i<3;i++){ const b=new THREE.Mesh(new THREE.CylinderGeometry(25,25,600,14),L(0xeef2f7)), h=i*2*Math.PI/3; b.position.set(208*Math.cos(h),-40,208*Math.sin(h)); S.add(b); }
+  W.vl=new THREE.Plane(new V3(0,-1,0),0); W.wat=new THREE.Mesh(new THREE.CylinderGeometry(RT-2,RT-2,HT,40),new THREE.MeshLambertMaterial({color:0x3fa7e0,transparent:true,opacity:.5,side:THREE.DoubleSide,clippingPlanes:[W.vl],depthWrite:false})); D.add(W.wat);
+  const og=new THREE.BufferGeometry(); og.setAttribute("position",new THREE.Float32BufferAttribute(new Float32Array(50*3),3)); const ix=[]; for(let i=0;i<24;i++){ const a=i*2; ix.push(a,a+1,a+2,a+1,a+3,a+2); } og.setIndex(ix); W.opp=new THREE.Mesh(og,new THREE.MeshBasicMaterial({color:0x8fd0f2,transparent:true,opacity:.75,side:THREE.DoubleSide,depthWrite:false})); W.opp.frustumCulled=false; g.add(W.opp);
+  const KL=[0xe07a5f,0xf2c200,0xd93a30,0x1baf7a,0xf7f7f7,0xe0782f,0x7a4fb5,0xf2c200]; W.kl=KL.map((k,i)=>{ const m=new THREE.Mesh(new THREE.SphereGeometry(62,14,10),L(k)); m.scale.set(1.1,.5,.85); g.add(m); return m; });
+  W.sch=[]; for(let i=0;i<36;i++){ const m=new THREE.Mesh(new THREE.SphereGeometry(13+(i*7)%15,10,8),L(0xffffff)); g.add(m); W.sch.push(m); }
+  W.str=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshLambertMaterial({color:0x3fa7e0,transparent:true,opacity:.8})); W.str.frustumCulled=false; g.add(W.str);
+  W.schep=new THREE.Mesh(new THREE.CylinderGeometry(38,26,50,20,1,true),L(0xd9480f,{side:THREE.DoubleSide})); g.add(W.schep); W.krl=[]; for(let i=0;i<22;i++){ const m=new THREE.Mesh(new THREE.SphereGeometry(6,8,6),L(0xffffff)); g.add(m); W.krl.push(m); }
+  W.em=vind(/^Emmer 25 L om/)[0]; W.eg=new THREE.Group(); g.add(W.eg); W.eg.position.set(1330,0,-10040); g.updateMatrixWorld(true); W.eg.attach(W.em); W.ew=new THREE.Mesh(new THREE.CylinderGeometry(154,154,1,32),new THREE.MeshLambertMaterial({color:0x3fa7e0,transparent:true,opacity:.85})); W.eg.add(W.ew);
+  W.kg=new THREE.Group(); W.kg.position.set(617,1493,-9890); g.add(W.kg); W.ck=new THREE.Group(); W.ck.position.set(621,1493,-10000); g.add(W.ck); g.updateMatrixWorld(true); vind(/^Sleutel in/).forEach(p=>W.kg.attach(p)); vind(/^Tijdklok/).forEach(p=>W.ck.attach(p));
+  W.ns=vind(/^Noodstop/)[0]; W.nsx=W.ns.position.x; W.pin=vind(/^Rust-aanslag borgpen/).map(p=>[p,p.position.z,p.position.z<-10000?-1:1]); W.slang=vind(/^Slang/)[0]; W.hv=vind(/^Kraan: handvat/)[0]; W.kab=vind(/^Kabel van de behuizing naar/)[0];
+  vind(/^Vrouw/).forEach(p=>{ p.position.x+=1960; p.position.z-=180; }); vind(/^(Kruisverband)/).forEach(p=>{}); zetStap(0); }
+ function zetStap(i){ if(!W) return; i=Math.max(0,Math.min(STAP.length-1,i)); W.i=i; W.t0=performance.now(); W.vast=null; const s=STAP[i]; $("ul-titel").textContent=s.t; $("ul-tekst").textContent=s.tx; $("ul-tel").textContent=(i+1)+" / "+STAP.length; $("ul-vorige").disabled=i===0; $("ul-volgende").textContent=i===STAP.length-1?T("Opnieuw ▶","Restart ▶"):T("Volgende ▶","Next ▶"); cam1(...s.c); zeg(s.t+". "+s.tx);
+  if(W.hl) W.hl.forEach(x=>{ x[0].material=x[1]; }); W.hl=s.hl?vind(s.hl).map(p=>{ const o=p.material, m=o.clone(); m.emissive=new THREE.Color(0xff7a00); p.material=m; return [p,o,m]; }):null; }
+ $("ul-vorige").onclick=()=>zetStap(W.i-1); $("ul-opnieuw").onclick=()=>zetStap(W.i); $("ul-volgende").onclick=()=>zetStap(W.i===STAP.length-1?0:W.i+1);
+ const M4=new THREE.Matrix4(), bez=(a,b,c,u,o)=>o.set((1-u)*(1-u)*a.x+2*u*(1-u)*b.x+u*u*c.x,(1-u)*(1-u)*a.y+2*u*(1-u)*b.y+u*u*c.y,(1-u)*(1-u)*a.z+2*u*(1-u)*b.z+u*u*c.z);
+ function tikWerk(){ const nu=performance.now(), dt=Math.min(.06,(nu-W.last)/1000); W.last=nu; const s=STAP[W.i], u=W.vast!=null?W.vast:Math.min(1,(nu-W.t0)/1000/s.d), tt=nu/1000, S=Object.assign({},B0,s.v||{}); s.a(S,u);
+  /* kantelen en draaien */
+  W.A.rotation.z=-S.kan*D2R; W.dr+=S.spin*dt*4.9; W.S.rotation.y=W.dr; const Qy=new THREE.Quaternion(); W.wiel.forEach(w=>{ Qy.setFromAxisAngle(new V3(0,1,0),-W.dr*w[1]); w[0].quaternion.copy(w[2]).multiply(Qy); }); W.A.updateMatrixWorld(true); if(W.kab) W.kab.visible=S.kan<3;
+  W.pin.forEach(p=>{ p[0].position.z=p[1]+p[2]*(1-S.pin)*230; p[0].visible=S.pin>.02; });
+  W.kg.rotation.x=-S.key*Math.PI/2; W.kg.position.x=617+S.kf*120; W.kg.visible=S.kf<.97; W.ck.rotation.x=-S.klok*2*Math.PI*.83; W.ns.position.x=W.nsx-S.stop*14; W.slang.visible=S.sl>0; W.hv.rotation.y=S.kr*Math.PI/2;
+  if(W.hl) W.hl.forEach(x=>{ x[2].emissiveIntensity=.35+.35*Math.sin(tt*5); });
+  /* water in de ton: blijft waterpas, ook bij kantelen; loopt over de rand als de ton te schuin staat */
+  const fi=(30-S.kan)*D2R, dc=TC.clone().sub(PV).applyAxisAngle(new V3(0,0,1),-S.kan*D2R).add(PV); let V=S.V, loopt=0; if(S.kan>2&&V>0){ const k=inhoud(fi); if(k<V){ loopt=Math.min(1,(V-k)/2); if(W.i===11) S.eV=Math.min(23.5,V-k); if(W.i===13) S.eV=Math.min(12,V-k); V=k; } if(u>=1||V<.7) loopt=0; }
+  const aan=V>.4; W.wat.visible=W.opp.visible=aan; let Y=0; if(aan){ const h=hoogtes(fi); Y=dc.y+h[Math.min(MN-1,Math.floor(V/VT*MN))]; W.vl.constant=Y; const P=W.opp.geometry.attributes.position, sn=Math.sin(fi), cs=Math.cos(fi); for(let i=0;i<=24;i++){ const z=-(RT-3)+i*(2*(RT-3))/24, p=Math.sqrt(Math.max(0,(RT-3)**2-z*z)), d=Y-dc.y; let lo=-HT/2, hi=HT/2; if(Math.abs(sn)>.02){ const a=(d-p*cs)/sn, b=(d+p*cs)/sn; lo=Math.max(lo,Math.min(a,b)); hi=Math.min(hi,Math.max(a,b)); } if(hi<lo) hi=lo=(hi+lo)/2; [lo,hi].forEach((q,j)=>{ const n=(d-q*sn)/cs; P.setXYZ(i*2+j,dc.x+q*cs-n*sn,Y,-10000+z); }); } P.needsUpdate=true; }
+  /* kleding: naar binnen, rollen in de ton, naar de pers */
+  const as=new V3(Math.cos(fi),Math.sin(fi),0), op=new V3(-Math.sin(fi),Math.cos(fi),0), mond=dc.clone().addScaledVector(as,430).addScaledVector(op,40), van=new V3(1650,420,-10350), hoog=new V3(1400,1350,-10150), pers=new V3(1705,520,-11600), tp=new V3(1500,1400,-10900);
+  W.kl.forEach((m,i)=>{ const n=W.kl.length, rust=new V3().copy(dc).addScaledVector(as,-250+((i*97)%330)).addScaledVector(op,-165+(i%3)*28); rust.z=-10000+((i*53)%200)-100; let v=true;
+   const wi=Math.min(1,Math.max(0,S.kl*(n+1.5)-i)/2.5); if(S.uit>0){ const w=Math.min(1,Math.max(0,S.uit*(n+1.5)-i)/2.5); if(w<=.18) m.position.lerpVectors(rust,mond,w/.18); else bez(mond,tp,pers,(w-.18)/.82,m.position); if(w>=1) v=i>n-4; }
+   else if(wi<1){ v=wi>0; if(wi<.8) bez(van,hoog,mond,wi/.8,m.position); else m.position.lerpVectors(mond,rust,(wi-.8)/.2); }
+   else if(S.spin>.5){ const f=((tt*.78+i/n)%1), rr=165; let a,b; if(f<.6){ const h=-Math.PI/2+f/.6*2.5; a=Math.cos(h)*rr; b=Math.sin(h)*rr; } else { const h0=-Math.PI/2+2.5, g=(f-.6)/.4; a=lerp(Math.cos(h0)*rr,0,g); b=lerp(Math.sin(h0)*rr,-rr,g*g); } m.position.copy(dc).addScaledVector(as,-250+((i*97)%400)).addScaledVector(op,b); m.position.z=-10000-a; m.rotation.x=f*6; }
+   else m.position.copy(rust); if(!(S.spin>.5)) m.rotation.set(i,i*2,0); m.visible=v; });
+  /* schuim */
+  W.sch.forEach((m,i)=>{ const q=S.sch*W.sch.length; m.visible=aan&&i<q; if(!m.visible) return; const z=(((i*61)%100)/50-1)*170, p=Math.sqrt(RT*RT-z*z)-25, f=((i*37)%100)/100; const d=Y-dc.y, sn=Math.sin(fi), cs=Math.cos(fi); let lo=-HT/2+20, hi=HT/2-30; if(Math.abs(sn)>.02){ const a=(d-p*cs)/sn, b=(d+p*cs)/sn; lo=Math.max(lo,Math.min(a,b)); hi=Math.min(hi,Math.max(a,b)); } const qz=lerp(lo,Math.max(lo,hi),f), n=(d-qz*sn)/cs; m.position.set(dc.x+qz*cs-n*sn,Y+4+S.spin*9*Math.sin(tt*6+i),-10000+z); });
+  /* zeep */
+  const zp=S.zp>0&&S.zp<1; W.schep.visible=zp; if(zp){ const k=deel(S.zp,.02,.28), w=deel(S.zp,.3,.45); W.schep.position.set(lerp(1500,1065,k),lerp(700,1090,k),-9960); W.schep.rotation.z=w*1.9; W.krl.forEach((m,i)=>{ const f=(S.zp-.4-i*.011)/.22; m.visible=f>0&&f<1; m.position.set(1010-f*140+(i%5)*9,1075-f*310,-9960-(i%7)*10); }); } else W.krl.forEach(m=>{ m.visible=false; });
+  /* emmer en waterstraal */
+  W.eg.position.set(S.ex,S.ey,S.ez); W.eg.rotation.x=S.ek*D2R; W.ew.visible=S.eV>.3; const eh=S.eV/25*370; W.ew.scale.y=Math.max(1,eh); W.ew.position.y=8+eh/2;
+  let P=null; if(loopt>.02){ const l=dc.clone().addScaledVector(as,377).addScaledVector(op,-LIPR), e=new V3(1215,Math.max(60,30+eh),-10020); P=[]; const h=Math.max(80,l.y-e.y); for(let k=0;k<=8;k++){ const f=k/8; P.push(new V3(lerp(l.x,e.x,f),l.y+6-h*f*f,lerp(-10000,e.z,f))); } W.str.userData.r=7+13*loopt; }
+  else if(S.ek>70&&S.eV>.4){ const l=new V3(0,395,160).applyMatrix4(W.eg.matrixWorld); P=[]; for(let k=0;k<=8;k++){ const f=k/8; P.push(new V3(l.x+120*f,l.y-(l.y+250)*f*f,l.z+170*f)); } W.str.userData.r=22; }
+  else if(W.i===3&&S.kr>.5){ P=[]; const l=new V3(938,895,-10000), b=Math.max(Y,480); for(let k=0;k<=6;k++){ const f=k/6; P.push(new V3(l.x-90*f,l.y-(l.y-b)*f*f,-10000)); } W.str.userData.r=11; }
+  W.str.visible=!!P; if(P){ W.str.geometry.dispose(); W.str.geometry=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P),14,W.str.userData.r,8); } }
+ ulTick=()=>{ if(camG){ const u=ease((performance.now()-camG.t)/1100), f=camG.f, g=camG.g; tgt.set(lerp(f[0],g[0],u),lerp(f[1],g[1],u),lerp(f[2],g[2],u)); R=lerp(f[3],g[3],u); th=lerp(f[4],g[4],u); ph=lerp(f[5],g[5],u); if(u>=1) camG=null; } if(EX) tikExpl(); if(W) tikWerk(); };
+})();
+
 if(BOUW && !SHOT){
  document.body.classList.add("bouwspel");
  const bsTop=document.getElementById("bs-top"), bsPanel=document.getElementById("bs-panel"), bubEl=document.getElementById("bs-bubble");
@@ -8497,8 +8879,8 @@ if(BOUW && !SHOT){
   {cut:"40",re:/^(Wiegarm: (steundwarsbalk|voorste dwarsbalk|achterste dwarsbalk|motorbalk|motorhanger|steun voor de aanslag|harde HDPE-aanslag|drukrolsteun)|Rust-aanslag(?! borgpen))/},
   {cut:null,re:/^(Steunwiel|Wiegarm: (binnenbus|gelagerde drukrol)|Kantelas|Afstandsbus|Rust-aanslag borgpen)/},
   {cut:null,re:/^Wiegarm: (motorplaat|motor 24 V|tweede motor|frictiewiel|veerbout|drukveer)/},
-  {cut:null,re:/^(Ton 120 liter|Rand van de ton)/,cam:"frame"},
-  {cut:null,re:/^(Ijzeren behuizing|Kleine plastic behuizing|Accu 12 V|Hangslot|Kontaktslot|Noodstop|Kabel |Plastic kabelklem)/},
+  {cut:null,re:/^(Ton 120 liter|Deksel van de ton|Klemring)/,cam:"frame"},
+  {cut:null,re:/^(Ijzeren behuizing|Kleine plastic behuizing|Accu 12 V|Hangslot|Kontaktslot|Noodstop|Contactslot|Sleutel|Tijdklok|Kabel |Plastic kabelklem)/},
   {cut:null,re:/^(Zonnepaneel 200 Wp|Emmer 25 L)/},
   {cut:"50",re:/^(Staander van de pers|Beton rond de twee buizen|Afstandsbus tussen|Bout vork)/,cam:"press"},
   {cut:null,re:/^(Opvangbak|Emmer met gaatjes|Natte was|Persschijf|Losse ronde kop|Tussenblok|Stamper|Schuine kop|Persarm|Handgreep)/,cam:"press"},
@@ -8760,7 +9142,7 @@ if(BOUW && !SHOT){
    st.items.forEach(it=>{
     it.o.scale.copy(it.origScale);
     // Keep uncut steel, cables, washing lines, clothes, and press/water items hidden until their build step (or neatly on courtyard mat for machine parts)
-    const onMat=(st.idx>=9 && st.idx<=13 && !it.isCable && !/Rand van de ton/.test(it.nm));
+    const onMat=(st.idx>=9 && st.idx<=13 && !it.isCable && !/Deksel van de ton|^Klemring/.test(it.nm));
     if(!onMat){
      it.o.visible=false;
      it.o.position.copy(it.origPos); it.o.rotation.copy(it.origRot);
@@ -8972,7 +9354,7 @@ if(BOUW && !SHOT){
    it._fromPos=it.stagePos?it.stagePos.clone():startOrigin.clone();
    it._fromRot=it.stageRot?it.stageRot.clone():new THREE.Euler(0,0,Math.PI/2);
    if(st.cut){ it.o.visible=false; }
-   else if(it.isCable || /Rand van de ton|Waslijn/.test(it.nm)){ it.o.visible=true; it.o.scale.set(0.01,0.01,0.01); }
+   else if(it.isCable || /Deksel van de ton|^Klemring|Waslijn/.test(it.nm)){ it.o.visible=true; it.o.scale.set(0.01,0.01,0.01); }
    else if(!it.stagePos){ it.o.visible=true; it.o.position.copy(it._fromPos); }
   });
   anim={st,stock,oldFrac,newFrac,cutX,t0:performance.now(),cutDur:st.cut?1.0:0,moveDur:1.3};
@@ -9013,7 +9395,7 @@ if(BOUW && !SHOT){
   st.items.forEach(it=>{
    it.o.visible=true;
    if(it.isCable || /^Waslijn/.test(it.nm)){ it.o.scale.setScalar(Math.max(0.01,e)); return; }
-   if(/Rand van de ton/.test(it.nm)){ it.o.scale.copy(it.origScale).multiplyScalar(Math.max(0.01,e)); it.o.position.copy(it.origPos); it.o.rotation.copy(it.origRot); return; }
+   if(/Deksel van de ton|^Klemring/.test(it.nm)){ it.o.scale.copy(it.origScale).multiplyScalar(Math.max(0.01,e)); it.o.position.copy(it.origPos); it.o.rotation.copy(it.origRot); return; }
    it.o.position.lerpVectors(it._fromPos,it.origPos,e);
    it.o.position.y+=Math.sin(e*Math.PI)*340;
    it.o.rotation.set(
@@ -9031,7 +9413,7 @@ if(BOUW && !SHOT){
  window.__BS={game:()=>game,icon:()=>GAMES[game].icons[curStep],step:()=>curStep,total:()=>STEPS.length,word:()=>curStep<STEPS.length?BS_WORDS[curStep][0]:"",inst:()=>INSTS[instIdx],womanShown:()=>womanShown,skipToEnd:()=>{ anim=null; STEPS.forEach(st=>st.items.forEach(it=>{ it.o.visible=true; it.o.position.copy(it.origPos); it.o.rotation.copy(it.origRot); it.o.scale.copy(it.origScale); })); curStep=STEPS.length; startRound(); }};
 }
 if(SHOT){ LAB.visible=Q.get("lab")==="1"; grid.visible=false; const v=Q.get("v"); if(v==="zij"){th=0;ph=Math.PI/2;} else if(v==="boven"){th=0;ph=0.06;} else if(v==="voor"){th=-Math.PI/2;ph=Math.PI/2;} }
-(function loop(){ if(bsTick) bsTick(); place(); ren.render(scene,cam); miniTeken(); if(!SHOT) requestAnimationFrame(loop); else window.__done=true; })();
+(function loop(){ if(bsTick) bsTick(); if(ulTick) ulTick(); place(); ren.render(scene,cam); miniTeken(); if(!SHOT) requestAnimationFrame(loop); else window.__done=true; })();
 })();
 </script>
 
@@ -9097,5 +9479,5 @@ if(SHOT){ LAB.visible=Q.get("lab")==="1"; grid.visible=false; const v=Q.get("v")
  function go(){ tree(document.body); mo.observe(document.body,{childList:true,subtree:true,characterData:true}); }
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go(); })();
 </script>
-<script src="teller.js?v=0.260"></script>
+<script src="teller.js?v=0.261"></script>
 </body></html>
