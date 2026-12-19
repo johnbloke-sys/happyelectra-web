@@ -1,19 +1,19 @@
-const CACHE_NAME = 'zonton-pwa-v2-0267';
+const CACHE_NAME = 'zonton-pwa-v2-0268';
 /* 0.163: alleen wat nodig is om de site te openen; de 3D-pagina en de vertalingen worden pas geladen als iemand ze kiest.
    0.165 (besluit John 11-12): de startpagina maar één keer opslaan, en de Try-out Show pas als iemand hem opent (dan bewaart de offline-opslag hem vanzelf). 
    0.176: hersteld (was per ongeluk leeg sinds 0.169); het bestand met de getallen (rekenhart.js) ook meteen opslaan.
    0.180: ook de gedeelde rekensom (wassom.js). 0.181: veranderd.js. 0.189: mijlpalen.js. 0.241: wat-als/teaser.html. 0.247: wat-als/trailer.html.
-   0.267: de leefstijl-app (map lifestyle/) heeft een eigen offline-opslag (he-leefstijl-…); die wordt hier niet gewist. */
+   0.268: de leefstijl-app (map lifestyle/) heeft een eigen offline-opslag (he-leefstijl-…); die wordt hier niet gewist. */
 const CORE_ASSETS = [
   './',
   './manifest.json',
   './icon-192.png',
-  './rekenhart.js?v=0.267',
-  './teller.js?v=0.267',
-  './games/punten.js?v=0.267',
-  './wassom.js?v=0.267',
-  './veranderd.js?v=0.267',
-  './mijlpalen.js?v=0.267',
+  './rekenhart.js?v=0.268',
+  './teller.js?v=0.268',
+  './games/punten.js?v=0.268',
+  './wassom.js?v=0.268',
+  './veranderd.js?v=0.268',
+  './mijlpalen.js?v=0.268',
   './wat-als/teaser.html',
   './wat-als/trailer.html'
 ];
