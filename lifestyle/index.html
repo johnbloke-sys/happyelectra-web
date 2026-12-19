@@ -486,7 +486,7 @@ function fillSearch(){
   el.innerHTML='<div class="sp-top"><span class="small">'+esc(T("LS_T_972"))+'</span><button data-act="srchClose">'+esc(T("LS_T_970"))+'</button></div><div class="sp-scroll">'+(any?out:'<p class="small" style="padding:12px 2px">'+esc(T("LS_T_822"))+"</p>")+"</div>";
 }
 document.addEventListener("focusin",function(e){if(e.target&&e.target.id==="q"){document.body.classList.add("typing");if(!SOPEN){SOPEN=true;fillSearch();}}});
-document.addEventListener("focusout",function(e){if(e.target&&e.target.id==="q")setTimeout(function(){document.body.classList.remove("typing");},150);});
+document.addEventListener("focusout",function(e){if(e.target&&e.target.id==="q")setTimeout(function(){document.body.classList.remove("typing");fitNav();},150);});
 document.addEventListener("input",function(e){if(e.target&&e.target.id==="q")fillSearch();});
 var PICK=null;
 R.portion=function(){
@@ -621,7 +621,7 @@ R.wipe=function(){
 /* onderbalk: elk label past altijd met wat lucht in zijn knop, ook bij grotere Android-lettergrootte */
 function fitNav(){
   try{document.querySelectorAll(".nav button span").forEach(function(sp){
-    var b=sp.parentNode;sp.style.fontSize="";var cs=getComputedStyle(b),avail=b.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-6,fs=parseFloat(getComputedStyle(sp).fontSize);
+    var b=sp.parentNode;sp.style.fontSize="";if(!b.clientWidth)return;var cs=getComputedStyle(b),avail=b.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-6,fs=parseFloat(getComputedStyle(sp).fontSize);
     while(sp.scrollWidth>avail&&fs>8){fs-=0.5;sp.style.fontSize=fs+"px";}
   });}catch(e){}
 }
