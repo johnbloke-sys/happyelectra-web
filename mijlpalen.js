@@ -1,6 +1,6 @@
 /* Wat is er nieuw: gemaakt uit het tabblad '04.19 Mijlpalen site (bezoekers)' van de Google Sheet;
    niet met de hand aanpassen, maar in de sheet en dan opnieuw bouwen. */
-window.HE_MIJLPALEN=[
+window.HE_MIJLPALEN=[{"d": "2026-12-20", "nl": "Leefstijl-app verfijnd: eigen vochtdoel in je profiel, tijdstippen alleen nog in Overzicht, koffie en thee tellen niet mee voor vasten, eetlepels als standaard bij gekookte peulvruchten, Terug-knop boven de app en open vensters sluiten vanzelf bij wisselen.", "en": "Lifestyle app refined: own fluid target in your profile, timestamps shown only in Overview, coffee and tea no longer count towards fasting, tablespoons as default for cooked legumes, Back button above the app and open panels close automatically when switching."},
 {
  "d": "2026-12-19",
  "nl": "Eigen maanfasen: bij de maancyclus kun je nu je eigen schema invullen, met vinkjes voor wat je wilt bijhouden en één korte regel per fase. Het voorbeeld van John kun je terugzetten.",

@@ -1,5 +1,5 @@
 /* Leefstijl-app: eigen offline-opslag, alleen voor de map /lifestyle/. Eerst internet, anders de bewaarde versie. */
-const LS_CACHE = 'he-leefstijl-v0281';
+const LS_CACHE = 'he-leefstijl-v0282';
 const LS_CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(LS_CACHE).then((c) => c.addAll(LS_CORE)).then(() => self.skipWaiting()));
