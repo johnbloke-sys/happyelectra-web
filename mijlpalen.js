@@ -3,6 +3,11 @@
 window.HE_MIJLPALEN=[
 {
  "d": "2026-12-21",
+ "nl": "Atelier-tip live (DC-T0b): Data Collectors kunnen nu naast binnenplaatsen (DC-T0) ook direct geschikte naai-ateliers aanmelden via 8 korte vragen, tegen dezelfde vergoeding.",
+ "en": "Workshop tip live (DC-T0b): alongside compounds (DC-T0), Data Collectors can now also submit suitable sewing workshops via 8 short questions, for the same fee."
+},
+{
+ "d": "2026-12-21",
  "nl": "8 focussteden live: naast Kumasi, Kitale, Conakry en Dakar zijn nu ook Lagos (Nigeria), Nairobi (Kenia), Kampala (Oeganda) en Kigali (Rwanda) kiesbaar op de startpagina en bij Geld verdienen.",
  "en": "8 focus cities live: alongside Kumasi, Kitale, Conakry and Dakar, you can now also choose Lagos (Nigeria), Nairobi (Kenya), Kampala (Uganda) and Kigali (Rwanda) on the home page and Earn."
 },
