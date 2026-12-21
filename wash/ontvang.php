@@ -25,6 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['controle'])) {
     'google_adres_ingevuld' => $urlIngevuld,
     'sleutel_ingevuld' => $sleutelIngevuld,
     'reservekopie_schrijfbaar' => $backupOk,
+    'fotos_mogelijk' => $backupOk && function_exists('getimagesizefromstring'),
   ]);
   exit;
 }
@@ -93,6 +94,29 @@ if (!empty($WASH_SLEUTEL)) {
   }
 }
 
+// 0.300: foto's (data:image/...) werden op 2000 tekens afgekapt. Nu bewaren we ze buiten de webmap
+// en gaat alleen een korte link naar de Sheet. De naam komt uit de inhoud: niet te raden, en nooit dubbel.
+function he_foto($v) {
+  global $BACKUP_FILE;
+  if (!preg_match('#^data:image/(jpeg|png|webp);base64,#', $v, $m)) { return '(foto niet leesbaar)'; }
+  $bytes = base64_decode(substr($v, strlen($m[0])), true);
+  if ($bytes === false || strlen($bytes) < 100 || strlen($bytes) > 450000) { return '(foto niet leesbaar)'; }
+  $info = @getimagesizefromstring($bytes);
+  $ext = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
+  if (!$info || !isset($ext[$info['mime']]) || $info[0] > 4000 || $info[1] > 4000) { return '(foto niet leesbaar)'; }
+  if (empty($BACKUP_FILE)) { return '(foto niet bewaard: map ontbreekt)'; }
+  $dir = dirname($BACKUP_FILE) . '/fotos';
+  if (!is_dir($dir)) { @mkdir($dir, 0750, true); }
+  if (!is_dir($dir) || !is_writable($dir)) { return '(foto niet bewaard: map niet schrijfbaar)'; }
+  $vrij = @disk_free_space($dir);
+  if ($vrij !== false && $vrij < 1073741824) { return '(foto niet bewaard: schijf bijna vol)'; }
+  $naam = substr(hash('sha256', $bytes), 0, 40) . '.' . $ext[$info['mime']];
+  if (!is_file($dir . '/' . $naam) && @file_put_contents($dir . '/' . $naam, $bytes, LOCK_EX) !== strlen($bytes)) {
+    @unlink($dir . '/' . $naam);
+    return '(foto niet bewaard)';
+  }
+  return 'https://happyelectra.africa/wash/foto.php?f=' . $naam;
+}
 // 0.122: elk veld maximaal 2000 tekens; formules (= + - @) worden gewone tekst
 function he_schoon($v, $diepte = 0) {
   if ($diepte > 5) { return null; }
@@ -102,6 +126,7 @@ function he_schoon($v, $diepte = 0) {
     return $uit;
   }
   if (is_string($v)) {
+    if (strncmp($v, 'data:image/', 11) === 0) { return he_foto($v); }
     $v = mb_substr($v, 0, 2000);
     if ($v !== '' && strpos("=+-@\t\r", $v[0]) !== false) { $v = "'" . $v; }
   }

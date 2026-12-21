@@ -3,6 +3,11 @@
 window.HE_MIJLPALEN=[
 {
  "d": "2026-12-21",
+ "nl": "Naaien erbij: een eigen knop, 18 vragen voor kleermakers, een tekening met 4 werkplekken en een eerlijk rekenvoorbeeld. Het is een ontwerp.",
+ "en": "Sewing added: its own button, 18 questions for tailors, a drawing with 4 workplaces and an honest sample calculation. It is a design."
+},
+{
+ "d": "2026-12-21",
  "nl": "Atelier-tip live (DC-T0b): Data Collectors kunnen nu naast binnenplaatsen (DC-T0) ook direct geschikte naai-ateliers aanmelden via 8 korte vragen, tegen dezelfde vergoeding.",
  "en": "Workshop tip live (DC-T0b): alongside compounds (DC-T0), Data Collectors can now also submit suitable sewing workshops via 8 short questions, for the same fee."
 },
