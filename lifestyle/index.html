@@ -408,9 +408,9 @@ function migrateData(s){
 function backupBeforeMigrate(raw){
   try{
     var d=new Date(),m=d.getMonth()+1,dd=d.getDate(),stamp=d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(dd<10?"0":"")+dd;
-    localStorage.setItem(KEY+"_backup_"+stamp,raw);
+    var bk=KEY+"_backup_"+stamp;if(localStorage.getItem(bk)!==null&&localStorage.getItem(bk)!==raw)bk+="_"+("00000"+(d.getHours()*3600+d.getMinutes()*60+d.getSeconds())).slice(-5);if(localStorage.getItem(bk)===null)localStorage.setItem(bk,raw); /* 0.298: tweede keer op een dag krijgt een eigen naam, de eerste kopie blijft staan */
     var old=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(KEY+"_backup_")===0)old.push(k);}
-    old.sort();while(old.length>3){localStorage.removeItem(old.shift());}
+    old.sort();while(old.length>5){localStorage.removeItem(old.shift());}
   }catch(e){}
 }
 function load(){
@@ -453,10 +453,27 @@ async function decBackup(pkg,pw){
   var pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64Buf(pkg.iv)},key,b64Buf(pkg.ct));
   return JSON.parse(new TextDecoder().decode(pt));
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}}
-function flushSave(){clearTimeout(window.__pt);clearTimeout(window.__bt);clearTimeout(window.__st);clearTimeout(window.__nt);save();}
+var LAST_RAW="";try{LAST_RAW=localStorage.getItem(KEY)||"";}catch(e){}
+var DIRTY=false;
+function save(){DIRTY=false;try{LAST_RAW=JSON.stringify(ST);localStorage.setItem(KEY,LAST_RAW);}catch(e){}}
+function flushSave(){clearTimeout(window.__pt);clearTimeout(window.__bt);clearTimeout(window.__st);clearTimeout(window.__nt);if(DIRTY)save();}
+function syncFromStorage(){
+  if(DIRTY)return;
+  try{
+    var raw=localStorage.getItem(KEY)||"";
+    if(raw&&raw!==LAST_RAW){
+      LAST_RAW=raw;ST=load();
+      if(ST.lang){L=ST.lang;document.documentElement.lang=L;}
+      applyCU();applyTheme();applyBig();
+      if(typeof TCACHE==="object"&&TCACHE)TCACHE={sig:"",ids:null};
+      if(typeof render==="function")render();
+    }
+  }catch(e){}
+}
 window.addEventListener("pagehide",flushSave);
-document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")flushSave();});
+window.addEventListener("storage",function(e){if(e.key===KEY)syncFromStorage();});
+window.addEventListener("focus",syncFromStorage);
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")flushSave();else syncFromStorage();});
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 
 /* ---------- taal ---------- */
@@ -471,7 +488,7 @@ function T(k,vars){var o=D.t[k];var s=o?(o[L]||o.nl||""):k;if(vars)Object.keys(v
 function fname(f){return f[L]||f.nl;}
 function fmt(x,dec){var s=(dec===undefined?Math.round(x):x.toFixed(dec)).toString();return L==="nl"?s.replace(".",","):s;}
 function fmtN(n){var x=Number(n);if(isNaN(x))return String(n);try{return x.toLocaleString(L==="nl"?"nl-NL":"en-GB",{maximumFractionDigits:2});}catch(e){return L==="nl"?String(n).replace(".",","):String(n);}}
-function fmtKcal(x){return fmtN(Math.round((Number(x)||0)/50)*50);}
+function fmtKcal(x){return fmtN((Math.round((Number(x)||0)/50)*50)||0);}
 
 /* ---------- veilig HTML maken ---------- */
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -734,7 +751,7 @@ function totals(list){
   t.groups=groups;t.nGroups=Object.keys(groups).length;return t;
 }
 /* alleen afgeronde dagen: vandaag telt pas morgen mee */
-function filledDays(){var n=0,sum=0,eiw=0;for(var i=1;i<=14;i++){var k=shift(today(),-i);var l=entries(k);if(l.length){var t=totals(l);n++;sum+=t.kcal;eiw+=t.eiw;}}return {n:n,kcal:n?sum/n:0,eiw:n?eiw/n:0};}
+function filledDays(){var n=0,sum=0,eiw=0;for(var i=1;i<=14;i++){var k=shift(today(),-i);var l=entries(k);if(l.length){var t=totals(l);if(l.length>=3||t.kcal>=800){n++;sum+=t.kcal;eiw+=t.eiw;}}}return {n:n,kcal:n?sum/n:0,eiw:n?eiw/n:0};}
 /* Verbruik per dag als marge (laag, basis, hoog).
    Zonder gewicht: brede marge voor volwassenen. Met gewicht: rustverbruik zonder lengte (Schofield) x activiteit 1,4 / 1,6 / 1,8. */
 function MV(){if(!ST.moves)ST.moves={};return ST.moves[DAY]||(ST.moves[DAY]={});}
@@ -1137,10 +1154,11 @@ function coachBox(t){
   var capped=rawBudget<minSafe;
   var todayBudget=Math.round((capped?minSafe:rawBudget)/50)*50;
   var left=Math.round(todayBudget-t.kcal);
-  var tip=left>300?T("LS_T_1390"):left>=0?T("LS_T_1391"):T("LS_T_1392");
+  var leftR=(Math.round(left/50)*50)||0;
+  var tip=leftR>300?T("LS_T_1390"):leftR>=0?T("LS_T_1391"):T("LS_T_1392");
   return '<div class="coach">'
     +'<p><b>'+esc(T("LS_T_1386",{n:N}))+':</b> <span class="cn">'+fmtKcal(todayBudget)+' kcal</span></p>'
-    +'<p><b>'+esc(T("LS_T_1387"))+':</b> <span class="cn">'+(function(lr){return lr>=0?fmtN(lr):"−"+fmtN(Math.abs(lr));})(Math.round(left/50)*50)+' kcal</span></p>'
+    +'<p><b>'+esc(T("LS_T_1387"))+':</b> <span class="cn">'+(leftR>=0?fmtN(leftR):"−"+fmtN(Math.abs(leftR)))+' kcal</span></p>'
     +(effN<N?'<p class="small">'+esc(T("LS_T_1388",{k:effN,n:N}))+'</p>':'')
     +(capped?'<p class="small"><b>'+esc(T("LS_T_1389",{min:fmtN(minSafe)}))+'</b></p>':'')
     +'<p class="small">'+esc(tip)+'</p></div>';
@@ -1216,14 +1234,15 @@ function moodBar(){
   return '<section class="rbox kblauw"><h2 class="h2i">'+ico("zon")+"<span>"+esc(T("LS_T_1447"))+'</span><button class="ibtn" data-info="mood">'+esc(T("LS_T_1393"))+'</button></h2><div class="chkrow">'+
     slots.map(function(x){var on=!!M[x[0]];return '<button class="chkbtn" data-mchk="'+x[0]+'" aria-pressed="'+on+'"><span class="dot" aria-hidden="true">'+(on?"✓":"")+"</span><span>"+esc(x[1])+"</span></button>";}).join("")+"</div></section>";
 }
-var RFD={min:60,cho:30,gut:"none",en:"good"};
+var RFD={min:60,cho:30,food:"",gut:"none",en:"good"};
+function GPU(){return L==="nl"?"g/u":"g/h";}
 function rfAdvice(min,cho){
   if(!min||min<=0)return {range:"–",msg:""};
   var gph=Math.round((cho||0)/(min/60));
-  if(min<45)return {gph:gph,range:"0 g/u",msg:L==="nl"?"Onder 45 min is meestal alleen water genoeg.":"Under 45 min, water alone is usually enough."};
-  if(min<=75)return {gph:gph,range:"0–30 g/u",msg:gph>35?(L==="nl"?"Iets ruim voor deze duur; let op je maag.":"Slightly high for this duration; watch your stomach."):(L==="nl"?"Passend bij 45–75 min (kleine hoeveelheid of mond spoelen).":"Suitable for 45–75 min (small amount or mouth rinse).")};
-  if(min<=150)return {gph:gph,range:"30–60 g/u",msg:gph<30?(L==="nl"?"Aan de lage kant: probeer richting 30–60 g/u op te bouwen.":"On the low side: try building toward 30–60 g/h."):gph>65?(L==="nl"?"Boven 60 g/u: gebruik bij voorkeur een glucose/fructose-mix.":"Above 60 g/h: prefer a glucose/fructose mix."):(L==="nl"?"Goed binnen de richtlijn van 30–60 g/u.":"Right inside the 30–60 g/h guideline.")};
-  return {gph:gph,range:"60–90 g/u",msg:gph<60?(L==="nl"?"Voor >2,5 uur wordt 60–90 g/u (glucose + fructose) aanbevolen.":"For >2.5 h, 60–90 g/h (glucose + fructose) is recommended."):(L==="nl"?"Binnen de richtlijn voor lange duurloop (60–90 g/u).":"Within guideline for long endurance (60–90 g/h).")};
+  if(min<45)return {gph:gph,range:"0 "+GPU(),msg:L==="nl"?"Onder 45 min is meestal alleen water genoeg.":"Under 45 min, water alone is usually enough."};
+  if(min<=75)return {gph:gph,range:"0–30 "+GPU(),msg:gph>30?(L==="nl"?"Boven de richtlijn (0–30 g/u) voor deze duur; let op je maag.":"Above the 0–30 g/h guideline for this duration; watch your stomach."):(L==="nl"?"Passend bij 45–75 min (kleine hoeveelheid of mond spoelen).":"Suitable for 45–75 min (small amount or mouth rinse).")};
+  if(min<=150)return {gph:gph,range:"30–60 "+GPU(),msg:gph<30?(L==="nl"?"Aan de lage kant: probeer richting 30–60 g/u op te bouwen.":"On the low side: try building toward 30–60 g/h."):gph>65?(L==="nl"?"Boven 60 g/u: gebruik bij voorkeur een glucose/fructose-mix.":"Above 60 g/h: prefer a glucose/fructose mix."):(L==="nl"?"Goed binnen de richtlijn van 30–60 g/u.":"Right inside the 30–60 g/h guideline.")};
+  return {gph:gph,range:"60–90 "+GPU(),msg:gph<60?(L==="nl"?"Voor >2,5 uur wordt 60–90 g/u (glucose + fructose) aanbevolen.":"For >2.5 h, 60–90 g/h (glucose + fructose) is recommended."):gph>90?(L==="nl"?"Boven de richtlijn (60–90 g/u): erg hoog, let op maagklachten (alleen met getrainde maag en glucose/fructose-mix).":"Above the 60–90 g/h guideline: very high, watch for stomach issues (only with a trained gut and glucose/fructose mix)."):(L==="nl"?"Binnen de richtlijn voor lange duurloop (60–90 g/u).":"Within guideline for long endurance (60–90 g/h).")};
 }
 function rfSummary(){
   var all=[],RF=ST.runFuel||{};
@@ -1235,8 +1254,8 @@ function rfSummary(){
   good.forEach(function(s){var w=(s.food||"").trim().toLowerCase();if(w)items[w]=(items[w]||0)+1;});
   var best=Object.keys(items).sort(function(a,b){return items[b]-items[a];})[0];
   var h='<p class="small"><b>'+all.length+'</b> '+(L==="nl"?"sessies opgeslagen":"sessions saved");
-  if(ag!==null)h+=" · "+(L==="nl"?"Goed zonder klachten gem. ":"Good & no issues avg ")+"<b>"+ag+" g/u</b>";
-  if(ab!==null)h+=" · "+(L==="nl"?"Klachten/dip gem. ":"Issues/bonk avg ")+"<b>"+ab+" g/u</b>";
+  if(ag!==null)h+=" · "+(L==="nl"?"Goed zonder klachten gem. ":"Good & no issues avg ")+"<b>"+ag+" "+GPU()+"</b>";
+  if(ab!==null)h+=" · "+(L==="nl"?"Klachten/dip gem. ":"Issues/bonk avg ")+"<b>"+ab+" "+GPU()+"</b>";
   if(best)h+=" · "+(L==="nl"?"Beste keuze: ":"Best choice: ")+"<b>"+esc(best)+"</b>";
   return h+"</p>";
 }
@@ -1244,7 +1263,7 @@ function runFuelBox(){
   var list=(ST.runFuel&&ST.runFuel[DAY])||[];
   var h='<section class="rbox kpaars"><h2>'+ico("loper")+esc(T("LS_T_1471"))+'</h2>';
   h+='<p class="small"><b>'+esc(T("LS_T_1472"))+'</b></p><div class="choice">'+[30,45,60,90,120].map(function(m){return '<button data-rfmin="'+m+'" aria-pressed="'+(RFD.min===m)+'">'+m+'</button>';}).join("")+'</div>';
-  h+='<label class="small" for="rfFood">'+esc(T("LS_T_1473"))+'</label><input type="text" id="rfFood" placeholder="bv. 1 gel + water">';
+  h+='<label class="small" for="rfFood">'+esc(T("LS_T_1473"))+'</label><input type="text" id="rfFood" placeholder="'+(L==="nl"?"bv.":"e.g.")+' 1 gel + water" value="'+esc(RFD.food||"")+'">';
   h+='<p class="small"><b>'+esc(T("LS_T_1474"))+'</b></p><div class="choice">'+[0,30,60,90].map(function(c){return '<button data-rfcho="'+c+'" aria-pressed="'+(RFD.cho===c)+'">'+c+' g</button>';}).join("")+'</div>';
   h+='<p class="small"><b>'+esc(T("LS_T_1475"))+'</b></p><div class="choice one">'+[["none","LS_T_1478"],["mild","LS_T_1479"],["bad","LS_T_1480"]].map(function(x){return '<button data-rfgut="'+x[0]+'" aria-pressed="'+(RFD.gut===x[0])+'">'+esc(T(x[1]))+'</button>';}).join("")+'</div>';
   h+='<p class="small"><b>'+esc(T("LS_T_1476"))+'</b></p><div class="choice one">'+[["good","LS_T_1481"],["flat","LS_T_1482"],["dip","LS_T_1483"]].map(function(x){return '<button data-rfen="'+x[0]+'" aria-pressed="'+(RFD.en===x[0])+'">'+esc(T(x[1]))+'</button>';}).join("")+'</div>';
@@ -1252,7 +1271,7 @@ function runFuelBox(){
   if(list.length){
     h+='<ul class="list" style="margin-top:8px">'+list.map(function(s,i){
       var ev=rfAdvice(s.min,s.cho);
-      return '<li><span class="who">'+s.min+' min · '+(s.cho||0)+' g ('+ev.gph+' g/u) · '+esc(s.food||"–")+'<small>'+esc(ev.range+" · "+ev.msg)+'</small></span><button class="pm" data-rfdel="'+i+'" aria-label="Verwijder">×</button></li>';
+      return '<li><span class="who">'+s.min+' min · '+(s.cho||0)+' g ('+ev.gph+' '+GPU()+') · '+esc(s.food||"–")+'<small>'+esc(ev.range+" · "+ev.msg)+'</small></span><button class="pm" data-rfdel="'+i+'" aria-label="'+(L==="nl"?"Verwijder":"Remove")+'">×</button></li>';
     }).join("")+'</ul>';
   }
   h+='<div style="margin-top:8px;padding-top:6px;border-top:1px solid var(--lijn)">'+rfSummary()+'</div></section>';
@@ -1692,14 +1711,15 @@ document.addEventListener("pointerdown",function(e){
 });
 document.addEventListener("contextmenu",function(e){if(e.target.closest&&e.target.closest(".tile"))e.preventDefault();});
 document.addEventListener("input",function(e){
+  if(e.target&&e.target.id==="rfFood"){RFD.food=e.target.value;return;}
   if(e.target&&(e.target.id==="cn"||e.target.id==="ct")){calPrev();return;}
-  if(e.target&&/^(bg|bs|bm)_\d{4}-\d{2}-\d{2}$/.test(e.target.id)){var bk0=e.target.id.slice(3),gv0=parseInt((document.getElementById("bg_"+bk0)||{}).value,10),sv0=parseInt((document.getElementById("bs_"+bk0)||{}).value,10),mv0=parseInt((document.getElementById("bm_"+bk0)||{}).value,10);if(!ST.burns)ST.burns={};var o0={};if(gv0>=500&&gv0<=10000)o0.garmin=gv0;if(sv0>=500&&sv0<=10000)o0.samsung=sv0;if(mv0>=500&&mv0<=10000)o0.manual=mv0;if(Object.keys(o0).length)ST.burns[bk0]=o0;else delete ST.burns[bk0];clearTimeout(window.__bt);window.__bt=setTimeout(save,250);return;}
-  if(e.target&&(e.target.id==="pw"||e.target.id==="pa"||e.target.id==="ph"||e.target.id==="pdr"||e.target.id==="ppg")){var pid0=e.target.id,pv0=parseFloat(String(e.target.value||"").replace(",","."));if(!ST.profile)ST.profile={};if(pid0==="pw"){if(pv0>=25&&pv0<=250){ST.profile.w=pv0;PF.w=pv0;}else if(!e.target.value){ST.profile.w=null;PF.w=null;}}if(pid0==="pa"){if(pv0>=12&&pv0<=110){ST.profile.age=Math.round(pv0);PF.age=Math.round(pv0);}else if(!e.target.value){ST.profile.age=null;PF.age=null;}}if(pid0==="ph"){if(pv0>=100&&pv0<=230){ST.profile.h=pv0;PF.h=pv0;}else if(!e.target.value){ST.profile.h=null;PF.h=null;}}if(pid0==="pdr"){if(pv0>=0.5&&pv0<=6){ST.profile.dr=Math.round(pv0*10)/10;PF.dr=Math.round(pv0*10)/10;}else if(!e.target.value){ST.profile.dr=null;PF.dr=null;}}if(pid0==="ppg"){if(pv0>=20&&pv0<=400){ST.profile.protG=Math.round(pv0);}else if(!e.target.value){delete ST.profile.protG;}}clearTimeout(window.__pt);window.__pt=setTimeout(save,250);return;}
+  if(e.target&&/^(bg|bs|bm)_\d{4}-\d{2}-\d{2}$/.test(e.target.id)){var bk0=e.target.id.slice(3),gv0=parseInt((document.getElementById("bg_"+bk0)||{}).value,10),sv0=parseInt((document.getElementById("bs_"+bk0)||{}).value,10),mv0=parseInt((document.getElementById("bm_"+bk0)||{}).value,10);if(!ST.burns)ST.burns={};var o0={};if(gv0>=500&&gv0<=10000)o0.garmin=gv0;if(sv0>=500&&sv0<=10000)o0.samsung=sv0;if(mv0>=500&&mv0<=10000)o0.manual=mv0;if(Object.keys(o0).length)ST.burns[bk0]=o0;else delete ST.burns[bk0];DIRTY=true;clearTimeout(window.__bt);window.__bt=setTimeout(save,250);return;}
+  if(e.target&&(e.target.id==="pw"||e.target.id==="pa"||e.target.id==="ph"||e.target.id==="pdr"||e.target.id==="ppg")){var pid0=e.target.id,pv0=parseFloat(String(e.target.value||"").replace(",","."));if(!ST.profile)ST.profile={};if(pid0==="pw"){if(pv0>=25&&pv0<=250){ST.profile.w=pv0;PF.w=pv0;}else if(!e.target.value){ST.profile.w=null;PF.w=null;}}if(pid0==="pa"){if(pv0>=12&&pv0<=110){ST.profile.age=Math.round(pv0);PF.age=Math.round(pv0);}else if(!e.target.value){ST.profile.age=null;PF.age=null;}}if(pid0==="ph"){if(pv0>=100&&pv0<=230){ST.profile.h=pv0;PF.h=pv0;}else if(!e.target.value){ST.profile.h=null;PF.h=null;}}if(pid0==="pdr"){if(pv0>=0.5&&pv0<=6){ST.profile.dr=Math.round(pv0*10)/10;PF.dr=Math.round(pv0*10)/10;}else if(!e.target.value){ST.profile.dr=null;PF.dr=null;}}if(pid0==="ppg"){if(pv0>=20&&pv0<=400){ST.profile.protG=Math.round(pv0);}else if(!e.target.value){delete ST.profile.protG;}}DIRTY=true;clearTimeout(window.__pt);window.__pt=setTimeout(save,250);return;}
   if(e.target&&e.target.id==="sq"){SQ=e.target.value;var sf=document.getElementById("sfind");if(sf)sf.innerHTML=shopFind();}
-  if(e.target&&e.target.id==="stp"){var n=parseInt(e.target.value,10);var m=MV();if(n>0&&n<=100000)m.steps=n;else delete m.steps;var el=document.getElementById("stk");if(el)el.textContent=m.steps?T("LS_T_869",{kcal:fmt(stepKcal(m.steps))}):"";clearTimeout(window.__st);window.__st=setTimeout(save,300);}
-  if(e.target&&e.target.classList&&e.target.classList.contains("note")){var v=e.target.value,nk=e.target.dataset.d||DAY;if(!ST.notes)ST.notes={};if(v.trim())ST.notes[nk]=v;else delete ST.notes[nk];clearTimeout(window.__nt);window.__nt=setTimeout(save,300);}
+  if(e.target&&e.target.id==="stp"){var n=parseInt(e.target.value,10);var m=MV();if(n>0&&n<=100000)m.steps=n;else delete m.steps;var el=document.getElementById("stk");if(el)el.textContent=m.steps?T("LS_T_869",{kcal:fmt(stepKcal(m.steps))}):"";DIRTY=true;clearTimeout(window.__st);window.__st=setTimeout(save,300);}
+  if(e.target&&e.target.classList&&e.target.classList.contains("note")){var v=e.target.value,nk=e.target.dataset.d||DAY;if(!ST.notes)ST.notes={};if(v.trim())ST.notes[nk]=v;else delete ST.notes[nk];DIRTY=true;clearTimeout(window.__nt);window.__nt=setTimeout(save,300);}
 });
-document.addEventListener("focusout",function(e){if(e.target&&(e.target.id==="note"||e.target.id==="stp")){clearTimeout(window.__nt);clearTimeout(window.__st);save();}});
+document.addEventListener("focusout",function(e){if(e.target&&(e.target.id==="note"||e.target.id==="stp")){clearTimeout(window.__nt);clearTimeout(window.__st);if(DIRTY)save();}});
 document.addEventListener("click",function(e){
   if(LPDONE){LPDONE=false;e.preventDefault();return;}
   var b=e.target.closest("button,a[data-go]");if(!b)return;
@@ -1720,7 +1740,7 @@ document.addEventListener("click",function(e){
   if(d.rfgut){RFD.gut=d.rfgut;render();return;}
   if(d.rfen){RFD.en=d.rfen;render();return;}
   if(d.rfdel!==undefined){var rl=(ST.runFuel&&ST.runFuel[DAY])||[];rl.splice(+d.rfdel,1);if(!rl.length)delete ST.runFuel[DAY];save();render();return;}
-  if(d.act==="rfAdd"){if(!ST.runFuel)ST.runFuel={};if(!ST.runFuel[DAY])ST.runFuel[DAY]=[];var fd=((document.getElementById("rfFood")||{}).value||"").trim();ST.runFuel[DAY].push({min:RFD.min,cho:RFD.cho,food:fd,gut:RFD.gut,en:RFD.en});save();render();toast(T("LS_T_1477"));return;}
+  if(d.act==="rfAdd"){if(!ST.runFuel)ST.runFuel={};if(!ST.runFuel[DAY])ST.runFuel[DAY]=[];var fd=((document.getElementById("rfFood")||{}).value||RFD.food||"").trim();ST.runFuel[DAY].push({min:RFD.min,cho:RFD.cho,food:fd,gut:RFD.gut,en:RFD.en});RFD.food="";save();render();toast(T("LS_T_1477"));return;}
   if(d.act==="encBak"){var ep=((document.getElementById("e2pw")||{}).value||"");encBackup(ep).catch(function(){toast(L==="nl"?"Versleutelen mislukt.":"Encryption failed.");});return;}
   if(d.act==="encRes"){window.__decMode=true;var rf=document.getElementById("restorefile");if(rf)rf.click();return;}
   if(d.catf!==undefined){var cf=+d.catf;CATF=CATF===cf?0:cf;render();return;}
@@ -1827,7 +1847,7 @@ document.addEventListener("click",function(e){
 });
 document.getElementById("restorefile").addEventListener("change",function(){
   var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();
-  r.onload=function(){try{var s=JSON.parse(r.result);if(s&&s.he_e2ee===1){var pw=((document.getElementById("e2pw")||{}).value||"")||window.prompt(L==="nl"?"Wachtwoord voor versleutelde back-up:":"Passphrase for encrypted backup:");if(!pw)return;decBackup(s,pw).then(function(dec){if(!dec||!dec.days)throw 0;ST=migrateData(dec);save();render();toast(T("LS_T_819"));}).catch(function(){toast(L==="nl"?"Onjuist wachtwoord of beschadigd bestand.":"Wrong passphrase or invalid file.");});return;}if(!s||typeof s.days!=="object")throw 0;backupBeforeMigrate(JSON.stringify(ST));ST=migrateData(s);applyCU();save();applyTheme();applyBig();STACK=[];SCR="counter";DAY=today();render();toast(T("LS_T_819"));}catch(e){toast(T("LS_T_820"));}};
+  r.onload=function(){try{var s=JSON.parse(r.result);if(s&&s.he_e2ee===1){var pw=((document.getElementById("e2pw")||{}).value||"")||window.prompt(L==="nl"?"Wachtwoord voor versleutelde back-up:":"Passphrase for encrypted backup:");if(!pw)return;decBackup(s,pw).then(function(dec){if(!dec||typeof dec.days!=="object")throw 0;backupBeforeMigrate(JSON.stringify(ST));ST=migrateData(dec);if(ST.lang)L=ST.lang;document.documentElement.lang=L;applyCU();save();applyTheme();applyBig();STACK=[];SCR="counter";DAY=today();render();toast(T("LS_T_819"));}).catch(function(){toast(L==="nl"?"Onjuist wachtwoord of beschadigd bestand.":"Wrong passphrase or invalid file.");});return;}if(!s||typeof s.days!=="object")throw 0;backupBeforeMigrate(JSON.stringify(ST));ST=migrateData(s);if(ST.lang)L=ST.lang;document.documentElement.lang=L;applyCU();save();applyTheme();applyBig();STACK=[];SCR="counter";DAY=today();render();toast(T("LS_T_819"));}catch(e){toast(T("LS_T_820"));}};
   r.readAsText(f);this.value="";
 });
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e;if(SCR==="data")render();});

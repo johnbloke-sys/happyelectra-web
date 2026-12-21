@@ -33,7 +33,7 @@ function he_naam($s, $k) {
   if (!preg_match('#^([a-z0-9-]{1,30})/([a-z0-9-]{1,30})$#', $k, $m)) return '';
   if ($m[1] === 'all-details' && preg_match('/^([1-9]|10|11)$/', $m[2])) return 'Alle details!, hoofdstuk ' . $m[2];
   if (isset($STAD[$m[2]], $SCHERM[$m[1]])) return $SCHERM[$m[1]] . ' – ' . $STAD[$m[2]];
-  if (in_array($m[1] . '/' . $m[2], ['relax/build-3d','relax/solar-beat','relax/break-wall','relax/solar-runner','relax/solar-flipper','3d/press','3d/washer','3d/all-protector','3d/all-cooker-start','3d/all-cooker-premium','3d/sun-cooker','3d/suntap'], true)) return ($m[1] === '3d' ? '3D: ' : 'Spel: ') . str_replace('-', ' ', $m[2]);
+  if (in_array($m[1] . '/' . $m[2], ['relax/build-3d','relax/solar-beat','relax/break-wall','relax/solar-runner','relax/solar-flipper','3d/press','3d/washer','3d/sewing-hub','3d/all-protector','3d/all-cooker-start','3d/all-cooker-premium','3d/sun-cooker','3d/suntap'], true)) return ($m[1] === '3d' ? '3D: ' : 'Spel: ') . str_replace('-', ' ', $m[2]);
   return '';
 }
 function he_map() {
