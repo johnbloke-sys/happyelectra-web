@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['controle'])) {
     'google_adres_ingevuld' => $urlIngevuld,
     'sleutel_ingevuld' => $sleutelIngevuld,
     'reservekopie_schrijfbaar' => $backupOk,
-    'fotos_mogelijk' => $backupOk && function_exists('getimagesizefromstring'),
+    'fotos_mogelijk' => $backupOk && function_exists('imagecreatefromstring') && function_exists('imagejpeg'),
   ]);
   exit;
 }
@@ -72,7 +72,7 @@ $stamps[] = $nu;
 @file_put_contents($rlFile, implode("\n", $stamps), LOCK_EX);
 
 $raw = file_get_contents('php://input');
-if (!$raw || strlen($raw) > 512000) {
+if (!$raw || strlen($raw) > 1500000) {
   http_response_code(400);
   echo json_encode(['ok' => false, 'fout' => 'Ongeldig of te groot bericht']);
   exit;
@@ -96,13 +96,17 @@ if (!empty($WASH_SLEUTEL)) {
 
 // 0.300: foto's (data:image/...) werden op 2000 tekens afgekapt. Nu bewaren we ze buiten de webmap
 // en gaat alleen een korte link naar de Sheet. De naam komt uit de inhoud: niet te raden, en nooit dubbel.
+$NIEUWE_FOTOS = [];
+function he_fotos_terug() { // lukt de Sheet niet, dan stuurt de telefoon alles opnieuw: geen losse foto's laten staan
+  global $NIEUWE_FOTOS; foreach ($NIEUWE_FOTOS as $p) { @unlink($p); }
+}
 function he_foto($v) {
-  global $BACKUP_FILE;
+  global $BACKUP_FILE, $NIEUWE_FOTOS;
   if (!preg_match('#^data:image/(jpeg|png|webp);base64,#', $v, $m)) { return '(foto niet leesbaar)'; }
   $bytes = base64_decode(substr($v, strlen($m[0])), true);
   if ($bytes === false || strlen($bytes) < 100 || strlen($bytes) > 450000) { return '(foto niet leesbaar)'; }
   $info = @getimagesizefromstring($bytes);
-  $ext = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
+  $ext = ['image/jpeg' => 1, 'image/png' => 1, 'image/webp' => 1];
   if (!$info || !isset($ext[$info['mime']]) || $info[0] > 4000 || $info[1] > 4000) { return '(foto niet leesbaar)'; }
   if (empty($BACKUP_FILE)) { return '(foto niet bewaard: map ontbreekt)'; }
   $dir = dirname($BACKUP_FILE) . '/fotos';
@@ -110,10 +114,22 @@ function he_foto($v) {
   if (!is_dir($dir) || !is_writable($dir)) { return '(foto niet bewaard: map niet schrijfbaar)'; }
   $vrij = @disk_free_space($dir);
   if ($vrij !== false && $vrij < 1073741824) { return '(foto niet bewaard: schijf bijna vol)'; }
-  $naam = substr(hash('sha256', $bytes), 0, 40) . '.' . $ext[$info['mime']];
-  if (!is_file($dir . '/' . $naam) && @file_put_contents($dir . '/' . $naam, $bytes, LOCK_EX) !== strlen($bytes)) {
-    @unlink($dir . '/' . $naam);
-    return '(foto niet bewaard)';
+  // 0.301: foto's ouder dan 90 dagen worden opgeruimd; de map mag samen hooguit 500 MB zijn
+  $som = 0;
+  foreach ((array)glob($dir . '/*.{jpg,png,webp}', GLOB_BRACE) as $b) {
+    if (@filemtime($b) < time() - 90 * 86400) { @unlink($b); } else { $som += (int)@filesize($b); }
+  }
+  if ($som > 500 * 1048576) { return '(foto niet bewaard: fotomap vol)'; }
+  // 0.301: de foto wordt opnieuw getekend; plaatsgegevens (GPS) en verborgen inhoud verdwijnen zo
+  $naam = substr(hash('sha256', $bytes), 0, 40) . '.jpg';
+  $pad = $dir . '/' . $naam;
+  if (!is_file($pad)) {
+    if (!function_exists('imagecreatefromstring')) { return '(foto niet bewaard: beeldbibliotheek ontbreekt)'; }
+    $im = @imagecreatefromstring($bytes);
+    if (!$im) { return '(foto niet leesbaar)'; }
+    ob_start(); $okJ = imagejpeg($im, null, 80); $schoon = ob_get_clean();
+    if (!$okJ || !$schoon || @file_put_contents($pad, $schoon, LOCK_EX) !== strlen($schoon)) { @unlink($pad); return '(foto niet bewaard)'; }
+    $NIEUWE_FOTOS[] = $pad;
   }
   return 'https://happyelectra.africa/wash/foto.php?f=' . $naam;
 }
@@ -188,6 +204,7 @@ $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 curl_close($ch);
 
 if ($resp === false || $code < 200 || $code >= 300) {
+  he_fotos_terug();
   http_response_code(502);
   echo json_encode(['ok' => false, 'fout' => 'Doorsturen naar Sheet mislukt']);
   exit;
@@ -195,6 +212,7 @@ if ($resp === false || $code < 200 || $code >= 300) {
 
 $j = json_decode($resp, true);
 if (!is_array($j) || empty($j['ok'])) {
+  he_fotos_terug();
   http_response_code(502);
   echo json_encode(['ok' => false, 'fout' => 'Sheet gaf geen akkoord']);
   exit;

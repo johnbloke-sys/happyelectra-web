@@ -3,13 +3,18 @@
 window.HE_MIJLPALEN=[
 {
  "d": "2026-12-21",
- "nl": "Naaien erbij: een eigen knop, 18 vragen voor kleermakers, een tekening met 4 werkplekken en een eerlijk rekenvoorbeeld. Het is een ontwerp.",
- "en": "Sewing added: its own button, 18 questions for tailors, a drawing with 4 workplaces and an honest sample calculation. It is a design."
+ "nl": "Naaien verbeterd na een kritische controle: kortere vragen, veiligere foto's, 11 extra onderdelen in de prijslijst en FILO als nieuwe figuur op het startscherm.",
+ "en": "Sewing improved after a critical check: shorter questions, safer photos, 11 extra parts in the price list and FILO as a new character on the home screen."
 },
 {
  "d": "2026-12-21",
- "nl": "Atelier-tip live (DC-T0b): Data Collectors kunnen nu naast binnenplaatsen (DC-T0) ook direct geschikte naai-ateliers aanmelden via 8 korte vragen, tegen dezelfde vergoeding.",
- "en": "Workshop tip live (DC-T0b): alongside compounds (DC-T0), Data Collectors can now also submit suitable sewing workshops via 8 short questions, for the same fee."
+ "nl": "Naaien erbij: een eigen knop, vragen voor kleermakers, een tekening met 4 werkplekken en een eerlijk rekenvoorbeeld. Het is een ontwerp.",
+ "en": "Sewing added: its own button, questions for tailors, a drawing with 4 workplaces and an honest sample calculation. It is a design."
+},
+{
+ "d": "2026-12-21",
+ "nl": "Atelier-tip: Data Collectors kunnen nu naast binnenplaatsen ook geschikte naai-ateliers aanmelden met een korte vragenlijst, voor dezelfde vergoeding.",
+ "en": "Workshop tip: alongside compounds, Data Collectors can now also submit suitable sewing workshops with a short question list, for the same fee."
 },
 {
  "d": "2026-12-21",
