@@ -3,6 +3,11 @@
 window.HE_MIJLPALEN=[
 {
  "d": "2026-12-21",
+ "nl": "8 focussteden live: naast Kumasi, Kitale, Conakry en Dakar zijn nu ook Lagos (Nigeria), Nairobi (Kenia), Kampala (Oeganda) en Kigali (Rwanda) kiesbaar op de startpagina en bij Geld verdienen.",
+ "en": "8 focus cities live: alongside Kumasi, Kitale, Conakry and Dakar, you can now also choose Lagos (Nigeria), Nairobi (Kenya), Kampala (Uganda) and Kigali (Rwanda) on the home page and Earn."
+},
+{
+ "d": "2026-12-21",
  "nl": "Solar Naai-Hub (ontwerp): naast wassen en koken werken we nu ook aan een gedeeld zonnesysteem voor 4 kleermakers (naai-ateliers). Te vinden bij Ons doel, Prijslijst, Veelgestelde vragen en Organisaties.",
  "en": "Solar Sewing Hub (design): alongside washing and cooking we now also work on a shared solar system for 4 tailors (sewing workshops). See Our goal, Prices, FAQ and Organisations."
 },
