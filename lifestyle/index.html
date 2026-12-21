@@ -1004,9 +1004,11 @@ function foldRaw(id,icon,titleKey,inner,def){
 }
 document.addEventListener("toggle",function(e){var d=e.target;if(d&&d.dataset&&d.dataset.blk)BLK[d.dataset.blk]=d.open;},true);
 function moonPhaseAt(k){var ref=Date.UTC(2000,0,6,18,14),syn=29.530588853;var age=(((noon(k).getTime()-ref)/864e5)%syn+syn)%syn;return age<7.383?1:age<14.765?2:age<22.148?3:4;}
+function moonDaysLeftAt(k){var ph=moonPhaseAt(k),d=1,t=noon(k).getTime();while(d<10){var nx=new Date(t+d*864e5);var nk=nx.getUTCFullYear()+"-"+String(nx.getUTCMonth()+1).padStart(2,"0")+"-"+String(nx.getUTCDate()).padStart(2,"0");if(moonPhaseAt(nk)!==ph)break;d++;}return d;}
 function dayRowHtml(){
-  var ph=moonPhaseAt(DAY);
-  return '<div class="dayrow"><button data-act="prevDay" aria-label="'+esc(T("LS_T_803"))+'">◀</button><span class="dmid"><strong>'+esc(dayLabel(DAY))+'</strong><button class="mchip" data-go="moon" aria-label="'+esc(T("LS_T_833"))+'">'+moonRingSvg(ph,"mring",false)+'<span class="mphase">'+esc(T("LS_T_1365",{n:ph}))+"</span><b>"+esc(T("LS_T_136"+ph))+'</b></button></span><button data-act="nextDay" aria-label="'+esc(T("LS_T_804"))+'"'+(DAY>=today()?" disabled":"")+">▶</button></div>";
+  var ph=moonPhaseAt(DAY),dl=moonDaysLeftAt(DAY);
+  var dlTxt=(L==="nl"?(dl===1?"nog 1 dag":"nog "+dl+" dagen"):(dl===1?"1 day left":dl+" days left"));
+  return '<div class="dayrow"><button data-act="prevDay" aria-label="'+esc(T("LS_T_803"))+'">◀</button><span class="dmid"><strong>'+esc(dayLabel(DAY))+'</strong><button class="mchip" data-go="moon" aria-label="'+esc(T("LS_T_833"))+'">'+moonRingSvg(ph,"mring",false)+'<span class="mphase">'+esc(T("LS_T_1365",{n:ph}))+' <span style="opacity:.7;font-weight:500">· '+esc(dlTxt)+'</span></span><b>'+esc(T("LS_T_136"+ph))+'</b></button></span><button data-act="nextDay" aria-label="'+esc(T("LS_T_804"))+'"'+(DAY>=today()?" disabled":"")+">▶</button></div>";
 }
 function compass(){
   var ph=moonPhase();
