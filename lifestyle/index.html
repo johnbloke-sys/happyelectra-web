@@ -310,6 +310,16 @@ details.blk .btn+.rbox{margin-top:12px}
 .moodc{width:30px;height:30px;border-radius:15px;border:2px solid var(--lijn);background:var(--wit);color:var(--tekst);font-size:13px;font-weight:700;padding:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .moodc[aria-pressed="true"]{background:var(--groen);border-color:var(--groen);color:#fff}
 .ibtn.sm{min-height:24px;padding:1px 7px;font-size:11.5px;margin-left:6px;vertical-align:middle}
+.catchips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.catchip{min-height:30px;padding:3px 9px;border-radius:999px;border:1.5px solid var(--gc,var(--lijn));background:var(--wit);color:var(--tekst);font-size:12px;font-weight:700;cursor:pointer}
+.catchip[aria-pressed="true"]{background:var(--gc,var(--groen));color:#fff}
+.actbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.actbar .btn{width:auto!important;flex:1 1 auto;margin:0!important;padding:8px 10px!important;min-height:40px!important;font-size:13.5px!important}
+.chkrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+.chkbtn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px;border:2px solid var(--lijn);border-radius:12px;background:var(--wit);color:var(--tekst);font-weight:700;font-size:14px;cursor:pointer}
+.chkbtn .dot{width:22px;height:22px;border-radius:11px;border:2px solid var(--lijn);display:inline-flex;align-items:center;justify-content:center;font-size:14px;line-height:1;background:var(--wit);color:#fff;flex:none}
+.chkbtn[aria-pressed="true"]{border-color:var(--groen);background:rgba(27,143,106,.1)}
+.chkbtn[aria-pressed="true"] .dot{border-color:var(--groen);background:var(--groen)}
 </style>
 </head>
 <body>
@@ -431,7 +441,8 @@ var L=startLang();document.documentElement.lang=L;
 function T(k,vars){var o=D.t[k];var s=o?(o[L]||o.nl||""):k;if(vars)Object.keys(vars).forEach(function(n){s=s.split("{"+n+"}").join(vars[n]);});return s;}
 function fname(f){return f[L]||f.nl;}
 function fmt(x,dec){var s=(dec===undefined?Math.round(x):x.toFixed(dec)).toString();return L==="nl"?s.replace(".",","):s;}
-function fmtN(n){return L==="nl"?String(n).replace(".",","):String(n);}
+function fmtN(n){var x=Number(n);if(isNaN(x))return String(n);try{return x.toLocaleString(L==="nl"?"nl-NL":"en-GB",{maximumFractionDigits:2});}catch(e){return L==="nl"?String(n).replace(".",","):String(n);}}
+function fmtKcal(x){return fmtN(Math.round((Number(x)||0)/50)*50);}
 
 /* ---------- veilig HTML maken ---------- */
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -653,8 +664,9 @@ function choiceLine(k){var c=choiceCount(k),W=weekWin(k);if(!(c.d>0||W.w>0))retu
 function choiceBox(){
   var c=choiceCount(DAY),W=weekWin(DAY);
   var h='<section class="rbox kgrijs"><h2 class="h2i">'+ico("doel")+"<span>"+esc(T("LS_T_1011"))+'</span><button class="ibtn" data-info="choice">'+esc(T("LS_T_1393"))+'</button></h2>';
-  h+="<p"+(c.d>5?' class="over"':"")+">"+esc(T("LS_T_1012",{n:fmtC(c.d)}))+"</p>"+zoneBar(c.d,8,3,5,T("LS_T_1150"),c.d>5);
-  h+="<p"+(W.w>3?' class="over"':"")+">"+esc(weekText(W.w))+"</p>"+zoneBar(W.w,6,2.94,3.06,T("LS_T_1151"),W.w>3);
+  var Nc=rollDaysN();
+  h+=zoneBar(c.d,8,3,5,T("LS_T_1012",{n:fmtC(c.d)}),c.d>5);
+  h+=zoneBar(W.w,6,2.94,3.06,(L==="nl"?"Weekkeuzes ("+Nc+" d): "+fmtC(W.w):"Weekly choices ("+Nc+" d): "+fmtC(W.w)),W.w>3);
   h+='<div class="wk">'+W.days.map(function(x){return '<div class="'+(x.k===DAY?"cur":"")+(x.f?"":" off")+'"><b>'+esc(wdShort(x.k))+"</b><span>"+(x.f?fmtC(x.d):"–")+"</span><small>"+(x.w>0?"w "+fmtC(x.w):"")+"</small></div>";}).join("")+"</div>";
   return h+"</section>";
   return h;
@@ -1037,6 +1049,7 @@ function burnEntryVals(x){
   if(!v.length&&x.kcal>0)v.push(+x.kcal);
   return v;
 }
+function burnSrcsOn(){var a=ST.settings&&ST.settings.burnSrcs;return Array.isArray(a)&&a.length?a:["garmin","samsung","manual"];}
 function burnDayAvg(k){
   var b=ST.burns||{},v=burnEntryVals(b[k]);
   if(!v.length)return null;
@@ -1058,11 +1071,7 @@ function burnBox(){
     var mVal=cur.manual>0?cur.manual:(cur.src==="manual"&&cur.kcal>0?cur.kcal:"");
     var da=burnDayAvg(k),lbl=i===0?(L==="nl"?"Vandaag":"Today"):wdShort(k)+" "+k.slice(8);
     h+='<div class="burnrow"><div style="display:flex;justify-content:space-between;align-items:center"><b>'+esc(lbl)+'</b>'+(da?'<span class="small">'+fmtN(da.avg)+' kcal'+(da.n>=2?' (gem. '+da.n+')':'')+'</span>':'')+'</div>'
-      +'<div class="burn3">'
-      +'<label>Garmin<input type="number" id="bg_'+k+'" inputmode="numeric" min="500" max="10000" placeholder="kcal" value="'+gVal+'"></label>'
-      +'<label>Samsung<input type="number" id="bs_'+k+'" inputmode="numeric" min="500" max="10000" placeholder="kcal" value="'+sVal+'"></label>'
-      +'<label>'+esc(T("LS_T_1383"))+'<input type="number" id="bm_'+k+'" inputmode="numeric" min="500" max="10000" placeholder="kcal" value="'+mVal+'"></label>'
-      +'</div></div>';
+      +function(){var on=burnSrcsOn(),c=[];if(on.indexOf("garmin")>=0)c.push('<label>Garmin<input type="number" id="bg_'+k+'" inputmode="numeric" min="500" max="10000" placeholder="kcal" value="'+gVal+'"></label>');if(on.indexOf("samsung")>=0)c.push('<label>Samsung<input type="number" id="bs_'+k+'" inputmode="numeric" min="500" max="10000" placeholder="kcal" value="'+sVal+'"></label>');if(on.indexOf("manual")>=0)c.push('<label>'+esc(T("LS_T_1383"))+'<input type="number" id="bm_'+k+'" inputmode="numeric" min="500" max="10000" placeholder="kcal" value="'+mVal+'"></label>');return '<div class="burn3" style="grid-template-columns:repeat('+Math.max(1,c.length)+',minmax(0,1fr))">'+c.join("")+'</div></div>';}()
   }
   var av=burnAvg7(today());
   h+=(av?'<p class="small"><b>7-dags gemiddelde: '+fmtN(av.avg)+" kcal</b> ("+av.n+" d)</p>":"")+"</section>";
@@ -1113,8 +1122,8 @@ function coachBox(t){
   var left=Math.round(todayBudget-t.kcal);
   var tip=left>300?T("LS_T_1390"):left>=0?T("LS_T_1391"):T("LS_T_1392");
   return '<div class="coach">'
-    +'<p><b>'+esc(T("LS_T_1386",{n:N}))+':</b> <span class="cn">'+fmtN(todayBudget)+' kcal</span></p>'
-    +'<p><b>'+esc(T("LS_T_1387"))+':</b> <span class="cn">'+(left>=0?fmtN(left):"−"+fmtN(Math.abs(left)))+' kcal</span></p>'
+    +'<p><b>'+esc(T("LS_T_1386",{n:N}))+':</b> <span class="cn">'+fmtKcal(todayBudget)+' kcal</span></p>'
+    +'<p><b>'+esc(T("LS_T_1387"))+':</b> <span class="cn">'+(left>=0?fmtKcal(left):"−"+fmtKcal(Math.abs(left)))+' kcal</span></p>'
     +(effN<N?'<p class="small">'+esc(T("LS_T_1388",{k:effN,n:N}))+'</p>':'')
     +(capped?'<p class="small"><b>'+esc(T("LS_T_1389",{min:fmtN(minSafe)}))+'</b></p>':'')
     +'<p class="small">'+esc(tip)+'</p></div>';
@@ -1165,7 +1174,7 @@ function adviceRows(t){
     h+='<div class="ar" style="--gc:'+GCOL[4]+'"><div class="arh"><span>'+esc(T("LS_T_844"))+"</span><b>"+(dv?"✓":"")+'</b></div><div class="arb"><i style="width:'+(dv?100:0)+'%"></i></div></div>';
     h+='<p class="small">'+esc(T(ST.profile&&ST.profile.dr?"LS_T_1358":"LS_T_1212",{l:fmtN(Math.round(advV("dr")*10)/10)}))+"</p>";
   }
-  h+='<p class="small">'+esc(T("LS_T_1181",{wie:advWho()}))+"</p></div>";
+  h+="</div>";
   return h;
 }
 function weekAdviceBox(){
@@ -1185,10 +1194,11 @@ function topCard(t){
   return h;
 }
 function moodBar(){
-  var M=ST.mood&&ST.mood[DAY],nowM=Date.now(),canM=!M||(nowM-(M.ts||0)>=10800000),curV=(M&&!canM)?M.v:0;
-  return '<div class="moodrow" style="padding:6px 10px;border:1.5px solid var(--lijn);border-radius:12px;background:var(--wit)"><span style="font-weight:700;font-size:13.5px">'+esc(L==="nl"?"Dagboek · gevoel":"Diary · feeling")+'</span><span style="margin-left:auto;display:inline-flex;gap:4px">'+[1,2,3,4,5].map(function(v){return '<button class="moodc" data-mood="'+v+'" aria-pressed="'+(curV===v)+'" aria-label="'+(L==="nl"?"Gevoel ":"Feeling ")+v+'">'+v+"</button>";}).join("")+'</span><div class="small" style="width:100%">'+esc(L==="nl"?"Bewust gegeten en bewogen? Elke 3 uur opnieuw in te vullen.":"Mindful eating and movement? Available again every 3 hours.")+"</div></div>";
+  var M=(ST.mood&&ST.mood[DAY])||{},slots=[["m",L==="nl"?"Ochtend":"Morning"],["a",L==="nl"?"Middag":"Afternoon"],["e",L==="nl"?"Avond":"Evening"]];
+  return '<section class="rbox kblauw"><h2 class="h2i">'+ico("zon")+"<span>"+esc(L==="nl"?"Hoe voel je je?":"How do you feel?")+'</span><button class="ibtn" data-info="mood">'+esc(T("LS_T_1393"))+'</button></h2><div class="chkrow">'+
+    slots.map(function(x){var on=!!M[x[0]];return '<button class="chkbtn" data-mchk="'+x[0]+'" aria-pressed="'+on+'"><span class="dot" aria-hidden="true">'+(on?"✓":"")+"</span><span>"+esc(x[1])+"</span></button>";}).join("")+"</div></section>";
 }
-function below(){return moveTiles()+fold("burn",burnBox(),false)+fold("move",moveBox(),false)+moodBar()+fold("note",noteBox(),false);}
+function below(){return moodBar()+moveTiles()+fold("burn",burnBox(),false)+fold("note",noteBox(),false);}
 R.counter=function(){
   var l=entries(DAY),t=dayT(DAY),cnt={};l.forEach(function(e){cnt[e.f]=(cnt[e.f]||0)+1;});
   var h=(ST.hintDone?"":'<div class="hint"><span>'+esc(T("LS_T_849"))+'</span><button data-act="hint" aria-label="'+esc(T("LS_T_850"))+'">×</button></div>')+"";
@@ -1197,18 +1207,22 @@ R.counter=function(){
   if(QMODE)return h+quickPanel()+below();
   if(gluOn())h+='<p class="small" style="margin:0 0 8px">'+esc(T("LS_T_885"))+"</p>";
   h+='<input type="search" id="q" class="srch" placeholder="'+esc(T("LS_T_306"))+'" aria-label="'+esc(T("LS_T_306"))+'" autocomplete="off"><div class="spanel" id="res" hidden></div>';
-  var allT=tiles(),mineOn=!!tilesMine(),shownT=(TALL||!mineOn)?allT:allT.slice(0,16);
+  var catDefs=[[1,L==="nl"?"Groente & fruit":"Veg & fruit"],[2,L==="nl"?"Brood & granen":"Bread & grains"],[3,L==="nl"?"Vis, vlees, zuivel":"Fish, meat, dairy"],[4,L==="nl"?"Vetten":"Fats"],[5,L==="nl"?"Dranken":"Drinks"],[6,L==="nl"?"Buiten Schijf":"Extras"]];
+  h+='<div class="catchips">'+catDefs.map(function(c){return '<button class="catchip" data-catf="'+c[0]+'" aria-pressed="'+(CATF===c[0])+'" style="--gc:'+GCOL[c[0]-1]+'">'+esc(c[1])+"</button>";}).join("")+'</div>';
+  var allT=tiles(),mineOn=!!tilesMine(),filtT=CATF?allT.filter(function(id){return FOOD[id]&&FOOD[id].g===CATF;}):allT,shownT=(TALL||!mineOn||CATF)?filtT:filtT.slice(0,16);
   h+='<div id="tiles"><div class="grid">'+shownT.map(function(id){
     var f=FOOD[id],c=cnt[id]||0,p=defPortion(f);
     return '<div class="tile'+(c?" on":"")+'" data-g="'+f.g+'"><button class="tap" data-add="'+id+'" aria-label="'+esc(fname(f)+", "+portionLabel(p))+'"></button><span class="nm">'+esc(fname(f))+'</span><span class="pt">'+esc(portionLabel(p))+"</span>"+(STK()[id]>0?'<span class="st">'+esc(T("LS_T_963",{g:fmtG(STK()[id])}))+"</span>":"")+
       (c?'<span class="badge">'+c+'</span><button class="minus" data-min="'+id+'" aria-label="'+esc(T("LS_T_806")+": "+fname(f))+'"><span>−</span></button>':"")+"</div>";
   }).join("")+"</div>";
-  if(mineOn&&allT.length>16)h+='<button class="btn sec" data-act="tall" style="--k:var(--lijn)">'+esc(TALL?T("LS_T_1136"):T("LS_T_1135",{n:allT.length}))+"</button>";
+  h+='<div class="actbar">';
+  if(mineOn&&allT.length>16&&!CATF)h+='<button class="btn sec" data-act="tall" style="--k:var(--lijn)">'+esc(TALL?T("LS_T_1136"):T("LS_T_1135",{n:allT.length}))+"</button>";
   h+='<button class="btn sec" data-go="mylist" style="--k:var(--lijn)">'+esc(mineOn?T("LS_T_1139"):T("LS_T_1140"))+"</button>";
-  h+='<div class="btnrow"><button class="btn sec" data-act="routine">'+esc(T("LS_T_305"))+'</button><button class="btn sec" data-act="yesterday">'+esc(T("LS_T_304"))+'</button></div><button class="btn sec" data-go="shop" style="--k:var(--lijn)">'+esc(T("LS_T_955"))+"</button></div>";
+  h+='<button class="btn sec" data-act="routine">'+esc(T("LS_T_305"))+'</button><button class="btn sec" data-act="yesterday">'+esc(T("LS_T_304"))+'</button>';
+  h+='<button class="btn sec" data-go="shop" style="--k:var(--lijn)">'+esc(T("LS_T_955"))+"</button></div></div>";
   return h+below();
 };
-var TALL=false;
+var TALL=false,CATF=0;
 var SOPEN=false,GCOL=["#4CAF50","#F57C00","#EC407A","#FBC02D","#29B6F6","#8a93a3"];
 function fmatch(f,q){if(f.arch)return false;if(!q)return true;var h=fname(f).toLowerCase()+" "+f.nl.toLowerCase()+" "+(f.z||"");return q.split(/\s+/).every(function(w){return !w||h.indexOf(w)>=0;});}
 function LI(f,fav,stk){
@@ -1388,7 +1402,8 @@ function trendBox(){
 }
 R.day=function(){
   var l=entries(DAY),t=dayT(DAY),wide=window.matchMedia&&window.matchMedia("(min-width:768px)").matches;
-  var c1='<section class="rbox kgroen"><h2>'+ico("boek")+esc(T("LS_T_401"))+" · "+esc(dayLabel(DAY))+"</h2>"+adviceRows(t)+numTiles(t)+kcalBar(t);
+  var mToday=(ST.mood&&ST.mood[DAY])||{},mCnt=(mToday.m?1:0)+(mToday.a?1:0)+(mToday.e?1:0);
+  var c1='<section class="rbox kgroen"><h2 class="h2i">'+ico("boek")+"<span>"+esc(T("LS_T_401"))+" · "+esc(dayLabel(DAY))+'</span><button class="ibtn" data-info="voed">'+esc(T("LS_T_1393"))+'</button></h2>'+adviceRows(t)+numTiles(t)+kcalBar(t)+(mCnt?'<p class="small">'+esc((L==="nl"?"Bewust inchecken vandaag: ":"Mindful check-ins today: ")+mCnt+"/3")+'</p>':'');
   if(!l.length&&!quickHas(DAY))c1+='<p class="small">'+esc(T("LS_T_805"))+"</p>";
   c1+="</section>";
   var h=dayRowHtml()+'<div class="ov2">'+c1+fold("choice",choiceBox(),wide)+"</div>";
@@ -1463,6 +1478,7 @@ R.data=function(){
   var fastVal=S.fastOn===false?false:true;
   var fastRow='<div class="swrow"><div><b>'+esc(T("LS_T_1370"))+'</b><div class="small">'+esc(T("LS_T_1371"))+" "+esc(T("LS_T_1359"))+'</div></div><button class="swb" role="switch" data-fastsw="1" aria-checked="'+fastVal+'" aria-label="'+esc(T("LS_T_1370"))+'">'+esc(T(fastVal?"LS_T_883":"LS_T_884"))+"</button></div>";
   var toMode=tileOrderMode(),toRow='<p style="margin-top:10px"><b>'+esc(L==="nl"?"Rangschikking producttegels":"Product tile order")+'</b></p><div class="choice one">'+[["color4",L==="nl"?"Kleurblokken van 4":"Color blocks of 4"],["group",L==="nl"?"Per groep":"By group"],["alpha",L==="nl"?"Alfabetisch (A–Z)":"Alphabetical (A–Z)"],["freq",L==="nl"?"Meest gebruikt":"Most used"]].map(function(x){return '<button data-torder="'+x[0]+'" aria-pressed="'+(toMode===x[0])+'">'+esc(x[1])+"</button>";}).join("")+"</div>";
+  var bsOn=burnSrcsOn(),bsRow='<p style="margin-top:10px"><b>'+esc(L==="nl"?"Bronnen verbrande kcal":"Calories burned sources")+'</b></p><div class="choice">'+[["garmin","Garmin"],["samsung","Samsung Health"],["manual",T("LS_T_1383")]].map(function(x){return '<button data-bsrcset="'+x[0]+'" aria-pressed="'+(bsOn.indexOf(x[0])>=0)+'">'+esc(x[1])+"</button>";}).join("")+"</div>";
   var wsRow='<p style="margin-top:10px"><b>'+esc(T("LS_T_1372"))+'</b></p><div class="choice one"><button data-wstart="ma" aria-pressed="'+(ws==="ma")+'">'+esc(T("LS_T_1373"))+'</button><button data-wstart="zo" aria-pressed="'+(ws==="zo")+'">'+esc(T("LS_T_1374"))+'</button></div>';
   var rdRow='<p style="margin-top:10px"><b>'+esc(T("LS_T_1375"))+'</b></p><div class="small">'+esc(T("LS_T_1376"))+'</div><div class="choice">'+[1,2,3,4,5,6,7].map(function(n){return '<button data-roll="'+n+'" aria-pressed="'+(rd===n)+'">'+n+"</button>";}).join("")+'</div>';
   var pr=ST.profile||{},ppk=(pr.protPerKg>=0.5&&pr.protPerKg<=3)?pr.protPerKg:0.83,pwi=protWeight(pr);
@@ -1473,14 +1489,14 @@ R.data=function(){
     +(pr.age>=70?'<p class="small">'+esc(T("LS_T_1420"))+'</p>':'')
     +(ppk>=1.4?'<p class="small">'+esc(T("LS_T_1421"))+'</p>':'')
     +'<label class="small" for="ppg">'+esc(T("LS_T_1378"))+'</label><input type="number" id="ppg" inputmode="numeric" min="20" max="400" value="'+(pr.protG||"")+'"><p class="small">'+esc(T("LS_T_1153"))+'</p>';
-  look+='<section class="rbox kblauw"><h2>'+ico("doel")+esc(T("LS_T_876"))+"</h2>"+sw("gluten","LS_T_877","LS_T_940")+sw("big","LS_T_879","LS_T_941")+sw("eye","LS_T_881","LS_T_942")+sw("timeT","LS_T_1266","LS_T_1267")+sw("waterAdv","LS_T_1368","LS_T_1369")+sw("alcoholOn","LS_T_1424","LS_T_1425")+fastRow+toRow+wsRow+rdRow+protRow+"</section>";
+  look+='<section class="rbox kblauw"><h2>'+ico("doel")+esc(T("LS_T_876"))+"</h2>"+sw("gluten","LS_T_877","LS_T_940")+sw("big","LS_T_879","LS_T_941")+sw("eye","LS_T_881","LS_T_942")+sw("timeT","LS_T_1266","LS_T_1267")+sw("waterAdv","LS_T_1368","LS_T_1369")+sw("alcoholOn","LS_T_1424","LS_T_1425")+fastRow+toRow+bsRow+wsRow+rdRow+protRow+"</section>";
   PF=JSON.parse(JSON.stringify(ST.profile||{}));var prof=(R.profile()).replace(backBtn(),"");
   var gegevens='<section class="rbox kpaars"><h2>'+ico("slot")+esc(T("LS_T_501"))+"</h2>"+md(T("LS_T_502"))+
     '<button class="btn" data-act="backup">'+esc(T("LS_T_503"))+'</button><button class="btn" data-act="restore">'+esc(T("LS_T_504"))+'</button></section>'+
     '<section class="rbox kgroen"><h2>'+ico("zon")+esc(T("LS_T_601"))+"</h2>"+md(T("LS_T_602"))+
     (IN_FRAME?'<button class="btn vol" data-act="openApp" style="--k:var(--groen)">'+esc(T("LS_T_824"))+"</button>":(window.__bip?'<button class="btn vol" data-act="install" style="--k:var(--groen)">'+esc(T("LS_T_601"))+"</button>":""))+
     '</section><p class="small">'+inl(T("LS_T_507"))+'</p><button class="btn rood" data-act="askWipe">'+esc(T("LS_T_505"))+"</button>";
-  return foldRaw("prof","zon","LS_T_1122",look+prof,false)+foldRaw("prod","doel","LS_T_1123",'<button class="btn" data-go="mylist" style="--k:var(--groen)">'+esc(T("LS_T_1139"))+"</button>"+calSection()+cpSection(),false)+foldRaw("info","vraag","LS_T_1124",R.why(),false)+foldRaw("gegs","slot","LS_T_1125",gegevens,false);
+  return foldRaw("prof","zon","LS_T_1122",look+prof,false)+foldRaw("prod","doel","LS_T_1123",'<button class="btn" data-go="mylist" style="--k:var(--groen)">'+esc(T("LS_T_1139"))+"</button>"+calSection()+cpSection(),false)+foldRaw("info","vraag","LS_T_1124",R.why(),false)+foldRaw("move","loper","LS_T_1235",moveBox(),false)+foldRaw("gegs","slot","LS_T_1125",gegevens,false);
 };
 var SQ="";
 function shopRows(){
@@ -1562,11 +1578,15 @@ function openEyeItem(k){
 function openInfo(kind){
   closeOverlays();
   var el=document.createElement("div");el.id="px";el.setAttribute("role","dialog");
-  var title=kind==="eye"?T("LS_T_1394"):kind==="burn"?(L==="nl"?"Verbrande kcal · info":"Calories burned · info"):kind==="disc"?(L==="nl"?"Over deze app":"About this app"):kind==="choice"?(L==="nl"?"Dag- en weekkeuzes · info":"Day and week choices · info"):T("LS_T_1395");
+  var title=kind==="eye"?T("LS_T_1394"):kind==="burn"?(L==="nl"?"Verbrande kcal · info":"Calories burned · info"):kind==="disc"?(L==="nl"?"Over deze app":"About this app"):kind==="mood"?(L==="nl"?"Hoe voel je je? · info":"How do you feel? · info"):kind==="voed"?(L==="nl"?"Voedingscentrum · info":"Nutrition guidelines · info"):kind==="choice"?(L==="nl"?"Dag- en weekkeuzes · info":"Day and week choices · info"):T("LS_T_1395");
   var Ninfo=rollDaysN(),body=kind==="burn"
     ? (L==="nl"?'<p>Vul je verbrande kcal in vanuit je sporthorloge (Garmin, Samsung Health) of telefoon, of handmatig. Bij 2 of meer bronnen gebruikt de app automatisch het gemiddelde.</p><p><b>Stappen zijn inclusief wandelen en hardlopen (geen dubbeltelling).</b></p>':'<p>Enter calories burned from your sports watch (Garmin, Samsung Health) or phone, or manually. With 2 or more sources the app automatically uses the average.</p><p><b>Steps include walking and running (no double counting).</b></p>')
     : kind==="disc"
     ? '<p>'+inl(T("LS_T_507"))+'</p>'
+    : kind==="mood"
+    ? (L==="nl"?'<p>Bewust gegeten en bewogen? Vink maximaal 3× per dag (ochtend, middag, avond) aan hoe je je voelt. Alleen een kort reflectiemoment op dit apparaat, geen score en geen medisch advies.</p>':'<p>Mindful eating and movement? Tick up to 3 times a day (morning, afternoon, evening). Just a brief reflection on this device, not a score or medical advice.</p>')
+    : kind==="voed"
+    ? '<p>'+esc(T("LS_T_1181",{wie:advWho()}))+'</p>'
     : kind==="choice"
     ? (L==="nl"?'<p>Het cijfer onder elke dag is het aantal dagkeuzes; w is het aantal weekkeuzes.</p><p>Rollend gemiddelde over de laatste '+Ninfo+' dagen tot en met deze dag (je begint niet elke maandag opnieuw). Alleen ingevulde dagen tellen mee. Een halve portie telt als een halve keuze, een dubbele als twee.</p>':'<p>The number under each day is the daily choices; w is the weekly choices.</p><p>Rolling over the last '+Ninfo+' days up to this day (no reset every Monday). Only filled days count. Half a serving counts as half a choice, double as two.</p>')
     : kind==="eye"
@@ -1630,6 +1650,9 @@ document.addEventListener("click",function(e){
   if(d.calq){var cn=document.getElementById("cn");if(cn){cn.value=d.calq;calPrev();}return;}
     if(d.info){openInfo(d.info);return;}
   if(d.eyei){openEyeItem(d.eyei);return;}
+  if(d.catf!==undefined){var cf=+d.catf;CATF=CATF===cf?0:cf;render();return;}
+  if(d.mchk){if(!ST.mood)ST.mood={};if(!ST.mood[DAY]||typeof ST.mood[DAY]!=="object"||ST.mood[DAY].v)ST.mood[DAY]={};ST.mood[DAY][d.mchk]=!ST.mood[DAY][d.mchk];save();render();return;}
+  if(d.bsrcset){if(!ST.settings)ST.settings={};var bs=burnSrcsOn().slice(),bx=bs.indexOf(d.bsrcset);if(bx>=0){if(bs.length>1)bs.splice(bx,1);}else bs.push(d.bsrcset);ST.settings.burnSrcs=bs;save();render();return;}
   if(d.torder){if(!ST.settings)ST.settings={};ST.settings.tileOrder=d.torder;TCACHE={sig:"",ids:null};save();render();return;}
   if(d.mood){if(!ST.mood)ST.mood={};ST.mood[DAY]={v:+d.mood,ts:Date.now()};save();render();toast((L==="nl"?"Gevoel opgeslagen: ":"Feeling saved: ")+d.mood+"/5");return;}
   if(d.pxzero){var zid=d.pxzero,zcnt=(PXT[zid]&&PXT[zid].n)||0;var dl=ST.days[DAY]||[];for(var zi=dl.length-1;zi>=0&&zcnt>0;zi--){if(dl[zi].f===zid){dl.splice(zi,1);zcnt--;}}PXT[zid]={n:0,g:0};save();render();var pez=document.getElementById("pxt");if(pez){pez.textContent=T("LS_T_1367");pez.hidden=false;}var pzz=document.getElementById("pxz");if(pzz)pzz.hidden=true;return;}
