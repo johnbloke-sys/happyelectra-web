@@ -455,7 +455,21 @@ async function decBackup(pkg,pw){
 }
 var LAST_RAW="";try{LAST_RAW=localStorage.getItem(KEY)||"";}catch(e){}
 var DIRTY=false;
-function save(){DIRTY=false;try{LAST_RAW=JSON.stringify(ST);localStorage.setItem(KEY,LAST_RAW);}catch(e){}}
+/* 0.299: twee vensters tegelijk. Schreef een ander venster intussen iets, dan voegen we samen in plaats van overschrijven (basis = wat dit venster het laatst zag). */
+function obj(x){return x&&typeof x==="object"&&!Array.isArray(x);}
+function mergeST(b,m,t){
+  var J=JSON.stringify;if(J(m)===J(b))return t;if(J(t)===J(b)||J(t)===J(m))return m;
+  if(obj(m)&&obj(t)){var o={},B=obj(b)?b:{};Object.keys(t).concat(Object.keys(m)).forEach(function(k){if(k in o)return;var v=mergeST(B[k],m[k],t[k]);if(v!==undefined)o[k]=v;});return o;}
+  if(Array.isArray(m)&&Array.isArray(t)){var bs=(Array.isArray(b)?b:[]).map(J),add=[],left=bs.slice();m.forEach(function(x){var i=left.indexOf(J(x));if(i>=0)left.splice(i,1);else add.push(x);});var r=t.slice();left.forEach(function(q){var i=r.map(J).indexOf(q);if(i>=0)r.splice(i,1);});return r.concat(add);}
+  return m;
+}
+function save(){DIRTY=false;try{
+  var raw=localStorage.getItem(KEY)||"";
+  if(raw&&LAST_RAW&&raw!==LAST_RAW){var n=mergeST(JSON.parse(LAST_RAW),JSON.parse(JSON.stringify(ST)),JSON.parse(raw));Object.keys(ST).forEach(function(k){delete ST[k];});Object.assign(ST,n);if(typeof TCACHE==="object"&&TCACHE)TCACHE={sig:"",ids:null};}
+  LAST_RAW=JSON.stringify(ST);localStorage.setItem(KEY,LAST_RAW);}catch(e){}}
+/* half getypte tekst blijft staan als een ander venster iets opslaat */
+function typed(){var a=document.activeElement,o={f:a&&a.id||"",v:{}};if(a&&a.id)try{o.s=a.selectionStart;}catch(e){}document.querySelectorAll("input[id],textarea[id]").forEach(function(x){if(!/^(file|checkbox|radio)$/.test(x.type)&&x.value!==x.defaultValue)o.v[x.id]=x.value;});return o;}
+function retype(o){Object.keys(o.v).forEach(function(id){var x=document.getElementById(id);if(x&&x.value!==o.v[id])x.value=o.v[id];});if(o.v.q&&document.getElementById("q")&&typeof fillSearch==="function")fillSearch();if(o.f){var f=document.getElementById(o.f);if(f&&f!==document.activeElement){f.focus({preventScroll:true});try{f.setSelectionRange(o.s,o.s);}catch(e){}}}}
 function flushSave(){clearTimeout(window.__pt);clearTimeout(window.__bt);clearTimeout(window.__st);clearTimeout(window.__nt);if(DIRTY)save();}
 function syncFromStorage(){
   if(DIRTY)return;
@@ -466,7 +480,7 @@ function syncFromStorage(){
       if(ST.lang){L=ST.lang;document.documentElement.lang=L;}
       applyCU();applyTheme();applyBig();
       if(typeof TCACHE==="object"&&TCACHE)TCACHE={sig:"",ids:null};
-      if(typeof render==="function")render();
+      if(typeof render==="function"){var ty=typed();render();retype(ty);}
     }
   }catch(e){}
 }
