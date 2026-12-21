@@ -415,7 +415,10 @@ function load(){
   try{
     var raw=localStorage.getItem(KEY),s=JSON.parse(raw||"null");
     if(s&&s.days){
-      if((s.schemaVersion||1)<SCHEMA){backupBeforeMigrate(raw);s=migrateData(s);try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}}
+      if((s.schemaVersion||1)<SCHEMA)backupBeforeMigrate(raw);
+      s=migrateData(s);
+      var out=JSON.stringify(s);
+      if(out!==raw){try{localStorage.setItem(KEY,out);}catch(e){}}
       return s;
     }
   }catch(e){}
@@ -428,6 +431,9 @@ applyTheme();
 function applyBig(){if(ST&&ST.settings&&ST.settings.big)document.documentElement.setAttribute("data-big","1");else document.documentElement.removeAttribute("data-big");}
 applyBig();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}}
+function flushSave(){clearTimeout(window.__pt);clearTimeout(window.__bt);clearTimeout(window.__st);clearTimeout(window.__nt);save();}
+window.addEventListener("pagehide",flushSave);
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")flushSave();});
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 
 /* ---------- taal ---------- */
@@ -1042,11 +1048,11 @@ R.moon=function(){
 /* 0.276: richtlijnen (alleen schatting; alleen met gewicht, vezels alleen voor volwassenen) */
 function burnEntryVals(x){
   if(!x||typeof x!=="object")return [];
-  var v=[];
-  if(x.garmin>0)v.push(+x.garmin);
-  if(x.samsung>0)v.push(+x.samsung);
-  if(x.manual>0)v.push(+x.manual);
-  if(!v.length&&x.kcal>0)v.push(+x.kcal);
+  var on=burnSrcsOn(),v=[];
+  if(on.indexOf("garmin")>=0&&x.garmin>0)v.push(+x.garmin);
+  if(on.indexOf("samsung")>=0&&x.samsung>0)v.push(+x.samsung);
+  if(on.indexOf("manual")>=0&&x.manual>0)v.push(+x.manual);
+  if(!v.length&&x.kcal>0&&(!x.src||on.indexOf(x.src)>=0))v.push(+x.kcal);
   return v;
 }
 function burnSrcsOn(){var a=ST.settings&&ST.settings.burnSrcs;return Array.isArray(a)&&a.length?a:["garmin","samsung","manual"];}
@@ -1143,8 +1149,8 @@ function kcalBar(t){
   return zoneBar(t.kcal,g.kcal*1.5,g.kcal*0.9,g.kcal*1.1,T("LS_T_1152"),false);
 }
 /* 0.277: Schijf van Vijf 2026 (Voedingscentrum), eetpatroon met vlees en vis; volgorde kolommen: kind 10-12, meisje 13-17, jongen 13-17, vrouw 18-50, man 18-50, vrouw 51-69, man 51-69, vrouw 70+, man 70+ */
-var ADV={g1:[400,450,450,450,450,450,450,450,450],g2:[350,418,470,375,495,290,410,240,360],g4:[45,48,55,45,55,40,50,35,50],dr:[1.4,1.4,1.6,1.4,1.8,1.4,1.8,1.4,1.8],zu:[400,400,400,400,400,500,400,500,450],ka:[20,20,20,20,20,20,20,20,20],no:["LS_F_N131",30,30,30,30,30,30,30,30,30],pe:[250,250,250,250,250,250,250,250,250],vi:[100,100,100,100,100,100,100,100,100],vl:[300,300,300,300,300,300,300,300,300],ei:[2.5,2.5,3,3,4,3,4,2,4]};
-var CAT={zu:[34,60,61,72,79,80,81,113,147,149].concat(["LS_F_N083", "LS_F_N084", "LS_F_N085", "LS_F_N086", "LS_F_N087", "LS_F_N088", "LS_F_N089", "LS_F_N090", "LS_F_N095", "LS_F_N096", "LS_F_N271", "LS_F_N272", "LS_F_N273", "LS_F_N274", "LS_F_N280"]),ka:[83,156,23,44,57].concat(["LS_F_N091", "LS_F_N092", "LS_F_N093", "LS_F_N275", "LS_F_N276", "LS_F_N277", "LS_F_N278", "LS_F_N279"]),no:[6,86].concat(["LS_F_N124", "LS_F_N125", "LS_F_N126", "LS_F_N127", "LS_F_N128", "LS_F_N129", "LS_F_N130", "LS_F_N131", "LS_F_N132", "LS_F_N133", "LS_F_N135", "LS_F_N136", "LS_F_N137", "LS_F_N314", "LS_F_N315", "LS_F_N316", "LS_F_N317", "LS_F_N318", "LS_F_N319", "LS_F_N320"]),pe:[97,124,126,45,157].concat(["LS_F_N113", "LS_F_N114", "LS_F_N115", "LS_F_N116", "LS_F_N117", "LS_F_N118", "LS_F_N119", "LS_F_N120", "LS_F_N121", "LS_F_N122", "LS_F_N123", "LS_F_N304", "LS_F_N305", "LS_F_N306", "LS_F_N307", "LS_F_N308", "LS_F_N309", "LS_F_N310", "LS_F_N311", "LS_F_N312", "LS_F_N313"]),vi:[51,90,133,150].concat(["LS_F_N103", "LS_F_N104", "LS_F_N105", "LS_F_N106", "LS_F_N107", "LS_F_N108", "LS_F_N109", "LS_F_N110", "LS_F_N111", "LS_F_N112", "LS_F_N292", "LS_F_N293", "LS_F_N294", "LS_F_N295", "LS_F_N296", "LS_F_N297", "LS_F_N298", "LS_F_N299", "LS_F_N300", "LS_F_N301", "LS_F_N302", "LS_F_N303"]),vl:[62,63,64,111,46].concat(["LS_F_N098", "LS_F_N099", "LS_F_N100", "LS_F_N101", "LS_F_N102", "LS_F_N284", "LS_F_N285", "LS_F_N286", "LS_F_N287", "LS_F_N288", "LS_F_N289", "LS_F_N290", "LS_F_N291"]),ei:[41].concat(["LS_F_N097", "LS_F_N281", "LS_F_N282", "LS_F_N283"])};
+var ADV={g1:[400,450,450,450,450,450,450,450,450],g2:[350,418,470,375,495,290,410,240,360],g4:[45,48,55,45,55,40,50,35,50],dr:[1.4,1.4,1.6,1.4,1.8,1.4,1.8,1.4,1.8],zu:[400,400,400,400,400,500,400,500,450],ka:[20,20,20,20,20,20,20,20,20],no:[30,30,30,30,30,30,30,30,30],pe:[250,250,250,250,250,250,250,250,250],vi:[100,100,100,100,100,100,100,100,100],vl:[300,300,300,300,300,300,300,300,300],ei:[2.5,2.5,3,3,4,3,4,2,4]};
+var CAT={zu:[34,60,61,72,79,80,81,113,147,149].concat(["LS_F_N083", "LS_F_N084", "LS_F_N085", "LS_F_N086", "LS_F_N087", "LS_F_N088", "LS_F_N089", "LS_F_N090", "LS_F_N095", "LS_F_N096", "LS_F_N271", "LS_F_N272", "LS_F_N273", "LS_F_N274", "LS_F_N280"]),ka:[83,156,23,44,57].concat(["LS_F_N091", "LS_F_N092", "LS_F_N093", "LS_F_N275", "LS_F_N276", "LS_F_N277", "LS_F_N278", "LS_F_N279"]),no:["LS_F_N131",6,86].concat(["LS_F_N124", "LS_F_N125", "LS_F_N126", "LS_F_N127", "LS_F_N128", "LS_F_N129", "LS_F_N130", "LS_F_N131", "LS_F_N132", "LS_F_N133", "LS_F_N135", "LS_F_N136", "LS_F_N137", "LS_F_N314", "LS_F_N315", "LS_F_N316", "LS_F_N317", "LS_F_N318", "LS_F_N319", "LS_F_N320"]),pe:[97,124,126,45,157].concat(["LS_F_N113", "LS_F_N114", "LS_F_N115", "LS_F_N116", "LS_F_N117", "LS_F_N118", "LS_F_N119", "LS_F_N120", "LS_F_N121", "LS_F_N122", "LS_F_N123", "LS_F_N304", "LS_F_N305", "LS_F_N306", "LS_F_N307", "LS_F_N308", "LS_F_N309", "LS_F_N310", "LS_F_N311", "LS_F_N312", "LS_F_N313"]),vi:[51,90,133,150].concat(["LS_F_N103", "LS_F_N104", "LS_F_N105", "LS_F_N106", "LS_F_N107", "LS_F_N108", "LS_F_N109", "LS_F_N110", "LS_F_N111", "LS_F_N112", "LS_F_N292", "LS_F_N293", "LS_F_N294", "LS_F_N295", "LS_F_N296", "LS_F_N297", "LS_F_N298", "LS_F_N299", "LS_F_N300", "LS_F_N301", "LS_F_N302", "LS_F_N303"]),vl:[62,63,64,111,46].concat(["LS_F_N098", "LS_F_N099", "LS_F_N100", "LS_F_N101", "LS_F_N102", "LS_F_N284", "LS_F_N285", "LS_F_N286", "LS_F_N287", "LS_F_N288", "LS_F_N289", "LS_F_N290", "LS_F_N291"]),ei:[41].concat(["LS_F_N097", "LS_F_N281", "LS_F_N282", "LS_F_N283"])};
 function advIx(){var p=ST.profile||{},a=p.age||40,s=p.sex,m=(s==="m"),f=(s==="v");
   if(a<=12)return [0];
   if(a<=17)return m?[2]:f?[1]:[1,2];
