@@ -277,6 +277,10 @@
     .check-btn { flex: 1; min-height: 44px; border-radius: 999px; font-weight: 800; font-size: 0.8rem; white-space: nowrap; padding: 0 8px; cursor: pointer; border: 2px solid var(--cyan); background: #0d1226; color: #e2e8f0; }
     .check-btn.fix { background: var(--cyan); color: #000; }
     .check-btn[disabled] { opacity: 0.5; cursor: default; }
+    .check-idea { font-size: 0.86rem; line-height: 1.4; color: #cbd5e1; text-align: center; }
+    .check-idea[hidden] { display: none; }
+    .check-ed { flex-direction: column; }
+    .check-ed textarea { min-height: 84px; resize: vertical; border-radius: 10px; border: 2px solid var(--cyan); background: #0d1226; color: #fff; padding: 8px 10px; font: 600 1rem/1.4 inherit; font-family: inherit; }
     .check-ed input { flex: 1; min-width: 0; min-height: 44px; border-radius: 10px; border: 2px solid var(--cyan); background: #0d1226; color: #fff; padding: 0 10px; font-size: 1rem; font-weight: 700; }
 
     /* 0.218 (vraag John 13-12): na 3 seconden zonder tik knippert een goede letter als tip */
@@ -804,12 +808,14 @@
 
           <div class="check-row" id="checkRow" hidden>
             <div class="check-ask" id="checkAsk"></div>
+            <div class="check-idea" id="checkIdea" hidden></div>
             <div class="check-btns">
               <button type="button" class="check-btn ok" id="checkOk"></button>
               <button type="button" class="check-btn fix" id="checkFix"></button>
             </div>
             <div class="check-ed" id="checkEd" hidden>
-              <input type="text" id="checkInput" maxlength="120">
+              <input type="text" id="checkInput" maxlength="40">
+              <textarea id="checkHint" maxlength="160" rows="3"></textarea>
               <button type="button" class="check-btn fix" id="checkSend"></button>
             </div>
           </div>
@@ -864,7 +870,7 @@
     </section>
   </main>
 
-  <script src="i18n.js?v=0.311"></script>
+  <script src="i18n.js?v=0.313"></script>
   <script>
     (function () {
       "use strict";
@@ -928,6 +934,7 @@
       let mutedLayers = [false, false, false, false];
       let wordSolved = false;
       let pendingMilestone = null;
+      let wachtTussenstand = 0;
       let hiccupSteps = 0;
 
       let isPlaying = false;
@@ -1126,6 +1133,7 @@
         document.getElementById("beatToggle").textContent = isPlaying ? ui.beatOn : ui.beatOff;
         document.getElementById("nextWordBtn").textContent = ui.next;
         document.getElementById("taskKicker").textContent = ui.taskLabel || (window.SOLAR_BEAT_I18N && SOLAR_BEAT_I18N.UI && SOLAR_BEAT_I18N.UI.en && SOLAR_BEAT_I18N.UI.en.taskLabel) || "Guess the word";
+        if (I18N.isDraft(currentLang)) document.getElementById("taskKicker").textContent += " · Concept";
         document.getElementById("moreBtn").textContent = document.body.classList.contains("show-extra") ? (ui.lessBtn || (currentLang === "nl" ? "Minder ▴" : "Less ▴")) : (ui.moreBtn || (currentLang === "nl" ? "Meer ▾" : "More ▾"));
         renderTips();
         updateLayersUI();
@@ -1358,7 +1366,9 @@
             totalSolved: progress.solvedIndices.length
           });
 
-          if (roundNumber % 5 === 0) {
+          if (roundNumber % 5 === 0 && CHECK_LANGS.indexOf(currentLang) >= 0) {
+            wachtTussenstand = roundNumber; playCelebrationFanfare(false); /* 0.313: eerst kun je het woord nakijken; de tussenstand komt na Volgende */
+          } else if (roundNumber % 5 === 0) {
             showMilestone(roundNumber);
           } else {
             playCelebrationFanfare(false);
@@ -1423,20 +1433,26 @@
         const c = checkTxt(), key = currentLang + ":" + roundIndex;
         const done = Number((progress.helpPts || {})[key]) || 0;
         document.getElementById("checkAsk").textContent = c.ask;
+        const idee = I18N.getIdea(currentLang, roundIndex), ideeEl = document.getElementById("checkIdea"), hintIn = document.getElementById("checkHint");
+        ideeEl.textContent = currentLang === "su" ? "Concept. Idée en français : " + idee : currentLang === "tw" ? "Concept. Is this good Twi? Please help us correct it." : "";
+        ideeEl.hidden = !ideeEl.textContent;
+        const VELD = { es: ["Palabra", "Pista"], fr: ["Mot", "Indice"], sw: ["Neno", "Dokezo"], tw: ["Asɛmfua", "Afotuo"], su: ["Wɔyɛnyi (mot)", "Maliya (indice)"] }[currentLang] || ["Word", "Hint"];
         const okB = document.getElementById("checkOk"), fxB = document.getElementById("checkFix"), ed = document.getElementById("checkEd"), inp = document.getElementById("checkInput"), sendB = document.getElementById("checkSend");
         okB.textContent = c.ok; fxB.textContent = c.fix; sendB.textContent = c.send;
         okB.disabled = done > 0; fxB.disabled = done >= 20;
-        ed.hidden = true; inp.value = entry.word;
+        ed.hidden = true; inp.value = entry.word; hintIn.value = entry.hint; inp.setAttribute("aria-label", VELD[0]); hintIn.setAttribute("aria-label", VELD[1]);
         okB.onclick = function () {
           if (window.heWordFixSend) window.heWordFixSend("-", entry.word + " — " + entry.hint, "✓ klopt");
           const add = giveHelpPts(key, 5);
           document.getElementById("statusMsg").textContent = c.thanks + (add ? "  +" + add + " ★" : "");
           okB.disabled = true;
         };
-        fxB.onclick = function () { ed.hidden = !ed.hidden; if (!ed.hidden) { try { inp.focus(); inp.select(); } catch (e) {} } };
+        fxB.onclick = function () { ed.hidden = !ed.hidden; if (!ed.hidden) { try { hintIn.focus(); } catch (e) {} } };
         sendB.onclick = function () {
-          const nv = inp.value.trim();
-          if (!nv) { inp.focus(); return; }
+          const wv = inp.value.trim(), hv = hintIn.value.trim();
+          if (!wv) { inp.focus(); return; }
+          if (!hv || (wv === entry.word && hv === entry.hint)) { hintIn.focus(); return; }
+          const nv = wv + " — " + hv;
           if (window.heWordFixSend) window.heWordFixSend("-", entry.word + " — " + entry.hint, nv);
           const add = giveHelpPts(key, 20);
           document.getElementById("statusMsg").textContent = c.thanks + (add ? "  +" + add + " ★" : "");
@@ -1452,6 +1468,7 @@
         unlockedLayers = 1;
         wordSolved = false;
         pendingMilestone = null;
+        wachtTussenstand = 0;
         hiccupSteps = 0;
         resetRoundStats();
         hideCheckRow();
@@ -1463,6 +1480,7 @@
       }
 
       function setLanguage(lang) {
+        wachtTussenstand = 0;
         currentLang = ALL_LANGS.includes(lang) ? lang : "nl";
         langSelectEl.value = currentLang;
         if (!userPickedBridge) {
@@ -1524,6 +1542,7 @@
       document.getElementById("beatToggle").onclick = function () { toggleBeat(false); };
 
       document.getElementById("nextWordBtn").onclick = function () {
+        if (wachtTussenstand) { const wt = wachtTussenstand; wachtTussenstand = 0; showMilestone(wt); return; }
         document.getElementById("milestoneOverlay").classList.remove("open");
         goToRound(roundIndex + 1);
       };
