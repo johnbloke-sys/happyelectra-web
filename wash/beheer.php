@@ -68,7 +68,7 @@ function hb_staart($file, $max) { // laatste stuk van een lang bestand, hele reg
 }
 
 $dir = hb_cfg()['dir']; $file = $dir . '/he_beheer.json';
-if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['controle'])) hb_uit(['ok' => is_writable($dir), 'php' => PHP_VERSION, 'blijvend' => hb_cfg()['vast'], 'wachtwoord_mogelijk' => function_exists('password_hash') && function_exists('random_bytes')]);
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['controle'])) hb_uit(['ok' => is_writable($dir), 'blijvend' => hb_cfg()['vast'], 'wachtwoord_mogelijk' => function_exists('password_hash') && function_exists('random_bytes')]);
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') hb_uit(['ok' => false], 405);
 // Alleen onze eigen pagina: een andere site kan deze kop niet meesturen
 if (!isset($_SERVER['HTTP_X_HE_BEHEER']) || (isset($_SERVER['HTTP_SEC_FETCH_SITE']) && $_SERVER['HTTP_SEC_FETCH_SITE'] !== 'same-origin')) hb_uit(['ok' => false], 403);

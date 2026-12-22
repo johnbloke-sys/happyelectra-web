@@ -39,7 +39,7 @@ $dir = he_store_dir();
 $file = $dir . '/he_scoreboard.json';
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['controle'])) {
-  echo json_encode(['ok' => true, 'php' => PHP_VERSION, 'opslag_schrijfbaar' => is_writable($dir), 'blijvend' => (strpos($dir, sys_get_temp_dir()) !== 0)]);
+  echo json_encode(['ok' => true, 'opslag_schrijfbaar' => is_writable($dir), 'blijvend' => (strpos($dir, sys_get_temp_dir()) !== 0)]);
   exit;
 }
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); echo json_encode(['ok' => false]); exit; }

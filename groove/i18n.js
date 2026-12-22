@@ -414,12 +414,12 @@ window.SOLAR_BEAT_I18N = (function () {
       ["SCHAKELAAR", "Twee standen, en iemand vergeet altijd de juiste."],
       ["VERGOEDING", "Krijg je voor je werk, met het bedrag vooraf bekend."],
       ["MOBIELGELD", "Betalen zonder wisselgeld."],
-      ["ZONNEPANEEL", "Ligt de hele dag in de zon en werkt toch."],
+      ["ZONNEPANEEL", "Werkt alleen overdag en het liefst op het dak."],
       ["KLEDINGPERS", "Neemt het wringen over van je polsen."],
       ["ZONNESTROOM", "Valt niet uit door het net, wel door de avond."],
       ["ELEKTRICIEN", "Kijkt eerst of de spanning eraf is."],
       ["SAMENWERKEN", "Moeilijker dan een raket bouwen."],
-      ["BINNENPLAATS", "Keuken, wasplaats en vergaderzaal in één."],
+      ["BINNENPLAATS", "Hier wordt gekookt, gekletst en vergaderd. Zonder dak."],
       ["HANDTEKENING", "Bij ons altijd twee, als het om geld gaat."]
     ],
 
@@ -517,10 +517,10 @@ window.SOLAR_BEAT_I18N = (function () {
       ["SWITCH", "Two positions, and someone always forgets the right one."],
       ["REWARD", "What you get afterwards, if someone keeps their word."],
       ["MOBILE", "Paying without change: … money."],
-      ["SOLAR", "Lies in the sun all day and still works: … panel."],
+      ["SOLAR", "Comes before system, year and eclipse."],
       ["WRINGER", "Takes the twisting over from your wrists."],
       ["CURRENT", "Flows through a wire, or a river."],
-      ["EXPERT", "Checks first whether the power is off."],
+      ["EXPERT", "Has already made all the mistakes."],
       ["TEAMWORK", "Harder than building a rocket."],
       ["COMPOUND", "Kitchen, laundry and meeting room in one."],
       ["SIGNATURE", "With us always two, when it is about money."]
@@ -650,7 +650,7 @@ window.SOLAR_BEAT_I18N = (function () {
       ["PLAN", "Il est parfait jusqu'au premier jour."],
       ["FIL", "En cuivre ou de coton, il faut éviter les nœuds."],
       ["CLE", "On la cherche toujours dans la dernière poche."],
-      ["SAVON", "Ce qui reste au fond de la poche après le lavage."],
+      ["SAVON", "Il glisse des mains au pire moment."],
       ["LAVER", "À la main, c'est un métier physique."],
       ["DRAP", "Seul, il est presque impossible à plier."],
       ["SEAU", "Percé, il ne sert plus à grand-chose."],
@@ -1059,10 +1059,12 @@ window.SOLAR_BEAT_I18N = (function () {
   const IDEA = { su: ["Cinq litres pèsent cinq kilos. Le bras s’en souvient.", "Trois pierres, du bois et de la patience.", "Un petit mot qui dit à qui est la chose. Deux lettres.", "Personne ne le voit, tout le monde le partage.", "Le panneau dort à ce moment, la batterie travaille.", "Ce n’est pas ici. Un peu plus loin.", "Le jour où nous sommes. Deux lettres.", "Deux lettres. Un son court pour jouer.", "Il n’envoie pas de facture, mais ne travaille pas la nuit.", "Il se salit plus vite qu’il ne sèche.", "C’est l’argent, mais le mot n’est pas fini.", "Chez nous, il est payé tâche par tâche.", "Dans notre projet, elle gère la machine et reçoit une indemnité.", "Le repas n’est pas bon tant que ce n’est pas fait.", "Tu l’entends au téléphone sans voir la personne.", "Elle reste dans la tête toute la journée.", "Beaucoup de monde, beaucoup de bruit, peu de temps.", "Il y a de l’eau dedans, au milieu de la cour.", "Quand le travail est dur, on en cherche un meilleur.", "Mieux vaut le connaître avant de commencer le travail.", "Meilleure quand quelqu’un d’autre l’a préparée.", "Il cuit bien. Il a un prix, et de la fumée aussi.", "Sans elle, la machine ne tourne pas.", "Le charbon la laisse dans les yeux.", "Il glisse de la main juste quand on en a besoin.", "Là, ton téléphone connaît déjà le wifi.", "Il commence toujours trop tôt.", "Il sèche le linge. Parfois il part avec.", "On peut construire avec, ou le brûler.", "Chaque cuisinière dit que le sien est le meilleur.", "Quand tu es perdu, c’est lui que tu demandes.", "Facile à donner, difficile à demander.", "Tout compte commence par lui.", "Elle ne s’achète pas, mais beaucoup essaient.", "Six cordes, et quelqu’un qui connaît une seule chanson.", "Pas besoin de courant pour que le voisin l’entende.", "Les élèves préfèrent la dernière.", "Bonne pour le champ, mauvaise pour le linge étendu.", "C’est le pire ennemi du panneau.", "C’est ce que tu fais en ce moment.", "Quand elle tombe en panne, on sait ce qu’elle faisait.", "Seul, on n’y arrive pas. À deux, oui.", "On ne la choisit pas. Elle non plus.", "Quand le soleil dort, elle travaille.", "Il aime être propre et regarder le soleil.", "Elle essore le linge, tes mains se reposent.", "Au nôtre, 24 volts suffisent.", "Deux cents litres, et souvent une deuxième vie.", "Il garde les comptes sans mot de passe.", "La première chose que tu cherches le matin.", "Le panneau y travaille. Le chat y dort.", "Il ne reste aucune tache.", "Plus il est long, moins il faut de force.", "Dur, lourd, et il n’aime pas l’eau.", "Si les gens ne le font pas, le travail n’avance pas.", "Tu les touches une par une dans ce jeu.", "Nous faisons cela avant de promettre quoi que ce soit.", "Fais-le deux fois, coupe une fois.", "Tu n’en as pas, mais il passe quand même.", "Tout ce qui tombe finit là.", "On remarque surtout son absence.", "Tes jambes demandent cela après le travail.", "Tu as oublié ton téléphone à la maison. Que faire ?", "Le repas y reste chaud longtemps.", "Au lieu d’en acheter un neuf, on peut faire cela.", "Il arrive lentement, il part vite.", "Dix fois dix. Le nombre de mots de ce jeu.", "C’est la moitié du travail, et la plus dure.", "Pas difficile. Une fois qu’on sait.", "Le contraire de mauvais.", "Ce qui dure et ne casse pas vite.", "Le travail du mur, de la clé et du chien.", "Tu le fais de tes propres mains.", "Ce que la batterie fait avec la force du soleil.", "Où ? La réponse est ce mot.", "Il coupe d’abord le courant, puis il touche.", "Sans elle, pas de voisinage.", "Ce que ton dos demande un jour de lessive.", "C’est fini, et tout le monde en veut encore.", "Ce n’est pas une promesse. Mais il en reste.", "Tu le cherchais. Maintenant il est dans ta main.", "Il n’a pas de mots, mais tu le comprends.", "Chez nous, toujours deux quand il s’agit d’argent.", "Le prix y est une conversation.", "On dit quinze minutes. Ça dure une heure.", "Les soucis aussi font cela, tôt ou tard.", "Ce que le soleil fait le matin.", "Les haricots font cela pendant des heures sur le feu.", "Ce que la machine fait au linge.", "Ce que la clé fait à la porte.", "Ce que fait le tambour, avec le linge dedans.", "Deux mots en un : une chose, et elle est bonne.", "Ni beaucoup, ni vite. Mais ça avance.", "Nous n’en faisons pas d’abord. Nous mesurons.", "Ni à droite, ni à gauche.", "Ce n’est pas dessus.", "Ce que le vent et le soleil font au linge.", "C’est fini. Il n’y en a plus d’autre.", "Personne ne reste dehors.", "Le dernier. Tu es arrivé jusqu’ici."] };
   const DRAFT = ["tw", "su"];
   function getIdea(lang, roundIdx) { return (IDEA[lang] || [])[roundIdx] || ""; }
+  /* 0.315: Nederlands en Engels lopen bijna gelijk; waar het woord toch iets anders betekent, staat hier de echte betekenis */
+  const VERSCHIL = { nl: {"TON": "drum, barrel", "WAS": "laundry", "SOP": "soap suds", "VAT": "barrel", "ACCU": "battery", "KAST": "cabinet", "ETEN": "food", "KOOL": "coal", "GELD": "money", "DEEL": "part", "STANG": "rod, bar", "BUURT": "neighbourhood", "DELEN": "to share", "WARMT": "warms", "LADER": "charger", "GEZIN": "family", "GROEI": "growth", "SPAREN": "to save money", "WARMTE": "warmth", "BEHEER": "management", "SCHEMA": "diagram", "BOUWEN": "to build", "DRAAIT": "turns", "KOOKPOT": "cooking pot", "GROEIPOT": "growth pot (savings)", "MAALTIJD": "meal", "WASVROUW": "washerwoman", "BESPAREN": "to cut costs", "KOOKPLAAT": "hob", "RESERVEPOT": "reserve pot (savings)", "VERGOEDING": "fee, pay for work", "MOBIELGELD": "mobile money", "ZONNEPANEEL": "solar panel", "KLEDINGPERS": "clothes press", "ZONNESTROOM": "solar power", "ELEKTRICIEN": "electrician", "SAMENWERKEN": "working together", "BINNENPLAATS": "compound, courtyard", "STROOM": "electricity", "KOKEN": "to cook, to boil", "KOK": "cook", "AFVOER": "drain", "SCHOON": "clean"}, en: {"WASH": "wassen", "SUDS": "zeepsop", "TANK": "tank, vat", "CELL": "cel", "BOX": "doos, kist", "MEAL": "maaltijd", "SAVE": "sparen, redden", "SHARE": "delen", "BAR": "staaf", "YARD": "erf", "BOIL": "koken (water)", "SPLIT": "splitsen", "HEAT": "hitte", "CHARGE": "opladen", "PLATE": "plaat, bord", "FAMILY": "familie", "POWER": "stroom, kracht", "SAVING": "besparing", "CARE": "zorg", "CHART": "grafiek, schema", "BUILD": "bouwen", "STOVE": "fornuis", "DINNER": "avondeten", "WASHER": "wasser, wasmachine", "THRIFT": "zuinigheid", "RESERVE": "reserve", "REWARD": "beloning", "MOBILE": "mobiel", "SOLAR": "zonne-", "WRINGER": "wringer", "CURRENT": "stroom", "EXPERT": "deskundige", "TEAMWORK": "samenwerking", "COMPOUND": "erf, binnenplaats", "COOK": "koken, kok", "COAL": "steenkool", "CLOTH": "doek, stof"} };
   function getMeaning(lang, bridge, roundIdx) {
     const m = MEANING[lang], w = (WORDS_BY_LANG[lang] || [])[roundIdx];
     if (m && m.lang === bridge && w) return (m.list ? m.list[roundIdx] : m.map[w.word]) || "";
-    if ((lang === "nl" && bridge === "en") || (lang === "en" && bridge === "nl")) return WORDS_BY_LANG[bridge][roundIdx].word.toLowerCase();
+    if ((lang === "nl" && bridge === "en") || (lang === "en" && bridge === "nl")) return VERSCHIL[lang][w.word] || WORDS_BY_LANG[bridge][roundIdx].word.toLowerCase();
     return "";
   }
 

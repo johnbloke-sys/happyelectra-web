@@ -494,6 +494,21 @@
     }
 
     .tile:active { transform: scale(0.9); }
+    /* 0.315 (besluit John 22-12): keuze tussen grote tegels (6 naast elkaar, minstens 44 px) en het hele speelbord van 9 bij 6 */
+    .grid-9x6.groot { grid-template-columns: repeat(6, 1fr); gap: 5px; }
+    .grid-9x6.groot .tile { min-height: 44px; }
+    .grid-9x6.groot .tile.letter { font-size: 1.25rem; }
+    .grid-9x6.groot .tile.pad .pico { width: min(62%, 34px); }
+    .top-controls, .meta-bar, .hint-row, .footer-bar, .check-btns, .milestone-stats { flex-wrap: wrap; }
+    .tile { overflow: hidden; }
+    .hint-box { overflow-wrap: break-word; min-width: 0; }
+    .hint-row .hint-text { flex: 1 1 9em; min-width: min(9em, 100%); }
+    .footer-bar { gap: 6px; }
+    .footer-bar .more-btn { padding: 0 11px; white-space: nowrap; }
+    #tegelBtn { display: inline-flex; align-items: center; gap: 6px; }
+    #tegelBtn .pico { width: 16px; height: 16px; margin: 0; flex: none; }
+    .footer-bar .next-btn { margin-left: auto; padding: 0 12px; white-space: nowrap; }
+    .word-slots { flex-wrap: wrap; }
 
     .tile.correct {
       background: var(--green);
@@ -722,7 +737,7 @@
     @media (min-width: 600px) {
       body { padding: 18px; align-items: center; }
       .console { max-width: 640px; padding: 18px; border-radius: 20px; }
-      .top-bar { flex-wrap: nowrap; margin-bottom: 12px; gap: 8px; }
+      .top-bar { flex-wrap: wrap; margin-bottom: 12px; gap: 8px; }
       .top-controls { flex: 0 0 auto; justify-content: flex-end; gap: 8px; }
       .title { font-size: 1.15rem; }
       .lang-select, .audio-btn, .back-btn { font-size: 0.84rem; padding: 0 14px; flex: 0 0 auto; }
@@ -842,6 +857,7 @@
 
       <div class="footer-bar">
         <button type="button" class="more-btn" id="moreBtn" aria-expanded="false">Meer ▾</button>
+        <button type="button" class="more-btn" id="tegelBtn"></button>
         <button type="button" class="next-btn" id="nextWordBtn">Volgende ➔</button>
       </div>
     </div>
@@ -863,14 +879,14 @@
     <!-- Korte Tips & Tricks uitleg (knop 'i') -->
     <section class="info-overlay" id="infoOverlay" role="dialog" aria-modal="true" aria-label="Tips en tricks">
       <div class="info-card">
-        <h2 class="info-title" id="infoTitle">ℹ️ Tips &amp; Tricks</h2>
+        <h2 class="info-title" id="infoTitle">Tips &amp; Tricks</h2>
         <ul class="info-list" id="infoList"></ul>
         <button type="button" class="info-close-btn" id="infoCloseBtn">Begrepen — speel verder!</button>
       </div>
     </section>
   </main>
 
-  <script src="i18n.js?v=0.313"></script>
+  <script src="i18n.js?v=0.315"></script>
   <script>
     (function () {
       "use strict";
@@ -880,7 +896,7 @@
       const ALL_LANGS = I18N.ALL_LANGS;
       const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
       /* 0.311 (besluit John 22-12): eigen iconen op de ritmeknoppen, geen emoji. Gevulde vorm, ronde lijnen, één kleur. */
-      const PAD_ICONS = {"zon": "<circle cx=\"12\" cy=\"12\" r=\"5\"/><path d=\"M12 1.500v3M12 19.500v3M1.500 12h3M19.500 12h3M4.600 4.600l2.100 2.100M17.300 17.300l2.100 2.100M4.600 19.400l2.100-2.100M17.300 6.700l2.100-2.100\" class=\"l\"/>", "flits": "<path d=\"M13.500 1.500 4.500 13.500h6L9.500 22.500l10-13h-6.500z\"/>", "trom": "<ellipse cx=\"12\" cy=\"5.500\" rx=\"8.500\" ry=\"3.500\"/><path d=\"M3.500 8.500c1.500 2 5 2.800 8.500 2.800s7-.8 8.500-2.800L16 21.500H8z\"/>", "noot": "<circle cx=\"7.500\" cy=\"18\" r=\"3.800\"/><path d=\"M10 18V3.500l8.500 3\" class=\"l\"/>", "pot": "<path d=\"M4 10h16v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z\"/><path d=\"M3 8h18M12 7V4.500M1.800 12.500H4M20 12.500h2.200\" class=\"l\"/>", "teil": "<path d=\"M2.500 9.500h19L18.800 19a2 2 0 0 1-2 1.500H7.200a2 2 0 0 1-2-1.500z\"/><circle cx=\"8\" cy=\"5.500\" r=\"2\"/><circle cx=\"13\" cy=\"4\" r=\"1.500\"/><circle cx=\"16.500\" cy=\"6.500\" r=\"1.300\"/>", "druppel": "<path d=\"M12 2c3.500 4.500 6.500 8 6.500 12.200a6.500 6.500 0 0 1-13 0C5.500 10 8.500 6.500 12 2z\"/>", "bel": "<path d=\"M12 2.500a6.500 6.500 0 0 1 6.500 6.500c0 4.500 1 6 2.500 8H3c1.500-2 2.500-3.500 2.500-8A6.500 6.500 0 0 1 12 2.500z\"/><circle cx=\"12\" cy=\"20\" r=\"2.200\"/>", "accu": "<path d=\"M9 2h6v2.500h1.500a2 2 0 0 1 2 2V20a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V6.500a2 2 0 0 1 2-2H9z\"/>"};
+      const PAD_ICONS = {"zon": "<circle cx=\"12\" cy=\"12\" r=\"5\"/><path d=\"M12 1.500v3M12 19.500v3M1.500 12h3M19.500 12h3M4.600 4.600l2.100 2.100M17.300 17.300l2.100 2.100M4.600 19.400l2.100-2.100M17.300 6.700l2.100-2.100\" class=\"l\"/>", "flits": "<path d=\"M13.500 1.500 4.500 13.500h6L9.500 22.500l10-13h-6.500z\"/>", "trom": "<ellipse cx=\"12\" cy=\"4.500\" rx=\"8\" ry=\"2.800\"/><path d=\"M4 8c2 1.300 5 1.800 8 1.800S18 9.300 20 8l-5 7.500 2.500 6.500h-11L9 15.500z\"/>", "noot": "<circle cx=\"7.500\" cy=\"18\" r=\"3.800\"/><path d=\"M10 18V3.500l8.500 3\" class=\"l\"/>", "pot": "<path d=\"M4 10h16v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z\"/><path d=\"M3 8h18M12 7V4.500M1.800 12.500H4M20 12.500h2.200\" class=\"l\"/>", "teil": "<path d=\"M3 13h18l-2 6.500a2 2 0 0 1-1.900 1.500H6.900A2 2 0 0 1 5 19.500z\"/><path d=\"M1.500 12h21\" class=\"l\"/><circle cx=\"7.500\" cy=\"7.500\" r=\"2.200\"/><circle cx=\"13\" cy=\"5\" r=\"2.600\"/><circle cx=\"17.500\" cy=\"8.500\" r=\"1.500\"/>", "druppel": "<path d=\"M12 2c3.500 4.500 6.500 8 6.500 12.200a6.500 6.500 0 0 1-13 0C5.500 10 8.500 6.500 12 2z\"/>", "bel": "<path d=\"M12 2.500a6.500 6.500 0 0 1 6.500 6.500c0 4.500 1 6 2.500 8H3c1.500-2 2.500-3.500 2.500-8A6.500 6.500 0 0 1 12 2.500z\"/><circle cx=\"12\" cy=\"20\" r=\"2.200\"/>", "accu": "<path fill-rule=\"evenodd\" d=\"M4.500 6h13A2.500 2.500 0 0 1 20 8.500v7a2.500 2.500 0 0 1-2.500 2.500h-13A2.500 2.500 0 0 1 2 15.500v-7A2.500 2.500 0 0 1 4.500 6zM10 8.500v2.500H7.500v2H10v2.500h2V13h2.500v-2H12V8.500z\"/><path d=\"M22 10.500v3\" class=\"l\"/>"};
       const PAD_SYMBOLS = Object.keys(PAD_ICONS);
       const icoon = function (d) { return '<svg class="pico" viewBox="0 0 24 24" aria-hidden="true">' + d + "</svg>"; };
 
@@ -925,6 +941,28 @@
         }
         return { tiles: tiles, letterCount: letters.length };
       }
+
+      /* 0.315: op een smal scherm beginnen we met grote tegels; de keuze van de speler wordt bewaard */
+      const TEGEL = { nl: ["Groter", "Kleiner", "Grote tegels", "Kleine tegels"], en: ["Larger", "Smaller", "Large tiles", "Small tiles"], es: ["Grande", "Pequeño", "Teclas grandes", "Teclas pequeñas"], fr: ["Grand", "Petit", "Grandes touches", "Petites touches"], sw: ["Kubwa", "Ndogo", "Vibao vikubwa", "Vibao vidogo"], tw: ["Kɛseɛ", "Ketewa", "Nnaka akɛseɛ", "Nnaka nketewa"], su: ["Gbo", "Xuri", "Kɛsu gbee", "Kɛsu xurie"] };
+      let tegelKeuze = ""; try { tegelKeuze = localStorage.getItem("he_sb_tegels") || ""; } catch (e) {}
+      function groteTegels() { return tegelKeuze ? tegelKeuze === "groot" : window.innerWidth < 480; }
+      function tegelTekst() { const b = document.getElementById("tegelBtn"); const t = TEGEL[currentLang] || TEGEL.en, g = groteTegels() ? 1 : 0; b.innerHTML = '<svg class="pico" viewBox="0 0 24 24" aria-hidden="true">' + (g ? '<path d="M2 2h5.500v5.500H2zM9.300 2h5.500v5.500H9.300zM16.500 2H22v5.500h-5.500zM2 9.300h5.500v5.500H2zM9.300 9.300h5.500v5.500H9.300zM16.500 9.300H22v5.500h-5.500zM2 16.500h5.500V22H2zM9.300 16.500h5.500V22H9.300zM16.500 16.500H22V22h-5.500z"/>' : '<path d="M2 2h9v9H2zM13 2h9v9h-9zM2 13h9v9H2zM13 13h9v9h-9z"/>') + "</svg>"; b.appendChild(document.createTextNode(t[g])); b.setAttribute("aria-label", t[2 + g]); }
+
+      /* 0.315 (besluit John 22-12): een verbetering geldt zodra twee spelers het eens zijn (wash/woorden.php) */
+      let woordSec = ""; try { woordSec = localStorage.getItem("he_ws") || ""; if (!/^[A-Za-z0-9]{16,40}$/.test(woordSec)) { const r = new Uint8Array(12); crypto.getRandomValues(r); woordSec = Array.from(r).map(function (v) { return v.toString(16).padStart(2, "0"); }).join(""); localStorage.setItem("he_ws", woordSec); } } catch (e) {}
+      const samen = {};
+      function woordSleutel(lang, entry) { const b = entry.basis || entry.hint; let h = 5381; for (let i = 0; i < b.length; i++) h = ((h * 33) ^ b.charCodeAt(i)) >>> 0; return lang + "|" + entry.word + "|" + h.toString(36); }
+      function neemOver(lang, r) {
+        samen[lang] = { goed: r.goed || {}, open: r.open || {} };
+        I18N.getWords(lang).forEach(function (e) { if (!e.basis) e.basis = e.hint; const t = samen[lang].goed[woordSleutel(lang, e)]; e.hint = t || e.basis; e.samen = !!t; });
+        if (lang === currentLang && !wordSolved) renderGame();
+      }
+      function woordVraag(lang, extra) {
+        if (CHECK_LANGS.indexOf(lang) < 0 || !woordSec) return;
+        fetch("/wash/woorden.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ sec: woordSec, taal: lang }, extra || {})) })
+          .then(function (r) { return r.json(); }).then(function (r) { if (r && r.goed) { try { localStorage.setItem("he_sb_w_" + lang, JSON.stringify({ goed: r.goed, open: r.open })); } catch (e) {} neemOver(lang, r); } }).catch(function () {});
+      }
+      function woordLaden(lang) { if (samen[lang]) return; try { const r = JSON.parse(localStorage.getItem("he_sb_w_" + lang) || "null"); if (r) neemOver(lang, r); } catch (e) {} woordVraag(lang); }
 
       let currentLang = "nl";
       let roundIndex = 0;
@@ -1133,10 +1171,11 @@
         document.getElementById("beatToggle").textContent = isPlaying ? ui.beatOn : ui.beatOff;
         document.getElementById("nextWordBtn").textContent = ui.next;
         document.getElementById("taskKicker").textContent = ui.taskLabel || (window.SOLAR_BEAT_I18N && SOLAR_BEAT_I18N.UI && SOLAR_BEAT_I18N.UI.en && SOLAR_BEAT_I18N.UI.en.taskLabel) || "Guess the word";
-        if (I18N.isDraft(currentLang)) document.getElementById("taskKicker").textContent += " · Concept";
+        if (I18N.isDraft(currentLang) && !(getWordsList()[roundIndex] || {}).samen) document.getElementById("taskKicker").textContent += " · Concept";
         document.getElementById("moreBtn").textContent = document.body.classList.contains("show-extra") ? (ui.lessBtn || (currentLang === "nl" ? "Minder ▴" : "Less ▴")) : (ui.moreBtn || (currentLang === "nl" ? "Meer ▾" : "More ▾"));
         renderTips();
         updateLayersUI();
+        tegelTekst();
       }
 
       function updateMetaUI() {
@@ -1301,7 +1340,10 @@
 
         const gridEl = document.getElementById("grid9x6");
         gridEl.innerHTML = "";
-        currentGrid.tiles.forEach(function (symbol, idx) {
+        const groot = groteTegels();
+        gridEl.classList.toggle("groot", groot);
+        const aantal = groot ? Math.max(30, Math.ceil((currentGrid.letterCount + 2) / 6) * 6) : 54;
+        currentGrid.tiles.slice(0, aantal).forEach(function (symbol, idx) {
           const btn = document.createElement("button");
           btn.type = "button";
           const isLetter = !PAD_SYMBOLS.includes(symbol);
@@ -1357,7 +1399,7 @@
           slotsEl.querySelectorAll(".slot").forEach(function (s) { s.classList.add("celebrate"); });
 
           const roundNumber = roundIndex + 1;
-          document.getElementById("statusMsg").textContent = ui.solvedStatus + "  +" + earned + " ★";
+          document.getElementById("statusMsg").textContent = ui.solvedStatus + "  +" + earned + " ★" + (currentLang === "es" && { PANO: 1, LENA: 1 }[entry.word] ? " Se escribe " + { PANO: "paño", LENA: "leña" }[entry.word] + "." : "");
           showCheckRow(entry);
           onWordSolved(entry.word, entry.cat || "solar", {
             round: roundNumber,
@@ -1409,11 +1451,11 @@
       const CHECK_TXT = {
         nl: { ask: "Spreek je deze taal goed? Klopt dit woord met de hint?", ok: "✓ Klopt  +5 ★", fix: "✎ Verbeter  +20 ★", send: "Stuur naar John", thanks: "Dank je! Jouw hulp is naar John gestuurd." },
         en: { ask: "Do you speak this language well? Are the word and hint right?", ok: "✓ Correct  +5 ★", fix: "✎ Improve  +20 ★", send: "Send to John", thanks: "Thank you! Your help was sent to John." },
-        fr: { ask: "Tu parles bien cette langue ? Le mot et l'indice sont-ils justes ?", ok: "✓ Juste  +5 ★", fix: "✎ Corriger  +20 ★", send: "Envoyer à John", thanks: "Merci ! Ton aide a été envoyée à John." },
-        es: { ask: "¿Hablas bien este idioma? ¿La palabra y la pista están bien?", ok: "✓ Correcto  +5 ★", fix: "✎ Mejorar  +20 ★", send: "Enviar a John", thanks: "¡Gracias! Tu ayuda se envió a John." },
-        sw: { ask: "Unajua lugha hii vizuri? Neno na dokezo ni sahihi?", ok: "✓ Sahihi  +5 ★", fix: "✎ Rekebisha  +20 ★", send: "Tuma kwa John", thanks: "Asante! Msaada wako umetumwa kwa John." },
-        tw: { ask: "Woka saa kasa yi yie? Asɛmfua no ne afotuo no yɛ nokware?", ok: "✓ Ɛyɛ  +5 ★", fix: "✎ Siesie  +20 ★", send: "Mena John", thanks: "Meda wo ase! Yɛde wo mmoa amena John." },
-        su: { ask: "I xui ito falama fanyi? Wɔyɛnyi nun a maliya na ki fanyi ra?", ok: "✓ A fanyi  +5 ★", fix: "✎ Masara  +20 ★", send: "Xɛɛ John ma", thanks: "Inuwali! I xa maliya bara xɛɛ John ma." }
+        fr: { ask: "Tu parles bien cette langue ? Le mot et l'indice sont-ils justes ?", ok: "✓ Juste  +5 ★", fix: "✎ Corriger  +20 ★", send: "Envoyer à John", thanks: "Merci. Si une autre personne dit la même chose, cela change dans le jeu." },
+        es: { ask: "¿Hablas bien este idioma? ¿La palabra y la pista están bien?", ok: "✓ Correcto  +5 ★", fix: "✎ Mejorar  +20 ★", send: "Enviar a John", thanks: "Gracias. Si otra persona dice lo mismo, cambia en el juego." },
+        sw: { ask: "Unajua lugha hii vizuri? Neno na dokezo ni sahihi?", ok: "✓ Sahihi  +5 ★", fix: "✎ Rekebisha  +20 ★", send: "Tuma kwa John", thanks: "Asante. Mchezaji mwingine akikubali, linabadilika kwenye mchezo." },
+        tw: { ask: "Woka saa kasa yi yie? Asɛmfua no ne afotuo no yɛ nokware?", ok: "✓ Ɛyɛ  +5 ★", fix: "✎ Siesie  +20 ★", send: "Mena John", thanks: "Meda wo ase. Sɛ obi foforɔ pene so a, ɛsesa wɔ agorɔ no mu." },
+        su: { ask: "I xui ito falama fanyi? Wɔyɛnyi nun a maliya na ki fanyi ra?", ok: "✓ A fanyi  +5 ★", fix: "✎ Masara  +20 ★", send: "Xɛɛ John ma", thanks: "I nu wali. Xa mixi gbɛtɛ tinxin a ma, a masarama bere kui." }
       };
       const CHECK_LANGS = ["es", "fr", "sw", "tw", "su"];
       function checkTxt() { return CHECK_TXT[currentLang] || (currentLang === "su" ? CHECK_TXT.fr : CHECK_TXT.en); }
@@ -1430,19 +1472,23 @@
         const row = document.getElementById("checkRow");
         if (!row) return;
         if (CHECK_LANGS.indexOf(currentLang) < 0) { row.hidden = true; return; }
-        const c = checkTxt(), key = currentLang + ":" + roundIndex;
+        const c = checkTxt(), key = currentLang + ":" + roundIndex, sl = woordSleutel(currentLang, entry);
+        const VOOR = { es: "Otra persona propone:", fr: "Quelqu’un propose :", sw: "Mchezaji mwingine anapendekeza:", tw: "Obi foforɔ ka sɛ:", su: "Mixi gbɛtɛ naxɛ (quelqu’un propose) :" };
+        const voorstel = ((samen[currentLang] || {}).open || {})[sl] || "";
         const done = Number((progress.helpPts || {})[key]) || 0;
         document.getElementById("checkAsk").textContent = c.ask;
         const idee = I18N.getIdea(currentLang, roundIndex), ideeEl = document.getElementById("checkIdea"), hintIn = document.getElementById("checkHint");
         ideeEl.textContent = currentLang === "su" ? "Concept. Idée en français : " + idee : currentLang === "tw" ? "Concept. Is this good Twi? Please help us correct it." : "";
+        if (voorstel) ideeEl.textContent = VOOR[currentLang] + " «" + voorstel + "»" + (ideeEl.textContent ? " " + ideeEl.textContent : "");
         ideeEl.hidden = !ideeEl.textContent;
         const VELD = { es: ["Palabra", "Pista"], fr: ["Mot", "Indice"], sw: ["Neno", "Dokezo"], tw: ["Asɛmfua", "Afotuo"], su: ["Wɔyɛnyi (mot)", "Maliya (indice)"] }[currentLang] || ["Word", "Hint"];
         const okB = document.getElementById("checkOk"), fxB = document.getElementById("checkFix"), ed = document.getElementById("checkEd"), inp = document.getElementById("checkInput"), sendB = document.getElementById("checkSend");
         okB.textContent = c.ok; fxB.textContent = c.fix; sendB.textContent = c.send;
         okB.disabled = done > 0; fxB.disabled = done >= 20;
-        ed.hidden = true; inp.value = entry.word; hintIn.value = entry.hint; inp.setAttribute("aria-label", VELD[0]); hintIn.setAttribute("aria-label", VELD[1]);
+        ed.hidden = true; inp.value = entry.word; hintIn.value = voorstel || entry.hint; inp.setAttribute("aria-label", VELD[0]); hintIn.setAttribute("aria-label", VELD[1]);
         okB.onclick = function () {
-          if (window.heWordFixSend) window.heWordFixSend("-", entry.word + " — " + entry.hint, "✓ klopt");
+          if (window.heWordFixSend) window.heWordFixSend("-", entry.word + " — " + entry.hint, "✓ klopt" + (voorstel ? ": " + voorstel : ""));
+          woordVraag(currentLang, { act: "stem", k: sl, t: voorstel || entry.hint });
           const add = giveHelpPts(key, 5);
           document.getElementById("statusMsg").textContent = c.thanks + (add ? "  +" + add + " ★" : "");
           okB.disabled = true;
@@ -1453,6 +1499,7 @@
           if (!wv) { inp.focus(); return; }
           if (!hv || (wv === entry.word && hv === entry.hint)) { hintIn.focus(); return; }
           const nv = wv + " — " + hv;
+          if (hv !== entry.hint) woordVraag(currentLang, { act: "stem", k: sl, t: hv });
           if (window.heWordFixSend) window.heWordFixSend("-", entry.word + " — " + entry.hint, nv);
           const add = giveHelpPts(key, 20);
           document.getElementById("statusMsg").textContent = c.thanks + (add ? "  +" + add + " ★" : "");
@@ -1481,6 +1528,7 @@
 
       function setLanguage(lang) {
         wachtTussenstand = 0;
+        setTimeout(function () { woordLaden(currentLang); }, 0);
         currentLang = ALL_LANGS.includes(lang) ? lang : "nl";
         langSelectEl.value = currentLang;
         if (!userPickedBridge) {
@@ -1496,6 +1544,7 @@
 
       const langSelectEl = document.getElementById("langSelect");
       langSelectEl.value = currentLang;
+      setTimeout(function () { woordLaden(currentLang); }, 300);
       /* 0.254 (verzoek John 17-12): in het venster van de site staan taalknop en Terug al in de balk */
       try { if (window.self !== window.top) { langSelectEl.style.display = "none"; document.getElementById("backBtn").style.display = "none"; } } catch (e) {}
       langSelectEl.onchange = function () { setLanguage(langSelectEl.value); };
@@ -1541,6 +1590,8 @@
 
       document.getElementById("beatToggle").onclick = function () { toggleBeat(false); };
 
+      document.getElementById("tegelBtn").onclick = function () { tegelKeuze = groteTegels() ? "klein" : "groot"; try { localStorage.setItem("he_sb_tegels", tegelKeuze); } catch (e) {} tegelTekst(); renderGame(); };
+      document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; if (infoOverlay.classList.contains("open")) { setInfoOpen(false); infoBtn.focus(); return; } try { if (window.parent !== window) window.parent.document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); } catch (x) {} });
       document.getElementById("nextWordBtn").onclick = function () {
         if (wachtTussenstand) { const wt = wachtTussenstand; wachtTussenstand = 0; showMilestone(wt); return; }
         document.getElementById("milestoneOverlay").classList.remove("open");
@@ -1620,7 +1671,7 @@
       renderGame();
     })();
   </script>
-  <script src="../wordfix.js?v=0.240"></script>
+  <script src="../wordfix.js?v=0.315"></script>
 <script>
 /* Passend scherm (ook iPhone): het raster krimpt zodat de letters altijd zichtbaar zijn */
 (function(){

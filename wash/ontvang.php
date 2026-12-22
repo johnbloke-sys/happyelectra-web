@@ -173,16 +173,17 @@ function he_foto($v) {
   return 'https://happyelectra.africa/wash/foto.php?f=' . $naam;
 }
 // 0.122: elk veld maximaal 2000 tekens; formules (= + - @) worden gewone tekst
+function he_sub($s, $n) { if (function_exists('mb_substr')) return mb_substr($s, 0, $n); return preg_match('/^.{0,' . $n . '}/us', $s, $m) ? $m[0] : substr($s, 0, $n); } // 0.315: werkt ook zonder mbstring
 function he_schoon($v, $diepte = 0) {
   if ($diepte > 5) { return null; }
   if (is_array($v)) {
     $uit = [];
-    foreach (array_slice($v, 0, 200, true) as $k => $w) { $uit[mb_substr((string)$k, 0, 100)] = he_schoon($w, $diepte + 1); }
+    foreach (array_slice($v, 0, 200, true) as $k => $w) { $uit[he_sub((string)$k, 100)] = he_schoon($w, $diepte + 1); }
     return $uit;
   }
   if (is_string($v)) {
     if (strncmp($v, 'data:image/', 11) === 0) { return he_foto($v); }
-    $v = mb_substr($v, 0, 2000);
+    $v = he_sub($v, 2000);
     if ($v !== '' && strpos("=+-@\t\r", $v[0]) !== false) { $v = "'" . $v; }
   }
   return $v;
@@ -199,7 +200,7 @@ if (count($data['items']) > 10) {
   exit;
 }
 $items = he_schoon(array_slice($data['items'], 0, 10));
-$bron = mb_substr(isset($data['bron']) ? (string)$data['bron'] : 'web', 0, 40);
+$bron = he_sub(isset($data['bron']) ? (string)$data['bron'] : 'web', 40);
 $ontvangen = gmdate('c');
 ignore_user_abort(true); // valt het internet weg, dan maken we dit bericht toch af
 
