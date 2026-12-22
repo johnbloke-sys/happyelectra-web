@@ -340,6 +340,8 @@ details.blk .btn+.rbox{margin-top:12px}
 .inspr button{flex:none;min-height:44px;padding:4px 13px;border:2px solid var(--lijn);border-radius:22px;background:var(--wit);font-weight:700;font-size:14.5px;white-space:nowrap}.inspr button[aria-current="true"]{border-color:var(--groen);background:rgba(27,143,106,.14)}
 .insth{display:flex;align-items:center;gap:10px;margin:22px 0 10px;font-size:22px;line-height:1.25;scroll-margin-top:70px}.insth .ico{width:26px;height:26px}
 .swrow .ibtn{margin-top:4px}.sg.op{padding-top:4px;padding-bottom:10px;margin-bottom:16px}.sgh{display:flex;gap:8px;align-items:baseline;margin:0;padding:8px 0;font-size:18px}.sgh .gn{flex:1}.sgh .n{font-weight:400;color:var(--zacht);font-size:14px}
+.tile[data-g="7"]{background:rgba(171,71,188,.13)}.tile[data-g="8"]{background:rgba(161,103,63,.17)}.tile[data-g="9"]{background:rgba(92,124,250,.14)}
+.groups div:nth-child(6){--gc:#FBC02D;--gb:#FFF8E1}.landk h2{display:block}.landk .choice{margin-bottom:8px}.afg{padding-left:10px;border-left:5px solid var(--gc);margin-bottom:9px}.afg .small{margin:0}#px .btn small{font-weight:400;color:var(--zacht)}
 </style>
 </head>
 <body>
@@ -348,7 +350,7 @@ details.blk .btn+.rbox{margin-top:12px}
 <div id="pil" role="status" hidden></div>
 
 <input id="restorefile" type="file" accept="application/json,.json" hidden>
-<script src="../feedback.js?v=0.320"></script>
+<script src="../feedback.js?v=0.321"></script>
 <script>
 "use strict";
 /* Leefstijl-app 0.281. Teksten: tabblad 05.29 Teksten leefstijl. Getallen: 05.28 Voedingstabel leefstijl.
@@ -390,6 +392,33 @@ var XT9={"LS_T_1220": {"nl": "Dagboek", "en": "Diary"}, "LS_T_1221": {"nl": "Too
 var XT8={"LS_T_1160": {"nl": "Diversiteit", "en": "Diversity"}, "LS_T_1161": {"nl": "Duur", "en": "Endurance"}, "LS_T_1162": {"nl": "Snelheid", "en": "Speed"}, "LS_T_1163": {"nl": "Relax", "en": "Relax"}, "LS_T_1170": {"nl": "Erbij: {n}× · samen {g} g", "en": "Added: {n}× · {g} g together"}, "LS_T_1181": {"nl": "Advies Voedingscentrum voor {wie}. Waar een bereik staat, rekenen we met het midden.", "en": "Advice from the Dutch Nutrition Centre for {wie}. Where a range is given, we use the middle."}, "LS_T_1190": {"nl": "kind 10–12 jaar", "en": "child 10–12 years"}, "LS_T_1191": {"nl": "meisje 13–17 jaar", "en": "girl 13–17 years"}, "LS_T_1192": {"nl": "jongen 13–17 jaar", "en": "boy 13–17 years"}, "LS_T_1193": {"nl": "vrouw 18–50 jaar", "en": "woman 18–50 years"}, "LS_T_1194": {"nl": "man 18–50 jaar", "en": "man 18–50 years"}, "LS_T_1195": {"nl": "vrouw 51–69 jaar", "en": "woman 51–69 years"}, "LS_T_1196": {"nl": "man 51–69 jaar", "en": "man 51–69 years"}, "LS_T_1197": {"nl": "vrouw 70+ jaar", "en": "woman 70+ years"}, "LS_T_1198": {"nl": "man 70+ jaar", "en": "man 70+ years"}, "LS_T_1199": {"nl": "gemiddelde van {a} en {b}", "en": "average of {a} and {b}"}, "LS_T_1200": {"nl": "Zuivel", "en": "Dairy"}, "LS_T_1201": {"nl": "Kaas", "en": "Cheese"}, "LS_T_1202": {"nl": "Noten", "en": "Nuts"}, "LS_T_1203": {"nl": "Peulvruchten, tofu en tempé", "en": "Legumes, tofu and tempeh"}, "LS_T_1204": {"nl": "Vis", "en": "Fish"}, "LS_T_1205": {"nl": "Vlees (maximaal)", "en": "Meat (maximum)"}, "LS_T_1206": {"nl": "Eieren", "en": "Eggs"}, "LS_T_1209": {"nl": "stuks", "en": "pieces"}, "LS_T_1210": {"nl": "Deze week (de laatste 7 dagen)", "en": "This week (the last 7 days)"}, "LS_T_1212": {"nl": "Advies: {l} liter water, thee of koffie per dag. De app telt drank niet in liters.", "en": "Advice: {l} litres of water, tea or coffee a day. The app does not count drinks in litres."}, "LS_T_1213": {"nl": "Bron: Schijf van Vijf 2026 van het Voedingscentrum, eetpatroon met vlees en vis. Bij brood en granen telt het advies alleen volkoren; de app telt alle brood, granen en aardappelen. Het zijn richtwaarden, geen persoonlijk advies.", "en": "Source: Wheel of Five 2026 of the Dutch Nutrition Centre, eating pattern with meat and fish. For bread and grains the advice counts whole grain only; the app counts all bread, grains and potatoes. These are guide values, not personal advice."}, "LS_T_1214": {"nl": "Vis, vlees en peulvruchten per week", "en": "Fish, meat and legumes per week"}, "LS_T_1215": {"nl": "Snel invullen", "en": "Quick day"}, "LS_T_1216": {"nl": "Bron en uitleg", "en": "Source and notes"}, "LS_T_935": {"nl": "• **Per product:** we rekenen met de voedingstabel per 100 gram en jouw portie. Dit zijn schattingen.\n• **Vijf groepen:** een groep telt mee zodra je er iets uit eet.\n• **Als je zo doorgaat:** vanaf 3 ingevulde dagen uit de laatste 14 (zonder vandaag) schatten we je gewicht over 14 en 28 dagen, als marge.\n• **Waarom een marge:** mensen noteren vaak minder dan ze eten, en je verbruik verschilt per dag.\n• **Buiten de Schijf van Vijf:** producten die niet in een van de vijf groepen vallen, staan in een eigen grijze groep en tellen niet mee voor de vijf groepen.\n• **Dagkeuze en weekkeuze:** producten buiten de vijf groepen zijn een dagkeuze (gewoon of klein, zoals wit brood of witte rijst) of een weekkeuze (zoet, vet of een grote portie). Deze indeling is een voorstel van de app op basis van portie en vet, geen officiële lijst.\n• **Richtlijn:** volgens het Voedingscentrum 3 tot 5 keer per dag iets kleins (dagkeuze) en maximaal 3 keer per week iets groters (weekkeuze). Welk product bij welke keuze hoort, is een voorstel van de app. Boven de richtlijn zie je alleen een geel vlak, nooit rood.\n• **Rollend weekoverzicht:** de laatste 7 dagen tot en met de dag die je bekijkt, dus niet maandag tot zondag. Een halve portie telt als een halve keuze, een dubbele als twee.\n• **Snelle dag:** vul in een halve minuut in uit welke groepen je at en hoeveel dagkeuzes en weekkeuzes je had. Dit telt mee voor ingevulde dagen en groepen, niet voor calorieën, gram of de trend.\n• **Eigen maat:** is jouw eetlepel groter of kleiner dan de standaard? Weeg een aantal tegelijk en de app rekent daarna met jouw maat. Dit geldt alleen voor nieuwe invoer; eerdere dagen houden hun gewicht. Je ijkt via lang indrukken van een tegel of onder Instellingen → Mijn eten.\n• **Eén tik, één eenheid:** één tik op een product is één stuk, één eetlepel of één snee. Wil je meer, tik vaker.\n• **Richtlijnen onder Jouw dag:** eiwit 0,83 g per kg lichaamsgewicht (Gezondheidsraad, 2021, voor volwassenen) en vezels 30 g per dag voor volwassenen. Energie komt uit jouw schatting. De hoeveelheden per groep komen uit de Schijf van Vijf 2026 van het Voedingscentrum, naar jouw leeftijd en geslacht. Het zijn richtwaarden, geen persoonlijk advies.\n• **Mijn vaste producten:** kies onder Instellingen → Mijn eten welke producten je vaak eet. Alleen die staan op de tegels. Een product dat je 2 keer invult komt er vanzelf bij, tenzij je het zelf uitzette. Uitzetten haalt het alleen van de tegels; je eerdere dagen blijven kloppen.\n• **Eigen product:** staat een product niet in de lijst? Zoek het en kies 'zelf toevoegen'. Je vult naam, groep, één portie en de kcal per 100 g in. Het blijft op dit apparaat en zit in je back-up. Archiveren haalt het uit de lijst; eerdere dagen blijven kloppen.\n• **Ster bij zoeken:** een product krijgt een ster als je het minstens 2 keer hebt gebruikt. Per groep krijgen de vijf meest gebruikte producten een ster.", "en": "• **Per product:** we use the food table per 100 grams and your portion. These are estimates.\n• **Five groups:** a group counts as soon as you eat something from it.\n• **If you carry on like this:** from 3 filled-in days out of the last 14 (not counting today) we estimate your weight over 14 and 28 days, as a range.\n• **Why a range:** people often write down less than they eat, and your energy use differs per day.\n• **Outside the Wheel of Five:** products that do not belong to one of the five groups are in their own grey group and do not count for the five groups.\n• **Daily and weekly choice:** products outside the five groups are a daily choice (ordinary or small, such as white bread or white rice) or a weekly choice (sweet, fatty or a large portion). This split is the app's own proposal based on portion and fat, not an official list.\n• **Guideline:** according to the Dutch Nutrition Centre (Voedingscentrum) 3 to 5 small things a day (daily choice) and at most 3 bigger things a week (weekly choice). Which product belongs to which choice is the app's own proposal. Above the guideline you only see a yellow patch, never red.\n• **Rolling weekly overview:** the last 7 days up to and including the day you are viewing, so not Monday to Sunday. A half portion counts as half a choice, a double as two.\n• **Quick day:** in half a minute, fill in which groups you ate from and how many daily and weekly choices you had. This counts for filled-in days and groups, not for calories, grams or the trend.\n• **Own measure:** is your spoon bigger or smaller than the standard? Weigh several at once and the app then uses your measure. This applies to new entries only; earlier days keep their weight. Set it by pressing and holding a tile or under Settings → My food.\n• **One tap, one unit:** one tap on a product is one piece, one tablespoon or one slice. Want more? Tap again.\n• **Guide values under Your day:** protein 0.83 g per kg body weight (Dutch Health Council, 2021, for adults) and fibre 30 g a day for adults. Energy comes from your estimate. The amounts per group come from the Wheel of Five 2026 of the Dutch Nutrition Centre, for your age and sex. These are guide values, not personal advice.\n• **My regular products:** under Settings → My food you choose which products you often eat. Only those appear on the tiles. A product you log twice is added automatically, unless you switched it off yourself. Switching off only removes it from the tiles; your earlier days stay correct.\n• **Own product:** is a product not in the list? Search for it and choose 'add yourself'. You enter name, group, one portion and the kcal per 100 g. It stays on this device and is included in your back-up. Archiving removes it from the list; earlier days stay correct.\n• **Star when searching:** a product gets a star when you have used it at least 2 times. In each group the five most used products get a star."}};Object.keys(XT8).forEach(function(k){D.t[k]=XT8[k];});
 var KEY="he_ls_v1";
 var IN_FRAME=(function(){try{return window.top!==window.self;}catch(e){return true;}})();
+
+/* 0.321: eten uit het eigen land. Bij een maaltijd bewaren we alleen het product; de groep rekenen we uit bij het gekozen land. */
+var XT21={"LS_T_1940":{"nl":"Uit welk land komt je eten vooral?","en":"Which country does most of your food come from?"},"LS_T_1941":{"nl":"Je krijgt dan bekend eten als eerste te zien. Aanpassen kan altijd bij Instellingen.","en":"You will see familiar food first. You can always change this in Settings."},"LS_T_1942":{"nl":"Een ander land","en":"Another country"},"LS_T_1943":{"nl":"Staat er niet bij","en":"Not in this list"},"LS_T_1944":{"nl":"Land van mijn eten","en":"Country of my food"},"LS_T_1945":{"nl":"Fruit","en":"Fruit"},"LS_T_1946":{"nl":"Groente","en":"Vegetables"},"LS_T_1947":{"nl":"Bonen, noten en zaden","en":"Beans, nuts and seeds"},"LS_T_1948":{"nl":"Melk en yoghurt","en":"Milk and yoghurt"},"LS_T_1949":{"nl":"Granen, wortels en knollen","en":"Grains, roots and tubers"},"LS_T_1950":{"nl":"Vis, vlees, ei en melk","en":"Fish, meat, egg and milk"},"LS_T_1951":{"nl":"Vis, vlees en ei","en":"Fish, meat and egg"},"LS_T_1952":{"nl":"Olie en vet","en":"Oil and fat"},"LS_T_1953":{"nl":"Af en toe","en":"Now and then"},"LS_T_1954":{"nl":"een beetje","en":"a little"},"LS_T_1955":{"nl":"gewoon","en":"normal"},"LS_T_1956":{"nl":"veel","en":"a lot"},"LS_T_1957":{"nl":"De voedingswaarden zijn een schatting. Iedere kok maakt het anders.","en":"The nutrition values are an estimate. Every cook makes it differently."},"LS_T_1958":{"nl":"De voedingswaarden zoeken we nog uit. Dit telt nog niet mee bij kcal, eiwit en vezels, wel bij de groepen.","en":"We are still looking up the nutrition values. This does not count for kcal, protein and fibre yet, but it does count for the groups."},"LS_T_1959":{"nl":"Van {n} van je producten kennen we de voedingswaarden nog niet. Je echte getallen zijn dus hoger.","en":"We do not know the nutrition values of {n} of your products yet. Your real numbers are higher."},"LS_T_1960":{"nl":"Dit is een test. Klopt er iets niet, of mis je iets? Vertel het ons.","en":"This is a test. Is something wrong or missing? Tell us."},"LS_T_1961":{"nl":"Rode palmolie levert vitamine A. Er zit ook veel verzadigd vet in. Gebruik een beetje.","en":"Red palm oil gives vitamin A. It also has a lot of saturated fat. Use a little."},"LS_T_1962":{"nl":"We hebben voor dit land nog geen eigen voedingsrichtlijn gevonden. Daarom gebruiken we voorlopig de groepen van Ghana.","en":"We have not found a national food guideline for this country yet. For now we use the groups of Ghana."},"LS_T_1963":{"nl":"**Zo deel je je eten in:** we volgen de voedingsrichtlijn van Ghana uit 2023, met zes groepen.","en":"**How we group your food:** we follow the food guideline of Ghana from 2023, with six groups."},"LS_T_1964":{"nl":"**Zo deel je je eten in:** de adviezen komen uit de voedingsrichtlijn van Kenia uit 2017. De indeling in zeven groepen is van ons.","en":"**How we group your food:** the advice comes from the food guideline of Kenya from 2017. The seven groups are our own arrangement."},"LS_T_1965":{"nl":"**Voedingswaarden:** die komen uit de tabel van de FAO voor West-Afrika (2019). Lijkt een gerecht er alleen op, dan noemen we het een schatting.\n\n**Je oude dagen blijven gelijk.** Kies je een ander land, dan verandert alleen de indeling.","en":"**Nutrition values:** these come from the FAO table for West Africa (2019). If a dish is only similar, we call it an estimate.\n\n**Your earlier days stay the same.** If you choose another country, only the grouping changes."},"LS_T_1966":{"nl":"Eten uit jouw land","en":"Food from your country"},"LS_T_1967":{"nl":"We gebruiken nu de Nederlandse indeling.","en":"We now use the Dutch grouping."},"LS_T_1970":{"nl":"4 porties per dag, liefst volkoren of gekleurde knollen","en":"4 servings a day, preferably whole grain or coloured tubers"},"LS_T_1971":{"nl":"minstens 5 porties per dag, ook donkergroen blad","en":"at least 5 servings a day, including dark green leaves"},"LS_T_1972":{"nl":"minstens 2 porties per dag","en":"at least 2 servings a day"},"LS_T_1973":{"nl":"minstens 2½ portie per dag","en":"at least 2½ servings a day"},"LS_T_1974":{"nl":"1½ portie per dag, liefst vette zeevis","en":"1½ servings a day, preferably oily sea fish"},"LS_T_1975":{"nl":"ongeveer 1 eetlepel olie per dag","en":"about 1 tablespoon of oil per day"},"LS_T_1976":{"nl":"elke dag, ook volkoren of onbewerkt","en":"every day, also whole grain or unprocessed"},"LS_T_1977":{"nl":"elke dag veel, groen, rood en geel","en":"plenty every day: green, red and yellow"},"LS_T_1978":{"nl":"elke dag","en":"every day"},"LS_T_1979":{"nl":"minstens 4 keer per week","en":"at least 4 times a week"},"LS_T_1980":{"nl":"minstens 2 keer per week","en":"at least 2 times a week"},"LS_T_1981":{"nl":"met mate","en":"in moderation"},"LS_T_1982":{"nl":"Olie (vandaag)","en":"Oil (today)"},"LS_T_1983":{"nl":"Pinda- en zonnebloemolie tellen hier mee als keuze uit de buurt. Het effect is niet hetzelfde als bij olijfolie.","en":"Groundnut and sunflower oil count here as a local choice. The effect is not the same as with olive oil."},"LS_T_402_AF":{"nl":"Vandaag at je uit {n} van de {m} groepen.","en":"Today you ate from {n} of the {m} groups."},"LS_T_837_AF":{"nl":"Op die dag at je uit {n} van de {m} groepen.","en":"On that day you ate from {n} of the {m} groups."},"LS_T_848_AF":{"nl":"Jouw dag in {m} groepen","en":"Your day in {m} groups"},"LS_T_1004_AF":{"nl":"Af en toe: snoep, frisdrank, gebak","en":"Now and then: sweets, soft drinks, cake"},"LS_T_1022_AF":{"nl":"Eén erbij","en":"One more"},"LS_T_1023_AF":{"nl":"Eén eraf","en":"One less"},"LS_T_1026_AF":{"nl":"Snelle dag: {n} groepen · af en toe {d}.","en":"Quick day: {n} groups · now and then {d}."},"LS_T_1030_AF":{"nl":"Af en toe: {d} in totaal, gemiddeld {a} per ingevulde dag.","en":"Now and then: {d} in total, {a} on average per filled-in day."},"LS_T_1467_AF":{"nl":"Uitleg","en":"Explanation"},"LS_T_1415_AF":{"nl":"Past bij lichte duursport, afvallen of ouderen.","en":"Fits light endurance sport, weight loss or older people."},"LS_T_1433_AF":{"nl":"Richtlijn: weinig zout en weinig suiker. Deze balk telt wat je af en toe neemt.","en":"Guideline: little salt and little sugar. This bar counts what you have now and then."}};Object.keys(XT21).forEach(function(k){D.t[k]=XT21[k];});var AFT={"LS_T_840":"LS_T_1946","LS_T_841":"LS_T_1949","LS_T_842":"LS_T_1950","LS_T_843":"LS_T_1952","LS_T_971":"LS_T_1953","LS_T_1019":"LS_T_1953","LS_T_1020":"LS_T_1953","LS_T_1086":"LS_T_1953","LS_T_1087":"LS_T_1953"};
+var XU21={"bal":{"nl":["bal","ballen"],"en":["ball","balls"]},"opscheplepel":{"nl":["schep","scheppen"],"en":["ladle","ladles"]},"glas":{"nl":["glas","glazen"],"en":["glass","glasses"]}};Object.keys(XU21).forEach(function(k){D.u[k]=XU21[k];});
+D.f=D.f.concat([{"id":"LS_F_A001","nl":"Banku","en":"Banku","g":2,"k":[2],"p":[[0.5,"bal",125],[1,"bal",250],[1.5,"bal",375]],"v":{"kcal":90,"eiw":1.6,"vv":0.06,"vez":1.1,"ca":10,"fe":0.3,"mg":14,"vitd":0,"b3":0.2,"b12":0,"vitc":0,"ov":0.2},"gl":"n","z":"deeg van mais en cassave maize cassava dough","sch":1,"br":"01_166"},{"id":"LS_F_A002","nl":"Kenkey","en":"Kenkey","g":2,"k":[2],"p":[[0.5,"bal",125],[1,"bal",250],[1.5,"bal",375]],"v":{"kcal":139,"eiw":3.7,"vv":0.33,"vez":2.6,"ca":3,"fe":2.9,"mg":30,"vitd":0,"b3":0.5,"b12":0,"vitc":0,"ov":1.4},"gl":"n","z":"dokono komi mais maize","br":"01_099"},{"id":"LS_F_A003","nl":"Fufu (cassave en bakbanaan)","en":"Fufu (cassava and plantain)","g":2,"k":[2],"p":[[0.5,"bal",125],[1,"bal",250],[1.5,"bal",375]],"v":{"kcal":116,"eiw":1.2,"vv":0.13,"vez":3.7,"ca":21,"fe":0.9,"mg":18,"vitd":0,"b3":0.4,"b12":0,"vitc":18,"ov":0.2},"gl":"n","z":"foufou foutou","sch":1,"br":"02_093"},{"id":"LS_F_A004","nl":"Gari (droog)","en":"Gari (dry)","g":2,"k":[2],"p":[[0.5,"handje",20],[1,"handje",40],[1.5,"handje",60]],"v":{"kcal":351,"eiw":1.2,"vv":0.11,"vez":5,"ca":42,"fe":1.6,"mg":23,"vitd":0,"b3":0.9,"b12":1,"vitc":2,"ov":0.3},"gl":"n","z":"cassave cassava eba","br":"02_039"},{"id":"LS_F_A005","nl":"Waakye (rijst met bonen)","en":"Waakye (rice and beans)","g":2,"k":[2,8],"p":[[0.5,"kom",125],[1,"kom",250],[1.5,"kom",375]],"v":{"kcal":125,"eiw":6.2,"vv":0.12,"vez":3.2,"ca":26,"fe":2.1,"mg":64,"vitd":0,"b3":0.5,"b12":0,"vitc":0,"ov":0.3},"gl":"n","z":"rice beans riz haricots","sch":1,"br":"03_143"},{"id":"LS_F_A006","nl":"Jollof rice","en":"Jollof rice","g":6,"k":[2],"p":[[0.5,"kom",125],[1,"kom",250],[1.5,"kom",375]],"v":{"kcal":157,"eiw":3.9,"vv":0.92,"vez":1.4,"ca":18,"fe":0.9,"mg":15,"vitd":0.1,"b3":1,"b12":0.58,"vitc":4,"ov":4.3},"gl":"n","z":"rijst tomaat riz jollof","bs":"d","sch":1,"br":"01_158"},{"id":"LS_F_A007","nl":"Yam, gekookt","en":"Yam, boiled","g":2,"k":[2],"p":[[0.5,"stuk",50],[1,"stuk",100],[1.5,"stuk",150]],"v":{"kcal":132,"eiw":2.4,"vv":0.1,"vez":5.9,"ca":26,"fe":1.5,"mg":18,"vitd":0,"b3":0.6,"b12":0,"vitc":9,"ov":0.2},"gl":"n","z":"igname ampesi","br":"02_020"},{"id":"LS_F_A008","nl":"Rijpe bakbanaan, gebakken","en":"Ripe plantain, fried","g":6,"k":[2],"p":[[0.5,"portie",50],[1,"portie",100],[1.5,"portie",150]],"v":{"kcal":375,"eiw":2.1,"vv":2.51,"vez":3.7,"ca":12,"fe":1.7,"mg":59,"vitd":0,"b3":1,"b12":0,"vitc":29,"ov":13.6},"gl":"n","z":"kelewele alloco aloko dodo","bs":"d","br":"02_084"},{"id":"LS_F_A009","nl":"Kontomire stew","en":"Kontomire stew","g":1,"k":[1,3],"p":[[0.5,"opscheplepel",40],[1,"opscheplepel",80],[1.5,"opscheplepel",120]],"v":{"kcal":168,"eiw":6.7,"vv":2.3,"vez":2.2,"ca":69,"fe":2,"mg":56,"vitd":0.3,"b3":2.4,"b12":2.1,"vitc":15,"ov":10.6},"gl":"n","z":"palava sauce cocoyam blad","sch":1,"br":"14_004"},{"id":"LS_F_A010","nl":"Okrasoep of okrasaus","en":"Okra soup or okra sauce","g":1,"k":[1,3],"p":[[0.5,"opscheplepel",40],[1,"opscheplepel",80],[1.5,"opscheplepel",120]],"v":{"kcal":74,"eiw":3.4,"vv":2.4,"vez":1.6,"ca":63,"fe":1.4,"mg":30,"vitd":0.2,"b3":1.2,"b12":1,"vitc":10,"ov":2.5},"gl":"n","z":"okro gombo sauce gombo","sch":1,"br":"14_019"},{"id":"LS_F_A011","nl":"Pindasoep of pindasaus (mafé)","en":"Groundnut soup or sauce (mafé)","g":3,"k":[8,3],"p":[[0.5,"opscheplepel",40],[1,"opscheplepel",80],[1.5,"opscheplepel",120]],"v":{"kcal":166,"eiw":6.6,"vv":2.36,"vez":2.6,"ca":26,"fe":1.3,"mg":41,"vitd":0.2,"b3":3.1,"b12":1.2,"vitc":9,"ov":9.6},"gl":"n","z":"nkatenkwan maafe arachide peanut tigadegena","sch":1,"br":"14_008"},{"id":"LS_F_A012","nl":"Light soup","en":"Light soup","g":1,"k":[1,3],"p":[[0.5,"opscheplepel",40],[1,"opscheplepel",80],[1.5,"opscheplepel",120]],"v":{"kcal":64,"eiw":6.5,"vv":0.6,"vez":0.9,"ca":18,"fe":0.9,"mg":22,"vitd":0.4,"b3":2.8,"b12":2.7,"vitc":6,"ov":0.7},"gl":"n","z":"nkrakra lichte soep vis groente","sch":1,"br":"14_001"},{"id":"LS_F_A013","nl":"Palmnootsoep","en":"Palm nut soup","g":6,"k":[4,3],"p":[[0.5,"opscheplepel",40],[1,"opscheplepel",80],[1.5,"opscheplepel",120]],"v":{"kcal":199,"eiw":1.7,"vv":6.47,"vez":1.4,"ca":26,"fe":1.8,"mg":26,"vitd":0.1,"b3":0.8,"b12":0.42,"vitc":4,"ov":8.5},"gl":"n","z":"abenkwan banga soupe graine","bs":"d","sch":1,"br":"14_023"},{"id":"LS_F_A014","nl":"Red red (bonen in olie)","en":"Red red (beans in oil)","g":3,"k":[8,4],"p":[[0.5,"opscheplepel",40],[1,"opscheplepel",80],[1.5,"opscheplepel",120]],"v":{"kcal":177,"eiw":7.2,"vv":1.24,"vez":4.2,"ca":38,"fe":2.8,"mg":83,"vitd":0,"b3":0.7,"b12":0,"vitc":2,"ov":6.6},"gl":"n","z":"cowpea bonen stoof beans","sch":1,"br":"03_144"},{"id":"LS_F_A015","nl":"Agushi (zaden, gemalen)","en":"Agushi (ground seeds)","g":3,"k":[8],"p":[[0.5,"EL",5],[1,"EL",10],[1.5,"EL",15]],"v":{"kcal":574,"eiw":27.6,"vv":11.1,"vez":6,"ca":118,"fe":6.3,"mg":383,"vitd":0,"b3":2.1,"b12":0,"vitc":0,"ov":31.9},"gl":"n","z":"egusi pistache meloenzaad melon seed","br":"06_013"},{"id":"LS_F_A016","nl":"Gerookte vis","en":"Smoked fish","g":3,"k":[3],"p":[[0.5,"stuk",30],[1,"stuk",60],[1.5,"stuk",90]],"v":{},"gl":"n","z":"momoni poisson fumé vis","sch":1},{"id":"LS_F_A017","nl":"Kleine gedroogde visjes (omena)","en":"Small dried fish (omena)","g":3,"k":[3],"p":[[0.5,"handje",7.5],[1,"handje",15],[1.5,"handje",22.5]],"v":{"kcal":316,"eiw":60.4,"vv":2.97,"vez":0,"ca":1939,"fe":7.4,"mg":75,"vitd":12,"b3":12,"b12":60,"vitc":0,"ov":4.4},"gl":"n","z":"keta school boys dagaa anchovis fretins","sch":1,"br":"09_053"},{"id":"LS_F_A018","nl":"Shito","en":"Shito","g":6,"k":[4],"p":[[0.5,"EL",7.5],[1,"EL",15],[1.5,"EL",22.5]],"v":{},"gl":"?","z":"pepersaus black pepper sauce","bs":"d","sch":1},{"id":"LS_F_A019","nl":"Rode palmolie","en":"Red palm oil","g":6,"k":[4],"p":[[0.5,"EL",5],[1,"EL",10],[1.5,"EL",15]],"v":{"kcal":898,"eiw":0,"vv":48.5,"vez":0,"ca":2,"fe":0.2,"mg":0,"vitd":0,"b3":0,"b12":0,"vitc":0,"ov":46.8},"gl":"n","z":"zomi dzomi huile de palme rouge","bs":"d","br":"11_004","inf":"LS_T_1961"},{"id":"LS_F_A020","nl":"Riz au gras","en":"Riz au gras","g":6,"k":[2],"p":[[0.5,"kom",125],[1,"kom",250],[1.5,"kom",375]],"v":{"kcal":170,"eiw":4.1,"vv":1.1,"vez":0.9,"ca":16,"fe":0.8,"mg":14,"vitd":0.1,"b3":1,"b12":0.66,"vitc":1,"ov":5.3},"gl":"n","z":"riz gras rijst","bs":"d","sch":1,"br":"01_159"},{"id":"LS_F_A021","nl":"Fonio, gekookt","en":"Fonio, boiled","g":2,"k":[2],"p":[[0.5,"kom",100],[1,"kom",200],[1.5,"kom",300]],"v":{"kcal":148,"eiw":3,"vv":0.11,"vez":0.9,"ca":10,"fe":0.8,"mg":17,"vitd":0,"b3":0.5,"b12":0,"vitc":0,"ov":0.4},"gl":"n","z":"acha","br":"01_051"},{"id":"LS_F_A022","nl":"Tô","en":"Tô","g":2,"k":[2],"p":[[0.5,"bal",125],[1,"bal",250],[1.5,"bal",375]],"v":{"kcal":76,"eiw":2.1,"vv":0.17,"vez":2.6,"ca":2,"fe":1.2,"mg":18,"vitd":0,"b3":0.5,"b12":0,"vitc":0,"ov":0.7},"gl":"n","z":"to saghbo mais maize","br":"01_098"},{"id":"LS_F_A023","nl":"Attiéké","en":"Attiéké","g":2,"k":[2],"p":[[0.5,"kom",100],[1,"kom",200],[1.5,"kom",300]],"v":{},"gl":"n","z":"cassave couscous cassava manioc","sch":1},{"id":"LS_F_A024","nl":"Cassave, gekookt","en":"Cassava, boiled","g":2,"k":[2],"p":[[0.5,"stuk",50],[1,"stuk",100],[1.5,"stuk",150]],"v":{"kcal":121,"eiw":1.1,"vv":0.07,"vez":3.2,"ca":30,"fe":1.2,"mg":10,"vitd":0,"b3":0.4,"b12":0,"vitc":18,"ov":0.1},"gl":"n","z":"manioc yuca muhogo","br":"02_003"},{"id":"LS_F_A025","nl":"Bladsaus van cassaveblad","en":"Cassava leaf sauce","g":1,"k":[1,3,4],"p":[[0.5,"opscheplepel",40],[1,"opscheplepel",80],[1.5,"opscheplepel",120]],"v":{"kcal":264,"eiw":6.4,"vv":11.4,"vez":3.5,"ca":132,"fe":2.6,"mg":38,"vitd":0.2,"b3":2.2,"b12":1.4,"vitc":10,"ov":11.2},"gl":"n","z":"feuilles de manioc","sch":1,"br":"14_025"},{"id":"LS_F_A026","nl":"Bladsaus van zoeteaardappelblad","en":"Sweet potato leaf sauce","g":1,"k":[1,3,4],"p":[[0.5,"opscheplepel",40],[1,"opscheplepel",80],[1.5,"opscheplepel",120]],"v":{"kcal":156,"eiw":5,"vv":6.04,"vez":2.7,"ca":42,"fe":1.8,"mg":37,"vitd":0.2,"b3":1.6,"b12":1.2,"vitc":12,"ov":5.9},"gl":"n","z":"feuilles de patate","sch":1,"br":"14_009"},{"id":"LS_F_A027","nl":"Thiéboudienne","en":"Thiéboudienne","g":6,"k":[2,3,1],"p":[[0.5,"kom",125],[1,"kom",250],[1.5,"kom",375]],"v":{"kcal":157,"eiw":3.9,"vv":0.92,"vez":1.4,"ca":18,"fe":0.9,"mg":15,"vitd":0.1,"b3":1,"b12":0.58,"vitc":4,"ov":4.3},"gl":"n","z":"ceebu jen rijst vis riz au poisson","bs":"d","sch":1,"br":"01_158"},{"id":"LS_F_A028","nl":"Yassa met kip","en":"Chicken yassa","g":3,"k":[3,1],"p":[[0.5,"opscheplepel",50],[1,"opscheplepel",100],[1.5,"opscheplepel",150]],"v":{"kcal":226,"eiw":4.3,"vv":4.09,"vez":1.9,"ca":31,"fe":1.1,"mg":20,"vitd":0,"b3":0.8,"b12":0.33,"vitc":6,"ov":15.5},"gl":"?","z":"yassa poulet ui","sch":1,"br":"14_010"},{"id":"LS_F_A029","nl":"Niébé (koeienbonen), gekookt","en":"Niébé (cowpeas), boiled","g":3,"k":[8],"p":[[0.5,"opscheplepel",30],[1,"opscheplepel",60],[1.5,"opscheplepel",90]],"v":{"kcal":122,"eiw":8.5,"vv":0.13,"vez":4.7,"ca":26,"fe":2,"mg":79,"vitd":0,"b3":0.5,"b12":0,"vitc":0,"ov":0.3},"gl":"n","z":"black eyed peas cowpea bonen kunde","br":"03_007"},{"id":"LS_F_A030","nl":"Gierstepap","en":"Millet porridge","g":2,"k":[2],"p":[[0.5,"kom",125],[1,"kom",250],[1.5,"kom",375]],"v":{"kcal":62,"eiw":1.2,"vv":0.1,"vez":0.7,"ca":2,"fe":0.8,"mg":15,"vitd":0,"b3":0.2,"b12":0,"vitc":0,"ov":0.3},"gl":"n","z":"bouillie de mil koko","sch":1,"br":"01_167"},{"id":"LS_F_A031","nl":"Bissap","en":"Bissap","g":6,"k":[6],"p":[[0.5,"glas",100],[1,"glas",200],[1.5,"glas",300]],"v":{},"gl":"n","z":"hibiscus sobolo zobo","bs":"d","sch":1},{"id":"LS_F_A032","nl":"Ugali","en":"Ugali","g":2,"k":[2],"p":[[0.5,"stuk",125],[1,"stuk",250],[1.5,"stuk",375]],"v":{"kcal":131,"eiw":3.2,"vv":0.18,"vez":2.6,"ca":6,"fe":1.2,"mg":33,"vitd":0,"b3":0.4,"b12":0,"vitc":0,"ov":0.9},"gl":"n","z":"sima posho nsima mais maize","sch":1,"br":"01_107"},{"id":"LS_F_A033","nl":"Chapati","en":"Chapati","g":6,"k":[2],"p":[[0.5,"stuk",30],[1,"stuk",60],[1.5,"stuk",90]],"v":{},"gl":"j","z":"","bs":"d","sch":1},{"id":"LS_F_A034","nl":"Githeri (mais met bonen)","en":"Githeri (maize and beans)","g":2,"k":[2,8],"p":[[0.5,"kom",125],[1,"kom",250],[1.5,"kom",375]],"v":{"kcal":139,"eiw":6.5,"vv":0.12,"vez":3.9,"ca":24,"fe":2,"mg":61,"vitd":0,"b3":0.5,"b12":0,"vitc":0,"ov":0.3},"gl":"n","z":"muthere","sch":1,"br":"03_149"},{"id":"LS_F_A035","nl":"Mukimo","en":"Mukimo","g":2,"k":[2,1],"p":[[0.5,"opscheplepel",50],[1,"opscheplepel",100],[1.5,"opscheplepel",150]],"v":{},"gl":"n","z":"irio","sch":1},{"id":"LS_F_A036","nl":"Sukuma wiki","en":"Sukuma wiki","g":1,"k":[1],"p":[[0.5,"opscheplepel",30],[1,"opscheplepel",60],[1.5,"opscheplepel",90]],"v":{},"gl":"n","z":"kale boerenkool collard","sch":1},{"id":"LS_F_A037","nl":"Managu","en":"Managu","g":1,"k":[1],"p":[[0.5,"opscheplepel",30],[1,"opscheplepel",60],[1.5,"opscheplepel",90]],"v":{},"gl":"n","z":"nightshade nachtschade mnavu","sch":1},{"id":"LS_F_A038","nl":"Terere (amarant), gekookt","en":"Terere (amaranth), boiled","g":1,"k":[1],"p":[[0.5,"opscheplepel",30],[1,"opscheplepel",60],[1.5,"opscheplepel",90]],"v":{"kcal":41,"eiw":4.2,"vv":0.11,"vez":3.9,"ca":357,"fe":5.5,"mg":98,"vitd":0,"b3":0.5,"b12":0,"vitc":27,"ov":0.2},"gl":"n","z":"dodo mchicha amaranth","br":"04_024"},{"id":"LS_F_A039","nl":"Bonenstoof","en":"Bean stew","g":3,"k":[8,4],"p":[[0.5,"opscheplepel",40],[1,"opscheplepel",80],[1.5,"opscheplepel",120]],"v":{"kcal":177,"eiw":7.2,"vv":1.24,"vez":4.2,"ca":38,"fe":2.8,"mg":83,"vitd":0,"b3":0.7,"b12":0,"vitc":2,"ov":6.6},"gl":"n","z":"maharagwe beans","sch":1,"br":"03_144"},{"id":"LS_F_A040","nl":"Rundvleesstoof","en":"Beef stew","g":3,"k":[3],"p":[[0.5,"opscheplepel",40],[1,"opscheplepel",80],[1.5,"opscheplepel",120]],"v":{"kcal":185,"eiw":31.7,"vv":3.13,"vez":0,"ca":26,"fe":3.3,"mg":29,"vitd":0.6,"b3":6.3,"b12":2.4,"vitc":0,"ov":2.8},"gl":"?","z":"nyama karanga","sch":1,"br":"07_085"},{"id":"LS_F_A041","nl":"Pilau","en":"Pilau","g":6,"k":[2],"p":[[0.5,"kom",125],[1,"kom",250],[1.5,"kom",375]],"v":{},"gl":"n","z":"rijst rice","bs":"d","sch":1},{"id":"LS_F_A042","nl":"Matoke (groene banaan), gekookt","en":"Matoke (green banana), boiled","g":2,"k":[2],"p":[[0.5,"stuk",40],[1,"stuk",80],[1.5,"stuk",120]],"v":{"kcal":151,"eiw":1.8,"vv":0.27,"vez":6.2,"ca":8,"fe":0.5,"mg":32,"vitd":0,"b3":0.5,"b12":0,"vitc":13,"ov":0.6},"gl":"n","z":"matooke","sch":1,"br":"02_062"},{"id":"LS_F_A043","nl":"Nduma (taro), gekookt","en":"Nduma (arrowroot), boiled","g":2,"k":[2],"p":[[0.5,"stuk",40],[1,"stuk",80],[1.5,"stuk",120]],"v":{"kcal":125,"eiw":2.6,"vv":0.18,"vez":4.1,"ca":25,"fe":1.5,"mg":27,"vitd":0,"b3":0.6,"b12":0,"vitc":6,"ov":0.4},"gl":"n","z":"taro arrowroot cocoyam","br":"02_016"},{"id":"LS_F_A044","nl":"Uji","en":"Uji","g":2,"k":[2],"p":[[0.5,"kom",125],[1,"kom",250],[1.5,"kom",375]],"v":{"kcal":48,"eiw":1.3,"vv":0.08,"vez":1.6,"ca":3,"fe":0.5,"mg":12,"vitd":0,"b3":0.2,"b12":0,"vitc":0,"ov":0.4},"gl":"n","z":"pap porridge mais","sch":1,"br":"01_106"},{"id":"LS_F_A045","nl":"Chai met melk","en":"Chai with milk","g":6,"k":[9],"p":[[0.5,"kopje",100],[1,"kopje",200],[1.5,"kopje",300]],"v":{},"gl":"n","z":"tea thee milk","bs":"d","sch":1},{"id":"LS_F_A046","nl":"Mursik","en":"Mursik","g":6,"k":[9],"p":[[0.5,"glas",100],[1,"glas",200],[1.5,"glas",300]],"v":{"kcal":62,"eiw":3.3,"vv":2.2,"vez":0,"ca":117,"fe":0.1,"mg":11,"vitd":0.1,"b3":0,"b12":0.19,"vitc":1,"ov":1.2},"gl":"n","z":"fermented milk zure melk maziwa lala","bs":"d","sch":1,"br":"10_022"}]);
+var KTG={"gh":["LS_F_A005","LS_F_A001","LS_F_A002","LS_F_A003","LS_F_A006","LS_F_A007","LS_F_A008","LS_F_N156","LS_F_A009","LS_F_A010","LS_F_A011","LS_F_A012","LS_F_A013","LS_F_A014","LS_F_A004","LS_F_A015","LS_F_A016","LS_F_A017","LS_F_A018","LS_F_A019"],"wa":["LS_F_N156","LS_F_A020","LS_F_A027","LS_F_A021","LS_F_A022","LS_F_A023","LS_F_A024","LS_F_A007","LS_F_N069","LS_F_A025","LS_F_A026","LS_F_A011","LS_F_A010","LS_F_A028","LS_F_A029","LS_F_A030","LS_F_A016","LS_F_076","LS_F_A031","LS_F_A019"],"oa":["LS_F_A032","LS_F_A033","LS_F_A034","LS_F_A035","LS_F_A036","LS_F_A037","LS_F_A038","LS_F_A039","LS_F_N307","LS_F_A017","LS_F_N108","LS_F_A040","LS_F_A041","LS_F_A042","LS_F_N069","LS_F_A043","LS_F_A044","LS_F_A045","LS_F_A046","LS_F_011"]},KFR=["LS_F_011","LS_F_014","LS_F_017","LS_F_033","LS_F_037","LS_F_040","LS_F_049","LS_F_075","LS_F_076","LS_F_082","LS_F_093","LS_F_095","LS_F_096","LS_F_107","LS_F_112","LS_F_N001","LS_F_N005","LS_F_N006","LS_F_N007","LS_F_N009","LS_F_N011","LS_F_N012","LS_F_N013","LS_F_N015","LS_F_N202","LS_F_N203","LS_F_N204","LS_F_N205","LS_F_N206","LS_F_N208","LS_F_N209","LS_F_N210","LS_F_N211","LS_F_N212","LS_F_N213","LS_F_N214","LS_F_N215","LS_F_N216","LS_F_N217","LS_F_N218"],KGR=["LS_F_145","LS_F_N156","LS_F_N157","LS_F_N154","LS_F_N333","LS_F_N334","LS_F_N335","LS_F_N337","LS_F_N340","LS_F_N338","LS_F_144","LS_F_013","LS_F_078","LS_F_N048"],KPL=["LS_F_043","LS_F_045","LS_F_074","LS_F_100","LS_F_101","LS_F_117","LS_F_124","LS_F_126","LS_F_153","LS_F_N095","LS_F_N096","LS_F_N280","LS_F_N311","LS_F_N312","LS_F_N313"],KME=["LS_F_N160","LS_F_N342","LS_F_021","LS_F_050","LS_F_148"];
+var KAD={GH:"gh",GN:"wa",ML:"wa",SN:"wa",KE:"oa",UG:"oa",TZ:"oa"},KNM={NL:["Nederland","Netherlands"],GH:["Ghana","Ghana"],GN:["Guinee","Guinea"],KE:["Kenia","Kenya"],ML:["Mali","Mali"],SN:["Senegal","Senegal"],UG:["Uganda","Uganda"],TZ:["Tanzania","Tanzania"]},K="nl",LMEER=false;
+function landRaad(){try{var r=JSON.parse(localStorage.getItem("he_run_v1")||"null");if(r&&r.prof&&KNM[r.prof.c])return r.prof.c;}catch(e){}try{var s=String(localStorage.getItem("he_laatst")||"")+String(localStorage.getItem("he_verder")||"");if(/kumasi/i.test(s))return "GH";if(/kitale/i.test(s))return "KE";if(/conakry/i.test(s))return "GN";}catch(e){}return "";}
+function landNu(){return (ST&&ST.settings&&ST.settings.land)||landRaad();}
+function afr(){return K!=="nl";}
+function GH(){return K==="nl"?[1,2,3,4,5]:K==="oa"?[2,1,7,8,3,9,4]:[2,1,7,8,3,4];}
+function GA(){return K==="nl"?[1,2,3,4,5,6]:GH().concat([5,6]);}
+function GN(g){return T(g===6?"LS_T_971":g===7?"LS_T_1945":g===8?"LS_T_1947":g===9?"LS_T_1948":g===3&&K==="oa"?"LS_T_1951":"LS_T_84"+(g-1));}
+function gvouw(g){return K==="nl"?(g===7?1:g===8||g===9?3:g):(g===9&&K!=="oa"?3:g);}
+function KNU(){if(!KNU.c){var s={};catIds("pe").concat(catIds("no"),KPL).forEach(function(i){s[i]=[8];});catIds("zu").concat(catIds("ka"),KME).forEach(function(i){if(!s[i])s[i]=[9];});KFR.forEach(function(i){s[i]=[7];});KGR.forEach(function(i){s[i]=[2];});KNU.c=s;}return KNU.c;}
+function applyKader(){if(!CAT)return;K=KAD[landNu()]||"nl";var m=K==="nl"?null:KNU();D.f.forEach(function(f){if(f.g0===undefined){f.g0=f.g;f.bs0=f.bs;}
+  var k=m?(f.k||m[f.id]):null;f.g=gvouw(k?k[0]:f.g0);f.gx=k?k.slice(1).map(gvouw):[];if(K==="nl")f.bs=f.bs0;else f.bs=f.g===6&&!f.sup?(f.bs0||"d"):undefined;});TCACHE={sig:"",ids:null};}
+function landKeus(){var l=ST.settings.land||landRaad(),b=function(c){return '<button data-land="'+c+'" aria-pressed="'+(l===c)+'">'+esc(KNM[c][L==="nl"?0:1])+"</button>";};
+  var meer=LMEER||(l&&["NL","GH","GN","KE"].indexOf(l)<0);
+  return '<div class="choice">'+["GH","GN","KE","NL"].map(b).join("")+(meer?["ML","SN","UG","TZ"].map(b).join("")+'<button data-land="XX" aria-pressed="'+(l==="XX")+'">'+esc(T("LS_T_1943"))+"</button>":'<button data-landmeer="1">'+esc(T("LS_T_1942"))+"</button>")+"</div>";}
+function landKaart(){return ST.settings.land?"":'<section class="rbox kgroen landk"><h2>'+esc(T("LS_T_1940"))+"</h2>"+landKeus()+'<p class="small">'+esc(T("LS_T_1941"))+"</p></section>";}
+function landUitleg(){var h='<section class="rbox kgroen"><h2>'+ico("doel")+esc(T("LS_T_1966"))+"</h2>";if(!afr())return h+"<p>"+esc(T("LS_T_1967"))+"</p></section>";return h+md(T(K==="oa"?"LS_T_1964":"LS_T_1963"))+(K==="wa"?"<p>"+esc(T("LS_T_1962"))+"</p>":"")+md(T("LS_T_1965"))+"<p>"+esc(T("LS_T_1960"))+"</p></section>";}
+var KADV={gh:{2:1970,1:1971,7:1972,8:1973,3:1974,4:1975},oa:{2:1976,1:1977,7:1978,8:1979,3:1980,9:1978,4:1981}};KADV.wa=KADV.gh;
+function afAdvies(t){var q=quickOf(DAY),qg=((q&&q.g)||[]).map(gvouw);return '<div class="advs">'+GH().map(function(g){var a=!!t.groups[g];return '<div class="ar afg" style="--gc:'+GCOL[g-1]+'"><div class="arh"><span>'+esc(GN(g))+"</span><b>"+(a?"✓":"–")+'</b></div><div class="small">'+esc(T("LS_T_"+KADV[K][g]))+"</div></div>";}).join("")+"</div>";}
+var KPOR={LS_F_N156:["kom",200],LS_F_N069:["stuk",100],LS_F_N307:["opscheplepel",60],LS_F_N108:["stuk",100]};
+function kNaam(f){var n=fname(f);return afr()&&f.k?n.replace(/ \(.*\)$|, (gekookt|boiled|gebakken|fried)$/,""):n;}
+function leegN(l){return Object.keys(l.reduce(function(s,e){var f=FOOD[e.f];if(f&&typeof f.v.kcal!=="number")s[e.f]=1;return s;},{})).length;}
 var FOOD={};D.f.forEach(function(f){FOOD[f.id]=f;});
 
 /* ---------- opslag ---------- */
@@ -524,7 +553,7 @@ function startLang(){
   return (navigator.language||"nl").toLowerCase().indexOf("nl")===0?"nl":"en";
 }
 var L=startLang();document.documentElement.lang=L;
-function T(k,vars){var o=D.t[k];var s=o?(o[L]||o.nl||""):k;if(vars)Object.keys(vars).forEach(function(n){s=s.split("{"+n+"}").join(vars[n]);});return s;}
+function T(k,vars){if(K!=="nl"){if(AFT[k])k=AFT[k];else if(D.t[k+"_AF"]){k=k+"_AF";vars=vars||{};vars.m=GH().length;}}var o=D.t[k];var s=o?(o[L]||o.nl||""):k;if(vars)Object.keys(vars).forEach(function(n){s=s.split("{"+n+"}").join(vars[n]);});return s;}
 function fname(f){return f[L]||f.nl;}
 function fmt(x,dec){var s=(dec===undefined?Math.round(x):x.toFixed(dec)).toString();return L==="nl"?s.replace(".",","):s;}
 function fmtN(n){var x=Number(n);if(isNaN(x))return String(n);try{return x.toLocaleString(L==="nl"?"nl-NL":"en-GB",{maximumFractionDigits:2});}catch(e){return L==="nl"?String(n).replace(".",","):String(n);}}
@@ -605,7 +634,7 @@ function origDef(f){var p=f.p0||f.p;for(var i=0;i<p.length;i++){if(p[i][0]===1&&
 function calOK(f){var u=origDef(f)[1];return !calBad(u)&&!!D.u[u];}
 function calUnitG(f){var c=CU()[f.id];return(c&&c.unit===origDef(f)[1]&&c.grams>0)?c.grams:null;}
 function applyCU(){applyCP();D.f.forEach(function(f){if(!f.p0)f.p0=f.p;var u=origDef(f)[1],c=CU()[f.id];
-  if(c&&c.unit===u&&c.grams>0&&!calBad(u)){f.p=f.p0.map(function(p){return p[1]===u?[p[0],p[1],r1(p[0]*c.grams)]:p;});}else f.p=f.p0;});}
+  if(c&&c.unit===u&&c.grams>0&&!calBad(u)){f.p=f.p0.map(function(p){return p[1]===u?[p[0],p[1],r1(p[0]*c.grams)]:p;});}else f.p=f.p0;});applyKader();}
 function calName(f,n){var u=origDef(f)[1],un=D.u[u]?D.u[u][L]:[u,u];return n===1?un[0]:un[1];}
 function calMaat(f,n,g){return fmtN(n)+" "+calName(f,n)+" = "+fmtN(r1(g))+" g";}
 function calCur(f){var o=origDef(f),c=calUnitG(f);return calMaat(f,1,c!==null?c:o[2]/o[0]);}
@@ -645,7 +674,7 @@ function openCal(id){
 /* ---------- ronde I: eigen producten ---------- */
 function CPUL(){return ["portie","stuk","EL","TL","snee","plak","handje","kom","teentje","stengel"];}
 function CP(){if(!ST.customProducts||typeof ST.customProducts!=="object"||Array.isArray(ST.customProducts))ST.customProducts={};return ST.customProducts;}
-function cpValid(c){return !!c&&typeof c==="object"&&/^LS_U_\d{3,}$/.test(c.id||"")&&typeof c.n==="string"&&c.n.length>0&&c.n.length<=40&&c.g>=1&&c.g<=6&&(c.g<6||c.bs==="d"||c.bs==="w")&&CPUL().indexOf(c.u)>=0&&typeof c.w==="number"&&c.w>=0.1&&c.w<=2000&&typeof c.k==="number"&&c.k>=0&&c.k<=900;}
+function cpValid(c){return !!c&&typeof c==="object"&&/^LS_U_\d{3,}$/.test(c.id||"")&&typeof c.n==="string"&&c.n.length>0&&c.n.length<=40&&c.g>=1&&c.g<=9&&(c.g!==6||c.bs==="d"||c.bs==="w")&&CPUL().indexOf(c.u)>=0&&typeof c.w==="number"&&c.w>=0.1&&c.w<=2000&&typeof c.k==="number"&&c.k>=0&&c.k<=900;}
 function cpBuild(c){
   var v={kcal:c.k};[["e","eiw"],["v","vv"],["z","vez"]].forEach(function(x){if(typeof c[x[0]]==="number"&&c[x[0]]>=0&&c[x[0]]<=100)v[x[1]]=c[x[0]];});
   var f={id:c.id,nl:c.n,en:c.n,g:c.g,p:[[1,c.u,c.w],[2,c.u,r1(c.w*2)]],v:v,gl:"s",cu:1};
@@ -656,12 +685,12 @@ function applyCP(){
   var C=CP();Object.keys(C).forEach(function(id){var c=C[id];if(!cpValid(c)||c.id!==id)return;var f=cpBuild(c);D.f.push(f);FOOD[id]=f;});
 }
 function cpNum(i){var e=document.getElementById(i);if(!e)return NaN;var t=String(e.value||"").replace(",",".").trim();return t===""?NaN:parseFloat(t);}
-function cpGroupName(c){return c.g<6?T("LS_T_84"+(c.g-1)):T(c.bs==="w"?"LS_T_1087":"LS_T_1086");}
+function cpGroupName(c){return c.g!==6?GN(gvouw(c.g)):T(c.bs==="w"?"LS_T_1087":"LS_T_1086");}
 function cpOpen(id,term){
   var c=id?CP()[id]:null;closePicker();
   var nm=c?c.n:String(term||"").trim().slice(0,40);nm=nm?nm.charAt(0).toUpperCase()+nm.slice(1):"";
-  var gv=c?(c.g===6?c.bs:String(c.g)):"";
-  var go2=[["",T("LS_T_1109")]].concat([1,2,3,4,5].map(function(g){return [String(g),T("LS_T_84"+(g-1))];})).concat([["d",T("LS_T_1086")],["w",T("LS_T_1087")]]);
+  var gv=c?(c.g===6?c.bs:String(gvouw(c.g))):"";
+  var go2=[["",T("LS_T_1109")]].concat(GA().filter(function(g){return g!==6;}).map(function(g){return [String(g),GN(g)];})).concat(afr()?[[c&&c.bs==="w"?"w":"d",T("LS_T_1086")]]:[["d",T("LS_T_1086")],["w",T("LS_T_1087")]]);
   var uu=c?c.u:"portie";
   function nv(x){return typeof x==="number"?String(x):"";}
   var el=document.createElement("div");el.id="px";el.setAttribute("role","dialog");
@@ -740,14 +769,15 @@ function choiceCount(k){
   var q=quickOf(k);if(q){c.d+=q.d||0;c.w+=q.w||0;}
   return c;
 }
-function dayT(k){var t=totals(entries(k)),q=quickOf(k);if(q&&q.g)q.g.forEach(function(g){if(g>=1&&g<=5)t.groups[g]=1;});t.nGroups=Object.keys(t.groups).length;return t;}
+function dayT(k){var t=totals(entries(k)),q=quickOf(k);if(q&&q.g)q.g.forEach(function(g){g=gvouw(g);if(GH().indexOf(g)>=0)t.groups[g]=1;});t.nGroups=Object.keys(t.groups).length;return t;}
 /* rollend weekoverzicht: de 7 dagen tot en met dag k */
 function weekWin(k){var days=[],d=0,w=0,fl=0,i;for(i=6;i>=0;i--){var x=shift(k,-i),c=choiceCount(x),f=filled(x);days.push({k:x,d:c.d,w:c.w,f:f});d+=c.d;w+=c.w;if(f)fl++;}return {days:days,d:d,w:w,fl:fl};}
 function weekText(w){return w<=3?T("LS_T_1013",{n:fmtC(w)}):T("LS_T_1014",{n:fmtC(w)});}
 function wdShort(k){try{return noon(k).toLocaleDateString(L==="nl"?"nl-NL":"en-GB",{weekday:"short"});}catch(e){return k.slice(8);}}
 var BSLAB={d:"LS_T_1019",w:"LS_T_1020",n:"LS_T_1021"};
-function choiceLine(k){var c=choiceCount(k),W=weekWin(k);if(!(c.d>0||W.w>0))return "";return '<p class="small">'+esc(T("LS_T_1032",{d:fmtC(c.d),w:fmtC(W.w)}))+"</p>";}
+function choiceLine(k){if(afr())return "";var c=choiceCount(k),W=weekWin(k);if(!(c.d>0||W.w>0))return "";return '<p class="small">'+esc(T("LS_T_1032",{d:fmtC(c.d),w:fmtC(W.w)}))+"</p>";}
 function choiceBox(){
+  if(afr())return "";
   var c=choiceCount(DAY),W=weekWin(DAY);
   var h='<section class="rbox kgrijs"><h2 class="h2i">'+ico("doel")+"<span>"+esc(T("LS_T_1011"))+'</span><button class="ibtn" data-info="choice">'+esc(T("LS_T_1393"))+'</button></h2>';
   var Nc=rollDaysN();
@@ -767,8 +797,8 @@ function quickStep(key,n,lab,plusLab,minLab){
 function quickPanel(){
   var q=quickOf(DAY)||{},gs=q.g||[],mv=(ST.moves&&ST.moves[DAY])||{};
   var h='<section class="rbox kgroen"><p class="small">'+esc(T("LS_T_1002"))+"</p>";
-  h+="<p><b>"+esc(T("LS_T_1003"))+'</b></p><div class="choice qg">'+[1,2,3,4,5].map(function(g){return '<button data-qg="'+g+'" style="--gc:'+GCOL[g-1]+'" aria-pressed="'+(gs.indexOf(g)>=0)+'">'+esc(T("LS_T_84"+(g-1)))+"</button>";}).join("")+"</div>";
-  h+="<p><b>"+esc(T("LS_T_971"))+"</b></p>"+quickStep("d",q.d||0,"LS_T_1004","LS_T_1022","LS_T_1023")+quickStep("w",q.w||0,"LS_T_1005","LS_T_1024","LS_T_1025");
+  h+="<p><b>"+esc(T("LS_T_1003"))+'</b></p><div class="choice qg">'+GH().map(function(g){return '<button data-qg="'+g+'" style="--gc:'+GCOL[g-1]+'" aria-pressed="'+(gs.indexOf(g)>=0)+'">'+esc(GN(g))+"</button>";}).join("")+"</div>";
+  h+="<p><b>"+esc(T("LS_T_971"))+"</b></p>"+quickStep("d",q.d||0,"LS_T_1004","LS_T_1022","LS_T_1023")+(afr()?"":quickStep("w",q.w||0,"LS_T_1005","LS_T_1024","LS_T_1025"));
   h+="<p><b>"+esc(T("LS_T_1006"))+'</b></p><div class="choice one">'+[["l","LS_T_1007"],["n","LS_T_1008"],["s","LS_T_1009"]].map(function(x){return '<button data-qa="'+x[0]+'" aria-pressed="'+(q.a===x[0])+'">'+esc(T(x[1]))+"</button>";}).join("")+"</div>";
   h+="<p><b>"+esc(T("LS_T_923"))+'</b></p><div class="choice base">'+BASES.map(function(b){return '<button data-qbase="'+b[0]+'" aria-pressed="'+(mvMode(mv)==="base"&&mv.base===b[0])+'">'+esc(T(b[2]))+"<small>"+esc(T(b[3]))+"</small></button>";}).join("")+"</div>";
   h+='<p class="small">'+esc(T("LS_T_1010"))+"</p></section>";
@@ -776,17 +806,17 @@ function quickPanel(){
 }
 
 /* ---------- porties ---------- */
-function defPortion(f){for(var i=0;i<f.p.length;i++){if(f.p[i][0]===1&&f.p[i][1]!=="gram")return f.p[i];}var q=f.p[0];if(q[1]!=="gram"&&q[0]>1)return [1,q[1],Math.round(q[2]/q[0]*10)/10];return q;}
+function defPortion(f){if(afr()&&KPOR[f.id]&&!CU()[f.id])return [1].concat(KPOR[f.id]);for(var i=0;i<f.p.length;i++){if(f.p[i][0]===1&&f.p[i][1]!=="gram")return f.p[i];}var q=f.p[0];if(q[1]!=="gram"&&q[0]>1)return [1,q[1],Math.round(q[2]/q[0]*10)/10];return q;}
 function portionLabel(p){
   if(p[1]==="gram")return fmtN(p[2])+" g";
   var u=D.u[p[1]]?D.u[p[1]][L]:[p[1],p[1]];
-  return fmtN(p[0])+" "+(p[0]===1?u[0]:u[1])+" · "+fmtN(p[2])+" g";
+  return fmtN(p[0])+" "+(p[0]===1?u[0]:u[1])+(afr()?"":" · "+fmtN(p[2])+" g");
 }
 
 /* ---------- rekenen ---------- */
 function totals(list){
   var t={kcal:0,eiw:0,vez:0,vv:0},groups={};
-  list.forEach(function(e){var f=FOOD[e.f];if(!f)return;var k=e.g/100;["kcal","eiw","vez","vv"].forEach(function(n){if(typeof f.v[n]==="number")t[n]+=f.v[n]*k;});if(f.g>=1&&f.g<=5)groups[f.g]=1;});
+  list.forEach(function(e){var f=FOOD[e.f];if(!f)return;var k=e.g/100;["kcal","eiw","vez","vv"].forEach(function(n){if(typeof f.v[n]==="number")t[n]+=f.v[n]*k;});[f.g].concat(f.gx||[]).forEach(function(g){if(GH().indexOf(g)>=0)groups[g]=1;});});
   t.groups=groups;t.nGroups=Object.keys(groups).length;return t;
 }
 /* alleen afgeronde dagen: vandaag telt pas morgen mee */
@@ -815,6 +845,7 @@ function gluOn(){return !!(ST.settings&&ST.settings.gluten);}
 function glHide(f){return gluOn()&&f.gl==="j";}
 var GALT={LS_F_136:"LS_F_108"},GFALL=["LS_F_001","LS_F_108","LS_F_152","LS_F_011","LS_F_078"];
 function tilesBase(){
+  if(afr())return KTG[K].filter(function(id){return FOOD[id]&&!glHide(FOOD[id]);});
   if(!gluOn())return D.tiles;
   var used=D.tiles.filter(function(id){return FOOD[id]&&FOOD[id].gl!=="j";}),res=[];
   D.tiles.forEach(function(id){
@@ -873,7 +904,7 @@ function overBoost(){
   if(!timeOn()||DAY!==today())return [];
   var g=guides().kcal;if(!g||dayT(today()).kcal<=g*1.1)return [];
   var u=useCounts30();
-  return D.f.filter(function(f){return f.g===1&&mpOK(f.id)&&(u[f.id]||0)>0;}).sort(function(a,b){return u[b.id]-u[a.id];}).slice(0,4).map(function(f){return f.id;});
+  return D.f.filter(function(f){return (f.g===1||f.g===7)&&mpOK(f.id)&&(u[f.id]||0)>0;}).sort(function(a,b){return u[b.id]-u[a.id];}).slice(0,4).map(function(f){return f.id;});
 }
 function frontIds(){var o=overBoost();return o.length?o:timeBoost();}
 var TCACHE={};
@@ -888,9 +919,9 @@ function interleaveTiles(ids,keepAll){
   var mode=tileOrderMode();
   if(mode==="alpha")return u.sort(function(a,b){return (eaten[a]?1:0)-(eaten[b]?1:0)||sortA(a,b);}).slice(0,lim);
   if(mode==="freq")return u.sort(function(a,b){return (eaten[a]?1:0)-(eaten[b]?1:0)||(uc[b]||0)-(uc[a]||0)||sortA(a,b);}).slice(0,lim);
-  var gr=u.filter(function(id){return FOOD[id].g===1;}).sort(sortSmart);
+  var gr=u.filter(function(id){return FOOD[id].g===1||FOOD[id].g===7;}).sort(sortSmart);
   var ye=u.filter(function(id){return FOOD[id].g===4||FOOD[id].g===2;}).sort(sortSmart);
-  var rd=u.filter(function(id){return FOOD[id].g===3;}).sort(sortSmart);
+  var rd=u.filter(function(id){return [3,8,9].indexOf(FOOD[id].g)>=0;}).sort(sortSmart);
   var bl=u.filter(function(id){return FOOD[id].g===5;}).sort(sortSmart);
   var gy=u.filter(function(id){return FOOD[id].g===6;}).sort(sortSmart);
   if(mode==="group")return gr.concat(ye,rd,bl,gy).slice(0,lim);
@@ -921,11 +952,12 @@ var EYE={peul:["LS_F_097","LS_F_074","LS_F_126","LS_F_124","LS_F_045","LS_F_117"
 
 function fishIds(){return D.f.filter(function(f){return /makreel|zalm|haring|sardien|ansjovis|paling|forel|vette vis/i.test(f.nl);}).map(function(f){return f.id;});}
 function rollDaysN(){return (ST.settings&&ST.settings.rollDays>=1&&ST.settings.rollDays<=7)?Math.round(ST.settings.rollDays):3;}
+function eyeOlie(id){return EYE.olie.indexOf(id)>=0||(afr()&&(id==="LS_F_N145"||id==="LS_F_N139"));}
 function eyeGuide(l){
   var N=rollDaysN(),all=[],i;
   for(i=0;i<N;i++){entries(shift(DAY,-i)).forEach(function(e){all.push(e);});}
   var td=l||entries(DAY),fi=fishIds(),gf=0,ol=0;
-  td.forEach(function(e){var f=FOOD[e.f];if(!f)return;if(f.g===1)gf+=e.g;if(e.f==="LS_F_087"||e.f==="LS_F_N138")ol+=e.g;});
+  td.forEach(function(e){var f=FOOD[e.f];if(!f)return;if(f.g===1||f.g===7)gf+=e.g;if(eyeOlie(e.f))ol+=e.g;});
   var fish=0,pe=catG(all,"pe"),nu=0,eg=Math.round(eggN(all)*10)/10;
   all.forEach(function(e){if(fi.indexOf(e.f)>=0)fish+=e.g;if(EYE.nut.indexOf(e.f)>=0||CAT.no.indexOf(e.f)>=0)nu+=e.g;});
   var scale=N/7;
@@ -940,7 +972,7 @@ function eyeGuide(l){
   h+=gb(L==="nl"?"Peulvruchten ("+N+" d)":"Legumes ("+N+" d)",pe,Math.round(450*scale),"g","peul");
   h+=gb(L==="nl"?"Noten ("+N+" d)":"Nuts ("+N+" d)",nu,Math.round(105*scale),"g","nut");
   h+=gb(L==="nl"?"Eieren ("+N+" d)":"Eggs ("+N+" d)",eg,Math.round(4*scale*10)/10,T("LS_T_1209"),"ei");
-  h+=gb(T("LS_T_1439"),ol,60,"g","olie");
+  h+=afr()?'<div class="ar"><div class="arh"><span>'+esc(T("LS_T_1982"))+"</span><b>"+fmtN(Math.round(ol))+' g</b></div><p class="small">'+esc(T("LS_T_1983"))+"</p></div>":gb(T("LS_T_1439"),ol,60,"g","olie");
   var WM=["LS_F_064","LS_F_N098","LS_F_N099","LS_F_N284","LS_F_N285","LS_F_N286"];
   var RM=["LS_F_046","LS_F_062","LS_F_111","LS_F_N100","LS_F_N101","LS_F_N102","LS_F_N165","LS_F_N166","LS_F_N167","LS_F_N168","LS_F_N169","LS_F_N170","LS_F_N171","LS_F_N172","LS_F_N287","LS_F_N288","LS_F_N289","LS_F_N290","LS_F_N291","LS_F_N358","LS_F_N359","LS_F_N360","LS_F_N361","LS_F_N362","LS_F_N363","LS_F_N364","LS_F_N365","LS_F_N370"];
   var AL=["LS_F_N199","LS_F_N200","LS_F_N398","LS_F_N399"];
@@ -959,7 +991,7 @@ function eyeGuide(l){
 function eyeCard(l){
   var gv=0,pe=0,nu=0,ol=0,lut=0,zea=0,om=0;
   l.forEach(function(e){var f=FOOD[e.f];if(!f)return;var k=e.g/100;
-    if(f.g===1)gv+=e.g;if(EYE.peul.indexOf(e.f)>=0)pe+=e.g;if(EYE.nut.indexOf(e.f)>=0)nu+=e.g;if(EYE.olie.indexOf(e.f)>=0)ol+=e.g;
+    if(f.g===1||f.g===7)gv+=e.g;if(EYE.peul.indexOf(e.f)>=0)pe+=e.g;if(EYE.nut.indexOf(e.f)>=0)nu+=e.g;if(eyeOlie(e.f))ol+=e.g;
     lut+=(f.v.lut||0)*k;zea+=(f.v.zea||0)*k;om+=(f.v.om3||0)*k;});
   var it=[
     [gv>=450,T("LS_T_912"),gv>0?fmtN(Math.round(gv))+" / 450 g":""],
@@ -1112,7 +1144,7 @@ function moonBlock(){
   return '<section class="rbox kblauw"><h2 class="h2i">'+ico("maan")+"<span>"+esc(T("LS_T_1126"))+'</span><button class="ibtn" data-info="moon">'+esc(T("LS_T_1393"))+"</button></h2>"+moonPhasesHtml()+moonFootHtml()+"</section>";
 }
 var R={};
-R.why=function(){return '<section class="rbox kblauw"><h2>'+ico("loper")+esc(T("LS_T_101"))+"</h2>"+md(T("LS_T_102"))+'</section><section class="rbox kgroen"><h2>'+ico("zon")+esc(T("LS_T_103"))+"</h2>"+md(T("LS_T_104"))+"</section>"+calcBox()+backBtn();};
+R.why=function(){return '<section class="rbox kblauw"><h2>'+ico("loper")+esc(T("LS_T_101"))+"</h2>"+md(T("LS_T_102"))+'</section><section class="rbox kgroen"><h2>'+ico("zon")+esc(T("LS_T_103"))+"</h2>"+md(T("LS_T_104"))+"</section>"+landUitleg()+calcBox()+backBtn();};
 R.maten=function(){return '<h2 class="insth">'+ico("doel")+esc(T("LS_T_1928"))+"</h2>"+cpSection()+calSection().replace('<details class="blk rbox kgroen"><summary>','<section class="rbox kgroen">').replace("</summary>","").replace(/<\/details>$/,"</section>")+backBtn();};
 R.moon=function(){
   return stepLine()+'<section class="rbox kblauw"><h2>'+ico("maan")+esc(T("LS_T_201"))+"</h2>"+moonPhasesHtml()+'</section><section class="rbox kgroen">'+moonFootHtml()+"</section>"+introNav();
@@ -1258,13 +1290,14 @@ function adviceRows(t){
   return h;
 }
 function weekAdviceBox(){
+  if(afr())return "";
   var W=weekWin(DAY),all=[];W.days.forEach(function(d){entries(d.k).forEach(function(e){all.push(e);});});
   var h='<section class="rbox kgroen"><h2>'+ico("doel")+esc(T("LS_T_1214"))+'</h2><p class="small">'+esc(T("LS_T_1210"))+"</p>";
   h+=arow(GCOL[2],T("LS_T_1203"),catG(all,"pe"),advV("pe"),"g")+arow(GCOL[2],T("LS_T_1204"),catG(all,"vi"),advV("vi"),"g")+arow(GCOL[2],T("LS_T_1205"),catG(all,"vl"),advV("vl"),"g")+arow(GCOL[2],T("LS_T_1206"),eggN(all),advV("ei"),T("LS_T_1209"));
   return h+"</section>";
 }
 function groupBars(t){
-  return '<div class="groups">'+[1,2,3,4,5].map(function(g){return '<div class="'+(t.groups[g]?"on":"")+'"><i></i>'+esc(T("LS_T_84"+(g-1)))+"</div>";}).join("")+"</div>";
+  return '<div class="groups">'+GH().map(function(g){return '<div class="'+(t.groups[g]?"on":"")+'"'+(afr()?' style="--gc:'+GCOL[g-1]+";--gb:"+GCOL[g-1]+'33"':"")+"><i></i>"+esc(GN(g))+"</div>";}).join("")+"</div>";
 }
 function topCard(t){
   var ph=moonPhase(),ks=["210","220","230","240"];
@@ -1325,17 +1358,17 @@ function below(){return moodBar()+moveTiles()+fold("rfuel",runFuelBox(),false)+f
 R.counter=function(){
   var l=entries(DAY),t=dayT(DAY),cnt={};l.forEach(function(e){cnt[e.f]=(cnt[e.f]||0)+1;});
   var h=(ST.hintDone?"":'<div class="hint"><span>'+esc(T("LS_T_849"))+'</span><button data-act="hint" aria-label="'+esc(T("LS_T_850"))+'">×</button></div>')+"";
-  h+=dayRowHtml();
+  h+=dayRowHtml()+landKaart();
   h+='<div class="choice one qm">'+[["0","LS_T_1000"],["1","LS_T_1001"]].map(function(x){return '<button data-qm="'+x[0]+'" aria-pressed="'+((x[0]==="1")===QMODE)+'">'+esc(T(x[1]))+"</button>";}).join("")+"</div>";
   if(QMODE)return h+quickPanel()+below();
   if(gluOn())h+='<p class="small" style="margin:0 0 8px">'+esc(T("LS_T_885"))+"</p>";
   h+='<input type="search" id="q" class="srch" placeholder="'+esc(T("LS_T_306"))+'" aria-label="'+esc(T("LS_T_306"))+'" autocomplete="off"><div class="spanel" id="res" hidden></div>';
-  var catDefs=[[1,T("LS_T_1448")],[2,T("LS_T_1449")],[3,T("LS_T_1450")],[4,T("LS_T_1451")],[5,T("LS_T_1452")],[6,T("LS_T_1453")]];
+  var catDefs=afr()?GA().map(function(g){return [g,GN(g)];}):[[1,T("LS_T_1448")],[2,T("LS_T_1449")],[3,T("LS_T_1450")],[4,T("LS_T_1451")],[5,T("LS_T_1452")],[6,T("LS_T_1453")]];
   h+='<div class="catchips">'+catDefs.map(function(c){return '<button class="catchip" data-catf="'+c[0]+'" aria-pressed="'+(CATF===c[0])+'" style="--gc:'+GCOL[c[0]-1]+'">'+esc(c[1])+"</button>";}).join("")+'</div>';
-  var allT=tiles(),mineOn=!!tilesMine(),filtT=CATF?allT.filter(function(id){return FOOD[id]&&FOOD[id].g===CATF;}):allT,shownT=(TALL||!mineOn||CATF)?filtT:filtT.slice(0,16);
+  var allT=tiles(),mineOn=!!tilesMine(),filtT=CATF?allT.filter(function(id){return FOOD[id]&&(FOOD[id].g===CATF||(FOOD[id].gx||[]).indexOf(CATF)>=0);}):allT,shownT=(TALL||!mineOn||CATF)?filtT:filtT.slice(0,16);
   h+='<div id="tiles"><div class="grid">'+shownT.map(function(id){
     var f=FOOD[id],c=cnt[id]||0,p=defPortion(f);
-    return '<div class="tile'+(c?" on":"")+'" data-g="'+f.g+'"><button class="tap" data-add="'+id+'" aria-label="'+esc(fname(f)+", "+portionLabel(p))+'"></button><span class="nm">'+esc(fname(f))+'</span><span class="pt">'+esc(portionLabel(p))+"</span>"+(STK()[id]>0?'<span class="st">'+esc(T("LS_T_963",{g:fmtG(STK()[id])}))+"</span>":"")+
+    return '<div class="tile'+(c?" on":"")+'" data-g="'+f.g+'"><button class="tap" data-add="'+id+'" aria-label="'+esc(fname(f)+", "+portionLabel(p))+'"></button><span class="nm">'+esc(kNaam(f))+'</span><span class="pt">'+esc(portionLabel(p))+"</span>"+(STK()[id]>0?'<span class="st">'+esc(T("LS_T_963",{g:fmtG(STK()[id])}))+"</span>":"")+
       (c?'<span class="badge">'+c+'</span><button class="minus" data-min="'+id+'" aria-label="'+esc(T("LS_T_806")+": "+fname(f))+'"><span>−</span></button>':"")+"</div>";
   }).join("")+"</div>";
   h+='<div class="actbar">';
@@ -1345,7 +1378,7 @@ R.counter=function(){
   return h+below();
 };
 var TALL=false,CATF=0;
-var SOPEN=false,GCOL=["#4CAF50","#F57C00","#EC407A","#FBC02D","#29B6F6","#8a93a3"];
+var SOPEN=false,GCOL=["#4CAF50","#F57C00","#EC407A","#FBC02D","#29B6F6","#8a93a3","#AB47BC","#A1673F","#5C7CFA"];
 function fmatch(f,q){if(f.arch)return false;if(!q)return true;var h=fname(f).toLowerCase()+" "+f.nl.toLowerCase()+" "+(f.z||"");return q.split(/\s+/).every(function(w){return !w||h.indexOf(w)>=0;});}
 function LI(f,fav,stk){
   var star=fav[f.id];
@@ -1357,14 +1390,14 @@ function fillSearch(){
   if(!q&&!SOPEN){el.hidden=true;if(tl)tl.hidden=false;el.innerHTML="";return;}
   el.hidden=false;if(tl)tl.hidden=true;
   var use=useCounts(),prior=useCountsPrior(),fav={},stk=STK();
-  [1,2,3,4,5,6].forEach(function(g){D.f.filter(function(f){return f.g===g&&(use[f.id]||0)>=2;}).sort(function(a,b){return use[b.id]-use[a.id];}).slice(0,5).forEach(function(f){fav[f.id]=1;});});
+  GA().forEach(function(g){D.f.filter(function(f){return f.g===g&&(use[f.id]||0)>=2;}).sort(function(a,b){return use[b.id]-use[a.id];}).slice(0,5).forEach(function(f){fav[f.id]=1;});});
   var out="",any=false,mine=MYP().filter(mpOK).map(function(id){return FOOD[id];}).filter(function(f){return fmatch(f,q);}).sort(function(a,b){return ((prior[b.id]||0)-(prior[a.id]||0))||((use[b.id]||0)-(use[a.id]||0))||fname(a).localeCompare(fname(b),L);}),hasMy=MYP().filter(mpOK).length>0;
   if(mine.length){any=true;out+='<p class="sg-h">'+esc(T("LS_T_1137"))+'</p><ul class="list mylist">'+mine.map(function(f){return LI(f,fav,stk);}).join("")+"</ul>";}
   if(hasMy)out+='<p class="sg-h">'+esc(T("LS_T_1138"))+"</p>";
-  [1,2,3,4,5,6].forEach(function(g){
+  GA().forEach(function(g){
     var items=D.f.filter(function(f){return f.g===g&&!glHide(f)&&fmatch(f,q);}).sort(function(a,b){return ((prior[b.id]||0)-(prior[a.id]||0))||((use[b.id]||0)-(use[a.id]||0))||fname(a).localeCompare(fname(b),L);});
     if(q&&!items.length)return;any=true;
-    out+='<details class="sg" style="--gc:'+GCOL[g-1]+'"'+(q?" open":"")+'><summary><span class="gn">'+esc(g<6?T("LS_T_84"+(g-1)):T("LS_T_971"))+'</span><span class="n">'+items.length+"</span></summary><ul class=\"list\">"+items.map(function(f){return LI(f,fav,stk);}).join("")+"</ul></details>";
+    out+='<details class="sg" style="--gc:'+GCOL[g-1]+'"'+(q?" open":"")+'><summary><span class="gn">'+esc(GN(g))+'</span><span class="n">'+items.length+"</span></summary><ul class=\"list\">"+items.map(function(f){return LI(f,fav,stk);}).join("")+"</ul></details>";
   });
   el.innerHTML='<div class="sp-top"><span class="small">'+esc(T("LS_T_972"))+'</span><button data-act="srchClose">'+esc(T("LS_T_970"))+'</button></div><div class="sp-scroll">'+(any?out:'<p class="small" style="padding:12px 2px">'+esc(T("LS_T_822"))+"</p>")+(q&&!D.f.some(function(f){return !f.arch&&(fname(f).toLowerCase()===q||f.nl.toLowerCase()===q||fname(f).toLowerCase().split(/[^a-zäëïöüéè]+/).indexOf(q)>=0);})?'<button class="btn sec" data-act="cpNew" data-cpq="'+esc(inp.value.trim())+'" style="--k:var(--groen)">'+esc(T("LS_T_1080",{term:inp.value.trim().slice(0,40)}))+"</button>":"")+"</div>";
 }
@@ -1554,7 +1587,7 @@ function trendBox(){
 R.day=function(){
   var l=entries(DAY),t=dayT(DAY),wide=window.matchMedia&&window.matchMedia("(min-width:768px)").matches;
   var mToday=(ST.mood&&ST.mood[DAY])||{},mCnt=(mToday.m?1:0)+(mToday.a?1:0)+(mToday.e?1:0);
-  var c1='<section class="rbox kgroen"><h2 class="h2i">'+ico("boek")+"<span>"+esc(T("LS_T_401"))+" · "+esc(dayLabel(DAY))+'</span><button class="ibtn" data-info="voed">'+esc(T("LS_T_1393"))+'</button></h2>'+adviceRows(t)+numTiles(t)+kcalBar(t)+(mCnt?'<p class="small">'+esc((T("LS_T_1455"))+mCnt+"/3")+'</p>':'');
+  var c1='<section class="rbox kgroen"><h2 class="h2i">'+ico("boek")+"<span>"+esc(T("LS_T_401"))+" · "+esc(dayLabel(DAY))+'</span><button class="ibtn" data-info="voed">'+esc(T("LS_T_1393"))+'</button></h2>'+(afr()?afAdvies(t):adviceRows(t))+numTiles(t)+(leegN(l)?'<p class="small">'+esc(T("LS_T_1959",{n:leegN(l)}))+"</p>":"")+kcalBar(t)+(mCnt?'<p class="small">'+esc((T("LS_T_1455"))+mCnt+"/3")+'</p>':'');
   if(!l.length&&!quickHas(DAY))c1+='<p class="small">'+esc(T("LS_T_805"))+"</p>";
   c1+="</section>";
   var h=dayRowHtml()+'<div class="ov2">'+c1+fold("choice",choiceBox(),wide)+"</div>";
@@ -1574,10 +1607,10 @@ R.day=function(){
       var tlbl=tk>=0?hhmm(tk):(T("LS_T_1456"));
       lst+='<div class="wtime">'+esc(tlbl)+'</div>';
       var idsAt=Object.keys(TM[tk]);
-      [1,2,3,4,5,6].forEach(function(gr){
+      GA().forEach(function(gr){
         var items=idsAt.filter(function(id){return (FOOD[id].g||6)===gr;});
         if(!items.length)return;
-        var gn=gr===6?T("LS_T_971"):T("LS_T_84"+(gr-1));
+        var gn=GN(gr);
         lst+='<div class="wgrpbox" style="--gc:'+GCOL[gr-1]+'"><div class="wgrp">'+esc(gn)+'</div><ul class="list">'+items.map(function(id){var f=FOOD[id],x=TM[tk][id];return '<li><span class="who">'+esc(fname(f))+"<small>"+(x.n>1?x.n+"× · ":"")+fmtN(Math.round(x.g))+' g</small></span><button class="more" data-pickx="'+id+'" aria-label="'+esc(T("LS_T_853")+": "+fname(f))+'">⋯</button><button class="pm" data-gmin="'+id+'" data-t="'+tk+'" aria-label="'+esc(T("LS_T_806")+": "+fname(f))+'">−</button><button class="pm" data-gplus="'+id+'" data-t="'+tk+'" aria-label="'+esc(T("LS_T_807")+": "+fname(f))+'">+</button></li>';}).join("")+"</ul></div>";
       });
     });
@@ -1600,11 +1633,11 @@ function mpItem(f,on){
 var BEKEND=("N001 014 112 N016 N018 N021 N025 N028 N240 N019 N051 N052 001 N060 N061 N062 N064 N066 N069 N058 041 072 N086 N083 N098 N103 N105 097 086 N131 N138 N139 N140 N142 N143 N144 N145 N322 N324 N325 068 125 026 N146 N148 N150 N152 N147 N329 N330 057 N154 N156 N157 N160 N181 N196 N198 N199 N188").split(" ").map(function(n){return "LS_F_"+n;}),MPAL={};
 R.mylist=function(){
   var sel=MYP(),h='<section class="rbox kblauw"><h2>'+ico("doel")+esc(T("LS_T_1130"))+"</h2><p>"+esc(T("LS_T_1131"))+"</p></section>";
-  [1,2,3,4,5,6].forEach(function(g){
+  GA().forEach(function(g){
     var items=D.f.filter(function(f){return f.g===g&&mpOK(f.id);}).sort(function(a,b){return fname(a).localeCompare(fname(b),L);});
     if(!items.length)return;
-    var n=items.filter(function(f){return sel.indexOf(f.id)>=0;}).length,kort=items.filter(function(f){return BEKEND.indexOf(f.id)>=0||sel.indexOf(f.id)>=0;}),toon=MPAL[g]||!kort.length?items:kort;
-    h+='<section class="sg op" style="--gc:'+GCOL[g-1]+'"><h2 class="sgh"><span class="gn">'+esc(g<6?T("LS_T_84"+(g-1)):T("LS_T_971"))+'</span><span class="n" data-mpn="'+g+'">'+n+"/"+items.length+'</span></h2><ul class="list">'+toon.map(function(f){return mpItem(f,sel.indexOf(f.id)>=0);}).join("")+"</ul>"+(kort.length&&kort.length<items.length?'<button class="btn sec" data-mpal="'+g+'" style="--k:var(--lijn)">'+esc(MPAL[g]?T("LS_T_1931"):T("LS_T_1929",{n:items.length}))+"</button>":"")+"</section>";
+    var n=items.filter(function(f){return sel.indexOf(f.id)>=0;}).length,kort=items.filter(function(f){return BEKEND.indexOf(f.id)>=0||(afr()&&KTG[K].indexOf(f.id)>=0)||sel.indexOf(f.id)>=0;}),toon=MPAL[g]||!kort.length?items:kort;
+    h+='<section class="sg op" style="--gc:'+GCOL[g-1]+'"><h2 class="sgh"><span class="gn">'+esc(GN(g))+'</span><span class="n" data-mpn="'+g+'">'+n+"/"+items.length+'</span></h2><ul class="list">'+toon.map(function(f){return mpItem(f,sel.indexOf(f.id)>=0);}).join("")+"</ul>"+(kort.length&&kort.length<items.length?'<button class="btn sec" data-mpal="'+g+'" style="--k:var(--lijn)">'+esc(MPAL[g]?T("LS_T_1931"):T("LS_T_1929",{n:items.length}))+"</button>":"")+"</section>";
   });
   return h;
 };
@@ -1664,7 +1697,7 @@ R.data=function(){
   function kp(i){return '<h2 class="insth" id="in-'+INS[i][0]+'">'+ico(INS[i][1])+esc(T(INS[i][2]))+"</h2>";}
   return '<nav class="inspr" aria-label="'+esc(T("LS_T_1930"))+'">'+INS.map(function(i,n){return '<button data-spr="'+i[0]+'"'+(n?"":' aria-current="true"')+">"+esc(T(i[2]))+"</button>";}).join("")+"</nav>"
     +kp(0)+bx("kblauw",look+sw("big","LS_T_879","LS_T_941"))
-    +kp(1)+bx("kgroen",gaKnop("mylist","LS_T_1139")+gaKnop("maten","LS_T_1928")+sw("gluten","LS_T_877","LS_T_940")+sw("timeT","LS_T_1266","LS_T_1267")+toRow)
+    +kp(1)+bx("kgroen","<p><b>"+esc(T("LS_T_1944"))+"</b></p>"+landKeus()+(afr()?'<p class="small">'+esc(T("LS_T_1960"))+"</p>":"")+gaKnop("mylist","LS_T_1139")+gaKnop("maten","LS_T_1928")+sw("gluten","LS_T_877","LS_T_940")+sw("timeT","LS_T_1266","LS_T_1267")+toRow)
     +kp(2)+bx("kpaars",sw("waterAdv","LS_T_1368","LS_T_1369")+sw("alcoholOn","LS_T_1424","LS_T_1425")+sw("eye","LS_T_881","LS_T_942")+fastRow+rdRow+wsRow+bsRow)
     +kp(3)+prof+bx("kblauw",protRow)+moveBox()
     +kp(4)+gegevens
@@ -1707,11 +1740,11 @@ function render(){
   var el=document.getElementById("app");
   el.setAttribute("data-scr",SCR);
   el.innerHTML='<h1 class="vh">'+esc(T("LS_T_001"))+"</h1>"+topbar()+(R[SCR]||R.counter)()+(SCR==="mylist"?mpBar():nav());
-  if(window.HEFB&&HEFB.nodig&&SCR==="day"&&entries(DAY).length>=5){var ni=HEFB.nodig({app:"leefstijl",taal:L,scherm:"overzicht",v:LSVER});if(ni)el.appendChild(ni);}
-  if(window.HEFB&&SCR!=="mylist")el.appendChild(HEFB.knop({taal:L,vers:function(){return {app:"leefstijl",taal:L,scherm:{counter:"invullen",day:"overzicht",data:"instellingen",portion:"portie",shop:"aankopen"}[SCR]||SCR,v:LSVER};}}));
+  if(window.HEFB&&HEFB.nodig&&SCR==="day"&&entries(DAY).length>=5){var ni=HEFB.nodig({app:"leefstijl",taal:L,land:KNM[landNu()]?landNu():"",scherm:"overzicht",v:LSVER});if(ni)el.appendChild(ni);}
+  if(window.HEFB&&SCR!=="mylist")el.appendChild(HEFB.knop({taal:L,vers:function(){return {app:"leefstijl",taal:L,land:KNM[landNu()]?landNu():"",scherm:{counter:"invullen",day:"overzicht",data:"instellingen",portion:"portie",shop:"aankopen"}[SCR]||SCR,v:LSVER};}}));
   fitNav();pilToon();if(SCR==="data")instStand();
 }
-var LSVER="0.320";
+var LSVER="0.321";
 
 /* ---------- zwevende pil: opsomming van deze maaltijd. Hij blijft staan tot het vinkje (besluit John 22-12).
    Alleen als je na een uur weer iets invult, begint een nieuwe lijst. Alleen zichtbaar op Invullen. ---------- */
@@ -1782,7 +1815,7 @@ function openInfo(kind){
     : kind==="mood"
     ? (L==="nl"?'<p>Bewust gegeten en bewogen? Vink maximaal 3× per dag (ochtend, middag, avond) aan hoe je je voelt. Alleen een kort reflectiemoment op dit apparaat, geen score en geen medisch advies.</p>':'<p>Mindful eating and movement? Tick up to 3 times a day (morning, afternoon, evening). Just a brief reflection on this device, not a score or medical advice.</p>')
     : kind==="voed"
-    ? '<p>'+esc(T("LS_T_1181",{wie:advWho()}))+'</p>'
+    ? (afr()?md(T(K==="oa"?"LS_T_1964":"LS_T_1963"))+(K==="wa"?"<p>"+esc(T("LS_T_1962"))+"</p>":""):'<p>'+esc(T("LS_T_1181",{wie:advWho()}))+'</p>')
     : kind==="choice"
     ? (L==="nl"?'<p>Het cijfer onder elke dag is het aantal dagkeuzes; w is het aantal weekkeuzes.</p><p>Rollend gemiddelde over de laatste '+Ninfo+' dagen tot en met deze dag (je begint niet elke maandag opnieuw). Alleen ingevulde dagen tellen mee. Een halve portie telt als een halve keuze, een dubbele als twee.</p>':'<p>The number under each day is the daily choices; w is the weekly choices.</p><p>Rolling over the last '+Ninfo+' days up to this day (no reset every Monday). Only filled days count. Half a serving counts as half a choice, double as two.</p>')
     : kind==="eye"
@@ -1801,7 +1834,8 @@ function openPicker(id){
   var el=document.getElementById("px");if(el)el.remove();
   el=document.createElement("div");el.id="px";el.setAttribute("role","dialog");
   PXT={};el.innerHTML='<div class="card"><h3>'+esc(fname(f))+" · "+esc(T("LS_T_861"))+'</h3><p class="tally" id="pxt" role="status" hidden></p>'+
-    [[0.5,"LS_T_854"],[1,"LS_T_855"],[2,"LS_T_856"]].map(function(x){return '<button class="btn" data-px="'+x[0]+'" data-pid="'+id+'">'+esc(T(x[1]))+" · "+fmtN(Math.round(g*x[0]))+" g</button>";}).join("")+
+    (f.inf?'<p class="small">'+esc(T(f.inf))+"</p>":"")+(typeof f.v.kcal!=="number"?'<p class="small">'+esc(T("LS_T_1958"))+"</p>":f.sch?'<p class="small">'+esc(T("LS_T_1957"))+"</p>":"")+
+    (afr()?[[0.5,"LS_T_1954"],[1,"LS_T_1955"],[1.5,"LS_T_1956"]]:[[0.5,"LS_T_854"],[1,"LS_T_855"],[2,"LS_T_856"]]).map(function(x){var z=T(x[1]);return '<button class="btn" data-px="'+x[0]+'" data-pid="'+id+'">'+esc(z.charAt(0).toUpperCase()+z.slice(1))+(afr()?' <small>'+fmtN(Math.round(g*x[0]))+" g</small>":" · "+fmtN(Math.round(g*x[0]))+" g")+"</button>";}).join("")+
     '<button class="btn sec" id="pxz" data-pxzero="'+id+'" style="--k:var(--lijn)" hidden>'+esc(T("LS_T_1366"))+'</button>'+
     '<div class="buy">'+(calOK(f)?"<h4>"+esc(T("LS_T_1040"))+"</h4>"+calBox(id,false):"")+'</div><div class="buy"><h4>'+esc(T("LS_T_950"))+(STK()[id]>0?' <small>· '+esc(T("LS_T_954",{g:fmtG(STK()[id])}))+"</small>":"")+'</h4><div class="choice">'+buyPick(id)+'</div>'+(LB()[id]>0?'<p class="small">'+esc(T("LS_T_1031"))+"</p>":"")+
     '<label class="small" for="bg">'+esc(T("LS_T_952"))+'</label><input type="number" id="bg" inputmode="decimal" min="1" max="50000"><button class="btn" data-act="buyGram" data-bid="'+id+'" style="--k:var(--groen)">'+esc(T("LS_T_953"))+"</button></div>"+
@@ -1846,6 +1880,8 @@ document.addEventListener("click",function(e){
   if(d.go){closeOverlays();if(d.go===SCR){window.scrollTo({top:0,behavior:"smooth"});return;}var push=["portion","profile","wipe","shop","mylist","maten","why"].indexOf(d.go)>=0;if(d.go==="shop")SQ="";if(!push){STACK=[];}go(d.go,push);return;}
   if(d.calq){var cn=document.getElementById("cn");if(cn){cn.value=d.calq;calPrev();}return;}
     if(d.info){openInfo(d.info);return;}
+    if(d.landmeer){LMEER=true;render();return;}
+    if(d.land){ST.settings.land=d.land;LMEER=false;CATF=0;TALL=false;applyKader();save();render();return;}
     if(d.mpal){MPAL[d.mpal]=!MPAL[d.mpal];render();return;}
     if(d.spr){instNaar(d.spr);return;}
   if(d.eyei){openEyeItem(d.eyei);return;}
@@ -1970,6 +2006,7 @@ document.getElementById("restorefile").addEventListener("change",function(){
 });
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e;if(SCR==="data")render();});
 PF=JSON.parse(JSON.stringify(ST.profile||{}));
+applyKader();   /* pas nu staan alle lijsten klaar */
 setFavicon();
 render();
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){try{navigator.serviceWorker.register("sw.js",{scope:"./"});}catch(e){}}
