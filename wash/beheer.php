@@ -207,6 +207,14 @@ if ($act === 'melding') {
   }
 }
 
+if ($act === 'maan') { // €10 per nieuwe maan: per land aan of uit, uitslag bevestigen, betaald aanvinken
+  require_once __DIR__ . '/maan.php';
+  $l2 = @fopen($hd . '/he_runners.lock', 'c'); if (!$l2 || !flock($l2, LOCK_EX)) hb_uit(['ok' => false, 'fout' => 'opslag'], 503);
+  $h = is_file($hf) ? json_decode((string)@file_get_contents($hf), true) : ['v' => 1, 'p' => [], 'm' => [], 't' => [], 'g' => []]; if (!is_array($h) || !isset($h['p'])) hb_uit(['ok' => false, 'fout' => 'opslag'], 503);
+  if (!isset($h['t'])) $h['t'] = []; hm_ronde($h, hm_vandaag()); if (!hm_bdoe($h, $in)) hb_uit(['ok' => false, 'fout' => 'weg'], 404); hm_ronde($h, hm_vandaag());
+  if (!hb_schrijf($hf, $h)) hb_uit(['ok' => false, 'fout' => 'opslag'], 503); flock($l2, LOCK_UN); fclose($l2); $act = 'overzicht';
+}
+
 if ($act === 'feedback') { // bekeken, terugzetten of weg
   $fd = hb_map('he_feedback'); $ff = $fd . '/he_feedback.json'; $l3 = @fopen($fd . '/he_feedback.lock', 'c'); if (!$l3 || !flock($l3, LOCK_EX)) hb_uit(['ok' => false, 'fout' => 'opslag'], 503);
   $q = json_decode((string)@file_get_contents($ff), true); $id = isset($in['i']) && is_string($in['i']) ? $in['i'] : ''; $wat = isset($in['wat']) && is_string($in['wat']) ? $in['wat'] : ''; $n = -1;
@@ -218,7 +226,7 @@ if ($act === 'feedback') { // bekeken, terugzetten of weg
 
 /* ---------- controle: zijn de bestanden op de server dezelfde als in onze code? ---------- */
 if ($act === 'bestanden') { $r = dirname(__DIR__); $uit = [];
-  foreach (['index.html', '3d.html', 'sw.js', 'rekenhart.js', 'teller.js', 'lifestyle/index.html', 'runners/index.html', 'beheer/index.html', 'wash/ontvang.php', 'wash/foto.php', 'wash/scores.php', 'wash/teller.php', 'wash/runners.php', 'wash/beheer.php', 'wash/alarm.php'] as $f) $uit[$f] = is_file($r . '/' . $f) ? hash_file('sha256', $r . '/' . $f) : '';
+  foreach (['index.html', '3d.html', 'sw.js', 'rekenhart.js', 'teller.js', 'lifestyle/index.html', 'runners/index.html', 'beheer/index.html', 'wash/ontvang.php', 'wash/foto.php', 'wash/scores.php', 'wash/teller.php', 'wash/runners.php', 'wash/beheer.php', 'wash/alarm.php', 'wash/feedback.php', 'wash/woorden.php', 'wash/stem.php', 'wash/maan.php', 'feedback.js'] as $f) $uit[$f] = is_file($r . '/' . $f) ? hash_file('sha256', $r . '/' . $f) : '';
   $extra = []; foreach (array_merge((array)glob($r . '/*.php'), (array)glob($r . '/wash/*'), (array)glob($r . '/img/*.php'), (array)glob($r . '/runners/*.php'), (array)glob($r . '/beheer/*.php')) as $f) { $n = substr($f, strlen($r) + 1); if (!isset($uit[$n])) $extra[] = $n; }
   hb_uit(['ok' => true, 'som' => $uit, 'extra' => array_slice($extra, 0, 20)]); }
 
@@ -228,8 +236,9 @@ $VAST = ['raadsels' => ['t' => 'Raadsels van Solar Beat bekijken', 'u' => 'Open 
   'telegram' => ['t' => 'Alarmen via Telegram instellen', 'u' => 'Ga naar Website, dan Alarmen op je telefoon, en tik op Stel Telegram in. Het duurt ongeveer 3 minuten. Stuur daarna een proefbericht.', 'w' => 'john', 'h' => 'site', 'p' => 0, 's' => 0],
   'loopgroepen' => ['t' => 'Hardloopgroepen benaderen: in elk land één groep', 'u' => 'Zoek per land één hardloopgroep met een trainer die er zin in heeft. Neem persoonlijk contact op, met een mail of bericht aan de groep zelf. Stuur deze link mee: happyelectra.africa/runners/?trainer=1. Meedoen is gratis. Vragen over later beantwoord je persoonlijk.', 'w' => 'john', 'h' => 'veld', 'p' => 0, 's' => 0],
   'leeftijd15' => ['t' => 'Hardlopers vanaf 15 jaar: laat de regels nakijken', 'u' => 'Zo gebouwd: 15, 16 en 17 jaar alleen met toestemming van een ouder of voogd. Een tik op Ja bewijst niet dat een ouder het echt goed vindt. Laat een jurist in Nederland en iemand in Ghana, Kenia en Guinee kijken of dit genoeg is. Claude is geen jurist.', 'w' => 'john', 'h' => 'site', 'p' => 0, 's' => 0],
-  'maan40' => ['t' => '€40 per nieuwe maan voor één hardloopgroep: per land aanzetten', 'u' => 'Claude bouwt dit nog. Het staat straks overal uit, tot jij het per land aanzet. Vraag eerst in dat land na of het mag. In Ghana kan dat bij de National Lottery Authority. In Kenia bestaat een aparte vergunning voor niet-commerciële acties. Vraag het ook na in Nederland en Guinee. Claude is geen jurist.', 'w' => 'john', 'h' => 'site', 'p' => 0, 's' => 0]];
+  'maan40' => ['t' => '€10 per nieuwe maan voor één hardloopgroep: per land aanzetten', 'u' => 'Het is gebouwd en staat overal uit. Aanzetten doe je bij Binnen, onder €10 per nieuwe maan. Vraag eerst in dat land na of het mag. In Ghana kan dat bij de National Lottery Authority. In Kenia bestaat een aparte vergunning voor niet-commerciële acties. Vraag het ook na in Nederland en Guinee. Claude is geen jurist.', 'w' => 'john', 'h' => 'site', 'p' => 0, 's' => 0]];
 if (!isset($db['vast']) || !is_array($db['vast'])) $db['vast'] = [];
+foreach ($db['taken'] as $i => $x) if (strpos($x['t'], '€40 per nieuwe maan voor één hardloopgroep') === 0) { $db['taken'][$i]['t'] = $VAST['maan40']['t']; $db['taken'][$i]['u'] = $VAST['maan40']['u']; hb_bewaar(); } // 0.322: het werd €10
 foreach ($VAST as $k => $x) if (!in_array($k, $db['vast'], true)) { if (count($db['taken']) < 1000) $db['taken'][] = hb_taak($x); $db['vast'][] = $k; hb_bewaar(); }
 $nu = time(); $uit = ['ok' => true, 'nu' => $nu, 'taken' => $db['taken']];
 // bezoek
@@ -258,6 +267,7 @@ $tg4 = []; if (is_array($h) && isset($h['t'])) { $per = []; foreach ($h['p'] as 
 $uit['trainers'] = array_slice($tg4, 0, 200);
 // feedback uit de apps, nieuwste eerst
 $fb = json_decode((string)@file_get_contents(hb_map('he_feedback') . '/he_feedback.json'), true); $uit['feedback'] = is_array($fb) && isset($fb['f']) && is_array($fb['f']) ? array_slice(array_reverse($fb['f']), 0, 200) : [];
+require_once __DIR__ . '/maan.php'; $hm = is_array($h) && isset($h['p']) ? $h : ['p' => [], 't' => []]; if (!isset($hm['t'])) $hm['t'] = []; hm_ronde($hm, hm_vandaag()); $uit['maan'] = hm_beheer($hm, hm_vandaag());
 // cijfers voor verbeteringen (wash/stem.php)
 require_once __DIR__ . '/stem.php'; $sm = hs_lees(); $uit['stem'] = $sm === null ? null : hs_stand($sm);
 // misbruik in 24 uur

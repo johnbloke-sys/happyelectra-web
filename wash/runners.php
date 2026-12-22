@@ -25,6 +25,7 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
+require_once __DIR__ . '/maan.php'; // €10 per nieuwe maan (0.322)
 const HR_DAGEN = 60;         // bewaartijd
 const HR_MAXLOPERS = 5000;
 const HR_MAXKM = 100;        // per loopje en per dag
@@ -276,9 +277,9 @@ $in = json_decode($raw, true);
 if (!is_array($in) || !isset($in['sec']) || !is_string($in['sec']) || !preg_match('/^[A-Za-z0-9]{20,40}$/D', $in['sec'])) hr_uit(['ok' => false], 400);
 $key = 'k' . substr(hash('sha256', 'he-runners|' . $in['sec']), 0, 24);
 $act = isset($in['act']) && is_string($in['act']) ? $in['act'] : '';
-if (!in_array($act, ['bord', 'opslaan', 'wis', 'meld', 'team'], true)) hr_uit(['ok' => false], 400);
+if (!in_array($act, ['bord', 'opslaan', 'wis', 'meld', 'team', 'maan'], true)) hr_uit(['ok' => false], 400);
 // Per telefoon streng, per internetadres ruim: in veel landen delen veel telefoons één adres.
-$wat = $act === 'team' && isset($in['wat']) && is_string($in['wat']) ? $in['wat'] : ''; $lees = $act === 'bord' || $wat === 'zie' || $wat === 'kijk';
+$wat = ($act === 'team' || $act === 'maan') && isset($in['wat']) && is_string($in['wat']) ? $in['wat'] : ''; $lees = $act === 'bord' || $wat === 'zie' || $wat === 'kijk';
 if (!hr_rem('k|' . $key . '|' . ($lees ? 'b' : 's'), $lees ? 120 : 60, 600) || !hr_rem('i|' . hr_ip(), 1200, 600)) { hr_misbruik('hardlopers'); hr_uit(['ok' => false, 'fout' => 'druk'], 429); }
 
 $nu = (int)floor(time() / 86400);
@@ -303,7 +304,9 @@ foreach ($db['p'] as $k => $u) { // bewaartijd
 }
 foreach ($db['t'] as $id => $t) foreach (isset($t['ov']) ? $t['ov'] : [] as $k => $o) if ($o['t'] <= time() - HR_CODEDAGEN * 86400) { unset($db['t'][$id]['ov'][$k]); $wijzig = true; } // reservekopie van een overname
 foreach ($db['t'] as $id => $t) if ($t['s'] < $nu - 120) { hr_teamweg($db, (string)$id); $wijzig = true; } // stille groepen verdwijnen na 120 dagen
+if (hm_ronde($db, hm_vandaag())) $wijzig = true;
 if ($act === 'wis') {
+  foreach ($db['maan']['r'] as $q => $x) unset($db['maan']['r'][$q]['s'][$key]);
   foreach ($db['t'] as $id => $t) unset($db['t'][$id]['ov'][$key]);
   unset($db['p'][$key]); foreach ($db['g'] as $w => $x) unset($db['g'][$w][$key]);
   $db['m'] = array_values(array_filter($db['m'], function ($m) use ($key) { return $m['k'] !== $key; })); $wijzig = true;
@@ -315,6 +318,13 @@ if ($act === 'meld') {
   if (!hr_rem('m|' . $key, 10, 3600) || !hr_rem('mi|' . hr_ip(), 60, 3600)) { hr_misbruik('meldingen'); hr_uit(['ok' => false, 'fout' => 'druk'], 429); }
   $rd = isset($in['reden']) && in_array($in['reden'], ['km', 'hoog', 'naam', 'anders'], true) ? $in['reden'] : 'anders';
   hr_meld($db, $doel, $deze - (isset($in['vorige']) && $in['vorige'] === true ? 7 : 0), $rd, hr_pub($key)); $wijzig = true;
+}
+if ($act === 'maan') { // €10 per nieuwe maan
+  if ($wat !== 'zie' && !hr_rem('w|' . $key, 30, 3600)) hr_uit(['ok' => false, 'fout' => 'druk'], 429);
+  $tid = isset($in['tk']) ? hr_team($db, 'tk', $in['tk']) : ''; $a = null;
+  if ($wat !== 'zie') { list($a, $c, $x) = hm_doe($db, $wat, $in, $key, $tid, hm_vandaag(), function ($t) use ($BLOCK) { return hr_tekst($t, HM_ZIN, $BLOCK); }); if ($x) $wijzig = true; }
+  if ($wijzig && !hr_schrijf($file, $db)) hr_uit(['ok' => false, 'fout' => 'opslag'], 503);
+  if ($a !== null) hr_uit($a, $c); hr_uit(hm_zie($db, $key, $tid, hm_vandaag()));
 }
 if ($act === 'team') {
   $uit = null; $tid = '';
@@ -429,7 +439,7 @@ if ($act === 'opslaan') {
   if (!isset($db['p'][$key])) {
     if (count($db['p']) >= HR_MAXLOPERS) hr_uit(['ok' => false, 'fout' => 'vol'], 507);
     if (!hr_rem('n|' . hr_ip(), 60, 3600)) hr_uit(['ok' => false, 'fout' => 'druk'], 429);
-    $db['p'][$key] = ['r' => []];
+    $db['p'][$key] = ['r' => [], 'sd' => $nu]; // sd: eerste dag, voor de stemronde
   }
   $u = $db['p'][$key];
   $naamweg = isset($u['nb']) && hr_klein($u['nb']) === hr_klein($nm); if ($naamweg) $nm = 'Loper'; // door John verborgen naam komt niet terug
@@ -500,5 +510,6 @@ if ($bt !== '') { $t = $db['t'][$bt]; $uit['team'] = ['n' => $t['n'], 'c' => $t[
 else { uasort($openb, function ($a, $b) { return $b[1] <=> $a[1]; }); $uit['open'] = []; foreach (array_slice($openb, 0, 50, true) as $id => $q) $uit['open'][] = ['id' => (string)$id, 'n' => $db['t'][$id]['n'], 'c' => $db['t'][$id]['c'], 'ci' => $db['t'][$id]['ci'], 'lopers' => $q[0], 'km' => round($q[1], 1)]; }
 $uit['mijngroep'] = $mijngt !== '' ? $db['t'][$mijngt]['n'] : ''; $uit['trr'] = []; // runs die de trainer voor deze loper invulde
 if (isset($db['p'][$key])) foreach ($db['p'][$key]['r'] as $r) if (!empty($r['tr']) && $r['d'] >= $deze - 7) $uit['trr'][] = [$r['i'], hr_datum($r['d']), $r['k'], $r['m'], $r['t'], $r['x']];
+$uit['maan'] = hm_kort($db, isset($db['p'][$key]) ? $db['p'][$key]['c'] : ($bt !== '' ? $db['t'][$bt]['c'] : ''), hm_vandaag());
 $uit['nee'] = $nee; $uit['bekend'] = isset($db['p'][$key]); $uit['naamweg'] = !empty($naamweg);
 hr_uit($uit);
