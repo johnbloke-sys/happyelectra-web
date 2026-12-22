@@ -71,6 +71,8 @@ function hr_dag($s) { // 'jjjj-mm-dd' naar dagnummer, of null
   if (!is_string($s) || !preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D', $s, $m) || !checkdate((int)$m[2], (int)$m[3], (int)$m[1])) return null;
   return (int)floor(gmmktime(0, 0, 0, (int)$m[2], (int)$m[3], (int)$m[1]) / 86400);
 }
+const HR_MAANDWEEG = [28, 31, 12, 14, 15]; // stand per maand: het gemiddelde van de vier maanfasen, samen 100
+function hr_maandstart($d, $terug = 0) { return (int)floor(gmmktime(0, 0, 0, (int)gmdate('n', $d * 86400) - $terug, 1, (int)gmdate('Y', $d * 86400)) / 86400); }
 function hr_datum($n) { return gmdate('Y-m-d', $n * 86400); }
 function hr_maandag($n) { return $n - (($n + 3) % 7); } // 1-1-1970 was een donderdag
 
@@ -100,16 +102,16 @@ function hr_soort($km, $t) { // zes soorten uit Johns structuur
   if ($t === 's' && $km > 9) return 3;
   return $km <= 5 ? 0 : ($km < 10 ? 1 : 2);
 }
-function hr_bord($p, $ma, $vandaag, $ik, $ac = -1) { // $ac: weekdoel dat de trainer koos, of -1 voor de maan
+function hr_bord($p, $ma, $vandaag, $ik, $ac = -1, $len = 7) { // $len > 7: een hele maand, met blokken van 7 dagen; // $ac: weekdoel dat de trainer koos, of -1 voor de maan
   global $FAC, $WEEG;
-  $f = $ac >= 0 ? $ac : hr_fase($ma); $w = $WEEG[$f]; $rows = [];
+  $f = $ac >= 0 ? $ac : hr_fase($ma); $w = $len > 7 ? HR_MAANDWEEG : $WEEG[$f]; $rows = [];
   foreach ($p as $key => $u) {
-    if (isset($u['uit']) && $u['uit'] === $ma) continue; // door John apart gezet voor deze week
-    $d = [0, 0, 0, 0, 0, 0, 0]; $v = [0, 0, 0, 0, 0]; $s = [0, 0, 0, 0, 0, 0]; $n = 0; $gis = 0;
+    if ($len === 7 && isset($u['uit']) && $u['uit'] === $ma) continue; // door John apart gezet voor deze week
+    $d = array_fill(0, $len > 7 ? (int)ceil($len / 7) : 7, 0); $v = [0, 0, 0, 0, 0]; $s = [0, 0, 0, 0, 0, 0]; $n = 0; $gis = 0;
     foreach ($u['r'] as $r) {
       if ($r['d'] === $vandaag - 1) $gis += $r['k'];
-      if ($r['d'] < $ma || $r['d'] > $ma + 6) continue;
-      $n++; $d[$r['d'] - $ma] += $r['k']; $v[0] += $r['k']; $v[2] += $r['m'];
+      if ($r['d'] < $ma || $r['d'] >= $ma + $len || (isset($u['uit']) && hr_maandag($r['d']) === $u['uit'])) continue;
+      $n++; $d[$len > 7 ? intdiv($r['d'] - $ma, 7) : $r['d'] - $ma] += $r['k']; $v[0] += $r['k']; $v[2] += $r['m'];
       $v[3] += $r['x'] & 1; $v[4] += ($r['x'] >> 1) & 1; $s[hr_soort($r['k'], $r['t'])]++;
     }
     if (!$n) continue;
@@ -142,15 +144,15 @@ function hr_bord($p, $ma, $vandaag, $ik, $ac = -1) { // $ac: weekdoel dat de tra
 
 function hr_pub($key) { return substr(hash('sha256', 'he-pub|' . $key), 0, 12); } // openbaar nummer, niet terug te rekenen naar de sleutel
 /* Groepje kiezen bij het eerste loopje van de week; daarna blijft het de hele week zo. */
-function hr_groep(&$db, $ma, $key) {
-  $na = isset($db['p'][$key]['gt']) ? '_' . $db['p'][$key]['gt'] : ''; $wk = 'w' . $ma . $na; if (isset($db['g'][$wk][$key])) return;
+function hr_groep(&$db, $ma, $key, $pre = 'w', $vorige = 0) {
+  $na = isset($db['p'][$key]['gt']) ? '_' . $db['p'][$key]['gt'] : ''; $wk = $pre . $ma . $na; if (isset($db['g'][$wk][$key])) return;
   $n = []; $kant = []; $stad = []; $u = $db['p'][$key]; $nl = $u['c'] === 'NL' ? 1 : 0; $mijn = strtolower($u['ci']);
   foreach (isset($db['g'][$wk]) ? $db['g'][$wk] : [] as $k => $g) {
     if (!isset($db['p'][$k])) continue;
     $o = $db['p'][$k]; $s = $o['c'] === 'NL' ? 1 : 0; $n[$g] = (isset($n[$g]) ? $n[$g] : 0) + 1;
     $kant[$g][$s] = (isset($kant[$g][$s]) ? $kant[$g][$s] : 0) + 1; if ($o['ci'] !== '') $stad[$g][$s][strtolower($o['ci'])] = 1;
   }
-  $vk = 'w' . ($ma - 7) . $na; $vorig = isset($db['g'][$vk]) ? count($db['g'][$vk]) : 0;
+  $vk = $pre . ($vorige ?: $ma - 7) . $na; $vorig = isset($db['g'][$vk]) ? count($db['g'][$vk]) : 0;
   $open = max(1, $n ? max(array_keys($n)) : 1, (int)ceil($vorig / HR_GROEP)); $best = 0; $top = -1e9;
   for ($g = 1; $g <= $open; $g++) {
     $x = isset($n[$g]) ? $n[$g] : 0; if ($x >= HR_GROEP) continue;
@@ -266,7 +268,7 @@ if ($cur === false || !is_array($db) || !isset($db['p']) || !is_array($db['p']))
 
 foreach (['g', 'm', 'blok', 't'] as $x) if (!isset($db[$x]) || !is_array($db[$x])) $db[$x] = [];
 $wijzig = false; $nee = []; $deze = hr_maandag($vandaag);
-foreach (array_keys($db['g']) as $w) if ((int)substr($w, 1) < hr_maandag($nu) - 14) { unset($db['g'][$w]); $wijzig = true; }
+foreach (array_keys($db['g']) as $w) if ((int)substr($w, 1) < ($w[0] === 'n' ? $nu - 70 : hr_maandag($nu) - 14)) { unset($db['g'][$w]); $wijzig = true; }
 foreach ($db['m'] as $i => $m) if ($m['t'] < time() - HR_DAGEN * 86400) { unset($db['m'][$i]); $wijzig = true; }
 $db['m'] = array_values($db['m']);
 foreach ($db['p'] as $k => $u) { // bewaartijd
@@ -400,29 +402,34 @@ if ($act === 'opslaan') {
   foreach ($nieuw as $w => $x) hr_groep($db, $w, $key);
   foreach ($ver as $w => $x) hr_meld($db, $key, $w, 'ver', 'auto');
 }
+$mnd = isset($in['maand']) && $in['maand'] === true; $terug = isset($in['vorige']) && $in['vorige'] === true ? 1 : 0;
+if ($mnd) { // vaste groepjes van 22 voor de hele maand, ingedeeld zodra iemand kijkt
+  $ms = hr_maandstart($vandaag, $terug); $mv = hr_maandstart($vandaag, $terug + 1); $me = hr_maandstart($vandaag, $terug - 1);
+  foreach ($db['p'] as $k => $u) foreach ($u['r'] as $r) if ($r['d'] >= $ms && $r['d'] < $me) { $s = 'n' . $ms . (isset($u['gt']) ? '_' . $u['gt'] : ''); if (!isset($db['g'][$s][$k])) { hr_groep($db, $ms, (string)$k, 'n', $mv); $wijzig = true; } break; }
+}
 if ($wijzig && !hr_schrijf($file, $db)) hr_uit(['ok' => false, 'fout' => 'opslag'], 503);
 flock($lock, LOCK_UN); fclose($lock);
 
-$ma = $deze; if (isset($in['vorige']) && $in['vorige'] === true) $ma -= 7;
+$ma = $mnd ? $ms : $deze - 7 * $terug; $len = $mnd ? $me - $ms : 7; $tm = $ma + $len - 1;
 $mijngt = isset($db['p'][$key]['gt'], $db['t'][$db['p'][$key]['gt']]) ? $db['p'][$key]['gt'] : ''; $bt = ''; // $bt: bord van deze trainersgroep
 if (isset($in['j'])) $bt = hr_team($db, 'j', $in['j']);
 elseif (isset($in['gid'])) { $bt = hr_team($db, 'id', $in['gid']); if ($bt !== '' && !$db['t'][$bt]['open'] && $bt !== $mijngt) $bt = ''; }
 elseif (empty($in['alg'])) $bt = $mijngt;
-$wk = 'w' . $ma . ($bt === '' ? '' : '_' . $bt); $gr = isset($db['g'][$wk]) ? $db['g'][$wk] : []; $eigen = isset($gr[$key]) ? $gr[$key] : 0;
+$wk = ($mnd ? 'n' : 'w') . $ma . ($bt === '' ? '' : '_' . $bt); $gr = isset($db['g'][$wk]) ? $db['g'][$wk] : []; $eigen = isset($gr[$key]) ? $gr[$key] : 0;
 $alle = array_values(array_unique(array_values($gr))); sort($alle);
 $kies = isset($in['groep']) && is_int($in['groep']) && in_array($in['groep'], $alle, true) ? $in['groep'] : ($eigen ?: ($alle ? $alle[0] : 1));
 $openb = []; $deel = []; $tot = 0; $aantal = 0; $landen = []; $steden = [[], []];
 foreach ($db['p'] as $k => $u) {
-  if (isset($u['uit']) && $u['uit'] === $ma) continue;
+  if (!$mnd && isset($u['uit']) && $u['uit'] === $ma) continue;
   $ugt = isset($u['gt'], $db['t'][$u['gt']]) ? $u['gt'] : '';
-  if ($ugt !== $bt) { if ($bt === '' && $ugt !== '' && $db['t'][$ugt]['open']) { $kk = 0; foreach ($u['r'] as $r) if ($r['d'] >= $ma && $r['d'] <= $ma + 6) $kk += $r['k']; if ($kk) $openb[$ugt] = [(isset($openb[$ugt]) ? $openb[$ugt][0] : 0) + 1, (isset($openb[$ugt]) ? $openb[$ugt][1] : 0) + $kk]; } continue; }
-  $som = 0; $x = 0; foreach ($u['r'] as $r) if ($r['d'] >= $ma && $r['d'] <= $ma + 6) { $som += $r['k']; $x++; }
+  if ($ugt !== $bt) { if ($bt === '' && $ugt !== '' && $db['t'][$ugt]['open']) { $kk = 0; foreach ($u['r'] as $r) if ($r['d'] >= $ma && $r['d'] <= $tm) $kk += $r['k']; if ($kk) $openb[$ugt] = [(isset($openb[$ugt]) ? $openb[$ugt][0] : 0) + 1, (isset($openb[$ugt]) ? $openb[$ugt][1] : 0) + $kk]; } continue; }
+  $som = 0; $x = 0; foreach ($u['r'] as $r) if ($r['d'] >= $ma && $r['d'] <= $tm) { $som += $r['k']; $x++; }
   if (!$x) continue;
   $tot += $som; $aantal++; $landen[$u['c']] = 1; $g = isset($gr[$k]) ? $gr[$k] : 1;
   if ($g !== $kies) continue;
   $deel[$k] = $u; $z = $u['c'] === 'NL' ? 1 : 0; if ($u['ci'] !== '') $steden[$z][$u['ci']] = (isset($steden[$z][$u['ci']]) ? $steden[$z][$u['ci']] : 0) + 1;
 }
-$ac = $bt === '' ? -1 : $db['t'][$bt]['ac']; $uit = hr_bord($deel, $ma, $vandaag, $key, $ac);
+$ac = $bt === '' || $mnd ? -1 : $db['t'][$bt]['ac']; $uit = hr_bord($deel, $ma, $vandaag, $key, $ac, $len); if ($mnd) $uit['maand'] = $len;
 $namen = []; foreach ([1, 0] as $z) if ($steden[$z]) { arsort($steden[$z]); $namen[] = (string)key($steden[$z]); }
 $uit['km'] = round($tot, 1); $uit['allen'] = $aantal; $uit['landen'] = count($landen);
 $uit['groep'] = $kies; $uit['groepen'] = $alle ?: [1]; $uit['eigen'] = $eigen; $uit['steden'] = $namen;
