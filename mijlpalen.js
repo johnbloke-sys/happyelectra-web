@@ -3,6 +3,11 @@
 window.HE_MIJLPALEN=[
 {
  "d": "2026-12-22",
+ "nl": "Een film om mee te beginnen: een filmavond op de binnenplaats, met stem en muziek. Het startscherm is rustiger, de prijslijst laat alles van laag tot hoog zien en de spelregels zijn kort en duidelijk.",
+ "en": "A film to start with: a film night in the compound, with voices and music. The home screen is calmer, the price list shows everything from low to high and the rules are short and clear."
+},
+{
+ "d": "2026-12-22",
  "nl": "Hardlopers erbij: een scorebord voor hardlopers uit Nederland en Afrika, in groepjes van 22. Je kilometers werken samen met de leefstijl-app.",
  "en": "Runners added: a scoreboard for runners from the Netherlands and Africa, in groups of 22. Your kilometres work together with the lifestyle app."
 },
