@@ -766,7 +766,7 @@
     <div class="game-layout">
       <div class="game-top">
         <div class="meta-bar" aria-live="polite">
-          <span class="streak-pill" id="streakPill">🔥 0 dagen</span>
+          <span class="streak-pill" id="streakPill">0 dagen</span>
           <span class="round-badge" id="roundBadge">Ronde 1 / 100</span>
           <span class="letters-pill" id="lettersPill">🔤 10 letters</span>
         </div>
@@ -837,7 +837,7 @@
       <div class="milestone-bar-wrap"><div class="milestone-bar-fill" id="msBarFill"></div></div>
       <div class="milestone-stats">
         <span class="milestone-chip" id="msSolved">⭐ 5 / 100 opgelost</span>
-        <span class="milestone-chip" id="msStreak">🔥 1 dag streak</span>
+        <span class="milestone-chip" id="msStreak">1 dag streak</span>
       </div>
       <button type="button" class="milestone-btn" id="milestoneContinueBtn">Verder ➔</button>
     </section>
@@ -1174,7 +1174,7 @@
         const ms = I18N.getMilestone(currentLang, roundNumber);
         pendingMilestone = roundNumber;
 
-        document.getElementById("msIcon").textContent = ms.icon;
+        { const mi=document.getElementById("msIcon"); mi.textContent = ""; mi.style.display = "none"; }
         document.getElementById("msKicker").textContent = ui.msKicker(roundNumber);
         document.getElementById("msTitle").textContent = ms.title;
         document.getElementById("msStory").textContent = ms.story;
