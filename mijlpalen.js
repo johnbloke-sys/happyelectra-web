@@ -3,6 +3,11 @@
 window.HE_MIJLPALEN=[
 {
  "d": "2026-12-22",
+ "nl": "Hardlopers hebben nu grafieken: waar je punten vandaan komen, wie wanneer liep en je eigen weken. Gebruik je een sporthorloge of loop-app? Dan kun je laten weten dat je die wilt koppelen.",
+ "en": "Runners now have charts: where your points come from, who ran when, and your own weeks. Do you use a sports watch or running app? Then you can let us know that you would like to connect it."
+},
+{
+ "d": "2026-12-22",
  "nl": "Een film om mee te beginnen: een filmavond op de binnenplaats, met stem en muziek. Het startscherm is rustiger, de prijslijst laat alles van laag tot hoog zien en de spelregels zijn kort en duidelijk.",
  "en": "A film to start with: a film night in the compound, with voices and music. The home screen is calmer, the price list shows everything from low to high and the rules are short and clear."
 },

@@ -9,6 +9,7 @@
  * - Groepjes van hooguit 22 lopers, steeds voor een hele week. Eerst iedereen door elkaar; bij veel lopers
  *   zoveel mogelijk een stad in Nederland samen met een stad in Afrika.
  * - Meldingen ('klopt dit niet?') en heel verre loopjes gaan naar het dashboard van John (wash/beheer.php).
+ * - Een loper kan aangeven dat hij zijn sporthorloge of app wil koppelen. Alleen John ziet dat, als aantal per merk.
  * - Opslag buiten de webmap, in een eigen bestand: he_runners.json. Los van scores.php.
  * - Geen sleutels of geheimen in dit bestand. Werkt zonder mbstring.
  * Controle in de browser: /wash/runners.php?controle=1
@@ -26,6 +27,7 @@ const HR_HOOGPERKM = 250;    // steiler dan dit kan niet
 const HR_GROEP = 22;         // lopers per groepje
 const HR_MELDKM = 42.5;      // verder dan dit: John krijgt een seintje
 const HR_MELDDAG = 60;
+const HR_HORLOGE = ['strava', 'garmin', 'samsung', 'apple', 'huawei', 'anders'];
 $BLOCK = ['fuck', 'shit', 'kut', 'hoer', 'nigger', 'nigga', 'kanker', 'putain', 'merde', 'connard', 'pute'];
 $LANDEN = explode(' ', 'NL DZ AO BJ BW BF BI CV CM CF TD KM CG CD CI DJ EG GQ ER SZ ET GA GM GH GN GW KE LS LR LY MG MW ML MR MU MA MZ NA NE NG RW ST SN SC SL SO ZA SS SD TZ TG TN UG ZM ZW');
 
@@ -37,7 +39,14 @@ $FAC = [
 // Punten per onderdeel: km, soorten lopen, hoogtemeters, sprints, oefeningen
 $WEEG = [[25, 30, 15, 10, 20], [40, 20, 15, 10, 15], [25, 30, 10, 20, 15], [20, 45, 10, 15, 10]];
 
-function hr_misbruik($soort) { // alleen tijd en soort, geen adres; voor het dashboard
+$SEIN = []; // seintjes voor John, pas nadat de loper antwoord heeft
+register_shutdown_function(function () {
+  global $SEIN; if (!$SEIN || !is_file(__DIR__ . '/alarm.php')) return;
+  if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
+  require_once __DIR__ . '/alarm.php'; foreach ($SEIN as $k => $t) he_alarm($k, $t);
+});
+function hr_misbruik($soort) {
+  global $SEIN; $SEIN['druk'] = 'Bij de hardlopers komen te veel verzoeken binnen. De rest wordt tegengehouden.'; // alleen tijd en soort, geen adres; voor het dashboard
   $f = hr_dir() . '/he_misbruik.txt'; if (@filesize($f) > 200000) @unlink($f);
   @file_put_contents($f, time() . ' ' . $soort . "\n", FILE_APPEND | LOCK_EX);
 }
@@ -151,6 +160,7 @@ function hr_groep(&$db, $ma, $key) {
 function hr_meld(&$db, $key, $ma, $reden, $door) {
   $pub = hr_pub($key);
   foreach ($db['m'] as $m) if ($m['p'] === $pub && $m['w'] === $ma && $m['door'] === $door && $m['r'] === $reden) return; // één keer is genoeg
+  $GLOBALS['SEIN']['melding'] = 'Er is een nieuwe melding bij de hardlopers.';
   $db['m'][] = ['i' => bin2hex(random_bytes(6)), 't' => time(), 'w' => $ma, 'p' => $pub, 'k' => $key, 'r' => $reden, 'door' => $door, 's' => 0];
   if (count($db['m']) > 500) $db['m'] = array_slice($db['m'], -500);
 }
@@ -260,6 +270,10 @@ if ($act === 'opslaan') {
   $g = isset($in['g']) ? $in['g'] : ''; $a = isset($in['a']) ? $in['a'] : -1;
   if (($g === 'm' || $g === 'v') && is_int($a) && $a >= 0 && $a <= 15) { $u['g'] = $g; $u['a'] = $a; } else { $u['g'] = ''; $u['a'] = -1; }
   $u['s'] = $nu;
+  if (isset($in['hw']) && is_array($in['hw'])) { // wens: horloge of app koppelen
+    $u['hw'] = array_values(array_filter(HR_HORLOGE, function ($h) use ($in) { return in_array($h, $in['hw'], true); }));
+    $u['ho'] = in_array('anders', $u['hw'], true) ? hr_tekst(isset($in['ho']) ? $in['ho'] : '', 24, $BLOCK) : '';
+  }
   $weg = array_filter(array_slice(isset($in['del']) && is_array($in['del']) ? array_values($in['del']) : [], 0, 60), 'is_string');
   if ($weg) $u['r'] = array_values(array_filter($u['r'], function ($r) use ($weg) { return !in_array($r['i'], $weg, true); }));
   $ids = array_column($u['r'], 'i'); $nieuw = []; $ver = [];
