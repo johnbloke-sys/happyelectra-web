@@ -1251,7 +1251,7 @@ html.nerd-pauze #btn-nerd-start, html.nerd-pauze #c-nerd{display:none!important}
 <script src="../rekenhart.js?v=0.262"></script>
 <script src="../teller.js?v=0.262"></script>
 <script src="../wassom.js?v=0.262"></script>
-<script src="i18n.js?v=0.308"></script>
+<script src="i18n.js?v=0.311"></script>
 <script>
 (function(){
   "use strict";
@@ -4519,7 +4519,7 @@ html.nerd-pauze #btn-nerd-start, html.nerd-pauze #c-nerd{display:none!important}
       initAudio(); var s = +b.getAttribute("data-sv"), first = !ANS[941];
       setAns(941, s, s + " van 5 sterren"); playFaderPing(IX.vast, clamp(s - 1, 0, 4), false); renderV1Card();
       if(first) sendV1Stars();
-      if(first) sayAll(easyEnd ? [S("Dank je wel!"), S("Nog 5 korte vragen, dan zijn we klaar."), S("Tik op de grote blauwe knop om verder te gaan.")] : [S("Dank je wel!"), S("Nu is het jouw beurt: jij bent de DJ."), S("Tik op de grote blauwe knop om verder te gaan.")], "both");
+      if(first) sayAll(easyEnd ? [S("Dank je wel!"), S("Nog 5 korte vragen, dan zijn we klaar."), S("Tik op de grote blauwe knop om verder te gaan.")] : [S("Dank je wel!"), S("Nu is het jouw beurt."), S("Tik op de grote blauwe knop om verder te gaan.")], "both");
     }; });
     var go = $("v1-go"); if(go) go.onclick = function(){ initAudio(); if(easyEnd){ finStep = 0; playScene(FIN_IDX); } else playScene(V2_START); try{ window.scrollTo(0, 0); }catch(e){} };
   }

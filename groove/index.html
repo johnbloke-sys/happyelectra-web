@@ -512,6 +512,26 @@
       font-size: 0.78rem;
     }
 
+    .pico { width: 1.35em; height: 1.35em; display: block; margin: auto; fill: currentColor; stroke: none; }
+    .pico .l { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .tile.pad .pico { width: min(58%, 26px); height: auto; }
+    /* 0.311: vinkje dat zichzelf tekent, met een korte puls; bij 50 en 100 woorden kleine vonken in twee kleuren */
+    .vinkteken { position: relative; width: 84px; height: 84px; margin: 0 auto 8px; }
+    .vinkteken svg { width: 100%; height: 100%; display: block; overflow: visible; }
+    .vinkteken .rand { fill: none; stroke: var(--green); stroke-width: 3; stroke-dasharray: 151; }
+    .vinkteken .haak { fill: none; stroke: var(--green); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 34; }
+    .open .vinkteken .rand { animation: vkteken .45s ease-out both; }
+    .open .vinkteken .haak { animation: vkhaak .3s .4s ease-out both; }
+    .open .vinkteken { animation: vkpuls .35s .7s ease-out; }
+    .vinkteken i { position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3px; background: var(--cyan); opacity: 0; transform: rotate(45deg); }
+    .vinkteken i:nth-of-type(odd) { background: #e0a019; }
+    .open .vinkteken.groot i { animation: vkvonk .6s .75s ease-out; }
+    @keyframes vkteken { from { stroke-dashoffset: 151; } to { stroke-dashoffset: 0; } }
+    @keyframes vkhaak { from { stroke-dashoffset: 34; } to { stroke-dashoffset: 0; } }
+    @keyframes vkpuls { 50% { transform: scale(1.09); } }
+    @keyframes vkvonk { 0% { opacity: 1; transform: rotate(var(--h)) translateX(36px) rotate(45deg); } 100% { opacity: 0; transform: rotate(var(--h)) translateX(78px) rotate(45deg) scale(.4); } }
+    @media (prefers-reduced-motion: reduce) { .vinkteken, .vinkteken * { animation: none !important; } }
+
     .tile.pad.pulse {
       background: var(--cyan);
       color: #000;
@@ -747,7 +767,7 @@
   <main class="console" aria-label="Solar Beat Woord-Ritme">
     <div class="top-bar">
       <button type="button" id="backBtn" class="back-btn" aria-label="Terug naar startpagina">◀ Terug</button>
-      <div class="title" id="gameTitle">⚡ SOLAR BEAT</div>
+      <div class="title" id="gameTitle"><svg class="pico" style="display:inline-block;vertical-align:-.25em;margin:0 6px 0 0" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1.500v3M12 19.500v3M1.500 12h3M19.500 12h3M4.600 4.600l2.100 2.100M17.300 17.300l2.100 2.100M4.600 19.400l2.100-2.100M17.300 6.700l2.100-2.100" class="l"/></svg>SOLAR BEAT</div>
       <div class="top-controls">
         <select id="langSelect" class="lang-select" aria-label="Taal kiezen">
           <option value="nl">Nederlands</option>
@@ -768,7 +788,7 @@
         <div class="meta-bar" aria-live="polite">
           <span class="streak-pill" id="streakPill">0 dagen</span>
           <span class="round-badge" id="roundBadge">Ronde 1 / 100</span>
-          <span class="letters-pill" id="lettersPill">🔤 10 letters</span>
+          <span class="letters-pill" id="lettersPill">10 letters</span>
         </div>
 
         <div class="hint-box">
@@ -776,7 +796,7 @@
           <div class="hint-row">
             <span class="hint-text" id="hintBox">Hint wordt geladen...</span>
             <span class="level-tag" id="levelTag">Makkelijk</span>
-            <button type="button" id="speakBtn" class="speak-btn" aria-label="Lees voor" title="Lees voor">🔊</button>
+            <button type="button" id="speakBtn" class="speak-btn" aria-label="Lees voor" title="Lees voor"><svg class="pico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path d="M16 8.500a5 5 0 0 1 0 7M18.500 5.500a9 9 0 0 1 0 13" class="l"/></svg></button>
           </div>
           <div class="bridge-line" id="bridgeLine" hidden></div>
           <div class="word-slots" id="wordSlots" aria-label="Geraden letters"></div>
@@ -795,14 +815,6 @@
           </div>
           <div class="hint-tools">
             <select id="bridgeSelect" class="bridge-select" aria-label="Moedertaal of vertaling kiezen">
-              <option value="off">📖 Vertaling: Uit</option>
-              <option value="en">📖 English (EN)</option>
-              <option value="fr">📖 Français (FR)</option>
-              <option value="nl">📖 Nederlands (NL)</option>
-              <option value="es">📖 Español (ES)</option>
-              <option value="sw">📖 Swahili (SW)</option>
-              <option value="tw">📖 Twi (TW)</option>
-              <option value="su">📖 Susu (SU)</option>
             </select>
           </div>
         </div>
@@ -815,10 +827,10 @@
         <div class="grid-9x6" id="grid9x6" role="grid" aria-label="9 bij 6 letter- en ritmegrid"></div>
           <!-- Klikbare sporen: tik op Zon-Bas om van ritme te wisselen, tik op andere sporen om te mixen -->
         <div class="layers-bar" aria-label="Muzieksporen">
-          <button type="button" class="layer-pill unlocked bass-btn" id="layer0" title="Tik om van ritme te wisselen">🥁 Zon-Bas</button>
-          <button type="button" class="layer-pill" id="layer1" title="Tik om spoor aan/uit te zetten">🛢️ Watervat</button>
-          <button type="button" class="layer-pill" id="layer2" title="Tik om spoor aan/uit te zetten">🔔 Ritme-Bel</button>
-          <button type="button" class="layer-pill" id="layer3" title="Tik om spoor aan/uit te zetten">🎸 Gitaar</button>
+          <button type="button" class="layer-pill unlocked bass-btn" id="layer0" title="Tik om van ritme te wisselen">Zon-Bas</button>
+          <button type="button" class="layer-pill" id="layer1" title="Tik om spoor aan/uit te zetten">Watervat</button>
+          <button type="button" class="layer-pill" id="layer2" title="Tik om spoor aan/uit te zetten">Ritme-Bel</button>
+          <button type="button" class="layer-pill" id="layer3" title="Tik om spoor aan/uit te zetten">Gitaar</button>
         </div>
       </div>
 
@@ -829,14 +841,14 @@
     </div>
 
     <!-- Hoera-tussenstand na elke 5 rondes -->
-    <section class="milestone-overlay" id="milestoneOverlay" aria-live="assertive" aria-label="Tussenstand beloning">
-      <div class="milestone-icon" id="msIcon">🎉</div>
-      <div class="milestone-kicker" id="msKicker">HOERA! TUSSENSTAND</div>
-      <h2 class="milestone-title" id="msTitle">5 rondes gehaald!</h2>
+    <section class="milestone-overlay" id="milestoneOverlay" aria-live="assertive" aria-label="Tussenstand">
+      <div class="vinkteken" id="msIcon" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="rand" cx="26" cy="26" r="24"/><path class="haak" d="M15 27l8 8 15-17"/></svg><i style="--h:0deg"></i><i style="--h:45deg"></i><i style="--h:90deg"></i><i style="--h:135deg"></i><i style="--h:180deg"></i><i style="--h:225deg"></i><i style="--h:270deg"></i><i style="--h:315deg"></i></div>
+      <div class="milestone-kicker" id="msKicker">TUSSENSTAND</div>
+      <h2 class="milestone-title" id="msTitle">Vijf woorden</h2>
       <p class="milestone-story" id="msStory"></p>
       <div class="milestone-bar-wrap"><div class="milestone-bar-fill" id="msBarFill"></div></div>
       <div class="milestone-stats">
-        <span class="milestone-chip" id="msSolved">⭐ 5 / 100 opgelost</span>
+        <span class="milestone-chip" id="msSolved">5 / 100 opgelost</span>
         <span class="milestone-chip" id="msStreak">1 dag streak</span>
       </div>
       <button type="button" class="milestone-btn" id="milestoneContinueBtn">Verder ➔</button>
@@ -852,7 +864,7 @@
     </section>
   </main>
 
-  <script src="i18n.js?v=0.308"></script>
+  <script src="i18n.js?v=0.311"></script>
   <script>
     (function () {
       "use strict";
@@ -861,7 +873,10 @@
       const STORAGE_KEY = "he_solar_beat_v3";
       const ALL_LANGS = I18N.ALL_LANGS;
       const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-      const PAD_SYMBOLS = ["♪", "⚡", "🥁", "🎸", "☀️", "🍲", "🧺", "✨", "★"];
+      /* 0.311 (besluit John 22-12): eigen iconen op de ritmeknoppen, geen emoji. Gevulde vorm, ronde lijnen, één kleur. */
+      const PAD_ICONS = {"zon": "<circle cx=\"12\" cy=\"12\" r=\"5\"/><path d=\"M12 1.500v3M12 19.500v3M1.500 12h3M19.500 12h3M4.600 4.600l2.100 2.100M17.300 17.300l2.100 2.100M4.600 19.400l2.100-2.100M17.300 6.700l2.100-2.100\" class=\"l\"/>", "flits": "<path d=\"M13.500 1.500 4.500 13.500h6L9.500 22.500l10-13h-6.500z\"/>", "trom": "<ellipse cx=\"12\" cy=\"5.500\" rx=\"8.500\" ry=\"3.500\"/><path d=\"M3.500 8.500c1.500 2 5 2.800 8.500 2.800s7-.8 8.500-2.800L16 21.500H8z\"/>", "noot": "<circle cx=\"7.500\" cy=\"18\" r=\"3.800\"/><path d=\"M10 18V3.500l8.500 3\" class=\"l\"/>", "pot": "<path d=\"M4 10h16v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z\"/><path d=\"M3 8h18M12 7V4.500M1.800 12.500H4M20 12.500h2.200\" class=\"l\"/>", "teil": "<path d=\"M2.500 9.500h19L18.800 19a2 2 0 0 1-2 1.500H7.200a2 2 0 0 1-2-1.500z\"/><circle cx=\"8\" cy=\"5.500\" r=\"2\"/><circle cx=\"13\" cy=\"4\" r=\"1.500\"/><circle cx=\"16.500\" cy=\"6.500\" r=\"1.300\"/>", "druppel": "<path d=\"M12 2c3.500 4.500 6.500 8 6.500 12.200a6.500 6.500 0 0 1-13 0C5.500 10 8.500 6.500 12 2z\"/>", "bel": "<path d=\"M12 2.500a6.500 6.500 0 0 1 6.500 6.500c0 4.500 1 6 2.500 8H3c1.500-2 2.500-3.500 2.500-8A6.500 6.500 0 0 1 12 2.500z\"/><circle cx=\"12\" cy=\"20\" r=\"2.200\"/>", "accu": "<path d=\"M9 2h6v2.500h1.500a2 2 0 0 1 2 2V20a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V6.500a2 2 0 0 1 2-2H9z\"/>"};
+      const PAD_SYMBOLS = Object.keys(PAD_ICONS);
+      const icoon = function (d) { return '<svg class="pico" viewBox="0 0 24 24" aria-hidden="true">' + d + "</svg>"; };
 
       // 4 kiesbare bas/ritme-stijlen wanneer je op spoor 1 (Zon-Bas) tikt
       const BASS_PRESETS = [
@@ -1174,7 +1189,8 @@
         const ms = I18N.getMilestone(currentLang, roundNumber);
         pendingMilestone = roundNumber;
 
-        { const mi=document.getElementById("msIcon"); mi.textContent = ""; mi.style.display = "none"; }
+        document.getElementById("msIcon").classList.toggle("groot", roundNumber === 50 || roundNumber === 100);
+        try { if (navigator.vibrate) navigator.vibrate(50); } catch (e) {}
         document.getElementById("msKicker").textContent = ui.msKicker(roundNumber);
         document.getElementById("msTitle").textContent = ms.title;
         document.getElementById("msStory").textContent = ms.story;
@@ -1209,19 +1225,23 @@
       function updateBridgeUI() {
         const lineEl = document.getElementById("bridgeLine");
         const selEl = document.getElementById("bridgeSelect");
-        if (selEl) selEl.value = bridgeLang;
+        if (selEl) { /* alleen talen waarvan we de betekenis van ditzelfde woord hebben */
+          const kan = { nl: "en", en: "nl", tw: "en", su: "fr" }[currentLang];
+          const nm = { en: "English", nl: "Nederlands", fr: "Français" };
+          selEl.parentElement.hidden = !kan;
+          if (selEl.dataset.v !== currentLang) { selEl.dataset.v = currentLang; selEl.innerHTML = ""; if (kan) [["off", { nl: "Vertaling uit", tw: "Nkyerɛaseɛ: dabi", su: "Traduction : non" }[currentLang] || "Translation off"], [kan, nm[kan]]].forEach(function (o) { const e = document.createElement("option"); e.value = o[0]; e.textContent = o[1]; selEl.appendChild(e); }); }
+          if (!kan || (bridgeLang !== "off" && bridgeLang !== kan)) bridgeLang = kan && I18N.getUI(currentLang).bridgeDefault ? kan : "off";
+          selEl.value = bridgeLang;
+        }
         if (!lineEl) return;
         if (bridgeLang === "off" || bridgeLang === currentLang) {
           lineEl.hidden = true;
           lineEl.textContent = "";
           return;
         }
-        const br = I18N.getBridgeEntry(bridgeLang, roundIndex);
-        const prefix = bridgeLang.toUpperCase() + ": ";
-        lineEl.textContent = wordSolved
-          ? prefix + br.word + " — " + br.hint
-          : prefix + br.hint;
-        lineEl.hidden = false;
+        const bet = I18N.getMeaning(currentLang, bridgeLang, roundIndex);
+        lineEl.textContent = bet ? bridgeLang.toUpperCase() + ": " + bet : "";
+        lineEl.hidden = !bet;
       }
 
       function speakCurrentHint() {
@@ -1233,10 +1253,8 @@
         let text = wordSolved ? (entry.word + ". " + entry.hint) : entry.hint;
         // Als de huidige taal geen telefoonstem heeft (bijv. Twi/Susu), lees dan de gekozen EN/FR-brugtaal voor
         if (!TTS_LOC[speakLang]) {
-          const fallback = (bridgeLang !== "off" && TTS_LOC[bridgeLang]) ? bridgeLang : (T().bridgeFallback || "en");
-          const br = I18N.getBridgeEntry(fallback, roundIndex);
-          speakLang = fallback;
-          text = wordSolved ? (br.word + ". " + br.hint) : br.hint;
+          speakLang = T().bridgeFallback || "en";
+          text = I18N.getMeaning(currentLang, speakLang, roundIndex);
         }
         const clean = text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "").replace(/[<>]/g, " ").trim();
         if (!clean) return;
@@ -1280,8 +1298,8 @@
           btn.type = "button";
           const isLetter = !PAD_SYMBOLS.includes(symbol);
           btn.className = "tile" + (isLetter ? " letter" : " pad");
-          btn.textContent = symbol;
-          btn.setAttribute("aria-label", isLetter ? "Letter " + symbol : "Pad " + symbol);
+          if (isLetter) btn.textContent = symbol; else btn.innerHTML = icoon(PAD_ICONS[symbol]);
+          btn.setAttribute("aria-label", isLetter ? symbol : "Beat " + (idx + 1));
 
           if (isLetter && guessedLetters.has(symbol)) {
             btn.classList.add(entry.word.includes(symbol) ? "correct" : "wrong");
@@ -1331,7 +1349,7 @@
           slotsEl.querySelectorAll(".slot").forEach(function (s) { s.classList.add("celebrate"); });
 
           const roundNumber = roundIndex + 1;
-          document.getElementById("statusMsg").textContent = ui.solvedStatus + "  +" + earned + " ⭐";
+          document.getElementById("statusMsg").textContent = ui.solvedStatus + "  +" + earned + " ★";
           showCheckRow(entry);
           onWordSolved(entry.word, entry.cat || "solar", {
             round: roundNumber,
@@ -1379,13 +1397,13 @@
       /* 0.225: na een opgelost woord vragen we tweetalige spelers of woord en hint kloppen.
          Klopt = +5 punten, verbetering sturen = +20 punten (één keer per woord per taal). Gaat naar John via wordfix.js. */
       const CHECK_TXT = {
-        nl: { ask: "Spreek je deze taal goed? Klopt dit woord met de hint?", ok: "✓ Klopt  +5 ⭐", fix: "✎ Verbeter  +20 ⭐", send: "Stuur naar John", thanks: "Dank je! Jouw hulp is naar John gestuurd." },
-        en: { ask: "Do you speak this language well? Are the word and hint right?", ok: "✓ Correct  +5 ⭐", fix: "✎ Improve  +20 ⭐", send: "Send to John", thanks: "Thank you! Your help was sent to John." },
-        fr: { ask: "Tu parles bien cette langue ? Le mot et l'indice sont-ils justes ?", ok: "✓ Juste  +5 ⭐", fix: "✎ Corriger  +20 ⭐", send: "Envoyer à John", thanks: "Merci ! Ton aide a été envoyée à John." },
-        es: { ask: "¿Hablas bien este idioma? ¿La palabra y la pista están bien?", ok: "✓ Correcto  +5 ⭐", fix: "✎ Mejorar  +20 ⭐", send: "Enviar a John", thanks: "¡Gracias! Tu ayuda se envió a John." },
-        sw: { ask: "Unajua lugha hii vizuri? Neno na dokezo ni sahihi?", ok: "✓ Sahihi  +5 ⭐", fix: "✎ Rekebisha  +20 ⭐", send: "Tuma kwa John", thanks: "Asante! Msaada wako umetumwa kwa John." },
-        tw: { ask: "Woka saa kasa yi yie? Asɛmfua no ne afotuo no yɛ nokware?", ok: "✓ Ɛyɛ  +5 ⭐", fix: "✎ Siesie  +20 ⭐", send: "Mena John", thanks: "Meda wo ase! Yɛde wo mmoa amena John." },
-        su: { ask: "I xui ito falama fanyi? Wɔyɛnyi nun a maliya na ki fanyi ra?", ok: "✓ A fanyi  +5 ⭐", fix: "✎ Masara  +20 ⭐", send: "Xɛɛ John ma", thanks: "Inuwali! I xa maliya bara xɛɛ John ma." }
+        nl: { ask: "Spreek je deze taal goed? Klopt dit woord met de hint?", ok: "✓ Klopt  +5 ★", fix: "✎ Verbeter  +20 ★", send: "Stuur naar John", thanks: "Dank je! Jouw hulp is naar John gestuurd." },
+        en: { ask: "Do you speak this language well? Are the word and hint right?", ok: "✓ Correct  +5 ★", fix: "✎ Improve  +20 ★", send: "Send to John", thanks: "Thank you! Your help was sent to John." },
+        fr: { ask: "Tu parles bien cette langue ? Le mot et l'indice sont-ils justes ?", ok: "✓ Juste  +5 ★", fix: "✎ Corriger  +20 ★", send: "Envoyer à John", thanks: "Merci ! Ton aide a été envoyée à John." },
+        es: { ask: "¿Hablas bien este idioma? ¿La palabra y la pista están bien?", ok: "✓ Correcto  +5 ★", fix: "✎ Mejorar  +20 ★", send: "Enviar a John", thanks: "¡Gracias! Tu ayuda se envió a John." },
+        sw: { ask: "Unajua lugha hii vizuri? Neno na dokezo ni sahihi?", ok: "✓ Sahihi  +5 ★", fix: "✎ Rekebisha  +20 ★", send: "Tuma kwa John", thanks: "Asante! Msaada wako umetumwa kwa John." },
+        tw: { ask: "Woka saa kasa yi yie? Asɛmfua no ne afotuo no yɛ nokware?", ok: "✓ Ɛyɛ  +5 ★", fix: "✎ Siesie  +20 ★", send: "Mena John", thanks: "Meda wo ase! Yɛde wo mmoa amena John." },
+        su: { ask: "I xui ito falama fanyi? Wɔyɛnyi nun a maliya na ki fanyi ra?", ok: "✓ A fanyi  +5 ★", fix: "✎ Masara  +20 ★", send: "Xɛɛ John ma", thanks: "Inuwali! I xa maliya bara xɛɛ John ma." }
       };
       const CHECK_LANGS = ["es", "fr", "sw", "tw", "su"];
       function checkTxt() { return CHECK_TXT[currentLang] || (currentLang === "su" ? CHECK_TXT.fr : CHECK_TXT.en); }
@@ -1412,7 +1430,7 @@
         okB.onclick = function () {
           if (window.heWordFixSend) window.heWordFixSend("-", entry.word + " — " + entry.hint, "✓ klopt");
           const add = giveHelpPts(key, 5);
-          document.getElementById("statusMsg").textContent = c.thanks + (add ? "  +" + add + " ⭐" : "");
+          document.getElementById("statusMsg").textContent = c.thanks + (add ? "  +" + add + " ★" : "");
           okB.disabled = true;
         };
         fxB.onclick = function () { ed.hidden = !ed.hidden; if (!ed.hidden) { try { inp.focus(); inp.select(); } catch (e) {} } };
@@ -1421,7 +1439,7 @@
           if (!nv) { inp.focus(); return; }
           if (window.heWordFixSend) window.heWordFixSend("-", entry.word + " — " + entry.hint, nv);
           const add = giveHelpPts(key, 20);
-          document.getElementById("statusMsg").textContent = c.thanks + (add ? "  +" + add + " ⭐" : "");
+          document.getElementById("statusMsg").textContent = c.thanks + (add ? "  +" + add + " ★" : "");
           ed.hidden = true; okB.disabled = true; fxB.disabled = true;
         };
         row.hidden = false;

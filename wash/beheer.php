@@ -215,7 +215,8 @@ if ($act === 'bestanden') { $r = dirname(__DIR__); $uit = [];
 
 if ($act !== 'overzicht') hb_uit(['ok' => false], 400);
 /* Taken die John in de chat vroeg. Elke taak komt er precies één keer in, ook als hij hem later afvinkt of wist. Zet hier nooit namen of geheimen: deze code is openbaar. */
-$VAST = ['telegram' => ['t' => 'Alarmen via Telegram instellen', 'u' => 'Ga naar Website, dan Alarmen op je telefoon, en tik op Stel Telegram in. Het duurt ongeveer 3 minuten. Stuur daarna een proefbericht.', 'w' => 'john', 'h' => 'site', 'p' => 0, 's' => 0],
+$VAST = ['raadsels' => ['t' => 'Raadsels van Solar Beat bekijken', 'u' => 'Open happyelectra.africa/#relax en kies Solar Beat. Kijk of de toon klopt voor 15 tot 30 jaar. Geef per raadsel door wat anders moet.', 'w' => 'john', 'h' => 'site', 'p' => 0, 's' => 0],
+  'telegram' => ['t' => 'Alarmen via Telegram instellen', 'u' => 'Ga naar Website, dan Alarmen op je telefoon, en tik op Stel Telegram in. Het duurt ongeveer 3 minuten. Stuur daarna een proefbericht.', 'w' => 'john', 'h' => 'site', 'p' => 0, 's' => 0],
   'loopgroepen' => ['t' => 'Hardloopgroepen benaderen: in elk land één groep', 'u' => 'Zoek per land één hardloopgroep met een trainer die er zin in heeft. Neem persoonlijk contact op, met een mail of bericht aan de groep zelf. Stuur deze link mee: happyelectra.africa/runners/?trainer=1. Meedoen is gratis. Vragen over later beantwoord je persoonlijk.', 'w' => 'john', 'h' => 'veld', 'p' => 0, 's' => 0]];
 if (!isset($db['vast']) || !is_array($db['vast'])) $db['vast'] = [];
 foreach ($VAST as $k => $x) if (!in_array($k, $db['vast'], true)) { if (count($db['taken']) < 1000) $db['taken'][] = hb_taak($x); $db['vast'][] = $k; hb_bewaar(); }

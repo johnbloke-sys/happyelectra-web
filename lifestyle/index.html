@@ -95,7 +95,6 @@ details[open] summary::after{transform:rotate(180deg)}
 #px .btn{margin-top:8px}
 .note{width:100%;min-height:96px;padding:10px 12px;border:2px solid var(--lijn);border-radius:12px;background:var(--wit);color:var(--tekst);font:inherit;resize:vertical}
 #toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top,0px));transform:translateX(-50%);max-width:92vw;background:var(--groen);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14.5px;box-shadow:0 6px 20px rgba(0,0,0,.22);z-index:9999;display:none;text-align:center}
-#confetti{position:fixed;inset:0;pointer-events:none;z-index:8}
 .foot{margin-top:18px;font-size:13px;color:var(--zacht);text-align:center}
 /* ronde C: schakelaars, beweging zonder teller, oogvriendelijke score */
 .swrow{display:flex;align-items:flex-start;gap:12px;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--lijn)}
@@ -325,7 +324,7 @@ details.blk .btn+.rbox{margin-top:12px}
 <body>
 <div id="app" aria-live="polite"></div>
 <div id="toast" role="status"></div>
-<canvas id="confetti" hidden></canvas>
+
 <input id="restorefile" type="file" accept="application/json,.json" hidden>
 <script>
 "use strict";
@@ -1675,11 +1674,6 @@ function addEntry(id,g){
   mpAuto(id);
   save();if(navigator.vibrate)try{navigator.vibrate(12);}catch(e){}
   if(first){toast(T("LS_T_701"));}
-}
-function confetti(){
-  var c=document.getElementById("confetti");c.hidden=false;var x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
-  var cols=["#2a78d6","#1b8f6a","#d98e04","#8a5bd6","#e8a400"],P=[];for(var i=0;i<120;i++)P.push({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,vx:-2+Math.random()*4,vy:2+Math.random()*3,r:4+Math.random()*4,c:cols[i%5],a:Math.random()*6});
-  var t0=Date.now();(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.a+=.1;x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);x.restore();});if(Date.now()-t0<2600)requestAnimationFrame(f);else{x.clearRect(0,0,c.width,c.height);c.hidden=true;}})();
 }
 var LP=null,LPT=null,LPDONE=false;
 function openEyeItem(k){
