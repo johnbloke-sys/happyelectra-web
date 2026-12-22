@@ -23,8 +23,8 @@ window.HE_MIJLPALEN=[
  },
  {
   "d": "2026-12-19",
-  "nl": "Leefstijl-app: eten, bewegen en dagboek op je eigen telefoon.",
-  "en": "Lifestyle app: food, exercise and diary on your own phone."
+  "nl": "Leefstijl-app: eten, bewegen en dagboek, nu ook met eten uit Ghana, West-Afrika en Kenia.",
+  "en": "Lifestyle app: food, exercise and diary, now also with food from Ghana, West Africa and Kenya."
  },
  {
   "d": "2026-12-18",
