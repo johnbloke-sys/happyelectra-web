@@ -231,6 +231,16 @@ input[type=text],select{width:100%;min-height:48px;padding:8px 12px;border:2px s
 :root[data-big="1"][data-theme="dark"] .rbox{border:2px solid var(--k)}
 @media (prefers-color-scheme:dark){:root[data-big="1"]:not([data-theme="light"]){--lijn:#9aa4b5;--zacht:#d5dbe6;--tekst:#fff;--bg:#000;--wit:#10151d}:root[data-big="1"]:not([data-theme="light"]) .rbox{border:2px solid var(--k)}}
 
+/* maanvak: groot icoon links, tekst rechts */
+.maanvak{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 12px;padding:6px 14px 6px 6px;border:2px solid var(--groen);border-radius:26px;background:var(--wit);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.maanvak .mgroot{width:104px;height:104px;flex:none;display:block}.maanvak .mtxt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:7px;line-height:1.3}.maanvak b{font-size:16.5px}
+/* zwevende pil: wat je nu invoert */
+#pil{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:15;box-sizing:border-box;width:max-content;max-width:min(94vw,620px);display:flex;align-items:center;gap:8px;padding:5px 5px 5px 18px;border:2px solid var(--groen);border-radius:30px;background:var(--wit);color:var(--tekst);box-shadow:0 8px 26px rgba(0,0,0,.3)}
+#pil[hidden]{display:none}#pil .pl{flex:1;min-width:0;max-height:132px;overflow-y:auto;font-size:15px;line-height:1.45;overflow-wrap:anywhere;padding:3px 0}#pil .pl span:not(:last-child)::after{content:"·";margin:0 3px 0 7px;color:var(--groen);font-weight:800}
+#pil button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--groen);color:#fff;font:inherit;display:flex;align-items:center;justify-content:center;cursor:pointer}#pil button svg{width:20px;height:20px}
+body.metpil{padding-bottom:250px!important}[data-big="1"] #pil{bottom:calc(100px + env(safe-area-inset-bottom,0px))}[data-big="1"] #pil .pl{font-size:18px}
+@media (min-width:900px){#pil,[data-big="1"] #pil{bottom:22px}}
+
 /* 0.281 */
 @media (min-width:900px){.nav{top:0;bottom:auto;border-top:0;border-bottom:2px solid var(--lijn);left:50%;right:auto;transform:translateX(-50%);width:min(560px,100%);padding:8px 6px;border:2px solid var(--lijn);border-top:0;border-radius:0 0 14px 14px}body{padding-top:76px;padding-bottom:24px}[data-big="1"] body{padding-top:86px;padding-bottom:24px}#toast{bottom:24px}[data-big="1"] #toast{bottom:24px}}
 .mchk{min-height:44px;padding:6px 12px;margin:0 6px 6px 0;border:2px solid var(--lijn);border-radius:12px;background:var(--wit);font-weight:700}.mchk[aria-checked="true"]{border-color:var(--groen);background:rgba(27,143,106,.14)}.mti{display:block;width:100%;min-height:44px;margin:2px 0 8px;padding:6px 10px;border:2px solid var(--lijn);border-radius:12px;background:var(--wit);color:inherit;font:inherit}.moed{margin-top:10px}
@@ -324,6 +334,7 @@ details.blk .btn+.rbox{margin-top:12px}
 <body>
 <div id="app" aria-live="polite"></div>
 <div id="toast" role="status"></div>
+<div id="pil" role="status" hidden></div>
 
 <input id="restorefile" type="file" accept="application/json,.json" hidden>
 <script>
@@ -352,6 +363,7 @@ var XT14={"LS_T_1361":{"nl":"Focus: nieuw beginnen en variëren.","en":"Focus: s
 var XT15={"LS_T_1410":{"nl":"0,83 g/kg · Basisnorm","en":"0.83 g/kg · Baseline"},"LS_T_1411":{"nl":"Officiële ondergrens voor gezonde, matig actieve volwassenen.","en":"Official lower limit for healthy, moderately active adults."},"LS_T_1412":{"nl":"1,0 g/kg · Plantaardig / ruim","en":"1.0 g/kg · Plant-based / ample"},"LS_T_1413":{"nl":"Praktisch bij (bijna) plantaardig eten (officieel 1,08 g/kg) of kleine veiligheidsmarge.","en":"Practical for (mostly) plant-based diets (officially 1.08 g/kg) or small margin."},"LS_T_1414":{"nl":"1,2 g/kg · Actief / behoud","en":"1.2 g/kg · Active / maintenance"},"LS_T_1415":{"nl":"Past bij het praktijkgemiddelde van de Schijf van Vijf, lichte duursport, afvallen of ouderen.","en":"Matches the Dutch Wheel of Five average, light endurance, weight loss or older adults."},"LS_T_1416":{"nl":"1,6 g/kg · Intensieve sport","en":"1.6 g/kg · Intensive sport"},"LS_T_1417":{"nl":"Voor fanatieke duur- en krachtsporters (onder de veilige EFSA-grens van 1,66 g/kg).","en":"For dedicated endurance and strength athletes (under EFSA safe 1.66 g/kg limit)."},"LS_T_1418":{"nl":"Let op: boven 1,66 g/kg (EFSA) of 2,0 g/kg heeft extra eiwit voor spieropbouw geen meerwaarde.","en":"Note: above 1.66 g/kg (EFSA) or 2.0 g/kg, extra protein adds no muscle-building benefit."},"LS_T_1419":{"nl":"BMI-correctie actief: eiwit berekend met aangepast gewicht ({w} kg i.p.v. {orig} kg).","en":"BMI adjustment active: protein calculated with adjusted weight ({w} kg instead of {orig} kg)."},"LS_T_1420":{"nl":"Tip 70+: streef naar minstens 25 g eiwit bij de warme maaltijd.","en":"Tip 70+: aim for at least 25 g protein at the hot meal."},"LS_T_1421":{"nl":"Tip sporters: verdeel eiwit gelijkmatig (~20 g per eetmoment).","en":"Tip athletes: spread protein evenly (~20 g per meal)."},"LS_T_1422":{"nl":"Gekoppeld aan je gewicht (met BMI-correctie bij onder- of overgewicht). Niet automatisch aan je leeftijd gekoppeld.","en":"Linked to your weight (with BMI adjustment if under/overweight). Not automatically linked to age."},"LS_T_1423":{"nl":"Vul één of meer bronnen in. Bij 2 of meer waarden gebruikt de app automatisch het gemiddelde.","en":"Enter one or more sources. With 2 or more values the app automatically uses the average."}};Object.keys(XT15).forEach(function(k){D.t[k]=XT15[k];});
 var XT16={"LS_T_1424":{"nl":"Alcohol bijhouden","en":"Track alcohol"},"LS_T_1425":{"nl":"Toont de alcoholbalk in Oogvoeding (0 of max. 1 glas per dag).","en":"Shows the alcohol bar in Eye nutrition (0 or max 1 glass per day)."},"LS_T_1426":{"nl":"Zuivel (vandaag)","en":"Dairy (today)"},"LS_T_1427":{"nl":"Optimaal: max. 1–2 kleine porties per dag (liefst yoghurt, kwark of kaas).","en":"Optimal: max 1–2 small portions a day (preferably yoghurt, quark or cheese)."},"LS_T_1428":{"nl":"Wit vlees / gevogelte (7 dagen)","en":"White meat / poultry (7 days)"},"LS_T_1429":{"nl":"Optimaal: maximaal 2 porties (200 g) per week.","en":"Optimal: max 2 portions (200 g) a week."},"LS_T_1430":{"nl":"Rood en bewerkt vlees (7 dagen)","en":"Red and processed meat (7 days)"},"LS_T_1431":{"nl":"Basis: beperken · optimaal: zo min mogelijk.","en":"Basic: limit · optimal: as little as possible."},"LS_T_1432":{"nl":"Zout en suiker · extra’s vandaag","en":"Salt and sugar · extras today"},"LS_T_1433":{"nl":"Richtlijn: max. 6 g zout per dag en weinig suiker. Exacte grammen zout en suiker staan nog niet in de tabel; deze balk telt extra’s buiten de Schijf van Vijf.","en":"Guideline: max 6 g salt a day and little sugar. Exact salt and sugar grams are not in the table yet; this bar counts extras outside the Wheel of Five."},"LS_T_1434":{"nl":"Alcohol (vandaag)","en":"Alcohol (today)"},"LS_T_1435":{"nl":"Basis en optimaal: 0 of maximaal 1 glas per dag.","en":"Basic and optimal: 0 or max 1 glass a day."},"LS_T_1436":{"nl":"porties","en":"portions"},"LS_T_1437":{"nl":"glazen","en":"glasses"}};Object.keys(XT16).forEach(function(k){D.t[k]=XT16[k];});
 var XT17={"LS_T_1438": {"nl": "Groente en fruit (vandaag)", "en": "Vegetables and fruit (today)"}, "LS_T_1439": {"nl": "Olijfolie (vandaag)", "en": "Olive oil (today)"}, "LS_T_1440": {"nl": "zo min mogelijk", "en": "as little as possible"}, "LS_T_1441": {"nl": "◀ Naar de site", "en": "◀ To the website"}, "LS_T_1442": {"nl": "Verbrande kcal", "en": "Calories burned"}, "LS_T_1443": {"nl": "Vandaag", "en": "Today"}, "LS_T_1444": {"nl": "Ochtend", "en": "Morning"}, "LS_T_1445": {"nl": "Middag", "en": "Afternoon"}, "LS_T_1446": {"nl": "Avond", "en": "Evening"}, "LS_T_1447": {"nl": "Hoe voel je je?", "en": "How do you feel?"}, "LS_T_1448": {"nl": "Groente & fruit", "en": "Veg & fruit"}, "LS_T_1449": {"nl": "Brood & granen", "en": "Bread & grains"}, "LS_T_1450": {"nl": "Vis, vlees, zuivel", "en": "Fish, meat, dairy"}, "LS_T_1451": {"nl": "Vetten", "en": "Fats"}, "LS_T_1452": {"nl": "Dranken", "en": "Drinks"}, "LS_T_1453": {"nl": "Buiten Schijf", "en": "Extras"}, "LS_T_1454": {"nl": "Verzadigd vet (g)", "en": "Saturated fat (g)"}, "LS_T_1455": {"nl": "Bewust inchecken vandaag: ", "en": "Mindful check-ins today: "}, "LS_T_1456": {"nl": "Zonder tijdstip", "en": "No timestamp"}, "LS_T_1457": {"nl": "Wijzigingen worden automatisch opgeslagen.", "en": "Changes are saved automatically."}, "LS_T_1458": {"nl": "Rangschikking producttegels", "en": "Product tile order"}, "LS_T_1459": {"nl": "Kleurblokken van 4", "en": "Color blocks of 4"}, "LS_T_1460": {"nl": "Per groep", "en": "By group"}, "LS_T_1461": {"nl": "Alfabetisch (A–Z)", "en": "Alphabetical (A–Z)"}, "LS_T_1462": {"nl": "Meest gebruikt", "en": "Most used"}, "LS_T_1463": {"nl": "Bronnen verbrande kcal", "en": "Calories burned sources"}, "LS_T_1464": {"nl": "Verbrande kcal · info", "en": "Calories burned · info"}, "LS_T_1465": {"nl": "Over deze app", "en": "About this app"}, "LS_T_1466": {"nl": "Hoe voel je je? · info", "en": "How do you feel? · info"}, "LS_T_1467": {"nl": "Voedingscentrum · info", "en": "Nutrition guidelines · info"}, "LS_T_1468": {"nl": "Dag- en weekkeuzes · info", "en": "Day and week choices · info"}, "LS_T_1469": {"nl": "Gevoel opgeslagen: ", "en": "Feeling saved: "}, "LS_T_1470": {"nl": "Bij Alfabetisch en Meest gebruikt worden voorraad en tijdstip bewust niet vooraan gezet.", "en": "For Alphabetical and Most used, stock and time of day are intentionally not placed first."}};Object.keys(XT17).forEach(function(k){D.t[k]=XT17[k];});
+D.t.LS_T_1901={"nl":"Maaltijd klaar, sluit deze lijst","en":"Meal finished, close this list"};
 var XT18={"LS_T_1471":{"nl":"Voeding tijdens hardlopen","en":"Fuelling during running"},"LS_T_1472":{"nl":"Duur (min)","en":"Duration (min)"},"LS_T_1473":{"nl":"Wat gegeten/gedronken?","en":"What did you eat/drink?"},"LS_T_1474":{"nl":"Koolhydraten totaal (g)","en":"Total carbohydrates (g)"},"LS_T_1475":{"nl":"Maag en darmen","en":"Stomach and gut"},"LS_T_1476":{"nl":"Energiegevoel","en":"Energy feeling"},"LS_T_1477":{"nl":"Sessie toevoegen","en":"Add session"},"LS_T_1478":{"nl":"Geen","en":"None"},"LS_T_1479":{"nl":"Licht","en":"Mild"},"LS_T_1480":{"nl":"Flink","en":"Severe"},"LS_T_1481":{"nl":"Goed","en":"Good"},"LS_T_1482":{"nl":"Vlak","en":"Flat"},"LS_T_1483":{"nl":"Dip","en":"Bonk"},"LS_T_1484":{"nl":"Automatisch versleuteld opslaan op Hetzner-server","en":"Automatic encrypted backup to Hetzner server"},"LS_T_1485":{"nl":"De serverkoppeling is nog niet actief; tot die tijd blijft alles 100% lokaal op dit apparaat. Met een versleutelde back-up hieronder kun je je data nu al veilig bewaren.","en":"The server endpoint is not live yet; until then everything stays 100% local on this device. You can already keep your data safe using the encrypted backup below."},"LS_T_1486":{"nl":"Versleutelde back-up maken","en":"Create encrypted backup"},"LS_T_1487":{"nl":"Versleutelde back-up terugzetten","en":"Restore encrypted backup"},"LS_T_1488":{"nl":"Persoonlijk wachtwoord (blijft op dit apparaat)","en":"Personal passphrase (stays on this device)"},"LS_T_1489":{"nl":"Weekkeuzes (7 d)","en":"Weekly choices (7 d)"},"LS_T_1490":{"nl":"Nog geen loopsessies met voeding opgeslagen.","en":"No running fuelling sessions saved yet."}};Object.keys(XT18).forEach(function(k){D.t[k]=XT18[k];});
 /* 0.280 (ook in 05.29) */
 var XT11={"LS_T_1270": {"nl": "Oogvoeding · richtlijnen", "en": "Eye nutrition · guidelines"}, "LS_T_1271": {"nl": "Richtlijnen van het Erasmus MC (Rotterdam Studie) en het Oogfonds. Basis = minimaal; optimaal = mediterraan oogpatroon. Alleen informatie, geen medisch advies.", "en": "Guidelines from Erasmus MC (Rotterdam Study) and the Dutch Eye Fund. Basic = minimum; optimal = Mediterranean eye pattern. Information only, not medical advice."}, "LS_T_1272": {"nl": "Groente en fruit vandaag", "en": "Vegetables and fruit today"}, "LS_T_1273": {"nl": "basis 450 g (250 g groente + 200 g fruit) · optimaal 700 g (400 g groente + 3 porties fruit)", "en": "basic 450 g (250 g vegetables + 200 g fruit) · optimal 700 g (400 g vegetables + 3 portions fruit)"}, "LS_T_1274": {"nl": "Vette vis, 7 dagen", "en": "Oily fish, 7 days"}, "LS_T_1275": {"nl": "basis 2× per week · optimaal 300 g per week (makreel, zalm, haring, sardines)", "en": "basic 2× a week · optimal 300 g a week (mackerel, salmon, herring, sardines)"}, "LS_T_1276": {"nl": "Peulvruchten, 7 dagen", "en": "Legumes, 7 days"}, "LS_T_1277": {"nl": "basis wekelijks · optimaal 450 g per week (bonen, linzen, hummus, tofu, tempeh)", "en": "basic weekly · optimal 450 g a week (beans, lentils, hummus, tofu, tempeh)"}, "LS_T_1278": {"nl": "Noten, zaden en pitten, 7 dagen", "en": "Nuts, seeds and kernels, 7 days"}, "LS_T_1279": {"nl": "basis 15 g per dag · optimaal minimaal 90 g per week", "en": "basic 15 g a day · optimal at least 90 g a week"}, "LS_T_1280": {"nl": "Eieren, 7 dagen", "en": "Eggs, 7 days"}, "LS_T_1281": {"nl": "optimaal 2 tot 4 stuks per week", "en": "optimal 2 to 4 a week"}, "LS_T_1282": {"nl": "Olijfolie vandaag", "en": "Olive oil today"}, "LS_T_1283": {"nl": "optimaal 4 eetlepels per dag; vervangt harde vetten", "en": "optimal 4 tablespoons a day; replaces hard fats"}, "LS_T_1284": {"nl": "Verder: zo min mogelijk rood en bewerkt vlees; wit vlees maximaal 200 g per week; weinig zout (maximaal 6 g per dag) en suiker; alcohol 0 of maximaal 1 glas per dag.", "en": "Also: as little red and processed meat as possible; poultry at most 200 g a week; little salt (at most 6 g a day) and sugar; alcohol 0 or at most 1 glass a day."}, "LS_T_1285": {"nl": "Kies donkergroene bladgroenten (spinazie, boerenkool, andijvie, veldsla, rucola), oranje paprika en verse kruiden: die bevatten het meeste luteïne en zeaxanthine. Eet ze met olijfolie, noten of vette vis, want ze lossen op in vet.", "en": "Choose dark green leafy vegetables (spinach, kale, endive, lamb's lettuce, rocket), orange pepper and fresh herbs: they hold the most lutein and zeaxanthin. Eat them with olive oil, nuts or oily fish, because they dissolve in fat."}, "LS_T_1286": {"nl": "Eet je geen vis? Dan is 250 tot 500 mg EPA en DHA per dag uit een omega-3-supplement (zoals algenolie) een alternatief. Bespreek dat met je huisarts of apotheker.", "en": "Do you not eat fish? Then 250 to 500 mg EPA and DHA a day from an omega-3 supplement (such as algae oil) is an alternative. Discuss this with your GP or pharmacist."}, "LS_T_1287": {"nl": "{x} van {y} g", "en": "{x} of {y} g"}, "LS_T_1288": {"nl": "{n}× (basis 2×)", "en": "{n}× (basic 2×)"}};Object.keys(XT11).forEach(function(k){D.t[k]=XT11[k];});
@@ -526,20 +538,18 @@ var ICO={
   slot:'<rect x="4" y="10" width="16" height="11" rx="2.5" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2"/>',
   letop:'<path fill="currentColor" d="M12 2.5 1.8 20.5h20.4z"/><path d="M12 9v5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="#fff"/>'
 };
-/* maanfase 1-4: 1 = groeit, sikkel rechts; 2 = groeit, bijna vol rechts; 3 = krimpt, bijna vol links; 4 = krimpt, sikkel links */
-function moonPath(ph){
-  var right=(ph===1||ph===2),gib=(ph===2||ph===3),rx=gib?5:5;
-  /* lichte kant: buitenboog + terminator; sikkel = terminator bolt naar de lichte kant, bijna vol = naar de donkere kant */
-  var d=gib?"M12 2A10 10 0 0 1 12 22A5 10 0 0 1 12 2Z":"M12 2A10 10 0 0 1 12 22A5 10 0 0 0 12 2Z";
-  return {d:d,flip:!right};
+/* donkere schijf met lichte maan; de vorm volgt de echte stand van de maan (age = dagen na nieuwe maan) */
+function moonAge(t){var ref=Date.UTC(2000,0,6,18,14),syn=29.530588853;return ((((t===undefined?Date.now():t)-ref)/864e5)%syn+syn)%syn;}
+function moonInner(ph,t){
+  var a=moonAge(t),c=Math.cos(2*Math.PI*a/29.530588853),rx=Math.min(9.6,Math.abs(c)*10).toFixed(2),gib=c<0;
+  return '<circle cx="12" cy="12" r="10.6" fill="#141b2b" stroke="#5b6475" stroke-width=".6"/><path d="M12 2A10 10 0 0 1 12 22A'+rx+' 10 0 0 '+(gib?1:0)+' 12 2Z" fill="#fff3c4"'+(a>14.7653?' transform="translate(24 0) scale(-1 1)"':"")+"/>";
 }
-function moonInner(ph){var m=moonPath(ph);return '<circle cx="12" cy="12" r="10" fill="currentColor" opacity=".18"/><path d="'+m.d+'" fill="currentColor"'+(m.flip?' transform="translate(24 0) scale(-1 1)"':"")+"/>";}
 function moonIcon(ph){return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+moonInner(ph)+"</svg>";}
-function moonRingSvg(ph,cls,bg){
+function moonRingSvg(ph,cls,bg,t){
   var C=["#4CAF50","#F57C00","#EC407A","#FBC02D","#29B6F6"],s='<svg '+(cls?'class="'+cls+'" ':'xmlns="http://www.w3.org/2000/svg" ')+'viewBox="0 0 64 64" aria-hidden="true">'+(bg?'<rect width="64" height="64" rx="14" fill="#fff"/>':'');
   for(var i=0;i<5;i++){var a0=(-90+i*72+4)*Math.PI/180,a1=(-90+(i+1)*72-4)*Math.PI/180;s+='<path d="M'+(32+25*Math.cos(a0)).toFixed(1)+" "+(32+25*Math.sin(a0)).toFixed(1)+"A25 25 0 0 1 "+(32+25*Math.cos(a1)).toFixed(1)+" "+(32+25*Math.sin(a1)).toFixed(1)+'" fill="none" stroke="'+C[i]+'" stroke-width="8"/>';}
-  var mi=moonInner(ph).replace(/currentColor/g,'#1d2433');
-  return s+'<g transform="translate(18 18) scale(1.17)">'+mi+'</g></svg>';
+  var mi=moonInner(ph,t);
+  return s+'<g transform="translate(12.2 12.2) scale(1.65)">'+mi+'</g></svg>';
 }
 function setFavicon(){
   try{
@@ -568,7 +578,7 @@ function r1(x){return Math.round(x*10)/10;}
 function fmtG(g){return g>=1000?fmtN(Math.round(g/100)/10)+" kg":fmtN(Math.round(g))+" g";}
 function addStock(id,g){if(!FOOD[id]||!(g>0))return;var st=STK();st[id]=r1((st[id]||0)+g);LB()[id]=r1(g);save();}
 /* een gegeten portie die van de voorraad ging (e.s) komt terug als je de regel weghaalt */
-function dropEntry(l,i){var e=l.splice(i,1)[0];if(e&&e.s>0){var st=STK();st[e.f]=r1((st[e.f]||0)+e.s);}return e;}
+function dropEntry(l,i){var e=l.splice(i,1)[0];pilWeg(e);if(e&&e.s>0){var st=STK();st[e.f]=r1((st[e.f]||0)+e.s);}return e;}
 function useCounts(){var c={};Object.keys(ST.days||{}).forEach(function(k){(ST.days[k]||[]).forEach(function(e){c[e.f]=(c[e.f]||0)+1;});});return c;}
 function useCountsPrior(){var c={};Object.keys(ST.days||{}).forEach(function(k){if(k>=DAY)return;(ST.days[k]||[]).forEach(function(e){c[e.f]=(c[e.f]||0)+1;});});return c;}
 /* beweging: één keuze per dag (stappen of geen teller); de andere waarde blijft bewaard maar telt niet mee */
@@ -1038,7 +1048,7 @@ function moonDaysLeftAt(k){var ph=moonPhaseAt(k),d=1,t=noon(k).getTime();while(d
 function dayRowHtml(){
   var ph=moonPhaseAt(DAY),dl=moonDaysLeftAt(DAY);
   var dlTxt=(L==="nl"?(dl===1?"nog 1 dag":"nog "+dl+" dagen"):(dl===1?"1 day left":dl+" days left"));
-  return '<div class="dayrow"><button data-act="prevDay" aria-label="'+esc(T("LS_T_803"))+'">◀</button><span class="dmid"><strong>'+esc(dayLabel(DAY))+'</strong><button class="mchip" data-go="moon" aria-label="'+esc(T("LS_T_833"))+'">'+moonRingSvg(ph,"mring",false)+'<span class="mphase">'+esc(T("LS_T_1365",{n:ph}))+' <span style="opacity:.7;font-weight:500">· '+esc(dlTxt)+'</span></span><b>'+esc(T("LS_T_136"+ph))+'</b></button></span><button data-act="nextDay" aria-label="'+esc(T("LS_T_804"))+'"'+(DAY>=today()?" disabled":"")+">▶</button></div>";
+  return '<div class="dayrow"><button data-act="prevDay" aria-label="'+esc(T("LS_T_803"))+'">◀</button><span class="dmid"><strong>'+esc(dayLabel(DAY))+'</strong></span><button data-act="nextDay" aria-label="'+esc(T("LS_T_804"))+'"'+(DAY>=today()?" disabled":"")+'>▶</button></div><button class="maanvak" data-go="moon" aria-label="'+esc(T("LS_T_833"))+'">'+moonRingSvg(ph,"mgroot",false,DAY===today()?undefined:noon(DAY).getTime())+'<span class="mtxt"><span class="mphase">'+esc(T("LS_T_1365",{n:ph}))+' <span>· '+esc(dlTxt)+'</span></span><b>'+esc(T("LS_T_136"+ph))+"</b></span></button>";
 }
 function compass(){
   var ph=moonPhase();
@@ -1660,8 +1670,33 @@ function render(){
   var el=document.getElementById("app");
   el.setAttribute("data-scr",SCR);
   el.innerHTML=topbar()+(R[SCR]||R.counter)()+(SCR==="mylist"?mpBar():nav());
-  fitNav();
+  fitNav();pilToon();
 }
+
+/* ---------- zwevende pil: opsomming van deze maaltijd; 5 minuten na de laatste invoer begint een nieuwe ---------- */
+var PILKEY="he_ls_maaltijd",PILMS=3e5,PIL=null,PILT=null;
+try{PIL=JSON.parse(localStorage.getItem(PILKEY)||"null");}catch(e){}
+if(!PIL||!Array.isArray(PIL.l)||typeof PIL.last!=="number"||typeof PIL.day!=="string")PIL=null;
+function pilBewaar(){try{if(PIL)localStorage.setItem(PILKEY,JSON.stringify(PIL));else localStorage.removeItem(PILKEY);}catch(e){}}
+function pilGeldig(){var d=PIL?Date.now()-PIL.last:-1;return !!PIL&&PIL.l.length>0&&d>=0&&d<PILMS;}
+function pilErbij(e){if(!pilGeldig()||PIL.day!==DAY)PIL={day:DAY,l:[]};PIL.l.push({f:e.f,g:e.g,t:e.t});PIL.last=Date.now();pilBewaar();pilToon();}
+function pilTijd(t){if(PIL&&PIL.l.length){PIL.l[PIL.l.length-1].t=t;pilBewaar();}}
+function pilWeg(e){if(!e||!PIL||PIL.day!==DAY)return;for(var i=PIL.l.length-1;i>=0;i--){var x=PIL.l[i];if(x.f===e.f&&x.g===e.g&&x.t===e.t){PIL.l.splice(i,1);pilBewaar();pilToon();return;}}}
+function pilTekst(id,g){
+  var f=FOOD[id],p=defPortion(f);if(p[1]==="gram"||!(p[2]>0))return [fmtN(r1(g))+" g",fname(f)];
+  var n=Math.round(g/(p[2]/p[0])*10)/10,u=D.u[p[1]]?D.u[p[1]][L]:[p[1],p[1]];
+  return n>0?[fmtN(n)+" "+(n===1?u[0]:u[1]),fname(f)]:[fmtN(r1(g))+" g",fname(f)];
+}
+function pilToon(){
+  var el=document.getElementById("pil");if(!el)return;clearTimeout(PILT);
+  var aan=pilGeldig()&&PIL.day===DAY,volg=[],som={};
+  if(aan)PIL.l.forEach(function(x){if(!FOOD[x.f])return;if(som[x.f]===undefined){som[x.f]=0;volg.push(x.f);}som[x.f]+=x.g;});
+  aan=aan&&volg.length>0;el.hidden=!aan;document.body.classList.toggle("metpil",aan);if(!aan){el.innerHTML="";return;}
+  el.innerHTML='<div class="pl">'+volg.map(function(id){var a=pilTekst(id,som[id]);return "<span>"+esc(a[0])+" <b>"+esc(a[1])+"</b></span>";}).join(" ")+'</div><button data-act="pilKlaar" aria-label="'+esc(T("LS_T_1901"))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+  el.firstChild.scrollTop=1e5;
+  PILT=setTimeout(function(){pilToon();},Math.max(200,PIL.last+PILMS-Date.now()+50));
+}
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")pilToon();});
 
 /* ---------- acties ---------- */
 function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.style.display="block";clearTimeout(toast._t);toast._t=setTimeout(function(){t.style.display="none";},2600);}
@@ -1669,7 +1704,7 @@ function addEntry(id,g){
   var first=!ST.celebrated,e={f:id,g:g},stk=STK(),have=stk[id]||0;
   if(DAY===today()){var nw=new Date();e.t=nw.getHours()*60+nw.getMinutes();}   /* 0.279: tijdstip, alleen als je het op het moment zelf invult */
   if(have>0){var sub=Math.min(have,g);e.s=r1(sub);stk[id]=r1(have-sub);if(stk[id]<=0)delete stk[id];}   /* voorraad: gegeten portie gaat eraf */
-  (ST.days[DAY]=ST.days[DAY]||[]).push(e);
+  (ST.days[DAY]=ST.days[DAY]||[]).push(e);pilErbij(e);
   if(first){ST.celebrated=true;}
   mpAuto(id);
   save();if(navigator.vibrate)try{navigator.vibrate(12);}catch(e){}
@@ -1838,7 +1873,7 @@ document.addEventListener("click",function(e){
   if(d.add){var f=FOOD[d.add],dp=defPortion(f);addEntry(d.add,dp[2]);render();toast("+ "+portionLabel(dp)+" · "+fname(f));return;}
   if(d.quick){var qf=FOOD[d.quick];addEntry(d.quick,defPortion(qf)[2]);toast(T("LS_T_846",{naam:fname(qf)}));return;}
   if(d.gmin){var lg2=entries(DAY),hasT=d.t!==undefined,tk2=hasT?+d.t:null;for(var m=lg2.length-1;m>=0;m--){var et2=typeof lg2[m].t==="number"?lg2[m].t:-1;if(lg2[m].f===d.gmin&&(!hasT||et2===tk2)){dropEntry(lg2,m);break;}}if(!lg2.length)delete ST.days[DAY];save();render();return;}
-  if(d.gplus){var lg3=entries(DAY),hasT3=d.t!==undefined,tk3=hasT3?+d.t:null,last=null;for(var m2=lg3.length-1;m2>=0;m2--){var et3=typeof lg3[m2].t==="number"?lg3[m2].t:-1;if(lg3[m2].f===d.gplus&&(!hasT3||et3===tk3)){last=lg3[m2].g;break;}}if(last!==null){addEntry(d.gplus,last);if(hasT3&&tk3>=0&&ST.days[DAY]&&ST.days[DAY].length){ST.days[DAY][ST.days[DAY].length-1].t=tk3;save();}else if(hasT3&&tk3<0&&ST.days[DAY]&&ST.days[DAY].length){delete ST.days[DAY][ST.days[DAY].length-1].t;save();}render();}return;}
+  if(d.gplus){var lg3=entries(DAY),hasT3=d.t!==undefined,tk3=hasT3?+d.t:null,last=null;for(var m2=lg3.length-1;m2>=0;m2--){var et3=typeof lg3[m2].t==="number"?lg3[m2].t:-1;if(lg3[m2].f===d.gplus&&(!hasT3||et3===tk3)){last=lg3[m2].g;break;}}if(last!==null){addEntry(d.gplus,last);if(hasT3&&tk3>=0&&ST.days[DAY]&&ST.days[DAY].length){ST.days[DAY][ST.days[DAY].length-1].t=tk3;pilTijd(tk3);save();}else if(hasT3&&tk3<0&&ST.days[DAY]&&ST.days[DAY].length){delete ST.days[DAY][ST.days[DAY].length-1].t;pilTijd();save();}render();}return;}
   if(d.min){var l=entries(DAY);for(var i=l.length-1;i>=0;i--){if(l[i].f===d.min){dropEntry(l,i);break;}}if(!l.length)delete ST.days[DAY];save();render();return;}
   if(d.del!==undefined){var l2=entries(DAY);dropEntry(l2,+d.del);if(!l2.length)delete ST.days[DAY];save();render();return;}
   if(d.pick){PICK=d.pick;PT={id:null,n:0,g:0};go("portion");return;}
@@ -1880,7 +1915,8 @@ document.addEventListener("click",function(e){
     case "cpArch": cpArch(d.cid,true); break;
     case "cpUn": cpArch(d.cid,false); break;
     case "askWipe": go("wipe"); break;
-    case "wipe": try{localStorage.removeItem(KEY);}catch(err){} var lg=L; ST=load(); applyCU(); ST.introDone=true; ST.lang=lg; save(); applyTheme(); applyBig(); STACK=[]; SCR="counter"; DAY=today(); render(); toast(T("LS_T_821")); break;
+    case "pilKlaar": PIL=null;pilBewaar();pilToon(); break;
+    case "wipe": PIL=null;pilBewaar(); try{localStorage.removeItem(KEY);}catch(err){} var lg=L; ST=load(); applyCU(); ST.introDone=true; ST.lang=lg; save(); applyTheme(); applyBig(); STACK=[]; SCR="counter"; DAY=today(); render(); toast(T("LS_T_821")); break;
     case "openApp": try{window.open("/lifestyle/?lang="+L,"_blank");}catch(err){location.href="/lifestyle/?lang="+L;} break;
     case "install": if(window.__bip){window.__bip.prompt();window.__bip=null;render();} break;
   }
