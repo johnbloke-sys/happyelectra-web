@@ -207,6 +207,10 @@ if ($act === 'bestanden') { $r = dirname(__DIR__); $uit = [];
   hb_uit(['ok' => true, 'som' => $uit, 'extra' => array_slice($extra, 0, 20)]); }
 
 if ($act !== 'overzicht') hb_uit(['ok' => false], 400);
+/* Taken die John in de chat vroeg. Elke taak komt er precies één keer in, ook als hij hem later afvinkt of wist. Zet hier nooit namen of geheimen: deze code is openbaar. */
+$VAST = ['telegram' => ['t' => 'Alarmen via Telegram instellen', 'u' => 'Ga naar Website, dan Alarmen op je telefoon, en tik op Stel Telegram in. Het duurt ongeveer 3 minuten. Stuur daarna een proefbericht.', 'w' => 'john', 'h' => 'site', 'p' => 0, 's' => 0]];
+if (!isset($db['vast']) || !is_array($db['vast'])) $db['vast'] = [];
+foreach ($VAST as $k => $x) if (!in_array($k, $db['vast'], true)) { if (count($db['taken']) < 1000) $db['taken'][] = hb_taak($x); $db['vast'][] = $k; hb_bewaar(); }
 $nu = time(); $uit = ['ok' => true, 'nu' => $nu, 'taken' => $db['taken']];
 // bezoek
 $te = json_decode((string)@file_get_contents(hb_map('he_teller') . '/he_teller.json'), true); $dg = is_array($te) && isset($te['d']) && is_array($te['d']) ? $te['d'] : []; $bz = []; $top = [];
