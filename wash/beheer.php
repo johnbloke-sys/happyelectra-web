@@ -207,6 +207,15 @@ if ($act === 'melding') {
   }
 }
 
+if ($act === 'feedback') { // bekeken, terugzetten of weg
+  $fd = hb_map('he_feedback'); $ff = $fd . '/he_feedback.json'; $l3 = @fopen($fd . '/he_feedback.lock', 'c'); if (!$l3 || !flock($l3, LOCK_EX)) hb_uit(['ok' => false, 'fout' => 'opslag'], 503);
+  $q = json_decode((string)@file_get_contents($ff), true); $id = isset($in['i']) && is_string($in['i']) ? $in['i'] : ''; $wat = isset($in['wat']) && is_string($in['wat']) ? $in['wat'] : ''; $n = -1;
+  if (is_array($q) && isset($q['f'])) foreach ($q['f'] as $j => $x) if ($x['i'] === $id) $n = $j;
+  if ($n < 0 || !in_array($wat, ['gezien', 'nieuw', 'weg'], true)) hb_uit(['ok' => false, 'fout' => 'weg'], 404);
+  if ($wat === 'weg') array_splice($q['f'], $n, 1); else $q['f'][$n]['g'] = $wat === 'gezien' ? 1 : 0;
+  if (!hb_schrijf($ff, $q)) hb_uit(['ok' => false, 'fout' => 'opslag'], 503); flock($l3, LOCK_UN); fclose($l3); $act = 'overzicht';
+}
+
 /* ---------- controle: zijn de bestanden op de server dezelfde als in onze code? ---------- */
 if ($act === 'bestanden') { $r = dirname(__DIR__); $uit = [];
   foreach (['index.html', '3d.html', 'sw.js', 'rekenhart.js', 'teller.js', 'lifestyle/index.html', 'runners/index.html', 'beheer/index.html', 'wash/ontvang.php', 'wash/foto.php', 'wash/scores.php', 'wash/teller.php', 'wash/runners.php', 'wash/beheer.php', 'wash/alarm.php'] as $f) $uit[$f] = is_file($r . '/' . $f) ? hash_file('sha256', $r . '/' . $f) : '';
@@ -245,6 +254,8 @@ $tg4 = []; if (is_array($h) && isset($h['t'])) { $per = []; foreach ($h['p'] as 
   foreach ($h['t'] as $id => $t) { $q = isset($per[$id]) ? $per[$id] : ['l' => 0, 'z' => 0, 'w' => [], 'km' => 0, 'tr' => 0, 'zelf' => 0]; $tg4[] = ['id' => (string)$id, 'n' => $t['n'], 'c' => $t['c'], 'ci' => $t['ci'], 'open' => $t['open'], 'm' => $t['m'] * 86400, 's' => $t['s'] * 86400, 'l' => $q['l'], 'z' => $q['z'], 'w' => count($q['w']), 'km' => round($q['km'], 1), 'tr' => $q['tr'], 'zelf' => $q['zelf']]; }
   usort($tg4, function ($a, $b) { return $b['s'] <=> $a['s'] ?: $b['l'] <=> $a['l']; }); }
 $uit['trainers'] = array_slice($tg4, 0, 200);
+// feedback uit de apps, nieuwste eerst
+$fb = json_decode((string)@file_get_contents(hb_map('he_feedback') . '/he_feedback.json'), true); $uit['feedback'] = is_array($fb) && isset($fb['f']) && is_array($fb['f']) ? array_slice(array_reverse($fb['f']), 0, 200) : [];
 // misbruik in 24 uur
 $dag = $nu - 86400; $fw = 0; foreach ($db['fout'] as $x) if ($x[0] > $dag) $fw++;
 $mb = 0; foreach (hb_staart(hb_map('he_runners') . '/he_misbruik.txt', 200000) as $l) if ((int)$l > $dag) $mb++;
