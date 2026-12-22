@@ -485,7 +485,7 @@ function syncFromStorage(){
   }catch(e){}
 }
 window.addEventListener("pagehide",flushSave);
-window.addEventListener("storage",function(e){if(e.key===KEY)syncFromStorage();});
+window.addEventListener("storage",function(e){if(e.key===KEY)syncFromStorage();else if(e.key==="he_run_v1"&&typeof render==="function"&&!DIRTY){var ty=typed();render();retype(ty);}});
 window.addEventListener("focus",syncFromStorage);
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")flushSave();else syncFromStorage();});
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
@@ -1454,7 +1454,36 @@ function moveTiles(){
     h+='<div class="tile mvt'+(n>0?" on":"")+'" data-g="m" style="background:rgba(27,143,106,'+mOp+')"><button class="tap" data-mvt="'+id+'" data-mvi="'+i+'" aria-label="'+esc(nm+", "+pt)+'"></button>'+(id!=="other"?'<button class="mvmore" data-mvedit="'+i+'" aria-label="'+esc(T("LS_T_1404")+": "+nm)+'">⋯</button>':"")+'<span class="nm">'+esc(nm)+'</span><span class="pt">'+esc(pt)+"</span>"+
       (n>0?'<span class="badge">'+esc(bd)+'</span><button class="minus" data-mvmin="'+id+'" aria-label="'+esc(T("LS_T_1240",{naam:nm}))+'"><span>−</span></button>':"")+"</div>";
   });
-  return h+"</div></section>";
+  return h+"</div>"+runKm()+"</section>";
+}
+/* 0.304 (verzoek John 22-12): samen met de hardloop-app (map runners/, sleutel he_run_v1). Kilometers hier = een loopje daar, en andersom. Alleen op deze telefoon. */
+var RKEY="he_run_v1";
+function runLees(){var r=null;try{r=JSON.parse(localStorage.getItem(RKEY));}catch(e){}return r&&r.v===1&&Array.isArray(r.runs)?r:{v:1,sec:"",prof:null,runs:[],del:[],bord:null};}
+function runKm(){
+  var r=runLees(),st=r.set||{},l=r.runs.filter(function(x){return x.d===DAY;}),km=(st.km||[3,5,8,10]);if(st.ls===0)return "";
+  if(MF().tiles.indexOf("run")<0&&!l.length)return "";
+  if(km.length>4)km=[km[Math.floor(km.length*.12)],km[Math.floor(km.length*.35)],km[Math.floor(km.length*.6)],km[Math.floor(km.length*.8)]];
+  var h='<p style="margin:14px 0 6px"><b>'+(L==="nl"?"Hardlopen in kilometers":"Running in kilometres")+'</b></p><div class="grid">'+km.map(function(k){return '<button class="tile" style="min-height:56px;padding:6px 4px;background:rgba(27,143,106,'+(k<5?.1:k<10?.2:.32)+')" data-rkm="'+k+'"><span class="nm">+'+esc(fmtN(k))+'</span><span class="pt">km</span></button>';}).join("")+"</div>";
+  h+='<label class="small" for="rkmv">'+(L==="nl"?"Zelf invullen, kilometers":"Enter your own, kilometres")+'</label><div class="btnrow"><input type="number" id="rkmv" inputmode="decimal" min="0.5" max="100" step="0.1" style="flex:1 1 120px;width:auto"><button class="btn sec" data-act="rkmAdd" style="--k:var(--lijn);margin:0;flex:0 1 120px">'+(L==="nl"?"Erbij":"Add")+"</button></div>";
+  if(l.length)h+='<ul class="list">'+l.map(function(x){return '<li><span class="who">'+esc(fmtN(x.k))+' km</span><button class="x" data-rkmx="'+esc(x.i)+'" aria-label="'+(L==="nl"?"Wis ":"Delete ")+esc(fmtN(x.k))+' km">✕</button></li>';}).join("")+"</ul>";
+  h+='<p class="small" style="margin:8px 0 0">'+(r.prof?(L==="nl"?"Je loopjes staan ook op het Scorebord hardlopers.":"Your runs are also on the runners’ scoreboard."):(L==="nl"?"Doe je mee met het Scorebord hardlopers? Dan tellen deze kilometers daar ook. Nu blijven ze op deze telefoon.":"Do you join the runners’ scoreboard? Then these kilometres count there too. For now they stay on this phone."))+"</p>";
+  return h;
+}
+function runSync(r){ /* de hardloop-app stuurt zelf; we openen hem even onzichtbaar */
+  if(!r.prof||navigator.onLine===false)return;var o=document.getElementById("runsync");if(o)o.remove();
+  var f=document.createElement("iframe");f.id="runsync";f.src="../runners/index.html?lang="+L;f.setAttribute("aria-hidden","true");f.tabIndex=-1;f.style.cssText="position:absolute;width:1px;height:1px;border:0;opacity:0;pointer-events:none";document.body.appendChild(f);setTimeout(function(){f.remove();},15000);
+}
+function runErbij(k){
+  k=Math.round(k*10)/10;var r=runLees(),l=r.runs.filter(function(x){return x.d===DAY;});
+  if(!(k>=0.5&&k<=100)||l.length>=4||l.reduce(function(a,x){return a+x.k;},k)>100){toast(L==="nl"?"Vul 0,5 tot 100 km in, hooguit 4 loopjes per dag.":"Enter 0.5 to 100 km, at most 4 runs a day.");return;}
+  var tp=(r.set&&r.set.tempo)||6.5,oud=((MV().extra||{}).run)||0;mvAdd("run",Math.round(k*tp));var a="abcdefghijkmnpqrstuvwxyz23456789",b=new Uint8Array(12),id="";crypto.getRandomValues(b);for(var i=0;i<12;i++)id+=a[b[i]%32];
+  r.runs.push({i:id,d:DAY,k:k,m:0,t:"o",x:0,tn:"",xn:"",s:DAY<shift(today(),-7)?1:0,lm:MV().extra.run-oud,van:"ls"});
+  try{localStorage.setItem(RKEY,JSON.stringify(r));}catch(e){}render();toast("+ "+fmtN(k)+" km");runSync(r);
+}
+function runWeg(id){
+  var r=runLees(),x=r.runs.filter(function(y){return y.i===id;})[0];if(!x)return;
+  r.runs=r.runs.filter(function(y){return y.i!==id;});if(!Array.isArray(r.del))r.del=[];r.del.push(id);try{localStorage.setItem(RKEY,JSON.stringify(r));}catch(e){}
+  var m=MV();if(x.lm&&m.extra&&m.extra.run){m.extra.run-=x.lm;if(m.extra.run<=0)delete m.extra.run;if(!Object.keys(m.extra).length)delete m.extra;}save();render();runSync(r);
 }
 var MXM=null,MXT={n:0,m:0};
 function closeMx(){var el=document.getElementById("mx");if(el)el.remove();MXM=null;}
@@ -1787,6 +1816,9 @@ document.addEventListener("click",function(e){
   if(d.theme){if(!ST.settings)ST.settings={};ST.settings.theme=d.theme;save();applyTheme();render();return;}
   if(d.set){if(!ST.settings)ST.settings={};ST.settings[d.set]=!ST.settings[d.set];save();applyBig();render();return;}
   if(d.base){var m3=MV();if(m3.base===d.base)delete m3.base;else m3.base=d.base;save();render();return;}
+  if(d.rkm){runErbij(+d.rkm);return;}
+  if(d.rkmx){runWeg(d.rkmx);return;}
+  if(d.act==="rkmAdd"){runErbij(parseFloat(String((document.getElementById("rkmv")||{}).value||"").replace(",",".")));return;}
   if(d.mvedit!==undefined){openMx("set",+d.mvedit);return;}
   if(d.mvt){var mid=d.mvt;if(mid==="other"){openMx("add");return;}var m8=MV();if(mid==="steps"){m8.steps=(m8.steps||0)+1000;if(!m8.mode)m8.mode="steps";save();}else mvAdd(mid,actStep(mid));render();return;}
   if(d.mvmin){var m9=MV();if(d.mvmin==="steps"){m9.steps=Math.max(0,(m9.steps||0)-1000);if(!m9.steps)delete m9.steps;}else if(m9.extra&&m9.extra[d.mvmin]){m9.extra[d.mvmin]-=actStep(d.mvmin);if(m9.extra[d.mvmin]<=0)delete m9.extra[d.mvmin];if(!Object.keys(m9.extra).length)delete m9.extra;}save();render();return;}

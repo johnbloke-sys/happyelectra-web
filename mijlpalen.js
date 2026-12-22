@@ -3,6 +3,11 @@
 window.HE_MIJLPALEN=[
 {
  "d": "2026-12-22",
+ "nl": "Hardlopers erbij: een scorebord voor hardlopers uit Nederland en Afrika, in groepjes van 22. Je kilometers werken samen met de leefstijl-app.",
+ "en": "Runners added: a scoreboard for runners from the Netherlands and Africa, in groups of 22. Your kilometres work together with the lifestyle app."
+},
+{
+ "d": "2026-12-22",
  "nl": "Naaimachine in 3D: bekijk stap voor stap hoe je wisselt tussen de motor op zonnestroom en de motor op netstroom, met stem. Je kunt ook alle onderdelen uit elkaar halen.",
  "en": "Sewing machine in 3D: see step by step how to change between the motor on solar power and the motor on grid power, with voice. You can also take all the parts apart."
 },

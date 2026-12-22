@@ -6,6 +6,9 @@
  * - Iedereen ziet: bijnaam, land, stad (als de loper die invult) en de loopjes van de week.
  *   Geslacht en leeftijdsgroep zijn vrijwillig, alleen voor de som, en gaan nooit terug naar bezoekers.
  * - Een loper wist zelf een loopje of alles. Na 60 dagen verdwijnen loopjes en stille lopers vanzelf.
+ * - Groepjes van hooguit 22 lopers, steeds voor een hele week. Eerst iedereen door elkaar; bij veel lopers
+ *   zoveel mogelijk een stad in Nederland samen met een stad in Afrika.
+ * - Meldingen ('klopt dit niet?') en heel verre loopjes gaan naar het dashboard van John (wash/beheer.php).
  * - Opslag buiten de webmap, in een eigen bestand: he_runners.json. Los van scores.php.
  * - Geen sleutels of geheimen in dit bestand. Werkt zonder mbstring.
  * Controle in de browser: /wash/runners.php?controle=1
@@ -20,7 +23,9 @@ const HR_MAXKM = 100;        // per loopje en per dag
 const HR_MAXPERDAG = 4;      // loopjes per dag
 const HR_MAXHOOG = 5000;     // hoogtemeters per loopje
 const HR_HOOGPERKM = 250;    // steiler dan dit kan niet
-const HR_TOON = 50;          // rijen op het bord
+const HR_GROEP = 22;         // lopers per groepje
+const HR_MELDKM = 42.5;      // verder dan dit: John krijgt een seintje
+const HR_MELDDAG = 60;
 $BLOCK = ['fuck', 'shit', 'kut', 'hoer', 'nigger', 'nigga', 'kanker', 'putain', 'merde', 'connard', 'pute'];
 $LANDEN = explode(' ', 'NL DZ AO BJ BW BF BI CV CM CF TD KM CG CD CI DJ EG GQ ER SZ ET GA GM GH GN GW KE LS LR LY MG MW ML MR MU MA MZ NA NE NG RW ST SN SC SL SO ZA SS SD TZ TG TN UG ZM ZW');
 
@@ -32,6 +37,10 @@ $FAC = [
 // Punten per onderdeel: km, soorten lopen, hoogtemeters, sprints, oefeningen
 $WEEG = [[25, 30, 15, 10, 20], [40, 20, 15, 10, 15], [25, 30, 10, 20, 15], [20, 45, 10, 15, 10]];
 
+function hr_misbruik($soort) { // alleen tijd en soort, geen adres; voor het dashboard
+  $f = hr_dir() . '/he_misbruik.txt'; if (@filesize($f) > 200000) @unlink($f);
+  @file_put_contents($f, time() . ' ' . $soort . "\n", FILE_APPEND | LOCK_EX);
+}
 function hr_uit($a, $code = 200) { http_response_code($code); echo json_encode($a, JSON_UNESCAPED_UNICODE); exit; }
 function hr_dir() {
   $cfg = '/etc/happyelectra/wash-config.php';
@@ -81,6 +90,7 @@ function hr_bord($p, $ma, $vandaag, $ik) {
   global $FAC, $WEEG;
   $f = hr_fase($ma); $w = $WEEG[$f]; $rows = [];
   foreach ($p as $key => $u) {
+    if (isset($u['uit']) && $u['uit'] === $ma) continue; // door John apart gezet voor deze week
     $d = [0, 0, 0, 0, 0, 0, 0]; $v = [0, 0, 0, 0, 0]; $s = [0, 0, 0, 0, 0, 0]; $n = 0; $gis = 0;
     foreach ($u['r'] as $r) {
       if ($r['d'] === $vandaag - 1) $gis += $r['k'];
@@ -92,7 +102,7 @@ function hr_bord($p, $ma, $vandaag, $ik) {
     $q = 0; foreach ($s as $c) $q += ($c / $n) * ($c / $n);
     $v[1] = 10 / (6 * $q);
     $fac = (isset($FAC[$u['g']]) && $u['a'] >= 0) ? $FAC[$u['g']][$u['a']] : 1;
-    $rows[] = ['key' => (string)$key, 'n' => $u['n'], 'c' => $u['c'], 'ci' => $u['ci'], 'y' => round($gis, 1),
+    $rows[] = ['key' => (string)$key, 'id' => hr_pub($key), 'n' => $u['n'], 'c' => $u['c'], 'ci' => $u['ci'], 'y' => round($gis, 1),
       'd' => array_map(function ($x) { return round($x, 1); }, $d), 'v' => $v, 'z' => array_map(function ($x) use ($fac) { return round($x * $fac, 6); }, $v), 'p' => [0, 0, 0, 0, 0], 't' => 0];
   }
   for ($i = 0; $i < 5; $i++) {
@@ -110,10 +120,39 @@ function hr_bord($p, $ma, $vandaag, $ik) {
     $r['v'][0] = round($r['v'][0], 1); $r['v'][1] = round($r['v'][1], 1);
     $me = $r['key'] === $ik; unset($r['key'], $r['z']); $r['r'] = $rang; $r['h'] = $g; $r['me'] = $me;
     if ($me) $mijn = $r;
-    if ($i < HR_TOON) $out[] = $r;
+    $out[] = $r;
   }
   foreach ($gem as &$g) $g = array_map(function ($x) { return round($x, 1); }, $g); unset($g);
   return ['ok' => true, 'week' => hr_datum($ma), 'fase' => $f, 'w' => $w, 'n' => $n, 'km' => round($km, 1), 'landen' => count($land), 'rows' => $out, 'mijn' => $mijn, 'gem' => $gem];
+}
+
+function hr_pub($key) { return substr(hash('sha256', 'he-pub|' . $key), 0, 12); } // openbaar nummer, niet terug te rekenen naar de sleutel
+/* Groepje kiezen bij het eerste loopje van de week; daarna blijft het de hele week zo. */
+function hr_groep(&$db, $ma, $key) {
+  $wk = 'w' . $ma; if (isset($db['g'][$wk][$key])) return;
+  $n = []; $kant = []; $stad = []; $u = $db['p'][$key]; $nl = $u['c'] === 'NL' ? 1 : 0; $mijn = strtolower($u['ci']);
+  foreach (isset($db['g'][$wk]) ? $db['g'][$wk] : [] as $k => $g) {
+    if (!isset($db['p'][$k])) continue;
+    $o = $db['p'][$k]; $s = $o['c'] === 'NL' ? 1 : 0; $n[$g] = (isset($n[$g]) ? $n[$g] : 0) + 1;
+    $kant[$g][$s] = (isset($kant[$g][$s]) ? $kant[$g][$s] : 0) + 1; if ($o['ci'] !== '') $stad[$g][$s][strtolower($o['ci'])] = 1;
+  }
+  $vorig = isset($db['g']['w' . ($ma - 7)]) ? count($db['g']['w' . ($ma - 7)]) : 0;
+  $open = max(1, $n ? max(array_keys($n)) : 1, (int)ceil($vorig / HR_GROEP)); $best = 0; $top = -1e9;
+  for ($g = 1; $g <= $open; $g++) {
+    $x = isset($n[$g]) ? $n[$g] : 0; if ($x >= HR_GROEP) continue;
+    $p = $x / HR_GROEP;
+    if ($mijn !== '' && isset($stad[$g][$nl][$mijn])) $p += 40; // eigen stad bij elkaar
+    elseif (!empty($stad[$g][$nl])) $p -= 5;
+    if ((isset($kant[$g][$nl]) ? $kant[$g][$nl] : 0) >= HR_GROEP / 2) $p -= 60; // plek houden voor de andere kant
+    if ($p > $top) { $top = $p; $best = $g; }
+  }
+  $db['g'][$wk][$key] = $best ?: $open + 1;
+}
+function hr_meld(&$db, $key, $ma, $reden, $door) {
+  $pub = hr_pub($key);
+  foreach ($db['m'] as $m) if ($m['p'] === $pub && $m['w'] === $ma && $m['door'] === $door && $m['r'] === $reden) return; // één keer is genoeg
+  $db['m'][] = ['i' => bin2hex(random_bytes(6)), 't' => time(), 'w' => $ma, 'p' => $pub, 'k' => $key, 'r' => $reden, 'door' => $door, 's' => 0];
+  if (count($db['m']) > 500) $db['m'] = array_slice($db['m'], -500);
 }
 
 /* Tekst schoonmaken zonder mbstring. Cijferreeksen (telefoon), @ en webadressen worden geweigerd. */
@@ -168,9 +207,9 @@ $in = json_decode($raw, true);
 if (!is_array($in) || !isset($in['sec']) || !is_string($in['sec']) || !preg_match('/^[A-Za-z0-9]{20,40}$/D', $in['sec'])) hr_uit(['ok' => false], 400);
 $key = 'k' . substr(hash('sha256', 'he-runners|' . $in['sec']), 0, 24);
 $act = isset($in['act']) && is_string($in['act']) ? $in['act'] : '';
-if (!in_array($act, ['bord', 'opslaan', 'wis'], true)) hr_uit(['ok' => false], 400);
+if (!in_array($act, ['bord', 'opslaan', 'wis', 'meld'], true)) hr_uit(['ok' => false], 400);
 // Per telefoon streng, per internetadres ruim: in veel landen delen veel telefoons één adres.
-if (!hr_rem('k|' . $key . '|' . ($act === 'bord' ? 'b' : 's'), $act === 'bord' ? 120 : 40, 600) || !hr_rem('i|' . hr_ip(), 1200, 600)) hr_uit(['ok' => false, 'fout' => 'druk'], 429);
+if (!hr_rem('k|' . $key . '|' . ($act === 'bord' ? 'b' : 's'), $act === 'bord' ? 120 : 40, 600) || !hr_rem('i|' . hr_ip(), 1200, 600)) { hr_misbruik('hardlopers'); hr_uit(['ok' => false, 'fout' => 'druk'], 429); }
 
 $nu = (int)floor(time() / 86400);
 $vandaag = hr_dag(isset($in['vandaag']) ? $in['vandaag'] : null);
@@ -182,14 +221,30 @@ $cur = file_exists($file) ? @file_get_contents($file) : '';
 $db = $cur === '' ? ['v' => 1, 'p' => []] : json_decode((string)$cur, true);
 if ($cur === false || !is_array($db) || !isset($db['p']) || !is_array($db['p'])) hr_uit(['ok' => false, 'fout' => 'opslag'], 503); // nooit een kapot bestand overschrijven
 
-$wijzig = false; $nee = [];
+foreach (['g', 'm', 'blok'] as $x) if (!isset($db[$x]) || !is_array($db[$x])) $db[$x] = [];
+$wijzig = false; $nee = []; $deze = hr_maandag($vandaag);
+foreach (array_keys($db['g']) as $w) if ((int)substr($w, 1) < hr_maandag($nu) - 14) { unset($db['g'][$w]); $wijzig = true; }
+foreach ($db['m'] as $i => $m) if ($m['t'] < time() - HR_DAGEN * 86400) { unset($db['m'][$i]); $wijzig = true; }
+$db['m'] = array_values($db['m']);
 foreach ($db['p'] as $k => $u) { // bewaartijd
   $r = array_values(array_filter($u['r'], function ($x) use ($nu) { return $x['d'] > $nu - HR_DAGEN; }));
   if (!$r && $u['s'] <= $nu - HR_DAGEN) { unset($db['p'][$k]); $wijzig = true; }
   elseif (count($r) !== count($u['r'])) { $db['p'][$k]['r'] = $r; $wijzig = true; }
 }
-if ($act === 'wis') { if (isset($db['p'][$key])) { unset($db['p'][$key]); $wijzig = true; } }
+if ($act === 'wis') {
+  unset($db['p'][$key]); foreach ($db['g'] as $w => $x) unset($db['g'][$w][$key]);
+  $db['m'] = array_values(array_filter($db['m'], function ($m) use ($key) { return $m['k'] !== $key; })); $wijzig = true;
+}
+if ($act === 'meld') {
+  $id = isset($in['id']) && is_string($in['id']) ? $in['id'] : ''; $doel = null;
+  foreach ($db['p'] as $k => $u) if (hr_pub($k) === $id) { $doel = (string)$k; break; }
+  if ($doel === null || $doel === $key) hr_uit(['ok' => false, 'fout' => 'weg'], 404);
+  if (!hr_rem('m|' . $key, 10, 3600) || !hr_rem('mi|' . hr_ip(), 60, 3600)) { hr_misbruik('meldingen'); hr_uit(['ok' => false, 'fout' => 'druk'], 429); }
+  $rd = isset($in['reden']) && in_array($in['reden'], ['km', 'hoog', 'naam', 'anders'], true) ? $in['reden'] : 'anders';
+  hr_meld($db, $doel, $deze - (isset($in['vorige']) && $in['vorige'] === true ? 7 : 0), $rd, hr_pub($key)); $wijzig = true;
+}
 if ($act === 'opslaan') {
+  if (isset($db['blok'][$key])) hr_uit(['ok' => false, 'fout' => 'blok'], 403);
   $nm = hr_tekst(isset($in['n']) ? $in['n'] : '', 20, $BLOCK);
   if ($nm === '') hr_uit(['ok' => false, 'fout' => 'naam'], 422);
   $c = isset($in['c']) && is_string($in['c']) ? $in['c'] : '';
@@ -200,14 +255,17 @@ if ($act === 'opslaan') {
     $db['p'][$key] = ['r' => []];
   }
   $u = $db['p'][$key];
+  $naamweg = isset($u['nb']) && $u['nb'] === $nm; if ($naamweg) $nm = 'Loper'; // door John verborgen naam komt niet terug
   $u['n'] = $nm; $u['c'] = $c; $u['ci'] = hr_tekst(isset($in['ci']) ? $in['ci'] : '', 24, $BLOCK, true);
   $g = isset($in['g']) ? $in['g'] : ''; $a = isset($in['a']) ? $in['a'] : -1;
   if (($g === 'm' || $g === 'v') && is_int($a) && $a >= 0 && $a <= 15) { $u['g'] = $g; $u['a'] = $a; } else { $u['g'] = ''; $u['a'] = -1; }
   $u['s'] = $nu;
-  $ids = array_column($u['r'], 'i');
+  $weg = array_filter(array_slice(isset($in['del']) && is_array($in['del']) ? array_values($in['del']) : [], 0, 60), 'is_string');
+  if ($weg) $u['r'] = array_values(array_filter($u['r'], function ($r) use ($weg) { return !in_array($r['i'], $weg, true); }));
+  $ids = array_column($u['r'], 'i'); $nieuw = []; $ver = [];
   foreach (array_slice(isset($in['runs']) && is_array($in['runs']) ? array_values($in['runs']) : [], 0, 30) as $r) {
     $id = is_array($r) && isset($r['i']) && is_string($r['i']) && preg_match('/^[a-z0-9]{8,16}$/D', $r['i']) ? $r['i'] : '';
-    if ($id === '' || in_array($id, $ids, true)) continue; // al opgeslagen: niet dubbel
+    if ($id === '' || in_array($id, $ids, true) || in_array($id, $weg, true)) continue; // al opgeslagen of al gewist: niet dubbel
     $d = hr_dag(isset($r['d']) ? $r['d'] : null);
     if ($d === null || $d > $nu + 1 || $d < $nu - 8) { $nee[] = [$id, 'dag']; continue; }
     $km = isset($r['k']) && (is_int($r['k']) || is_float($r['k'])) ? round($r['k'], 1) : 0;
@@ -218,16 +276,32 @@ if ($act === 'opslaan') {
     $x = isset($r['x']) && is_int($r['x']) ? $r['x'] & 3 : 0;
     $dkm = $km; $dn = 1; foreach ($u['r'] as $o) if ($o['d'] === $d) { $dkm += $o['k']; $dn++; }
     if ($dn > HR_MAXPERDAG || $dkm > HR_MAXKM) { $nee[] = [$id, 'vol']; continue; }
-    $u['r'][] = ['i' => $id, 'd' => $d, 'k' => $km, 'm' => $m, 't' => $t, 'x' => $x]; $ids[] = $id;
+    $u['r'][] = ['i' => $id, 'd' => $d, 'k' => $km, 'm' => $m, 't' => $t, 'x' => $x]; $ids[] = $id; $nieuw[hr_maandag($d)] = 1;
+    if ($km > HR_MELDKM || $dkm > HR_MELDDAG) $ver[hr_maandag($d)] = 1;
   }
-  $weg = array_filter(array_slice(isset($in['del']) && is_array($in['del']) ? array_values($in['del']) : [], 0, 60), 'is_string');
-  if ($weg) $u['r'] = array_values(array_filter($u['r'], function ($r) use ($weg) { return !in_array($r['i'], $weg, true); }));
   $db['p'][$key] = $u; $wijzig = true;
+  foreach ($nieuw as $w => $x) hr_groep($db, $w, $key);
+  foreach ($ver as $w => $x) hr_meld($db, $key, $w, 'ver', 'auto');
 }
 if ($wijzig && !hr_schrijf($file, $db)) hr_uit(['ok' => false, 'fout' => 'opslag'], 503);
 flock($lock, LOCK_UN); fclose($lock);
 
-$ma = hr_maandag($vandaag); if (isset($in['vorige']) && $in['vorige'] === true) $ma -= 7;
-$uit = hr_bord($db['p'], $ma, $vandaag, $key);
-$uit['nee'] = $nee; $uit['bekend'] = isset($db['p'][$key]);
+$ma = $deze; if (isset($in['vorige']) && $in['vorige'] === true) $ma -= 7;
+$wk = 'w' . $ma; $gr = isset($db['g'][$wk]) ? $db['g'][$wk] : []; $eigen = isset($gr[$key]) ? $gr[$key] : 0;
+$alle = array_values(array_unique(array_values($gr))); sort($alle);
+$kies = isset($in['groep']) && is_int($in['groep']) && in_array($in['groep'], $alle, true) ? $in['groep'] : ($eigen ?: ($alle ? $alle[0] : 1));
+$deel = []; $tot = 0; $aantal = 0; $landen = []; $steden = [[], []];
+foreach ($db['p'] as $k => $u) {
+  if (isset($u['uit']) && $u['uit'] === $ma) continue;
+  $som = 0; $x = 0; foreach ($u['r'] as $r) if ($r['d'] >= $ma && $r['d'] <= $ma + 6) { $som += $r['k']; $x++; }
+  if (!$x) continue;
+  $tot += $som; $aantal++; $landen[$u['c']] = 1; $g = isset($gr[$k]) ? $gr[$k] : 1;
+  if ($g !== $kies) continue;
+  $deel[$k] = $u; $z = $u['c'] === 'NL' ? 1 : 0; if ($u['ci'] !== '') $steden[$z][$u['ci']] = (isset($steden[$z][$u['ci']]) ? $steden[$z][$u['ci']] : 0) + 1;
+}
+$uit = hr_bord($deel, $ma, $vandaag, $key);
+$namen = []; foreach ([1, 0] as $z) if ($steden[$z]) { arsort($steden[$z]); $namen[] = (string)key($steden[$z]); }
+$uit['km'] = round($tot, 1); $uit['allen'] = $aantal; $uit['landen'] = count($landen);
+$uit['groep'] = $kies; $uit['groepen'] = $alle ?: [1]; $uit['eigen'] = $eigen; $uit['steden'] = $namen;
+$uit['nee'] = $nee; $uit['bekend'] = isset($db['p'][$key]); $uit['naamweg'] = !empty($naamweg);
 hr_uit($uit);

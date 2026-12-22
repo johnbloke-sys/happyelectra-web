@@ -1,0 +1,207 @@
+<?php
+/* Dashboard van John (happyelectra.africa/beheer/). Alleen John kan inloggen.
+ * - John kiest zijn wachtwoord zelf, één keer, met een startcode. Hier staat alleen de controlesom van die code.
+ * - Het wachtwoord wordt alleen als hash bewaard, buiten de webmap (he_beheer.json).
+ * - Na inloggen: een willekeurige sleutel in een cookie die scripts niet kunnen lezen, 30 dagen geldig.
+ * - Te vaak een fout wachtwoord: even dicht. Elke poging telt mee op het dashboard.
+ * - Zonder inloggen geeft dit bestand nooit gegevens. Werkt zonder mbstring.
+ */
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store');
+header('X-Content-Type-Options: nosniff');
+header('X-Robots-Tag: noindex, nofollow');
+header('Referrer-Policy: no-referrer');
+date_default_timezone_set('Europe/Amsterdam');
+const START_SOM = '59c5d420a19d496c13e759a6574251b8d74e1c80ce0a6f2c545c06d0b1969c54';
+const HB_DAGEN = 30;
+
+function hb_uit($a, $code = 200) { http_response_code($code); echo json_encode($a, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE); exit; }
+function hb_cfg() {
+  static $r = null; if ($r !== null) return $r;
+  $cfg = '/etc/happyelectra/wash-config.php'; $BACKUP_FILE = ''; $gevonden = is_readable($cfg);
+  if ($gevonden) require $cfg;
+  $d = !empty($BACKUP_FILE) ? dirname($BACKUP_FILE) : ''; $vast = $d !== '' && is_dir($d) && is_writable($d);
+  if (!$vast) { $d = sys_get_temp_dir() . '/he_beheer'; if (!is_dir($d)) @mkdir($d, 0700, true); }
+  return $r = ['dir' => $d, 'vast' => $vast, 'gevonden' => $gevonden, 'kopie' => $vast ? $BACKUP_FILE : ''];
+}
+function hb_map($naam) { // zelfde plek als de andere bestanden; zonder vaste map hebben die elk hun eigen tijdelijke map
+  $c = hb_cfg(); if ($c['vast']) return $c['dir'];
+  return sys_get_temp_dir() . '/' . $naam;
+}
+function hb_schrijf($file, $db) {
+  $js = json_encode($db, JSON_UNESCAPED_UNICODE); if ($js === false) return false;
+  $tmp = $file . '.nieuw'; if (@file_put_contents($tmp, $js) !== strlen($js)) { @unlink($tmp); return false; }
+  @chmod($tmp, 0600); return @rename($tmp, $file);
+}
+function hb_ip() {
+  $ip = isset($_SERVER['REMOTE_ADDR']) ? (string)$_SERVER['REMOTE_ADDR'] : 'onbekend';
+  if (preg_match('/^(10\.|127\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|::1$|f[cd])/i', $ip) && !empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
+    $x = array_map('trim', explode(',', (string)$_SERVER['HTTP_X_FORWARDED_FOR'])); $ip = (string)end($x);
+  }
+  return $ip;
+}
+function hb_rem($naam, $max, $sec) {
+  $d = sys_get_temp_dir() . '/he_beheer_rl'; if (!is_dir($d)) @mkdir($d, 0700, true);
+  $f = @fopen($d . '/' . hash('sha256', $naam) . '.txt', 'c+'); if (!$f) return false; // kan het niet tellen, dan niet toelaten
+  flock($f, LOCK_EX); $nu = time(); $st = [];
+  foreach (explode("\n", (string)stream_get_contents($f)) as $t) if ($t !== '' && $nu - (int)$t < $sec) $st[] = (int)$t;
+  $ok = count($st) < $max; if ($ok) $st[] = $nu;
+  ftruncate($f, 0); rewind($f); fwrite($f, implode("\n", $st)); flock($f, LOCK_UN); fclose($f); return $ok;
+}
+function hb_tekst($s, $max) { // gewone tekst, nooit html; de pagina toont alles als platte tekst
+  if (!is_string($s) || strlen($s) > 20000 || !preg_match('//u', $s)) return '';
+  $s = trim((string)preg_replace('/[^\P{C}\n]/u', '', str_replace("\r", '', $s)));
+  return preg_match('/^.{0,' . (int)$max . '}/us', $s, $m) ? trim($m[0]) : '';
+}
+function hb_pw($pw) { return base64_encode(hash('sha256', $pw, true)); }
+function hb_staart($file, $max) { // laatste stuk van een lang bestand, hele regels
+  $n = @filesize($file); $f = $n ? @fopen($file, 'rb') : false; if (!$f) return [];
+  if ($n > $max) { fseek($f, $n - $max); fgets($f); }
+  $t = (string)stream_get_contents($f); fclose($f); return array_values(array_filter(explode("\n", $t)));
+}
+
+$dir = hb_cfg()['dir']; $file = $dir . '/he_beheer.json';
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['controle'])) hb_uit(['ok' => is_writable($dir), 'php' => PHP_VERSION, 'blijvend' => hb_cfg()['vast'], 'wachtwoord_mogelijk' => function_exists('password_hash') && function_exists('random_bytes')]);
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') hb_uit(['ok' => false], 405);
+// Alleen onze eigen pagina: een andere site kan deze kop niet meesturen
+if (!isset($_SERVER['HTTP_X_HE_BEHEER']) || (isset($_SERVER['HTTP_SEC_FETCH_SITE']) && $_SERVER['HTTP_SEC_FETCH_SITE'] !== 'same-origin')) hb_uit(['ok' => false], 403);
+$raw = file_get_contents('php://input', false, null, 0, 400001);
+$in = ($raw !== false && strlen($raw) <= 400000) ? json_decode($raw, true) : null;
+if (!is_array($in) || !isset($in['act']) || !is_string($in['act'])) hb_uit(['ok' => false], 400);
+$act = $in['act'];
+
+$lock = @fopen($dir . '/he_beheer.lock', 'c'); if (!$lock || !flock($lock, LOCK_EX)) hb_uit(['ok' => false, 'fout' => 'opslag'], 503);
+$cur = file_exists($file) ? @file_get_contents($file) : '';
+$db = $cur === '' ? [] : json_decode((string)$cur, true);
+if ($cur === false || !is_array($db)) hb_uit(['ok' => false, 'fout' => 'opslag'], 503);
+foreach (['som' => '', 'pw' => '', 'sess' => [], 'taken' => [], 'fout' => [], 'gezien' => [], 'in' => []] as $k => $v) if (!isset($db[$k])) $db[$k] = $v;
+function hb_bewaar() { global $file, $db; if (!hb_schrijf($file, $db)) hb_uit(['ok' => false, 'fout' => 'opslag'], 503); }
+foreach ($db['sess'] as $k => $t) if ($t < time() - HB_DAGEN * 86400) unset($db['sess'][$k]);
+
+$host = strtolower((string)preg_replace('/:\d+$/', '', isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : ''));
+$lokaal = in_array($host, ['localhost', '127.0.0.1'], true);
+function hb_koek($v, $tot) { global $lokaal; setcookie('he_beheer', $v, ['expires' => $tot, 'path' => '/wash/', 'secure' => !$lokaal, 'httponly' => true, 'samesite' => 'Strict']); }
+function hb_binnen() { global $db; $t = bin2hex(random_bytes(32)); $db['sess'][hash('sha256', $t)] = time(); if (count($db['sess']) > 10) { asort($db['sess']); $db['sess'] = array_slice($db['sess'], -10, null, true); } $db['in'][] = time(); $db['in'] = array_slice($db['in'], -30); hb_bewaar(); hb_koek($t, time() + HB_DAGEN * 86400); }
+$tok = isset($_COOKIE['he_beheer']) && is_string($_COOKIE['he_beheer']) ? hash('sha256', $_COOKIE['he_beheer']) : '';
+$binnen = $tok !== '' && isset($db['sess'][$tok]);
+$start = $db['som'] !== START_SOM; // startcode nog niet gebruikt
+
+if ($act === 'status') hb_uit(['ok' => true, 'binnen' => $binnen, 'start' => $start]);
+if ($act === 'start' || $act === 'in') {
+  if (!hb_rem('ip|' . hb_ip(), 8, 900) || !hb_rem('allen', 300, 3600)) { $db['fout'][] = [time(), 'dicht']; $db['fout'] = array_slice($db['fout'], -300); hb_bewaar(); hb_uit(['ok' => false, 'fout' => 'wacht'], 429); }
+  $pw = isset($in['pw']) && is_string($in['pw']) ? $in['pw'] : '';
+  $goed = false;
+  if ($act === 'start') {
+    $code = isset($in['code']) && is_string($in['code']) ? strtoupper((string)preg_replace('/[^A-Za-z0-9]/', '', $in['code'])) : '';
+    $goed = $start && hash_equals(START_SOM, hash('sha256', 'he-code|' . $code));
+    if ($goed && (strlen($pw) < 12 || strlen($pw) > 200)) hb_uit(['ok' => false, 'fout' => 'kort'], 422);
+    if ($goed) { $db['pw'] = password_hash(hb_pw($pw), PASSWORD_DEFAULT); $db['som'] = START_SOM; $db['sess'] = []; }
+  } else $goed = $db['pw'] !== '' && strlen($pw) <= 200 && password_verify(hb_pw($pw), $db['pw']);
+  if (!$goed) { $db['fout'][] = [time(), $act]; $db['fout'] = array_slice($db['fout'], -300); hb_bewaar(); hb_uit(['ok' => false, 'fout' => 'fout'], 401); }
+  hb_binnen(); hb_uit(['ok' => true]);
+}
+if (!$binnen) hb_uit(['ok' => false, 'fout' => 'uit'], 401);
+if ($act === 'uit') { unset($db['sess'][$tok]); if (!empty($in['overal'])) $db['sess'] = []; hb_bewaar(); hb_koek('', 1); hb_uit(['ok' => true]); }
+if ($act === 'pw') {
+  if (!hb_rem('pw', 10, 900)) hb_uit(['ok' => false, 'fout' => 'wacht'], 429);
+  $oud = isset($in['oud']) && is_string($in['oud']) ? $in['oud'] : ''; $pw = isset($in['pw']) && is_string($in['pw']) ? $in['pw'] : '';
+  if (!password_verify(hb_pw($oud), $db['pw'])) hb_uit(['ok' => false, 'fout' => 'fout'], 422);
+  if (strlen($pw) < 12 || strlen($pw) > 200) hb_uit(['ok' => false, 'fout' => 'kort'], 422);
+  $db['pw'] = password_hash(hb_pw($pw), PASSWORD_DEFAULT); $db['sess'] = [$tok => time()]; hb_bewaar(); hb_uit(['ok' => true]);
+}
+
+/* ---------- taken ---------- */
+function hb_taak($x, $oud = null) {
+  $t = hb_tekst(isset($x['t']) ? $x['t'] : '', 140); if ($t === '') return null;
+  $kies = function ($k, $l, $d) use ($x) { return isset($x[$k]) && in_array($x[$k], $l, true) ? $x[$k] : $d; };
+  $s = $kies('s', [0, 1, 2], 0); $nu = time();
+  return ['i' => $oud ? $oud['i'] : bin2hex(random_bytes(6)), 't' => $t, 'u' => hb_tekst(isset($x['u']) ? $x['u'] : '', 800), 'w' => $kies('w', ['john', 'claude', 'dc', 'bouwer', 'anders'], 'john'),
+    'h' => $kies('h', ['veilig', 'site', 'veld', 'bouw', 'anders'], 'anders'), 'p' => $kies('p', [0, 1], 0), 's' => $s, 'm' => $oud ? $oud['m'] : $nu, 'k' => $s === 2 ? ($oud && $oud['s'] === 2 ? $oud['k'] : $nu) : 0];
+}
+if ($act === 'taak') {
+  $id = isset($in['i']) && is_string($in['i']) ? $in['i'] : ''; $x = isset($in['taak']) && is_array($in['taak']) ? $in['taak'] : []; $n = -1;
+  foreach ($db['taken'] as $j => $q) if ($q['i'] === $id) $n = $j;
+  if ($id !== '' && $n < 0) hb_uit(['ok' => false, 'fout' => 'weg'], 404);
+  if (!empty($in['weg'])) { if ($n >= 0) array_splice($db['taken'], $n, 1); }
+  else { $q = hb_taak($n >= 0 ? $x + $db['taken'][$n] : $x, $n >= 0 ? $db['taken'][$n] : null); if (!$q) hb_uit(['ok' => false, 'fout' => 'leeg'], 422); if ($n >= 0) $db['taken'][$n] = $q; elseif (count($db['taken']) < 1000) $db['taken'][] = $q; else hb_uit(['ok' => false, 'fout' => 'vol'], 422); }
+  hb_bewaar(); hb_uit(['ok' => true, 'taken' => $db['taken']]);
+}
+if ($act === 'taken') { // meer tegelijk; een taak met dezelfde titel komt er niet dubbel in
+  $al = []; foreach ($db['taken'] as $q) $al[$q['t']] = 1; $n = 0;
+  foreach (array_slice(isset($in['lijst']) && is_array($in['lijst']) ? array_values($in['lijst']) : [], 0, 300) as $x) { $q = is_array($x) ? hb_taak($x) : null; if ($q && !isset($al[$q['t']]) && count($db['taken']) < 1000) { $db['taken'][] = $q; $al[$q['t']] = 1; $n++; } }
+  hb_bewaar(); hb_uit(['ok' => true, 'erbij' => $n, 'taken' => $db['taken']]);
+}
+if ($act === 'gezien') { $id = isset($in['i']) && is_string($in['i']) && preg_match('/^[0-9a-f]{16}$/D', $in['i']) ? $in['i'] : ''; if ($id === '') hb_uit(['ok' => false], 400);
+  $db['gezien'] = array_values(array_diff($db['gezien'], [$id])); if (!empty($in['aan'])) $db['gezien'][] = $id; $db['gezien'] = array_slice($db['gezien'], -3000); hb_bewaar(); hb_uit(['ok' => true]); }
+
+/* ---------- antwoorden van bezoekers (reservekopie op de server) ---------- */
+function hb_antw() {
+  $uit = []; $nr = 0; $k = hb_cfg()['kopie']; if ($k === '') return $uit;
+  foreach (hb_staart($k, 3000000) as $l) {
+    $r = json_decode($l, true); if (!is_array($r) || !isset($r['items']) || !is_array($r['items'])) continue;
+    foreach ($r['items'] as $it) { if (!is_array($it)) continue;
+      $id = substr(hash('sha256', (isset($it['id']) && is_string($it['id']) ? $it['id'] : json_encode($it)) . '|' . (isset($it['start']) && is_string($it['start']) ? $it['start'] : '')), 0, 16); $g = !isset($r['naar_sheet']) || $r['naar_sheet'];
+      if (isset($uit[$id]) && !$g) continue; // zelfde antwoord, tweede poging
+      unset($uit[$id]); $uit[$id] = ['i' => $id, 't' => strtotime(isset($r['ontvangen']) ? (string)$r['ontvangen'] : '') ?: 0, 'sheet' => (bool)$g, 'it' => $it]; }
+  }
+  return $uit;
+}
+if ($act === 'antwoord') { $a = hb_antw(); $id = isset($in['i']) && is_string($in['i']) ? $in['i'] : ''; hb_uit(isset($a[$id]) ? ['ok' => true, 'it' => $a[$id]['it']] : ['ok' => false, 'fout' => 'weg'], isset($a[$id]) ? 200 : 404); }
+
+/* ---------- hardlopers: meldingen afhandelen ---------- */
+$hd = hb_map('he_runners'); $hf = $hd . '/he_runners.json';
+if ($act === 'melding') {
+  $l2 = @fopen($hd . '/he_runners.lock', 'c'); if (!$l2 || !flock($l2, LOCK_EX)) hb_uit(['ok' => false, 'fout' => 'opslag'], 503);
+  $h = json_decode((string)@file_get_contents($hf), true); if (!is_array($h) || !isset($h['p'], $h['m'])) hb_uit(['ok' => false, 'fout' => 'weg'], 404);
+  $id = isset($in['i']) && is_string($in['i']) ? $in['i'] : ''; $wat = isset($in['wat']) && is_string($in['wat']) ? $in['wat'] : ''; $m = null;
+  foreach ($h['m'] as $x) if ($x['i'] === $id) $m = $x;
+  if (!$m || !in_array($wat, ['goed', 'uit', 'naam', 'weg'], true)) hb_uit(['ok' => false, 'fout' => 'weg'], 404);
+  $k = $m['k'];
+  if ($wat === 'goed' && isset($h['p'][$k])) unset($h['p'][$k]['uit']);
+  if ($wat === 'uit' && isset($h['p'][$k])) $h['p'][$k]['uit'] = $m['w'];
+  if ($wat === 'naam' && isset($h['p'][$k])) { $h['p'][$k]['nb'] = $h['p'][$k]['n']; $h['p'][$k]['n'] = 'Loper'; }
+  if ($wat === 'weg') { unset($h['p'][$k]); foreach (isset($h['g']) ? $h['g'] : [] as $w => $x) unset($h['g'][$w][$k]); $h['blok'][$k] = 1; }
+  foreach ($h['m'] as $j => $x) if ($x['k'] === $k && ($wat === 'weg' || $x['w'] === $m['w'])) { $h['m'][$j]['s'] = 1; $h['m'][$j]['wat'] = $wat; }
+  if (!hb_schrijf($hf, $h)) hb_uit(['ok' => false, 'fout' => 'opslag'], 503);
+  flock($l2, LOCK_UN); fclose($l2); $act = 'overzicht';
+}
+
+/* ---------- controle: zijn de bestanden op de server dezelfde als in onze code? ---------- */
+if ($act === 'bestanden') { $r = dirname(__DIR__); $uit = [];
+  foreach (['index.html', '3d.html', 'sw.js', 'rekenhart.js', 'teller.js', 'lifestyle/index.html', 'runners/index.html', 'beheer/index.html', 'wash/ontvang.php', 'wash/foto.php', 'wash/scores.php', 'wash/teller.php', 'wash/runners.php', 'wash/beheer.php'] as $f) $uit[$f] = is_file($r . '/' . $f) ? hash_file('sha256', $r . '/' . $f) : '';
+  $extra = []; foreach (array_merge((array)glob($r . '/*.php'), (array)glob($r . '/wash/*'), (array)glob($r . '/img/*.php'), (array)glob($r . '/runners/*.php'), (array)glob($r . '/beheer/*.php')) as $f) { $n = substr($f, strlen($r) + 1); if (!isset($uit[$n])) $extra[] = $n; }
+  hb_uit(['ok' => true, 'som' => $uit, 'extra' => array_slice($extra, 0, 20)]); }
+
+if ($act !== 'overzicht') hb_uit(['ok' => false], 400);
+$nu = time(); $uit = ['ok' => true, 'nu' => $nu, 'taken' => $db['taken']];
+// bezoek
+$te = json_decode((string)@file_get_contents(hb_map('he_teller') . '/he_teller.json'), true); $dg = is_array($te) && isset($te['d']) && is_array($te['d']) ? $te['d'] : []; $bz = []; $top = [];
+for ($i = 13; $i >= 0; $i--) { $d = date('Y-m-d', strtotime("-$i day", strtotime('today 12:00'))); $s = 0; foreach (isset($dg[$d]) ? $dg[$d] : [] as $k => $n) { if (strncmp($k, 'b:', 2) === 0) $s += (int)$n; if ($i < 7 && strncmp($k, 's:', 2) === 0) $top[substr($k, 2)] = (isset($top[substr($k, 2)]) ? $top[substr($k, 2)] : 0) + (int)$n; } $bz[] = [$d, $s]; }
+arsort($top); $uit['bezoek'] = $bz; $uit['top'] = array_slice($top, 0, 8, true) ?: new stdClass;
+// antwoorden
+$a = array_reverse(array_values(hb_antw())); $w7 = 0; $niet = 0; $lijst = []; $gz = array_flip($db['gezien']);
+foreach ($a as $x) { if ($x['t'] > $nu - 7 * 86400) { $w7++; if (!$x['sheet']) $niet++; }
+  if (count($lijst) < 60) { $it = $x['it']; $f = function ($k) use ($it) { return isset($it[$k]) && is_scalar($it[$k]) ? substr((string)preg_replace('/[^\P{C}]/u', '', (string)$it[$k]), 0, 60) : ''; };
+    $lijst[] = ['i' => $x['i'], 't' => $x['t'], 'sheet' => $x['sheet'], 'blok' => $f('blok'), 'rol' => $f('rol'), 'stad' => $f('stad'), 'taal' => $f('taal'), 'n' => isset($it['antwoorden']) && is_array($it['antwoorden']) ? count($it['antwoorden']) : 0, 'gezien' => isset($gz[$x['i']])]; } }
+$uit['antw'] = ['week' => $w7, 'niet' => $niet, 'lijst' => $lijst];
+// hardlopers
+$h = json_decode((string)@file_get_contents($hf), true); $ma = (int)floor(gmmktime(0, 0, 0, (int)date('n'), (int)date('j'), (int)date('Y')) / 86400); $ma -= ($ma + 3) % 7; $n = 0; $km = 0; $ml = [];
+if (is_array($h) && isset($h['p'])) {
+  foreach ($h['p'] as $u) { $s = 0; foreach ($u['r'] as $r) if ($r['d'] >= $ma && $r['d'] <= $ma + 6) $s += $r['k']; if ($s) { $n++; $km += $s; } }
+  foreach (array_reverse(isset($h['m']) ? $h['m'] : []) as $m) { if (count($ml) >= 60) break; $u = isset($h['p'][$m['k']]) ? $h['p'][$m['k']] : null; $r = [];
+    if ($u) foreach ($u['r'] as $q) if ($q['d'] >= $m['w'] && $q['d'] <= $m['w'] + 6) $r[] = [gmdate('Y-m-d', $q['d'] * 86400), $q['k'], $q['m']];
+    $ml[] = ['i' => $m['i'], 't' => $m['t'], 'r' => $m['r'], 'auto' => $m['door'] === 'auto', 's' => $m['s'], 'wat' => isset($m['wat']) ? $m['wat'] : '', 'n' => $u ? $u['n'] : '', 'c' => $u ? $u['c'] : '', 'ci' => $u ? $u['ci'] : '', 'runs' => $r]; }
+}
+$uit['lopers'] = ['n' => $n, 'km' => round($km, 1), 'allen' => is_array($h) && isset($h['p']) ? count($h['p']) : 0]; $uit['meld'] = $ml;
+// misbruik in 24 uur
+$dag = $nu - 86400; $fw = 0; foreach ($db['fout'] as $x) if ($x[0] > $dag) $fw++;
+$mb = 0; foreach (hb_staart(hb_map('he_runners') . '/he_misbruik.txt', 200000) as $l) if ((int)$l > $dag) $mb++;
+$vol = 0; foreach ((array)glob(sys_get_temp_dir() . '/he_wash_rl/*.txt') as $f) if (@filemtime($f) > $dag && substr_count((string)@file_get_contents($f), "\n") >= 29) $vol++;
+$uit['mis'] = ['wachtwoord' => $fw, 'hardlopers' => $mb, 'antwoorden' => $vol, 'in' => array_slice(array_reverse($db['in']), 0, 5)];
+// server
+$c = hb_cfg(); $vrij = @disk_free_space($dir); $heel = @disk_total_space($dir); $kl = $c['kopie'] !== '' && is_file($c['kopie']) ? @filemtime($c['kopie']) : 0;
+$eind = ['8.1' => '2025-12-31', '8.2' => '2026-12-31', '8.3' => '2027-12-31', '8.4' => '2028-12-31', '8.5' => '2029-12-31']; $pv = PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION;
+$rt = dirname(__DIR__);
+$uit['server'] = ['vast' => $c['vast'], 'config' => $c['gevonden'], 'php' => $pv, 'phpTot' => isset($eind[$pv]) ? $eind[$pv] : '', 'vrij' => $vrij && $heel ? (int)round($vrij / 1073741824) : null, 'vol' => $vrij && $heel ? $vrij / $heel < 0.1 : false, 'kopie' => $kl,
+  'fouten' => (bool)(ini_get('display_errors') && strtolower((string)ini_get('display_errors')) !== 'off' && ini_get('display_errors') !== '0'), 'toonversie' => (bool)ini_get('expose_php'), 'cfgdicht' => !(strpos((string)realpath($dir), (string)realpath($rt)) === 0)];
+hb_uit($uit);
