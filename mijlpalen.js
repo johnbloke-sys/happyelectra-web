@@ -2,6 +2,11 @@
    niet met de hand aanpassen, maar in de sheet en dan opnieuw bouwen. */
 window.HE_MIJLPALEN=[
 {
+ "d": "2026-12-22",
+ "nl": "Naaimachine in 3D: bekijk stap voor stap hoe je wisselt tussen de motor op zonnestroom en de motor op netstroom, met stem. Je kunt ook alle onderdelen uit elkaar halen.",
+ "en": "Sewing machine in 3D: see step by step how to change between the motor on solar power and the motor on grid power, with voice. You can also take all the parts apart."
+},
+{
  "d": "2026-12-21",
  "nl": "Naaien verbeterd na een kritische controle: kortere vragen, veiligere foto's, 11 extra onderdelen in de prijslijst en FILO als nieuwe figuur op het startscherm.",
  "en": "Sewing improved after a critical check: shorter questions, safer photos, 11 extra parts in the price list and FILO as a new character on the home screen."
