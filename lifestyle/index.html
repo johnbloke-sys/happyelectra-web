@@ -348,7 +348,7 @@ details.blk .btn+.rbox{margin-top:12px}
 <div id="pil" role="status" hidden></div>
 
 <input id="restorefile" type="file" accept="application/json,.json" hidden>
-<script src="../feedback.js?v=0.319"></script>
+<script src="../feedback.js?v=0.320"></script>
 <script>
 "use strict";
 /* Leefstijl-app 0.281. Teksten: tabblad 05.29 Teksten leefstijl. Getallen: 05.28 Voedingstabel leefstijl.
@@ -1707,10 +1707,11 @@ function render(){
   var el=document.getElementById("app");
   el.setAttribute("data-scr",SCR);
   el.innerHTML='<h1 class="vh">'+esc(T("LS_T_001"))+"</h1>"+topbar()+(R[SCR]||R.counter)()+(SCR==="mylist"?mpBar():nav());
+  if(window.HEFB&&HEFB.nodig&&SCR==="day"&&entries(DAY).length>=5){var ni=HEFB.nodig({app:"leefstijl",taal:L,scherm:"overzicht",v:LSVER});if(ni)el.appendChild(ni);}
   if(window.HEFB&&SCR!=="mylist")el.appendChild(HEFB.knop({taal:L,vers:function(){return {app:"leefstijl",taal:L,scherm:{counter:"invullen",day:"overzicht",data:"instellingen",portion:"portie",shop:"aankopen"}[SCR]||SCR,v:LSVER};}}));
   fitNav();pilToon();if(SCR==="data")instStand();
 }
-var LSVER="0.319";
+var LSVER="0.320";
 
 /* ---------- zwevende pil: opsomming van deze maaltijd. Hij blijft staan tot het vinkje (besluit John 22-12).
    Alleen als je na een uur weer iets invult, begint een nieuwe lijst. Alleen zichtbaar op Invullen. ---------- */

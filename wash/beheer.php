@@ -258,6 +258,8 @@ $tg4 = []; if (is_array($h) && isset($h['t'])) { $per = []; foreach ($h['p'] as 
 $uit['trainers'] = array_slice($tg4, 0, 200);
 // feedback uit de apps, nieuwste eerst
 $fb = json_decode((string)@file_get_contents(hb_map('he_feedback') . '/he_feedback.json'), true); $uit['feedback'] = is_array($fb) && isset($fb['f']) && is_array($fb['f']) ? array_slice(array_reverse($fb['f']), 0, 200) : [];
+// cijfers voor verbeteringen (wash/stem.php)
+require_once __DIR__ . '/stem.php'; $sm = hs_lees(); $uit['stem'] = $sm === null ? null : hs_stand($sm);
 // misbruik in 24 uur
 $dag = $nu - 86400; $fw = 0; foreach ($db['fout'] as $x) if ($x[0] > $dag) $fw++;
 $mb = 0; foreach (hb_staart(hb_map('he_runners') . '/he_misbruik.txt', 200000) as $l) if ((int)$l > $dag) $mb++;

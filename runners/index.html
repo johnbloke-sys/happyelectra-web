@@ -123,7 +123,7 @@ textarea{width:100%;min-height:150px;padding:10px 12px;border:2px solid var(--li
 <main id="app"></main>
 <nav class="nav" id="nav"></nav>
 <noscript>Zet JavaScript aan om het scorebord te zien. / Turn on JavaScript to see the scoreboard.</noscript>
-<script src="../feedback.js?v=0.319"></script>
+<script src="../feedback.js?v=0.320"></script>
 <script>
 (function(){
 "use strict";
@@ -280,7 +280,7 @@ var ICO={
  let:'<path fill="currentColor" fill-rule="evenodd" d="M12 2.500a1.500 1.500 0 0 1 1.300.8l9 16.500A1.500 1.500 0 0 1 21 22H3a1.500 1.500 0 0 1-1.300-2.200l9-16.500a1.500 1.500 0 0 1 1.300-.8zM11 9v6h2V9zM11 16.700v2.100h2v-2.100z"/>'
 };
 /* ---------- talen: nl en en staan hierboven, de andere in taal-xx.js (alleen geladen als iemand die taal kiest) ---------- */
-var TAAL=[["nl","Nederlands"],["en","English"],["fr","Français"],["es","Español"],["sw","Kiswahili"],["tw","Twi"],["su","Susu"]],TVER="0.319";
+var TAAL=[["nl","Nederlands"],["en","English"],["fr","Français"],["es","Español"],["sw","Kiswahili"],["tw","Twi"],["su","Susu"]],TVER="0.320";
 window.HE_RUN_TAAL=function(l,o){DAG[l]=o.dag;DK[l]=o.dk;MND[l]=o.mnd;var x={},b=T[o.basis]||T.en,ru=function(v){if(typeof v==="string"){(o.ruil||[]).forEach(function(r){v=v.split(r[0]).join(r[1])});return v}return Array.isArray(v)?v.map(ru):v};Object.keys(T.en).forEach(function(k){x[k]=o.t[k]!==undefined?o.t[k]:ru(b[k])});T[l]=x};
 function metTaal(l,na){if(T[l]){na(l);return}if(l==="su"&&!T.fr){metTaal("fr",function(){metTaal("su",na)});return}var s=document.createElement("script"),k=false,af=function(){if(!k){k=true;na(T[l]?l:"en")}};s.src="taal-"+l+".js?v="+TVER;s.onload=s.onerror=af;setTimeout(af,8000);document.head.appendChild(s)}
 function kiesTaal(){var g=function(x){x=String(x||"").toLowerCase().slice(0,2);if(x==="ak")x="tw";return TAAL.some(function(y){return y[0]===x})?x:""},n="";(navigator.languages||[navigator.language]).forEach(function(x){n=n||g(x)});var h="";try{h=localStorage.getItem("he_lang")}catch(e){}return g(Q.get("lang"))||g(lees("he_run_taal"))||g(h)||n||"en"}
@@ -397,7 +397,7 @@ function kopbalk(){var sel=el("select",{"aria-label":t("taal"),cls:"tk"},TAAL.ma
  return el("div",{cls:"top"},[INFRAME||LOS?el("strong",null,t("titel")):el("a",{href:"../?lang="+L+"#relax"},t("terug")),el("h1",{cls:"vh"},t("titel")),el("div",{cls:"tr"},[el("button",{type:"button",cls:"inst","aria-label":t("prof"),title:t("prof"),on:function(){naarInst("")}},ico("inst")),sel])])}
 function naarInst(v){if(V.form||V.b||V.tf){if(V.b||V.tf)V.b=V.tf=null;V.form=null}ga("mijn");V.sc="prof";V.vak=v||"";teken();naarVak()}
 function schermNaam(){return V.tab==="mijn"&&V.sc==="prof"?"instellingen":V.tab==="trainer"?(V.b?"training":V.tf?"groep-maken":V.ts==="erbij"?"lopers-toevoegen":V.lid?"loper":"trainer"):V.form?"vraag-"+(stappen()[V.form.i]||"klaar"):{bord:"scorebord",erbij:"run-toevoegen",mijn:"mijn-week",uitleg:"uitleg",mee:"uitnodiging",deel:"plaatje"}[V.tab]||V.tab}
-function fbOpt(s){return{app:"hardlopen",taal:L,scherm:schermNaam(),v:TVER,soort:s||"",voorbeeld:V.voorbeeld||LOS}}
+function fbOpt(s){return{app:"hardlopen",taal:L,scherm:schermNaam(),v:TVER,land:(S().prof||{}).c||"",soort:s||"",voorbeeld:V.voorbeeld||LOS}}
 function beloning(){return[p(t("belu")),window.HEFB&&!LOS&&knop(t("belk"),function(){HEFB.open(fbOpt("idee"))},"","hart")]}
 function teken(stil){document.documentElement.lang=L;document.title=t("titel")+" — Hi Happy Electra";
  var y=window.pageYOffset,k=[kopbalk()];
@@ -541,7 +541,7 @@ function bewaarLoop(){var F=V.form,v=F.v,s=S(),zelfde=s.runs.filter(function(r){
  V.melding="";if(F.oud){wisLoop(F.oud);s=S()}s.runs.push({i:willek(12),d:iso(v.d),k:v.k,m:v.m,t:v.t,x:v.x,tn:v.tn||"",xn:v.xn||"",s:0,lm:keuze("ls")?lsMin(iso(v.d),Math.round(v.k*keuze("tempo"))):0});bewaar();F.klaar=1;F.op=null;teken();V.vorige=false;V.mnd=0;V.groep=0;V.alg=0;V.gid="";V.kijk="";if(!V.voorbeeld){ST.kijk="";bewaar()}ververs(function(ok){F.op=ok})}
 function restVak(){return el("section",{cls:"vlak",style:"margin-top:14px"},[p(t("rest")),el("a",{cls:"btn",href:"../?lang="+L,target:INFRAME?"_top":null,on:function(){tel("hl-naar-site")}},t("restk"))])}
 function klaarScherm(){var F=V.form,B=V.bord,ok=V.voorbeeld||(F.op&&!openRuns().length),m=ok&&B&&B.mijn;
- return[el("section",{cls:"box groen",role:"status"},[kop("schoen",t("mooi")),V.voorbeeld&&el("p",{cls:"stap"},t("voorbt")),p(ok?t("gelukt")+".":F.op===null?t("laden"):V.net==="druk"?t("druk"):t("wacht")),m&&el("p",{cls:"big"},t("punten")(m.t)),m&&p(t("plek")(m.r,B.n)),knop(t("naarbord"),function(){ga("bord")},"vol","bord")]),knop(t("nogeen"),function(){ga("erbij")},"","erbij"),!(S().prof.hw||[]).length&&knop(t("horq"),function(){ga("mijn");V.sc="prof";V.vak="hor";teken();naarVak()},"","horl"),!INFRAME&&!LOS&&restVak()]}
+ return[el("section",{cls:"box groen",role:"status"},[kop("schoen",t("mooi")),V.voorbeeld&&el("p",{cls:"stap"},t("voorbt")),p(ok?t("gelukt")+".":F.op===null?t("laden"):V.net==="druk"?t("druk"):t("wacht")),m&&el("p",{cls:"big"},t("punten")(m.t)),m&&p(t("plek")(m.r,B.n)),knop(t("naarbord"),function(){ga("bord")},"vol","bord")]),knop(t("nogeen"),function(){ga("erbij")},"","erbij"),!(S().prof.hw||[]).length&&knop(t("horq"),function(){ga("mijn");V.sc="prof";V.vak="hor";teken();naarVak()},"","horl"),window.HEFB&&HEFB.nodig&&!LOS&&ok&&HEFB.nodig(fbOpt()),!INFRAME&&!LOS&&restVak()]}
 function zien(){return el("ul",null,t("zien").map(function(z){return vet(el("li"),z)}))}
 /* ---------- mijn week ---------- */
 function mijnScherm(){if(V.sc==="prof")return profScherm();var s=S(),o=[];
