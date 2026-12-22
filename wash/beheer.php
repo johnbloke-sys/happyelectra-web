@@ -188,6 +188,12 @@ if ($act === 'melding') {
   $l2 = @fopen($hd . '/he_runners.lock', 'c'); if (!$l2 || !flock($l2, LOCK_EX)) hb_uit(['ok' => false, 'fout' => 'opslag'], 503);
   $h = json_decode((string)@file_get_contents($hf), true); if (!is_array($h) || !isset($h['p'], $h['m'])) hb_uit(['ok' => false, 'fout' => 'weg'], 404);
   $id = isset($in['i']) && is_string($in['i']) ? $in['i'] : ''; $wat = isset($in['wat']) && is_string($in['wat']) ? $in['wat'] : ''; $m = null;
+  if ($wat === 'groepweg' || $wat === 'groepnaam') { // trainersgroep weghalen of de naam verbergen
+    if (!isset($h['t'][$id])) hb_uit(['ok' => false, 'fout' => 'weg'], 404);
+    if ($wat === 'groepnaam') $h['t'][$id]['n'] = 'Hardloopgroep';
+    else { foreach ($h['p'] as $k => $u) if (isset($u['gt']) && $u['gt'] === $id) { foreach ($h['g'] as $w => $x) unset($h['g'][$w][$k]); if (!empty($u['los'])) unset($h['p'][$k]); else unset($h['p'][$k]['gt']); } unset($h['t'][$id]); }
+    if (!hb_schrijf($hf, $h)) hb_uit(['ok' => false, 'fout' => 'opslag'], 503); flock($l2, LOCK_UN); fclose($l2); $act = 'overzicht';
+  } else {
   foreach ($h['m'] as $x) if ($x['i'] === $id) $m = $x;
   if (!$m || !in_array($wat, ['goed', 'uit', 'naam', 'weg'], true)) hb_uit(['ok' => false, 'fout' => 'weg'], 404);
   $k = $m['k'];
@@ -198,6 +204,7 @@ if ($act === 'melding') {
   foreach ($h['m'] as $j => $x) if ($x['k'] === $k && ($wat === 'weg' || $x['w'] === $m['w'])) { $h['m'][$j]['s'] = 1; $h['m'][$j]['wat'] = $wat; }
   if (!hb_schrijf($hf, $h)) hb_uit(['ok' => false, 'fout' => 'opslag'], 503);
   flock($l2, LOCK_UN); fclose($l2); $act = 'overzicht';
+  }
 }
 
 /* ---------- controle: zijn de bestanden op de server dezelfde als in onze code? ---------- */
@@ -231,6 +238,11 @@ if (is_array($h) && isset($h['p'])) {
     $ml[] = ['i' => $m['i'], 't' => $m['t'], 'r' => $m['r'], 'auto' => $m['door'] === 'auto', 's' => $m['s'], 'wat' => isset($m['wat']) ? $m['wat'] : '', 'n' => $u ? $u['n'] : '', 'c' => $u ? $u['c'] : '', 'ci' => $u ? $u['ci'] : '', 'runs' => $r]; }
 }
 $uit['lopers'] = ['n' => $n, 'km' => round($km, 1), 'allen' => is_array($h) && isset($h['p']) ? count($h['p']) : 0]; $uit['meld'] = $ml; arsort($hw); $uit['horloge'] = ['n' => $hn, 'per' => $hw ?: new stdClass, 'anders' => array_slice(array_values(array_unique($ho)), 0, 30)]; $uit['tg'] = hb_tg();
+// trainersgroepen: hoeveel van de laatste 4 weken is er iets ingevuld
+$tg4 = []; if (is_array($h) && isset($h['t'])) { $per = []; foreach ($h['p'] as $u) if (isset($u['gt'], $h['t'][$u['gt']])) { $q = &$per[$u['gt']]; if (!$q) $q = ['l' => 0, 'z' => 0, 'w' => [], 'km' => 0, 'tr' => 0, 'zelf' => 0]; $q['l']++; if (!empty($u['los'])) $q['z']++; foreach ($u['r'] as $r) { $wi = intdiv($ma + 6 - $r['d'], 7); if ($wi >= 0 && $wi < 4) { $q['w'][$wi] = 1; $q[empty($r['tr']) ? 'zelf' : 'tr']++; } if ($r['d'] >= $ma && $r['d'] <= $ma + 6) $q['km'] += $r['k']; } unset($q); }
+  foreach ($h['t'] as $id => $t) { $q = isset($per[$id]) ? $per[$id] : ['l' => 0, 'z' => 0, 'w' => [], 'km' => 0, 'tr' => 0, 'zelf' => 0]; $tg4[] = ['id' => (string)$id, 'n' => $t['n'], 'c' => $t['c'], 'ci' => $t['ci'], 'open' => $t['open'], 'm' => $t['m'] * 86400, 's' => $t['s'] * 86400, 'l' => $q['l'], 'z' => $q['z'], 'w' => count($q['w']), 'km' => round($q['km'], 1), 'tr' => $q['tr'], 'zelf' => $q['zelf']]; }
+  usort($tg4, function ($a, $b) { return $b['s'] <=> $a['s'] ?: $b['l'] <=> $a['l']; }); }
+$uit['trainers'] = array_slice($tg4, 0, 200);
 // misbruik in 24 uur
 $dag = $nu - 86400; $fw = 0; foreach ($db['fout'] as $x) if ($x[0] > $dag) $fw++;
 $mb = 0; foreach (hb_staart(hb_map('he_runners') . '/he_misbruik.txt', 200000) as $l) if ((int)$l > $dag) $mb++;

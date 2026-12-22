@@ -8,8 +8,8 @@ window.HE_MIJLPALEN=[
  },
  {
   "d": "2026-12-22",
-  "nl": "Hardlopers: een scorebord voor lopers uit Nederland en Afrika.",
-  "en": "Runners: a scoreboard for runners from the Netherlands and Africa."
+  "nl": "Hardlopers: een scorebord voor lopers en trainers, uit Nederland en Afrika.",
+  "en": "Runners: a scoreboard for runners and coaches, from the Netherlands and Africa."
  },
  {
   "d": "2026-12-21",
