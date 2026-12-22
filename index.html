@@ -1110,6 +1110,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
  </div>
  <div class="bitem" id="bi-part"><button type="button" class="btn bbtn" id="bb-part" aria-expanded="false"></button><div class="bpanel" id="bp-part" hidden></div></div>
  <div class="bitem" id="bi-werk"><button type="button" class="btn bbtn" id="bb-werk" aria-expanded="false"></button><div class="bpanel" id="bp-werk" hidden></div></div>
+ <div class="bitem" id="bi-workshops"><button type="button" class="btn bbtn" id="bb-workshops"></button></div>
  <div class="bitem" id="bi-spel"><button type="button" class="btn bbtn" id="bb-spel" aria-expanded="false"></button><div class="bpanel" id="bp-spel" hidden></div></div>
  <div class="bitem" id="bi-kaart"><button type="button" class="btn bbtn" id="bb-kaart" aria-haspopup="dialog"></button></div>
  <div class="bitem" id="bi-reset"><button class="btn bbtn" id="reset" data-t="reset"></button></div>
@@ -1574,6 +1575,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
   '#bb-3d':mk("<path d='M12 2l9 5v10l-9 5-9-5V7z'/>","","<path d='M12 12l9-5M12 12v10M12 12L3 7'/>"),
   '#bb-prijs':mk("<circle cx='12' cy='12' r='10'/>","","<path d='M15.5 8.5a4.5 4.5 0 1 0 0 7M7.5 11h6M7.5 13.5h6'/>"),
   '#bb-werk':mk("<circle cx='16' cy='8' r='6'/><path d='M2.2 19l2.8 2.8 9.8-9.8-2.8-2.8z'/>","","<path d='M16 8l6-6'/>"),
+  '#bb-workshops':mk("<path d='M13 2L4 14h7l-1 8 9-12h-7l1-8z'/>","",""),
   '#bb-part':mk("<path d='M12 3L3 8v2h18V8zM5 11v8h14v-8z'/>","","<path d='M9 11v8M15 11v8M3 20h18'/>"),
   '#bb-spel':mk("<path d='M5 2h14a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z'/>","","<path d='M8 12.5l3 3 5-6'/>"),
   '#bb-kaart':mk("<rect x='2' y='2.5' width='9' height='7' rx='1.6'/><rect x='12' y='10' width='10' height='5.5' rx='1.6'/><rect x='12' y='17' width='10' height='5.5' rx='1.6'/>","<path d='M6.5 9.5v10.25h5.5M6.5 12.75h5.5'/>","<path d='M14.6 12.8l1.4 1.3 2.8-2.7M14.6 19.8l1.4 1.3 2.8-2.7'/>"), /* 0.192: Overzicht van de site (nieuw icoon) */
@@ -1582,12 +1584,17 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
  var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
  function nl(){var b=document.getElementById('lang-nl');return !!b&&b.getAttribute('aria-pressed')==='true'}
  function lg(){var a=['nl','es','fr','sw','su','tw'];for(var i=0;i<a.length;i++){var x=document.getElementById('lang-'+a[i]);if(x&&x.getAttribute('aria-pressed')==='true')return a[i]}return 'en'}
- function lab(){ var b=document.getElementById('bb-3d'); if(b){ var T={nl:'Onze machines in 3D',es:'Nuestras máquinas en 3D',fr:'Nos machines en 3D',sw:'Mashine zetu katika 3D',tw:'Yɛn mfiri wɔ 3D mu',su:'Muxu xa masinie 3D kui'}; var t=T[lg()]||'Our machines in 3D'; if(b.textContent!==t)b.textContent=t; } }
+ function lab(){
+   var b=document.getElementById('bb-3d'); if(b){ var T={nl:'Onze machines in 3D',es:'Nuestras máquinas en 3D',fr:'Nos machines en 3D',sw:'Mashine zetu katika 3D',tw:'Yɛn mfiri wɔ 3D mu',su:'Muxu xa masinie 3D kui'}; var t=T[lg()]||'Our machines in 3D'; if(b.textContent!==t)b.textContent=t; }
+   var bw=document.getElementById('bb-workshops'); if(bw){ var TW={nl:'Workshops: Knutselen, Koken & Kletsen',en:'Workshops: Build, Cook & Connect',fr:'Ateliers : Construire & Cuisiner',es:'Talleres: Construir y Cocinar',sw:'Warsha: Kujenga na Kupika',tw:'Adwuma-sua: Si na Noa',su:'Ateliers : Ti nun Tabe'}; var tw=TW[lg()]||TW.en; if(bw.textContent!==tw)bw.textContent=tw; }
+ }
  var b3=document.getElementById('bb-3d'); 
  /* 21-11-2026: 3D-pagina opent in een scherm boven de pagina (claude.ai blokkeert 3d.html als eigen tabblad) */
  var D3=null; var D3_SL={pers:'press',was:'washer',naai:'sewing-hub',besch:'all-protector',start:'all-cooker-start',prem:'all-cooker-premium',kist:'sun-cooker',tap:'suntap'}; function open3d(h){ if(window.__heRouter&&!window.__heRouter.busy()) window.__heRouter.push(h&&D3_SL[h]?('3d/'+D3_SL[h]):'3d'); var tx=function(s){ var old0=document.getElementById('d3ov'); if(old0) old0.remove(); var o=document.createElement('div'); o.id='d3ov'; o.dataset.m=h||''; o.style.cssText='position:fixed;inset:0;z-index:100000;background:#fff;display:flex;flex-direction:column'; var bar=document.createElement('div'); bar.style.cssText='flex:none;padding:8px 10px;background:#eef2ff;border-bottom:1px solid #9aa7b8;display:flex;justify-content:flex-start'; var x=document.createElement('button'); x.type='button'; x.textContent=(nl()?'◀ Terug':'◀ Back'); x.style.cssText='font:inherit;font-weight:700;min-height:44px;padding:0 16px;border:2px solid #1e293b;border-radius:12px;background:#fff;color:#1e293b'; var cl=function(){ if(window.__heRouter&&!window.__heRouter.busy()&&/^3d(\/|$)/.test(window.__heRouter.cur())){ window.__heRouter.back(); return; } if(o.parentNode)o.parentNode.removeChild(o); document.body.style.overflow=''; }; x.onclick=cl; bar.appendChild(x); var f=document.createElement('iframe'); f.style.cssText='flex:1;border:0;width:100%'; f.setAttribute('title','3D'); var _lg=lg(); s=s.replace(/location\.hash\.slice\(1\)/g,'(window.__H||"")').replace('history.replaceState(null,"","#"+b.dataset.m);','try{history.replaceState(null,"","#"+b.dataset.m)}catch(_){}').replace('<head>','<head><script>window.__H='+JSON.stringify(h||'')+';window.__LANG='+JSON.stringify(_lg)+';<\/script>'); f.srcdoc=s; o.appendChild(bar); o.appendChild(f); document.body.appendChild(o); document.body.style.overflow='hidden'; }; if(D3){ tx(D3); } else { fetch('3d.html?v=0.322').then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(s){ D3=s; tx(s); }).catch(function(){ var m={nl:'Dit werkt nog niet zonder internet. Probeer het opnieuw als je weer internet hebt.',en:'This does not work without internet yet. Try again when you are back online.',fr:'Ceci ne fonctionne pas encore sans internet. Réessayez quand vous aurez de nouveau internet.',es:'Esto todavía no funciona sin internet. Inténtalo de nuevo cuando tengas internet.',sw:'Hii bado haifanyi kazi bila intaneti. Jaribu tena ukipata intaneti.',tw:'Intanɛt nni hɔ a, eyi nnya nyɛ adwuma. San sɔ hwɛ berɛ a wowɔ intanɛt.',su:'Yi mu walima fɔlɔ xa ɛntɛrɛnɛti mu na. A matɔ sɔnɔn xa ɛntɛrɛnɛti na.'}; tx('<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;padding:32px 20px;font:700 17px/1.5 system-ui,sans-serif;text-align:center;color:#1d2433"><p role="status">'+(m[lg()]||m.en)+'</p></body></html>'); }); } }
+ function openWorkshops(){ if(window.__heRouter&&!window.__heRouter.busy()) window.__heRouter.push('workshops'); var old0=document.getElementById('wsov'); if(old0) old0.remove(); var o=document.createElement('div'); o.id='wsov'; o.style.cssText='position:fixed;inset:0;z-index:100000;background:#fbf7ef;display:flex;flex-direction:column'; var bar=document.createElement('div'); bar.style.cssText='flex:none;padding:8px 10px;background:#fff9eb;border-bottom:2px solid #e5dcc9;display:flex;justify-content:flex-start;align-items:center;gap:10px'; var x=document.createElement('button'); x.type='button'; x.textContent=(nl()?'◀ Terug':'◀ Back'); x.style.cssText='font:inherit;font-weight:700;min-height:44px;padding:0 16px;border:2px solid #1b2030;border-radius:12px;background:#fff;color:#1b2030;cursor:pointer'; var cl=function(){ if(window.__heRouter&&!window.__heRouter.busy()&&window.__heRouter.cur()==='workshops'){ window.__heRouter.back(); return; } if(o.parentNode)o.parentNode.removeChild(o); document.body.style.overflow=''; }; x.onclick=cl; bar.appendChild(x); var f=document.createElement('iframe'); f.style.cssText='flex:1;border:0;width:100%'; f.setAttribute('title','Happy Electra Workshops'); f.src='workshops/index.html?lang='+encodeURIComponent(lg()==='nl'?'nl':'en'); o.appendChild(bar); o.appendChild(f); document.body.appendChild(o); document.body.style.overflow='hidden'; }
  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href^="3d.html"]'); if(a){ e.preventDefault(); open3d((a.getAttribute('href').split('#')[1])||''); } },true);
  window.__open3d=open3d; if(b3) b3.onclick=function(e){ if(e&&e.preventDefault)e.preventDefault(); open3d(''); };
+ window.__openWorkshops=openWorkshops; var bws=document.getElementById('bb-workshops'); if(bws) bws.onclick=function(e){ if(e&&e.preventDefault)e.preventDefault(); openWorkshops(); };
  document.addEventListener('click',function(){setTimeout(lab,0)}); window.addEventListener('load',function(){setTimeout(lab,100)}); setTimeout(lab,300); lab();
 })();
 </script>
@@ -9094,6 +9101,10 @@ setTimeout(draw,400);
       var d3=document.getElementById('d3ov');
       if(d3){ d3.remove(); document.body.style.overflow=''; }
     }
+    if(keep!=='workshops'){
+      var ws=document.getElementById('wsov');
+      if(ws){ ws.remove(); document.body.style.overflow=''; }
+    }
     if(keep!=='relax'&&keep!=='game'){
       ['bouwspel-overlay','bdm-overlay','sdr-overlay','kfk-overlay','ls-overlay','hl-overlay','groove-overlay'].forEach(function(id){ var o=document.getElementById(id); if(o){ if(window.__heStopAllAudio) window.__heStopAllAudio(); o.remove(); } });
       var eb=document.getElementById('escapebox'), be=document.getElementById('escapebtn');
@@ -9350,6 +9361,11 @@ setTimeout(draw,400);
     open:function(){ closeAll('d3'); var d3=document.getElementById('d3ov'); if((!d3||d3.dataset.m!=='')&&window.__open3d) window.__open3d(''); },
     close:function(){ closeAll(); },
     title:function(){ return D3_TIT[curLg()]||txt('#bb-3d')||'Onze machines in 3D'; }
+  };
+  ROUTES['workshops']={
+    open:function(){ closeAll('workshops'); if(!document.getElementById('wsov')&&window.__openWorkshops) window.__openWorkshops(); },
+    close:function(){ closeAll(); },
+    title:function(){ return txt('#bb-workshops')||'Workshops: Knutselen, Koken & Kletsen'; }
   };
   var D3_DEF={
     open:function(r){ closeAll('d3'); var d3=document.getElementById('d3ov'); if((!d3||d3.dataset.m!==r.mKey)&&window.__open3d) window.__open3d(r.mKey); },
@@ -10444,6 +10460,7 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
   'bi-faq':function(){ window.__panelOpen&&window.__panelOpen('faq'); },
   'bi-part':function(){ window.__panelOpen&&window.__panelOpen('part'); },
   'bi-werk':function(){ window.__panelOpen&&window.__panelOpen('werk'); },
+  'bi-workshops':function(){ var b=document.getElementById('bb-workshops'); if(b) b.click(); },
   'bi-doel':function(){ window.__panelOpen&&window.__panelOpen('doel'); },
   'bi-spel':function(){ window.__panelOpen&&window.__panelOpen('spel'); },
   'tryout':function(){ var b=document.getElementById('tryoutbtn'); if(b) b.click(); },
@@ -10475,12 +10492,12 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
  /* iconen: dezelfde als op de knoppen; wat geen eigen knop-icoon heeft, staat hier */
  function svg(p){ return 'url("data:image/svg+xml,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'>"+p+"</svg>").replace(/'/g,'%27')+'")'; }
  var IC={film:svg("<path d='M7 3.5v17l13-8.500z'/>"),regio:svg("<path d='M12 2l10 9h-3v10h-5v-6h-4v6H5V11H2z'/>"),tour:svg("<path fill-rule='evenodd' d='M3 4h18a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM10 8v8l6-4z'/>"),story7:svg("<path d='M3 4h6.500A2.500 2.500 0 0 1 12 5.500 2.500 2.500 0 0 1 14.500 4H21a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-6.500a2.500 2.500 0 0 0-2.500 1.500A2.500 2.500 0 0 0 9.500 20H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z'/>"),fig:svg("<circle cx='7' cy='8' r='4'/><circle cx='17' cy='8' r='4'/><path d='M1 21a6 6 0 0 1 11-3.300A6 6 0 0 1 23 21z'/>"),r2werk:svg("<path fill-rule='evenodd' d='M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zM10.500 6.500v11h3v-11z'/>"),escape:svg("<path fill-rule='evenodd' d='M7 7h10a5 5 0 0 1 4.900 6l-.7 3.500a2.700 2.700 0 0 1-4.700 1.200L14.800 16H9.200l-1.700 1.700a2.700 2.700 0 0 1-4.700-1.200L2.100 13A5 5 0 0 1 7 7zM7 9.500v1.500H5.500v2H7v1.500h2V13h1.500v-2H9V9.500zM16 9.500a1.300 1.300 0 1 0 0 2.600 1.300 1.300 0 0 0 0-2.600z'/>"),tryout:svg("<path d='M20 2v13.500a3.500 3.500 0 1 1-2.500-3.300V7L10 8.800v9.700a3.500 3.500 0 1 1-2.500-3.300V5z'/>"),worktoggle:svg("<path fill-rule='evenodd' d='M9 3h6a2 2 0 0 1 2 2v2h4a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a1 1 0 0 1 1-1h4V5a2 2 0 0 1 2-2zM9.300 5.300V7h5.400V5.300z'/>"),contact:svg("<path d='M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z'/>"),whatsnew:svg("<path d='M12 1.800l3.100 6.500 7.100 1-5.200 5 1.300 7.100L12 18l-6.300 3.400L7 14.300l-5.200-5 7.100-1z'/>"),'bi-john':svg("<path fill-rule='evenodd' d='M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM7 7v2h10V7zM7 11v2h10v-2zM7 15v2h6v-2z'/>")};
- var KN={'bi-doel':'#bb-doel','bi-kennis':'#kennisbtn','bi-3d':'#bb-3d','bi-prijs':'#bb-prijs','bi-faq':'#bb-faq','bi-part':'#bb-part','bi-werk':'#bb-werk','bi-spel':'#bb-spel'};
+ var KN={'bi-doel':'#bb-doel','bi-kennis':'#kennisbtn','bi-3d':'#bb-3d','bi-prijs':'#bb-prijs','bi-faq':'#bb-faq','bi-part':'#bb-part','bi-werk':'#bb-werk','bi-workshops':'#bb-workshops','bi-spel':'#bb-spel'};
  function icon(id){ var m=IC[id]; if(!m&&KN[id]){ var e=document.querySelector(KN[id]); if(e){ var c=getComputedStyle(e,'::before'); m=c.webkitMaskImage||c.maskImage; } } if(!m||m==='none') m=IC.whatsnew; return '<span class="ski" aria-hidden="true"><b style="-webkit-mask:'+m.replace(/"/g,'&quot;')+' center/contain no-repeat;mask:'+m.replace(/"/g,'&quot;')+' center/contain no-repeat"></b></span>'; }
  var SEC=[
   {k:'sk1',t:{nl:'Begin hier',en:'Start here',fr:'Commencez ici',es:'Empieza aquí',sw:'Anza hapa',tw:'Firi aseɛ wɔ ha',su:'Commencez ici'},w:['film','regio','tour','story7']},
   {k:'sk2',t:{nl:'Rondkijken',en:'Look around',fr:'Découvrir',es:'Explorar',sw:'Tazama',tw:'Hwɛ hwɛ hɔ',su:'I rabilin mato'},w:['bi-doel','bi-kennis','bi-3d','bi-john','bi-prijs','bi-faq','bi-part','bi-spel','fig']},
-  {k:'sk3',t:{nl:'Meedoen',en:'Take part',fr:'Participer',es:'Participar',sw:'Shiriki',tw:'Ka ho',su:'Participer'},w:['r2werk','bi-werk','contact']},
+  {k:'sk3',t:{nl:'Meedoen',en:'Take part',fr:'Participer',es:'Participar',sw:'Shiriki',tw:'Ka ho',su:'Participer'},w:['r2werk','bi-werk','bi-workshops','contact']},
   {k:'sk4',t:{nl:'Spelen',en:'Play',fr:'Jouer',es:'Jugar',sw:'Cheza',tw:'Di agorɔ',su:'Bere'},w:['tryout','escape']},
   {k:'sk5',t:{nl:'Jouw plek',en:'Your place',fr:'Votre espace',es:'Tu espacio',sw:'Nafasi yako',tw:'Wo deɛ',su:'Votre espace'},w:['worktoggle','whatsnew']}];
  function build(ververs){
@@ -10519,7 +10536,7 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
    {id:'bi-kennis',t:txt('#bi-kennis button')},
    {id:'bi-3d',t:l==='nl'?'Onze machines in 3D':txt('#bb-3d'),nogo:true,open3d:true,kids:['was','pers','naai','besch','start','prem','kist','tap'].map(function(k){ return {k:'d3-'+k,t:window.__d3Naam?window.__d3Naam(k):k,pl:k,geen:true}; })},
    {id:'bi-john',t:txt('#johnslot .btn')||txt('#johnslot button'),kids:chs,cnt:[chSeen,12],seen:nav.has('bi-john')||dn.has('bi-john')||chSeen>0,done:dn.has('bi-john')||chs.every(function(c){return c.done;})},
-   {id:'bi-prijs',t:txt('#bb-prijs')},{id:'bi-faq',t:txt('#bb-faq')},{id:'bi-part',t:txt('#bb-part')},{id:'bi-werk',t:txt('#bb-werk')},{id:'bi-spel',t:txt('#bb-spel')},
+   {id:'bi-prijs',t:txt('#bb-prijs')},{id:'bi-faq',t:txt('#bb-faq')},{id:'bi-part',t:txt('#bb-part')},{id:'bi-werk',t:txt('#bb-werk')},{id:'bi-workshops',t:txt('#bb-workshops')},{id:'bi-spel',t:txt('#bb-spel')},
    {id:'contact',t:txt('#hecontact h3')||({nl:'Contact',en:'Contact',fr:'Contact',es:'Contacto',sw:'Mawasiliano',tw:'Nkitahodie',su:'Xui masen'}[l]||'Contact')},
    {id:'whatsnew',t:txt('#changelogbtn .clnew')||({nl:'Wat is er nieuw?',en:'What\x27s new?',fr:'Quoi de neuf ?',es:'¿Qué hay de nuevo?',sw:'Kuna nini kipya?',tw:'Dɛn na ɛyɛ foforɔ?',su:'Fe nɛnɛe?'}[l]||'What\x27s new?')}
   ]).filter(function(x){ return x.t; });
@@ -10691,7 +10708,7 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
  function shareUrlNow(){
   var lg=(window.curUILang&&window.curUILang())||'nl';
   var h=(window.__heRouter&&window.__heRouter.cur())||'';
-  var NL_SL={'story-1min':'verhaal-1min','story':'verhaal','festival':'festival','earn':'verdienen','relax':'ontspannen','about':'over-ons','our-goal':'ons-doel','3d':'3d','all-details':'alle-details','prices':'prijslijst','faq':'veelgestelde-vragen','organisations':'organisaties','work-with-us':'werk-met-ons','rules':'spelregels','site-overview':'overzicht'};
+  var NL_SL={'story-1min':'verhaal-1min','story':'verhaal','festival':'festival','earn':'verdienen','relax':'ontspannen','about':'over-ons','our-goal':'ons-doel','3d':'3d','all-details':'alle-details','prices':'prijslijst','faq':'veelgestelde-vragen','organisations':'organisaties','work-with-us':'werk-met-ons','workshops':'workshops','rules':'spelregels','site-overview':'overzicht'};
   /* 0.261 (John 18-12): deel-adressen altijd zonder #; dieper scherm via ?r=, andere taal via ?lang= */
   var top=h.split('/')[0], rest=h.slice(top.length+1), q=[];
   if(NL_SL[top]){ if(lg!=='nl'&&lg!=='en') q.push('lang='+encodeURIComponent(lg)); if(rest) q.push('r='+encodeURIComponent(rest));

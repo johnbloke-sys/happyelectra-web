@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Electra Workshops — Knutselen, Koken &amp; Kletsen</title>
+<meta name="description" content="Knutselen, Koken &amp; Kletsen! Workshops voor jongvolwassenen, gepensioneerden met kleinkinderen, makers, scholen en ondernemers — uitvoerbaar in Nederland én in Afrika.">
+<link rel="icon" href="../icon-192.png">
+<style>
+:root{
+  --bg:#fbf7ef;
+  --paper:#fffdf8;
+  --wood:#e8cfa6;
+  --wood-dark:#c79e63;
+  --wood-deep:#7a5328;
+  --ink:#1b2030;
+  --muted:#4b556b;
+  --line:#e3dac7;
+  --sun:#f59e0b;
+  --sun-deep:#b45309;
+  --purple:#6d28d9;
+  --blue:#0369a1;
+  --pink:#be185d;
+  --orange:#c2410c;
+  --green:#15803d;
+  --red:#b91c1c;
+  --wa:#1f8a4c;
+  --wa-dark:#166534;
+  --radius:18px;
+  --shadow:0 8px 24px rgba(27,32,48,.07);
+  --shadow-lg:0 18px 40px rgba(27,32,48,.13);
+  --f-head:'Trebuchet MS','Avenir Next',system-ui,-apple-system,sans-serif;
+  --f-body:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font:16px/1.62 var(--f-body);
+  color:var(--ink);
+  background:var(--bg);
+  background-image:
+    radial-gradient(circle at 10% 6%, rgba(245,158,11,.12), transparent 34%),
+    radial-gradient(circle at 90% 12%, rgba(109,40,217,.08), transparent 32%),
+    radial-gradient(circle at 82% 80%, rgba(190,24,93,.07), transparent 34%);
+  min-height:100vh;
+}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+
+/* SVG icon system (Stijlgids Blok 7: single color, solid + cutout, no emoji) */
+.ic{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:20px;height:20px;flex:none;vertical-align:-0.22em;
+}
+.ic svg{width:100%;height:100%;display:block}
+.ic-lg{width:28px;height:28px}
+.ic-sun{color:var(--sun)}
+
+/* Ceiling Drapings (4 team colors: Paars, Blauw, Roze, Oranje) */
+.drapings{display:grid;grid-template-columns:repeat(4,1fr);height:12px}
+.drapings span:nth-child(1){background:#6d28d9}
+.drapings span:nth-child(2){background:#0369a1}
+.drapings span:nth-child(3){background:#be185d}
+.drapings span:nth-child(4){background:#c2410c}
+
+/* Top Bar */
+.topbar{
+  position:sticky;top:0;z-index:80;
+  background:rgba(251,247,239,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1.5px solid var(--line);
+}
+.topbar-in{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 16px;max-width:1120px;margin:0 auto;flex-wrap:wrap;
+}
+.brand{
+  display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+  font-weight:800;font-family:var(--f-head);letter-spacing:-.02em;font-size:1rem;
+  white-space:nowrap;min-height:44px;
+}
+.brand-dot{
+  width:34px;height:34px;border-radius:10px;background:#1b2030;color:var(--sun);
+  display:grid;place-items:center;flex:none;
+}
+.navpills{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.navpills a{
+  display:inline-flex;align-items:center;min-height:44px;
+  text-decoration:none;font-size:.8rem;font-weight:700;
+  padding:0 9px;border-radius:999px;background:#fff;border:1.5px solid var(--line);
+  color:var(--ink);transition:all .16s;white-space:nowrap;
+}
+.navpills a:hover{background:#1b2030;color:#fff;border-color:#1b2030}
+.lang-sw{
+  display:inline-flex;border:1.5px solid var(--line);border-radius:999px;
+  overflow:hidden;background:#fff;flex:none;
+}
+.lang-sw button{
+  border:0;background:transparent;min-height:44px;min-width:44px;padding:0 12px;
+  font-size:.85rem;font-weight:800;color:var(--muted);
+}
+.lang-sw button[aria-pressed="true"]{background:#1b2030;color:#fff}
+
+/* Setting Switcher Bar (Nederland <-> Afrika + 8 steden) */
+.setting-bar{
+  margin:18px 0 6px;
+  background:#fff;border:2px solid var(--line);border-radius:20px;
+  padding:14px 16px;box-shadow:var(--shadow);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.setting-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.setting-label{font-weight:800;font-size:.94rem;display:inline-flex;align-items:center;gap:8px}
+.seg{display:inline-flex;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:3px;gap:3px}
+.seg button{
+  border:0;background:transparent;min-height:44px;padding:0 16px;border-radius:11px;
+  font-weight:800;font-size:.92rem;color:var(--muted);display:inline-flex;align-items:center;gap:8px;
+}
+.seg button[aria-pressed="true"]{background:#1b2030;color:#fff}
+.city-chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.cchip{
+  border:1.5px solid var(--line);background:var(--bg);color:var(--ink);
+  min-height:36px;padding:4px 10px;border-radius:999px;font-size:.8rem;font-weight:700;
+}
+.cchip.on{background:var(--sun);color:#1b2030;border-color:var(--sun-deep)}
+
+/* Hero */
+.hero{padding:24px 0 26px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:26px;align-items:center}
+@media(max-width:840px){.hero-grid{grid-template-columns:1fr}}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 14px;border-radius:999px;
+  background:#fff;border:1.5px solid var(--sun);color:var(--sun-deep);
+  font-size:.82rem;font-weight:800;letter-spacing:.04em;
+}
+.hero h1{
+  font-family:var(--f-head);
+  font-size:clamp(2rem,4.5vw,3.2rem);
+  line-height:1.08;margin:14px 0 12px;letter-spacing:-.025em;
+}
+.hero h1 .hl{color:var(--orange)}
+.hero-sub{font-size:1.08rem;color:var(--muted);max-width:58ch;margin:0 0 18px}
+.hero-note{
+  background:#fff;border-left:4px solid var(--sun);border-radius:12px;
+  padding:11px 14px;margin:0 0 18px;font-size:.93rem;color:var(--ink);
+  box-shadow:var(--shadow);
+}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:10px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:48px;padding:10px 18px;border-radius:14px;border:2px solid transparent;
+  font-weight:800;font-size:.96rem;text-decoration:none;transition:all .16s;
+}
+.btn-dark{background:#1b2030;color:#fff}
+.btn-dark:hover{background:#2d3652;transform:translateY(-2px)}
+.btn-sun{background:var(--sun);color:#1b2030;border-color:var(--sun-deep)}
+.btn-sun:hover{filter:brightness(1.05);transform:translateY(-2px)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{background:var(--wa-dark);transform:translateY(-2px)}
+
+/* Robot Stage */
+.robot-stage{
+  position:relative;
+  background:linear-gradient(160deg,#fff9eb 0%,#f3e2be 100%);
+  border:2.5px solid var(--wood-dark);border-radius:24px;
+  padding:22px 16px 16px;box-shadow:var(--shadow-lg);text-align:center;
+}
+.robot-tag{
+  font-size:.72rem;font-weight:900;letter-spacing:.1em;
+  color:var(--wood-deep);text-transform:uppercase;
+}
+.robot-bubble{
+  background:#fff;border:2px solid #1b2030;border-radius:16px;
+  padding:11px 14px;font-size:.9rem;font-weight:700;
+  margin:10px auto 10px;max-width:310px;position:relative;
+  min-height:60px;display:flex;align-items:center;justify-content:center;
+}
+.robot-bubble::after{
+  content:'';position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);
+  border-width:10px 10px 0;border-style:solid;border-color:#1b2030 transparent transparent;
+}
+.robot-svg{
+  width:185px;max-width:74%;height:auto;cursor:pointer;outline:none;border-radius:14px;
+  transition:transform .2s;
+}
+.robot-svg:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+.robot-svg:hover{transform:scale(1.04) rotate(-1deg)}
+.robot-hint{font-size:.82rem;font-weight:700;color:var(--wood-deep);margin-top:6px}
+@keyframes pulseGlow{0%,100%{opacity:.8;transform:scale(1)}50%{opacity:1;transform:scale(1.1)}}
+.robot-heart{transform-origin:110px 138px;animation:pulseGlow 2.2s infinite}
+
+/* Sections */
+.sec{padding:38px 0}
+.sec-head{margin-bottom:22px}
+.sec-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.78rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em;
+  padding:5px 11px;border-radius:8px;margin-bottom:8px;background:#1b2030;color:#fff;
+}
+.sec h2{
+  font-family:var(--f-head);font-size:clamp(1.5rem,3vw,2.15rem);
+  margin:0;line-height:1.15;letter-spacing:-.02em;
+}
+.sec-desc{color:var(--muted);margin:8px 0 0;max-width:66ch}
+
+/* Zone 1: 6 Doelgroepen / Rollen */
+.rol-picker-bar{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  background:#fff;border:2px dashed var(--sun);border-radius:16px;
+  padding:12px 14px;margin-bottom:18px;
+}
+.rol-qbtn{
+  border:1.5px solid var(--line);background:var(--bg);border-radius:999px;
+  min-height:44px;padding:0 13px;font-size:.86rem;font-weight:700;
+  display:inline-flex;align-items:center;gap:8px;transition:all .15s;
+}
+.rol-qbtn:hover,.rol-qbtn.active{background:#1b2030;color:#fff;border-color:#1b2030}
+.roles-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.rcard{
+  background:var(--paper);border:2px solid var(--line);border-top:6px solid var(--rc,var(--sun));
+  border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;
+  justify-content:space-between;gap:14px;box-shadow:var(--shadow);
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.rcard:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--rc)}
+.rcard.spotlight{box-shadow:0 0 0 4px var(--rc),var(--shadow-lg);transform:translateY(-4px)}
+.rcard-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rcard-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.78rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--rc);background:color-mix(in srgb,var(--rc) 11%,#fff);
+  padding:5px 11px;border-radius:999px;
+}
+.rcard-num{
+  width:32px;height:32px;border-radius:50%;background:var(--rc);color:#fff;
+  font-weight:900;font-size:.95rem;display:grid;place-items:center;flex:none;
+}
+.rcard h3{font-family:var(--f-head);font-size:1.16rem;line-height:1.25;margin:10px 0 6px}
+.rcard p{margin:0;color:var(--muted);font-size:.95rem}
+.rc-focus{
+  font-size:.86rem;font-weight:700;color:var(--ink);
+  background:var(--bg);padding:9px 11px;border-radius:10px;border-left:3.5px solid var(--rc);
+}
+.rcard-btn{
+  width:100%;min-height:46px;padding:10px 14px;border-radius:12px;border:0;
+  background:#1b2030;color:#fff;font-weight:800;font-size:.94rem;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+}
+.rcard-btn:hover{background:var(--rc)}
+
+/* Zone 2: Het Programma (13:00-18:00) + Kernteam */
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+@media(max-width:780px){.team-grid{grid-template-columns:1fr}}
+.team-card{
+  background:var(--paper);border:2px solid var(--line);border-radius:18px;
+  padding:16px;box-shadow:var(--shadow);
+}
+.team-card h3{margin:8px 0 6px;font-family:var(--f-head);font-size:1.05rem;display:flex;align-items:center;gap:8px}
+.team-card p{margin:0;font-size:.9rem;color:var(--muted)}
+.phase-pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin}
+.ppill{
+  flex:0 0 auto;border:2px solid var(--line);background:#fff;border-radius:14px;
+  min-height:54px;padding:8px 14px;text-align:left;min-width:136px;transition:all .15s;
+}
+.ppill .pt{display:block;font-size:.76rem;font-weight:900;color:var(--sun-deep)}
+.ppill .pn{display:block;font-size:.9rem;font-weight:800;color:var(--ink)}
+.ppill.active{background:#1b2030;border-color:#1b2030}
+.ppill.active .pt{color:var(--sun)}
+.ppill.active .pn{color:#fff}
+.phase-detail{
+  margin-top:10px;background:var(--paper);border:2px solid var(--line);
+  border-radius:20px;padding:22px;box-shadow:var(--shadow);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:start;
+}
+@media(max-width:740px){.phase-detail{grid-template-columns:1fr}}
+.phase-meta{
+  background:var(--bg);border-radius:14px;padding:14px;border:1.5px solid var(--line);
+  font-size:.9rem;display:grid;gap:8px;
+}
+.ctx-tip{
+  margin-top:12px;padding:11px 14px;border-radius:12px;
+  background:#fff8eb;border:1.5px solid var(--sun);font-size:.92rem;
+}
+
+/* Zone 3: Laser-Cut Wooden String Games */
+.wood-panel{
+  background:
+    repeating-linear-gradient(90deg, rgba(122,83,40,.04) 0px, rgba(122,83,40,.04) 2px, transparent 2px, transparent 14px),
+    linear-gradient(145deg,#eed6ad 0%,#dfb87c 100%);
+  border:4px solid #8a5e2d;border-radius:22px;padding:20px;box-shadow:var(--shadow-lg);
+}
+.wood-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.wtab{
+  border:2px solid #7a5328;background:rgba(255,253,248,.86);color:#4a2f12;
+  min-height:46px;padding:0 16px;border-radius:12px;font-weight:800;font-size:.94rem;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.wtab[aria-selected="true"]{background:#4a2f12;color:#fffdf8}
+.string-board{
+  background:rgba(255,248,232,.56);border:2px dashed rgba(122,83,40,.45);
+  border-radius:16px;padding:14px;
+}
+.string-svg{width:100%;height:auto;display:block;max-height:300px;user-select:none}
+.snode{cursor:pointer}
+.snode:hover .snode-ring{stroke-width:5}
+.string-status{
+  margin-top:14px;padding:13px 16px;border-radius:14px;background:#fffdf8;
+  border:2px solid #8a5e2d;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;font-weight:700;
+}
+.string-status.ok{background:#ecfdf5;border-color:var(--green);color:#14532d}
+.string-status.slack{background:#fef2f2;border-color:var(--red);color:#7f1d1d}
+.string-reset{
+  border:1.5px solid currentColor;background:transparent;color:inherit;
+  border-radius:10px;min-height:44px;padding:0 14px;font-weight:800;font-size:.86rem;
+}
+
+/* Zone 4: Stemborden & Kook-vergelijking */
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){.demo-grid{grid-template-columns:1fr}}
+.card-box{
+  background:var(--paper);border:2px solid var(--line);border-radius:20px;
+  padding:20px;box-shadow:var(--shadow);
+}
+.quiz-stmt{
+  font-family:var(--f-head);font-size:1.1rem;font-weight:800;
+  background:var(--bg);border-left:5px solid var(--sun);
+  padding:13px 15px;border-radius:12px;margin:12px 0;
+}
+.paddle-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.paddle{
+  border:0;border-radius:14px;min-height:60px;padding:12px;font-weight:900;font-size:1rem;
+  color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  box-shadow:0 5px 0 rgba(0,0,0,.18);transition:transform .12s;
+}
+.paddle:active{transform:translateY(3px)}
+.paddle.green{background:var(--green)}
+.paddle.red{background:var(--red)}
+.quiz-fb{
+  min-height:76px;padding:12px 14px;border-radius:12px;
+  background:#fff8eb;border:1.5px solid #fcd34d;font-size:.94rem;
+}
+.quiz-dots{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.qdot{
+  border:1.5px solid var(--line);background:#fff;border-radius:999px;
+  min-height:44px;padding:0 14px;font-size:.84rem;font-weight:800;
+}
+.qdot.cur{background:#1b2030;color:#fff;border-color:#1b2030}
+
+.compare-bars{display:grid;gap:12px;margin:14px 0}
+.cbar-label{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:.9rem;margin-bottom:4px;flex-wrap:wrap}
+.cbar-track{height:24px;background:#eef2f7;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.cbar-fill{height:100%;border-radius:999px;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;color:#fff;font-size:.78rem;font-weight:900}
+.dial-box{margin-top:16px;padding:16px;border-radius:16px;background:#1b2030;color:#fff}
+.dial-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.watt-badge{
+  font-family:monospace;font-size:1.35rem;font-weight:900;color:#fbbf24;
+  background:rgba(251,191,36,.12);padding:4px 12px;border-radius:10px;
+  border:1px solid rgba(251,191,36,.4);
+}
+.dial-slider{width:100%;margin:12px 0 8px;accent-color:var(--sun);height:12px;cursor:pointer}
+.dial-mode{font-size:.92rem;color:#e2e8f0;min-height:48px}
+
+/* Zone 5: 4 Mystery Boxes */
+.boxes-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:860px){.boxes-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.boxes-grid{grid-template-columns:1fr}}
+.mbox{
+  position:relative;border:2.5px solid var(--bc);border-radius:18px;background:#fff;
+  padding:20px 14px 16px;text-align:left;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:6px;min-height:124px;
+}
+.mbox.open{background:color-mix(in srgb,var(--bc) 7%,#fff);box-shadow:0 0 0 3px var(--bc),var(--shadow-lg)}
+.mbox-tape{
+  position:absolute;top:-11px;left:50%;transform:translateX(-50%);
+  background:var(--bc);color:#fff;font-size:.72rem;font-weight:900;
+  letter-spacing:.06em;padding:3px 12px;border-radius:6px;text-transform:uppercase;white-space:nowrap;
+}
+.mbox h3{margin:6px 0 0;font-family:var(--f-head);font-size:1.06rem}
+.mbox small{color:var(--muted);font-weight:600}
+.mbox-drawer{
+  margin-top:14px;background:var(--paper);border:2.5px solid var(--line);
+  border-radius:20px;padding:20px;box-shadow:var(--shadow);
+}
+.bags-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0}
+.bag-card{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:14px}
+.bag-card h4{margin:0 0 6px;font-size:.96rem}
+.bag-card p{margin:0;font-size:.88rem;color:var(--muted)}
+.golden-rule{
+  display:inline-flex;align-items:center;gap:8px;background:#fef3c7;
+  border:1.5px solid var(--sun);color:#78350f;padding:7px 12px;border-radius:10px;
+  font-weight:800;font-size:.86rem;
+}
+
+/* Zone 6: Parkeerplaats Boom & Meedoen */
+.bottom-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:20px}
+@media(max-width:860px){.bottom-grid{grid-template-columns:1fr}}
+.tree-box{
+  background:linear-gradient(180deg,#f0fdf4 0%,#fef9ec 100%);
+  border:2.5px solid #86efac;border-radius:22px;padding:20px;box-shadow:var(--shadow);
+}
+.tree-notes{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tnote{
+  background:#fef08a;color:#422006;padding:10px 12px;border-radius:10px;
+  font-size:.86rem;font-weight:700;max-width:215px;
+  box-shadow:0 4px 10px rgba(0,0,0,.07);border-top:4px solid #ca8a04;
+}
+.tnote small{display:block;font-size:.74rem;opacity:.75;margin-top:4px}
+.tree-form{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tree-form input{
+  flex:1 1 200px;min-height:46px;padding:10px 14px;border-radius:12px;
+  border:2px solid #bbf7d0;background:#fff;font:inherit;
+}
+.investor-box{
+  background:#1b2030;color:#fff;border-radius:22px;padding:22px;
+  box-shadow:var(--shadow-lg);display:flex;flex-direction:column;justify-content:space-between;gap:16px;
+}
+.inv-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:500px){.inv-cards{grid-template-columns:1fr}}
+.inv-card{
+  background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.16);
+  border-radius:14px;padding:14px;
+}
+.inv-price{font-family:var(--f-head);font-size:1.75rem;font-weight:900;color:#fbbf24}
+.inv-card h4{margin:4px 0 6px;font-size:.98rem}
+.inv-card p{margin:0;font-size:.86rem;color:#cbd5e1}
+.split3{
+  background:rgba(245,158,11,.14);border:1.5px solid rgba(245,158,11,.45);
+  border-radius:14px;padding:12px 14px;font-size:.9rem;color:#fef3c7;
+}
+
+/* Modal */
+.modal-bg{
+  position:fixed;inset:0;z-index:200;background:rgba(15,23,42,.66);
+  backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px;
+}
+.modal-bg.open{display:flex}
+.modal-win{
+  background:#fff;border-radius:20px;max-width:580px;width:100%;
+  max-height:90vh;overflow-y:auto;box-shadow:0 24px 56px rgba(0,0,0,.3);position:relative;
+}
+.modal-hdr{
+  padding:20px 56px 18px 22px;color:#fff;font-family:var(--f-head);
+  font-weight:800;font-size:1.12rem;line-height:1.3;
+}
+.modal-x{
+  position:absolute;top:10px;right:12px;width:44px;height:44px;border-radius:50%;
+  border:0;background:rgba(255,255,255,.22);color:#fff;font-size:1.5rem;display:grid;place-items:center;
+}
+.modal-x:hover{background:rgba(255,255,255,.38)}
+.modal-bd{padding:22px}
+.modal-steps{padding-left:20px;margin:0 0 16px}
+.modal-steps li{margin-bottom:10px;color:#334155}
+.modal-close-tag{
+  font-style:italic;font-weight:800;color:var(--ink);
+  border-top:1.5px solid var(--line);padding-top:12px;margin:0 0 16px;
+}
+.foot{
+  text-align:center;padding:28px 16px 44px;color:var(--muted);font-size:.9rem;
+  border-top:1.5px solid var(--line);margin-top:24px;
+}
+</style>
+</head>
+<body>
+
+<div class="drapings" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a href="../" class="brand">
+      <span class="brand-dot" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+      </span>
+      <span>Hi Happy Electra · <span data-i18n="brandSub">Workshops</span></span>
+    </a>
+    <nav class="navpills" aria-label="Workshop onderdelen">
+      <a href="#rollen" data-i18n="navRoles">6 Doelgroepen</a>
+      <a href="#programma" data-i18n="navDay">Programma</a>
+      <a href="#touwtjes" data-i18n="navStrings">Touwtjespellen</a>
+      <a href="#demo" data-i18n="navDemo">Kook-test</a>
+      <a href="#dozen" data-i18n="navBoxes">4 Dozen</a>
+      <a href="#boom" data-i18n="navTree">Ideeënboom</a>
+    </nav>
+    <div class="lang-sw" role="group" aria-label="Taal / Language">
+      <button type="button" id="l-nl" aria-pressed="true">NL</button>
+      <button type="button" id="l-en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- LIVE SETTING SWITCHER: NEDERLAND <-> AFRIKA (8 STEDEN) -->
+  <div class="setting-bar" aria-label="Kies workshop-omgeving">
+    <div class="setting-left">
+      <span class="setting-label">
+        <span class="ic ic-sun" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a14 14 0 0 1 0 20M12 2a14 14 0 0 0 0 20" stroke="#fff" stroke-width="1.8" fill="none"/></svg></span>
+        <span data-i18n="setLbl">Waar wil je de workshop zien?</span>
+      </span>
+      <div class="seg" role="group" aria-label="Regio">
+        <button type="button" id="ctx-nl" aria-pressed="true" data-i18n="ctxNl">Nederland</button>
+        <button type="button" id="ctx-af" aria-pressed="false" data-i18n="ctxAf">Afrika (8 steden)</button>
+      </div>
+    </div>
+    <div class="city-chips" id="cityChips"></div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow" id="heroEyebrow"></span>
+        <h1 data-i18n="heroTitle"><span class="hl">Knutselen, Koken &amp; Kletsen!</span></h1>
+        <p class="hero-sub" id="heroSub"></p>
+        <p class="hero-note" data-i18n="heroHonest">
+          <b>Eerlijk vooraf:</b> we testen samen wat werkt en wat nog beter kan — in Nederland én in Afrika. Zo leren we van elkaar, op gelijke voet.
+        </p>
+        <div class="hero-ctas">
+          <a href="#rollen" class="btn btn-sun" data-i18n="ctaRole">Kies wat bij jou past</a>
+          <a href="#programma" class="btn btn-dark" data-i18n="ctaProg">Bekijk het programma (13:00–18:00)</a>
+          <a href="https://wa.me/31633055839?text=Hallo%20John%2C%20ik%20ben%20benieuwd%20naar%20de%20Hi%20Happy%20Electra%20workshops!" target="_blank" rel="noopener" class="btn btn-wa">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg></span>
+            <span data-i18n="ctaWa">WhatsApp John</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive 160cm Wooden Robot Display -->
+      <div class="robot-stage">
+        <div class="robot-tag" id="robotTag">HOUTEN ROBOT DISPLAY · 160 CM TRIPLEX</div>
+        <div class="robot-bubble" id="robotMsg"></div>
+        <svg class="robot-svg" id="robotBtn" viewBox="0 0 220 270" role="button" tabindex="0" aria-label="Tik op de houten workshop-robot">
+          <line x1="110" y1="34" x2="110" y2="12" stroke="#7a5328" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="110" cy="10" r="8" fill="#f59e0b" stroke="#7a5328" stroke-width="3"/>
+          <rect x="64" y="34" width="92" height="62" rx="14" fill="#e8cfa6" stroke="#7a5328" stroke-width="4"/>
+          <circle cx="90" cy="62" r="10" fill="#1b2030"/><circle cx="93" cy="59" r="3.5" fill="#fbbf24"/>
+          <circle cx="130" cy="62" r="10" fill="#1b2030"/><circle cx="133" cy="59" r="3.5" fill="#fbbf24"/>
+          <path d="M88 81 Q110 92 132 81" fill="none" stroke="#7a5328" stroke-width="4" stroke-linecap="round"/>
+          <rect x="96" y="96" width="28" height="12" fill="#c79e63" stroke="#7a5328" stroke-width="3"/>
+          <rect x="52" y="108" width="116" height="92" rx="16" fill="#e8cfa6" stroke="#7a5328" stroke-width="4"/>
+          <g class="robot-heart">
+            <circle cx="110" cy="138" r="18" fill="#f59e0b" stroke="#7a5328" stroke-width="3"/>
+            <path d="M112 126 L103 140 L111 140 L108 150 L118 136 L110 136 Z" fill="#fff"/>
+          </g>
+          <rect x="60" y="166" width="100" height="22" rx="6" fill="#fffdf8" stroke="#7a5328" stroke-width="2.5"/>
+          <text id="robotChestTxt" x="110" y="180" text-anchor="middle" font-size="8.2" font-weight="900" fill="#7a5328" font-family="sans-serif">WORKSHOP KAARTEN</text>
+          <rect x="20" y="118" width="28" height="62" rx="12" fill="#dfb87c" stroke="#7a5328" stroke-width="4"/>
+          <rect x="172" y="118" width="28" height="62" rx="12" fill="#dfb87c" stroke="#7a5328" stroke-width="4"/>
+          <rect x="68" y="200" width="32" height="52" rx="10" fill="#c79e63" stroke="#7a5328" stroke-width="4"/>
+          <rect x="120" y="200" width="32" height="52" rx="10" fill="#c79e63" stroke="#7a5328" stroke-width="4"/>
+          <rect x="58" y="246" width="46" height="14" rx="6" fill="#7a5328"/>
+          <rect x="116" y="246" width="46" height="14" rx="6" fill="#7a5328"/>
+        </svg>
+        <div class="robot-hint" data-i18n="robotHint">Tik op de robot voor een kijkje achter de schermen</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZONE 1: 6 DOELGROEPEN (INCL. JONGVOLWASSENEN & GEPENSIONEERDEN MET KLEINKINDEREN) -->
+  <section class="sec" id="rollen">
+    <div class="sec-head">
+      <span class="sec-tag" data-i18n="z1Tag">Voor Jong &amp; Oud · Nederland &amp; Afrika</span>
+      <h2 data-i18n="z1Title">Welke plek past bij jou?</h2>
+      <p class="sec-desc" data-i18n="z1Desc">
+        Of je nu als jongvolwassene zelf een workshop wilt begeleiden, met je kleinkind een middag wilt knutselen en koken, of met je klas iets echts wilt testen: iedereen doet mee op zijn eigen manier.
+      </p>
+    </div>
+
+    <div class="rol-picker-bar" id="pickerBar"></div>
+    <div class="roles-grid" id="rolesGrid"></div>
+  </section>
+
+  <!-- ZONE 2: HET PROGRAMMA (13:00 - 18:00) + KERNTEAM -->
+  <section class="sec" id="programma">
+    <div class="sec-head">
+      <span class="sec-tag" data-i18n="z5Tag">Het Programma · Direct uitvoerbaar in NL én Afrika</span>
+      <h2 data-i18n="z5Title">Een middag stap voor stap (13:00 – 18:00)</h2>
+      <p class="sec-desc" data-i18n="z5Desc">
+        Drie mensen leiden samen een groep van maximaal 20 deelnemers — jongvolwassenen kunnen deze rollen na één keer meedraaien zelf overnemen. Tik op een fase voor het draaiboek én de praktijktip voor Nederland of Afrika.
+      </p>
+    </div>
+
+    <div class="team-grid" id="teamGrid"></div>
+    <div class="phase-pills" id="phasePills" role="tablist"></div>
+    <div class="phase-detail" id="phaseDetail"></div>
+  </section>
+
+  <!-- ZONE 3: SPEELBARE HOUTEN TOUWTJESPELLEN -->
+  <section class="sec" id="touwtjes">
+    <div class="sec-head">
+      <span class="sec-tag" data-i18n="z2Tag">Spelend leren · 40×60 cm triplex</span>
+      <h2 data-i18n="z2Title">Probeer zelf: The Power Path &amp; The Business Path</h2>
+      <p class="sec-desc" data-i18n="z2Desc">
+        Geen lange uitleg op papier: op twee houten borden leg je zelf een touwtje. Neem je de korte weg, dan hangt het touwtje slap. Pas via de juiste tussenstap staat de lijn strak.
+      </p>
+    </div>
+
+    <div class="wood-panel">
+      <div class="wood-tabs" role="tablist">
+        <button type="button" class="wtab" id="tabPower" role="tab" aria-selected="true" data-i18n="tabPower">The Power Path (Stroom)</button>
+        <button type="button" class="wtab" id="tabBusiness" role="tab" aria-selected="false" data-i18n="tabBusiness">The Business Path (Samenwerken)</button>
+      </div>
+      <div class="string-board">
+        <svg class="string-svg" id="stringSvg" viewBox="0 0 760 290" aria-label="Interactief touwtjespel"></svg>
+        <div class="string-status" id="stringStatus">
+          <span id="stringMsg"></span>
+          <button type="button" class="string-reset" id="stringReset">Opnieuw leggen</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZONE 4: STEMBORDEN & KOOK-VERGELIJKING -->
+  <section class="sec" id="demo">
+    <div class="sec-head">
+      <span class="sec-tag" data-i18n="z3Tag">Samen ontdekken · Meten is weten</span>
+      <h2 data-i18n="z3Title">Stemborden &amp; de Kook-test</h2>
+      <p class="sec-desc" data-i18n="z3Desc">
+        We beginnen niet met een preek, maar met nieuwsgierigheid. Iedereen pakt een groen/rood stembordje en daarna testen we samen op de energiemeter wat koken op stroom kost vergeleken met houtskool.
+      </p>
+    </div>
+
+    <div class="demo-grid">
+      <div class="card-box">
+        <h3 style="margin:0 0 4px;font-family:var(--f-head)" data-i18n="quizH">Pak je Stembord (Groen / Rood)</h3>
+        <p style="margin:0;color:var(--muted);font-size:.9rem" data-i18n="quizSub">Wat denk jij? Kies Groen (Eens) of Rood (Oneens) bij 3 vragen uit de workshop:</p>
+        <div class="quiz-stmt" id="quizStmt"></div>
+        <div class="paddle-row">
+          <button type="button" class="paddle green" id="voteGreen"></button>
+          <button type="button" class="paddle red" id="voteRed"></button>
+        </div>
+        <div class="quiz-fb" id="quizFb"></div>
+        <div class="quiz-dots" id="quizDots"></div>
+      </div>
+
+      <div class="card-box">
+        <h3 style="margin:0 0 4px;font-family:var(--f-head)" data-i18n="meterH">Wat kost één maaltijd rijst?</h3>
+        <p style="margin:0;color:var(--muted);font-size:.9rem" data-i18n="meterSub">Richtgetallen die we tijdens de workshop zelf nameten op een energiemeter:</p>
+
+        <div class="compare-bars">
+          <div>
+            <div class="cbar-label"><span data-i18n="bar1L">Houtskoolstoof</span><span style="color:#b91c1c" data-i18n="bar1R">ca. € 0,80 / maaltijd · Rook</span></div>
+            <div class="cbar-track"><div class="cbar-fill" style="width:100%;background:#b91c1c" data-i18n="bar1F">ca. 80 cent</div></div>
+          </div>
+          <div>
+            <div class="cbar-label"><span data-i18n="bar2L">Alles-Koker (ca. 0,5 kWh)</span><span style="color:#15803d" data-i18n="bar2R">ca. € 0,20 / maaltijd · Geen rook</span></div>
+            <div class="cbar-track"><div class="cbar-fill" style="width:25%;background:#15803d" data-i18n="bar2F">ca. 20 cent</div></div>
+          </div>
+        </div>
+
+        <div class="dial-box">
+          <div class="dial-top">
+            <div>
+              <strong data-i18n="dialTitle">Draai zelf aan de Vermogensregelaar</strong>
+              <div style="font-size:.82rem;color:#cbd5e1" data-i18n="dialSub">Zo verandert een gewone rijstkoker in een Alles-Koker:</div>
+            </div>
+            <span class="watt-badge" id="wattVal">800 W</span>
+          </div>
+          <input type="range" min="150" max="800" step="50" value="800" class="dial-slider" id="wattSlider" aria-label="Vermogensregelaar Wattage">
+          <div class="dial-mode" id="dialMode"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZONE 5: DE 4 MYSTERY BOXES -->
+  <section class="sec" id="dozen">
+    <div class="sec-head">
+      <span class="sec-tag" data-i18n="z4Tag">4 Teams · Bananendozen werken overal</span>
+      <h2 data-i18n="z4Title">Open de 4 Mystery Boxes</h2>
+      <p class="sec-desc" data-i18n="z4Desc">
+        Stevige bananendozen zijn overal ter wereld gratis te krijgen en precies even groot — ideaal voor workshops in Nederland én in Afrika. Klik op een kleur om de doos te openen.
+      </p>
+    </div>
+
+    <div class="boxes-grid" id="boxesGrid"></div>
+    <div class="mbox-drawer" id="boxDrawer"></div>
+  </section>
+
+  <!-- ZONE 6: IDEEËNBOOM & MEEDOEN -->
+  <section class="sec" id="boom">
+    <div class="bottom-grid">
+      <div class="tree-box">
+        <span class="sec-tag" style="background:#15803d" data-i18n="treeTag">De Parkeerplaats Boom (1,5 m triplex)</span>
+        <h2 style="margin:6px 0 6px" data-i18n="treeTitle">Hang jouw idee of vraag aan een tak</h2>
+        <p style="margin:0;color:var(--muted);font-size:.93rem" data-i18n="treeDesc">
+          Tijdens de workshop hangen deelnemers alle ideeën, verbeterpunten en vragen met touwtjes aan onze houten boom. Zo nemen we elke suggestie mee naar de volgende versie.
+        </p>
+        <div class="tree-notes" id="treeNotes"></div>
+        <form class="tree-form" id="treeForm">
+          <input type="text" id="treeInput" maxlength="120" required>
+          <button type="submit" class="btn btn-dark" data-i18n="treeAdd">Hang op</button>
+        </form>
+      </div>
+
+      <div class="investor-box">
+        <div>
+          <span class="sec-tag" style="background:var(--sun);color:#1b2030" data-i18n="invTag">Samenwerken op gelijke voet</span>
+          <h2 style="margin:8px 0 8px;color:#fff" data-i18n="invTitle">Meedoen of mee-bouwen?</h2>
+          <p style="margin:0 0 16px;color:#cbd5e1;font-size:.94rem" data-i18n="invDesc">
+            Lokale elektriciens en ondernemers hebben de kennis en de energie — vaak ontbreekt alleen de eerste voorraad om te starten. Wil je naast meedoen ook een eerste set mogelijk maken?
+          </p>
+          <div class="inv-cards">
+            <div class="inv-card">
+              <div class="inv-price">€ 25</div>
+              <h4 data-i18n="inv1H">1 Startpakket</h4>
+              <p data-i18n="inv1P">Voor de onderdelen van één set die in de workshop wordt gebouwd en gecontroleerd.</p>
+            </div>
+            <div class="inv-card">
+              <div class="inv-price">€ 50</div>
+              <h4 data-i18n="inv2H">1 Opleidingsplek</h4>
+              <p data-i18n="inv2P">Voor een complete Bouw-, Kook- &amp; Verhuurtraining van een lokale ondernemer.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="split3" data-i18n="split3">
+          <b>Zo blijft onderhoud betaalbaar:</b> het idee dat we testen is een maandbedrag van <b>€ 3 per huishouden</b> — waarvan <b>€ 1,50 naar de lokale elektricien</b> gaat voor service en <b>€ 1,50 naar het project</b>.
+        </div>
+
+        <a href="https://wa.me/31633055839?text=Hallo%20John%2C%20ik%20wil%20graag%20meedoen%20of%20een%20workshop%20mee-organiseren!" target="_blank" rel="noopener" class="btn btn-wa" style="width:100%">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg></span>
+          <span data-i18n="invWa">Stuur John een bericht via WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <strong>Hi Happy Electra · Workshops</strong> — <span data-i18n="footLoc">Nederland &amp; Afrika (Kumasi · Conakry · Kitale · Nairobi · Dakar · Lagos · Kampala · Kigali)</span><br>
+    <span style="font-size:.85rem"><span data-i18n="footPeople">John &amp; Viviana (Vief) werken samen met deelnemers op afstand en op locatie</span> · <a href="https://happyelectra.africa/" style="text-decoration:underline">happyelectra.africa</a></span>
+  </div>
+</footer>
+
+<!-- ROLE MISSION MODAL -->
+<div class="modal-bg" id="roleModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-win">
+    <div class="modal-hdr" id="modalHdr">
+      <span id="modalTitle"></span>
+      <button type="button" class="modal-x" id="modalClose" aria-label="Sluiten">&times;</button>
+    </div>
+    <div class="modal-bd">
+      <ol class="modal-steps" id="modalSteps"></ol>
+      <p class="modal-close-tag" id="modalClosing"></p>
+      <a href="#" target="_blank" rel="noopener" class="btn btn-wa" id="modalWa" style="width:100%">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg></span>
+        <span id="modalWaTxt">WhatsApp John</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const PHONE = '31633055839';
+  let lang = (window.__LANG === 'en' || new URLSearchParams(location.search).get('lang') === 'en') ? 'en' : 'nl';
+  let ctx = 'nl'; // 'nl' | 'af'
+  let activeCity = 'kumasi';
+
+  const CITIES = [
+    {k:'kumasi', n:'Kumasi', c:{nl:'Ghana',en:'Ghana'}, pay:'MoMo', dish:{nl:'Ampesi (yam) & Moin Moin', en:'Ampesi (yam) & Moin Moin'}},
+    {k:'conakry', n:'Conakry', c:{nl:'Guinee',en:'Guinea'}, pay:'Orange Money', dish:{nl:'Rijst & pindasaus', en:'Rice & peanut sauce'}},
+    {k:'kitale', n:'Kitale', c:{nl:'Kenia',en:'Kenya'}, pay:'M-Pesa', dish:{nl:'Ugali & sukuma wiki', en:'Ugali & sukuma wiki'}},
+    {k:'nairobi', n:'Nairobi', c:{nl:'Kenia',en:'Kenya'}, pay:'M-Pesa', dish:{nl:'Githeri & rijst', en:'Githeri & rice'}},
+    {k:'dakar', n:'Dakar', c:{nl:'Senegal',en:'Senegal'}, pay:'Wave / Orange Money', dish:{nl:'Thieboudienne & rijst', en:'Thieboudienne & rice'}},
+    {k:'lagos', n:'Lagos', c:{nl:'Nigeria',en:'Nigeria'}, pay:'OPay / MoMo', dish:{nl:'Jollof-rijst & Moin Moin', en:'Jollof rice & Moin Moin'}},
+    {k:'kampala', n:'Kampala', c:{nl:'Oeganda',en:'Uganda'}, pay:'MoMo / Airtel', dish:{nl:'Matoke & bonen', en:'Matoke & beans'}},
+    {k:'kigali', n:'Kigali', c:{nl:'Rwanda',en:'Rwanda'}, pay:'MoMo / Airtel', dish:{nl:'Isombe & rijst', en:'Isombe & rice'}}
+  ];
+
+  // Clean single-color SVG icons (Stijlgids Blok 7)
+  const SVG_IC = {
+    lead:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0z"/><path d="M12 13v5M9.5 15.5h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    family:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="7.5" r="3.5"/><circle cx="16.5" cy="10" r="2.7"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0zM12 20a4.5 4.5 0 0 1 9 0z"/></svg>',
+    wrench:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="16" cy="8" r="6"/><path d="M2.2 19l2.8 2.8 9.8-9.8-2.8-2.8z"/><path d="M16 8l6-6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
+    school:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L2 8.5 12 14l10-5.5z"/><path d="M6 12v5.5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V12l-6 3.3z"/></svg>',
+    creative:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10c0-1.6-1.2-2.5-2.6-2.5h-2a2 2 0 0 1-1.9-2.6A7 7 0 0 0 12 2z"/><circle cx="8" cy="10" r="1.4" fill="#fff"/><circle cx="12" cy="7.5" r="1.4" fill="#fff"/><circle cx="7.5" cy="14.5" r="1.4" fill="#fff"/></svg>',
+    compass:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M15.5 8.5l-2 5.5-5.5 2 2-5.5z" fill="#fff"/></svg>',
+    cook:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="10" width="18" height="9" rx="3"/><path d="M7 10V8a5 5 0 0 1 10 0v2"/><path d="M9 5V3M12 4.5V2.5M15 5V3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    box:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10" stroke="#fff" stroke-width="1.8" fill="none"/></svg>'
+  };
+  function ic(name){ return `<span class="ic" aria-hidden="true">${SVG_IC[name]||SVG_IC.lead}</span>`; }
+
+  const I18N = {
+    nl: {
+      brandSub:'Workshops', navRoles:'6 Doelgroepen', navDay:'Programma', navStrings:'Touwtjespellen', navDemo:'Kook-test', navBoxes:'4 Dozen', navTree:'Ideeënboom',
+      setLbl:'Waar wil je de workshop zien?', ctxNl:'Nederland', ctxAf:'Afrika (8 steden)',
+      heroTitle:'<span class="hl">Knutselen, Koken &amp; Kletsen!</span>',
+      heroHonest:'<b>Eerlijk vooraf:</b> we testen samen wat werkt en wat nog beter kan — in Nederland én in Afrika. Zo leren we van elkaar, op gelijke voet.',
+      ctaRole:'Kies wat bij jou past', ctaProg:'Bekijk het programma (13:00–18:00)', ctaWa:'WhatsApp John',
+      robotHint:'Tik op de robot voor een kijkje achter de schermen',
+      z1Tag:'Voor Jong &amp; Oud · Nederland &amp; Afrika', z1Title:'Welke plek past bij jou?',
+      z1Desc:'Of je nu als jongvolwassene zelf een workshop wilt begeleiden, met je kleinkind een middag wilt knutselen en koken, of met je klas iets echts wilt testen: iedereen doet mee op zijn eigen manier.',
+      z5Tag:'Het Programma · Direct uitvoerbaar in NL én Afrika', z5Title:'Een middag stap voor stap (13:00 – 18:00)',
+      z5Desc:'Drie mensen leiden samen een groep van maximaal 20 deelnemers — jongvolwassenen kunnen deze rollen na één keer meedraaien zelf overnemen. Tik op een fase voor het draaiboek én de praktijktip.',
+      z2Tag:'Spelend leren · 40×60 cm triplex', z2Title:'Probeer zelf: The Power Path &amp; The Business Path',
+      z2Desc:'Geen lange uitleg op papier: op twee houten borden leg je zelf een touwtje. Neem je de korte weg, dan hangt het touwtje slap. Pas via de juiste tussenstap staat de lijn strak.',
+      tabPower:'The Power Path (Stroom)', tabBusiness:'The Business Path (Samenwerken)',
+      z3Tag:'Samen ontdekken · Meten is weten', z3Title:'Stemborden &amp; de Kook-test',
+      z3Desc:'We beginnen niet met een preek, maar met nieuwsgierigheid. Iedereen pakt een groen/rood stembordje en daarna testen we samen op de energiemeter wat koken op stroom kost vergeleken met houtskool.',
+      quizH:'Pak je Stembord (Groen / Rood)', quizSub:'Wat denk jij? Kies Groen (Eens) of Rood (Oneens) bij 3 vragen uit de workshop:',
+      meterH:'Wat kost één maaltijd rijst?', meterSub:'Richtgetallen die we tijdens de workshop zelf nameten op een energiemeter:',
+      bar1L:'Houtskoolstoof', bar1R:'ca. € 0,80 / maaltijd · Rook', bar1F:'ca. 80 cent',
+      bar2L:'Alles-Koker (ca. 0,5 kWh)', bar2R:'ca. € 0,20 / maaltijd · Geen rook', bar2F:'ca. 20 cent',
+      dialTitle:'Draai zelf aan de Vermogensregelaar', dialSub:'Zo verandert een gewone rijstkoker in een Alles-Koker:',
+      z4Tag:'4 Teams · Bananendozen werken overal', z4Title:'Open de 4 Mystery Boxes',
+      z4Desc:'Stevige bananendozen zijn overal ter wereld gratis te krijgen en precies even groot — ideaal voor workshops in Nederland én in Afrika. Klik op een kleur om de doos te openen.',
+      treeTag:'De Parkeerplaats Boom (1,5 m triplex)', treeTitle:'Hang jouw idee of vraag aan een tak',
+      treeDesc:'Tijdens de workshop hangen deelnemers alle ideeën, verbeterpunten en vragen met touwtjes aan onze houten boom. Zo nemen we elke suggestie mee naar de volgende versie.',
+      treeAdd:'Hang op',
+      invTag:'Samenwerken op gelijke voet', invTitle:'Meedoen of mee-bouwen?',
+      invDesc:'Lokale elektriciens en ondernemers hebben de kennis en de energie — vaak ontbreekt alleen de eerste voorraad om te starten. Wil je naast meedoen ook een eerste set mogelijk maken?',
+      inv1H:'1 Startpakket', inv1P:'Voor de onderdelen van één set die in de workshop wordt gebouwd en gecontroleerd.',
+      inv2H:'1 Opleidingsplek', inv2P:'Voor een complete Bouw-, Kook- &amp; Verhuurtraining van een lokale ondernemer.',
+      split3:'<b>Zo blijft onderhoud betaalbaar:</b> het idee dat we testen is een maandbedrag van <b>€ 3 per huishouden</b> — waarvan <b>€ 1,50 naar de lokale elektricien</b> gaat voor service en <b>€ 1,50 naar het project</b>.',
+      invWa:'Stuur John een bericht via WhatsApp',
+      footLoc:'Nederland &amp; Afrika (Kumasi · Conakry · Kitale · Nairobi · Dakar · Lagos · Kampala · Kigali)',
+      footPeople:'John &amp; Viviana (Vief) werken samen met deelnemers op afstand en op locatie'
+    },
+    en: {
+      brandSub:'Workshops', navRoles:'6 Audiences', navDay:'Program', navStrings:'String Games', navDemo:'Cook Test', navBoxes:'4 Boxes', navTree:'Idea Tree',
+      setLbl:'Where would you like to view the workshop?', ctxNl:'Netherlands', ctxAf:'Africa (8 cities)',
+      heroTitle:'<span class="hl">Build, Cook &amp; Connect!</span>',
+      heroHonest:'<b>Honest up front:</b> together we test what works and what can be improved — in the Netherlands and across Africa. We learn from each other as equals.',
+      ctaRole:'Find your role', ctaProg:'View the program (13:00–18:00)', ctaWa:'WhatsApp John',
+      robotHint:'Tap the robot for a peek behind the scenes',
+      z1Tag:'Young &amp; Old · Netherlands &amp; Africa', z1Title:'Which role fits you?',
+      z1Desc:'Whether you are a young adult ready to host a session, a grandparent spending an unforgettable afternoon with grandchildren, or a teacher bringing a class: everyone joins in their own way.',
+      z5Tag:'The Program · Ready to run in NL &amp; Africa', z5Title:'An afternoon step by step (13:00 – 18:00)',
+      z5Desc:'Three people lead a group of up to 20 participants — young adults can take over these roles after joining just once. Tap any phase for the playbook and local tip.',
+      z2Tag:'Learning by doing · 40×60 cm plywood', z2Title:'Try it yourself: The Power Path &amp; The Business Path',
+      z2Desc:'No long paper manual: route a real string across two wooden boards. Take the shortcut and the string hangs slack. Only through the right step does the line pull taut.',
+      tabPower:'The Power Path (Power)', tabBusiness:'The Business Path (Trust)',
+      z3Tag:'Discover together · Measuring beats guessing', z3Title:'Voting Paddles &amp; the Cook Test',
+      z3Desc:'We never start with a lecture — we start with curiosity. Everyone grabs a green/red paddle, then we measure electric cooking side by side with charcoal.',
+      quizH:'Grab your Voting Paddle (Green / Red)', quizSub:'What do you think? Pick Green (Agree) or Red (Disagree) on 3 workshop questions:',
+      meterH:'What does one meal of rice cost?', meterSub:'Indicative numbers that we measure live on an energy meter during the workshop:',
+      bar1L:'Charcoal stove', bar1R:'approx. € 0.80 / meal · Smoke', bar1F:'approx. 80 cents',
+      bar2L:'All-Cooker (approx. 0.5 kWh)', bar2R:'approx. € 0.20 / meal · No smoke', bar2F:'approx. 20 cents',
+      dialTitle:'Turn the Power Regulator yourself', dialSub:'How an ordinary rice cooker turns into an All-Cooker:',
+      z4Tag:'4 Teams · Banana boxes work everywhere', z4Title:'Open the 4 Mystery Boxes',
+      z4Desc:'Sturdy banana boxes are free and identical worldwide — ideal for running the exact same workshop in the Netherlands and across Africa. Click a color to unpack.',
+      treeTag:'The Parking Lot Tree (1.5 m plywood)', treeTitle:'Hang your idea or question on a branch',
+      treeDesc:'During the workshop participants tie every idea, question, and improvement onto our wooden tree. Every suggestion helps shape the next version.',
+      treeAdd:'Hang note',
+      invTag:'Equal partnership', invTitle:'Join or co-build?',
+      invDesc:'Local electricians and entrepreneurs have the skills and drive — often only the first starter inventory is missing. Want to help fund a first kit alongside joining?',
+      inv1H:'1 Starter Kit', inv1P:'Covers the parts for one set built and quality-checked in the workshop.',
+      inv2H:'1 Training Spot', inv2P:'Covers a complete Build, Cook &amp; Rent training for a local entrepreneur.',
+      split3:'<b>How maintenance stays affordable:</b> the model we test is <b>€ 3 per household per month</b> — <b>€ 1.50 directly to the local electrician</b> for service and <b>€ 1.50 to the project</b>.',
+      invWa:'Send John a WhatsApp message',
+      footLoc:'Netherlands &amp; Africa (Kumasi · Conakry · Kitale · Nairobi · Dakar · Lagos · Kampala · Kigali)',
+      footPeople:'John &amp; Viviana (Vief) collaborate with participants remotely and on site'
+    }
+  };
+
+  const ROBOT_LINES = {
+    nl: [
+      'Hoi! Ik ben de 160 cm Houten Robot bij de ingang. Tik op mij voor een workshop-geheim!',
+      'Geheim 1: Op elke bouwtafel ligt een open "Golden Sample". Spieken mag niet alleen — spieken hoort erbij!',
+      'Geheim 2: De Alles-Koker stoomt al bij binnenkomst voor koffie en thee. Zo zie je in één minuut hoe hij werkt.',
+      'Geheim 3: Grootouders en kleinkinderen vormen vaak ons sterkste duo: samen draden strippen, proeven en mij inkleuren!',
+      'Geheim 4: AI-assistent Kofi helpt in WhatsApp als een waslijn in de zon — een handig hulpmiddel, maar mensen doen het werk.',
+      'Geheim 5: Na afloop neem je een houten telefoonhouder "Ik Bouw Mee" mee naar huis als gespreksstarter!'
+    ],
+    en: [
+      'Hi! I am the 160 cm Wooden Robot at the entrance. Tap me for a workshop secret!',
+      'Secret 1: Every build table has an open "Golden Sample". Peeking is not just allowed — it is encouraged!',
+      'Secret 2: The All-Cooker is already steaming when you arrive for coffee and tea — a 1-minute live demo.',
+      'Secret 3: Grandparents and grandchildren are often our best duo: stripping wires, tasting food, and coloring my wooden panels!',
+      'Secret 4: AI helper Kofi on WhatsApp is like a clothesline in the sun — a helpful tool, while real people do the work.',
+      'Secret 5: Everyone takes home a laser-cut "Ik Bouw Mee" wooden phone stand as a conversation starter!'
+    ]
+  };
+  let robotIdx = 0;
+
+  const ROLES = [
+    {
+      id:'uitvoerder', num:1, color:'#6d28d9', icon:'lead',
+      badge:{nl:'Jongvolwassenen & Uitvoerders', en:'Young Adults & Hosts'},
+      pick:{nl:'Zelf leiden & organiseren', en:'Host & run workshops'},
+      title:{nl:'DRAAI ZELF EEN WORKSHOP — IN NL OF AFRIKA', en:'HOST A WORKSHOP YOURSELF — IN NL OR AFRICA'},
+      short:{nl:'Lijkt het je gaaf om als Host, Chef Bouwen of Chef Koken een groep van 20 mensen te begeleiden?', en:'Want to lead a group of 20 people as Host, Chef Build, or Chef Cook?'},
+      focus:{nl:'Voor studenten, jonge makers en aanpakkers — draaiboek en 4 dozen staan klaar', en:'For students, young makers & organizers — playbook and 4 boxes are ready'},
+      cta:{nl:'Bekijk de uitvoerdersrol', en:'View Host & Lead role'},
+      header:{nl:'Jongvolwassene of aanpakker? Draai zelf een workshop!', en:'Young adult or organizer? Run a workshop yourself!'},
+      steps:{
+        nl:[
+          'De workshops zijn zo ontworpen dat John er niet altijd zelf bij hoeft te zijn: met 3 mensen (Host, Chef Bouwen, Chef Koken) draai je een complete middag.',
+          'Je draait eerst één keer mee in een werkplaats in Nederland of op een binnenplaats in Afrika, en daarna kun je zelf groepen begeleiden.',
+          'Alles zit overzichtelijk in 4 gekleurde bananendozen met een stap-voor-stap draaiboek en pictogrammen.',
+          'Spreek met John af om een keer mee te kijken of direct een datum te prikken.'
+        ],
+        en:[
+          'The workshops are designed so John does not have to run every session himself: a 3-person crew (Host, Chef Build, Chef Cook) runs the full afternoon.',
+          'Join once in the Netherlands or in one of our 8 African cities, and you are ready to lead sessions yourself.',
+          'Everything fits cleanly in 4 color-coded banana boxes with a step-by-step playbook and pictograms.',
+          'Message John to join a session or plan your own.'
+        ]
+      },
+      closing:{nl:'Bouw ervaring op als workshopleider én maak samen iets echts.', en:'Gain hands-on leadership experience while building something real.'},
+      wa:'Hallo John, ik ben jongvolwassene en lijkt me gaaf om workshops mee uit te voeren of te leiden!'
+    },
+    {
+      id:'familie', num:2, color:'#c2410c', icon:'family',
+      badge:{nl:'Gepensioneerden & Kleinkinderen', en:'Grandparents & Grandchildren'},
+      pick:{nl:'Samen met kleinkind', en:'With grandchildren'},
+      title:{nl:'SAMEN KNUTSELEN, KOKEN & LACHEN OVER GENERATIES HEEN', en:'BUILD, COOK & LAUGH ACROSS GENERATIONS'},
+      short:{nl:'Een onvergetelijke middag voor opa of oma met (klein)kinderen: samen schroeven, bapao\'s stomen en de Houten Robot inkleuren.', en:'An unforgettable afternoon for grandparents and grandchildren: assembling together, steaming buns, and painting the Wooden Robot.'},
+      focus:{nl:'Geen voorkennis nodig — rustig tempo, gezellig samenwerken en direct proeven', en:'No prior skills needed — relaxed pace, joyful teamwork, and tasting together'},
+      cta:{nl:'Bekijk familie-middag', en:'View family afternoon'},
+      header:{nl:'Met je kleinkind of gezin meedoen? Van harte welkom!', en:'Joining with grandchildren or family? Warmly welcome!'},
+      steps:{
+        nl:[
+          'Juist de mix van jong en oud maakt onze workshops zo leuk: de één heeft geduld en levenservaring, de ander kijkt met frisse ogen.',
+          'Je kiest zelf wat bij jullie past: samen een paneeltje bouwen naast de Golden Sample, of in de keuken bapao\'s stomen en zoete-aardappel brownies maken.',
+          'Tussendoor kleuren kinderen (en grootouders!) stukken van de 160 cm Houten Robot in en spelen ze het houten touwtjespel.',
+          'Er zijn altijd stoelen beschikbaar voor wie liever aan een tafel zit dan op de grondmatten.'
+        ],
+        en:[
+          'Mixing generations is the secret ingredient of our workshops: patience and experience meet fresh curiosity.',
+          'Pick what suits you best: assemble a panel next to the Golden Sample, or steam buns and make sweet-potato brownies together.',
+          'In between, kids (and grandparents!) paint parts of the 160 cm Wooden Robot and play the wooden string games.',
+          'Chairs are always available for anyone who prefers sitting at a table over floor mats.'
+        ]
+      },
+      closing:{nl:'Een middag waar jullie nog lang over napraten — met een eigen houten telefoonhouder mee naar huis.', en:'An afternoon to remember — with your own wooden phone stand to take home.'},
+      wa:'Hallo John, ik wil graag met mijn kleinkind(eren) / familie een keer meedoen met een workshop!'
+    },
+    {
+      id:'technicus', num:3, color:'#0369a1', icon:'wrench',
+      badge:{nl:'Technici & Makers', en:'Technicians & Makers'},
+      pick:{nl:'Sleutelen & testen', en:'Tinkering & testing'},
+      title:{nl:'TEST DE ASSEMBLAGE VAN DE ALLES-KOKER', en:'TEST THE ALL-COOKER ASSEMBLY'},
+      short:{nl:'Help ons om het bedieningspaneel en de pictogram-handleiding zo eenvoudig en veilig mogelijk te maken.', en:'Help us make the control panel and pictogram manual as simple and safe as possible.'},
+      focus:{nl:'Focus: bedrading, trekontlasting, Golden Sample & "Open Hart Foto"', en:'Focus: wiring, strain relief, Golden Sample & "Open Heart Photo"'},
+      cta:{nl:'Bekijk maker-missie', en:'View maker mission'},
+      header:{nl:'Handig met techniek? Help ons testen wat werkt!', en:'Handy with tools? Help us test what works!'},
+      steps:{
+        nl:[
+          'Met een slim bedieningspaneel verandert een gewone rijstkoker in een Alles-Koker waarop je kunt koken, stomen en sudderen.',
+          'In de workshop test je samen of het bouwen zonder tekst — alleen met pictogrammen en de open Golden Sample — foutloos lukt.',
+          'Elke schroef of draad die lastig is, schrijf je op: jouw feedback verbetert het ontwerp voor werkplaatsen in Nederland én Afrika.'
+        ],
+        en:[
+          'With a smart control panel, an ordinary rice cooker becomes an All-Cooker for boiling, steaming, and simmering.',
+          'In the workshop you test whether assembly works smoothly using only pictograms and the open Golden Sample.',
+          'Every tricky screw or wire goes straight into our R&D notes to improve the design for workshops in NL and Africa.'
+        ]
+      },
+      closing:{nl:'Samen maken we de techniek zo simpel dat iedereen hem veilig kan bouwen.', en:'Together we make the hardware simple and safe for anyone to build.'},
+      wa:'Hallo John, ik denk en sleutel graag mee om het bedieningspaneel en de assemblage te testen!'
+    },
+    {
+      id:'leraar', num:4, color:'#15803d', icon:'school',
+      badge:{nl:'Leraren & Klassen', en:'Teachers & Classes'},
+      pick:{nl:'Met een klas meedoen', en:'Bring a class'},
+      title:{nl:'EEN PRAKTIJKOPDRACHT WAAR ELK TALENT TELT', en:'A REAL-WORLD PROJECT WHERE EVERY TALENT SHINES'},
+      short:{nl:'Techniek, koken, ontwerpen en rekenen in één middag — elke leerling vindt een rol die bij hem of haar past.', en:'Tech, cooking, design, and entrepreneurship in one afternoon — every student finds their fit.'},
+      focus:{nl:'Klas als R&D-testteam · Bouwers, Kokers, Ontwerpers en Rekenaars', en:'Class as R&D test team · Builders, Cooks, Designers & Planners'},
+      cta:{nl:'Bekijk klas-programma', en:'View class program'},
+      header:{nl:'Leraar of docent? Geef je klas een echte ontdekkingsmiddag!', en:'Teacher? Give your class a real-world discovery session!'},
+      steps:{
+        nl:[
+          'Eén project dat alle profielen in de klas raakt: doeners bouwen, creatievelingen verbeteren de handleiding, koks testen recepten en denkers rekenen mee.',
+          'Geen abstract verhaal uit een boek, maar een echt apparaat dat in meerdere Afrikaanse steden getest wordt.',
+          'We stemmen de tijd en groepsgrootte eenvoudig af op jullie rooster.'
+        ],
+        en:[
+          'One project that engages every student: builders assemble, creatives improve visual guides, cooks test recipes, and thinkers test the numbers.',
+          'Not an abstract textbook case, but a real system being tested across multiple African cities.',
+          'We happily adapt timing and group size to fit your school schedule.'
+        ]
+      },
+      closing:{nl:'Samen plannen we een leerzame en vrolijke middag voor jouw klas.', en:'Let us plan an engaging, hands-on afternoon for your class.'},
+      wa:'Hallo John, ik ben docent en wil graag overleggen over een workshop voor mijn klas!'
+    },
+    {
+      id:'creatieveling', num:5, color:'#be185d', icon:'creative',
+      badge:{nl:'Creatievelingen & Spelmakers', en:'Creatives & Game Designers'},
+      pick:{nl:'Spel & vormgeving', en:'Games & design'},
+      title:{nl:'VERVANG EEN SAAIE HANDLEIDING DOOR EEN SPEL', en:'TURN A BORING MANUAL INTO A PLAYFUL EXPERIENCE'},
+      short:{nl:'Denk mee over touwtjespellen, pictogrammen, de Houten Robot en hoe je een taalbarrière speels oplost.', en:'Co-design string games, pictograms, the Wooden Robot, and playful ways to cross language barriers.'},
+      focus:{nl:'Focus: String Games, Mystery Boxes, visuele checklists & sfeer', en:'Focus: String Games, Mystery Boxes, visual checklists & atmosphere'},
+      cta:{nl:'Bekijk creatieve rol', en:'View creative role'},
+      header:{nl:'Creatief brein? Help ons de belevenis nóg leuker te maken!', en:'Creative mind? Help make the experience even more memorable!'},
+      steps:{
+        nl:[
+          'Hoe leg je techniek én samenwerken uit aan mensen die een andere taal spreken? Met spel, humor en dingen die je kunt aanraken!',
+          'Test onze houten touwtjespellen, verbeter de pictogram-kaarten of verzin nieuwe ideeën voor de 160 cm Robot.',
+          'Jouw ideeën worden direct gebruikt in volgende workshops in Nederland en Afrika.'
+        ],
+        en:[
+          'How do you explain hardware and teamwork across languages? With games, humor, and things you can touch!',
+          'Test our wooden string games, sharpen the pictogram cards, or dream up new touches for the 160 cm Robot.',
+          'Your ideas go straight into upcoming workshops in the Netherlands and Africa.'
+        ]
+      },
+      closing:{nl:'Samen maken we van leren een feestje.', en:'Together we turn learning into play.'},
+      wa:'Hallo John, ik denk als creatieveling graag mee over de spellen, pictogrammen en workshop-belevenis!'
+    },
+    {
+      id:'ondernemer', num:6, color:'#b45309', icon:'compass',
+      badge:{nl:'Ondernemers, Reizigers & Denkers', en:'Entrepreneurs, Travelers & Thinkers'},
+      pick:{nl:'Meerekenen & bouwen', en:'Business & clean energy'},
+      title:{nl:'BOUW MET EIGEN HANDEN MEE AAN EERLIJKE ENERGIE', en:'BUILD FAIR, CLEAN ENERGY WITH YOUR OWN HANDS'},
+      short:{nl:'Wil je niet alleen praten over schone energie of een eerlijk verdienmodel, maar het zelf testen en doorrekenen?', en:'Want to go beyond talking about clean energy and test a fair local business model hands-on?'},
+      focus:{nl:'Focus: betaalbaar huren (€ 3/mnd), lokale service & praktijk-rollenspel', en:'Focus: affordable rental (€ 3/mo), local service & real-world roleplay'},
+      cta:{nl:'Bekijk ondernemersrol', en:'View business role'},
+      header:{nl:'Nieuwsgierig naar een eerlijk verdienmodel? Test mee!', en:'Curious about a fair local business model? Test with us!'},
+      steps:{
+        nl:[
+          'Veel huishoudens kunnen niet in één keer € 50 betalen voor een kookapparaat. Daarom testen we een verhuurmodel via lokale elektriciens.',
+          'In de workshop test je met eigen handen de hardware én speel je het klantgesprek na om te kijken of het verhaal echt klopt.',
+          'Zo draag je praktisch en zonder belerend vingertje bij aan minder houtskool en meer lokaal inkomen.'
+        ],
+        en:[
+          'Many households cannot pay € 50 upfront for a cooker. That is why we test a local rental model run by neighborhood electricians.',
+          'In the workshop you test both the hardware and the customer conversation to see if the math and story hold up.',
+          'A positive, practical way to support cleaner cooking and local entrepreneurship.'
+        ]
+      },
+      closing:{nl:'Samen toetsen we of het model eerlijk, simpel en houdbaar is.', en:'Together we test whether the model is fair, simple, and lasting.'},
+      wa:'Hallo John, ik wil graag meedoen om het verhuurmodel en de workshop in de praktijk mee te testen!'
+    }
+  ];
+
+  const TEAM = [
+    {
+      ic:'lead',
+      h:{nl:'1. De Host (Gastheer / Gastvrouw)', en:'1. The Host (Facilitator)'},
+      p:{nl:'Houdt de sfeer warm en het ritme vast. Deelt badges uit, leidt de stemborden en verzamelt alle R&D-tips. Ideaal voor een enthousiaste jongvolwassene!', en:'Keeps the energy warm and the clock moving. Hands out badges, leads the paddles, and collects R&D tips. Ideal for an energetic young adult!'}
+    },
+    {
+      ic:'wrench',
+      h:{nl:'2. Chef Bouwen (Veiligheid & Hulp)', en:'2. Chef Build (Safety & Support)'},
+      p:{nl:'Helpt bij het strippen en schroeven, wijst naar de open Golden Sample en doet samen met de Host altijd de veiligheidscheck vóór er stroom op gaat.', en:'Helps with stripping and screwing, points to the open Golden Sample, and always checks safety together with the Host before plugging anything in.'}
+    },
+    {
+      ic:'cook',
+      h:{nl:'3. Chef Koken (Geur, Hygiëne & Proeven)', en:'3. Chef Cook (Aroma, Hygiene & Tasting)'},
+      p:{nl:'Zorgt dat de Alles-Koker bij binnenkomst al stoomt, let op handen wassen en serveert om 16:30 het resultaat (bijv. Viviana/Vief of een lokale kok).', en:'Makes sure the All-Cooker is steaming on arrival, guides handwashing, and serves the food at 16:30 (e.g. Viviana/Vief or a local cook).'}
+    }
+  ];
+
+  const PHASES = [
+    {t:'13:00', n:{nl:'1. Inloop', en:'1. Welcome'}, lead:{nl:'Host & Chef Koken', en:'Host & Chef Cook'},
+      goal:{nl:'Kennismaken & meteen zien dat het werkt', en:'Meet up & see it working right away'},
+      desc:{nl:'Iedereen krijgt een teamkleur-badge (Paars, Blauw, Roze of Oranje). De Alles-Koker staat al te stomen voor koffie en thee. Ondertussen verken je op je eigen tempo de Houten Robot en de twee touwtjespellen.', en:'Everyone receives a team color badge (Purple, Blue, Pink, or Orange). The All-Cooker is already steaming for coffee and tea. Explore the Wooden Robot and the two string games at your own pace.'},
+      nlTip:{nl:'In Nederland: start stipt op tijd met koffie/thee uit de Alles-Koker; zet stoelen klaar voor grootouders of wie liever zit.', en:'Netherlands: start right on time with coffee/tea from the All-Cooker; keep chairs ready for grandparents or anyone who prefers sitting.'},
+      afTip:{nl:'In Afrika ({city}): verwelkom ouderen en buurtbewoners eerst; de Alles-Koker draait desnoods op zonnepaneel + accu als de stroom even uitvalt. Bij de ingang staat een Veronica Bucket met zeep.', en:'Africa ({city}): greet elders first; run the All-Cooker on solar + battery backup if grid power drops. Place a Veronica Bucket with soap at the entrance.'}
+    },
+    {t:'13:30', n:{nl:'2. Samen starten', en:'2. Kick-off'}, lead:{nl:'Host', en:'Host'},
+      goal:{nl:'Gelijkwaardige sfeer: samen testen wat werkt', en:'Equal footing: testing together what works'},
+      desc:{nl:'Korte, vrolijke opening met de groen/rood stemborden. Geen lange speech: we spreken af dat we vandaag samen een nieuw kook- en verhuurconcept testen — elke twijfel of vraag is welkom!', en:'Short, lively kick-off with green/red voting paddles. No long speech: today we test a new cooking and rental concept together — every question is welcome!'},
+      nlTip:{nl:'In Nederland: leg uit dat we precies dezelfde opstelling gebruiken als in Afrika — als iets hier onduidelijk is, verbeteren we het samen.', en:'Netherlands: explain that we use the exact same setup as in Africa — if anything feels unclear here, we improve it together.'},
+      afTip:{nl:'In Afrika ({city}): open eventueel met een korte lokale groet of zegen naar wens van de groep, en benadruk dat lokale praktijkkennis leidend is.', en:'Africa ({city}): open with a brief local greeting or blessing if the group wishes, and emphasize that local expertise leads the way.'}
+    },
+    {t:'13:45', n:{nl:'3. De Kook-test', en:'3. Cook Test'}, lead:{nl:'Host', en:'Host'},
+      goal:{nl:'Zelf meten: stroom vs. houtskool', en:'Measure live: electricity vs. charcoal'},
+      desc:{nl:'Op een centrale tafel staat een gewone houtskoolstoof naast de schone Alles-Koker met energiemeter. Samen vergelijken we rook, gemak en kosten per maaltijd. Meten zegt meer dan praten!', en:'On a central table sits a charcoal stove next to the clean All-Cooker on an energy meter. Together we compare smoke, ease, and cost per meal.'},
+      nlTip:{nl:'In Nederland: laat kinderen of deelnemers zelf de energiemeter aflezen en het verschil uitrekenen.', en:'Netherlands: let kids or participants read the live energy meter and calculate the difference themselves.'},
+      afTip:{nl:'In Afrika ({city}): reken direct met lokale houtskool- en stroomprijzen uit {city}, zodat iedereen meteen ziet of het thuis klopt.', en:'Africa ({city}): calculate with real local charcoal and electricity prices in {city} so everyone sees if it makes sense at home.'}
+    },
+    {t:'14:00', n:{nl:'4. Bouwen & Koken', en:'4. Build & Cook'}, lead:{nl:'Chef Bouwen & Chef Koken', en:'Chef Build & Chef Cook'},
+      goal:{nl:'Handen uit de mouwen in 4 teams', en:'Hands-on teamwork in 4 groups'},
+      desc:{nl:'De 4 Mystery Boxes gaan open! Bouwteams (Paars & Blauw) werken naast een open Golden Sample met alleen pictogrammen. Kookteams (Roze & Oranje) maken iets lekkers én kleuren tussendoor delen van de Houten Robot in.', en:'The 4 Mystery Boxes open! Build teams (Purple & Blue) work alongside an open Golden Sample using pictograms. Cook teams (Pink & Orange) prepare food and color parts of the Wooden Robot.'},
+      nlTip:{nl:'In Nederland: bapao\'s stomen en zoete-aardappel brownies maken; schuif stoelen aan voor grootouders en kleinkinderen.', en:'Netherlands: steam bao buns and make sweet-potato brownies; set up chairs alongside tables for grandparents and grandchildren.'},
+      afTip:{nl:'In Afrika ({city}): kook een vertrouwd lokaal gerecht zoals {dish}, zodat iedereen proeft dat de Alles-Koker past bij eigen recepten.', en:'Africa ({city}): cook a familiar local dish like {dish} so everyone tastes that the All-Cooker fits everyday meals.'}
+    },
+    {t:'15:30', n:{nl:'5. Verhaal & Verhuur', en:'5. Story & Rental'}, lead:{nl:'Host + Kofi (WhatsApp)', en:'Host + Kofi (WhatsApp)'},
+      goal:{nl:'Testen of het verhuurmodel helder is', en:'Test if the rental story makes sense'},
+      desc:{nl:'Kort, speels rollenspel tussen een lokale elektricien en een nieuwsgierige buurvrouw. We laten ook zien hoe WhatsApp-hulp Kofi werkt als een "waslijn in de zon": een simpel hulpmiddel voor korte video\'s en betalingen.', en:'Short, playful roleplay between a local electrician and a curious neighbor. We also show how WhatsApp helper Kofi works like a "clothesline in the sun": a simple tool for short videos and payments.'},
+      nlTip:{nl:'In Nederland: oefen het gesprek met humor — verkoop geen draadjes, maar gemak, geen rook en geld besparen.', en:'Netherlands: keep the roleplay light and humorous — talk about ease, zero smoke, and saving money rather than wires.'},
+      afTip:{nl:'In Afrika ({city}): bespreek hoe betalen via {pay} werkt en laat elektriciens zelf vertellen wat hun klanten belangrijk vinden.', en:'Africa ({city}): walk through payments via {pay} and invite local electricians to share what their customers care about most.'}
+    },
+    {t:'16:00', n:{nl:'6. Elkaar checken', en:'6. Cross-Check'}, lead:{nl:'Alle 4 Teams', en:'All 4 Teams'},
+      goal:{nl:'Kwaliteitscheck & persoonlijk kaartje', en:'Quality check & personal postcard'},
+      desc:{nl:'Bouwers vragen de Kokers hoe de Alles-Koker werkte; Kokers checken of alle schroeven bij de Bouwers stevig vastzitten! Daarna pakken we de sets slim in (lichte elektronica apart) met een kaartje "Quality Tested by [jouw naam]".', en:'Builders ask Cooks how the All-Cooker felt to use; Cooks check that every screw is tight! Then we pack sets smartly with a signed "Quality Tested by [your name]" card.'},
+      nlTip:{nl:'In Nederland: kinderen vinden het geweldig om een vrolijke groet op het kaartje of op het hout te schrijven.', en:'Netherlands: kids love writing a cheerful greeting on the postcard or directly on the wood.'},
+      afTip:{nl:'In Afrika ({city}): de veiligheidscheck ("Open Hart Foto" vóór de kast dichtgaat) wordt direct geoefend met de Chef Bouwen.', en:'Africa ({city}): practice the safety check ("Open Heart Photo" before closing the casing) together with Chef Build.'}
+    },
+    {t:'16:30', n:{nl:'7. Proeven & Tips', en:'7. Taste & Tips'}, lead:{nl:'Host & Iedereen', en:'Host & Everyone'},
+      goal:{nl:'Samen eten & eerlijke R&D-feedback', en:'Eat together & gather honest R&D tips'},
+      desc:{nl:'De Kokers serveren het eten! Terwijl we samen proeven, hangen we de beste tips aan de Parkeerplaats Boom: wat was lastig, wat was superleuk en wat moet volgende keer anders?', en:'The Cooks serve the food! While tasting together, we hang the best tips on the Parking Lot Tree: what felt tricky, what was fun, and what should change next time?'},
+      nlTip:{nl:'In Nederland: vraag speciaal wat jongeren en grootouders vonden — zo houden we de workshop leuk voor elke leeftijd.', en:'Netherlands: ask specifically what youth and grandparents enjoyed — keeping the workshop welcoming for every age.'},
+      afTip:{nl:'In Afrika ({city}): verzamel lokale prijs-, recept- en reparatietips; die gaan direct terug naar het hele netwerk.', en:'Africa ({city}): gather local price, recipe, and repair insights to share back across the network.'}
+    },
+    {t:'17:00', n:{nl:'8. Aandenken', en:'8. Keepsake'}, lead:{nl:'Host', en:'Host'},
+      goal:{nl:'Certificaat, badge & houten telefoonhouder', en:'Certificate, badge & wooden phone stand'},
+      desc:{nl:'Iedereen krijgt een certificaat, houdt zijn badge en neemt een gelaserde houten telefoonhouder ("Ik Bouw Mee") mee naar huis. En wie het leuk vindt, kan zich aanmelden om volgende keer als Host of Chef mee te draaien!', en:'Everyone gets a certificate, keeps their badge, and takes home a laser-cut wooden phone stand ("Ik Bouw Mee"). Anyone excited can sign up to co-host next time!'},
+      nlTip:{nl:'In Nederland: vraag jongvolwassenen die enthousiast zijn of ze de volgende sessie een rol willen meedraaien.', en:'Netherlands: invite enthusiastic young adults to co-host or lead a station at the next session.'},
+      afTip:{nl:'In Afrika ({city}): spreek direct een vervolgmoment af met elektriciens of jongeren die een volgende buurtsessie willen organiseren.', en:'Africa ({city}): set a follow-up moment with local electricians or youth who want to organize the next neighborhood session.'}
+    },
+    {t:'17:30', n:{nl:'9. Opruimen', en:'9. Reset'}, lead:{nl:'Kernteam + Helpers', en:'Core Crew + Helpers'},
+      goal:{nl:'4 dozen weer compleet voor de volgende keer', en:'4 boxes complete for next time'},
+      desc:{nl:'Lichten aan, gereedschap terug in de canvas zakjes (check het plaatje op het zakje!), afval opruimen en nog gezellig napraten. Om 18:00 staat alles klaar voor de volgende groep.', en:'Lights on, tools back in their canvas pouches (match the picture on the pouch!), tidy up, and chat. By 18:00 everything is ready for the next group.'},
+      nlTip:{nl:'In Nederland: door het vaste 4-dozensysteem kost opruimen maar 20 minuten.', en:'Netherlands: thanks to the 4-box system, reset takes just 20 minutes.'},
+      afTip:{nl:'In Afrika ({city}): maak de Veronica Bucket en kookspullen schoon zodat de 4 bananendozen direct mee kunnen naar de volgende binnenplaats.', en:'Africa ({city}): rinse the Veronica Bucket and cookware so the 4 banana boxes are ready to travel to the next courtyard.'}
+    }
+  ];
+  let pIdx = 0;
+
+  // String Game Data
+  let stringMode = 'power';
+  let stringPath = ['start'];
+  const STRING_DATA = {
+    power: {
+      nodes: {
+        start: {x:110, y:190, tag:'220V', label:{nl:'STEKKER (STROOM)', en:'PLUG (POWER)'}},
+        mid:   {x:380, y:75,  tag:'REGEL', label:{nl:'VERMOGENSREGELAAR', en:'POWER REGULATOR'}},
+        end:   {x:650, y:190, tag:'PAN', label:{nl:'ALLES-KOKER', en:'ALL-COOKER'}}
+      },
+      prompt:{nl:'Klik op een houten schijfje om het touwtje te spannen vanaf de Stekker.', en:'Click a wooden disc to route the string starting from the Plug.'},
+      midMsg:{nl:'Goed! Het touwtje loopt nu om de Vermogensregelaar. Klik nu op de Alles-Koker.', en:'Nice! The string wraps around the Power Regulator. Now click the All-Cooker.'},
+      slack:{nl:'Het touwtje hangt slap! Zonder Vermogensregelaar kun je een rijstkoker niet zachter zetten. Probeer de omweg!', en:'The string is slack! Without the Power Regulator you cannot turn a rice cooker down. Try the detour!'},
+      win:{nl:'Strak! Stroom via de Vermogensregelaar maakt van een gewone rijstkoker een veilige Alles-Koker.', en:'Taut! Power through the Regulator turns an ordinary rice cooker into a safe All-Cooker.'}
+    },
+    business: {
+      nodes: {
+        start: {x:110, y:190, tag:'CHAT', label:{nl:'EERSTE CONTACT', en:'FIRST CONTACT'}},
+        mid:   {x:380, y:75,  tag:'TEST', label:{nl:'SPEL & WORKSHOP', en:'GAME & WORKSHOP'}},
+        end:   {x:650, y:190, tag:'DEAL', label:{nl:'VERHUUR (€ 3/MND)', en:'RENTAL (€ 3/MO)'}}
+      },
+      prompt:{nl:'Span de lijn vanaf Eerste Contact naar een duurzaam abonnement.', en:'Route the string from First Contact to a lasting rental.'},
+      midMsg:{nl:'Mooi! Eerst samen spelen, testen en vertrouwen opbouwen. Klik nu op Verhuur.', en:'Great! First play, test, and build trust together. Now click Rental.'},
+      slack:{nl:'Het touwtje hangt slap! Direct van eerste contact naar verhuur werkt niet zonder eerst samen te oefenen.', en:'The string is slack! Jumping straight to rental does not work without practicing together first.'},
+      win:{nl:'Strak! Samen doen en vertrouwen opbouwen vormt de basis voor eerlijk verhuren.', en:'Taut! Doing things together and building trust makes fair rental work.'}
+    }
+  };
+
+  // Voting Paddles Quiz (non-preachy, curious tone!)
+  const QUIZ = [
+    {
+      stmt:{nl:'"Je moet eerst veel verstand van techniek hebben om mee te kunnen doen."', en:'"You need lots of technical experience before you can join."'},
+      green:{nl:'Host: "Dat denken veel mensen! Maar door de open Golden Sample en pictogrammen bouwen kinderen, grootouders en beginners binnen een uur hun eerste set."', en:'Host: "Many people think so! Yet with the open Golden Sample and pictograms, kids, grandparents, and beginners build their first set within an hour."'},
+      red:{nl:'Host: "Precies! Nieuwsgierigheid is genoeg — en als iets toch lastig is, weten wij meteen dat we de handleiding nog simpeler moeten maken."', en:'Host: "Exactly! Curiosity is enough — and if anything still feels tricky, it tells us to simplify the manual even further."'}
+    },
+    {
+      stmt:{nl:'"Koken op houtskool is meestal goedkoper dan koken op stroom."', en:'"Cooking on charcoal is usually cheaper than cooking on electricity."'},
+      green:{nl:'Host: "Kijk eens naar de energiemeter hiernaast: een maaltijd rijst kost op stroom vaak maar rond de 20 cent, terwijl een zakje houtskool al snel 80 cent kost. Daarom meten we het samen na!"', en:'Host: "Look at the meter next to us: a meal of rice on electricity is often around 20 cents, while charcoal quickly costs 80 cents. That is why we measure it live!"'},
+      red:{nl:'Host: "Klopt — en in de workshop meten we het live na op een energiemeter, met de echte lokale prijzen erbij."', en:'Host: "Right — and in the workshop we measure it live on an energy meter using real local prices."'}
+    },
+    {
+      stmt:{nl:'"Dezelfde workshop werkt zowel in een Nederlandse werkplaats als op een Afrikaanse binnenplaats."', en:'"The exact same workshop works both in a Dutch workshop and an African courtyard."'},
+      green:{nl:'Host: "Ja! Met 4 bananendozen, pictogrammen, touwtjespellen en lokale gerechten past de workshop zich moeiteloos aan elke stad aan."', en:'Host: "Yes! With 4 banana boxes, pictograms, string games, and local dishes, the workshop adapts smoothly to any city."'},
+      red:{nl:'Host: "Goede kritische blik! Daarom testen we hem op beide plekken en passen we gerechten, stroom-backup en betaalwijze per stad aan."', en:'Host: "Great critical eye! That is why we test it in both places and adapt dishes, power backup, and payment methods per city."'}
+    }
+  ];
+  let qIdx = 0, qVoted = null;
+
+  // 4 Mystery Boxes
+  const BOXES = [
+    {
+      id:'paars', color:'#6d28d9',
+      tape:{nl:'Team Paars · Bouw 1', en:'Team Purple · Build 1'},
+      title:{nl:'Electra-kits (het spel)', en:'Electra Kits (the game)'},
+      sub:{nl:'Samen het lichtspel assembleren', en:'Assembling the light-up game'},
+      bags:{
+        nl:[
+          {h:'Zak 1: Gereedschap (Canvas etui)', p:'Kniptang, striptang en schroevendraaier. Op het etui staan precies deze 3 tools getekend — opruimen is zo gedaan.'},
+          {h:'Zak 2: Onderdelen', p:'Stekkers, draden, schakelaars en kleine schroefjes in een eigen envelopje.'},
+          {h:'Zak 3: Behuizing & Golden Sample', p:'Spieken bij de open Golden Sample hoort erbij: geen bloot koperdraad, rood op plus, blauw op min.'}
+        ],
+        en:[
+          {h:'Bag 1: Tools (Canvas pouch)', p:'Wire cutter, stripper, and screwdriver. All 3 tools are drawn on the pouch for quick check-in.'},
+          {h:'Bag 2: Parts', p:'Plugs, wires, switches, and small screws kept safely in their own envelope.'},
+          {h:'Bag 3: Housing & Golden Sample', p:'Peeking at the open Golden Sample is part of the fun: no exposed copper, red to plus, blue to minus.'}
+        ]
+      },
+      extra:{nl:'Veiligheidscheck: vóór de kast dichtgaat kijkt Chef Bouwen altijd even mee ("Open Hart Foto").', en:'Safety check: before closing the casing, Chef Build always checks the wiring ("Open Heart Photo").'}
+    },
+    {
+      id:'blauw', color:'#0369a1',
+      tape:{nl:'Team Blauw · Bouw 2', en:'Team Blue · Build 2'},
+      title:{nl:'Bedieningspanelen', en:'Control Panels'},
+      sub:{nl:'Van rijstkoker naar Alles-Koker', en:'Turning a rice cooker into an All-Cooker'},
+      bags:{
+        nl:[
+          {h:'Zak 1: Lopende-band gereedschap', p:'Striptang, kabelschoentang, schroevendraaier en meetlat. Verdeel de stappen zoals een echte kleine werkplaats.'},
+          {h:'Zak 2: Vermogensregelaar', p:'Het hart van de Alles-Koker, met een handleiding vol pictogrammen zodat taal geen drempel is.'},
+          {h:'Extra: De Grote Bel', p:'Paneel klaar en goedgekeurd door Chef Bouwen? Luid de bel voor het hele team!'}
+        ],
+        en:[
+          {h:'Bag 1: Assembly-line tools', p:'Wire stripper, crimper, screwdriver, and ruler. Split tasks like a real mini workshop.'},
+          {h:'Bag 2: Power Regulator', p:'The heart of the All-Cooker, with a pictogram manual so language is never a barrier.'},
+          {h:'Bonus: The Team Bell', p:'Panel finished and checked by Chef Build? Ring the bell for the whole room!'}
+        ]
+      },
+      extra:{nl:'Slim verzenden: lichte elektronica (<100 g) gaat in een platte envelop, de behuizing apart — zo blijven verzendkosten laag.', en:'Smart shipping: light electronics (<100 g) travel in a flat envelope, housing separately — keeping shipping affordable.'}
+    },
+    {
+      id:'roze', color:'#be185d',
+      tape:{nl:'Team Roze · Kook 1', en:'Team Pink · Cook 1'},
+      title:{nl:'Stomen & Lokale Gerechten', en:'Steaming & Local Dishes'},
+      sub:{nl:'Koken in de 5L Alles-Koker', en:'Cooking in the 5L All-Cooker'},
+      bags:{
+        nl:[
+          {h:'De 5L Alles-Koker', p:'Staat stevig onderin de bananendoos met stoominzet. In NL stomen we bapao\'s; in Afrika koken we een vertrouwd lokaal gerecht.'},
+          {h:'Zak 1: Hygiëne & Water', p:'Handen wassen met zeep (met kraan of Veronica Bucket) is stap 1 voor iedereen in de keuken.'},
+          {h:'Extra: Houten Robot inkleuren', p:'Terwijl het eten gaart, kleuren jullie samen (jong en oud!) delen van de 160 cm Robot in.'}
+        ],
+        en:[
+          {h:'The 5L All-Cooker', p:'Packed snug inside the banana box with steamer insert. In NL we steam bao buns; in Africa we cook a familiar local dish.'},
+          {h:'Bag 1: Hygiene & Water', p:'Handwashing with soap (tap or Veronica Bucket) is step 1 for everyone in the kitchen.'},
+          {h:'Bonus: Painting the Wooden Robot', p:'While the food cooks, young and old color parts of the 160 cm Wooden Robot together.'}
+        ]
+      },
+      extra:{nl:'Geur verbindt: de geur van vers eten vult de hele werkplaats en maakt de middag direct gezellig.', en:'Aroma connects: the smell of fresh cooking fills the room and brings everyone together.'}
+    },
+    {
+      id:'oranje', color:'#c2410c',
+      tape:{nl:'Team Oranje · Kook 2', en:'Team Orange · Cook 2'},
+      title:{nl:'Zoete-Aardappel Brownies', en:'Sweet-Potato Brownies'},
+      sub:{nl:'Gezond maken & feestelijk serveren', en:'Healthy treat & festive serving'},
+      bags:{
+        nl:[
+          {h:'Zak 1: Ingrediënten (lekvrij)', p:'250 g zoete aardappel, 10–12 dadels, 100 g amandelmeel of havermout, 4–5 el cacao, 2 el pindakaas en een snufje zout.'},
+          {h:'Zak 2: Keukengereedschap', p:'Schilmesje, snijplankje en lepel — netjes gerold in een schone theedoek.'},
+          {h:'Zak 3: Afwerking', p:'Rol door geraspte kokos, doop in pure chocolade of druk een nootje op elk blokje.'}
+        ],
+        en:[
+          {h:'Bag 1: Ingredients (leak-proof)', p:'250 g sweet potato, 10–12 dates, 100 g almond or oat flour, 4–5 tbsp cocoa, 2 tbsp peanut butter, and a pinch of salt.'},
+          {h:'Bag 2: Kitchen tools', p:'Paring knife, cutting board, and spoon — neatly wrapped in a clean tea towel.'},
+          {h:'Bag 3: Finishing touch', p:'Roll in shredded coconut, dip in dark chocolate, or press a nut on top of each square.'}
+        ]
+      },
+      extra:{nl:'Geen verspilling: met het hete stoomwater zetten we meteen thee en koffie voor het nabespreken.', en:'Zero waste: we use the hot steaming water right away for tea and coffee during the wrap-up.'}
+    }
+  ];
+  let openBoxId = 'paars';
+
+  // Parking Lot Tree
+  const TREE_KEY = 'he_workshop_tree_notes_v2';
+  const DEFAULT_NOTES = {
+    nl: [
+      {t:'Zet altijd een paar stoelen bij de tafels voor opa\'s en oma\'s.', by:'Familie-team'},
+      {t:'Grote bel ophangen als een paneel door de check is!', by:'Jongvolwassen Host'},
+      {t:'Lokale gerechten kiezen per stad maakt de proeverij nóg leuker.', by:'Kookteam'}
+    ],
+    en: [
+      {t:'Always place chairs by the tables for grandparents.', by:'Family team'},
+      {t:'Hang a big bell to ring when a panel passes the safety check!', by:'Young Adult Host'},
+      {t:'Picking a local dish per city makes the tasting even better.', by:'Cook team'}
+    ]
+  };
+
+  function getCity(){ return CITIES.find(c => c.k === activeCity) || CITIES[0]; }
+
+  function renderSetting(){
+    document.getElementById('ctx-nl').setAttribute('aria-pressed', String(ctx === 'nl'));
+    document.getElementById('ctx-af').setAttribute('aria-pressed', String(ctx === 'af'));
+    const chips = document.getElementById('cityChips');
+    if(ctx === 'nl'){
+      chips.innerHTML = `<span style="font-size:.86rem;font-weight:700;color:var(--muted)">${lang==='nl'?'Werkplaats, school of buurthuis in Nederland (o.a. Zutphen)':'Workshop, school, or community hub in the Netherlands (e.g. Zutphen)'}</span>`;
+    } else {
+      chips.innerHTML = CITIES.map(c =>
+        `<button type="button" class="cchip${c.k===activeCity?' on':''}" data-city="${c.k}">${c.n} (${c.c[lang]})</button>`
+      ).join('');
+    }
+    const city = getCity();
+    document.getElementById('heroEyebrow').textContent = ctx === 'nl'
+      ? (lang==='nl' ? 'Nederland ↔ 8 steden in Afrika · Zelf uitvoerbaar' : 'Netherlands ↔ 8 African cities · Ready to run')
+      : (lang==='nl' ? `Afrika-opstelling: ${city.n} (${city.c.nl}) · Betalen via ${city.pay}` : `Africa setup: ${city.n} (${city.c.en}) · Payments via ${city.pay}`);
+    document.getElementById('heroSub').textContent = ctx === 'nl'
+      ? (lang==='nl'
+          ? 'Dé manier voor jongvolwassenen, gepensioneerden met kleinkinderen, makers en scholen om samen te bouwen, te koken en te kletsen — precies zoals in onze workshops in Afrika.'
+          : 'The hands-on way for young adults, grandparents with grandchildren, makers, and schools to build, cook, and connect — using the exact same setup as our African workshops.')
+      : (lang==='nl'
+          ? `Op een binnenplaats of werkplaats in ${city.n}: met 4 bananendozen, pictogrammen, zonnepaneel-backup en lokale gerechten (${city.dish.nl}) draait een lokaal team deze middag helemaal zelf.`
+          : `In a courtyard or workshop in ${city.n}: with 4 banana boxes, pictograms, solar backup, and local dishes (${city.dish.en}), a local team can run this entire afternoon themselves.`);
+  }
+
+  function renderRoles(){
+    document.getElementById('pickerBar').innerHTML =
+      `<strong style="font-size:.94rem">${lang==='nl'?'Snel kiezen:':'Quick pick:'}</strong>` +
+      ROLES.map(r => `<button type="button" class="rol-qbtn" data-pick="${r.id}">${ic(r.icon)}<span>${r.pick[lang]}</span></button>`).join('');
+
+    document.getElementById('rolesGrid').innerHTML = ROLES.map(r => `
+      <article class="rcard" data-role="${r.id}" style="--rc:${r.color}">
+        <div>
+          <div class="rcard-top">
+            <span class="rcard-badge">${ic(r.icon)}<span>${r.badge[lang]}</span></span>
+            <span class="rcard-num">${r.num}</span>
+          </div>
+          <h3>${r.title[lang]}</h3>
+          <p>${r.short[lang]}</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="rc-focus">${r.focus[lang]}</div>
+          <button type="button" class="rcard-btn" data-open="${r.id}">${r.cta[lang]} ▶</button>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function renderTeamAndPhases(){
+    document.getElementById('teamGrid').innerHTML = TEAM.map(t => `
+      <div class="team-card">
+        <h3><span class="ic ic-sun" aria-hidden="true">${SVG_IC[t.ic]}</span>${t.h[lang]}</h3>
+        <p>${t.p[lang]}</p>
+      </div>
+    `).join('');
+
+    document.getElementById('phasePills').innerHTML = PHASES.map((p,i) => `
+      <button type="button" class="ppill${i===pIdx?' active':''}" data-pi="${i}" role="tab" aria-selected="${i===pIdx}">
+        <span class="pt">${p.t}</span>
+        <span class="pn">${p.n[lang]}</span>
+      </button>
+    `).join('');
+
+    const p = PHASES[pIdx];
+    const city = getCity();
+    const rawTip = ctx === 'nl' ? p.nlTip[lang] : p.afTip[lang];
+    const tip = rawTip.replace(/\{city\}/g, city.n).replace(/\{pay\}/g, city.pay).replace(/\{dish\}/g, city.dish[lang]);
+
+    document.getElementById('phaseDetail').innerHTML = `
+      <div>
+        <span class="sec-tag" style="margin-bottom:8px">${p.t} · ${p.n[lang]}</span>
+        <p style="margin:6px 0 0;font-size:1rem;line-height:1.65">${p.desc[lang]}</p>
+        <div class="ctx-tip"><b>${ctx==='nl'?(lang==='nl'?'Praktijktip Nederland':'Netherlands tip'):(lang==='nl'?`Praktijktip ${city.n}`:`${city.n} tip`)}:</b> ${tip}</div>
+      </div>
+      <div class="phase-meta">
+        <div><b>${lang==='nl'?'Leiding':'Lead'}:</b> ${p.lead[lang]}</div>
+        <div><b>${lang==='nl'?'Doel':'Goal'}:</b> ${p.goal[lang]}</div>
+        <div><b>${lang==='nl'?'Groepsgrootte':'Group size'}:</b> ${lang==='nl'?'tot 20 deelnemers (4 teams van 5)':'up to 20 participants (4 teams of 5)'}</div>
+      </div>
+    `;
+  }
+
+  function drawStringBoard(){
+    const cfg = STRING_DATA[stringMode];
+    const svg = document.getElementById('stringSvg');
+    const stBox = document.getElementById('stringStatus');
+    const stMsg = document.getElementById('stringMsg');
+    const n = cfg.nodes;
+    const solved = stringPath.join(',') === 'start,mid,end';
+    const slack = stringPath.join(',') === 'start,end';
+    const atMid = stringPath.join(',') === 'start,mid';
+
+    let html = `
+      <path d="M ${n.start.x} ${n.start.y} L ${n.start.x} 75 L ${n.mid.x} ${n.mid.y} L ${n.end.x} 75 L ${n.end.x} ${n.end.y}" fill="none" stroke="rgba(122,83,40,.28)" stroke-width="6" stroke-dasharray="10 8" stroke-linejoin="round"/>
+      <line x1="${n.start.x}" y1="${n.start.y}" x2="${n.end.x}" y2="${n.end.y}" stroke="rgba(122,83,40,.2)" stroke-width="4" stroke-dasharray="6 6"/>
+    `;
+    if(slack){
+      html += `<path d="M ${n.start.x} ${n.start.y} Q 380 285 ${n.end.x} ${n.end.y}" fill="none" stroke="#b91c1c" stroke-width="7" stroke-linecap="round" stroke-dasharray="12 6"/>`;
+    } else if(atMid){
+      html += `<path d="M ${n.start.x} ${n.start.y} L ${n.mid.x} ${n.mid.y}" fill="none" stroke="#d97706" stroke-width="7" stroke-linecap="round"/>`;
+    } else if(solved){
+      html += `<path d="M ${n.start.x} ${n.start.y} L ${n.mid.x} ${n.mid.y} L ${n.end.x} ${n.end.y}" fill="none" stroke="#15803d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;
+    }
+    Object.keys(n).forEach(key => {
+      const p = n[key];
+      const active = stringPath.includes(key);
+      const fill = solved ? '#dcfce7' : (active ? '#fef3c7' : '#fffdf8');
+      const stroke = solved ? '#15803d' : (active ? '#d97706' : '#7a5328');
+      html += `
+        <g class="snode" data-snode="${key}" role="button" tabindex="0">
+          <circle cx="${p.x}" cy="${p.y}" r="40" fill="rgba(122,83,40,.18)" transform="translate(0,5)"/>
+          <circle class="snode-ring" cx="${p.x}" cy="${p.y}" r="38" fill="${fill}" stroke="${stroke}" stroke-width="4"/>
+          <text x="${p.x}" y="${p.y+5}" text-anchor="middle" font-size="14" font-weight="900" fill="#4a2f12" font-family="sans-serif">${p.tag}</text>
+          <rect x="${p.x-84}" y="${p.y+44}" width="168" height="24" rx="8" fill="#4a2f12"/>
+          <text x="${p.x}" y="${p.y+60}" text-anchor="middle" font-size="11" font-weight="800" fill="#fffdf8" font-family="sans-serif">${p.label[lang]}</text>
+        </g>
+      `;
+    });
+    svg.innerHTML = html;
+    stBox.className = 'string-status' + (solved ? ' ok' : slack ? ' slack' : '');
+    stMsg.textContent = solved ? cfg.win[lang] : slack ? cfg.slack[lang] : atMid ? cfg.midMsg[lang] : cfg.prompt[lang];
+    document.getElementById('stringReset').textContent = lang === 'nl' ? 'Opnieuw leggen' : 'Reset string';
+  }
+
+  function renderQuiz(){
+    const q = QUIZ[qIdx];
+    document.getElementById('quizStmt').textContent = q.stmt[lang];
+    document.getElementById('quizFb').textContent = qVoted
+      ? q[qVoted][lang]
+      : (lang==='nl' ? 'Tik op Groen (Eens) of Rood (Oneens) om het gesprek te openen.' : 'Tap Green (Agree) or Red (Disagree) to open the conversation.');
+    document.getElementById('voteGreen').innerHTML = lang==='nl' ? '<span>EENS</span><small style="opacity:.88">Groene kant</small>' : '<span>AGREE</span><small style="opacity:.88">Green side</small>';
+    document.getElementById('voteRed').innerHTML = lang==='nl' ? '<span>ONEENS</span><small style="opacity:.88">Rode kant</small>' : '<span>DISAGREE</span><small style="opacity:.88">Red side</small>';
+    document.getElementById('quizDots').innerHTML = QUIZ.map((_,i) =>
+      `<button type="button" class="qdot${i===qIdx?' cur':''}" data-qi="${i}">${lang==='nl'?'Vraag':'Question'} ${i+1}</button>`
+    ).join('');
+  }
+
+  function updateDial(){
+    const w = +document.getElementById('wattSlider').value;
+    document.getElementById('wattVal').textContent = w + ' W';
+    const city = getCity();
+    let mode;
+    if(w >= 650){
+      mode = lang==='nl'
+        ? `<b>Aan de kook (${w}W):</b> Snel water koken voor rijst, bapao's stomen of ${city.dish.nl}.`
+        : `<b>Rapid boil (${w}W):</b> Fast boiling for rice, steaming buns, or ${city.dish.en}.`;
+    } else if(w >= 350){
+      mode = lang==='nl'
+        ? `<b>Stomen &amp; sudderen (${w}W):</b> Rustig garen zonder aanbranden — ideaal voor stoofpotten en groenten.`
+        : `<b>Steam &amp; simmer (${w}W):</b> Gentle cooking without scorching — ideal for stews and vegetables.`;
+    } else {
+      mode = lang==='nl'
+        ? `<b>Zuinig garen (${w}W):</b> Een gewone rijstkoker kan niet zachter. Met ons paneel bespaar je direct stroom.`
+        : `<b>Low-power simmer (${w}W):</b> An ordinary rice cooker cannot turn down. With our panel you save power right away.`;
+    }
+    document.getElementById('dialMode').innerHTML = mode;
+  }
+
+  function renderBoxes(){
+    document.getElementById('boxesGrid').innerHTML = BOXES.map(b => `
+      <button type="button" class="mbox${b.id===openBoxId?' open':''}" data-box="${b.id}" style="--bc:${b.color}">
+        <span class="mbox-tape">${b.tape[lang]}</span>
+        <span style="color:${b.color}">${ic('box')}</span>
+        <h3>${b.title[lang]}</h3>
+        <small>${b.sub[lang]}</small>
+      </button>
+    `).join('');
+    const b = BOXES.find(x => x.id === openBoxId);
+    const dr = document.getElementById('boxDrawer');
+    dr.style.borderColor = b.color;
+    dr.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <h3 style="margin:0;font-family:var(--f-head);font-size:1.22rem">${b.tape[lang]} — ${b.title[lang]}</h3>
+        <span class="golden-rule">${lang==='nl'?'Gouden Regel: "Zakje leeg? Terug in de doos!"':'Golden Rule: "Bag empty? Back in the box!"'}</span>
+      </div>
+      <div class="bags-grid">
+        ${b.bags[lang].map(g => `<div class="bag-card"><h4>${g.h}</h4><p>${g.p}</p></div>`).join('')}
+      </div>
+      <p style="margin:6px 0 0;font-weight:700;color:var(--ink)">${b.extra[lang]}</p>
+    `;
+  }
+
+  function loadNotes(){
+    try{ const s = JSON.parse(localStorage.getItem(TREE_KEY)||'null'); if(Array.isArray(s)&&s.length) return s; }catch(e){}
+    return DEFAULT_NOTES[lang].slice();
+  }
+  function renderTree(){
+    document.getElementById('treeNotes').innerHTML = loadNotes().map(n => `
+      <div class="tnote">${n.t.replace(/</g,'&lt;')}<small>— ${n.by}</small></div>
+    `).join('');
+  }
+
+  // Events
+  document.getElementById('ctx-nl').addEventListener('click', () => { ctx='nl'; renderSetting(); renderTeamAndPhases(); updateDial(); });
+  document.getElementById('ctx-af').addEventListener('click', () => { ctx='af'; renderSetting(); renderTeamAndPhases(); updateDial(); });
+  document.getElementById('cityChips').addEventListener('click', e => {
+    const b = e.target.closest('[data-city]');
+    if(b){ activeCity = b.dataset.city; renderSetting(); renderTeamAndPhases(); updateDial(); }
+  });
+  document.getElementById('pickerBar').addEventListener('click', e => {
+    const b = e.target.closest('[data-pick]');
+    if(!b) return;
+    document.querySelectorAll('.rol-qbtn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    const id = b.dataset.pick;
+    document.querySelectorAll('.rcard').forEach(c => c.classList.toggle('spotlight', c.dataset.role === id));
+    const t = document.querySelector(`.rcard[data-role="${id}"]`);
+    if(t) t.scrollIntoView({behavior:'smooth', block:'nearest'});
+  });
+  const modal = document.getElementById('roleModal');
+  document.getElementById('rolesGrid').addEventListener('click', e => {
+    const b = e.target.closest('[data-open]');
+    if(!b) return;
+    const r = ROLES.find(x => x.id === b.dataset.open);
+    if(!r) return;
+    document.getElementById('modalHdr').style.background = r.color;
+    document.getElementById('modalTitle').textContent = r.header[lang];
+    document.getElementById('modalSteps').innerHTML = r.steps[lang].map(s => `<li>${s}</li>`).join('');
+    document.getElementById('modalClosing').textContent = r.closing[lang];
+    document.getElementById('modalWa').href = `https://wa.me/${PHONE}?text=${encodeURIComponent(r.wa)}`;
+    document.getElementById('modalWaTxt').textContent = lang==='nl' ? 'Stuur John een bericht via WhatsApp' : 'Send John a WhatsApp message';
+    modal.classList.add('open');
+  });
+  document.getElementById('modalClose').addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', e => { if(e.target === modal) modal.classList.remove('open'); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') modal.classList.remove('open'); });
+
+  document.getElementById('phasePills').addEventListener('click', e => {
+    const b = e.target.closest('[data-pi]');
+    if(b){ pIdx = +b.dataset.pi; renderTeamAndPhases(); }
+  });
+  document.getElementById('stringSvg').addEventListener('click', e => {
+    const g = e.target.closest('[data-snode]');
+    if(!g) return;
+    const k = g.dataset.snode;
+    if(k === 'start') stringPath = ['start'];
+    else if(k === 'mid') stringPath = ['start','mid'];
+    else if(k === 'end') stringPath = stringPath.includes('mid') ? ['start','mid','end'] : ['start','end'];
+    drawStringBoard();
+  });
+  document.getElementById('stringReset').addEventListener('click', () => { stringPath = ['start']; drawStringBoard(); });
+  document.getElementById('tabPower').addEventListener('click', () => {
+    stringMode = 'power'; stringPath = ['start'];
+    document.getElementById('tabPower').setAttribute('aria-selected','true');
+    document.getElementById('tabBusiness').setAttribute('aria-selected','false');
+    drawStringBoard();
+  });
+  document.getElementById('tabBusiness').addEventListener('click', () => {
+    stringMode = 'business'; stringPath = ['start'];
+    document.getElementById('tabBusiness').setAttribute('aria-selected','true');
+    document.getElementById('tabPower').setAttribute('aria-selected','false');
+    drawStringBoard();
+  });
+  document.getElementById('voteGreen').addEventListener('click', () => { qVoted='green'; renderQuiz(); });
+  document.getElementById('voteRed').addEventListener('click', () => { qVoted='red'; renderQuiz(); });
+  document.getElementById('quizDots').addEventListener('click', e => {
+    const b = e.target.closest('[data-qi]');
+    if(b){ qIdx = +b.dataset.qi; qVoted = null; renderQuiz(); }
+  });
+  document.getElementById('wattSlider').addEventListener('input', updateDial);
+  document.getElementById('boxesGrid').addEventListener('click', e => {
+    const b = e.target.closest('[data-box]');
+    if(b){ openBoxId = b.dataset.box; renderBoxes(); }
+  });
+  document.getElementById('treeForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const inp = document.getElementById('treeInput');
+    const val = inp.value.trim();
+    if(!val) return;
+    const notes = loadNotes();
+    notes.unshift({t:val, by:lang==='nl'?'Jouw idee':'Your idea'});
+    try{ localStorage.setItem(TREE_KEY, JSON.stringify(notes.slice(0,12))); }catch(_){}
+    inp.value = '';
+    renderTree();
+  });
+  function tapRobot(){
+    robotIdx = (robotIdx + 1) % ROBOT_LINES[lang].length;
+    document.getElementById('robotMsg').textContent = ROBOT_LINES[lang][robotIdx];
+  }
+  document.getElementById('robotBtn').addEventListener('click', tapRobot);
+  document.getElementById('robotBtn').addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tapRobot(); } });
+
+  function applyLang(l){
+    lang = l === 'en' ? 'en' : 'nl';
+    document.documentElement.lang = lang;
+    document.title = lang==='nl'
+      ? 'Hi Happy Electra Workshops — Knutselen, Koken & Kletsen'
+      : 'Hi Happy Electra Workshops — Build, Cook & Connect';
+    document.getElementById('l-nl').setAttribute('aria-pressed', String(lang==='nl'));
+    document.getElementById('l-en').setAttribute('aria-pressed', String(lang==='en'));
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.dataset.i18n;
+      if(I18N[lang][k]) el.innerHTML = I18N[lang][k];
+    });
+    document.getElementById('robotTag').textContent = lang==='nl' ? 'HOUTEN ROBOT DISPLAY · 160 CM TRIPLEX' : 'WOODEN ROBOT DISPLAY · 160 CM PLYWOOD';
+    document.getElementById('robotChestTxt').textContent = lang==='nl' ? 'WORKSHOP KAARTEN' : 'WORKSHOP CARDS';
+    document.getElementById('robotMsg').textContent = ROBOT_LINES[lang][robotIdx % ROBOT_LINES[lang].length];
+    document.getElementById('treeInput').placeholder = lang==='nl'
+      ? 'Schrijf een idee, vraag of tip voor de workshop…'
+      : 'Write an idea, question, or tip for the workshop…';
+    renderSetting();
+    renderRoles();
+    renderTeamAndPhases();
+    drawStringBoard();
+    renderQuiz();
+    updateDial();
+    renderBoxes();
+    renderTree();
+  }
+  document.getElementById('l-nl').addEventListener('click', () => applyLang('nl'));
+  document.getElementById('l-en').addEventListener('click', () => applyLang('en'));
+
+  applyLang(lang);
+})();
+</script>
+</body>
+</html>
