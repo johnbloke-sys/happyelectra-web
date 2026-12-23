@@ -3,13 +3,18 @@
 window.HE_MIJLPALEN=[
  {
   "d": "2026-12-23",
+  "nl": "Leefstijl: doe de toets van 3 dagen. Daarna ben je klaar.",
+  "en": "Lifestyle: do the 3-day test. Then you are done."
+ },
+ {
+  "d": "2026-12-23",
   "nl": "Workshops en Leefstijl: nu ook in het Frans, Swahili en Spaans.",
   "en": "Workshops and Lifestyle: now also in French, Swahili and Spanish."
  },
  {
   "d": "2026-12-22",
-  "nl": "Film: een filmavond op de binnenplaats, in ruim 2 minuten.",
-  "en": "Film: a film night in the compound, in just over 2 minutes."
+  "nl": "Film: een filmavond op de binnenplaats, in 1 minuut.",
+  "en": "Film: a film night in the compound, in 1 minute."
  },
  {
   "d": "2026-12-22",
@@ -45,10 +50,5 @@ window.HE_MIJLPALEN=[
   "d": "2026-12-10",
   "nl": "Try-out Festival: probeer uit wat een regenweek betekent.",
   "en": "Try-out Festival: try out what a week of rain means."
- },
- {
-  "d": "2026-12-04",
-  "nl": "De site is te lezen in 7 talen.",
-  "en": "The site can be read in 7 languages."
  }
 ];
