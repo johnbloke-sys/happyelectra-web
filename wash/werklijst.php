@@ -2,7 +2,7 @@
 /* 0.338 (John 23-12): complete lijst met open taken, oud en nieuw vergelijken, en afspraken over waarschuwen.
  * Claude houdt deze lijst bij elke versie bij. Klaar? Dan gaat de regel weg. Een code (eerste veld) nooit hergebruiken.
  * Deze code is openbaar: zet hier nooit namen van mensen of geheimen. Alleen John ziet het scherm (wash/beheer.php). */
-function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.348', 'lijst' => [
+function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.349', 'lijst' => [
   ['john', 'Jij: kan nu', [
     ['bot', 'Ama en Kofi aanzetten in n8n', 'Lees het nieuwe bestand in dat Claude je stuurt en kies je sleutels.'],
     ['tien', 'Tien teksten nakijken', 'Knop Teksten nakijken op het scherm Vandaag.'],
@@ -11,6 +11,7 @@ function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.348', 'l
     ['regelaar', 'Foto\'s of schema van de vermogensregelaar sturen', 'Dan maakt Claude een tekening.'],
     ['tafel', 'Foto\'s van het tafeltje maken, met meetlint', 'Dan maakt Claude een 3D-tekening.'],
     ['pantest', 'Een of twee stalen pannen kopen en thuis testen', '10 keer rijst en 5 keer stoofpot, naast de oude pan.'],
+    ['bedrijf4', 'Vier bedrijven per dag een bericht sturen', 'De berichten staan in de Google Sheet, tabblad 04.20. Schrijf de tijd op in tabblad 04.21.'],
     ['importeur', 'Importeurs een bericht sturen', 'De tekst staat bij Berichten. Bedrijven: Google Sheet, tabblad 02.24.'],
     ['fabrvraag', 'Drie fabrieken om een prijs vragen', 'De tekst staat bij Berichten. Het is een vraag, geen bestelling.'],
     ['pakket', 'Pakket voor docenten samenstellen', 'Per onderdeel: aantal, gewicht en maat.'],
@@ -18,6 +19,7 @@ function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.348', 'l
   ]],
   ['kies', 'Jij kiest', [
     ['hoofdfilm', 'Hoofdfilm: wolk en rustmoment erbij?', 'Advies: ja.'],
+    ['duurtel', 'Bedrijvenpagina: meten hoe lang mensen kijken?', 'Zonder namen, in vier groepen van tijd. Advies: ja.'],
     ['stemfr', 'Franse en Spaanse stem in de film?', 'Advies: ja, na de controle van de vertaling.'],
     ['regie', 'Oud tabblad Regie archiveren?', 'Advies: ja.'],
     ['maten', 'Maten van zes onderdelen goedkeuren', 'Nodig voor de eerste bestelling.'],
@@ -89,6 +91,7 @@ function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.348', 'l
     ['horloge', 'Sporthorloge koppelen', 'Bij ongeveer 20 lopers.'],
   ]],
 ], 'vgl' => [
+  ['bedrijven', 'Nieuwe pagina: voor bedrijven', 'Een bedrijf kiest wat het is, ziet wat het eraan heeft en antwoordt via WhatsApp of e-mail. Alleen wie de link krijgt, ziet de pagina.', 'bedrijven', '../bedrijven/?lang=nl', '', 'nieuw'],
   ['startfilm', 'Startscherm: rode kaart voor de film', 'De knop Wat doen wij heeft nu een felle kleur en een beeld uit de film.', 'startfilm', '../?lang=nl', '', ''],
   ['filmkaart', 'Films hebben een kleurige titelkaart', 'Zes films, elk met een eigen kleur en titel. Ook als je de link deelt.', 'filmkaart', '../?lang=nl#our-goal', '', ''],
   ['mening', 'Na elke film: wat vind je ervan?', 'Vier knoppen en Anders. Het antwoord gaat via WhatsApp naar jou. Niet bij de film voor scholen, omdat daar kinderen kijken.', 'mening', '../film/straat.html?lang=nl', '', 'nieuw'],
