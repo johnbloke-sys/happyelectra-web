@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12183a">
+<link rel="icon" href="/icon-192.png">
+<title>De weg vinden — Hi Happy Electra</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:#12183a}
+#app{height:100%;display:flex;align-items:center;justify-content:center}
+#doos{position:relative;height:100%;width:100%;max-width:calc(100dvh*.5625);max-height:calc(100vw*1.7778);overflow:hidden}
+canvas{width:100%;height:100%;display:block}
+button{position:absolute;cursor:pointer;touch-action:manipulation;padding:0;display:flex;align-items:center;justify-content:center}
+#speel{left:50%;top:50%;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;border:4px solid #1d2433;background:#ffc93c}
+#dicht{right:10px;top:calc(10px + env(safe-area-inset-top));width:48px;height:48px;border-radius:14px;border:2px solid #fff;background:rgba(18,24,58,.75)}
+button:focus-visible{outline:4px solid #fff;outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="app"><div id="doos"><canvas id="c" role="img"></canvas>
+<button id="speel" type="button"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><path id="vorm" d="M15 8 L44 26 L15 44 Z" fill="#1d2433"/></svg></button>
+<button id="dicht" type="button"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg></button>
+</div></div>
+<script src="weg/punten.js?v=0.339"></script>
+<script>
+(function(){
+"use strict";
+/* De weg vinden op de site: instructiefilm zonder woorden (0.339, John 23-12). Echte schermen per taal in film/weg/, opgenomen met weg_op.py; verandert het startscherm, neem ze dan opnieuw op. */
+var W=360,H=640,DUUR=43,PI=Math.PI,TAU=PI*2,max=Math.max,min=Math.min,cv=document.getElementById("c"),x=cv.getContext("2d");
+function kl(v){return max(0,min(1,v))}function ease(v){return v*v*(3-2*v)}function deel(t,a,b){return ease(kl((t-a)/(b-a)))}function mix(a,b,u){return a+(b-a)*u}
+function rnd(i){var s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s)}
+var TA=(new URLSearchParams(location.search).get("lang")||(function(){try{return localStorage.getItem("he_lang")}catch(e){}})()||navigator.language||"nl").slice(0,2);
+if(!window.WEG[TA])TA="en";
+var TX={nl:["Film zonder woorden: de weg vinden op de site. Tik op Zoeken en typ een woord. Met de terugknop ga je naar het begin. Bij Instellingen maak je de letters groter.","Afspelen","Pauze","Sluiten"],en:["Film without words: find your way on the site. Tap Search and type a word. The back button takes you to the start. In Settings you make the letters larger.","Play","Pause","Close"],fr:["Film sans paroles : se repérer sur le site. Touchez Chercher et tapez un mot. Le bouton retour vous ramène au début. Dans Réglages, vous agrandissez les lettres.","Lire","Pause","Fermer"],es:["Película sin palabras: cómo orientarte en el sitio. Toca Buscar y escribe una palabra. El botón volver te lleva al inicio. En Ajustes puedes agrandar las letras.","Reproducir","Pausa","Cerrar"],sw:["Filamu bila maneno: jinsi ya kupata njia kwenye tovuti. Gusa Tafuta na andika neno. Kitufe cha kurudi kinakupeleka mwanzo. Kwenye Mipangilio unaongeza ukubwa wa herufi.","Cheza","Simamisha","Funga"]}[TA];
+
+var P=WEG[TA], IM={};["start","zoek","vond","pan","rond","inst","inst2","groot"].forEach(function(n){var i=new Image();i.onload=function(){if(window.__LF&&window.__LF.nu)window.__LF.nu()};i.src="weg/"+TA+"-"+n+".webp?v=0339";IM[n]=i});
+/* [tijd, scherm] en [tijd, punt] waar de vinger tikt */
+var SC=[[0,"start"],[5.5,"zoek"],[10.3,"vond"],[13.2,"pan"],[17.2,"start"],[20.3,"rond"],[24.3,"start"],[27.5,"inst"],[30.6,"inst2"],[33,"groot"]];
+var TK=[[5.2,"zoek"],[7.7,"veld"],[12.9,"hit"],[16.9,"site"],[20,"rond"],[24,"terug"],[27.2,"inst"],[30.3,"rust"],[32.7,"klaar"]];
+var CB=[[0,195,390,1],[4.2,0,0,1.42,"zoek"],[6.6,0,0,1.3,"veld"],[13.4,195,390,1],[15.6,0,0,1.35,"site"],[17.6,195,390,1],[19.2,0,0,1.25,"rond"],[20.8,195,390,1],[22.8,0,0,1.35,"terug"],[24.7,195,390,1],[26.4,0,0,1.42,"inst"],[28.4,195,390,1.06],[33.3,195,390,1]];
+function punt(k){return P[k]}
+function cam(t){var i=0;while(i<CB.length-1&&t>=CB[i+1][0])i++;var f=function(c){var p=c[4]?punt(c[4]):[c[1],c[2]];return[p[0],p[1],c[3]]},b=f(CB[i]),a=i?f(CB[i-1]):b,u=ease(kl((t-CB[i][0])/1.1));return[mix(a[0],b[0],u),mix(a[1],b[1],u),mix(a[2],b[2],u)]}
+function vinger(t){if(t<3.2||t>33.6)return null;var i=0;while(i<TK.length-1&&t>TK[i][0]+.5)i++;var b=punt(TK[i][1]),a=i?punt(TK[i-1][1]):[330,900],s=i?TK[i-1][0]+.5:3.2,e=TK[i][0]-.35,u=ease(kl((t-max(s,e-1.5))/(e-max(s,e-1.5)))),d=1-kl(Math.abs(t-TK[i][0])/.16);return{x:mix(a[0],b[0],u)+Math.sin(u*PI)*26,y:mix(a[1],b[1],u),d:d}}
+function hand(d){/* hand van een volwassene, wijsvinger omhoog; de top ligt op 0,0 */
+ x.save();x.scale(1-.07*d,1-.07*d);x.rotate(-.32);x.shadowColor="rgba(20,10,5,.4)";x.shadowBlur=14;x.shadowOffsetY=7;x.fillStyle="#6b4129";x.beginPath();x.moveTo(-11,12);x.quadraticCurveTo(-11,-2,0,-2);x.quadraticCurveTo(11,-2,11,12);x.lineTo(13,66);x.quadraticCurveTo(24,58,34,66);x.quadraticCurveTo(46,60,54,72);x.quadraticCurveTo(66,70,68,86);x.lineTo(66,128);x.quadraticCurveTo(62,150,52,162);x.lineTo(52,250);x.lineTo(-8,250);x.lineTo(-8,166);x.quadraticCurveTo(-30,140,-40,112);x.quadraticCurveTo(-46,96,-32,96);x.quadraticCurveTo(-22,98,-13,114);x.closePath();x.fill();x.shadowColor="transparent";
+ x.strokeStyle="rgba(40,20,10,.45)";x.lineWidth=2;x.lineCap="round";[[13,68,14,96],[34,68,35,94],[54,75,54,98]].forEach(function(l){x.beginPath();x.moveTo(l[0],l[1]);x.lineTo(l[2],l[3]);x.stroke()});x.fillStyle="#c99a7c";x.beginPath();x.roundRect(-6,1,12,14,5.5);x.fill();x.fillStyle="#a8482f";x.fillRect(-12,186,68,90);x.fillStyle="rgba(255,235,200,.35)";x.fillRect(-12,186,68,4);x.restore()}
+var KO=(function(){var c=document.createElement("canvas");c.width=c.height=220;var g=c.getContext("2d"),d=g.createImageData(220,220);for(var i=0;i<d.data.length;i+=4){var v=rnd(i*.37)>.5?255:0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=rnd(i*.71+3)*10}g.putImageData(d,0,0);return c})();
+function beeld(n,a){var i=IM[n];if(!i.complete||!i.naturalWidth)return;x.globalAlpha*=a;x.drawImage(i,0,0,390,780);x.globalAlpha/=a||1}
+function scherm(t){var i=0;while(i<SC.length-1&&t>=SC[i+1][0])i++;var u=i?ease(kl((t-SC[i][0])/.35)):1;x.fillStyle="#f6f3ec";x.fillRect(0,0,390,780);if(u<1)beeld(SC[i-1][1],1);if(u>0)beeld(SC[i][1],u);
+ if(t>8.1&&t<10.45){var n=Math.floor(kl((t-8.2)/1.7)*P.w.length+.01),v=P.veld;x.font="500 17px Inter,system-ui,sans-serif";x.fillStyle="#1d2433";x.textBaseline="middle";x.textAlign="left";x.fillText(P.w.slice(0,n),30,v[1]+1);if(Math.floor(t*2.4)%2===0){x.fillRect(32+x.measureText(P.w.slice(0,n)).width,v[1]-10,1.6,20)}}}
+function icoon(n,cx,cy,r,u,k){if(u<=0)return;x.save();x.translate(cx,cy+(1-u)*14);x.globalAlpha=u;x.fillStyle="rgba(255,250,240,.96)";x.beginPath();x.arc(0,0,r,0,TAU);x.fill();x.strokeStyle="#1b2350";x.lineWidth=5;x.lineCap="round";x.lineJoin="round";x.beginPath();
+ if(n==="zoek"){x.arc(-4,-4,14,0,TAU);x.moveTo(7,7);x.lineTo(19,19)}else if(n==="terug"){x.moveTo(17,0);x.lineTo(-16,0);x.moveTo(-4,-13);x.lineTo(-17,0);x.lineTo(-4,13)}else{x.font="800 38px Inter,system-ui,sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillStyle="#1b2350";x.fillText("A",6,2);x.font="800 21px Inter,system-ui,sans-serif";x.fillText("A",-16,8)}
+ x.stroke();if(k>0){x.globalAlpha=u*k;x.fillStyle="#4f8a4c";x.beginPath();x.arc(r*.74,-r*.74,13,0,TAU);x.fill();x.strokeStyle="#fff";x.lineWidth=3.6;x.beginPath();x.moveTo(r*.74-6,-r*.74);x.lineTo(r*.74-1,-r*.74+5);x.lineTo(r*.74+6.500,-r*.74-5);x.stroke()}x.restore()}
+function teken(t){t=max(0,min(DUUR,t));var s=cv.width/W,oy=(cv.height-H*s)/2;x.setTransform(s,0,0,s,0,oy);x.globalAlpha=1;
+ var g=x.createLinearGradient(0,-60,0,H+60);g.addColorStop(0,"#5d7687");g.addColorStop(.5,"#d8b98a");g.addColorStop(1,"#a9724b");x.fillStyle=g;x.fillRect(-60,-300,W+120,H+600);var r=x.createRadialGradient(250,170,10,250,170,260);r.addColorStop(0,"rgba(255,242,212,.75)");r.addColorStop(1,"rgba(255,242,212,0)");x.fillStyle=r;x.fillRect(-60,-300,W+120,H+600);
+ var op=deel(t,.4,2.4),eind=deel(t,35.6,37.4),c=cam(t),sc=.70*c[2]*mix(1,.62,eind),cx=180,cy=mix(mix(980,320,op),232,eind);
+ x.save();x.translate(cx,cy);x.scale(sc,sc);x.translate(-c[0]*(1-1/c[2])-195/c[2],-c[1]*(1-1/c[2])-390/c[2]);
+ x.shadowColor="rgba(30,15,8,.45)";x.shadowBlur=40*s;x.shadowOffsetY=18*s;x.fillStyle="#15161c";x.beginPath();x.roundRect(-13,-17,416,814,44);x.fill();x.shadowColor="transparent";x.save();x.beginPath();x.roundRect(0,0,390,780,30);x.clip();scherm(t);
+ TK.forEach(function(k){var d=(t-k[0])/.7;if(d>0&&d<1){var p=punt(k[1]);x.globalAlpha=(1-d)*.7;x.strokeStyle="#e0a019";x.lineWidth=6*(1-d)+1;x.beginPath();x.arc(p[0],p[1],10+d*44,0,TAU);x.stroke();x.globalAlpha=1}});x.restore();
+ var v=vinger(t);if(v){x.save();x.translate(v.x,v.y+13);x.globalAlpha=deel(t,3.2,3.7)*(1-deel(t,33,33.6));hand(v.d);x.restore()}
+ x.restore();x.globalAlpha=1;
+ icoon("zoek",78,486,36,deel(t,37.2,38),deel(t,38.2,38.600));icoon("terug",180,486,36,deel(t,37.6,38.4),deel(t,38.600,39));icoon("groot",282,486,36,deel(t,38,38.8),deel(t,39,39.4));
+ x.fillStyle=x.createPattern(KO,"repeat");x.fillRect(-10,-300,W+20,H+600);
+ var z=max(1-t/1.2,(t-41.4)/1.5);if(z>0){x.globalAlpha=ease(kl(z));x.fillStyle="#12131c";x.fillRect(-60,-300,W+120,H+600);x.globalAlpha=1}}
+document.documentElement.lang=TA;cv.setAttribute("aria-label",TX[0]);
+var kn=document.getElementById("speel"),mu=new Audio("muziek-weg.mp3?v=0339");mu.preload="auto";var bez=0;
+function maat(){var d=document.getElementById("doos"),q=min(2,window.devicePixelRatio||1);cv.width=max(1,Math.round(d.clientWidth*q));cv.height=max(1,Math.round(d.clientHeight*q));teken(mu.currentTime||0.001)}
+function kader(){if(!mu.paused){teken(mu.currentTime);bez=requestAnimationFrame(kader)}}
+function knop(){kn.hidden=!mu.paused;kn.setAttribute("aria-label",TX[1])}
+function wissel(){if(mu.ended)mu.currentTime=0;if(mu.paused){var p=mu.play();if(p&&p.catch)p.catch(knop)}else mu.pause()}
+mu.onplay=function(){knop();cancelAnimationFrame(bez);kader()};mu.onpause=mu.onended=knop;
+kn.onclick=function(e){e.stopPropagation();wissel()};cv.onclick=wissel;document.addEventListener("keydown",function(e){if(e.key===" "&&e.target!==kn&&e.target.id!=="dicht"){e.preventDefault();wissel()}});
+var di=document.getElementById("dicht");di.setAttribute("aria-label",TX[3]);di.onclick=function(){mu.pause();if(document.referrer.indexOf(location.origin)===0&&history.length>1){history.back();return}location.href="/?lang="+TA+"#site-overview"};
+document.addEventListener("visibilitychange",function(){if(document.hidden)mu.pause()});
+window.addEventListener("resize",maat);window.__LF={nu:function(){if(mu.paused)teken(mu.currentTime||5.2)},zet:function(t){teken(t)},cv:cv,DUUR:DUUR};maat();knop();if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&mu.paused)teken(5.2);
+})();
+</script>
+</body>
+</html>

@@ -31,7 +31,7 @@ mnd:["janvier","février","mars","avril","mai","juin","juillet","août","septemb
  tabs:["Points","Km par jour","Moyenne"],rang:"Place",loper:"Coureur",gis:"km hier",groep:["Coureurs passionnés","Coureurs motivés"],groepk:["Passionnés","Motivés"],ik:"vous",
  tik:"Touchez un nom pour voir d’où viennent les points.",jouwplek:"Votre place",
  leeg:"Pas encore de courses cette semaine",leegt:"Allez courir et soyez le premier au tableau.",leegv:"Il n’y a pas de courses de la semaine dernière.",
- voorb:"Voir un exemple",voorbt:"Exemple",voorbu:"Ces coureurs sont **inventés**. Essayez tout librement : **rien** n’est enregistré.",stopv:"Arrêter l’exemple",
+ voorb:"Voir un exemple",voorbt:"Exemple",voorbu:"Ces coureurs sont **inventés** et ici, c’est **dimanche**, pour que la semaine soit complète. Essayez tout librement : **rien** n’est enregistré.",stopv:"Arrêter l’exemple",
  deel:["Kilomètres","Types de course","Mètres de montée","Sprints","Exercices"],eenh:[" km"," sur 10"," m","×","×"],eenk:["km par coureur","de 0 à 10","mètres par coureur","fois par coureur","fois par coureur"],van:"sur",max:"points au maximum",
  oud:"Pas d’internet. Voici le tableau de",nooit:"Pas d’internet. Vous verrez le tableau dès que vous aurez internet.",laden:"Le tableau arrive…",storing:"Le tableau n’est pas disponible pour le moment. Vos courses sont en sécurité sur ce téléphone.",
  stap:function(a,b){return "Question "+a+" sur "+b},vorigev:"◀ Question précédente",stopk:"◀ Retour",verder:"Suivant",anders:"Autre, à savoir …",over:"Passer",

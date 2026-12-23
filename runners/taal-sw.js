@@ -31,7 +31,7 @@ mnd:["Januari","Februari","Machi","Aprili","Mei","Juni","Julai","Agosti","Septem
  tabs:["Pointi","Km kwa siku","Wastani"],rang:"Nafasi",loper:"Mkimbiaji",gis:"km jana",pt:"pointi",groep:["Wakimbiaji wenye bidii","Wakimbiaji wenye ari"],groepk:["Wenye bidii","Wenye ari"],ik:"wewe",
  tik:"Gusa jina uone pointi zinatoka wapi.",jouwplek:"Nafasi yako",
  leeg:"Bado hakuna mbio wiki hii",leegt:"Nenda ukimbie uwe wa kwanza kwenye ubao.",leegv:"Hakuna mbio za wiki iliyopita.",
- voorb:"Tazama mfano",voorbt:"Mfano",voorbu:"Wakimbiaji hawa ni **wa kubuni**. Jaribu yote bila wasiwasi: **hakuna** kinachohifadhiwa.",stopv:"Acha mfano",
+ voorb:"Tazama mfano",voorbt:"Mfano",voorbu:"Wakimbiaji hawa ni **wa kubuni** na hapa ni **Jumapili**, ili wiki ijae. Jaribu yote bila wasiwasi: **hakuna** kinachohifadhiwa.",stopv:"Acha mfano",
  deel:["Kilomita","Aina za kukimbia","Mita za kupanda","Mbio fupi za kasi","Mazoezi ya mwili"],eenh:[" km"," kati ya 10"," m","×","×"],eenk:["km kwa mkimbiaji","kutoka 0 hadi 10","mita kwa mkimbiaji","mara kwa mkimbiaji","mara kwa mkimbiaji"],van:"kati ya",max:"pointi nyingi zaidi",
  oud:"Hakuna intaneti. Huu ni ubao wa",nooit:"Hakuna intaneti. Utaona ubao ukipata intaneti.",laden:"Ubao unapakiwa…",storing:"Ubao haupatikani kwa sasa. Mbio zako ziko salama kwenye simu hii.",
  stap:function(a,b){return "Swali "+a+" kati ya "+b},vorigev:"◀ Swali lililotangulia",stopk:"◀ Rudi",verder:"Endelea",anders:"Nyingine, yaani …",over:"Ruka",

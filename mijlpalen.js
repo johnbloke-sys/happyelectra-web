@@ -3,6 +3,11 @@
 window.HE_MIJLPALEN=[
  {
   "d": "2026-12-23",
+  "nl": "Film zonder woorden: de weg vinden op de site.",
+  "en": "Film without words: find your way on the site."
+ },
+ {
+  "d": "2026-12-23",
   "nl": "Stalen pan voor je rijstkoker: past hij, en is er vraag naar?",
   "en": "Steel pot for your rice cooker: does it fit, and do people want it?"
  },
@@ -45,10 +50,5 @@ window.HE_MIJLPALEN=[
   "d": "2026-12-23",
   "nl": "Instellingen: kies je eigen snelknoppen, onderaan je scherm.",
   "en": "Settings: choose your own quick buttons, at the bottom of your screen."
- },
- {
-  "d": "2026-12-23",
-  "nl": "Leefstijl: doe de toets van 3 dagen. Daarna ben je klaar.",
-  "en": "Lifestyle: do the 3-day test. Then you are done."
  }
 ];

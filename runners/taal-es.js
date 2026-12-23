@@ -31,7 +31,7 @@ mnd:["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiemb
  tabs:["Puntos","Km por día","Media"],rang:"Puesto",loper:"Corredor",gis:"km ayer",groep:["Corredores entusiastas","Corredores motivados"],groepk:["Entusiastas","Motivados"],ik:"tú",
  tik:"Toca un nombre para ver de dónde vienen los puntos.",jouwplek:"Tu puesto",
  leeg:"Todavía no hay carreras esta semana",leegt:"Sal a correr y sé el primero en la tabla.",leegv:"No hay carreras de la semana pasada.",
- voorb:"Ver un ejemplo",voorbt:"Ejemplo",voorbu:"Estos corredores son **inventados**. Prueba todo con tranquilidad: **no** se guarda nada.",stopv:"Terminar el ejemplo",
+ voorb:"Ver un ejemplo",voorbt:"Ejemplo",voorbu:"Estos corredores son **inventados** y aquí es **domingo**, para que la semana esté completa. Prueba todo con tranquilidad: **no** se guarda nada.",stopv:"Terminar el ejemplo",
  deel:["Kilómetros","Tipos de correr","Metros de subida","Sprints","Ejercicios"],eenh:[" km"," de 10"," m","×","×"],eenk:["km por corredor","de 0 a 10","metros por corredor","veces por corredor","veces por corredor"],van:"de",max:"puntos como máximo",
  oud:"Sin internet. Esta es la tabla de",nooit:"Sin internet. Verás la tabla en cuanto tengas internet.",laden:"Cargando la tabla…",storing:"La tabla no está disponible ahora. Tus carreras están seguras en este teléfono.",
  stap:function(a,b){return "Pregunta "+a+" de "+b},vorigev:"◀ Pregunta anterior",stopk:"◀ Volver",verder:"Siguiente",anders:"Otro, a saber …",over:"Saltar",

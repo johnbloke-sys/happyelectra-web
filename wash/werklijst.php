@@ -2,7 +2,7 @@
 /* 0.338 (John 23-12): complete lijst met open taken, oud en nieuw vergelijken, en afspraken over waarschuwen.
  * Claude houdt deze lijst bij elke versie bij. Klaar? Dan gaat de regel weg. Een code (eerste veld) nooit hergebruiken.
  * Deze code is openbaar: zet hier nooit namen van mensen of geheimen. Alleen John ziet het scherm (wash/beheer.php). */
-function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.338', 'lijst' => [
+function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.339', 'lijst' => [
   ['john', 'Jij: kan nu', [
     ['bot', 'Ama en Kofi aanzetten in n8n', 'Lees het nieuwe bestand in dat Claude je stuurt en kies je sleutels.'],
     ['tien', 'Tien teksten nakijken', 'Knop Teksten nakijken op het scherm Vandaag.'],
@@ -11,7 +11,8 @@ function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.338', 'l
     ['regelaar', 'Foto\'s of schema van de vermogensregelaar sturen', 'Dan maakt Claude een tekening.'],
     ['tafel', 'Foto\'s van het tafeltje maken, met meetlint', 'Dan maakt Claude een 3D-tekening.'],
     ['pantest', 'Een of twee stalen pannen kopen en thuis testen', '10 keer rijst en 5 keer stoofpot, naast de oude pan.'],
-    ['importeur', 'Importeurs een bericht sturen', 'Tekst en bedrijven staan in de Google Sheet, tabblad 02.24.'],
+    ['importeur', 'Importeurs een bericht sturen', 'De tekst staat bij Berichten. Bedrijven: Google Sheet, tabblad 02.24.'],
+    ['fabrvraag', 'Drie fabrieken om een prijs vragen', 'De tekst staat bij Berichten. Het is een vraag, geen bestelling.'],
     ['pakket', 'Pakket voor docenten samenstellen', 'Per onderdeel: aantal, gewicht en maat.'],
     ['rondje', 'Elke week een rondje in De kring', 'Knop De kring op het scherm Vandaag.'],
   ]],
@@ -34,14 +35,10 @@ function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.338', 'l
     ['trailer', 'Trailer laten zien aan 2 of 3 mensen uit de doelgroep', 'Vraag: wat heb je onthouden?'],
   ]],
   ['claude', 'Claude: kan nu', [
-    ['weg', 'Instructiefilm: de weg vinden op de site', ''],
     ['veilig', 'Instructiefilm: Stop. Eerst veilig.', 'Een elektricien kijkt hem na.'],
     ['toets', 'Instructiefilm: de toets van 3 dagen', ''],
-    ['panvert', 'Pagina stalen pan vertalen', 'Wacht op jouw akkoord op de tekst.'],
-    ['fabriek', 'Prijsvraag aan 3 fabrieken voorbereiden', 'Jij verstuurt.'],
     ['festival', 'Festival: knoppen voor water, zeep en handwas', 'Eerst nakijken wat er al is.'],
     ['invullen', 'Leefstijl: scherm Invullen rustiger', ''],
-    ['hardloop', 'Hardlopers: kleine fout in het voorbeeld', ''],
     ['vinkje', 'Overzicht van de site: vinkje per vraag en per prijs', ''],
     ['verschil', 'Site en Google Sheet vergelijken', 'Programma dat verschillen meldt.'],
     ['kopie', 'Elke dag een reservekopie van de Google Sheet', ''],
@@ -87,6 +84,8 @@ function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.338', 'l
     ['horloge', 'Sporthorloge koppelen', 'Bij ongeveer 20 lopers.'],
   ]],
 ], 'vgl' => [
+  ['weg', 'Nieuwe film: de weg vinden', 'Zonder woorden, 43 seconden, met echte schermen. Hij staat bij Zoeken, bovenaan. In vijf talen.', 'weg', '../film/weg.html?lang=nl', '', 'nieuw'],
+  ['pantaal', 'Pagina stalen pan in het Frans', 'De pagina is vertaald in het Frans, Spaans en Swahili. Een moedertaalspreker heeft hem nog niet nagekeken.', 'pantaal', '../pan/?lang=fr', '', 'nieuw'],
   ['start', 'Startscherm', 'Zoeken is erbij gekomen. De uitleg bij Contact staat achter een tik. Licht en Donker staan er alleen de eerste drie keer.', 'start', '../?lang=nl', '', ''],
   ['film', 'Film: Wat doen wij?', 'Een rustige stijl voor volwassenen. Stemmen en zinnen zijn gelijk, de muziek is nieuw. Nu staan ze allebei op de site.', 'film', '../film/?lang=nl&stijl=rustig', '../film/?lang=nl&stijl=avond', ''],
   ['leef', 'Film: Leefstijl zonder woorden', 'Een nieuwe film voor volwassenen. De oude staat nu bij de workshops, voor in de klas.', 'leef', '../film/leefstijl.html', '../film/leefstijl-school.html', ''],
