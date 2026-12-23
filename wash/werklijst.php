@@ -2,7 +2,7 @@
 /* 0.338 (John 23-12): complete lijst met open taken, oud en nieuw vergelijken, en afspraken over waarschuwen.
  * Claude houdt deze lijst bij elke versie bij. Klaar? Dan gaat de regel weg. Een code (eerste veld) nooit hergebruiken.
  * Deze code is openbaar: zet hier nooit namen van mensen of geheimen. Alleen John ziet het scherm (wash/beheer.php). */
-function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.340', 'lijst' => [
+function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.341', 'lijst' => [
   ['john', 'Jij: kan nu', [
     ['bot', 'Ama en Kofi aanzetten in n8n', 'Lees het nieuwe bestand in dat Claude je stuurt en kies je sleutels.'],
     ['tien', 'Tien teksten nakijken', 'Knop Teksten nakijken op het scherm Vandaag.'],
@@ -65,6 +65,7 @@ function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.340', 'l
   ]],
   ['afrika', 'In Afrika', [
     ['winkels', '10 Winkels vragen over de stalen pan', 'happyelectra.africa/pan'],
+    ['naainu', 'Kleermakers vragen hoe ze nu naaien', 'Trappen, netstroom of generator? Hoeveel uur per dag, en hoe vaak valt de stroom uit?'],
     ['weeg', 'Houtskool wegen bij 10 gezinnen', 'Een week zonder en een week met het apparaat.'],
     ['matprijs', 'Echte prijzen van materiaal voor workshops', ''],
     ['persprijs', 'Prijzen vragen voor pers en frame', ''],
@@ -86,6 +87,8 @@ function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.340', 'l
     ['horloge', 'Sporthorloge koppelen', 'Bij ongeveer 20 lopers.'],
   ]],
 ], 'vgl' => [
+  ['naaimil', 'Milieu: naaien opnieuw uitgerekend', 'Trapmachine, netstroom, generator en combinaties staan naast elkaar. Onze Naai-Hub staat eronder, met en zonder combinatie.', 'naaimil', '../milieu/?lang=nl#d-naai', '', ''],
+  ['premil', 'Milieu: Alles-Koker Premium', 'Twee pannen sparen nu ongeveer twee keer zoveel als één pan. Eerst was het verschil te klein.', 'premil', '../milieu/?lang=nl#d-prem', '', ''],
   ['milieu', 'Nieuwe pagina: milieu', 'Per apparaat: nu en straks naast elkaar. Ook over AI, vliegen en houtskool. Je vindt hem via Zoeken, Rondkijken en de veelgestelde vragen.', 'milieu', '../milieu/?lang=nl', '', 'nieuw'],
   ['zonne', 'Woorden: zonne-energie', 'Overal waar schone energie stond, staat nu zonne-energie. Schoon koken heet nu koken op stroom.', 'zonne', '../?lang=nl#organisations', '', 'nieuw'],
   ['weg', 'Nieuwe film: de weg vinden', 'Zonder woorden, 43 seconden, met echte schermen. Hij staat bij Zoeken, bovenaan. In vijf talen.', 'weg', '../film/weg.html?lang=nl', '', 'nieuw'],
