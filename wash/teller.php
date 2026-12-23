@@ -18,7 +18,7 @@ $KNOP = json_decode(<<<'J'
 J, true);
 $STAD = ['kumasi' => 'Kumasi', 'kitale' => 'Kitale', 'conakry' => 'Conakry', 'dakar' => 'Dakar', 'lagos' => 'Lagos', 'nairobi' => 'Nairobi', 'kampala' => 'Kampala', 'kigali' => 'Kigali'];
 $TAAL = ['nl' => 'Nederlands', 'en' => 'Engels', 'fr' => 'Frans', 'es' => 'Spaans', 'sw' => 'Swahili', 'tw' => 'Twi', 'su' => 'Susu'];
-$SOORT = ['b' => 'Bezoek', 's' => 'Scherm', 'k' => 'Knop', 't' => 'Taal', 'p' => 'Stad'];
+$SOORT = ['b' => 'Bezoek', 's' => 'Scherm', 'k' => 'Knop', 't' => 'Taal', 'p' => 'Stad', 'd' => 'Was dit duidelijk?'];
 $BEZOEK = ['site' => 'Site geopend', 'teaser' => 'Teaser los geopend', 'trailer' => 'Trailer los geopend', 'film-startscherm' => 'Film los geopend', '3d-pagina' => '3D-pagina los geopend', 'breekt-de-muur' => 'Breek de muur los geopend', 'zonne-runner' => 'Zonne-Runner los geopend', 'zonne-flipper' => 'Zonne-Flipper los geopend'];
 
 /* geeft de leesbare naam, of '' als we de naam niet kennen (dan tellen we niet) */
@@ -28,6 +28,7 @@ function he_naam($s, $k) {
   if ($s === 'k') return $KNOP[$k] ?? '';
   if ($s === 't') return $TAAL[$k] ?? '';
   if ($s === 'p') return $STAD[$k] ?? '';
+  if ($s === 'd') return preg_match('#^h([1-9]|1[0-2])/(ja|nee)/(nl|en|fr|es|sw|tw|su)$#D', $k, $m) ? 'Alle details!, hoofdstuk ' . $m[1] . ', ' . $m[2] . ', ' . $TAAL[$m[3]] : ''; // 0.331: alleen een telling, geen tekst
   if ($s !== 's') return '';
   if (isset($SCHERM[$k])) return $SCHERM[$k];
   if (!preg_match('#^([a-z0-9-]{1,30})/([a-z0-9-]{1,30})$#', $k, $m)) return '';

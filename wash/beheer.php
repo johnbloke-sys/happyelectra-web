@@ -165,6 +165,23 @@ if ($act === 'taken') { // meer tegelijk; een taak met dezelfde titel komt er ni
   foreach (array_slice(isset($in['lijst']) && is_array($in['lijst']) ? array_values($in['lijst']) : [], 0, 300) as $x) { $q = is_array($x) ? hb_taak($x) : null; if ($q && !isset($al[$q['t']]) && count($db['taken']) < 1000) { $db['taken'][] = $q; $al[$q['t']] = 1; $n++; } }
   hb_bewaar(); hb_uit(['ok' => true, 'erbij' => $n, 'taken' => $db['taken']]);
 }
+/* ---------- teksten nakijken en de kring (0.331, John 23-12) ---------- */
+foreach (['nk', 'kring'] as $k) if (!isset($db[$k]) || !is_array($db[$k])) $db[$k] = [];
+if ($act === 'nakijk') { // per tekst: goed, of een betere tekst
+  $id = isset($in['i']) && is_string($in['i']) && preg_match('/^[a-z0-9-]{1,30}$/D', $in['i']) ? $in['i'] : ''; $s = isset($in['s']) && in_array($in['s'], ['goed', 'anders', 'weg'], true) ? $in['s'] : ''; $x = hb_tekst(isset($in['x']) ? $in['x'] : '', 600);
+  if ($id === '' || $s === '' || ($s !== 'weg' && !isset($db['nk'][$id]) && count($db['nk']) >= 500)) hb_uit(['ok' => false], 400);
+  if ($s === 'anders' && $x === '') hb_uit(['ok' => false, 'fout' => 'leeg'], 422);
+  if ($s === 'weg') unset($db['nk'][$id]); else $db['nk'][$id] = ['s' => $s, 'x' => $s === 'anders' ? $x : '', 't' => time()];
+  hb_bewaar(); hb_uit(['ok' => true, 'nk' => $db['nk'] ?: new stdClass]);
+}
+if ($act === 'kring') { // stap 0: ging mis, 1: passen we aan, 2: kijken of het helpt, 3: het hielp
+  $id = isset($in['i']) && is_string($in['i']) ? $in['i'] : ''; $n = -1; foreach ($db['kring'] as $j => $q) if ($q['i'] === $id) $n = $j;
+  if ($id !== '' && $n < 0) hb_uit(['ok' => false, 'fout' => 'weg'], 404);
+  if (!empty($in['weg'])) { if ($n >= 0) array_splice($db['kring'], $n, 1); }
+  elseif ($n < 0) { $t = hb_tekst(isset($in['t']) ? $in['t'] : '', 300); if ($t === '') hb_uit(['ok' => false, 'fout' => 'leeg'], 422); if (count($db['kring']) >= 300) hb_uit(['ok' => false], 400); $db['kring'][] = ['i' => bin2hex(random_bytes(6)), 't' => $t, 's' => 0, 'r' => 1, 'm' => time(), 'd' => time()]; }
+  else { $s = isset($in['s']) && in_array($in['s'], [0, 1, 2, 3], true) ? $in['s'] : null; if ($s === null) hb_uit(['ok' => false], 400); if ($db['kring'][$n]['s'] === 2 && $s === 1) $db['kring'][$n]['r']++; $db['kring'][$n]['s'] = $s; $db['kring'][$n]['d'] = time(); }
+  hb_bewaar(); hb_uit(['ok' => true, 'kring' => $db['kring']]);
+}
 if ($act === 'gezien') { $id = isset($in['i']) && is_string($in['i']) && preg_match('/^[0-9a-f]{16}$/D', $in['i']) ? $in['i'] : ''; if ($id === '') hb_uit(['ok' => false], 400);
   $db['gezien'] = array_values(array_diff($db['gezien'], [$id])); if (!empty($in['aan'])) $db['gezien'][] = $id; $db['gezien'] = array_slice($db['gezien'], -3000); hb_bewaar(); hb_uit(['ok' => true]); }
 
@@ -250,6 +267,7 @@ $VAST = ['raadsels' => ['t' => 'Raadsels van Solar Beat bekijken', 'u' => 'Open 
   'chatbots330' => ['t' => 'Chatbots Ama en Kofi: aanpak maken', 'u' => 'Lees de kennisbank en maak een plan voor de twee chatbots. Deel nooit het hele Google-bestand: laat wachtwoorden, de besloten kring en antwoorden van bezoekers eruit. Test eerst met 30 echte vragen in de werkmap, daarna pas op de website.', 'w' => 'claude', 'h' => 'site', 'p' => 0, 's' => 0],
   'tevreden330' => ['t' => 'Website: ben je zelf heel tevreden?', 'u' => 'Loop de site rustig langs: startscherm, film, geld verdienen, rondkijken, spelen, workshops, Leefstijl en 3D. Schrijf per onderdeel op wat nog beter moet. Pas als deze taak klaar is, gaan we onbekende mensen benaderen.', 'w' => 'john', 'h' => 'site', 'p' => 1, 's' => 0],
   'pen330' => ['t' => 'Practical Education Network in Ghana om raad vragen', 'u' => 'Zij leren docenten in Ghana doe-lessen geven met goedkoop materiaal. Misschien een partner voor het pakket voor docenten. Vraag eerst alleen om raad.', 'w' => 'john', 'h' => 'veld', 'p' => 0, 'f' => 1, 's' => 0],
+  'nakijk331' => ['t' => 'Teksten nakijken: proef met 10 teksten', 'u' => 'Op het scherm Vandaag staat de knop Teksten nakijken. Je ziet één tekst tegelijk. Tik Goed of Anders, namelijk. Zeg daarna of deze manier prettig werkt.', 'w' => 'john', 'h' => 'site', 'p' => 1, 's' => 0],
   'maan40' => ['t' => '€10 per nieuwe maan voor één hardloopgroep: per land aanzetten', 'u' => 'Het is gebouwd en staat overal uit. Aanzetten doe je bij Binnen, onder €10 per nieuwe maan. Vraag eerst in dat land na of het mag. In Ghana kan dat bij de National Lottery Authority. In Kenia bestaat een aparte vergunning voor niet-commerciële acties. Vraag het ook na in Nederland en Guinee. Claude is geen jurist.', 'w' => 'john', 'h' => 'site', 'p' => 0, 's' => 0]];
 if (!isset($db['vast']) || !is_array($db['vast'])) $db['vast'] = [];
 foreach ($db['taken'] as $i => $x) if (strpos($x['t'], '€40 per nieuwe maan voor één hardloopgroep') === 0) { $db['taken'][$i]['t'] = $VAST['maan40']['t']; $db['taken'][$i]['u'] = $VAST['maan40']['u']; hb_bewaar(); } // 0.322: het werd €10
@@ -264,7 +282,8 @@ $nu = time(); $uit = ['ok' => true, 'nu' => $nu, 'taken' => $db['taken']];
 // bezoek
 $te = json_decode((string)@file_get_contents(hb_map('he_teller') . '/he_teller.json'), true); $dg = is_array($te) && isset($te['d']) && is_array($te['d']) ? $te['d'] : []; $bz = []; $top = [];
 for ($i = 13; $i >= 0; $i--) { $d = date('Y-m-d', strtotime("-$i day", strtotime('today 12:00'))); $s = 0; foreach (isset($dg[$d]) ? $dg[$d] : [] as $k => $n) { if (strncmp($k, 'b:', 2) === 0) $s += (int)$n; if ($i < 7 && strncmp($k, 's:', 2) === 0) $top[substr($k, 2)] = (isset($top[substr($k, 2)]) ? $top[substr($k, 2)] : 0) + (int)$n; } $bz[] = [$d, $s]; }
-arsort($top); $uit['bezoek'] = $bz; $uit['top'] = array_slice($top, 0, 8, true) ?: new stdClass;
+arsort($top); $uit['bezoek'] = $bz; $uit['nk'] = $db['nk'] ?: new stdClass; $uit['kring'] = $db['kring'];
+$du = []; for ($i = 27; $i >= 0; $i--) foreach (isset($dg[$d = date('Y-m-d', strtotime("-$i day", strtotime('today 12:00')))]) ? $dg[$d] : [] as $k => $n) if (preg_match('#^d:h(\d+)/(ja|nee)/([a-z]{2})$#D', $k, $m)) { if (!isset($du[$m[1]])) $du[$m[1]] = ['ja' => 0, 'nee' => 0, 'l' => []]; $du[$m[1]][$m[2]] += (int)$n; if ($m[2] === 'nee') $du[$m[1]]['l'][$m[3]] = (isset($du[$m[1]]['l'][$m[3]]) ? $du[$m[1]]['l'][$m[3]] : 0) + (int)$n; } $uit['duid'] = $du ?: new stdClass; $uit['top'] = array_slice($top, 0, 8, true) ?: new stdClass;
 // antwoorden
 $a = array_reverse(array_values(hb_antw())); $w7 = 0; $niet = 0; $lijst = []; $gz = array_flip($db['gezien']);
 foreach ($a as $x) { if ($x['t'] > $nu - 7 * 86400) { $w7++; if (!$x['sheet']) $niet++; }

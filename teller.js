@@ -33,7 +33,7 @@
     var t = String(w.__LANG || document.documentElement.lang || 'nl').slice(0, 2); if(t !== taal){ taal = t; tel('t', t); }
     var s = ''; try{ s = localStorage.getItem('he_stad') || ''; }catch(_){} if(s && s !== stad){ stad = s; tel('p', s); }
   }
-  w.__teller = { scherm: scherm, knop: function(k){ tel('k', k); } };
+  w.__teller = { scherm: scherm, knop: function(k){ tel('k', k); }, duidelijk: function(k){ tel('d', k); } };
   if(uit) return;
   document.addEventListener('click', function(e){
     if(!e.isTrusted) return;

@@ -886,7 +886,7 @@
     </section>
   </main>
 
-  <script src="i18n.js?v=0.330"></script>
+  <script src="i18n.js?v=0.331"></script>
   <script>
     (function () {
       "use strict";
@@ -1273,10 +1273,10 @@
         const lineEl = document.getElementById("bridgeLine");
         const selEl = document.getElementById("bridgeSelect");
         if (selEl) { /* alleen talen waarvan we de betekenis van ditzelfde woord hebben */
-          const kan = { nl: "en", en: "nl", tw: "en", su: "fr" }[currentLang];
+          const kan = { nl: "en", en: "nl", tw: "en", su: "fr", es: "en", fr: "en", sw: "en" }[currentLang];
           const nm = { en: "English", nl: "Nederlands", fr: "Français" };
           selEl.parentElement.hidden = !kan;
-          if (selEl.dataset.v !== currentLang) { selEl.dataset.v = currentLang; selEl.innerHTML = ""; if (kan) [["off", { nl: "Vertaling uit", tw: "Nkyerɛaseɛ: dabi", su: "Traduction : non" }[currentLang] || "Translation off"], [kan, nm[kan]]].forEach(function (o) { const e = document.createElement("option"); e.value = o[0]; e.textContent = o[1]; selEl.appendChild(e); }); }
+          if (selEl.dataset.v !== currentLang) { selEl.dataset.v = currentLang; selEl.innerHTML = ""; if (kan) [["off", { nl: "Vertaling uit", tw: "Nkyerɛaseɛ: dabi", su: "Traduction : non", fr: "Traduction : non", es: "Sin traducción", sw: "Bila tafsiri" }[currentLang] || "Translation off"], [kan, nm[kan]]].forEach(function (o) { const e = document.createElement("option"); e.value = o[0]; e.textContent = o[1]; selEl.appendChild(e); }); }
           if (!kan || (bridgeLang !== "off" && bridgeLang !== kan)) bridgeLang = kan && I18N.getUI(currentLang).bridgeDefault ? kan : "off";
           selEl.value = bridgeLang;
         }
@@ -1671,7 +1671,7 @@
       renderGame();
     })();
   </script>
-  <script src="../wordfix.js?v=0.330"></script>
+  <script src="../wordfix.js?v=0.331"></script>
 <script>
 /* Passend scherm (ook iPhone): het raster krimpt zodat de letters altijd zichtbaar zijn */
 (function(){

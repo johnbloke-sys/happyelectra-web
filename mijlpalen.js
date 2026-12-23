@@ -3,6 +3,16 @@
 window.HE_MIJLPALEN=[
  {
   "d": "2026-12-23",
+  "nl": "Alle details: bij elke uitkomst zie je hoe we rekenen.",
+  "en": "All details: with every result you see how we calculate."
+ },
+ {
+  "d": "2026-12-23",
+  "nl": "Alle details: tik op een blauw woord voor uitleg.",
+  "en": "All details: tap a blue word for an explanation."
+ },
+ {
+  "d": "2026-12-23",
   "nl": "Instellingen: kies je eigen snelknoppen, onderaan je scherm.",
   "en": "Settings: choose your own quick buttons, at the bottom of your screen."
  },
@@ -40,15 +50,5 @@ window.HE_MIJLPALEN=[
   "d": "2026-12-19",
   "nl": "Leefstijl-app: eten, bewegen en dagboek, nu ook met eten uit Ghana, West-Afrika en Kenia.",
   "en": "Lifestyle app: food, exercise and diary, now also with food from Ghana, West Africa and Kenya."
- },
- {
-  "d": "2026-12-18",
-  "nl": "Machines in 3D: stap voor stap, met stem.",
-  "en": "Machines in 3D: step by step, with voice."
- },
- {
-  "d": "2026-12-13",
-  "nl": "Elk scherm kun je delen via WhatsApp.",
-  "en": "You can share every screen via WhatsApp."
  }
 ];
