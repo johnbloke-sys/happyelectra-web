@@ -3,6 +3,11 @@
 window.HE_MIJLPALEN=[
  {
   "d": "2026-12-23",
+  "nl": "Film zonder woorden: zo bekijk je een binnenplaats.",
+  "en": "Film without words: how to look at a compound."
+ },
+ {
+  "d": "2026-12-23",
   "nl": "Zoeken: typ één woord en vind het op de site.",
   "en": "Search: type one word and find it on the site."
  },
@@ -45,10 +50,5 @@ window.HE_MIJLPALEN=[
   "d": "2026-12-22",
   "nl": "Film: een filmavond op de binnenplaats, in 1 minuut.",
   "en": "Film: a film night in the compound, in 1 minute."
- },
- {
-  "d": "2026-12-22",
-  "nl": "Hardlopers: een scorebord voor lopers en trainers, uit Nederland en Afrika.",
-  "en": "Runners: a scoreboard for runners and coaches, from the Netherlands and Africa."
  }
 ];
