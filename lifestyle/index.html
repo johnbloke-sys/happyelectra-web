@@ -267,7 +267,7 @@ input[type=text],select{width:100%;min-height:48px;padding:8px 12px;border:2px s
 .de .note{min-height:64px}.de .note.cur{min-height:96px}
 /* 0.277 */
 .dayrow .dmid{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
-.dayrow .mchip{min-width:0;min-height:40px;padding:2px 12px 2px 8px;border-radius:20px;border-color:var(--groen);display:inline-flex;align-items:center;gap:6px;position:relative}
+.dayrow .mchip{min-width:0;min-height:44px;padding:2px 12px 2px 8px;border-radius:20px;border-color:var(--groen);display:inline-flex;align-items:center;gap:6px;position:relative}
 .dayrow .mchip .ico{width:26px;height:26px;flex:none}.dayrow .mchip .mbadge{left:22px;top:-6px}
 .tally{margin:10px 0;padding:10px 12px;border:2px solid var(--groen);border-radius:12px;background:rgba(27,143,106,.12);font-weight:800;text-align:center}
 .tile[data-g="1"]{background:rgba(76,175,80,.15)}.tile[data-g="2"]{background:rgba(245,124,0,.15)}.tile[data-g="3"]{background:rgba(236,64,122,.13)}.tile[data-g="4"]{background:rgba(251,192,45,.2)}.tile[data-g="5"]{background:rgba(41,182,246,.16)}.tile[data-g="6"]{background:rgba(138,147,163,.16)}
@@ -279,7 +279,7 @@ input[type=text],select{width:100%;min-height:48px;padding:8px 12px;border:2px s
 .arg{margin:8px 0 0;font-size:14px;font-weight:700;border-left:5px solid var(--gc);padding-left:8px}
 [data-big="1"] .arh{font-size:17px}
 details.blk .btn+.rbox{margin-top:12px}
-.more2 summary{font-size:14px;color:var(--zacht);cursor:pointer;min-height:36px}
+.more2 summary{font-size:14px;color:var(--zacht);cursor:pointer;min-height:44px;line-height:44px}
 
 .tile{min-width:0;padding:8px 4px}.tile .nm{font-size:15.5px;overflow-wrap:anywhere}
 .tile .pt{font-size:14px;color:var(--tekst)}
@@ -308,15 +308,15 @@ details.blk .btn+.rbox{margin-top:12px}
 .h2i{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .burng{display:grid;gap:6px;margin-top:8px}
 .burnr{display:grid;grid-template-columns:56px 1fr auto;gap:6px;align-items:center}
-.burnr input{min-height:36px;padding:4px 8px;margin:0}
-.burnr button{min-height:36px;padding:4px 10px}
+.burnr input{min-height:44px;padding:4px 8px;margin:0}
+.burnr button{min-height:44px;padding:4px 10px}
 .trow{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
 .tedit{min-height:28px;padding:2px 8px;border:1px solid var(--lijn);border-radius:8px;background:var(--wit);color:var(--tekst);font-size:12px;cursor:pointer}
 .tform{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
-.tform input{width:92px;min-height:34px;padding:4px 6px;margin:0}
+.tform input{width:92px;min-height:44px;padding:4px 6px;margin:0}
 @media(min-width:520px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .burn3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:4px 0}
-.burn3 input{min-height:34px;padding:3px 5px;font-size:13px;margin:0;width:100%}
+.burn3 input{min-height:44px;padding:3px 5px;font-size:13px;margin:0;width:100%}
 .burn3 label{display:block;font-size:11.5px;color:var(--zacht)}
 .burnrow{border-bottom:1px solid var(--lijn);padding:6px 0}
 .burnrow:last-child{border-bottom:0}
@@ -327,11 +327,13 @@ details.blk .btn+.rbox{margin-top:12px}
 .moodc{width:30px;height:30px;border-radius:15px;border:2px solid var(--lijn);background:var(--wit);color:var(--tekst);font-size:13px;font-weight:700;padding:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .moodc[aria-pressed="true"]{background:var(--groen);border-color:var(--groen);color:#fff}
 .ibtn.sm{min-height:24px;padding:1px 7px;font-size:11.5px;margin-left:6px;vertical-align:middle}
+/* 0.332: kleine knopjes blijven klein, maar het vlak waar je op kunt tikken is 44 hoog */
+.ibtn,.tedit{position:relative}.ibtn::after,.tedit::after,.mvmore::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:44px;transform:translate(-50%,-50%)}
 .catchips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
-.catchip{min-height:30px;padding:3px 9px;border-radius:999px;border:1.5px solid var(--gc,var(--lijn));background:var(--wit);color:var(--tekst);font-size:12px;font-weight:700;cursor:pointer}
+.catchip{min-height:44px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--gc,var(--lijn));background:var(--wit);color:var(--tekst);font-size:12px;font-weight:700;cursor:pointer}
 .catchip[aria-pressed="true"]{background:var(--gc,var(--groen));color:#fff}
 .actbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.actbar .btn{width:auto!important;flex:1 1 auto;margin:0!important;padding:8px 10px!important;min-height:40px!important;font-size:13.5px!important}
+.actbar .btn{width:auto!important;flex:1 1 auto;margin:0!important;padding:8px 10px!important;min-height:44px!important;font-size:13.5px!important}
 .chkrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
 .chkbtn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px;border:2px solid var(--lijn);border-radius:12px;background:var(--wit);color:var(--tekst);font-weight:700;font-size:14px;cursor:pointer}
 .chkbtn .dot{width:22px;height:22px;border-radius:11px;border:2px solid var(--lijn);display:inline-flex;align-items:center;justify-content:center;font-size:14px;line-height:1;background:var(--wit);color:#fff;flex:none}
@@ -352,7 +354,7 @@ details.blk .btn+.rbox{margin-top:12px}
 <div id="pil" role="status" hidden></div>
 
 <input id="restorefile" type="file" accept="application/json,.json" hidden>
-<script src="../feedback.js?v=0.331"></script>
+<script src="../feedback.js?v=0.332"></script>
 <script>
 "use strict";
 /* Leefstijl-app 0.281. Teksten: tabblad 05.29 Teksten leefstijl. Getallen: 05.28 Voedingstabel leefstijl.
@@ -560,7 +562,7 @@ function startLang(){
 var LTR=window.__LTR=window.__LTR||{},LOC={nl:"nl-NL",en:"en-GB",fr:"fr-FR",sw:"sw-KE",es:"es-ES"},LDOEL="";
 var L=startLang();if(L!=="nl"&&L!=="en"){LDOEL=L;L="en";}document.documentElement.lang=L;
 function taalLaad(l,klaar){LDOEL=l;if(l==="nl"||l==="en"||LTR[l]){L=l;document.documentElement.lang=L;klaar();return;}
-  var s=document.createElement("script");s.src="tr_"+l+".js?v=0.331";s.onload=function(){if(LDOEL===l&&LTR[l]){L=l;document.documentElement.lang=L;klaar();}};s.onerror=function(){if(LDOEL===l){L="en";document.documentElement.lang=L;klaar();}};document.head.appendChild(s);}
+  var s=document.createElement("script");s.src="tr_"+l+".js?v=0.332";s.onload=function(){if(LDOEL===l&&LTR[l]){L=l;document.documentElement.lang=L;klaar();}};s.onerror=function(){if(LDOEL===l){L="en";document.documentElement.lang=L;klaar();}};document.head.appendChild(s);}
 function LX(nl,en,N){var s=L==="nl"?nl:L==="en"?en:(LTR[L].n[en]);if(s===undefined){if(window.__MIS)window.__MIS.add(en);s=en;}return N===undefined?s:s.split("{N}").join(N);}
 function LU(k){return D.u[k][L]||LTR[L].u[k]||D.u[k].en;}
 function T(k,vars){if(K!=="nl"){if(AFT[k])k=AFT[k];else if(D.t[k+"_AF"]){k=k+"_AF";vars=vars||{};vars.m=GH().length;}}var o=D.t[k];var s=o?(o[L]||(L!=="nl"&&L!=="en"&&LTR[L].t[k])||(L!=="nl"&&o.en)||o.nl||""):k;if(window.__MIS&&o&&L!=="nl"&&L!=="en"&&!LTR[L].t[k])window.__MIS.add(k+" "+o.en);if(vars)Object.keys(vars).forEach(function(n){s=s.split("{"+n+"}").join(vars[n]);});return s;}
@@ -1789,7 +1791,7 @@ function render(){
   if(window.HEFB&&SCR!=="mylist")el.appendChild(HEFB.knop({taal:L,vers:function(){return {app:"leefstijl",taal:L,land:KNM[landNu()]?landNu():"",scherm:{counter:"invullen",day:"overzicht",data:"instellingen",portion:"portie",shop:"aankopen"}[SCR]||SCR,v:LSVER};}}));
   zoekStand(false);fitNav();pilToon();if(SCR==="data")instStand();
 }
-var LSVER="0.331";
+var LSVER="0.332";
 
 /* ---------- zwevende pil: opsomming van deze maaltijd. Hij staat boven het zoekvak en heeft geen vinkje (besluit John 22-12, 0.326).
    Een uur na de laatste invoer verdwijnt hij; daarna begint een nieuwe lijst. Alleen zichtbaar op Invullen. ---------- */
@@ -2066,6 +2068,6 @@ render();
 if(LDOEL)taalLaad(LDOEL,render);   /* 0.328 */
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){try{navigator.serviceWorker.register("sw.js",{scope:"./"});}catch(e){}}
 </script>
-<script src="../snel.js?v=0.331" defer></script>
+<script src="../snel.js?v=0.332" defer></script>
 </body>
 </html>

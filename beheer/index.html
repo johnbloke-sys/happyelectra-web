@@ -411,11 +411,23 @@ var LANG={
  slot:['met wachtwoord','with password','avec mot de passe','kwa nenosiri','con contraseña'],
  toon:['Toon snelknoppen','Show quick buttons','Afficher les boutons rapides','Onyesha vitufe vya haraka','Mostrar botones rápidos'],
  dicht:['Verberg snelknoppen','Hide quick buttons','Masquer les boutons rapides','Ficha vitufe vya haraka','Ocultar botones rápidos'],
+ lz:['Voorlezen','Reading aloud','Lecture à voix haute','Kusomewa','Lectura en voz alta'],
+ lzicoon:['Klein teken','Small icon','Petite icône','Alama ndogo','Icono pequeño'],
+ lzknop:['Knop met tekst','Button with text','Bouton avec texte','Kitufe chenye maandishi','Botón con texto'],
+ lzuit:['Uit','Off','Désactivé','Zima','Desactivado'],
+ vr:['Korte vraag onder een hoofdstuk','Short question below a chapter','Petite question sous un chapitre','Swali fupi chini ya sura','Pregunta corta bajo un capítulo'],
+ vr1:['Laat zien','Show','Afficher','Onyesha','Mostrar'],
+ vr0:['Verberg','Hide','Masquer','Ficha','Ocultar'],
  toestel:['Je keuze blijft op dit toestel.','Your choice stays on this device.','Votre choix reste sur cet appareil.','Chaguo lako linabaki kwenye kifaa hiki.','Tu elección se queda en este dispositivo.']
 };
 var N={nl:0,en:1,fr:2,sw:3,es:4};
 function T(k){ return LANG[k][N[taal()]]; }
 function naam(k){ return IT[k].n[N[taal()]]; }
+/* 0.332 (John 23-12): de bezoeker kiest zelf hoe hij leest. he_lees_v1: l = icoon, knop of uit; q = 0: geen vragen onder een hoofdstuk */
+function leesL(){ var o=null; try{ o=JSON.parse(localStorage.getItem('he_lees_v1')); }catch(e){} o=o&&typeof o==='object'?o:{}; return {l:({knop:1,uit:1}[o.l]?o.l:'icoon'),q:o.q===0?0:1}; }
+var LZ=leesL();
+function zetL(){ var h=document.documentElement; ['icoon','knop','uit'].forEach(function(x){ h.classList.toggle('lees-'+x,LZ.l===x); }); h.classList.toggle('vraag-uit',!LZ.q); }
+zetL();
 var ST=lees(), open=false, balk=null, vak=null, typ=false, vorig='';
 var css=document.createElement('style');
 css.textContent='#snelbalk{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;justify-content:center;gap:4px;padding:5px 6px calc(5px + env(safe-area-inset-bottom));background:#1b2350;border-top:2px solid #e0a019;font:700 11.5px/1.15 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}'
@@ -430,6 +442,8 @@ css.textContent='#snelbalk{position:fixed;left:0;right:0;bottom:0;z-index:900;di
 +'#snelvak button svg{width:24px;height:24px;flex:none;color:#a06a00}#snelvak button small{display:block;font-weight:500;font-size:13px}#snelvak button[aria-pressed="true"]{background:#1b2350;border-color:#1b2350;color:#fff}#snelvak button[aria-pressed="true"] svg{color:#ffc93c}'
 +'#snelvak .kl2{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}#snelvak .kl2 button{justify-content:center;flex:1 1 150px}#snelvak .kl2 .geel{background:#e0a019;border-color:#7a5200}#snelvak .let{min-height:24px;font-weight:700;color:#a3271b;margin:8px 0 0}'
 +'html.snelaan #panelfocus,html.snelaan #earncity{padding-bottom:84px!important}'
++'html.lees-uit .tts-wrap{display:none!important}'
++'html.lees-icoon .tts-wrap:not(.active) .tts-spd{display:none!important}html.lees-icoon .tts-wrap:not(.active) .tts-btn:not([data-all]){font-size:0!important;gap:0!important;width:44px!important;min-width:44px!important;padding:0!important;justify-content:center;border-color:transparent!important;background:transparent!important;color:var(--muted,#566070)!important;box-shadow:none!important}html.lees-icoon .tts-wrap:not(.active) .tts-btn:not([data-all]) .hico{width:20px!important;height:20px!important}html.lees-icoon .tts-keuze:not(.active){margin:0!important}'
 +'#snelset svg{width:20px;height:20px;color:var(--sun,#e0a019);flex:none}'
 +'[data-theme="dark"] #snelvak{background:#12183a;color:#f3f4fb}[data-theme="dark"] #snelvak .let{color:#ffb4a8}';
 document.head.appendChild(css);
@@ -468,6 +482,7 @@ function vulVak(let1){
  var l=document.createElement('p'); l.className='let'; l.setAttribute('role','status'); l.textContent=let1||''; d.appendChild(l);
  var h=document.createElement('h3'); h.style.marginTop='4px'; h.textContent=T('vorm'); d.appendChild(h);
  var v=document.createElement('div'); v.className='sr'; ['balk','rond'].forEach(function(x){ var b=knop('<span>'+T(x)+'</span>',function(){ ST.v=x; bewaar(); vulVak(); }); b.setAttribute('aria-pressed',String(ST.v===x)); v.appendChild(b); }); d.appendChild(v);
+ if(HIER==='site'){ [['lz','l',['icoon','knop','uit'],function(x){return T('lz'+x)}],['vr','q',[1,0],function(x){return T('vr'+x)}]].forEach(function(g){ var h2=document.createElement('h3'); h2.textContent=T(g[0]); d.appendChild(h2); var r2=document.createElement('div'); r2.className='sr'; g[2].forEach(function(x){ var b=knop('<span>'+g[3](x)+'</span>',function(){ LZ[g[1]]=x; try{ localStorage.setItem('he_lees_v1',JSON.stringify(LZ)); }catch(e){} zetL(); vulVak(); var q=vak.querySelector('[data-g="'+g[1]+x+'"]'); if(q) q.focus({preventScroll:true}); }); b.dataset.g=g[1]+x; b.setAttribute('aria-pressed',String(LZ[g[1]]===x)); r2.appendChild(b); }); d.appendChild(r2); }); }
  var p=document.createElement('p'); p.style.marginTop='12px'; p.textContent=T('toestel'); d.appendChild(p);
  var a=document.createElement('div'); a.className='kl2'; a.appendChild(knop(T('klaar'),sluit,'geel')); a.appendChild(knop(T('leeg'),function(){ ST.k=[]; bewaar(); vulVak(); })); d.appendChild(a);
  var y=vak.scrollTop; vak.textContent=''; vak.appendChild(d); vak.scrollTop=y;
@@ -487,7 +502,7 @@ document.addEventListener('focusin',function(e){ typ=/^(INPUT|TEXTAREA|SELECT)$/
 document.addEventListener('focusout',function(){ typ=false; setTimeout(teken,120); });
 document.addEventListener('click',function(){ setTimeout(teken,60); setTimeout(teken,360); },true);
 window.addEventListener('hashchange',function(){ setTimeout(teken,60); }); window.addEventListener('resize',teken);
-window.addEventListener('storage',function(e){ if(e.key==='he_snel_v1'){ ST=lees(); teken(); } });
+window.addEventListener('storage',function(e){ if(e.key==='he_lees_v1'){ LZ=leesL(); zetL(); } if(e.key==='he_snel_v1'){ ST=lees(); teken(); } });
 window.__snelOpen=toonVak;
 setInterval(function(){ if(!document.hidden) teken(); },700); teken(); setTimeout(teken,400);
 })();
