@@ -2,7 +2,7 @@
 /* 0.338 (John 23-12): complete lijst met open taken, oud en nieuw vergelijken, en afspraken over waarschuwen.
  * Claude houdt deze lijst bij elke versie bij. Klaar? Dan gaat de regel weg. Een code (eerste veld) nooit hergebruiken.
  * Deze code is openbaar: zet hier nooit namen van mensen of geheimen. Alleen John ziet het scherm (wash/beheer.php). */
-function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.339', 'lijst' => [
+function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.340', 'lijst' => [
   ['john', 'Jij: kan nu', [
     ['bot', 'Ama en Kofi aanzetten in n8n', 'Lees het nieuwe bestand in dat Claude je stuurt en kies je sleutels.'],
     ['tien', 'Tien teksten nakijken', 'Knop Teksten nakijken op het scherm Vandaag.'],
@@ -38,6 +38,7 @@ function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.339', 'l
     ['veilig', 'Instructiefilm: Stop. Eerst veilig.', 'Een elektricien kijkt hem na.'],
     ['toets', 'Instructiefilm: de toets van 3 dagen', ''],
     ['festival', 'Festival: knoppen voor water, zeep en handwas', 'Eerst nakijken wat er al is.'],
+    ['milvert', 'Milieupagina vertalen', 'Nu Nederlands en Engels. Daarna Frans, Spaans en Swahili.'],
     ['invullen', 'Leefstijl: scherm Invullen rustiger', ''],
     ['vinkje', 'Overzicht van de site: vinkje per vraag en per prijs', ''],
     ['verschil', 'Site en Google Sheet vergelijken', 'Programma dat verschillen meldt.'],
@@ -64,6 +65,7 @@ function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.339', 'l
   ]],
   ['afrika', 'In Afrika', [
     ['winkels', '10 Winkels vragen over de stalen pan', 'happyelectra.africa/pan'],
+    ['weeg', 'Houtskool wegen bij 10 gezinnen', 'Een week zonder en een week met het apparaat.'],
     ['matprijs', 'Echte prijzen van materiaal voor workshops', ''],
     ['persprijs', 'Prijzen vragen voor pers en frame', ''],
     ['machine', 'Eerste machine bouwen en testen', ''],
@@ -84,6 +86,8 @@ function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.339', 'l
     ['horloge', 'Sporthorloge koppelen', 'Bij ongeveer 20 lopers.'],
   ]],
 ], 'vgl' => [
+  ['milieu', 'Nieuwe pagina: milieu', 'Per apparaat: nu en straks naast elkaar. Ook over AI, vliegen en houtskool. Je vindt hem via Zoeken, Rondkijken en de veelgestelde vragen.', 'milieu', '../milieu/?lang=nl', '', 'nieuw'],
+  ['zonne', 'Woorden: zonne-energie', 'Overal waar schone energie stond, staat nu zonne-energie. Schoon koken heet nu koken op stroom.', 'zonne', '../?lang=nl#organisations', '', 'nieuw'],
   ['weg', 'Nieuwe film: de weg vinden', 'Zonder woorden, 43 seconden, met echte schermen. Hij staat bij Zoeken, bovenaan. In vijf talen.', 'weg', '../film/weg.html?lang=nl', '', 'nieuw'],
   ['pantaal', 'Pagina stalen pan in het Frans', 'De pagina is vertaald in het Frans, Spaans en Swahili. Een moedertaalspreker heeft hem nog niet nagekeken.', 'pantaal', '../pan/?lang=fr', '', 'nieuw'],
   ['start', 'Startscherm', 'Zoeken is erbij gekomen. De uitleg bij Contact staat achter een tik. Licht en Donker staan er alleen de eerste drie keer.', 'start', '../?lang=nl', '', ''],

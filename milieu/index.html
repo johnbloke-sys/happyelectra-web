@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#1b2350">
+<link rel="icon" href="../icon-192.png">
+<title>Milieu, eerlijk uitgerekend — Hi Happy Electra</title>
+<meta name="description" content="Wat doen onze apparaten met het milieu? Oud en nieuw naast elkaar, per apparaat. Ook over AI en werken op afstand.">
+<!-- 0.340 (John 23-12): milieu op één plek, niet verspreid over de site; te vinden via Zoeken, Rondkijken en de veelgestelde vragen. Rekenwerk: som.js en tabblad 01.19. Regels: altijd met respect over houtskool; nooit 'schone brandstof'. Eén ding per scherm. Nederlands en Engels; andere talen zien Engels. -->
+<style>
+:root{--ink:#1d2433;--navy:#1b2350;--sun:#e0a019;--bg:#f6f3ec;--wit:#fff;--lijn:#1b2350;--zacht:#5a5f6e;--geel:#fff3d2}
+html[data-d="1"]{--ink:#f1efe8;--bg:#141a2c;--wit:#1f2740;--lijn:#8fa3d9;--zacht:#c3c8d6;--geel:#3a3115}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;min-height:100dvh}
+header{position:sticky;top:0;z-index:3;background:var(--navy);color:#fff;display:flex;gap:8px;justify-content:space-between;align-items:center;padding:8px 12px}
+header a,header button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:6px 14px;border:1px solid #8fa3d9;border-radius:12px;background:transparent;color:#fff;font-weight:700;font-size:15px;line-height:1.2;font-family:inherit;text-decoration:none;cursor:pointer}
+main{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:28px;line-height:1.2;margin:0 0 10px}h1:focus{outline:none}h2{font-size:20px;margin:22px 0 8px}
+p{margin:0 0 14px}ul,ol{margin:0 0 16px;padding-left:24px}li{margin:0 0 8px}
+.k{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;margin:0 0 12px;padding:12px 16px;border:2px solid var(--lijn);border-radius:14px;background:var(--wit);color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;font-family:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.k small{display:block;font-weight:500;font-size:15.5px;color:var(--zacht);margin-top:2px}
+.k svg{width:34px;height:34px;flex:none;color:#c98a0b}
+.k.geel{background:var(--sun);border-color:#6b4700;color:#1d2433;justify-content:center;text-align:center}
+.k.geel svg,.k.geel small{color:#1d2433}
+.k[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--sun)}
+.let{margin:0 0 16px;padding:12px 14px;border-left:6px solid var(--sun);background:var(--geel);border-radius:0 12px 12px 0}
+.pl{display:block;width:100%;height:auto;margin:0 0 16px;border-radius:16px}
+table{width:100%;border-collapse:collapse;margin:0 0 14px}td,th{padding:9px 6px;border-bottom:1px solid var(--zacht);text-align:left}
+.st{font-size:15.5px;color:var(--zacht);margin:0 0 12px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:4px solid #2a78d6;outline-offset:3px}
+@media(max-width:345px){body{font-size:17px}h1{font-size:25px}header a,header button{padding:6px 9px;font-size:14px}}
+.k img{width:64px;height:48px;object-fit:contain;flex:none;border-radius:8px;background:#e8e4d8}
+.b{margin:0 0 14px}.b span{display:flex;justify-content:space-between;gap:12px}.b b{white-space:nowrap}
+.b i{display:block;height:26px;min-width:4px;margin:4px 0 0;border-radius:0 6px 6px 0;background:#7f8b98}.b.nw i{background:var(--sun)}
+.gr{font-size:24px;font-weight:800;line-height:1.25;margin:0 0 6px}
+a.br{color:inherit;display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header><button type="button" id="terug"></button><a id="site" href="../"></a><button type="button" id="taal"></button></header>
+<main id="m"></main>
+<script src="som.js?v=0.340"></script>
+<script>
+(function(){
+"use strict";
+var q=new URLSearchParams(location.search), G=function(k){try{return localStorage.getItem(k)||""}catch(e){return ""}};
+var LG=(q.get("lang")||G("he_lang")||navigator.language||"en").slice(0,2), NL=LG==="nl", T=function(n,e){return NL?n:e};
+try{ var th=G("electraTheme"); if(th==="dark"||(!th&&matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.dataset.d="1"; }catch(e){}
+document.documentElement.lang=NL?"nl":"en";
+var M=document.getElementById("m"), $=function(i){return document.getElementById(i)}, S=window.MILIEU;
+function sv(p){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'}
+var I={app:sv('<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="13" r="4"/><path d="M8 7h3"/>'),vuur:sv('<path d="M12 3c1 4 5 5.500 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .5 1.500 1.500 2 2 2 1-2.500 0-5 1-8z"/>'),ai:sv('<rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3v4M9 12v1M15 12v1M9.500 21h5"/>'),vlieg:sv('<path d="M3 13l18-7-6 14-3.500-5.500z"/>'),som:sv('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.500 7.500h7M8.500 12h1M14 12h1M8.500 16h1M14 16h1"/>')};
+function kn(naar,ic,t,s,g){return '<a class="k'+(g?' geel':'')+'" href="'+naar+'">'+(I[ic]||ic||'')+'<span>'+t+(s?'<small>'+s+'</small>':'')+'</span></a>'}
+/* afronden: grove getallen, want het zijn schattingen */
+function R(x){x=Math.abs(x);var s=x<20?1:x<100?5:x<1000?50:100;return Math.round(x/s)*s}
+function N(x){return R(x).toLocaleString(NL?"nl-NL":"en-GB")}
+function H(t){return '<h1 tabindex="-1">'+t+'</h1>'}
+function P(t,c){return '<p'+(c?' class="'+c+'"':'')+'>'+t+'</p>'}
+function U(a){return '<ul>'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}
+function balk(naam,x,max,nw){return '<div class="b'+(nw?' nw':'')+'"><span>'+naam+'<b>'+(Math.round(x/10)*10).toLocaleString(NL?"nl-NL":"en-GB")+' kg</b></span><i style="width:'+Math.max(1,x/max*100)+'%"></i></div>'}
+var D={
+pers:[T("Natte Kleding Pers","Wet Clothes Press"),T("per pers","per press")],
+was:[T("ZonTon","SunSpin"),T("per wasmachine","per washing machine")],
+naai:[T("Solar Naai-Hub","Solar Sewing Hub"),T("per hub voor vier kleermakers","per hub for four tailors")],
+besch:[T("Alles-Beschermer","All-Protector"),T("per gezin","per family"),T("Hij maakt koken op je eigen rijstkoker of waterkoker rustiger voor de stroom in huis. We schatten dat 15 van de 100 kilo houtskool dan niet meer nodig is.","It makes cooking with your own rice cooker or kettle easier on the wiring at home. We estimate that 15 of every 100 kilos of charcoal are then no longer needed.")],
+start:[T("Alles-Koker Start","All-Cooker Start"),T("per gezin","per family"),T("We schatten dat het gezin de helft van de maaltijden op stroom maakt. De andere helft blijft op houtskool.","We estimate that the family makes half of the meals on electricity. The other half stays on charcoal.")],
+prem:[T("Alles-Koker Premium","All-Cooker Premium"),T("per gezin","per family"),T("Twee pannen tegelijk. We schatten dat 65 van de 100 maaltijden op stroom gaan. De rest blijft op houtskool.","Two pots at the same time. We estimate that 65 of every 100 meals are made on electricity. The rest stays on charcoal.")],
+kist:[T("ZonKist","Sun-Cooker"),T("per gezin","per family"),T("Hij kookt op zon. We schatten dat 40 van de 100 maaltijden zo gaan. Op bewolkte dagen kook je op je eigen manier.","It cooks on sun. We estimate 40 of every 100 meals. On cloudy days you cook your own way.")],
+tap:[T("ZonTap","SunTap"),T("per tap, samen voor 3 tot 5 gezinnen","per tap, shared by 3 to 5 families"),T("Heet water van de zon, ongeveer 7 thermosflessen per dag. Dat water hoef je niet meer op het vuur te verwarmen.","Hot water from the sun, about 7 thermos flasks a day. You no longer need to heat that water on the fire.")]};
+var OR=["tap","prem","start","kist","besch","pers","was","naai"];
+function kort(k){var c=S.M[k].co2[1];return T("Ongeveer ","About ")+N(c)+" kg "+(c>0?T("minder per jaar","less a year"):T("meer per jaar","more a year"))}
+function toestel(k){var d=D[k], m=S.M[k], c=m.co2, x=H(d[0]);
+ if(c[1]>0){var oud=m.hk[1]*S.EF[1], stroom=m.kwh[1]*S.NET[1], nieuw=stroom+m.app[1];
+  x+=P(d[2])+'<p class="gr">'+kort(k)+'</p>'+P("CO2, "+d[1],"st")+balk(T("Nu: houtskool","Now: charcoal"),oud,oud)+balk(stroom?T("Straks: stroom en het maken","Then: electricity and making it"):T("Straks: het maken","Then: making it"),nieuw,oud,1)
+  +P(T("We tellen alleen de houtskool die dit apparaat vervangt.","We only count the charcoal that this device replaces."),"st")
+  +'<h2>'+T("Het kan ook anders gaan","It can also turn out differently")+'</h2>'+U([T("Als het tegenzit: ","If things go badly: ")+(R(c[0])<5?T("bijna geen verschil.","almost no difference."):N(c[0])+T(" kg minder."," kg less.")),T("Als het meezit: ","If things go well: ")+N(c[2])+T(" kg minder."," kg less.")])
+  +P('<b>'+T("Dit is een schatting.","This is an estimate.")+'</b> '+T("We hebben het nog niet bij gezinnen gemeten.","We have not measured it with families yet."),"let");
+ } else {
+  x+='<p class="gr">'+kort(k)+'</p>'+P("CO2, "+d[1],"st")
+  +P(k==="naai"?T("Een trapnaaimachine gebruikt geen stroom. Een zonnepaneel, accu en motoren maken kost wel CO2. Daarom komt er iets bij.","A pedal sewing machine uses no electricity. Making a solar panel, battery and motors does cause CO2. So a little is added."):T("Met de hand wassen kost bijna geen CO2. Staal"+(k==="was"?", een zonnepaneel en accu’s":"")+" maken kost wel CO2. Daarom komt er iets bij.","Washing by hand causes almost no CO2. Making steel"+(k==="was"?", a solar panel and batteries":"")+" does. So a little is added."))
+  +'<h2>'+T("Waarom dan toch?","Then why do it?")+'</h2>'+P(k==="naai"?T("Het is bedoeld voor lichter werk en goed licht. Er is geen stroom uit het net nodig.","It is meant for lighter work and good light. No grid power is needed."):k==="was"?T("Het is bedoeld voor lichter werk en minder water. We denken aan een derde minder water. Dat meten we eerst.","It is meant for lighter work and less water. We expect one third less water. We will measure that first."):T("Je hoeft niet meer met je handen te wringen. De pers gebruikt geen stroom.","You no longer wring by hand. The press uses no electricity."))
+  +P('<b>'+T("Dit is een schatting.","This is an estimate.")+'</b> '+T("Het ligt tussen ","It lies between ")+N(c[2])+T(" en "," and ")+N(c[0])+T(" kg meer per jaar."," kg more a year."),"let")}
+ return x+kn("#apparaten","app",T("Andere apparaten","Other devices"))}
+var B=[
+["https://unfccc.int/sites/default/files/resource/In%20meeting_SBM021_Fraction_of_non_renewable_biomass.pdf",T("Verenigde Naties: hoeveel hout groeit terug, per land","United Nations: how much wood grows back, by country")],
+["http://www.susannaberkouwer.com/BerkouwerDean_Abatement.pdf",T("Berkouwer en Dean: houtskool in Kenia","Berkouwer and Dean: charcoal in Kenya")],
+["https://www.ajol.info/index.php/gjas/article/view/46150",T("Quaye en Stosch: houtskool in 80 gezinnen in Accra","Quaye and Stosch: charcoal in 80 families in Accra")],
+["https://www.ghacco.org/2018/11/04/woodfuels-and-clean-cooking/",T("Ghana Alliance: houtskool per gezin","Ghana Alliance: charcoal per family")],
+["https://mecs.org.uk/wp-content/uploads/2021/02/The-landscape-of-energy-for-cooking-in-Ghana-A-review.pdf",T("MECS: koken op stroom in Ghana","MECS: electric cooking in Ghana")],
+["https://www.energycom.gov.gh/index.php/planning/energy-statistics?download=774%3A2025-energy-statistics",T("Energy Commission: stroom in Ghana","Energy Commission: electricity in Ghana")],
+["https://publications.tno.nl/publication/34642946/8mIBt3fb/kester-2024-carbon-report.pdf",T("TNO: zonnepanelen maken","TNO: making solar panels")],
+["https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai",T("The Climate Brink: stroom voor AI","The Climate Brink: electricity for AI")],
+["https://the-decoder.com/ai-agents-use-roughly-600-times-more-energy-than-a-simple-chat-prompt/",T("The Decoder: één korte vraag aan AI","The Decoder: one short question to AI")],
+["https://sustainability.aperam.com/wp-content/uploads/2024/03/304-Stainless-steel-CF-Comparison-final-report-2.pdf",T("Aperam: roestvrij staal maken","Aperam: making stainless steel")],
+["https://www.sciencedirect.com/science/article/abs/pii/S0921344919304033",T("Studie: staal en aluminium uit China","Study: steel and aluminium from China")],
+["https://img.static-kl.com/m/4424a1ce23411d65/original/CO2-emission-and-SAF-price-per-destination.pdf",T("KLM: CO2 per vlucht","KLM: CO2 per flight")]];
+var X={
+"":function(){return H(T("Wat doet dit met het milieu?","What does this do to the environment?"))
+ +P(T("We hebben het uitgerekend: <b>nu</b> en <b>straks</b>, naast elkaar.","We worked it out: <b>now</b> and <b>then</b>, side by side."))
+ +U([T("<b>Koken en heet water:</b> minder CO2, omdat er minder houtskool nodig is.","<b>Cooking and hot water:</b> less CO2, because less charcoal is needed."),T("<b>Wassen en naaien:</b> iets meer CO2. Het werk wordt daar lichter.","<b>Washing and sewing:</b> a little more CO2. There, the work gets lighter.")])
+ +P('<b>'+T("Het zijn schattingen.","These are estimates.")+'</b> '+T("We hebben nog niets bij gezinnen gemeten.","We have not measured anything with families yet."),"let")
+ +kn("#apparaten","app",T("Per apparaat","By device"),T("Acht apparaten, nu en straks","Eight devices, now and then"),1)
+ +kn("#houtskool","vuur",T("Houtskool, stroom of zon?","Charcoal, electricity or sun?"),T("Je mag kiezen, en ook combineren","You can choose, and also combine"))
+ +kn("#ai","ai",T("Hoeveel AI gebruiken wij?","How much AI do we use?"),T("Eerlijk over de stroom","Honest about the electricity"))
+ +kn("#reis","vlieg",T("Werken op afstand","Working remotely"),T("Vliegen en AI vergeleken","Flying and AI compared"))
+ +kn("#som","som",T("Zo rekenen we","How we calculate"),T("Getallen en bronnen","Numbers and sources"))},
+apparaten:function(){return H(T("Per apparaat","By device"))+P(T("CO2 per jaar, vergeleken met nu. Tik op een apparaat voor de uitleg.","CO2 per year, compared with now. Tap a device for the explanation."))
+ +OR.map(function(k){return kn("#d-"+k,'<img src="../img/3d/'+k+'.webp" alt="" width="64" height="48">',D[k][0],kort(k)+", "+D[k][1])}).join("")
+ +kn("#pan","",T("Stalen binnenpan","Steel inner pot"),T("Een klein verschil, en geen laag die slijt","A small difference, and no coating that wears off"))
+ +P(T("<b>Tel de apparaten niet bij elkaar op.</b> Houtskool die je al niet meer gebruikt, kun je niet nog een keer besparen.","<b>Do not add the devices together.</b> Charcoal you no longer use cannot be saved twice."),"let")
+ +P(T("Ter vergelijking: vliegen van Amsterdam naar Accra en terug is ongeveer 700 kg CO2 per persoon.","For comparison: flying from Amsterdam to Accra and back is about 700 kg of CO2 per person."),"st")},
+pan:function(){return H(T("Stalen binnenpan","Steel inner pot"))+'<p class="gr">'+T("Ongeveer 4 kg minder per jaar","About 4 kg less a year")+'</p>'+P("CO2, "+T("per pan","per pot"),"st")
+ +P(T("Dat is weinig. De andere reden is belangrijker.","That is little. The other reason matters more."))
+ +U([T("Een pan met een zwarte laag slijt. We schatten dat hij in Afrika <b>ongeveer een jaar</b> meegaat.","A pot with a black coating wears out. We estimate that in Africa it lasts <b>about one year</b>."),T("Een pan van roestvrij staal heeft <b>geen laag</b>. We schatten dat hij ongeveer zeven jaar meegaat.","A stainless-steel pot has <b>no coating</b>. We estimate that it lasts about seven years.")])
+ +P(T("Daarom willen we vanaf de eerste dag stalen pannen.","That is why we want steel pots from day one."))+'<a class="k" href="../pan/?lang='+encodeURIComponent(LG)+'">'+T("Meer over de stalen pan","More about the steel pot")+'</a>'},
+houtskool:function(){return H(T("Houtskool, stroom of zon?","Charcoal, electricity or sun?"))
+ +P(T("We hebben respect voor houtskool en voor iedereen die erop kookt. Het is vertrouwd. Het werkt altijd, ook als de stroom uitvalt.","We respect charcoal and everyone who cooks on it. It is familiar. It always works, even when the power is out."))
+ +'<h2>'+T("Je hoeft niet te kiezen","You do not have to choose")+'</h2>'+P(T("Veel gezinnen gebruiken meer dan één manier. Rijst op stroom, banku op houtskool, thee met water van de zon. Zo kies je per maaltijd wat past.","Many families use more than one way. Rice on electricity, banku on charcoal, tea with water from the sun. You choose what suits each meal."))
+ +'<h2>'+T("Waarom wint houtskool vaak?","Why does charcoal often win?")+'</h2>'+P(T("Koken op zon vraagt aan het begin veel geld. Houtskool koop je per dag. Zolang dat zo is, wint houtskool. Dat willen wij veranderen met een klein bedrag per week.","Cooking on sun needs a lot of money at the start. Charcoal you buy per day. As long as that is so, charcoal wins. We want to change that with a small amount per week."))
+ +'<h2>'+T("Niets is gratis voor het milieu","Nothing is free for the environment")+'</h2>'+P(T("Ook zonnepanelen, accu’s en staal kosten energie en grondstoffen. Dat tellen we mee.","Solar panels, batteries and steel also take energy and raw materials. We count that too."))},
+ai:function(){return H(T("Hoeveel AI gebruiken wij?","How much AI do we use?"))
+ +P(T("Nu veel. We ontwerpen met AI: de website, de tekeningen en de berekeningen. Dat kost stroom.","Right now, a lot. We design with AI: the website, the drawings and the calculations. That uses electricity."))
+ +U([T("Zwaar ontwerpwerk met AI kost ongeveer <b>1 tot 6 kWh per dag</b>. Dat mat een onderzoeker bij zichzelf.","Heavy design work with AI uses about <b>1 to 6 kWh a day</b>. A researcher measured that for his own work."),T("Eén korte vraag aan AI kost veel minder: ongeveer <b>0,24 wattuur</b>, zegt Google.","One short question to AI uses much less: about <b>0.24 watt-hours</b>, says Google."),T("Ons eigen verbruik kunnen we <b>niet meten</b>. Per jaar schatten we ongeveer ","We <b>cannot measure</b> our own use. Per year we estimate about ")+N(S.AI[1])+T(" kg CO2. Het kan ook "," kg of CO2. It could also be ")+N(S.AI[2])+T(" of "," or ")+N(S.AI[0])+T(" kg zijn."," kg.")])
+ +'<h2>'+T("Zo houden we het klein","How we keep it small")+'</h2>'+U([T("We laten AI <b>geen video’s</b> maken. Dat kost veel stroom. Onze films zijn tekeningen die je telefoon zelf laat bewegen.","We do <b>not</b> let AI make videos. That uses a lot of electricity. Our films are drawings that your phone animates itself."),T("We houden bestanden licht. Dat scheelt ook jouw internet.","We keep files light. That also saves your data."),T("Na het ontwerpen willen we minder AI gebruiken, en slimmer.","After the design phase we want to use less AI, and use it better.")])
+ +'<h2>'+T("Waarom gebruiken we het toch?","Then why do we use it?")+'</h2>'+P(T("John denkt dat AI meer oplevert dan het kost, als het mensen helpt die nu weinig hulp krijgen. Bijvoorbeeld met uitleg in hun eigen taal, op een gewone telefoon.","John thinks AI brings more than it costs, if it helps people who get little help now. For example with explanations in their own language, on an ordinary phone."))},
+reis:function(){var mx=S.VL[0]*3;return H(T("Werken op afstand","Working remotely"))
+ +P(T("We werken in acht steden. John reist daar niet steeds naartoe. Mensen in de stad doen het werk, en John helpt via de telefoon.","We work in eight cities. John does not keep travelling there. People in the city do the work, and John helps by phone."))
+ +balk(T("Drie keer per jaar vliegen","Flying three times a year"),S.VL[0]*3,mx)+balk(T("Eén keer per jaar vliegen","Flying once a year"),S.VL[0],mx)+balk(T("AI, een heel jaar","AI, a whole year"),S.AI[1],mx,1)
+ +P(T("Kilo CO2 voor één persoon, Amsterdam naar Accra en terug.","Kilos of CO2 for one person, Amsterdam to Accra and back."),"st")
+ +P(T("Vliegen heeft nog meer invloed op het klimaat, zoals de witte strepen in de lucht. Die tellen hier niet mee.","Flying affects the climate in other ways too, such as the white trails in the sky. Those are not counted here."))
+ +P('<b>'+T("Eerlijk:","To be honest:")+'</b> '+T("ons AI-getal is onzeker. Bij heel veel gebruik kan een jaar AI meer CO2 kosten dan één vlucht.","our AI number is uncertain. With very heavy use, a year of AI can cause more CO2 than one flight."),"let")},
+som:function(){return H(T("Zo rekenen we","How we calculate"))+P(T("We nemen steeds drie getallen: als het tegenzit, gewoon, en als het meezit.","We always use three numbers: if things go badly, normal, and if things go well."))
+ +'<table><tr><th>'+T("Wat","What")+'</th><th>'+T("Drie getallen","Three numbers")+'</th></tr>'+[
+ [T("Houtskool per gezin per dag","Charcoal per family per day"),S.HK," kg"],[T("CO2 per kilo houtskool, met het maken","CO2 per kilo of charcoal, including making it"),S.EF," kg"],[T("CO2 per kWh stroom in Ghana","CO2 per kWh of electricity in Ghana"),S.NET," kg"],[T("Stroom per dag, als je alles op stroom kookt","Electricity per day, if you cook everything on it"),S.KWH," kWh"]].map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1].map(function(x){return x.toLocaleString(NL?"nl-NL":"en-GB")}).join(" / ")+r[2]+'</td></tr>'}).join("")+'</table>'
+ +U([T("We vergelijken met een gezin dat <b>alleen op houtskool</b> kookt.","We compare with a family that cooks <b>only on charcoal</b>."),T("Een deel van het hout groeit terug. In Ghana groeit volgens de Verenigde Naties <b>35 van de 100 delen niet terug</b>. In ons gewone getal telt alleen dat deel mee voor het hout.","Part of the wood grows back. In Ghana, the United Nations says <b>35 of every 100 parts do not</b>. In our normal number, only that part of the wood counts."),T("Hoeveel houtskool een apparaat vervangt, is <b>onze eigen schatting</b>. Dat is het meest onzekere getal.","How much charcoal a device replaces is <b>our own estimate</b>. That is the most uncertain number."),T("Het maken van panelen, accu’s en staal verdelen we over de jaren dat ze meegaan. <b>Vervoer per schip</b> zit er nog niet in.","We spread the making of panels, batteries and steel over the years they last. <b>Shipping</b> is not included yet."),T("We rekenen met cijfers uit <b>Ghana</b>. In andere landen is het anders.","We use numbers from <b>Ghana</b>. Other countries are different.")])
+ +'<h2>'+T("Bronnen","Sources")+'</h2>'+B.map(function(b){return '<a class="br" target="_blank" rel="noopener" href="'+b[0]+'">'+b[1]+'</a><br>'}).join("")+'<h2>'+T("Zie je een fout?","Do you see a mistake?")+'</h2><a class="k" href="mailto:happyelectra.africa@gmail.com?subject='+encodeURIComponent(T("Milieu: ik zie een fout","Environment: I see a mistake"))+'">'+T("Mail John","E-mail John")+'</a>'}
+};
+function toon(f){var h=location.hash.slice(1), d=h.slice(0,2)==="d-"&&D[h.slice(2)]; M.innerHTML=d?toestel(h.slice(2)):(X[h]||X[""])(); $("terug").style.visibility=h?"":"hidden"; window.scrollTo(0,0); var k=M.querySelector("h1"); if(f&&k) k.focus({preventScroll:true})}
+$("terug").textContent=T("◀ Terug","◀ Back"); $("site").textContent=T("Hele website","Whole website"); $("site").href="../?lang="+encodeURIComponent(LG); $("taal").textContent=NL?"English":"Nederlands";
+$("taal").onclick=function(){q.set("lang",NL?"en":"nl");location.href="?"+q.toString()+location.hash};
+$("terug").onclick=function(){var h=location.hash;location.hash=(h.slice(0,3)==="#d-"||h==="#pan")?"apparaten":""};
+window.addEventListener("hashchange",function(){toon(true)}); toon(false);
+})();
+</script>
+</body>
+</html>

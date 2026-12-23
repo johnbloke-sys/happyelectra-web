@@ -262,7 +262,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
     {
       id:'ondernemer', num:6, color:'#b45309', icon:'compass',
       badge:{nl:'Ik ben ondernemer', en:'I am an entrepreneur'},
-      pick:{nl:'Meerekenen & bouwen', en:'Business & clean energy'},
+      pick:{nl:'Meerekenen & bouwen', en:'Business & solar power'},
       title:{nl:'Klopt de som ook in jouw straat?', en:'Does the sum work in your street?'},
       short:{nl:'Kan een elektricien een Alles-Koker verhuren en er iets aan overhouden? Dat rekenen we samen na.', en:'Can an electrician rent out an All-Cooker and earn something from it? We work it out together.'},
       focus:{nl:'Huren, onderhoud en een gesprek met een kritische klant', en:'Renting, maintenance and a talk with a critical customer'},
@@ -638,7 +638,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
 
   function applyLang(l){
     if(!WTALEN.includes(l)) l = 'en';
-    if(l !== 'nl' && l !== 'en' && !WTR[l]){ const s = document.createElement('script'); s.src = 'tr_' + l + '.js?v=0.339'; s.onload = () => { if(wens === l) applyLang(l); }; wens = l; s.onerror = () => { if(wens === l) applyLang('en'); }; document.head.appendChild(s); return; }
+    if(l !== 'nl' && l !== 'en' && !WTR[l]){ const s = document.createElement('script'); s.src = 'tr_' + l + '.js?v=0.340'; s.onload = () => { if(wens === l) applyLang(l); }; wens = l; s.onerror = () => { if(wens === l) applyLang('en'); }; document.head.appendChild(s); return; }
     lang = wens = l;
     document.documentElement.lang = lang;
     if(lang !== 'nl' && lang !== 'en') [CITIES, I18N, ROBOT_LINES, ROLES, TEAM, PHASES, STRING_DATA, QUIZ, BOXES, DEFAULT_NOTES].forEach(vul);
@@ -857,6 +857,6 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
   if(window.self !== window.top) document.getElementById('naarsite').hidden = true; laadW(); const eersteTaal = wens; applyLang(lang); if(eersteTaal !== lang) applyLang(eersteTaal); toon(history.state && history.state.ws || 'start', false);
 })();
 </script>
-<script src="../snel.js?v=0.339" defer></script>
+<script src="../snel.js?v=0.340" defer></script>
 </body>
 </html>
