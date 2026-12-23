@@ -24,7 +24,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 <button id="speel" type="button"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><path id="vorm" d="M15 8 L44 26 L15 44 Z" fill="#1d2433"/></svg></button>
 <button id="dicht" type="button"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg></button>
 </div></div>
-<script src="stad.js?v=0.345"></script>
+<script src="stad.js?v=0.346"></script>
 <script>
 /* Leefstijl, film zonder woorden, voor volwassenen (0.334, John 23-12). Silhouetten, geen gezichten, geen sprongen. Tekening en muziek zijn zelf gemaakt. */
 (function(){
@@ -50,9 +50,11 @@ function uit(r,p){p=((p%1)+1)%1*10;var i=Math.floor(p),u=p-i,a=r[(i+9)%10],b=r[i
 var gr=PI/180;
 function been(hx1,hy,h,k,e){h*=gr;k*=gr;var kx=hx1+sin(h)*43,ky=hy+cos(h)*43,a=h-k,ex=kx+sin(a)*41,ey=ky+cos(a)*41,f=a+PI/2-e*gr*-1+0;f=a+PI/2+e*gr;return{k:[kx,ky],e:[ex,ey],t:[ex+sin(f)*17,ey+cos(f)*17],h:[ex-sin(f)*5,ey-cos(f)*5]}}
 function gang(r,p){var a=been(0,0,uit(r.h,p),uit(r.k,p),uit(r.e,p)),b=been(0,0,uit(r.h,p+.5),uit(r.k,p+.5),uit(r.e,p+.5));return[a,b,max(a.t[1],a.h[1],b.t[1],b.h[1])+3]}
+/* 0.346 (John 23-12): een echte hand met vier vingers en een duim; geldt overal waar mens() tekent */
+function hand(a,b,h,f){var s=sin(h),c=cos(h),P=function(l,z){return[a+s*l+c*z,b+c*l-s*z]};V([P(0,0).concat(2.9),P(6.5,-1.3).concat(3.1),P(6.5,1.5).concat(3.1)],f);[-3.1,-1,1.1,3.1].forEach(function(z,i){V([P(8,z).concat(1.45),P([14.6,16.4,16.2,14.4][i],z*1.32).concat(1.15)],f)});V([P(3,2.4).concat(1.8),P(9.6,7.4).concat(1.25)],f)}
 function mens(o){ /* o: hoek-houding; tekent met de voeten op y=0, kijkt naar rechts */
  var hy=o.hy,l=(o.leun||0)*gr,sx=sin(l)*50,sy=hy-cos(l)*50,H1=o.huid,S=o.shirt,B1=o.broek,B2=o.broek2||B1;
- var arm=function(a,e,f,fs){a*=gr;e*=gr;var ax=sx+sin(l)*-4,ay=sy+4,bx=ax+sin(a)*29,by=ay+cos(a)*29,cx=bx+sin(a+e)*25,cy=by+cos(a+e)*25;V([[ax,ay,5.4],[bx,by,3.9]],o.mouw?fs:f);V([[bx,by,3.9],[cx,cy,2.7]],f);V([[cx,cy,3],[cx+sin(a+e+.25)*8,cy+cos(a+e+.25)*8,2.6]],f);return[cx,cy]};
+ var arm=function(a,e,f,fs){a*=gr;e*=gr;var ax=sx+sin(l)*-4,ay=sy+4,bx=ax+sin(a)*29,by=ay+cos(a)*29,cx=bx+sin(a+e)*25,cy=by+cos(a+e)*25;V([[ax,ay,5.4],[bx,by,3.9]],o.mouw?fs:f);V([[bx,by,3.9],[cx,cy,2.7]],f);hand(cx,cy,a+e+.18,f);return[cx,cy]};
  var bn=function(q,f,sk){V([[0,hy,9.6],[q.k[0],q.k[1],6.2]],f);V([[q.k[0],q.k[1],6.1],[q.k[0]*.62+q.e[0]*.38-1.6,q.k[1]*.62+q.e[1]*.38,5.6],[q.e[0],q.e[1],3.3]],o.kort?sk:f);V([[q.h[0],q.h[1],3.6],[q.e[0],q.e[1],3.4],[q.t[0],q.t[1],2.5]],o.schoen||"#e9ddc8")};
  arm(o.a2[0],o.a2[1],o.huid2||H1,o.shirt2||S);bn(o.b2,B2,o.huid2||H1);if(!o.rok)bn(o.b1,B1,H1);else{bn(o.b1,H1,H1);var q=o.b1,r=o.b2;V([[0,hy-3,10.5],[q.k[0],q.k[1],8],[r.k[0],r.k[1],8],[mix(q.k[0],q.e[0],.55),mix(q.k[1],q.e[1],.55),7],[mix(r.k[0],r.e[0],.55),mix(r.k[1],r.e[1],.55),7]],o.rok)}
  V([[0,hy-2,10.2],[sx*.5,hy-26*cos(l),9.6],[sx,sy+7,11]],S);V([[sx,sy+5,5],[sx+sin(l)*8+1,sy-6,4.6]],H1);

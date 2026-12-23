@@ -2,7 +2,7 @@
 /* 0.338 (John 23-12): complete lijst met open taken, oud en nieuw vergelijken, en afspraken over waarschuwen.
  * Claude houdt deze lijst bij elke versie bij. Klaar? Dan gaat de regel weg. Een code (eerste veld) nooit hergebruiken.
  * Deze code is openbaar: zet hier nooit namen van mensen of geheimen. Alleen John ziet het scherm (wash/beheer.php). */
-function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.345', 'lijst' => [
+function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.346', 'lijst' => [
   ['john', 'Jij: kan nu', [
     ['bot', 'Ama en Kofi aanzetten in n8n', 'Lees het nieuwe bestand in dat Claude je stuurt en kies je sleutels.'],
     ['tien', 'Tien teksten nakijken', 'Knop Teksten nakijken op het scherm Vandaag.'],
@@ -38,6 +38,7 @@ function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.345', 'l
     ['veilig', 'Instructiefilm: Stop. Eerst veilig.', 'Een elektricien kijkt hem na.'],
     ['toets', 'Instructiefilm: de toets van 3 dagen', ''],
     ['festival', 'Festival: knoppen voor water, zeep en handwas', 'Eerst nakijken wat er al is.'],
+    ['fotovert', 'Nieuwe fotoregel in Twi en Susu vertalen', 'Tot dan zien mensen de Engelse zin.'],
     ['kleervert', 'Nieuwe vragen voor kleermakers vertalen', 'Nu Nederlands en Engels.'],
     ['milvert', 'Milieupagina vertalen', 'Nu Nederlands en Engels. Daarna Frans, Spaans en Swahili.'],
     ['invullen', 'Leefstijl: scherm Invullen rustiger', ''],
@@ -89,6 +90,10 @@ function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.345', 'l
     ['horloge', 'Sporthorloge koppelen', 'Bij ongeveer 20 lopers.'],
   ]],
 ], 'vgl' => [
+  ['straat', 'Nieuwe film: een wandeling door de wijk', 'Zandweg, markt met houtskool, twee naaiateliers en de grote weg. Met straatgeluid, geen muziek.', 'straat', '../film/straat.html?lang=nl&stad=conakry', '', 'nieuw'],
+  ['handen', 'Mensen in de films hebben handen', 'Vier vingers en een duim, in vijf films.', 'handen', '../film/kleermaker.html?lang=nl', '', ''],
+  ['fotoregel', 'Nieuwe regel voor foto’s', 'Vraag eerst of het mag. Mensen mogen erop. We gebruiken de foto alleen voor ons werk en publiceren hem niet.', 'fotoregel', '../film/binnenplaats.html?lang=nl', '', ''],
+  ['posters8', 'Vier nieuwe posters', 'Wasvrouw, Data Collector in 5 stappen, gerechten en gift.', 'posters8', '../geefdoor/?lang=nl#anders', '', 'nieuw'],
   ['geefdoor', 'Nieuwe pagina: Geef dit door', 'Vier posters in drie talen, met een kort bericht voor WhatsApp. De bezoeker verstuurt het zelf.', 'geefdoor', '../geefdoor/?lang=nl', '', 'nieuw'],
   ['stadfilm', 'Films: achtergrond van de stad', 'Kies je een stad, dan zie je in een paar beelden een wijk van die stad. In Conakry geen bomen, in Kumasi veel. Andere beelden hebben strand of savanne.', 'stadfilm', '../film/?lang=nl&stad=kumasi', '', ''],
   ['reizen', 'Nieuwe pagina: Op reis in Afrika?', 'Voor bekenden die door Afrika reizen. Zes dingen om te zien, Zuid-Afrika en één foto per week.', 'reizen', '../reizen/', '', 'nieuw'],

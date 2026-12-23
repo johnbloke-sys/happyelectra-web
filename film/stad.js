@@ -6,8 +6,8 @@ var rnd=function(i){var s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor
 /* b: hoeveel bomen (0 tot 1), palm: deel palmen, hoog: kans op hoogbouw, plat: deel platte daken, dak: kleur daken, muur: kleur huizen, heuvel: huizen op heuvels, draad: stroomdraden */
 var P={
  kumasi:{b:.85,palm:.3,hoog:.05,plat:.25,dak:["#8a4b36","#9a5a3c","#7a4a3a"],muur:["#d3a878","#c99a6c","#dbb98c"],heuvel:12,draad:1},
- conakry:{b:0,palm:0,hoog:.08,plat:.45,dak:["#8d6a58","#7d5a4c","#9a7660"],muur:["#cfa57a","#c4966c","#d8b48a"],heuvel:0,draad:1},
- dakar:{b:.10,palm:.6,hoog:.10,plat:1,dak:["#b79a78"],muur:["#e6cfa6","#dcc096","#ead8b6"],heuvel:0,draad:1},
+ conakry:{moskee:1,b:0,palm:0,hoog:.08,plat:.45,dak:["#8d6a58","#7d5a4c","#9a7660"],muur:["#cfa57a","#c4966c","#d8b48a"],heuvel:0,draad:1},
+ dakar:{moskee:1,b:.10,palm:.6,hoog:.10,plat:1,dak:["#b79a78"],muur:["#e6cfa6","#dcc096","#ead8b6"],heuvel:0,draad:1},
  lagos:{b:.16,palm:.8,hoog:.26,plat:.5,dak:["#8a5844","#7b5a50","#96684c"],muur:["#cfa478","#c0946e","#d9b88e"],heuvel:0,draad:1},
  nairobi:{b:.45,palm:.05,hoog:.34,plat:.65,dak:["#8a5a48","#7c6258"],muur:["#cbaa86","#bf9a78","#d6b894"],heuvel:8,draad:1},
  kampala:{b:.55,palm:.25,hoog:.12,plat:.3,dak:["#9c4f38","#8a4632","#a85c40"],muur:["#d0a67a","#c4966c","#dab88c"],heuvel:34,draad:1},
@@ -36,7 +36,11 @@ function schets(x,y,o){if(!NU)NU=keuze();var c=P[o.stad||NU]||P.stad,s=o.s||1,sc
  /* heuvels met huizen: Kigali en Kampala vooral */
  if(c.heuvel){var hy=function(a){a+=sch*.12;return-70-c.heuvel*(.9+.7*Math.sin(a*.013+1)+.35*Math.sin(a*.031+2))};x.fillStyle=k("#b08a62",.52);x.beginPath();x.moveTo(-60,60);for(var a=-60;a<=W+60;a+=8)x.lineTo(a,hy(a));x.lineTo(W+60,60);x.closePath();x.fill();
   if(c.heuvel>20)for(var r=0;r<5;r++)for(var i=Math.floor((sch*.12-20)/23);i<(sch*.12+W+30)/23;i++){var n=((i%97)+97)%97+r*31;if(rnd(n+3)<.24)continue;a=i*23-sch*.12+rnd(n)*13;var b=hy(a)+9+r*15+rnd(n+1)*5;if(b>-22)continue;x.fillStyle=k(c.muur[n%3],.36);x.fillRect(a,b,11,7);x.fillStyle=aan>0&&rnd(n+9)>.4?meng(k(c.muur[n%3],.36),"#f0b160",aan*.8):k("#7d5a48",.4);x.fillRect(a+3,b+2,3,3);x.fillStyle=k(c.dak[n%c.dak.length],.34);x.beginPath();x.moveTo(a-2,b);x.lineTo(a+5.5,b-5);x.lineTo(a+13,b);x.fill();if(rnd(n+4)<c.b*.7){x.fillStyle=k("#74764f",.4);x.beginPath();x.arc(a+17,b+1,4.6,0,TAU);x.fill()}}}
- rij(0,33,66,104,.62,.2,100,true);bomen(0,70,74,.46,.28,300);rij(0,54,40,80,.34,.36,200,false);bomen(4,104,62,.16,.5,400);
+ /* moskee in de verte: Conakry en Dakar */
+ function moskee(a){var m=k("#eadcc0",.30),d=k("#4f7d6a",.34),w=k("#7d5f48",.42);x.fillStyle=m;x.fillRect(a,-96,78,130);x.fillStyle=d;x.beginPath();x.moveTo(a+16,-96);x.bezierCurveTo(a+8,-124,a+30,-128,a+39,-142);x.bezierCurveTo(a+48,-128,a+70,-124,a+62,-96);x.closePath();x.fill();x.strokeStyle=d;x.lineWidth=1.6;x.beginPath();x.moveTo(a+39,-142);x.lineTo(a+39,-150);x.stroke();
+  [a-16,a+82].forEach(function(q){x.fillStyle=m;x.fillRect(q,-158,11,190);x.fillStyle=k("#c9b48e",.34);x.fillRect(q-3,-142,17,4);x.fillRect(q-3,-108,17,4);x.fillStyle=d;x.beginPath();x.moveTo(q-1,-158);x.lineTo(q+5.5,-180);x.lineTo(q+12,-158);x.fill()});
+  for(var j=0;j<4;j++){x.fillStyle=aan>0?meng(w,"#f0b160",aan*.8):w;x.beginPath();x.moveTo(a+8+j*17,-58);x.lineTo(a+8+j*17,-74);x.quadraticCurveTo(a+13+j*17,-84,a+18+j*17,-74);x.lineTo(a+18+j*17,-58);x.fill()}}
+ rij(0,33,66,104,.62,.2,100,true);if(c.moskee){var mo=sch*.22,ms=620;for(i=Math.floor((mo-130)/ms);i<=(mo+W+40)/ms;i++)moskee(i*ms+214-mo)}bomen(0,70,74,.46,.28,300);rij(0,54,40,80,.34,.36,200,false);bomen(4,104,62,.16,.5,400);
  /* stroomdraden */
  if(c.draad){var off=sch*.5,st=210;x.strokeStyle=k("#4a3428",.22);for(i=Math.floor(off/st)-1;i<=(off+W)/st+1;i++){a=i*st-off+36;x.lineWidth=3;x.beginPath();x.moveTo(a,20);x.lineTo(a,-122);x.moveTo(a-11,-114);x.lineTo(a+11,-114);x.stroke();x.lineWidth=.9;[-9,0,9].forEach(function(q,j){x.beginPath();x.moveTo(a+q,-115);x.quadraticCurveTo(a+q+st/2,-94+j*5,a+q+st,-115);x.stroke()})}}
  x.restore()}
