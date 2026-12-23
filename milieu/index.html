@@ -48,7 +48,7 @@ a.br{color:inherit;display:inline-flex;align-items:center;min-height:44px;overfl
 <body>
 <header><button type="button" id="terug"></button><a id="site" href="../"></a><button type="button" id="taal"></button></header>
 <main id="m"></main>
-<script src="som.js?v=0.342"></script>
+<script src="som.js?v=0.343"></script>
 <script>
 (function(){
 "use strict";
@@ -177,7 +177,7 @@ apparaten:function(){var mx=0; OR.forEach(function(k){mx=Math.max(mx,Math.abs(AF
  return H(T("Per apparaat","By device"))+keuze()+(AF?P(T("Zoveel <b>houtskool</b> heb je per jaar minder nodig. Tik op een apparaat voor de uitleg.","This much <b>less charcoal</b> a year. Tap a device for the explanation.")):P('<b>'+KOP[EH]+'.</b> '+UIT[EH])+P(T("<b>Geel:</b> zoveel scheelt het. <b>Grijs:</b> zoveel komt erbij.","<b>Yellow:</b> this much less. <b>Grey:</b> this much more."),"st"))
  +OR.map(function(k){var x=AF?S.M[k].hk[1]:S.M[k].co2[1], t=x>0?(AF?N(x)+" kg":W(x)):AF?(k==="naai"?T("Minder benzine, lichter werk","Less petrol, lighter work"):k==="was"?T("Minder water, lichter werk","Less water, lighter work"):T("Lichter werk","Lighter work")):"+ "+W(x);
   if(!AF&&k==="naai"){x=S.NAAI.net[1]-S.NAAI.hub[1];t=W(x)}
-  return '<a class="k" href="#d-'+k+'"><img src="../img/3d/'+k+'.webp" alt="" width="64" height="48"><span class="rij"><b>'+D[k][0]+'</b><small>'+(k==="naai"&&!AF?T("vier kleermakers, als je nu netstroom gebruikt","four tailors, if you use grid power now"):D[k][1])+'</small><span class="st2'+(x<0?" m":"")+'">'+(x?'<i style="width:'+(Math.abs(x)/mx*52).toFixed(1)+'%"></i>':"")+'<em>'+t+'</em></span></span></a>'}).join("")
+  return '<a class="k" href="#d-'+k+'"><img src="../img/3d/'+k+'.webp" alt="" width="64" height="48" loading="lazy"><span class="rij"><b>'+D[k][0]+'</b><small>'+(k==="naai"&&!AF?T("vier kleermakers, als je nu netstroom gebruikt","four tailors, if you use grid power now"):D[k][1])+'</small><span class="st2'+(x<0?" m":"")+'">'+(x?'<i style="width:'+(Math.abs(x)/mx*52).toFixed(1)+'%"></i>':"")+'<em>'+t+'</em></span></span></a>'}).join("")
  +(AF?"":kn("#pan","",T("Stalen binnenpan","Steel inner pot"),T("Een klein verschil, en geen laag die slijt","A small difference, and no coating that wears off")))
  +P(T("<b>Tel de apparaten niet bij elkaar op.</b> Houtskool die je al niet meer gebruikt, kun je niet nog een keer besparen.","<b>Do not add the devices together.</b> Charcoal you no longer use cannot be saved twice."),"let")},
 pan:function(){return H(T("Stalen binnenpan","Steel inner pot"))+'<p class="gr">'+T("Ongeveer 4 kg minder per jaar","About 4 kg less a year")+'</p>'+P("CO2, "+T("per pan","per pot"),"st")
