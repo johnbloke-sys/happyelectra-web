@@ -182,6 +182,16 @@ if ($act === 'kring') { // stap 0: ging mis, 1: passen we aan, 2: kijken of het 
   else { $s = isset($in['s']) && in_array($in['s'], [0, 1, 2, 3], true) ? $in['s'] : null; if ($s === null) hb_uit(['ok' => false], 400); if ($db['kring'][$n]['s'] === 2 && $s === 1) $db['kring'][$n]['r']++; $db['kring'][$n]['s'] = $s; $db['kring'][$n]['d'] = time(); }
   hb_bewaar(); hb_uit(['ok' => true, 'kring' => $db['kring']]);
 }
+/* ---------- open taken, vergelijken en afspraken (0.338, John 23-12) ---------- */
+if (!isset($db['wl']) || !is_array($db['wl'])) $db['wl'] = [];
+if ($act === 'wl') { // lijst met tikken, ook tikken die zonder internet zijn gedaan; de nieuwste telt
+  foreach (array_slice(isset($in['l']) && is_array($in['l']) ? array_values($in['l']) : [], 0, 200) as $x) {
+    if (!is_array($x) || !isset($x['i'], $x['s'], $x['t']) || !is_string($x['i']) || !preg_match('/^[tvc]-[a-z0-9]{1,20}$/D', $x['i']) || !in_array($x['s'], ['klaar', 'nieuw', 'oud', 'beide', 'gelijk', 'anders', 'ja', 'meer', 'minder', 'alles', 'weg'], true) || !is_int($x['t'])) continue;
+    $t = min($x['t'], time()); if (isset($db['wl'][$x['i']]) && $db['wl'][$x['i']]['t'] > $t) continue; if (!isset($db['wl'][$x['i']]) && count($db['wl']) >= 600) continue;
+    $n = hb_tekst(isset($x['x']) ? $x['x'] : '', 400); if ($x['s'] === 'anders' && $n === '') continue;
+    $db['wl'][$x['i']] = ['s' => $x['s'], 'x' => $x['s'] === 'anders' ? $n : '', 't' => $t]; }
+  hb_bewaar(); hb_uit(['ok' => true, 'wl' => $db['wl'] ?: new stdClass]);
+}
 if ($act === 'gezien') { $id = isset($in['i']) && is_string($in['i']) && preg_match('/^[0-9a-f]{16}$/D', $in['i']) ? $in['i'] : ''; if ($id === '') hb_uit(['ok' => false], 400);
   $db['gezien'] = array_values(array_diff($db['gezien'], [$id])); if (!empty($in['aan'])) $db['gezien'][] = $id; $db['gezien'] = array_slice($db['gezien'], -3000); hb_bewaar(); hb_uit(['ok' => true]); }
 
@@ -249,7 +259,7 @@ if ($act === 'verhaal') { // zin van een bezoeker goedkeuren, gelezen, terugzett
 
 /* ---------- controle: zijn de bestanden op de server dezelfde als in onze code? ---------- */
 if ($act === 'bestanden') { $r = dirname(__DIR__); $uit = [];
-  foreach (['index.html', '3d.html', 'sw.js', 'rekenhart.js', 'teller.js', 'lifestyle/index.html', 'runners/index.html', 'beheer/index.html', 'wash/ontvang.php', 'wash/foto.php', 'wash/scores.php', 'wash/teller.php', 'wash/runners.php', 'wash/beheer.php', 'wash/alarm.php', 'wash/feedback.php', 'wash/woorden.php', 'wash/stem.php', 'wash/verhaal.php', 'verhaal.js', 'wash/maan.php', 'feedback.js'] as $f) $uit[$f] = is_file($r . '/' . $f) ? hash_file('sha256', $r . '/' . $f) : '';
+  foreach (['index.html', '3d.html', 'sw.js', 'rekenhart.js', 'teller.js', 'lifestyle/index.html', 'runners/index.html', 'beheer/index.html', 'wash/ontvang.php', 'wash/foto.php', 'wash/scores.php', 'wash/teller.php', 'wash/runners.php', 'wash/beheer.php', 'wash/alarm.php', 'wash/feedback.php', 'wash/woorden.php', 'wash/stem.php', 'wash/werklijst.php', 'wash/verhaal.php', 'verhaal.js', 'wash/maan.php', 'feedback.js'] as $f) $uit[$f] = is_file($r . '/' . $f) ? hash_file('sha256', $r . '/' . $f) : '';
   $extra = []; foreach (array_merge((array)glob($r . '/*.php'), (array)glob($r . '/wash/*'), (array)glob($r . '/img/*.php'), (array)glob($r . '/runners/*.php'), (array)glob($r . '/beheer/*.php')) as $f) { $n = substr($f, strlen($r) + 1); if (!isset($uit[$n])) $extra[] = $n; }
   hb_uit(['ok' => true, 'som' => $uit, 'extra' => array_slice($extra, 0, 20)]); }
 
@@ -279,6 +289,7 @@ if (empty($db['fase330'])) {
   $db['fase330'] = 1; hb_bewaar();
 }
 $nu = time(); $uit = ['ok' => true, 'nu' => $nu, 'taken' => $db['taken']];
+require_once __DIR__ . '/werklijst.php'; $uit['werk'] = he_werklijst(); $uit['wl'] = $db['wl'] ?: new stdClass;
 // bezoek
 $te = json_decode((string)@file_get_contents(hb_map('he_teller') . '/he_teller.json'), true); $dg = is_array($te) && isset($te['d']) && is_array($te['d']) ? $te['d'] : []; $bz = []; $top = [];
 for ($i = 13; $i >= 0; $i--) { $d = date('Y-m-d', strtotime("-$i day", strtotime('today 12:00'))); $s = 0; foreach (isset($dg[$d]) ? $dg[$d] : [] as $k => $n) { if (strncmp($k, 'b:', 2) === 0) $s += (int)$n; if ($i < 7 && strncmp($k, 's:', 2) === 0) $top[substr($k, 2)] = (isset($top[substr($k, 2)]) ? $top[substr($k, 2)] : 0) + (int)$n; } $bz[] = [$d, $s]; }
