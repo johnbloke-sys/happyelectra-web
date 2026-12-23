@@ -2,9 +2,11 @@
 /* 0.338 (John 23-12): complete lijst met open taken, oud en nieuw vergelijken, en afspraken over waarschuwen.
  * Claude houdt deze lijst bij elke versie bij. Klaar? Dan gaat de regel weg. Een code (eerste veld) nooit hergebruiken.
  * Deze code is openbaar: zet hier nooit namen van mensen of geheimen. Alleen John ziet het scherm (wash/beheer.php). */
-function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.351', 'lijst' => [
+function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.352', 'lijst' => [
   ['john', 'Jij: kan nu', [
-    ['bot', 'Ama en Kofi aanzetten in n8n', 'Lees het nieuwe bestand in dat Claude je stuurt en kies je sleutels.'],
+    ['bot', 'Ama en Kofi aanzetten in n8n', 'Bestand versie 5. Maak een nieuwe Telegram-bot, kies je sleutels en stuur zelf /john.'],
+    ['sleutels', 'n8n opruimen', 'De punten staan in de chat van 23 december.'],
+    ['twintig', 'Ama en Kofi: 20 vragen stellen', '10 aan Ama, 10 aan Kofi. Ook 5 gesproken.'],
     ['tien', 'Tien teksten nakijken', 'Knop Teksten nakijken op het scherm Vandaag.'],
     ['luister', 'Films beluisteren op je telefoon', 'Stoort de muziek de stem?'],
     ['kerst', 'Film Leefstijl laten zien met kerst', 'Vraag daarna: waar ging dit over?'],
