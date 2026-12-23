@@ -1,0 +1,22 @@
+/* Na een film: één vraag met vier knoppen en Anders (0.347, John 23-12). Het antwoord gaat via WhatsApp; de bezoeker verstuurt het zelf en de site bewaart niets. */
+(function(){
+"use strict";
+var T={
+nl:{q:"Wat vind je van deze film?",a:["Duidelijk","Ik snap iets niet","Zo ziet het er bij ons niet uit","Te lang of te saai","Anders, namelijk …"],w:"WhatsApp gaat open met jouw antwoord. Je verstuurt het zelf. John ziet dan je nummer.",n:"Nog een keer kijken",s:"Sluiten",m:"Film: ",v:"Mijn mening: ",p:"Mijn stad: ",t:"Wat kan beter? "},
+en:{q:"What do you think of this film?",a:["Clear","I do not understand something","It does not look like this where we live","Too long or boring","Something else, namely …"],w:"WhatsApp opens with your answer. You send it yourself. John will then see your number.",n:"Watch again",s:"Close",m:"Film: ",v:"My opinion: ",p:"My city: ",t:"What could be better? "},
+fr:{q:"Que pensez-vous de ce film ?",a:["C’est clair","Je ne comprends pas tout","Chez nous, ce n’est pas comme ça","Trop long ou ennuyeux","Autre chose, à savoir …"],w:"WhatsApp s’ouvre avec votre réponse. Vous l’envoyez vous-même. John verra alors votre numéro.",n:"Regarder encore",s:"Fermer",m:"Film : ",v:"Mon avis : ",p:"Ma ville : ",t:"Que peut-on améliorer ? "},
+es:{q:"¿Qué te parece esta película?",a:["Clara","No entiendo algo","Donde vivimos no es así","Demasiado larga o aburrida","Otra cosa, a saber …"],w:"WhatsApp se abre con tu respuesta. La envías tú. John verá entonces tu número.",n:"Ver otra vez",s:"Cerrar",m:"Película: ",v:"Mi opinión: ",p:"Mi ciudad: ",t:"¿Qué puede mejorar? "},
+sw:{q:"Unaonaje filamu hii?",a:["Inaeleweka","Kuna kitu sielewi","Kwetu si hivi","Ndefu sana au inachosha","Kingine, yaani …"],w:"WhatsApp itafunguka na jibu lako. Unalituma mwenyewe. John ataona namba yako.",n:"Tazama tena",s:"Funga",m:"Filamu: ",v:"Maoni yangu: ",p:"Mji wangu: ",t:"Nini kiboreshwe? "}};
+var ST={kumasi:"Kumasi",conakry:"Conakry",kitale:"Kitale",dakar:"Dakar",lagos:"Lagos",nairobi:"Nairobi",kampala:"Kampala",kigali:"Kigali"};
+function el(t,s,x){var e=document.createElement(t);e.style.cssText=s;if(x!=null)e.textContent=x;return e}
+/* naam: hoe de film heet in het bericht aan John; opnieuw: functie die de film weer start */
+window.HE_MENING=function(taal,naam,opnieuw){var oud=document.getElementById("mening");if(oud)oud.remove();var t=T[taal]||T.en,s="";try{s=new URLSearchParams(location.search).get("stad")||sessionStorage.getItem("he_film_stad")||""}catch(e){}
+ var F="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif",KN="position:static;display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin:0 0 9px;padding:8px 12px;border-radius:14px;box-sizing:border-box;text-align:center;text-decoration:none;cursor:pointer;font:700 17px/1.25 "+F+";";
+ var o=el("div","position:fixed;inset:0;z-index:50;overflow:auto;background:rgba(18,24,58,.94);display:flex;font-family:"+F);o.id="mening";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-labelledby","meningq");
+ var d=el("div","width:100%;max-width:400px;margin:auto;padding:20px 18px");var h=el("h1","margin:0 0 14px;color:#fff;font:800 24px/1.25 "+F,t.q);h.id="meningq";h.tabIndex=-1;d.appendChild(h);
+ t.a.forEach(function(a,i){var k=el("a",KN+"border:2px solid #6b4700;background:#ffc93c;color:#1d2433",a);k.href="https://wa.me/31623164839?text="+encodeURIComponent(t.m+naam+"\n"+(ST[s]?t.p+ST[s]+"\n":"")+t.v+(i===4?"":a+"\n"+(i?t.t:"")));k.target="_blank";k.rel="noopener";d.appendChild(k)});
+ d.appendChild(el("p","margin:6px 0 16px;color:#e8ebf7;font:500 15px/1.45 "+F,t.w));
+ var r=el("div","display:flex;gap:10px");[[t.n,function(){o.remove();opnieuw&&opnieuw()}],[t.s,function(){o.remove();var v=document.getElementById("speel");if(v&&!v.hidden)v.focus()}]].forEach(function(q){var b=el("button",KN+"border:2px solid #fff;background:transparent;color:#fff;margin:0",q[0]);b.type="button";b.onclick=q[1];r.appendChild(b)});d.appendChild(r);
+ o.onclick=function(e){e.stopPropagation()};o.onkeydown=function(e){if(e.key==="Escape"){e.stopPropagation();r.lastChild.click()}else if(e.key==="Tab"){var A=o.querySelectorAll("a,button"),a=document.activeElement;if(e.shiftKey&&(a===A[0]||a===h)){e.preventDefault();A[A.length-1].focus()}else if(!e.shiftKey&&a===A[A.length-1]){e.preventDefault();A[0].focus()}}else e.stopPropagation()};
+ o.appendChild(d);document.body.appendChild(o);h.focus({preventScroll:true});h.style.outline="none"};
+})();
