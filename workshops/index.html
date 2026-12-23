@@ -26,7 +26,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
 @keyframes waai{50%{transform:skewX(9deg)}}.zwaai{animation:zwaai 1.6s ease-in-out infinite;transform-origin:204px 176px}@keyframes zwaai{50%{transform:rotate(-24deg)}}.damp{animation:damp 3s linear infinite}.damp:nth-of-type(2){animation-delay:-1.5s}@keyframes damp{0%{opacity:0;transform:translateY(12px)}40%{opacity:.95}100%{opacity:0;transform:translateY(-26px)}}.straal{animation:draai 40s linear infinite;transform-origin:320px 66px}@keyframes draai{to{transform:rotate(360deg)}}.hart{animation:klop 1.8s ease-in-out infinite;transform-origin:165px 190px}@keyframes klop{50%{transform:scale(1.14)}}.sch{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(14px)}}}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;flex-wrap:wrap}
 .bar a,.bar .terug{min-height:46px;display:inline-flex;align-items:center;font-weight:800;text-decoration:none;border:3px solid var(--ink);background:#fff;border-radius:14px;padding:0 14px}
-.lang-sw{display:flex;border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff}.lang-sw button{border:0;background:none;min-height:44px;min-width:46px;font-weight:800}.lang-sw button[aria-pressed=true]{background:var(--ink);color:#fff}
+.taalkeus{font:inherit;font-weight:800;min-height:44px;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);padding:0 8px;max-width:9.5em}
 /* startscherm */
 .podium{border:4px solid var(--ink);border-radius:26px;overflow:hidden;background:#ffb300}.podium svg{display:block;width:100%;height:auto}.podium [role=button]{cursor:pointer}
 .titel{font:900 clamp(38px,11.5vw,82px)/.98 var(--f-head);letter-spacing:-.04em;margin:20px 0 12px}.titel span{display:inline-block;padding:.02em .16em .08em;border-radius:.16em;color:#fff;margin:0 .06em .1em 0}.titel span:nth-child(1){background:var(--purple);transform:rotate(-2deg)}.titel span:nth-child(2){background:var(--pink);transform:rotate(1.5deg)}.titel span:nth-child(3){background:var(--orange);transform:rotate(-1deg)}
@@ -70,7 +70,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
 <body>
 <div class="vlag" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <main class="wrap">
-<div class="bar"><button type="button" class="terug" id="terug" data-ga="start" data-i18n="terug" hidden></button><a href="../" id="naarsite" target="_top">Hi Happy Electra</a><div class="lang-sw" role="group" aria-label="Taal / Language"><button type="button" id="l-nl" aria-pressed="true">NL</button><button type="button" id="l-en" aria-pressed="false">EN</button></div></div>
+<div class="bar"><button type="button" class="terug" id="terug" data-ga="start" data-i18n="terug" hidden></button><a href="../" id="naarsite" target="_top">Hi Happy Electra</a><select class="taalkeus" id="l-taal" aria-label="Taal / Language"><option value="nl">Nederlands</option><option value="en">English</option><option value="fr">Français</option><option value="sw">Kiswahili</option><option value="es">Español</option></select></div>
 <section class="sch" id="start"><div class="podium"><svg viewBox="0 0 390 376" aria-hidden="false"><rect width="390" height="376" fill="#ffb300"/><g class="straal"><path d="M320 66l-9-92h18z" transform="rotate(0 320 66)" fill="#ffd84d"/><path d="M320 66l-9-92h18z" transform="rotate(30 320 66)" fill="#ffd84d"/><path d="M320 66l-9-92h18z" transform="rotate(60 320 66)" fill="#ffd84d"/><path d="M320 66l-9-92h18z" transform="rotate(90 320 66)" fill="#ffd84d"/><path d="M320 66l-9-92h18z" transform="rotate(120 320 66)" fill="#ffd84d"/><path d="M320 66l-9-92h18z" transform="rotate(150 320 66)" fill="#ffd84d"/><path d="M320 66l-9-92h18z" transform="rotate(180 320 66)" fill="#ffd84d"/><path d="M320 66l-9-92h18z" transform="rotate(210 320 66)" fill="#ffd84d"/><path d="M320 66l-9-92h18z" transform="rotate(240 320 66)" fill="#ffd84d"/><path d="M320 66l-9-92h18z" transform="rotate(270 320 66)" fill="#ffd84d"/><path d="M320 66l-9-92h18z" transform="rotate(300 320 66)" fill="#ffd84d"/><path d="M320 66l-9-92h18z" transform="rotate(330 320 66)" fill="#ffd84d"/></g><circle cx="320" cy="66" r="34" fill="#fff3a3" stroke="#1b1433" stroke-width="5"/><path d="M0 262q98-34 195 0t195 0v114H0z" fill="#e4572e"/><path d="M0 318q98-26 195 0t195 0v58H0z" fill="#1b1433"/>
 <path d="M0 30q195 58 390 0" fill="none" stroke="#1b1433" stroke-width="3"/><path d="M8 34h30l-15 30z" fill="#8b46ff" stroke="#1b1433" stroke-width="3" stroke-linejoin="round"/><path d="M52 44h30l-15 30z" fill="#0a8fd6" stroke="#1b1433" stroke-width="3" stroke-linejoin="round"/><path d="M96 51h30l-15 30z" fill="#ff3d8b" stroke="#1b1433" stroke-width="3" stroke-linejoin="round"/><path d="M140 56h30l-15 30z" fill="#ff6a21" stroke="#1b1433" stroke-width="3" stroke-linejoin="round"/><path d="M184 58h30l-15 30z" fill="#8b46ff" stroke="#1b1433" stroke-width="3" stroke-linejoin="round"/><path d="M228 56h30l-15 30z" fill="#0a8fd6" stroke="#1b1433" stroke-width="3" stroke-linejoin="round"/>
 <g data-robot role="button" tabindex="0" aria-label="Robot"><path d="M165 112V92" stroke="#1b1433" stroke-width="6"/><circle cx="165" cy="88" r="9" fill="#ff3d8b" stroke="#1b1433" stroke-width="4"/><rect x="122" y="112" width="86" height="60" rx="14" fill="#f3cf94" stroke="#1b1433" stroke-width="5"/><circle cx="146" cy="139" r="10" fill="#1b1433"/><circle cx="184" cy="139" r="10" fill="#1b1433"/><circle cx="149" cy="136" r="3.500" fill="#fff"/><circle cx="187" cy="136" r="3.500" fill="#fff"/><path d="M147 156q18 11 36 0" fill="none" stroke="#1b1433" stroke-width="5" stroke-linecap="round"/>
@@ -90,8 +90,15 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
 <template id="afsvg"><svg class="afmap-svg" viewBox="0 0 360 220" aria-hidden="true"><path class="af-land" d="M181.1,193.8 178,190.4 175.7,177.3 168,164.1 167.9,158 173.8,144.7 172.5,137.2 168,126.5 161,119.1 162.7,104.5 160,101 152,101.7 146.6,95.8 138.1,96.8 129.4,100.4 123.7,99.1 114.2,101.5 109.4,99.6 98.2,90.7 96.7,85.9 88.2,79.1 86.9,72.7 90,64.6 87.6,52.4 98.7,35.6 107.9,29.4 110.9,20.8 118.4,13.5 129.4,15.5 138.5,11.5 157.2,10.5 162.1,9.2 166.1,15 163.4,18.9 177.5,23 188,28.9 192,22.9 200.2,23.5 216.1,27.3 230.8,26 232.7,31.2 230.1,39.1 238.1,51.8 239.9,61 246.4,71.4 250.3,72.8 259.3,84.5 278.5,80.6 277.3,87.3 269.3,101.1 247.6,121.2 243.7,130.2 248.7,143.6 248.6,157 239.3,163.4 232.2,170.9 234.4,175.7 233.4,182.4 228.4,184.5 225.4,193.9 213,206.3 204.5,209.4 190,211 185,205.6 186,202.6ZM273.7,148.5 276.3,156.8 267.1,183.1 258.3,183.7 256.1,175.5 259.3,169.5 259.5,159.1 264.7,157.7Z"/><path class="af-ons" d="M134.8,82.6 134.8,84 136.1,84.9 135.7,87.2 136.5,87.4 136,89.2 136.9,90.5 136.6,90.9 136.8,93.1 136.5,94.5 137.1,95.7 138.3,96.7 137.7,97.4 135.7,97.6 132.8,99.1 130.4,99.8 129.4,100.4 126.3,99.5 127.1,99.3 126,95.9 125.9,94.7 126.6,93.5 127.2,91.5 128,90.7 127.3,86.7 127.1,82.9 133,82.9ZM106.2,90 105,90.4 105.6,89.4 105.1,87.6 103.6,85.8 100,86.1 98.2,88.4 96.8,86.7 96.7,85.9 94.6,85 93.6,83.1 92.9,83.1 93.9,81.5 96.5,80.9 95.9,79.6 96.6,78.2 100.6,79.2 103.1,79 103.3,80.1 104.4,79.5 105.1,80.4 106.2,79.5 107.5,80 109.7,79 110.3,81 111.5,81.8 110.7,82.8 111.7,82.9 111.9,84.4 112.6,84.8 112.2,87.1 113.2,88.3 112.7,89.1 113.5,90.2 111.9,90 112.6,90.9 112,92.6 110.8,92.2 110.1,93.4 108.5,93 108.8,92.2 108.4,90.4 107.6,89.8ZM229.9,116.5 230,113.2 232.9,109.1 232.7,106.8 231.5,104.9 231.4,103.6 230.1,101.9 233.7,98.3 235.1,98.8 236,101.3 238.3,101.4 241.6,103.5 245.6,104 246.6,102.9 249.1,101.8 250.4,102.7 252.3,102.6 249.7,105.8 249.7,116.2 251.3,118.1 249.5,119.4 248.8,120.8 247.6,121.2 247.3,122.8 245.6,126.3 244.7,126.8 240.8,124 240.4,122.2ZM173.1,75.3 174.4,77.1 174.8,79 176,79.8 175.8,81.5 173.9,82.5 171.2,87.3 170.9,88.8 169.7,89.7 168.2,93.8 166.2,95.7 164.7,93.9 163.4,94.1 160.4,96.9 159.6,99.2 158.2,101 155.4,101 152,101.7 150.6,100.7 150.1,98.6 148.6,96.8 146.6,95.8 142.6,95.9 142.5,91.7 142.8,88.4 143.5,88.3 145,84.9 145.7,84 144.8,81.8 145.3,80.8 145.2,78.6 146.1,77.9 146.6,76 148.5,75.2 150.4,74.9 152.9,75.6 154.8,77.3 156.8,76.4 159.5,77.6 161.9,77.9 163.5,76.6 166.9,76.3 169.9,77.1 170.4,76.4ZM217.8,117.6 219.3,117.6 220,116.7 221.3,118.1 221.3,120.3 218.8,120.3 218.6,121.3 217.3,121.6 215.8,120.6 216.5,120 216.6,118.9ZM100.6,72.3 101.3,73.9 101.2,75.5 102.4,76.3 103.1,77.5 103.1,79 100.6,79.2 98.4,78.3 92.4,78.2 91.4,78.7 88.2,79.1 88.1,77.1 90.7,76.9 90.7,76.4 92.6,75.8 95.1,76.7 96.2,76.4 93.2,75.1 91.6,75.7 88.6,75.7 86.9,72.7 87,71.9 88.6,69.7 89.5,67.4 90.8,67.6 93,67 95,67.3 96.2,68.5 97,68.5 99,71ZM229.9,116.5 221.4,116.5 220,116.7 218.7,117.8 217.8,117.5 218.2,113.4 218.8,111.4 219.5,111 222.5,108 221,106.8 221.6,103.5 224,103.1 225,103.8 227.4,102.9 228.8,103.2 230.1,101.9 231.4,103.6 231.5,104.9 232.7,106.8 232.9,109.1 232.4,110.3 231.6,110.8 230,113.2Z"/><g class="af-pin" data-pin="dakar"><rect class="af-raak" x="0" y="21" width="76" height="42"/><line class="af-line" x1="86.1" y1="72.6" x2="72" y2="38"/><circle cx="86.1" cy="72.6" r="3.2"/><text class="af-lbl" x="68" y="43" text-anchor="end">Dakar</text></g><g class="af-pin" data-pin="conakry"><rect class="af-raak" x="0" y="65" width="76" height="42"/><line class="af-line" x1="96.6" y1="87.1" x2="72" y2="82"/><circle cx="96.6" cy="87.1" r="3.2"/><text class="af-lbl" x="68" y="87" text-anchor="end">Conakry</text></g><g class="af-pin" data-pin="kumasi"><rect class="af-raak" x="0" y="109" width="76" height="42"/><line class="af-line" x1="130.5" y1="95" x2="72" y2="126"/><circle cx="130.5" cy="95" r="3.2"/><text class="af-lbl" x="68" y="131" text-anchor="end">Kumasi</text></g><g class="af-pin" data-pin="lagos"><rect class="af-raak" x="0" y="153" width="76" height="42"/><line class="af-line" x1="144.5" y1="95.7" x2="72" y2="170"/><circle cx="144.5" cy="95.7" r="3.2"/><text class="af-lbl" x="68" y="175" text-anchor="end">Lagos</text></g><g class="af-pin" data-pin="kampala"><rect class="af-raak" x="284" y="31" width="76" height="42"/><line class="af-line" x1="226.2" y1="112.7" x2="286" y2="48"/><circle cx="226.2" cy="112.7" r="3.2"/><text class="af-lbl" x="290" y="53">Kampala</text></g><g class="af-pin" data-pin="kitale"><rect class="af-raak" x="284" y="75" width="76" height="42"/><line class="af-line" x1="233" y1="110.9" x2="286" y2="92"/><circle cx="233" cy="110.9" r="3.2"/><text class="af-lbl" x="290" y="97">Kitale</text></g><g class="af-pin" data-pin="nairobi"><rect class="af-raak" x="284" y="119" width="76" height="42"/><line class="af-line" x1="238.1" y1="117.3" x2="286" y2="136"/><circle cx="238.1" cy="117.3" r="3.2"/><text class="af-lbl" x="290" y="141">Nairobi</text></g><g class="af-pin" data-pin="kigali"><rect class="af-raak" x="284" y="163" width="76" height="42"/><line class="af-line" x1="219.2" y1="119.2" x2="286" y2="180"/><circle cx="219.2" cy="119.2" r="3.2"/><text class="af-lbl" x="290" y="185">Kigali</text></g></svg></template>
 <script>
 (function(){
-  const PHONE = '31623164839';
-  let lang = (l => l && l !== 'nl' ? 'en' : 'nl')(window.__LANG || new URLSearchParams(location.search).get('lang')); /* 0.327: andere talen zien Engels, niet Nederlands */
+  const PHONE = '31623164839', TT = (nl, en) => lang === 'nl' ? nl : vt(en);
+  /* 0.328: vijf talen. Nederlands en Engels staan hier; de andere komen uit tr_<taal>.js. Susu ziet Frans, Twi ziet Engels. */
+  const WTALEN = ['nl','en','fr','sw','es'], WQ = window.__LANG || new URLSearchParams(location.search).get('lang') || 'nl';
+  let lang = WQ === 'nl' ? 'nl' : 'en', wens = WQ === 'su' ? 'fr' : WTALEN.includes(WQ) ? WQ : 'en';
+  const WTR = window.__WTR = {}, LOC = {nl:'nl-NL', en:'en-GB', fr:'fr-FR', sw:'sw-KE', es:'es-ES'};
+  const vt = s => { if(lang === 'nl' || lang === 'en' || !s) return s; const t = (WTR[lang]||{})[s]; if(t === undefined && window.__MIS) window.__MIS.add(s); return t === undefined ? s : t; };
+  /* vult bij elk paar nl/en de gekozen taal aan, ook in lijsten */
+  const diep = e => typeof e === 'string' ? vt(e) : Array.isArray(e) ? e.map(diep) : e && typeof e === 'object' ? Object.fromEntries(Object.entries(e).map(([k,z]) => [k, k === 'id' || k === 'ic' || k === 'color' ? z : diep(z)])) : e;
+  const vul = o => { if(!o || typeof o !== 'object') return; if(!Array.isArray(o) && o.en !== undefined && o.nl !== undefined){ o[lang] = diep(o.en); return; } Object.values(o).forEach(vul); };
   let kaartOpen = false, ctx = 'nl'; // 'nl' | 'af'
   let activeCity = 'kumasi';
 
@@ -548,12 +555,12 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
     document.getElementById('quizStmt').textContent = q.stmt[lang];
     document.getElementById('quizFb').textContent = qVoted
       ? q[qVoted][lang]
-      : (lang==='nl' ? 'Kies een kant.' : 'Choose a side.');
+      : TT('Kies een kant.','Choose a side.');
     ['Green','Red'].forEach(k => document.getElementById('vote'+k).setAttribute('aria-pressed', String(qVoted === k.toLowerCase())));
-    document.getElementById('voteGreen').innerHTML = lang==='nl' ? '<span>EENS</span><small>Groene kant</small>' : '<span>AGREE</span><small>Green side</small>';
-    document.getElementById('voteRed').innerHTML = lang==='nl' ? '<span>ONEENS</span><small>Rode kant</small>' : '<span>DISAGREE</span><small>Red side</small>';
+    document.getElementById('voteGreen').innerHTML = TT('<span>EENS</span><small>Groene kant</small>','<span>AGREE</span><small>Green side</small>');
+    document.getElementById('voteRed').innerHTML = TT('<span>ONEENS</span><small>Rode kant</small>','<span>DISAGREE</span><small>Red side</small>');
     document.getElementById('quizDots').innerHTML = QUIZ.map((_,i) =>
-      `<button type="button" class="qdot${i===qIdx?' cur':''}" data-qi="${i}">${lang==='nl'?'Vraag':'Question'} ${i+1}</button>`
+      `<button type="button" class="qdot${i===qIdx?' cur':''}" data-qi="${i}">${TT('Vraag','Question')} ${i+1}</button>`
     ).join('');
   }
 
@@ -618,7 +625,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
     const val = inp.value.trim();
     if(!val) return;
     const notes = loadNotes();
-    notes.unshift({t:val, by:lang==='nl'?'Jouw idee':'Your idea'});
+    notes.unshift({t:val, by:TT('Jouw idee','Your idea')});
     try{ localStorage.setItem(TREE_KEY, JSON.stringify(notes.slice(0,12))); }catch(_){}
     inp.value = '';
     renderTree();
@@ -630,21 +637,19 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
   document.querySelector('[data-robot]').addEventListener('click', tapRobot);
 
   function applyLang(l){
-    lang = l === 'en' ? 'en' : 'nl';
+    if(!WTALEN.includes(l)) l = 'en';
+    if(l !== 'nl' && l !== 'en' && !WTR[l]){ const s = document.createElement('script'); s.src = 'tr_' + l + '.js?v=0.328'; s.onload = () => { if(wens === l) applyLang(l); }; wens = l; s.onerror = () => { if(wens === l) applyLang('en'); }; document.head.appendChild(s); return; }
+    lang = wens = l;
     document.documentElement.lang = lang;
-    document.title = lang==='nl'
-      ? 'Workshops: knutselen, koken en kletsen – Hi Happy Electra'
-      : 'Workshops: build, cook and chat – Hi Happy Electra';
-    document.getElementById('l-nl').setAttribute('aria-pressed', String(lang==='nl'));
-    document.getElementById('l-en').setAttribute('aria-pressed', String(lang==='en'));
+    if(lang !== 'nl' && lang !== 'en') [CITIES, I18N, ROBOT_LINES, ROLES, TEAM, PHASES, STRING_DATA, QUIZ, BOXES, DEFAULT_NOTES].forEach(vul);
+    const tk = document.getElementById('l-taal'); if(tk) tk.value = lang;
+    document.title = TT('Workshops: knutselen, koken en kletsen – Hi Happy Electra','Workshops: build, cook and chat – Hi Happy Electra');
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const k = el.dataset.i18n;
       if(I18N[lang][k]) el.innerHTML = I18N[lang][k];
     });
     document.getElementById('robotMsg').textContent = ROBOT_LINES[lang][robotIdx % ROBOT_LINES[lang].length];
-    document.getElementById('treeInput').placeholder = lang==='nl'
-      ? 'Schrijf een idee, vraag of tip voor de workshop…'
-      : 'Write an idea, question, or tip for the workshop…';
+    document.getElementById('treeInput').placeholder = TT('Schrijf een idee, vraag of tip voor de workshop…','Write an idea, question, or tip for the workshop…');
     document.getElementById('titel').innerHTML = TT('<span>Knutselen</span> <span>koken</span> <span>kletsen</span>','<span>Build</span> <span>cook</span> <span>chat</span>');
     renderSetting(); renderRoles(); renderTeamAndPhases(); tekenReken(); tekenSchool(); if(scherm === 'werk') tekenWerk();
     drawStringBoard();
@@ -652,12 +657,12 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
     updateDial();
     renderBoxes();
     renderTree();
+    document.querySelectorAll('[data-doos]').forEach(e => { const b = BOXES.find(z => z.id === e.dataset.doos); if(b) e.setAttribute('aria-label', b.title[lang]); });
+    document.getElementById('treeInput').setAttribute('aria-label', TT('Jouw idee','Your idea'));
   }
-  document.getElementById('l-nl').addEventListener('click', () => applyLang('nl'));
-  document.getElementById('l-en').addEventListener('click', () => applyLang('en'));
+  document.getElementById('l-taal').addEventListener('change', e => applyLang(e.target.value));
 
   /* ---------- schermen: één onderdeel tegelijk ---------- */
-  const TT = (nl, en) => lang === 'nl' ? nl : en;
   const SCH = ['start','programma','dozen','touwtjes','demo','school','rollen','boom','werk'];
   let scherm = 'start';
   function toon(id, top){
@@ -695,7 +700,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
     const u = document.getElementById('uitk'), c = ctx === 'nl' ? '€' : getCity().sym, n = x => { const v = parseFloat(String(x).replace(',','.')); return isFinite(v) && v >= 0 ? v : NaN; };
     const s = n(reken.s) * n(reken.k), h = n(reken.h); u.textContent = '';
     if(isNaN(s) || isNaN(h)){ u.appendChild(maak('p','',TT('Vul de prijzen uit jouw straat in. Dan zie je hier het verschil.','Fill in the prices from your street. Then you see the difference here.'))); return; }
-    const m = Math.max(s,h,0.0001), f = v => c + ' ' + v.toLocaleString(lang === 'nl' ? 'nl-NL' : 'en-GB',{maximumFractionDigits:2, minimumFractionDigits: v < 100 && v % 1 ? 2 : 0});
+    const m = Math.max(s,h,0.0001), f = v => c + ' ' + v.toLocaleString(LOC[lang],{maximumFractionDigits:2, minimumFractionDigits: v < 100 && v % 1 ? 2 : 0});
     [[TT('Op stroom','On electricity'), s, '#7fd8ff'], [TT('Op houtskool','On charcoal'), h, '#ffb48f']].forEach(r => { const b = maak('div','staaf'), i = maak('i'), t = maak('span'); i.style.width = Math.max(3, r[1]/m*100) + '%'; i.style.background = r[2]; t.appendChild(maak('span','',r[0])); t.appendChild(maak('b','',f(r[1]))); b.appendChild(i); b.appendChild(t); u.appendChild(b); });
     u.appendChild(maak('p','', Math.abs(s-h) < m*0.05 ? TT('Dat scheelt bijna niets. Dan tellen rook, tijd en gemak zwaarder.','That is almost the same. Then smoke, time and ease matter more.') : s < h ? TT('Met deze prijzen is stroom goedkoper. Klopt dat met wat jij thuis ziet?','At these prices electricity is cheaper. Does that match what you see at home?') : TT('Met deze prijzen is houtskool goedkoper. Ook dat willen we weten.','At these prices charcoal is cheaper. We want to know that too.')));
   }
@@ -784,8 +789,8 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
   function tar(){ const s = w && w.a.stad; return typeof s === 'number' ? TAR[ST[s][0].toLowerCase()] : null; }
   function bedrag(rol, min){ const t = tar(); return t ? Math.ceil(min / 60 * UUR[rol] * t[0] / t[2] - 1e-6) * t[2] : 0; }
   function som(t, min){ return t.r.reduce((s,z) => s + bedrag(z[0], min || z[1]), 0); }
-  function geld(n){ return tar()[1] + '\u00a0' + n.toLocaleString(lang === 'nl' ? 'nl-NL' : 'en-GB'); }
-  function tijd(m){ return m < 60 || m % 30 ? m + TT(' minuten',' minutes') : (m/60).toLocaleString(lang === 'nl' ? 'nl-NL' : 'en-GB') + (m === 60 ? TT(' uur',' hour') : TT(' uur',' hours')); }
+  function geld(n){ return tar()[1] + '\u00a0' + n.toLocaleString(LOC[lang]); }
+  function tijd(m){ return m < 60 || m % 30 ? m + TT(' minuten',' minutes') : (m/60).toLocaleString(LOC[lang]) + (m === 60 ? TT(' uur',' hour') : TT(' uur',' hours')); }
   function lijst(x, kop, l){ x.appendChild(maak('h4','',kop)); const u = maak('ul'); l.forEach(z => u.appendChild(maak('li','',TT(...z)))); x.appendChild(u); }
   function naam(t, i){ return 'WS-T' + (i+1) + ' (' + TT(...t.n) + ')'; }
   /* boven de stappen: wie, hoe lang, welk bedrag */
@@ -849,7 +854,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
   function jong(){ const d = document.getElementById('werkIn'); d.textContent = ''; const k = maak('div','kaart'); k.appendChild(maak('h3','',TT('Je kunt wel meedoen','You can still take part'))); k.appendChild(maak('p','',TT('Een workshop leiden mag vanaf 18 jaar, omdat er met stroom en met kinderen wordt gewerkt. Meedoen als deelnemer kan wel, via je school of met een ouder. Laat je leraar of ouder John schrijven.','You can lead a workshop from age 18, because it involves electricity and children. You can take part, through your school or with a parent. Ask your teacher or parent to write to John.'))); d.appendChild(k); d.appendChild(knop(TT('Kijk wat je met je klas kunt doen','See what you can do with your class'),'btn vol',() => ga('school'))); naBoven(d); }
   function stop(){ const d = document.getElementById('werkIn'); d.textContent = ''; const k = maak('div','kaart'); k.appendChild(maak('h3','',TT('Dan kan het nu niet','Then it is not possible now'))); k.appendChild(maak('p','',TT('Deze vier afspraken gelden voor iedereen. Vind je er één niet goed, praat er dan eerst over met John.','These four agreements apply to everyone. If you disagree with one, talk to John about it first.'))); d.appendChild(k); d.appendChild(knop(TT('◀ Terug naar de afspraken','◀ Back to the agreements'),'btn',() => tekenWerk(1))); naBoven(d); }
 
-  if(window.self !== window.top) document.getElementById('naarsite').hidden = true; laadW(); applyLang(lang); toon(history.state && history.state.ws || 'start', false);
+  if(window.self !== window.top) document.getElementById('naarsite').hidden = true; laadW(); const eersteTaal = wens; applyLang(lang); if(eersteTaal !== lang) applyLang(eersteTaal); toon(history.state && history.state.ws || 'start', false);
 })();
 </script>
 </body>

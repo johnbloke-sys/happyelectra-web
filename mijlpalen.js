@@ -2,6 +2,11 @@
    Hooguit 10 regels, elke regel één korte zin. De lange lijst blijft bewaard in kolom A t/m C van dat tabblad. */
 window.HE_MIJLPALEN=[
  {
+  "d": "2026-12-23",
+  "nl": "Workshops en Leefstijl: nu ook in het Frans, Swahili en Spaans.",
+  "en": "Workshops and Lifestyle: now also in French, Swahili and Spanish."
+ },
+ {
   "d": "2026-12-22",
   "nl": "Film: een filmavond op de binnenplaats, in ruim 2 minuten.",
   "en": "Film: a film night in the compound, in just over 2 minutes."
@@ -45,10 +50,5 @@ window.HE_MIJLPALEN=[
   "d": "2026-12-04",
   "nl": "De site is te lezen in 7 talen.",
   "en": "The site can be read in 7 languages."
- },
- {
-  "d": "2026-11-29",
-  "nl": "De eerste versie van de site.",
-  "en": "The first version of the site."
  }
 ];

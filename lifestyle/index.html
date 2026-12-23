@@ -27,6 +27,7 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 #app{max-width:560px;margin:0 auto;padding:12px 14px}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .topbar{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:10px}
+.taalk{font:inherit;font-weight:700;min-height:44px;border:2px solid var(--lijn);border-radius:12px;background:var(--wit);color:var(--tekst);padding:0 8px;max-width:9.5em}
 .seg{display:inline-flex;border:2px solid var(--lijn);border-radius:12px;overflow:hidden}
 .seg button{min-height:44px;min-width:52px;border:0;background:transparent;font-weight:700}
 .seg button[aria-pressed="true"]{background:var(--groen);color:#fff}
@@ -350,7 +351,7 @@ details.blk .btn+.rbox{margin-top:12px}
 <div id="pil" role="status" hidden></div>
 
 <input id="restorefile" type="file" accept="application/json,.json" hidden>
-<script src="../feedback.js?v=0.327"></script>
+<script src="../feedback.js?v=0.328"></script>
 <script>
 "use strict";
 /* Leefstijl-app 0.281. Teksten: tabblad 05.29 Teksten leefstijl. Getallen: 05.28 Voedingstabel leefstijl.
@@ -409,7 +410,7 @@ function gvouw(g){return K==="nl"?(g===7?1:g===8||g===9?3:g):(g===9&&K!=="oa"?3:
 function KNU(){if(!KNU.c){var s={};catIds("pe").concat(catIds("no"),KPL).forEach(function(i){s[i]=[8];});catIds("zu").concat(catIds("ka"),KME).forEach(function(i){if(!s[i])s[i]=[9];});KFR.forEach(function(i){s[i]=[7];});KGR.forEach(function(i){s[i]=[2];});KNU.c=s;}return KNU.c;}
 function applyKader(){if(!CAT)return;K=KAD[landNu()]||"nl";var m=K==="nl"?null:KNU();D.f.forEach(function(f){if(f.g0===undefined){f.g0=f.g;f.bs0=f.bs;}
   var k=m?(f.k||m[f.id]):null;f.g=gvouw(k?k[0]:f.g0);f.gx=k?k.slice(1).map(gvouw):[];if(K==="nl")f.bs=f.bs0;else f.bs=f.g===6&&!f.sup?(f.bs0||"d"):undefined;});TCACHE={sig:"",ids:null};}
-function landKeus(){var l=ST.settings.land||landRaad(),b=function(c){return '<button data-land="'+c+'" aria-pressed="'+(l===c)+'">'+esc(KNM[c][L==="nl"?0:1])+"</button>";};
+function landKeus(){var l=ST.settings.land||landRaad(),b=function(c){return '<button data-land="'+c+'" aria-pressed="'+(l===c)+'">'+esc(LX(KNM[c][0],KNM[c][1]))+"</button>";};
   var meer=LMEER||(l&&["NL","GH","GN","KE"].indexOf(l)<0);
   return '<div class="choice">'+["GH","GN","KE","NL"].map(b).join("")+(meer?["ML","SN","UG","TZ"].map(b).join("")+'<button data-land="XX" aria-pressed="'+(l==="XX")+'">'+esc(T("LS_T_1943"))+"</button>":'<button data-landmeer="1">'+esc(T("LS_T_1942"))+"</button>")+"</div>";}
 function landKaart(){return ST.settings.land?"":'<section class="rbox kgroen landk"><h2>'+esc(T("LS_T_1940"))+"</h2>"+landKeus()+'<p class="small">'+esc(T("LS_T_1941"))+"</p></section>";}
@@ -494,14 +495,14 @@ async function deriveKey(pw,salt){
   return crypto.subtle.deriveKey({name:"PBKDF2",salt:salt,iterations:100000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
 }
 async function encBackup(pw){
-  if(!pw||pw.length<4){toast(L==="nl"?"Kies een wachtwoord van minstens 4 tekens.":"Use at least 4 characters.");return;}
+  if(!pw||pw.length<4){toast(LX("Kies een wachtwoord van minstens 4 tekens.","Use at least 4 characters."));return;}
   var salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
   var key=await deriveKey(pw,salt),ct=await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,new TextEncoder().encode(JSON.stringify(ST)));
   var pkg={he_e2ee:1,alg:"AES-256-GCM",iter:100000,salt:bufB64(salt),iv:bufB64(iv),ct:bufB64(ct)};
   var blob=new Blob([JSON.stringify(pkg)],{type:"application/json"}),a=document.createElement("a");
   a.href=URL.createObjectURL(blob);a.download="leefstijl-versleuteld-"+today()+".json";document.body.appendChild(a);a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
-  toast(L==="nl"?"Versleutelde back-up opgeslagen.":"Encrypted backup saved.");
+  toast(LX("Versleutelde back-up opgeslagen.","Encrypted backup saved."));
 }
 async function decBackup(pkg,pw){
   var key=await deriveKey(pw,b64Buf(pkg.salt));
@@ -532,7 +533,7 @@ function syncFromStorage(){
     var raw=localStorage.getItem(KEY)||"";
     if(raw&&raw!==LAST_RAW){
       LAST_RAW=raw;ST=load();
-      if(ST.lang){L=ST.lang;document.documentElement.lang=L;}
+      if(LTALEN.indexOf(ST.lang)>=0&&(ST.lang==="nl"||ST.lang==="en"||LTR[ST.lang])){L=ST.lang;document.documentElement.lang=L;}
       applyCU();applyTheme();applyBig();
       if(typeof TCACHE==="object"&&TCACHE)TCACHE={sig:"",ids:null};
       if(typeof render==="function"){var ty=typed();render();retype(ty);}
@@ -546,17 +547,24 @@ document.addEventListener("visibilitychange",function(){if(document.visibilitySt
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 
 /* ---------- taal ---------- */
+var LTALEN=["nl","en","fr","sw","es"];
 function startLang(){
   var q=(new URLSearchParams(location.search).get("lang")||"").toLowerCase();
-  if(q)return q==="nl"?"nl":"en";
-  if(ST.lang)return ST.lang;
-  return (navigator.language||"nl").toLowerCase().indexOf("nl")===0?"nl":"en";
+  if(q)return q==="su"?"fr":LTALEN.indexOf(q)>=0?q:"en";
+  if(LTALEN.indexOf(ST.lang)>=0)return ST.lang;
+  var nv=(navigator.language||"nl").toLowerCase().slice(0,2);return LTALEN.indexOf(nv)>=0?nv:"en";
 }
-var L=startLang();document.documentElement.lang=L;
-function T(k,vars){if(K!=="nl"){if(AFT[k])k=AFT[k];else if(D.t[k+"_AF"]){k=k+"_AF";vars=vars||{};vars.m=GH().length;}}var o=D.t[k];var s=o?(o[L]||o.nl||""):k;if(vars)Object.keys(vars).forEach(function(n){s=s.split("{"+n+"}").join(vars[n]);});return s;}
-function fname(f){return f[L]||f.nl;}
-function fmt(x,dec){var s=(dec===undefined?Math.round(x):x.toFixed(dec)).toString();return L==="nl"?s.replace(".",","):s;}
-function fmtN(n){var x=Number(n);if(isNaN(x))return String(n);try{return x.toLocaleString(L==="nl"?"nl-NL":"en-GB",{maximumFractionDigits:2});}catch(e){return L==="nl"?String(n).replace(".",","):String(n);}}
+/* 0.328: vijf talen. Nederlands en Engels staan hier; Frans, Swahili en Spaans komen uit tr_<taal>.js. Zolang die laadt, zie je Engels. */
+var LTR=window.__LTR=window.__LTR||{},LOC={nl:"nl-NL",en:"en-GB",fr:"fr-FR",sw:"sw-KE",es:"es-ES"},LDOEL="";
+var L=startLang();if(L!=="nl"&&L!=="en"){LDOEL=L;L="en";}document.documentElement.lang=L;
+function taalLaad(l,klaar){LDOEL=l;if(l==="nl"||l==="en"||LTR[l]){L=l;document.documentElement.lang=L;klaar();return;}
+  var s=document.createElement("script");s.src="tr_"+l+".js?v=0.328";s.onload=function(){if(LDOEL===l&&LTR[l]){L=l;document.documentElement.lang=L;klaar();}};s.onerror=function(){if(LDOEL===l){L="en";document.documentElement.lang=L;klaar();}};document.head.appendChild(s);}
+function LX(nl,en,N){var s=L==="nl"?nl:L==="en"?en:(LTR[L].n[en]);if(s===undefined){if(window.__MIS)window.__MIS.add(en);s=en;}return N===undefined?s:s.split("{N}").join(N);}
+function LU(k){return D.u[k][L]||LTR[L].u[k]||D.u[k].en;}
+function T(k,vars){if(K!=="nl"){if(AFT[k])k=AFT[k];else if(D.t[k+"_AF"]){k=k+"_AF";vars=vars||{};vars.m=GH().length;}}var o=D.t[k];var s=o?(o[L]||(L!=="nl"&&L!=="en"&&LTR[L].t[k])||(L!=="nl"&&o.en)||o.nl||""):k;if(window.__MIS&&o&&L!=="nl"&&L!=="en"&&!LTR[L].t[k])window.__MIS.add(k+" "+o.en);if(vars)Object.keys(vars).forEach(function(n){s=s.split("{"+n+"}").join(vars[n]);});return s;}
+function fname(f){if(L==="nl"||L==="en")return f[L]||f.nl;var e=f.en||f.nl,t=LTR[L].n[e];if(!t&&window.__MIS)window.__MIS.add("eten "+e);return t||e;}
+function fmt(x,dec){var s=(dec===undefined?Math.round(x):x.toFixed(dec)).toString();return L!=="en"&&L!=="sw"?s.replace(".",","):s;}
+function fmtN(n){var x=Number(n);if(isNaN(x))return String(n);try{return x.toLocaleString(LOC[L],{maximumFractionDigits:2});}catch(e){return L!=="en"&&L!=="sw"?String(n).replace(".",","):String(n);}}
 function fmtKcal(x){return fmtN((Math.round((Number(x)||0)/50)*50)||0);}
 
 /* ---------- veilig HTML maken ---------- */
@@ -612,7 +620,7 @@ function dayLabel(k){
   if(k===today())return T("LS_T_801");
   if(k===shift(today(),-1))return T("LS_T_802");
   var p=k.split("-");var d=new Date(+p[0],+p[1]-1,+p[2]);
-  try{return d.toLocaleDateString(L==="nl"?"nl-NL":"en-GB",{weekday:"short",day:"numeric",month:"short"});}catch(e){return k;}
+  try{return d.toLocaleDateString(LOC[L],{weekday:"short",day:"numeric",month:"short"});}catch(e){return k;}
 }
 var DAY=today();
 function entries(k){return ST.days[k]||[];}
@@ -643,7 +651,7 @@ function calOK(f){var u=origDef(f)[1];return !calBad(u)&&!!D.u[u];}
 function calUnitG(f){var c=CU()[f.id];return(c&&c.unit===origDef(f)[1]&&c.grams>0)?c.grams:null;}
 function applyCU(){applyCP();D.f.forEach(function(f){if(!f.p0)f.p0=f.p;var u=origDef(f)[1],c=CU()[f.id];
   if(c&&c.unit===u&&c.grams>0&&!calBad(u)){f.p=f.p0.map(function(p){return p[1]===u?[p[0],p[1],r1(p[0]*c.grams)]:p;});}else f.p=f.p0;});applyKader();}
-function calName(f,n){var u=origDef(f)[1],un=D.u[u]?D.u[u][L]:[u,u];return n===1?un[0]:un[1];}
+function calName(f,n){var u=origDef(f)[1],un=D.u[u]?LU(u):[u,u];return n===1?un[0]:un[1];}
 function calMaat(f,n,g){return fmtN(n)+" "+calName(f,n)+" = "+fmtN(r1(g))+" g";}
 function calCur(f){var o=origDef(f),c=calUnitG(f);return calMaat(f,1,c!==null?c:o[2]/o[0]);}
 function calStd(f){var o=origDef(f);return calMaat(f,1,o[2]/o[0]);}
@@ -705,7 +713,7 @@ function cpOpen(id,term){
   el.innerHTML='<div class="card cpf"><h3>'+esc(T(c?"LS_T_1083":"LS_T_1082"))+"</h3>"+
     '<label for="cpn">'+esc(T("LS_T_1084"))+'</label><input type="text" id="cpn" maxlength="40" autocomplete="off" value="'+esc(nm)+'">'+
     '<label for="cpg">'+esc(T("LS_T_1085"))+'</label><select id="cpg">'+go2.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===gv?" selected":"")+">"+esc(o[1])+"</option>";}).join("")+"</select>"+
-    '<label for="cpu">'+esc(T("LS_T_1088"))+'</label><select id="cpu">'+CPUL().map(function(u){return '<option value="'+u+'"'+(u===uu?" selected":"")+">"+esc(D.u[u][L][0])+"</option>";}).join("")+"</select>"+
+    '<label for="cpu">'+esc(T("LS_T_1088"))+'</label><select id="cpu">'+CPUL().map(function(u){return '<option value="'+u+'"'+(u===uu?" selected":"")+">"+esc(LU(u)[0])+"</option>";}).join("")+"</select>"+
     '<label for="cpw">'+esc(T("LS_T_1089"))+'</label><input type="number" id="cpw" inputmode="decimal" min="0.1" max="2000" step="any" value="'+(c?esc(c.w):"")+'">'+
     '<label for="cpk">'+esc(T("LS_T_1090"))+'</label><input type="number" id="cpk" inputmode="decimal" min="0" max="900" step="any" value="'+(c?esc(c.k):"")+'">'+
     "<details"+(c&&(typeof c.e==="number"||typeof c.v==="number"||typeof c.z==="number")?" open":"")+"><summary>"+esc(T("LS_T_1091"))+"</summary>"+
@@ -781,7 +789,7 @@ function dayT(k){var t=totals(entries(k)),q=quickOf(k);if(q&&q.g)q.g.forEach(fun
 /* rollend weekoverzicht: de 7 dagen tot en met dag k */
 function weekWin(k){var days=[],d=0,w=0,fl=0,i;for(i=6;i>=0;i--){var x=shift(k,-i),c=choiceCount(x),f=filled(x);days.push({k:x,d:c.d,w:c.w,f:f});d+=c.d;w+=c.w;if(f)fl++;}return {days:days,d:d,w:w,fl:fl};}
 function weekText(w){return w<=3?T("LS_T_1013",{n:fmtC(w)}):T("LS_T_1014",{n:fmtC(w)});}
-function wdShort(k){try{return noon(k).toLocaleDateString(L==="nl"?"nl-NL":"en-GB",{weekday:"short"});}catch(e){return k.slice(8);}}
+function wdShort(k){try{return noon(k).toLocaleDateString(LOC[L],{weekday:"short"});}catch(e){return k.slice(8);}}
 var BSLAB={d:"LS_T_1019",w:"LS_T_1020",n:"LS_T_1021"};
 function choiceLine(k){if(afr())return "";var c=choiceCount(k),W=weekWin(k);if(!(c.d>0||W.w>0))return "";return '<p class="small">'+esc(T("LS_T_1032",{d:fmtC(c.d),w:fmtC(W.w)}))+"</p>";}
 function choiceBox(){
@@ -817,7 +825,7 @@ function quickPanel(){
 function defPortion(f){if(afr()&&KPOR[f.id]&&!CU()[f.id])return [1].concat(KPOR[f.id]);for(var i=0;i<f.p.length;i++){if(f.p[i][0]===1&&f.p[i][1]!=="gram")return f.p[i];}var q=f.p[0];if(q[1]!=="gram"&&q[0]>1)return [1,q[1],Math.round(q[2]/q[0]*10)/10];return q;}
 function portionLabel(p){
   if(p[1]==="gram")return fmtN(p[2])+" g";
-  var u=D.u[p[1]]?D.u[p[1]][L]:[p[1],p[1]];
+  var u=D.u[p[1]]?LU(p[1]):[p[1],p[1]];
   return fmtN(p[0])+" "+(p[0]===1?u[0]:u[1])+(afr()?"":" · "+fmtN(p[2])+" g");
 }
 
@@ -976,10 +984,10 @@ function eyeGuide(l){
   var h='<section class="rbox kgroen"><h2 class="h2i">'+ico("zon")+"<span>"+esc(T("LS_T_1270"))+' ('+N+' d)</span><button class="ibtn" data-info="eye">'+esc(T("LS_T_1393"))+'</button></h2>';
   h+=eyeCard(td);
   h+=gb(T("LS_T_1438"),gf,700,"g","gf");
-  h+=gb(L==="nl"?"Vette vis ("+N+" d)":"Oily fish ("+N+" d)",fish,Math.round(300*scale),"g","vis");
-  h+=gb(L==="nl"?"Peulvruchten ("+N+" d)":"Legumes ("+N+" d)",pe,Math.round(450*scale),"g","peul");
-  h+=gb(L==="nl"?"Noten ("+N+" d)":"Nuts ("+N+" d)",nu,Math.round(105*scale),"g","nut");
-  h+=gb(L==="nl"?"Eieren ("+N+" d)":"Eggs ("+N+" d)",eg,Math.round(4*scale*10)/10,T("LS_T_1209"),"ei");
+  h+=gb(LX("Vette vis ({N} d)","Oily fish ({N} d)",N),fish,Math.round(300*scale),"g","vis");
+  h+=gb(LX("Peulvruchten ({N} d)","Legumes ({N} d)",N),pe,Math.round(450*scale),"g","peul");
+  h+=gb(LX("Noten ({N} d)","Nuts ({N} d)",N),nu,Math.round(105*scale),"g","nut");
+  h+=gb(LX("Eieren ({N} d)","Eggs ({N} d)",N),eg,Math.round(4*scale*10)/10,T("LS_T_1209"),"ei");
   h+=afr()?'<div class="ar"><div class="arh"><span>'+esc(T("LS_T_1982"))+"</span><b>"+fmtN(Math.round(ol))+' g</b></div><p class="small">'+esc(T("LS_T_1983"))+"</p></div>":gb(T("LS_T_1439"),ol,60,"g","olie");
   var WM=["LS_F_064","LS_F_N098","LS_F_N099","LS_F_N284","LS_F_N285","LS_F_N286"];
   var RM=["LS_F_046","LS_F_062","LS_F_111","LS_F_N100","LS_F_N101","LS_F_N102","LS_F_N165","LS_F_N166","LS_F_N167","LS_F_N168","LS_F_N169","LS_F_N170","LS_F_N171","LS_F_N172","LS_F_N287","LS_F_N288","LS_F_N289","LS_F_N290","LS_F_N291","LS_F_N358","LS_F_N359","LS_F_N360","LS_F_N361","LS_F_N362","LS_F_N363","LS_F_N364","LS_F_N365","LS_F_N370"];
@@ -990,8 +998,8 @@ function eyeGuide(l){
   td.forEach(function(e){if(zuIds.indexOf(e.f)>=0||kaIds.indexOf(e.f)>=0)zuiP++;if(AL.indexOf(e.f)>=0)alcN++;var f=FOOD[e.f];if(f&&f.g===6&&AL.indexOf(e.f)<0&&SUP.indexOf(e.f)<0)extN++;});
   all.forEach(function(e){if(WM.indexOf(e.f)>=0)wmG+=e.g;if(RM.indexOf(e.f)>=0)rmG+=e.g;});
   h+=gb(T("LS_T_1426"),zuiP,2,T("LS_T_1436"),"zu");
-  h+=gb(L==="nl"?"Wit vlees ("+N+" d)":"White meat ("+N+" d)",wmG,Math.round(200*scale),"g","wm");
-  h+='<div class="ar"><div class="arh"><span>'+esc(L==="nl"?"Rood en bewerkt vlees ("+N+" d)":"Red & processed meat ("+N+" d)")+'<button class="ibtn sm" data-eyei="rm">i</button></span><b>'+fmtN(Math.round(rmG))+" g ("+esc(T("LS_T_1440"))+")</b></div></div>";
+  h+=gb(LX("Wit vlees ({N} d)","White meat ({N} d)",N),wmG,Math.round(200*scale),"g","wm");
+  h+='<div class="ar"><div class="arh"><span>'+esc(LX("Rood en bewerkt vlees ({N} d)","Red & processed meat ({N} d)",N))+'<button class="ibtn sm" data-eyei="rm">i</button></span><b>'+fmtN(Math.round(rmG))+" g ("+esc(T("LS_T_1440"))+")</b></div></div>";
   h+=gb(T("LS_T_1432"),extN,3,T("LS_T_1436"),"zs");
   if(ST.settings&&ST.settings.alcoholOn)h+=gb(T("LS_T_1434"),alcN,1,T("LS_T_1437"),"alc");
   return h+"</section>";
@@ -1079,7 +1087,7 @@ function backBtn(){return '<button class="btn" data-act="back" style="--k:var(--
 function topbar(){
   /* in het venster van de site kiest de bezoeker de taal bovenaan de site; dus hier geen tweede taalkeuze */
   if(IN_FRAME)return "";
-  var h='<div class="topbar"><div class="seg" role="group" aria-label="Taal / Language"><button data-lang="nl" aria-pressed="'+(L==="nl")+'">NL</button><button data-lang="en" aria-pressed="'+(L==="en")+'">EN</button></div>';
+  var h='<div class="topbar"><select class="taalk" id="taalk" aria-label="Taal / Language">'+[["nl","Nederlands"],["en","English"],["fr","Français"],["sw","Kiswahili"],["es","Español"]].map(function(t){return '<option value="'+t[0]+'"'+(L===t[0]?" selected":"")+">"+t[1]+"</option>";}).join("")+'</select>';
   if(!IN_FRAME)h+='<a class="sitelink" href="/">'+esc(T("LS_T_1441"))+"</a>";
   return h+"</div>";
 }
@@ -1107,7 +1115,7 @@ function moonDaysLeftAt(k){var ph=moonPhaseAt(k),d=1,t=noon(k).getTime();while(d
 function maanRegels(ph){var m=ST.moonMine,own=moonOwn();return '<span class="mreg">'+["bew","eten","werk"].map(function(k,i){var z=own&&m.rows[k]?(m.txt[ph+"|"+k]||"").trim():"";return "<span><i>"+esc(T("LS_T_"+(1922+i)))+"</i><span>"+esc(z||T("LS_T_"+(1910+(ph-1)*3+i)))+"</span></span>";}).join("")+"</span>";}
 function dayRowHtml(){
   var ph=moonPhaseAt(DAY),dl=moonDaysLeftAt(DAY);
-  var dlTxt=(L==="nl"?(dl===1?"nog 1 dag":"nog "+dl+" dagen"):(dl===1?"1 day left":dl+" days left"));
+  var dlTxt=(dl===1?LX("nog 1 dag","1 day left"):LX("nog {N} dagen","{N} days left",dl));
   return '<div class="dayrow"><button data-act="prevDay" aria-label="'+esc(T("LS_T_803"))+'">◀</button><span class="dmid"><strong>'+esc(dayLabel(DAY))+'</strong></span><button data-act="nextDay" aria-label="'+esc(T("LS_T_804"))+'"'+(DAY>=today()?" disabled":"")+'>▶</button></div><button class="maanvak" data-go="moon" aria-label="'+esc(T("LS_T_833"))+'">'+moonRingSvg(ph,"mgroot",false,DAY===today()?undefined:noon(DAY).getTime())+'<span class="mtxt"><span class="mphase">'+esc(T("LS_T_1365",{n:ph}))+' <span>· '+esc(dlTxt)+'</span></span><b>'+esc(T("LS_T_136"+ph))+"</b></span>"+maanRegels(ph)+"</button>";
 }
 function compass(){
@@ -1320,14 +1328,14 @@ function moodBar(){
     slots.map(function(x){var on=!!M[x[0]];return '<button class="chkbtn" data-mchk="'+x[0]+'" aria-pressed="'+on+'"><span class="dot" aria-hidden="true">'+(on?"✓":"")+"</span><span>"+esc(x[1])+"</span></button>";}).join("")+"</div></section>";
 }
 var RFD={min:60,cho:30,food:"",gut:"none",en:"good"};
-function GPU(){return L==="nl"?"g/u":"g/h";}
+function GPU(){return LX("g/u","g/h");}
 function rfAdvice(min,cho){
   if(!min||min<=0)return {range:"–",msg:""};
   var gph=Math.round((cho||0)/(min/60));
-  if(min<45)return {gph:gph,range:"0 "+GPU(),msg:L==="nl"?"Onder 45 min is meestal alleen water genoeg.":"Under 45 min, water alone is usually enough."};
-  if(min<=75)return {gph:gph,range:"0–30 "+GPU(),msg:gph>30?(L==="nl"?"Boven de richtlijn (0–30 g/u) voor deze duur; let op je maag.":"Above the 0–30 g/h guideline for this duration; watch your stomach."):(L==="nl"?"Passend bij 45–75 min (kleine hoeveelheid of mond spoelen).":"Suitable for 45–75 min (small amount or mouth rinse).")};
-  if(min<=150)return {gph:gph,range:"30–60 "+GPU(),msg:gph<30?(L==="nl"?"Aan de lage kant: probeer richting 30–60 g/u op te bouwen.":"On the low side: try building toward 30–60 g/h."):gph>65?(L==="nl"?"Boven 60 g/u: gebruik bij voorkeur een glucose/fructose-mix.":"Above 60 g/h: prefer a glucose/fructose mix."):(L==="nl"?"Goed binnen de richtlijn van 30–60 g/u.":"Right inside the 30–60 g/h guideline.")};
-  return {gph:gph,range:"60–90 "+GPU(),msg:gph<60?(L==="nl"?"Voor >2,5 uur wordt 60–90 g/u (glucose + fructose) aanbevolen.":"For >2.5 h, 60–90 g/h (glucose + fructose) is recommended."):gph>90?(L==="nl"?"Boven de richtlijn (60–90 g/u): erg hoog, let op maagklachten (alleen met getrainde maag en glucose/fructose-mix).":"Above the 60–90 g/h guideline: very high, watch for stomach issues (only with a trained gut and glucose/fructose mix)."):(L==="nl"?"Binnen de richtlijn voor lange duurloop (60–90 g/u).":"Within guideline for long endurance (60–90 g/h).")};
+  if(min<45)return {gph:gph,range:"0 "+GPU(),msg:LX("Onder 45 min is meestal alleen water genoeg.","Under 45 min, water alone is usually enough.")};
+  if(min<=75)return {gph:gph,range:"0–30 "+GPU(),msg:gph>30?(LX("Boven de richtlijn (0–30 g/u) voor deze duur; let op je maag.","Above the 0–30 g/h guideline for this duration; watch your stomach.")):(LX("Passend bij 45–75 min (kleine hoeveelheid of mond spoelen).","Suitable for 45–75 min (small amount or mouth rinse)."))};
+  if(min<=150)return {gph:gph,range:"30–60 "+GPU(),msg:gph<30?(LX("Aan de lage kant: probeer richting 30–60 g/u op te bouwen.","On the low side: try building toward 30–60 g/h.")):gph>65?(LX("Boven 60 g/u: gebruik bij voorkeur een glucose/fructose-mix.","Above 60 g/h: prefer a glucose/fructose mix.")):(LX("Goed binnen de richtlijn van 30–60 g/u.","Right inside the 30–60 g/h guideline."))};
+  return {gph:gph,range:"60–90 "+GPU(),msg:gph<60?(LX("Voor >2,5 uur wordt 60–90 g/u (glucose + fructose) aanbevolen.","For >2.5 h, 60–90 g/h (glucose + fructose) is recommended.")):gph>90?(LX("Boven de richtlijn (60–90 g/u): erg hoog, let op maagklachten (alleen met getrainde maag en glucose/fructose-mix).","Above the 60–90 g/h guideline: very high, watch for stomach issues (only with a trained gut and glucose/fructose mix).")):(LX("Binnen de richtlijn voor lange duurloop (60–90 g/u).","Within guideline for long endurance (60–90 g/h)."))};
 }
 function rfSummary(){
   var all=[],RF=ST.runFuel||{};
@@ -1338,17 +1346,17 @@ function rfSummary(){
   var ag=avg(good),ab=avg(bad),items={};
   good.forEach(function(s){var w=(s.food||"").trim().toLowerCase();if(w)items[w]=(items[w]||0)+1;});
   var best=Object.keys(items).sort(function(a,b){return items[b]-items[a];})[0];
-  var h='<p class="small"><b>'+all.length+'</b> '+(L==="nl"?"sessies opgeslagen":"sessions saved");
-  if(ag!==null)h+=" · "+(L==="nl"?"Goed zonder klachten gem. ":"Good & no issues avg ")+"<b>"+ag+" "+GPU()+"</b>";
-  if(ab!==null)h+=" · "+(L==="nl"?"Klachten/dip gem. ":"Issues/bonk avg ")+"<b>"+ab+" "+GPU()+"</b>";
-  if(best)h+=" · "+(L==="nl"?"Beste keuze: ":"Best choice: ")+"<b>"+esc(best)+"</b>";
+  var h='<p class="small"><b>'+all.length+'</b> '+(LX("sessies opgeslagen","sessions saved"));
+  if(ag!==null)h+=" · "+(LX("Goed zonder klachten gem. ","Good & no issues avg "))+"<b>"+ag+" "+GPU()+"</b>";
+  if(ab!==null)h+=" · "+(LX("Klachten/dip gem. ","Issues/bonk avg "))+"<b>"+ab+" "+GPU()+"</b>";
+  if(best)h+=" · "+(LX("Beste keuze: ","Best choice: "))+"<b>"+esc(best)+"</b>";
   return h+"</p>";
 }
 function runFuelBox(){
   var list=(ST.runFuel&&ST.runFuel[DAY])||[];
   var h='<section class="rbox kpaars"><h2>'+ico("loper")+esc(T("LS_T_1471"))+'</h2>';
   h+='<p class="small"><b>'+esc(T("LS_T_1472"))+'</b></p><div class="choice">'+[30,45,60,90,120].map(function(m){return '<button data-rfmin="'+m+'" aria-pressed="'+(RFD.min===m)+'">'+m+'</button>';}).join("")+'</div>';
-  h+='<label class="small" for="rfFood">'+esc(T("LS_T_1473"))+'</label><input type="text" id="rfFood" placeholder="'+(L==="nl"?"bv.":"e.g.")+' 1 gel + water" value="'+esc(RFD.food||"")+'">';
+  h+='<label class="small" for="rfFood">'+esc(T("LS_T_1473"))+'</label><input type="text" id="rfFood" placeholder="'+(LX("bv.","e.g."))+' 1 gel + water" value="'+esc(RFD.food||"")+'">';
   h+='<p class="small"><b>'+esc(T("LS_T_1474"))+'</b></p><div class="choice">'+[0,30,60,90].map(function(c){return '<button data-rfcho="'+c+'" aria-pressed="'+(RFD.cho===c)+'">'+c+' g</button>';}).join("")+'</div>';
   h+='<p class="small"><b>'+esc(T("LS_T_1475"))+'</b></p><div class="choice one">'+[["none","LS_T_1478"],["mild","LS_T_1479"],["bad","LS_T_1480"]].map(function(x){return '<button data-rfgut="'+x[0]+'" aria-pressed="'+(RFD.gut===x[0])+'">'+esc(T(x[1]))+'</button>';}).join("")+'</div>';
   h+='<p class="small"><b>'+esc(T("LS_T_1476"))+'</b></p><div class="choice one">'+[["good","LS_T_1481"],["flat","LS_T_1482"],["dip","LS_T_1483"]].map(function(x){return '<button data-rfen="'+x[0]+'" aria-pressed="'+(RFD.en===x[0])+'">'+esc(T(x[1]))+'</button>';}).join("")+'</div>';
@@ -1356,7 +1364,7 @@ function runFuelBox(){
   if(list.length){
     h+='<ul class="list" style="margin-top:8px">'+list.map(function(s,i){
       var ev=rfAdvice(s.min,s.cho);
-      return '<li><span class="who">'+s.min+' min · '+(s.cho||0)+' g ('+ev.gph+' '+GPU()+') · '+esc(s.food||"–")+'<small>'+esc(ev.range+" · "+ev.msg)+'</small></span><button class="pm" data-rfdel="'+i+'" aria-label="'+(L==="nl"?"Verwijder":"Remove")+'">×</button></li>';
+      return '<li><span class="who">'+s.min+' min · '+(s.cho||0)+' g ('+ev.gph+' '+GPU()+') · '+esc(s.food||"–")+'<small>'+esc(ev.range+" · "+ev.msg)+'</small></span><button class="pm" data-rfdel="'+i+'" aria-label="'+(LX("Verwijder","Remove"))+'">×</button></li>';
     }).join("")+'</ul>';
   }
   h+='<div style="margin-top:8px;padding-top:6px;border-top:1px solid var(--lijn)">'+rfSummary()+'</div></section>';
@@ -1387,7 +1395,8 @@ R.counter=function(){
 };
 var TALL=false,CATF=0;
 var SOPEN=false,GCOL=["#4CAF50","#F57C00","#EC407A","#FBC02D","#29B6F6","#8a93a3","#AB47BC","#A1673F","#5C7CFA"];
-function fmatch(f,q){if(f.arch)return false;if(!q)return true;var h=fname(f).toLowerCase()+" "+f.nl.toLowerCase()+" "+(f.z||"");return q.split(/\s+/).every(function(w){return !w||h.indexOf(w)>=0;});}
+function zonder(s){s=String(s).toLowerCase();try{return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"");}catch(e){return s;}}   /* 0.328: cafe vindt café */
+function fmatch(f,q){if(f.arch)return false;if(!q)return true;var h=zonder(fname(f)+" "+f.nl+" "+(L==="nl"?"":f.en||"")+" "+(f.z||""));return zonder(q).split(/\s+/).every(function(w){return !w||h.indexOf(w)>=0;});}
 function LI(f,fav,stk){
   var star=fav[f.id];
       return '<li><button class="it'+(star?" fv":"")+'" data-quick="'+f.id+'"><span>'+(star?'<span class="star" aria-hidden="true">★</span>':"")+esc(fname(f))+"<small>"+esc(portionLabel(defPortion(f))+(f.n?" · "+T(f.n):"")+(f.bs?" · "+T(BSLAB[f.bs]):"")+(gluOn()&&f.gl==="s"?" · "+T("LS_T_886"):"")+(stk[f.id]>0?" · "+T("LS_T_963",{g:fmtG(stk[f.id])}):""))+'</small></span><span class="pl" aria-hidden="true">+</span></button><button class="more" data-pick="'+f.id+'" aria-label="'+esc(T("LS_T_845")+": "+fname(f))+'">⋯</button></li>';
@@ -1440,7 +1449,7 @@ function periodDays(kind,k){
   d=k;for(i=0;i<400;i++){d=shift(d,1);if(d>t||f(d)!==id)break;all.push(d);}
   return all;
 }
-function fmtDay(k){try{return noon(k).toLocaleDateString(L==="nl"?"nl-NL":"en-GB",{day:"numeric",month:"short"});}catch(e){return k;}}
+function fmtDay(k){try{return noon(k).toLocaleDateString(LOC[L],{day:"numeric",month:"short"});}catch(e){return k;}}
 function periodBox(){
   var kind=periodKind(),days=periodDays(kind,DAY),np=0,nq=0,cd=0,cw=0,t={kcal:0,eiw:0,vez:0,vv:0};
   days.forEach(function(k){var l=entries(k),c=choiceCount(k);cd+=c.d;cw+=c.w;if(l.length){var x=totals(l);np++;["kcal","eiw","vez","vv"].forEach(function(f){t[f]+=x[f];});}else if(quickHas(k))nq++;});
@@ -1496,7 +1505,7 @@ function moveBox(){
   h+="</section>";
   return h;
 }
-function dlong(k){var p=k.split("-");var d=new Date(+p[0],+p[1]-1,+p[2]);try{return d.toLocaleDateString(L==="nl"?"nl-NL":"en-GB",{weekday:"long",day:"numeric",month:"long"});}catch(e){return k;}}
+function dlong(k){var p=k.split("-");var d=new Date(+p[0],+p[1]-1,+p[2]);try{return d.toLocaleDateString(LOC[L],{weekday:"long",day:"numeric",month:"long"});}catch(e){return k;}}
 var DIAP=1;
 function diaryEntry(k,cur){
   var t=(ST.notes&&ST.notes[k])||"";
@@ -1513,7 +1522,7 @@ function noteBox(){
   return h+"</section>";
 }
 /* ---------- 0.278: bewegen als tegels ---------- */
-function actName(id){var a=ACTI[id];return a?(L==="nl"?a[1]:a[2]):id;}
+function actName(id){var a=ACTI[id];return a?LX(a[1],a[2]):id;}
 function MF(){if(!ST.moveFav||typeof ST.moveFav!=="object")ST.moveFav={};var m=ST.moveFav;if(!Array.isArray(m.tiles)||m.tiles.length!==4)m.tiles=["steps","wandel","run","other"];if(!m.step||typeof m.step!=="object")m.step={};return m;}
 function actStep(id){var v=MF().step[id];return v>0?v:(ACTI[id]?ACTI[id][4]:15);}
 function moveTiles(){
@@ -1537,10 +1546,10 @@ function runKm(){
   var r=runLees(),st=r.set||{},l=r.runs.filter(function(x){return x.d===DAY;}),km=(st.km||[3,5,8,10]);if(st.ls===0)return "";
   if(MF().tiles.indexOf("run")<0&&!l.length)return "";
   if(km.length>4)km=[km[Math.floor(km.length*.12)],km[Math.floor(km.length*.35)],km[Math.floor(km.length*.6)],km[Math.floor(km.length*.8)]];
-  var h='<p style="margin:14px 0 6px"><b>'+(L==="nl"?"Hardlopen in kilometers":"Running in kilometres")+'</b></p><div class="grid">'+km.map(function(k){return '<button class="tile" style="min-height:56px;padding:6px 4px;background:rgba(27,143,106,'+(k<5?.1:k<10?.2:.32)+')" data-rkm="'+k+'"><span class="nm">+'+esc(fmtN(k))+'</span><span class="pt">km</span></button>';}).join("")+"</div>";
-  h+='<label class="small" for="rkmv">'+(L==="nl"?"Zelf invullen, kilometers":"Enter your own, kilometres")+'</label><div class="btnrow"><input type="number" id="rkmv" inputmode="decimal" min="0.5" max="100" step="0.1" style="flex:1 1 120px;width:auto"><button class="btn sec" data-act="rkmAdd" style="--k:var(--lijn);margin:0;flex:0 1 120px">'+(L==="nl"?"Erbij":"Add")+"</button></div>";
-  if(l.length)h+='<ul class="list">'+l.map(function(x){return '<li><span class="who">'+esc(fmtN(x.k))+' km</span><button class="x" data-rkmx="'+esc(x.i)+'" aria-label="'+(L==="nl"?"Wis ":"Delete ")+esc(fmtN(x.k))+' km">✕</button></li>';}).join("")+"</ul>";
-  h+='<p class="small" style="margin:8px 0 0">'+(r.prof?(L==="nl"?"Je loopjes staan ook op het Scorebord hardlopers.":"Your runs are also on the runners’ scoreboard."):(L==="nl"?"Doe je mee met het Scorebord hardlopers? Dan tellen deze kilometers daar ook. Nu blijven ze op deze telefoon.":"Do you join the runners’ scoreboard? Then these kilometres count there too. For now they stay on this phone."))+"</p>";
+  var h='<p style="margin:14px 0 6px"><b>'+(LX("Hardlopen in kilometers","Running in kilometres"))+'</b></p><div class="grid">'+km.map(function(k){return '<button class="tile" style="min-height:56px;padding:6px 4px;background:rgba(27,143,106,'+(k<5?.1:k<10?.2:.32)+')" data-rkm="'+k+'"><span class="nm">+'+esc(fmtN(k))+'</span><span class="pt">km</span></button>';}).join("")+"</div>";
+  h+='<label class="small" for="rkmv">'+(LX("Zelf invullen, kilometers","Enter your own, kilometres"))+'</label><div class="btnrow"><input type="number" id="rkmv" inputmode="decimal" min="0.5" max="100" step="0.1" style="flex:1 1 120px;width:auto"><button class="btn sec" data-act="rkmAdd" style="--k:var(--lijn);margin:0;flex:0 1 120px">'+(LX("Erbij","Add"))+"</button></div>";
+  if(l.length)h+='<ul class="list">'+l.map(function(x){return '<li><span class="who">'+esc(fmtN(x.k))+' km</span><button class="x" data-rkmx="'+esc(x.i)+'" aria-label="'+(LX("Wis ","Delete "))+esc(fmtN(x.k))+' km">✕</button></li>';}).join("")+"</ul>";
+  h+='<p class="small" style="margin:8px 0 0">'+(r.prof?(LX("Je loopjes staan ook op het Scorebord hardlopers.","Your runs are also on the runners’ scoreboard.")):(LX("Doe je mee met het Scorebord hardlopers? Dan tellen deze kilometers daar ook. Nu blijven ze op deze telefoon.","Do you join the runners’ scoreboard? Then these kilometres count there too. For now they stay on this phone.")))+"</p>";
   return h;
 }
 function runSync(r){ /* de hardloop-app stuurt zelf; we openen hem even onzichtbaar */
@@ -1549,7 +1558,7 @@ function runSync(r){ /* de hardloop-app stuurt zelf; we openen hem even onzichtb
 }
 function runErbij(k){
   k=Math.round(k*10)/10;var r=runLees(),l=r.runs.filter(function(x){return x.d===DAY;});
-  if(!(k>=0.5&&k<=100)||l.length>=4||l.reduce(function(a,x){return a+x.k;},k)>100){toast(L==="nl"?"Vul 0,5 tot 100 km in, hooguit 4 loopjes per dag.":"Enter 0.5 to 100 km, at most 4 runs a day.");return;}
+  if(!(k>=0.5&&k<=100)||l.length>=4||l.reduce(function(a,x){return a+x.k;},k)>100){toast(LX("Vul 0,5 tot 100 km in, hooguit 4 loopjes per dag.","Enter 0.5 to 100 km, at most 4 runs a day."));return;}
   var tp=(r.set&&r.set.tempo)||6.5,oud=((MV().extra||{}).run)||0;mvAdd("run",Math.round(k*tp));var a="abcdefghijkmnpqrstuvwxyz23456789",b=new Uint8Array(12),id="";crypto.getRandomValues(b);for(var i=0;i<12;i++)id+=a[b[i]%32];
   r.runs.push({i:id,d:DAY,k:k,m:0,t:"o",x:0,tn:"",xn:"",s:DAY<shift(today(),-7)?1:0,lm:MV().extra.run-oud,van:"ls"});
   try{localStorage.setItem(RKEY,JSON.stringify(r));}catch(e){}render();toast("+ "+fmtN(k)+" km");runSync(r);
@@ -1756,7 +1765,7 @@ function render(){
   if(window.HEFB&&SCR!=="mylist")el.appendChild(HEFB.knop({taal:L,vers:function(){return {app:"leefstijl",taal:L,land:KNM[landNu()]?landNu():"",scherm:{counter:"invullen",day:"overzicht",data:"instellingen",portion:"portie",shop:"aankopen"}[SCR]||SCR,v:LSVER};}}));
   zoekStand(false);fitNav();pilToon();if(SCR==="data")instStand();
 }
-var LSVER="0.327";
+var LSVER="0.328";
 
 /* ---------- zwevende pil: opsomming van deze maaltijd. Hij staat boven het zoekvak en heeft geen vinkje (besluit John 22-12, 0.326).
    Een uur na de laatste invoer verdwijnt hij; daarna begint een nieuwe lijst. Alleen zichtbaar op Invullen. ---------- */
@@ -1770,7 +1779,7 @@ function pilTijd(t){if(PIL&&PIL.l.length){PIL.l[PIL.l.length-1].t=t;pilBewaar();
 function pilWeg(e){if(!e||!PIL||PIL.day!==DAY)return;for(var i=PIL.l.length-1;i>=0;i--){var x=PIL.l[i];if(x.f===e.f&&x.g===e.g&&x.t===e.t){PIL.l.splice(i,1);pilBewaar();pilToon();return;}}}
 function pilTekst(id,g){
   var f=FOOD[id],p=defPortion(f);if(p[1]==="gram"||!(p[2]>0))return [fmtN(r1(g))+" g",fname(f)];
-  var n=Math.round(g/(p[2]/p[0])*10)/10,u=D.u[p[1]]?D.u[p[1]][L]:[p[1],p[1]];
+  var n=Math.round(g/(p[2]/p[0])*10)/10,u=D.u[p[1]]?LU(p[1]):[p[1],p[1]];
   return n>0?[fmtN(n)+" "+(n===1?u[0]:u[1]),fname(f)]:[fmtN(r1(g))+" g",fname(f)];
 }
 var PILEL=document.getElementById("pil"),PILKL=false;
@@ -1797,6 +1806,7 @@ function addEntry(id,g){
   if(first){toast(T("LS_T_701"));}
 }
 var LP=null,LPT=null,LPDONE=false;
+var EYET={"Groente en fruit":"Vegetables and fruit","Vette vis":"Oily fish","Peulvruchten":"Legumes","Noten, zaden en pitten":"Nuts, seeds and kernels","Eieren":"Eggs","Olijfolie":"Olive oil","Zuivel":"Dairy","Wit vlees / gevogelte":"White meat and poultry","Rood en bewerkt vlees":"Red and processed meat","Zout en suiker":"Salt and sugar","Alcohol":"Alcohol"};
 function openEyeItem(k){
   closeOverlays();
   var M={
@@ -1814,7 +1824,7 @@ function openEyeItem(k){
   }[k];
   if(!M)return;
   var el=document.createElement("div");el.id="px";el.setAttribute("role","dialog");
-  el.innerHTML='<div class="card"><h3>'+esc(M[0])+"</h3><p>"+esc(L==="nl"?M[1]:M[2])+'</p><button class="btn sec" data-act="pxClose" style="--k:var(--lijn)">'+esc(T("LS_T_857"))+"</button></div>";
+  el.innerHTML='<div class="card"><h3>'+esc(LX(M[0],EYET[M[0]]))+"</h3><p>"+esc(LX(M[1],M[2]))+'</p><button class="btn sec" data-act="pxClose" style="--k:var(--lijn)">'+esc(T("LS_T_857"))+"</button></div>";
   document.body.appendChild(el);
 }
 function openInfo(kind){
@@ -1822,22 +1832,18 @@ function openInfo(kind){
   var el=document.createElement("div");el.id="px";el.setAttribute("role","dialog");
   var tk=/^t:/.test(kind)?kind.slice(2):"",title=tk?T("LS_T_1393"):kind==="eye"?T("LS_T_1394"):kind==="burn"?(T("LS_T_1464")):kind==="disc"?(T("LS_T_1465")):kind==="mood"?(T("LS_T_1466")):kind==="voed"?(T("LS_T_1467")):kind==="choice"?(T("LS_T_1468")):T("LS_T_1395");
   var Ninfo=rollDaysN(),body=tk?"<p>"+esc(T(tk))+(tk==="LS_T_1371"?" "+esc(T("LS_T_1359")):"")+"</p>":kind==="burn"
-    ? (L==="nl"?'<p>Vul je verbrande kcal in vanuit je sporthorloge (Garmin, Samsung Health) of telefoon, of handmatig. Bij 2 of meer bronnen gebruikt de app automatisch het gemiddelde.</p><p><b>Stappen zijn inclusief wandelen en hardlopen (geen dubbeltelling).</b></p>':'<p>Enter calories burned from your sports watch (Garmin, Samsung Health) or phone, or manually. With 2 or more sources the app automatically uses the average.</p><p><b>Steps include walking and running (no double counting).</b></p>')
+    ? (LX('<p>Vul je verbrande kcal in vanuit je sporthorloge (Garmin, Samsung Health) of telefoon, of handmatig. Bij 2 of meer bronnen gebruikt de app automatisch het gemiddelde.</p><p><b>Stappen zijn inclusief wandelen en hardlopen (geen dubbeltelling).</b></p>','<p>Enter calories burned from your sports watch (Garmin, Samsung Health) or phone, or manually. With 2 or more sources the app automatically uses the average.</p><p><b>Steps include walking and running (no double counting).</b></p>',Ninfo))
     : kind==="disc"
     ? '<p>'+inl(T("LS_T_507"))+'</p>'
     : kind==="mood"
-    ? (L==="nl"?'<p>Bewust gegeten en bewogen? Vink maximaal 3× per dag (ochtend, middag, avond) aan hoe je je voelt. Alleen een kort reflectiemoment op dit apparaat, geen score en geen medisch advies.</p>':'<p>Mindful eating and movement? Tick up to 3 times a day (morning, afternoon, evening). Just a brief reflection on this device, not a score or medical advice.</p>')
+    ? (LX('<p>Bewust gegeten en bewogen? Vink maximaal 3× per dag (ochtend, middag, avond) aan hoe je je voelt. Alleen een kort reflectiemoment op dit apparaat, geen score en geen medisch advies.</p>','<p>Mindful eating and movement? Tick up to 3 times a day (morning, afternoon, evening). Just a brief reflection on this device, not a score or medical advice.</p>',Ninfo))
     : kind==="voed"
     ? (afr()?md(T(K==="oa"?"LS_T_1964":"LS_T_1963"))+(K==="wa"?"<p>"+esc(T("LS_T_1962"))+"</p>":""):'<p>'+esc(T("LS_T_1181",{wie:advWho()}))+'</p>')
     : kind==="choice"
-    ? (L==="nl"?'<p>Het cijfer onder elke dag is het aantal dagkeuzes; w is het aantal weekkeuzes.</p><p>Rollend gemiddelde over de laatste '+Ninfo+' dagen tot en met deze dag (je begint niet elke maandag opnieuw). Alleen ingevulde dagen tellen mee. Een halve portie telt als een halve keuze, een dubbele als twee.</p>':'<p>The number under each day is the daily choices; w is the weekly choices.</p><p>Rolling over the last '+Ninfo+' days up to this day (no reset every Monday). Only filled days count. Half a serving counts as half a choice, double as two.</p>')
+    ? (LX('<p>Het cijfer onder elke dag is het aantal dagkeuzes; w is het aantal weekkeuzes.</p><p>Rollend gemiddelde over de laatste {N} dagen tot en met deze dag (je begint niet elke maandag opnieuw). Alleen ingevulde dagen tellen mee. Een halve portie telt als een halve keuze, een dubbele als twee.</p>','<p>The number under each day is the daily choices; w is the weekly choices.</p><p>Rolling over the last {N} days up to this day (no reset every Monday). Only filled days count. Half a serving counts as half a choice, double as two.</p>',Ninfo))
     : kind==="eye"
-    ? (L==="nl"
-      ? '<p>Dit zijn richtlijnen, dit is informatie over wat je at, geen medisch advies. De uitleg staat onder Instellingen → Uitleg.</p><p>Richtlijnen van het Erasmus MC (Rotterdam Studie) en het Oogfonds. Basis = minimaal; optimaal = mediterraan oogpatroon. Alleen informatie, geen medisch advies. Verder: zo min mogelijk rood en bewerkt vlees; wit vlees maximaal 200 g per week; weinig zout (maximaal 6 g per dag) en suiker; alcohol 0 of maximaal 1 glas per dag.</p><p>Kies donkergroene bladgroenten (spinazie, boerenkool, andijvie, veldsla, rucola), oranje paprika en verse kruiden: die bevatten het meeste luteïne en zeaxanthine. Eet ze met olijfolie, noten of vette vis, want ze lossen op in vet.</p><p>Eet je geen vis? Dan is 250 tot 500 mg EPA en DHA per dag uit een omega-3-supplement (zoals algenolie) een alternatief. Bespreek dat met je huisarts of apotheker.</p>'
-      : '<p>These are guidelines, information about what you ate, not medical advice. The explanation is under Settings → Explanation.</p><p>Guidelines from Erasmus MC (Rotterdam Study) and the Dutch Eye Fund. Basic = minimum; optimal = Mediterranean eye pattern. Information only, not medical advice. Also: keep red and processed meat to a minimum; white meat max 200 g a week; little salt (max 6 g a day) and sugar; alcohol 0 or max 1 glass a day.</p><p>Choose dark green leafy vegetables (spinach, kale, endive, lamb’s lettuce, rocket), orange pepper and fresh herbs: they contain the most lutein and zeaxanthin. Eat them with olive oil, nuts or oily fish, as they are fat-soluble.</p><p>No fish? 250 to 500 mg EPA and DHA a day from an omega-3 supplement (such as algae oil) is an alternative. Discuss with your GP or pharmacist.</p>')
-    : (L==="nl"
-      ? '<p><b>De andere fasen</b></p><p>Sinds 2020 verdeel ik mijn maand in vier blokken, gelijk aan de fasen van de maan (telkens ongeveer een week).</p><p>Het idee is biologisch, niet zweverig: in de natuur is niets constant. Dieren en mensen zijn gebouwd op cycli van inspanning, variatie en herstel, zoals seizoenen, of periodisering in de sportwetenschap. De maan is voor mij simpelweg een vast ritme om werk, sport, voeding, rust en sociaal contact af te wisselen tussen spel, kwantiteit, kwaliteit en herstel.</p><p>Dit is mijn eigen manier, geen advies.</p><p>Gebruik mijn schema als voorbeeld, of pas de vier fasen aan op jouw eigen leven. Je bepaalt zelf welke onderwerpen je gebruikt. Dit is een persoonlijk hulpmiddel om je maand in te delen, geen medisch of trainingsadvies.</p>'
-      : '<p><b>The other phases</b></p><p>Since 2020 I divide my month into four blocks, matching the phases of the moon (about a week each).</p><p>The idea is biological, not mystical: nothing in nature is constant. Animals and people are built for cycles of effort, variation and recovery, like seasons or periodisation in sports science. For me, the moon is simply a steady rhythm to alternate work, sport, food, rest and social contact between play, quantity, quality and recovery.</p><p>This is my own way, not advice.</p><p>Use my schedule as an example, or adapt the four phases to your own life. You decide which topics you use. This is a personal tool to organise your month, not medical or training advice.</p>');
+    ? (LX('<p>Dit zijn richtlijnen, dit is informatie over wat je at, geen medisch advies. De uitleg staat onder Instellingen → Uitleg.</p><p>Richtlijnen van het Erasmus MC (Rotterdam Studie) en het Oogfonds. Basis = minimaal; optimaal = mediterraan oogpatroon. Alleen informatie, geen medisch advies. Verder: zo min mogelijk rood en bewerkt vlees; wit vlees maximaal 200 g per week; weinig zout (maximaal 6 g per dag) en suiker; alcohol 0 of maximaal 1 glas per dag.</p><p>Kies donkergroene bladgroenten (spinazie, boerenkool, andijvie, veldsla, rucola), oranje paprika en verse kruiden: die bevatten het meeste luteïne en zeaxanthine. Eet ze met olijfolie, noten of vette vis, want ze lossen op in vet.</p><p>Eet je geen vis? Dan is 250 tot 500 mg EPA en DHA per dag uit een omega-3-supplement (zoals algenolie) een alternatief. Bespreek dat met je huisarts of apotheker.</p>','<p>These are guidelines, information about what you ate, not medical advice. The explanation is under Settings → Explanation.</p><p>Guidelines from Erasmus MC (Rotterdam Study) and the Dutch Eye Fund. Basic = minimum; optimal = Mediterranean eye pattern. Information only, not medical advice. Also: keep red and processed meat to a minimum; white meat max 200 g a week; little salt (max 6 g a day) and sugar; alcohol 0 or max 1 glass a day.</p><p>Choose dark green leafy vegetables (spinach, kale, endive, lamb’s lettuce, rocket), orange pepper and fresh herbs: they contain the most lutein and zeaxanthin. Eat them with olive oil, nuts or oily fish, as they are fat-soluble.</p><p>No fish? 250 to 500 mg EPA and DHA a day from an omega-3 supplement (such as algae oil) is an alternative. Discuss with your GP or pharmacist.</p>',Ninfo))
+    : (LX('<p><b>De andere fasen</b></p><p>Sinds 2020 verdeel ik mijn maand in vier blokken, gelijk aan de fasen van de maan (telkens ongeveer een week).</p><p>Het idee is biologisch, niet zweverig: in de natuur is niets constant. Dieren en mensen zijn gebouwd op cycli van inspanning, variatie en herstel, zoals seizoenen, of periodisering in de sportwetenschap. De maan is voor mij simpelweg een vast ritme om werk, sport, voeding, rust en sociaal contact af te wisselen tussen spel, kwantiteit, kwaliteit en herstel.</p><p>Dit is mijn eigen manier, geen advies.</p><p>Gebruik mijn schema als voorbeeld, of pas de vier fasen aan op jouw eigen leven. Je bepaalt zelf welke onderwerpen je gebruikt. Dit is een persoonlijk hulpmiddel om je maand in te delen, geen medisch of trainingsadvies.</p>','<p><b>The other phases</b></p><p>Since 2020 I divide my month into four blocks, matching the phases of the moon (about a week each).</p><p>The idea is biological, not mystical: nothing in nature is constant. Animals and people are built for cycles of effort, variation and recovery, like seasons or periodisation in sports science. For me, the moon is simply a steady rhythm to alternate work, sport, food, rest and social contact between play, quantity, quality and recovery.</p><p>This is my own way, not advice.</p><p>Use my schedule as an example, or adapt the four phases to your own life. You decide which topics you use. This is a personal tool to organise your month, not medical or training advice.</p>',Ninfo));
   el.innerHTML='<div class="card"><h3>'+esc(title)+'</h3>'+body+'<button class="btn sec" data-act="pxClose" style="--k:var(--lijn)">'+esc(T("LS_T_857"))+"</button></div>";
   document.body.appendChild(el);
 }
@@ -1863,6 +1869,7 @@ document.addEventListener("pointerdown",function(e){
 });
 ["pointerup","pointercancel","pointerleave","pointermove"].forEach(function(ev){document.addEventListener(ev,function(e){if(ev==="pointermove"&&Math.abs(e.movementX||0)+Math.abs(e.movementY||0)<10)return;clearTimeout(LPT);});});
 document.addEventListener("pointerup",function(){setTimeout(function(){LPDONE=false;},350);});
+document.addEventListener("change",function(e){if(!e.target||e.target.id!=="taalk")return;var l=e.target.value;closeOverlays();ST.lang=l;save();taalLaad(l,render);});
 document.addEventListener("pointerdown",function(e){
   var t=e.target.closest&&e.target.closest(".mvt .tap");if(!t)return;
   LPDONE=false;clearTimeout(LPT);var i=+t.dataset.mvi;
@@ -1883,7 +1890,7 @@ document.addEventListener("click",function(e){
   if(LPDONE){LPDONE=false;e.preventDefault();return;}
   var b=e.target.closest("button,a[data-go]");if(!b)return;
   var d=b.dataset;
-  if(d.lang){closeOverlays();L=d.lang;ST.lang=L;save();document.documentElement.lang=L;render();return;}
+
   if(d.mp){var id0=d.mp,m0=MYP(),ix0=m0.indexOf(id0),on0;
     if(ix0>=0){m0.splice(ix0,1);if(ST.hiddenProducts.indexOf(id0)<0)ST.hiddenProducts.push(id0);on0=false;}else{m0.push(id0);var hx=ST.hiddenProducts.indexOf(id0);if(hx>=0)ST.hiddenProducts.splice(hx,1);on0=true;}
     save();b.setAttribute("aria-pressed",on0);var pl=b.querySelector(".pl");if(pl)pl.textContent=on0?"✓":"+";
@@ -1904,7 +1911,7 @@ document.addEventListener("click",function(e){
   if(d.rfen){RFD.en=d.rfen;render();return;}
   if(d.rfdel!==undefined){var rl=(ST.runFuel&&ST.runFuel[DAY])||[];rl.splice(+d.rfdel,1);if(!rl.length)delete ST.runFuel[DAY];save();render();return;}
   if(d.act==="rfAdd"){if(!ST.runFuel)ST.runFuel={};if(!ST.runFuel[DAY])ST.runFuel[DAY]=[];var fd=((document.getElementById("rfFood")||{}).value||RFD.food||"").trim();ST.runFuel[DAY].push({min:RFD.min,cho:RFD.cho,food:fd,gut:RFD.gut,en:RFD.en});RFD.food="";save();render();toast(T("LS_T_1477"));return;}
-  if(d.act==="encBak"){var ep=((document.getElementById("e2pw")||{}).value||"");encBackup(ep).catch(function(){toast(L==="nl"?"Versleutelen mislukt.":"Encryption failed.");});return;}
+  if(d.act==="encBak"){var ep=((document.getElementById("e2pw")||{}).value||"");encBackup(ep).catch(function(){toast(LX("Versleutelen mislukt.","Encryption failed."));});return;}
   if(d.act==="encRes"){window.__decMode=true;var rf=document.getElementById("restorefile");if(rf)rf.click();return;}
   if(d.catf!==undefined){var cf=+d.catf;CATF=CATF===cf?0:cf;render();return;}
   if(d.mchk){if(!ST.mood)ST.mood={};if(!ST.mood[DAY]||typeof ST.mood[DAY]!=="object")ST.mood[DAY]={};else if(ST.mood[DAY].v){ST.mood[DAY]={vOld:ST.mood[DAY].v};}ST.mood[DAY][d.mchk]=!ST.mood[DAY][d.mchk];save();render();return;}
@@ -2017,7 +2024,7 @@ document.addEventListener("click",function(e){
 });
 document.getElementById("restorefile").addEventListener("change",function(){
   var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();
-  r.onload=function(){try{var s=JSON.parse(r.result);if(s&&s.he_e2ee===1){var pw=((document.getElementById("e2pw")||{}).value||"")||window.prompt(L==="nl"?"Wachtwoord voor versleutelde back-up:":"Passphrase for encrypted backup:");if(!pw)return;decBackup(s,pw).then(function(dec){if(!dec||typeof dec.days!=="object")throw 0;backupBeforeMigrate(JSON.stringify(ST));ST=migrateData(dec);if(ST.lang)L=ST.lang;document.documentElement.lang=L;applyCU();save();applyTheme();applyBig();STACK=[];SCR="counter";DAY=today();render();toast(T("LS_T_819"));}).catch(function(){toast(L==="nl"?"Onjuist wachtwoord of beschadigd bestand.":"Wrong passphrase or invalid file.");});return;}if(!s||typeof s.days!=="object")throw 0;backupBeforeMigrate(JSON.stringify(ST));ST=migrateData(s);if(ST.lang)L=ST.lang;document.documentElement.lang=L;applyCU();save();applyTheme();applyBig();STACK=[];SCR="counter";DAY=today();render();toast(T("LS_T_819"));}catch(e){toast(T("LS_T_820"));}};
+  r.onload=function(){try{var s=JSON.parse(r.result);if(s&&s.he_e2ee===1){var pw=((document.getElementById("e2pw")||{}).value||"")||window.prompt(LX("Wachtwoord voor versleutelde back-up:","Passphrase for encrypted backup:"));if(!pw)return;decBackup(s,pw).then(function(dec){if(!dec||typeof dec.days!=="object")throw 0;backupBeforeMigrate(JSON.stringify(ST));ST=migrateData(dec);if(ST.lang)L=ST.lang;document.documentElement.lang=L;applyCU();save();applyTheme();applyBig();STACK=[];SCR="counter";DAY=today();render();toast(T("LS_T_819"));}).catch(function(){toast(LX("Onjuist wachtwoord of beschadigd bestand.","Wrong passphrase or invalid file."));});return;}if(!s||typeof s.days!=="object")throw 0;backupBeforeMigrate(JSON.stringify(ST));ST=migrateData(s);if(ST.lang)L=ST.lang;document.documentElement.lang=L;applyCU();save();applyTheme();applyBig();STACK=[];SCR="counter";DAY=today();render();toast(T("LS_T_819"));}catch(e){toast(T("LS_T_820"));}};
   r.readAsText(f);this.value="";
 });
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e;if(SCR==="data")render();});
@@ -2025,6 +2032,7 @@ PF=JSON.parse(JSON.stringify(ST.profile||{}));
 applyKader();   /* pas nu staan alle lijsten klaar */
 setFavicon();
 render();
+if(LDOEL)taalLaad(LDOEL,render);   /* 0.328 */
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){try{navigator.serviceWorker.register("sw.js",{scope:"./"});}catch(e){}}
 </script>
 </body>
