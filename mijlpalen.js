@@ -3,6 +3,11 @@
 window.HE_MIJLPALEN=[
  {
   "d": "2026-12-23",
+  "nl": "Instellingen: kies je eigen snelknoppen, onderaan je scherm.",
+  "en": "Settings: choose your own quick buttons, at the bottom of your screen."
+ },
+ {
+  "d": "2026-12-23",
   "nl": "Leefstijl: doe de toets van 3 dagen. Daarna ben je klaar.",
   "en": "Lifestyle: do the 3-day test. Then you are done."
  },
@@ -45,10 +50,5 @@ window.HE_MIJLPALEN=[
   "d": "2026-12-13",
   "nl": "Elk scherm kun je delen via WhatsApp.",
   "en": "You can share every screen via WhatsApp."
- },
- {
-  "d": "2026-12-10",
-  "nl": "Try-out Festival: probeer uit wat een regenweek betekent.",
-  "en": "Try-out Festival: try out what a week of rain means."
  }
 ];

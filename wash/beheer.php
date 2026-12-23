@@ -150,7 +150,7 @@ function hb_taak($x, $oud = null) {
   $kies = function ($k, $l, $d) use ($x) { return isset($x[$k]) && in_array($x[$k], $l, true) ? $x[$k] : $d; };
   $s = $kies('s', [0, 1, 2], 0); $nu = time();
   return ['i' => $oud ? $oud['i'] : bin2hex(random_bytes(6)), 't' => $t, 'u' => hb_tekst(isset($x['u']) ? $x['u'] : '', 800), 'w' => $kies('w', ['john', 'claude', 'dc', 'bouwer', 'anders'], 'john'),
-    'h' => $kies('h', ['veilig', 'site', 'veld', 'bouw', 'anders'], 'anders'), 'p' => $kies('p', [0, 1], 0), 's' => $s, 'm' => $oud ? $oud['m'] : $nu, 'k' => $s === 2 ? ($oud && $oud['s'] === 2 ? $oud['k'] : $nu) : 0];
+    'h' => $kies('h', ['veilig', 'site', 'veld', 'bouw', 'anders'], 'anders'), 'p' => $kies('p', [0, 1], 0), 'f' => $kies('f', [0, 1], 0), 's' => $s, 'm' => $oud ? $oud['m'] : $nu, 'k' => $s === 2 ? ($oud && $oud['s'] === 2 ? $oud['k'] : $nu) : 0];
 }
 if ($act === 'taak') {
   $id = isset($in['i']) && is_string($in['i']) ? $in['i'] : ''; $x = isset($in['taak']) && is_array($in['taak']) ? $in['taak'] : []; $n = -1;
@@ -242,10 +242,24 @@ $VAST = ['raadsels' => ['t' => 'Raadsels van Solar Beat bekijken', 'u' => 'Open 
   'telegram' => ['t' => 'Alarmen via Telegram instellen', 'u' => 'Ga naar Website, dan Alarmen op je telefoon, en tik op Stel Telegram in. Het duurt ongeveer 3 minuten. Stuur daarna een proefbericht.', 'w' => 'john', 'h' => 'site', 'p' => 0, 's' => 0],
   'loopgroepen' => ['t' => 'Hardloopgroepen benaderen: in elk land één groep', 'u' => 'Zoek per land één hardloopgroep met een trainer die er zin in heeft. Neem persoonlijk contact op, met een mail of bericht aan de groep zelf. Stuur deze link mee: happyelectra.africa/runners/?trainer=1. Meedoen is gratis. Vragen over later beantwoord je persoonlijk.', 'w' => 'john', 'h' => 'veld', 'p' => 0, 's' => 0],
   'leeftijd15' => ['t' => 'Hardlopers vanaf 15 jaar: laat de regels nakijken', 'u' => 'Zo gebouwd: 15, 16 en 17 jaar alleen met toestemming van een ouder of voogd. Een tik op Ja bewijst niet dat een ouder het echt goed vindt. Laat een jurist in Nederland en iemand in Ghana, Kenia en Guinee kijken of dit genoeg is. Claude is geen jurist.', 'w' => 'john', 'h' => 'site', 'p' => 0, 's' => 0],
+  'pakket330' => ['t' => 'Pakket voor docenten nauwkeurig samenstellen', 'u' => 'Schrijf per onderdeel op: naam, aantal, gewicht, maat, nieuw of tweedehands, en of het ook daar te koop is. Alles werkt op 4 tot 5 volt. Schrijf erbij waar de stroom vandaan komt: losse lithiumcellen mogen niet met de post.', 'w' => 'john', 'h' => 'bouw', 'p' => 0, 's' => 0],
+  'kast330' => ['t' => 'Voorraadkast voor ondernemers', 'u' => 'Voor later. Materiaal dat thuis ligt, delen met ondernemers die een eigen proef willen doen. De analyse staat in de Google Sheet, tabblad 05.30, deel 14.', 'w' => 'john', 'h' => 'veld', 'p' => 0, 'f' => 1, 's' => 0],
+  'regelaar330' => ['t' => 'Vermogensregelaar: ontwerp delen met Claude', 'u' => 'Stuur het schema of duidelijke foto\'s, met alle onderdelen en hun waarden. Claude maakt er een tekening van. Elektriciens leren daarmee welke kabel waar hoort. Laat een bevoegde elektricien de tekening nakijken voordat iemand ermee werkt: er staat 230 volt op.', 'w' => 'john', 'h' => 'bouw', 'p' => 0, 's' => 0],
+  'tafel330' => ['t' => 'Tafeltje van de rijstkoker: foto\'s maken', 'u' => 'Maak foto\'s van voren, van opzij, van onderen en van elke verbinding. Leg er een meetlint bij. Claude tekent het tafeltje na en zet het bij 3D bouwen: stap voor stap in elkaar zetten.', 'w' => 'john', 'h' => 'bouw', 'p' => 0, 's' => 0],
+  'gebruik330' => ['t' => '3D bouwen: laten zien hoe je de Alles-Koker gebruikt', 'u' => 'Een knop bij 3D bouwen die stap voor stap laat zien hoe je ermee kookt. Kan beginnen als de foto\'s van het tafeltje er zijn.', 'w' => 'claude', 'h' => 'bouw', 'p' => 0, 's' => 0],
+  'chatbots330' => ['t' => 'Chatbots Ama en Kofi: aanpak maken', 'u' => 'Lees de kennisbank en maak een plan voor de twee chatbots. Deel nooit het hele Google-bestand: laat wachtwoorden, de besloten kring en antwoorden van bezoekers eruit. Test eerst met 30 echte vragen in de werkmap, daarna pas op de website.', 'w' => 'claude', 'h' => 'site', 'p' => 0, 's' => 0],
+  'tevreden330' => ['t' => 'Website: ben je zelf heel tevreden?', 'u' => 'Loop de site rustig langs: startscherm, film, geld verdienen, rondkijken, spelen, workshops, Leefstijl en 3D. Schrijf per onderdeel op wat nog beter moet. Pas als deze taak klaar is, gaan we onbekende mensen benaderen.', 'w' => 'john', 'h' => 'site', 'p' => 1, 's' => 0],
+  'pen330' => ['t' => 'Practical Education Network in Ghana om raad vragen', 'u' => 'Zij leren docenten in Ghana doe-lessen geven met goedkoop materiaal. Misschien een partner voor het pakket voor docenten. Vraag eerst alleen om raad.', 'w' => 'john', 'h' => 'veld', 'p' => 0, 'f' => 1, 's' => 0],
   'maan40' => ['t' => '€10 per nieuwe maan voor één hardloopgroep: per land aanzetten', 'u' => 'Het is gebouwd en staat overal uit. Aanzetten doe je bij Binnen, onder €10 per nieuwe maan. Vraag eerst in dat land na of het mag. In Ghana kan dat bij de National Lottery Authority. In Kenia bestaat een aparte vergunning voor niet-commerciële acties. Vraag het ook na in Nederland en Guinee. Claude is geen jurist.', 'w' => 'john', 'h' => 'site', 'p' => 0, 's' => 0]];
 if (!isset($db['vast']) || !is_array($db['vast'])) $db['vast'] = [];
 foreach ($db['taken'] as $i => $x) if (strpos($x['t'], '€40 per nieuwe maan voor één hardloopgroep') === 0) { $db['taken'][$i]['t'] = $VAST['maan40']['t']; $db['taken'][$i]['u'] = $VAST['maan40']['u']; hb_bewaar(); } // 0.322: het werd €10
 foreach ($VAST as $k => $x) if (!in_array($k, $db['vast'], true)) { if (count($db['taken']) < 1000) $db['taken'][] = hb_taak($x); $db['vast'][] = $k; hb_bewaar(); }
+/* 0.330 (besluit John 23-12): eerst de website af, daarna pas onbekende mensen benaderen. Eén keer: open taken over benaderen gaan naar Later (f = 1). John kan elke taak zelf terugzetten. */
+if (empty($db['fase330'])) {
+  foreach ($db['taken'] as $i => $x) { if ($x['s'] === 2 || !empty($x['f'])) continue;
+    if (preg_match('/\b(benader\w*|aanschrijven|uitnodig\w*|werven|gesprek(ken)?|interviews?|bellen|bel|loopgroep\w*|hardloopgroep\w*|atletiekclub\w*|kerk(en)?|moskee\w*|partners? zoeken|flyers?|promot\w*|verspreid\w*|vrienden)\b/iu', $x['t'])) $db['taken'][$i]['f'] = 1; }
+  $db['fase330'] = 1; hb_bewaar();
+}
 $nu = time(); $uit = ['ok' => true, 'nu' => $nu, 'taken' => $db['taken']];
 // bezoek
 $te = json_decode((string)@file_get_contents(hb_map('he_teller') . '/he_teller.json'), true); $dg = is_array($te) && isset($te['d']) && is_array($te['d']) ? $te['d'] : []; $bz = []; $top = [];

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#fdf6e6">
+<link rel="icon" href="../icon-192.png">
+<title>Met pensioen? Doe mee — Hi Happy Electra</title>
+<meta name="description" content="Rustig meedoen met Hi Happy Electra: een kaart sturen, samen iets maken of de film kijken.">
+<meta property="og:title" content="Met pensioen? Doe mee"><meta property="og:description" content="Een kaart sturen, samen iets maken of de film kijken. Rustig, met grote letters."><meta property="og:image" content="https://happyelectra.africa/og/nl-film.jpg?v=0.305"><meta property="og:url" content="https://happyelectra.africa/meedoen/">
+<!-- 0.330 (verzoek John 23-12): eigen pagina voor gepensioneerden in Nederland. Grote letters, één ding per scherm, altijd dezelfde twee knoppen onderaan. Adres om te delen: happyelectra.africa/meedoen -->
+<style>
+:root{--ink:#1d2433;--navy:#1b2350;--sun:#e0a019;--bg:#fdf6e6}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 21px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+main{flex:1;width:100%;max-width:640px;margin:0 auto;padding:22px 18px 28px}
+h1{font-size:31px;line-height:1.2;margin:0 0 12px}h1:focus{outline:none}
+p{margin:0 0 16px}
+.k{display:flex;align-items:center;gap:16px;width:100%;min-height:84px;margin:0 0 14px;padding:14px 16px;border:3px solid var(--navy);border-radius:18px;background:#fff;color:var(--ink);font-weight:800;font-size:22px;line-height:1.25;font-family:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.k small{display:block;font-weight:500;font-size:18px;line-height:1.35;margin-top:3px}
+.k svg{width:44px;height:44px;flex:none;color:#a06a00}
+.k.geel{background:var(--sun);border-color:#6b4700;justify-content:center;text-align:center}
+.stap{display:inline-block;margin:0 0 10px;padding:4px 14px;border-radius:99px;background:var(--navy);color:#fff;font-weight:700;font-size:18px}
+.vb{margin:0 0 16px;padding:16px;border:2px dashed #7a5200;border-radius:14px;background:#fff;font-size:20px}
+.let{margin:0 0 16px;padding:14px 16px;border-left:8px solid var(--sun);background:#fff3d2;border-radius:0 12px 12px 0}
+footer{position:sticky;bottom:0;background:var(--navy);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center}
+footer a{flex:1 1 0;max-width:310px;min-height:60px;padding:8px 10px;border-radius:14px;background:#fff;color:var(--ink);font-weight:800;font-size:19px;line-height:1.2;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center}
+ul{margin:0 0 16px;padding-left:26px}li{margin:0 0 8px}
+a:focus-visible,button:focus-visible{outline:4px solid #2a78d6;outline-offset:3px}
+@media(max-width:350px){body{font-size:19px}h1{font-size:27px}.k{font-size:20px;padding:12px;gap:12px}footer a{font-size:17px}}
+</style>
+</head>
+<body>
+<main id="m" aria-live="polite"></main>
+<footer><a href="#" id="fBegin">◀ Naar het begin</a><a href="../?lang=nl">Hele website</a></footer>
+<script>
+(function(){
+"use strict";
+var WA="https://wa.me/31623164839?text=", MAIL="mailto:happyelectra.africa@gmail.com?subject=";
+function sv(p){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'}
+var I={kaart:sv('<rect x="3" y="5.500" width="18" height="13" rx="2"/><path d="M3.500 7l8.500 6.500L20.500 7"/>'),maak:sv('<path d="M6 3l9 13M15 3L6 16"/><circle cx="5" cy="18.500" r="2.500"/><circle cx="16" cy="18.500" r="2.500"/>'),film:sv('<path d="M6 4l13 8-13 8z" fill="#e0a019"/>'),praat:sv('<path d="M4 5h16v11H11l-5 4v-4H4z"/>'),anders:sv('<path d="M4 20l1-4L16 5l3 3L8 19z"/>')};
+function k(naar,ic,t,s,geel){return '<a class="k'+(geel?' geel':'')+'" href="'+naar+'">'+(ic?I[ic]:'')+'<span>'+t+(s?'<small>'+s+'</small>':'')+'</span></a>'}
+function wa(t){return WA+encodeURIComponent(t)+'" target="_blank" rel="noopener'}
+function contact(t){return k(wa(t),'','Stuur een WhatsApp','',1)+k(MAIL+encodeURIComponent('Ik wil meedoen')+'&body='+encodeURIComponent(t),'kaart','Stuur een e-mail','')}
+var P={
+"":function(){return '<h1 tabindex="-1">Met pensioen? Doe mee</h1><p>Ik ben John. Ik werk samen met mensen in Afrika aan wassen, naaien en koken op zonnestroom.</p><p><b>Waar heb je zin in?</b></p>'
+ +k('#kaart1','kaart','Een kaart sturen','Naar een school in Afrika')+k('#maken','maak','Samen iets maken','Aan tafel, met vrienden of buren')+k('../film/?lang=nl&v=nl','film','De film kijken','1 minuut, met geluid')+k('#vraag','praat','Iets vragen aan John','Via WhatsApp of e-mail')+k('#anders','anders','Anders, namelijk …','Je hebt zelf een idee')},
+kaart1:function(){return st(1)+'<h1 tabindex="-1">Een kaart naar Afrika</h1><p>Je stuurt een gewone kaart naar een docent. De docent leest hem voor in de klas.</p><p class="let"><b>Dit is een proef.</b> We weten nog niet of elke kaart aankomt. Dat willen we juist ontdekken.</p><p>We zoeken nog docenten. Is er een docent gevonden, dan geeft John je het adres.</p>'+k('#kaart2','','Volgende','',1)},
+kaart2:function(){return st(2)+'<h1 tabindex="-1">Kies of maak een kaart</h1><ul><li>Een kaart uit de winkel is goed.</li><li>Zelf tekenen of plakken mag ook.</li><li>Een plaatje van je eigen dorp of straat is leuk.</li></ul><p><b>Doe er niets bij in.</b> Een kaart alleen gaat het makkelijkst.</p>'+k('#kaart3','','Volgende','',1)},
+kaart3:function(){return st(3)+'<h1 tabindex="-1">Schrijf een paar zinnen</h1><p>Engels is handig. Je mag dit overschrijven:</p><p class="vb" lang="en">Hello! My name is … I live in the Netherlands. When I was young, we cooked on … How do you cook at home? Greetings, …</p><p>Je voornaam is genoeg. <b>Zet je adres en telefoonnummer er niet op.</b> De docent antwoordt via John.</p>'+k('#kaart4','','Volgende','',1)},
+kaart4:function(){return st(4)+'<h1 tabindex="-1">Vraag het adres</h1><p>Stuur John een bericht. Hij laat weten of er al een docent is.</p>'+contact('Dag John, ik wil graag een kaart sturen naar een docent in Afrika. Is er al een adres?')+k('#kaart5','','Ik heb het adres','',1)},
+kaart5:function(){return st(5)+'<h1 tabindex="-1">Op de post</h1><ul><li>Plak er <b>één internationale postzegel</b> op. Die kost € 2,11, voor een kaart tot en met 20 gram.</li><li>Schrijf op de kaart zelf de datum.</li><li>Doe hem in de brievenbus.</li></ul><p class="let">Prijs van PostNL, juli 2026. Kijk op het postkantoor of hij nog klopt.</p><p>Laat het John weten. Dan kunnen we zien hoe lang de kaart onderweg is.</p>'+k(wa('Dag John, mijn kaart is vandaag op de post gegaan.'),'','De kaart is op de post','',1)},
+maken:function(){return '<h1 tabindex="-1">Samen iets maken</h1><p>Vraag 3 tot 6 mensen aan tafel. Kies één ding:</p><ul><li><b>Stembordjes:</b> karton met een groene en een rode kant.</li><li><b>Kaarten:</b> met een tekening en een vraag.</li><li><b>Een foto van vroeger:</b> hoe werd er bij jou thuis gewassen of gekookt?</li></ul><p>Pakketjes sturen we nog niet. Eerst testen we of een kaart aankomt.</p>'+k('#praten','praat','Vragen voor aan tafel','')+k('../workshops/','maak','Meer over de workshops','Deze pagina heeft kleinere letters')},
+praten:function(){return '<h1 tabindex="-1">Vragen voor aan tafel</h1><ul><li>Hoe werd er bij jou vroeger gekookt?</li><li>Wie deed de was, en hoe lang duurde dat?</li><li>Weet je nog dat de eerste wasmachine kwam?</li><li>Wat zou je het meest missen zonder stroom?</li><li>Wat zou je willen vragen aan iemand in Afrika?</li></ul>'+k('#maken','','Terug','',1)},
+vraag:function(){return '<h1 tabindex="-1">Vraag het aan John</h1><p>Elke vraag is goed. Schrijf hem gewoon op.</p>'+contact('Dag John, ik heb een vraag: ')+'<p>John is ook elke dinsdag bereikbaar, tussen 18.00 en 21.00 uur, in een groepsgesprek op WhatsApp. Anderen in dat gesprek kunnen je telefoonnummer zien.</p>'},
+anders:function(){return '<h1 tabindex="-1">Jouw idee</h1><p>Kun je iets goed, of wil je iets anders doen? Vertel het John.</p>'+contact('Dag John, ik heb een idee: ')}
+};
+function st(n){return '<span class="stap">Stap '+n+' van 5</span>'}
+function toon(f){var h=location.hash.slice(1);if(!P[h])h="";document.getElementById("m").innerHTML=P[h]();document.getElementById("fBegin").style.visibility=h?"":"hidden";window.scrollTo(0,0);if(f)document.querySelector("h1").focus({preventScroll:true})}
+window.addEventListener("hashchange",function(){toon(true)});toon(false);
+})();
+</script>
+</body>
+</html>
