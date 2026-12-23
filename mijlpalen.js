@@ -3,6 +3,11 @@
 window.HE_MIJLPALEN=[
  {
   "d": "2026-12-23",
+  "nl": "Film Wat doen wij: kies zelf de stijl, rustig of filmavond.",
+  "en": "Film What do we do: choose the style yourself, calm or film night."
+ },
+ {
+  "d": "2026-12-23",
   "nl": "Film zonder woorden: zo bekijk je een binnenplaats.",
   "en": "Film without words: how to look at a compound."
  },
@@ -45,10 +50,5 @@ window.HE_MIJLPALEN=[
   "d": "2026-12-23",
   "nl": "Workshops en Leefstijl: nu ook in het Frans, Swahili en Spaans.",
   "en": "Workshops and Lifestyle: now also in French, Swahili and Spanish."
- },
- {
-  "d": "2026-12-22",
-  "nl": "Film: een filmavond op de binnenplaats, in 1 minuut.",
-  "en": "Film: a film night in the compound, in 1 minute."
  }
 ];
