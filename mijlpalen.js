@@ -3,6 +3,21 @@
 window.HE_MIJLPALEN=[
  {
   "d": "2026-12-23",
+  "nl": "Zoeken: typ één woord en vind het op de site.",
+  "en": "Search: type one word and find it on the site."
+ },
+ {
+  "d": "2026-12-23",
+  "nl": "Instellingen: kies hoe je graag leest. Kort, groot, met geluid of tot in detail.",
+  "en": "Settings: choose how you like to read. Short, large, with sound or in detail."
+ },
+ {
+  "d": "2026-12-23",
+  "nl": "Leefstijl: een film zonder woorden, met muziek.",
+  "en": "Lifestyle: a film without words, with music."
+ },
+ {
+  "d": "2026-12-23",
   "nl": "Alle details: bij elke uitkomst zie je hoe we rekenen.",
   "en": "All details: with every result you see how we calculate."
  },
@@ -35,20 +50,5 @@ window.HE_MIJLPALEN=[
   "d": "2026-12-22",
   "nl": "Hardlopers: een scorebord voor lopers en trainers, uit Nederland en Afrika.",
   "en": "Runners: a scoreboard for runners and coaches, from the Netherlands and Africa."
- },
- {
-  "d": "2026-12-21",
-  "nl": "Naaien op zonnestroom: een ontwerp, met vragen voor kleermakers.",
-  "en": "Sewing on solar power: a design, with questions for tailors."
- },
- {
-  "d": "2026-12-21",
-  "nl": "Vier steden erbij: Lagos, Nairobi, Kampala en Kigali.",
-  "en": "Four more cities: Lagos, Nairobi, Kampala and Kigali."
- },
- {
-  "d": "2026-12-19",
-  "nl": "Leefstijl-app: eten, bewegen en dagboek, nu ook met eten uit Ghana, West-Afrika en Kenia.",
-  "en": "Lifestyle app: food, exercise and diary, now also with food from Ghana, West Africa and Kenya."
  }
 ];
