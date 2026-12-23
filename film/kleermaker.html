@@ -24,6 +24,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 <button id="speel" type="button"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><path id="vorm" d="M15 8 L44 26 L15 44 Z" fill="#1d2433"/></svg></button>
 <button id="dicht" type="button"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg></button>
 </div></div>
+<script src="stad.js?v=0.345"></script>
 <script>
 /* Zo praat je met een kleermaker over de naaimachine: instructiefilm met korte tekst, 43 seconden (0.343, John 23-12). Tekening en muziek zijn zelf gemaakt. Tekst per taal in ZIN. */
 (function(){
@@ -124,7 +125,9 @@ function hoek(t){var a=0,d=.05,s=0;for(s=0;s<t;s+=d)a+=snel(s)*d;return a}
 function snel(t){return 3.4*(deel(t,13.8,14.4)*(1-deel(t,15.6,16.1)))-3.4*(deel(t,16.2,16.7)*(1-deel(t,17.8,18.4)))+2.6*(deel(t,20.2,21)*(1-deel(t,25,25.8)))+5.2*(deel(t,30.2,31)*(1-deel(t,32.200,32.900)))}
 function wiel(a,b,r,h,k,sp){x.lineWidth=r*.2;x.strokeStyle=k;x.beginPath();x.arc(a,b,r*.9,0,TAU);x.stroke();x.lineWidth=2.2;x.strokeStyle="rgba(255,255,255,.28)";x.beginPath();x.arc(a,b,r*.93,PI*1.1,PI*1.6);x.stroke();for(var i=0;i<sp;i++){var q=h+i*TAU/sp;x.strokeStyle=k;x.lineWidth=r*.12;x.beginPath();x.moveTo(a,b);x.lineTo(a+cos(q)*r*.85,b+sin(q)*r*.85);x.stroke()}ci(a,b,r*.24,k);ci(a,b,r*.11,"#b9a98a")}
 function kamer(t){vul(lijnv(150,640,[[0,"#ecd2a4"],[.62,"#d9ab78"],[.63,"#9a6446"],[1,"#6f4330"]]));vul(rood(60,210,300,[[0,"rgba(255,246,220,.75)"],[1,"rgba(255,246,220,0)"]]));
- [["#b5533c",22],["#4d6f7a",50],["#d9b25a",78]].forEach(function(q,i){x.fillStyle=q[0];x.beginPath();x.moveTo(q[1],176);x.lineTo(q[1]+24,176);x.lineTo(q[1]+26+sin(t+i)*1.500,236+i*9);x.lineTo(q[1]-2+sin(t+i)*1.500,236+i*9);x.closePath();x.fill()});x.strokeStyle="#5a3a2a";x.lineWidth=2;x.beginPath();x.moveTo(-60,176);x.lineTo(122,176);x.stroke()}
+ [["#b5533c",22],["#4d6f7a",50],["#d9b25a",78]].forEach(function(q,i){x.fillStyle=q[0];x.beginPath();x.moveTo(q[1],176);x.lineTo(q[1]+24,176);x.lineTo(q[1]+26+sin(t+i)*1.500,236+i*9);x.lineTo(q[1]-2+sin(t+i)*1.500,236+i*9);x.closePath();x.fill()});x.strokeStyle="#5a3a2a";x.lineWidth=2;x.beginPath();x.moveTo(-60,176);x.lineTo(122,176);x.stroke();
+ /* door het raam zie je de stad */
+ x.save();x.beginPath();x.rect(272,190,74,84);x.clip();x.fillStyle=lijnv(180,280,[[0,"#9db4b4"],[1,"#f3d9a6"]]);x.fillRect(272,190,74,84);x.translate(262,0);HE_STAD(x,290,{s:.62,tint:["#f3d9a6",.12]});x.restore();x.strokeStyle="#6d4427";x.lineWidth=5;x.strokeRect(272,190,74,84);x.lineWidth=2.500;x.beginPath();x.moveTo(309,190);x.lineTo(309,274);x.stroke();x.fillStyle="#8a5a36";x.fillRect(266,274,86,6)}
 function machine(t){var h=hoek(t),uit1=1-deel(t,33,33.900),mt=deel(t,28,29.600)*uit1,los=deel(t,28.200,29.200)*uit1;
  /* onderstel van gietijzer en trapper */
  x.strokeStyle="#23262e";x.lineWidth=9;x.lineCap="round";x.beginPath();x.moveTo(92,418);x.lineTo(74,608);x.moveTo(284,418);x.lineTo(304,608);x.stroke();x.lineWidth=5;x.beginPath();x.moveTo(84,560);x.lineTo(296,560);x.stroke();

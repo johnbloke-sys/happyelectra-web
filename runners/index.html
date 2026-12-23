@@ -123,7 +123,7 @@ textarea{width:100%;min-height:150px;padding:10px 12px;border:2px solid var(--li
 <main id="app"></main>
 <nav class="nav" id="nav"></nav>
 <noscript>Zet JavaScript aan om het scorebord te zien. / Turn on JavaScript to see the scoreboard.</noscript>
-<script src="../feedback.js?v=0.344"></script>
+<script src="../feedback.js?v=0.345"></script>
 <script>
 (function(){
 "use strict";
@@ -280,7 +280,7 @@ var ICO={
  let:'<path fill="currentColor" fill-rule="evenodd" d="M12 2.500a1.500 1.500 0 0 1 1.300.8l9 16.500A1.500 1.500 0 0 1 21 22H3a1.500 1.500 0 0 1-1.300-2.200l9-16.500a1.500 1.500 0 0 1 1.300-.8zM11 9v6h2V9zM11 16.700v2.100h2v-2.100z"/>'
 };
 /* ---------- talen: nl en en staan hierboven, de andere in taal-xx.js (alleen geladen als iemand die taal kiest) ---------- */
-var TAAL=[["nl","Nederlands"],["en","English"],["fr","Français"],["es","Español"],["sw","Kiswahili"],["tw","Twi"],["su","Susu"]],TVER="0.344";
+var TAAL=[["nl","Nederlands"],["en","English"],["fr","Français"],["es","Español"],["sw","Kiswahili"],["tw","Twi"],["su","Susu"]],TVER="0.345";
 window.HE_RUN_TAAL=function(l,o){DAG[l]=o.dag;DK[l]=o.dk;MND[l]=o.mnd;var x={},b=T[o.basis]||T.en,ru=function(v){if(typeof v==="string"){(o.ruil||[]).forEach(function(r){v=v.split(r[0]).join(r[1])});return v}return Array.isArray(v)?v.map(ru):v};Object.keys(T.en).forEach(function(k){x[k]=o.t[k]!==undefined?o.t[k]:ru(b[k])});T[l]=x};
 function metTaal(l,na){if(T[l]){na(l);return}if(l==="su"&&!T.fr){metTaal("fr",function(){metTaal("su",na)});return}var s=document.createElement("script"),k=false,af=function(){if(!k){k=true;na(T[l]?l:"en")}};s.src="taal-"+l+".js?v="+TVER;s.onload=s.onerror=af;setTimeout(af,8000);document.head.appendChild(s)}
 function kiesTaal(){var g=function(x){x=String(x||"").toLowerCase().slice(0,2);if(x==="ak")x="tw";return TAAL.some(function(y){return y[0]===x})?x:""},n="";(navigator.languages||[navigator.language]).forEach(function(x){n=n||g(x)});var h="";try{h=localStorage.getItem("he_lang")}catch(e){}return g(Q.get("lang"))||g(lees("he_run_taal"))||g(h)||n||"en"}
@@ -756,6 +756,6 @@ if(!LOS){var gq=Q.get("groep"),tq=/^#t=([a-z0-9]{32})$/.exec(location.hash),scho
 thema();metTaal(LW,function(l){L=l;if(V.voorbeeld)maakDemo();teken();if(V.tab==="mee")meeStart();else if(V.tab==="trainer")tzie();else ververs();zendTq();stand()});
 })();
 </script>
-<script src="../snel.js?v=0.344" defer></script>
+<script src="../snel.js?v=0.345" defer></script>
 </body>
 </html>

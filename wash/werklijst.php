@@ -2,7 +2,7 @@
 /* 0.338 (John 23-12): complete lijst met open taken, oud en nieuw vergelijken, en afspraken over waarschuwen.
  * Claude houdt deze lijst bij elke versie bij. Klaar? Dan gaat de regel weg. Een code (eerste veld) nooit hergebruiken.
  * Deze code is openbaar: zet hier nooit namen van mensen of geheimen. Alleen John ziet het scherm (wash/beheer.php). */
-function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.344', 'lijst' => [
+function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.345', 'lijst' => [
   ['john', 'Jij: kan nu', [
     ['bot', 'Ama en Kofi aanzetten in n8n', 'Lees het nieuwe bestand in dat Claude je stuurt en kies je sleutels.'],
     ['tien', 'Tien teksten nakijken', 'Knop Teksten nakijken op het scherm Vandaag.'],
@@ -89,6 +89,8 @@ function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.344', 'l
     ['horloge', 'Sporthorloge koppelen', 'Bij ongeveer 20 lopers.'],
   ]],
 ], 'vgl' => [
+  ['geefdoor', 'Nieuwe pagina: Geef dit door', 'Vier posters in drie talen, met een kort bericht voor WhatsApp. De bezoeker verstuurt het zelf.', 'geefdoor', '../geefdoor/?lang=nl', '', 'nieuw'],
+  ['stadfilm', 'Films: achtergrond van de stad', 'Kies je een stad, dan zie je in een paar beelden een wijk van die stad. In Conakry geen bomen, in Kumasi veel. Andere beelden hebben strand of savanne.', 'stadfilm', '../film/?lang=nl&stad=kumasi', '', ''],
   ['reizen', 'Nieuwe pagina: Op reis in Afrika?', 'Voor bekenden die door Afrika reizen. Zes dingen om te zien, Zuid-Afrika en één foto per week.', 'reizen', '../reizen/', '', 'nieuw'],
   ['kleerfilm', 'Nieuwe film: praten met een kleermaker', '43 Seconden, met korte tekst. Over het wiel, de riem, de trapper en de motor. In vijf talen. De riem is nu licht en gaat zichtbaar door gaten in de tafel.', 'kleerfilm', '../film/kleermaker.html?lang=nl', '', 'nieuw'],
   ['kleervraag', 'Vragen voor kleermakers: 9 erbij', 'Over trapper, riem, draairichting, ombouw en benzine. Wie het niet nodig heeft, krijgt de vraag niet.', 'kleervraag', '../?lang=nl', '', ''],

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#fdf6e6">
+<link rel="icon" href="../icon-192.png">
+<title>Geef dit door — Hi Happy Electra</title>
+<meta name="description" content="Ken je iemand? Kies een poster en een kort bericht, en stuur het door.">
+<meta property="og:title" content="Geef dit door"><meta property="og:description" content="Ken je iemand? Kies een poster en een kort bericht, en stuur het door."><meta property="og:image" content="https://happyelectra.africa/og/geefdoor.jpg?v=0.345"><meta property="og:url" content="https://happyelectra.africa/geefdoor/">
+<!-- 0.345 (John 23-12): posters en berichten om door te sturen. De bezoeker verstuurt alles zelf; de site bewaart niets. -->
+<style>
+:root{--ink:#1d2433;--navy:#1b2350;--sun:#e0a019;--bg:#fdf6e6}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+main{flex:1;width:100%;max-width:560px;margin:0 auto;padding:18px 16px 26px}
+h1{font-size:28px;line-height:1.2;margin:0 0 10px}h1:focus{outline:none}p{margin:0 0 14px}
+.tl{display:flex;gap:8px;margin:0 0 16px}.tl button{flex:1;min-height:46px;border:2px solid var(--navy);border-radius:12px;background:#fff;color:var(--ink);font:700 16px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}.tl button[aria-pressed=true]{background:var(--navy);color:#fff}
+.k{display:flex;align-items:center;gap:14px;width:100%;min-height:70px;margin:0 0 12px;padding:8px 14px 8px 8px;border:2px solid var(--navy);border-radius:16px;background:#fff;color:var(--ink);font:800 19px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;text-decoration:none;cursor:pointer}
+.k img{width:62px;height:78px;object-fit:cover;border-radius:9px;flex:none;background:#eee}.k small{display:block;font-weight:500;font-size:16px;line-height:1.35;margin-top:2px}.k.leeg{padding-left:16px}
+.d{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin:0 0 10px;padding:10px 14px;border:2px solid var(--navy);border-radius:14px;background:#fff;color:var(--ink);font:800 18px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;text-decoration:none;cursor:pointer}.d.geel{background:var(--sun);border-color:#6b4700}
+.po{display:block;width:100%;max-width:340px;height:auto;aspect-ratio:4/5;margin:0 auto 16px;border-radius:14px;box-shadow:0 6px 22px rgba(27,35,80,.22);background:#eee}
+.vb{margin:0 0 14px;padding:14px;border:2px dashed #7a5200;border-radius:14px;background:#fff;white-space:pre-line;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+footer{position:sticky;bottom:0;background:var(--navy);padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center}
+footer a{flex:1 1 0;max-width:270px;min-height:50px;padding:6px 10px;border-radius:12px;background:#fff;color:var(--ink);font-weight:800;font-size:17px;line-height:1.2;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center}
+a:focus-visible,button:focus-visible{outline:4px solid #2a78d6;outline-offset:3px}
+</style>
+</head>
+<body>
+<main id="m"></main>
+<footer><a href="#" id="fB"></a><a id="fH" href="../"></a></footer>
+<script>
+(function(){
+"use strict";
+var U="https://happyelectra.africa/",q=new URLSearchParams(location.search).get("lang"),L="";
+try{L=(q||localStorage.getItem("he_lang")||navigator.language||"en").slice(0,2)}catch(e){L=(q||"en").slice(0,2)}
+if(["nl","en","fr"].indexOf(L)<0)L="en";
+var W={
+nl:{h:"Geef dit door",p:"Ken je iemand voor wie dit leuk of nuttig is? Kies een poster met een kort bericht.",w:"Wie ken je?",b:"◀ Kies opnieuw",s:"Hele website",wa:"Stuur via WhatsApp",po:"Deel de poster met het bericht",ko:"Kopieer het bericht",ok:"Gekopieerd",be:"Bewaar de poster",u:"Jij kiest zelf wie het krijgt. De website bewaart niets.",ta:"Taal van poster en bericht",
+ k:{jong:["Een jongere","18 jaar of ouder, wil bijverdienen"],elek:["Een elektricien of zonnewinkel","Zij kennen veel mensen"],naai:["Een kleermaker","Met een oude naaimachine"],oma:["Opa, oma of een kleinkind","Samen iets doen"],anders:["Anders, namelijk …","Je kiest het zelf"]}},
+en:{h:"Pass this on",p:"Do you know someone who would like this? Choose a poster with a short message.",w:"Who do you know?",b:"◀ Choose again",s:"Whole website",wa:"Send with WhatsApp",po:"Share the poster and message",ko:"Copy the message",ok:"Copied",be:"Save the poster",u:"You choose who gets it. The website stores nothing.",ta:"Language of poster and message",
+ k:{jong:["A young person","18 or older, wants to earn a little"],elek:["An electrician or solar shop","They know many people"],naai:["A tailor","With an old sewing machine"],oma:["A grandparent or grandchild","Do something together"],anders:["Someone else, namely …","You decide"]}},
+fr:{h:"Faites passer",p:"Connaissez-vous quelqu’un que cela intéresse ? Choisissez une affiche avec un court message.",w:"Qui connaissez-vous ?",b:"◀ Choisir à nouveau",s:"Tout le site",wa:"Envoyer par WhatsApp",po:"Partager l’affiche et le message",ko:"Copier le message",ok:"Copié",be:"Enregistrer l’affiche",u:"Vous choisissez à qui l’envoyer. Le site ne garde rien.",ta:"Langue de l’affiche et du message",
+ k:{jong:["Un jeune","18 ans ou plus, veut gagner un peu"],elek:["Un électricien ou un magasin solaire","Ils connaissent beaucoup de monde"],naai:["Un tailleur","Avec une vieille machine à coudre"],oma:["Un grand-parent ou un petit-enfant","Faire quelque chose ensemble"],anders:["Quelqu’un d’autre, à savoir …","C’est vous qui choisissez"]}}};
+var B={
+jong:{p:"jong",nl:"Hoi! Ik dacht aan jou. Hi Happy Electra heeft kleine betaalde taken voor mensen van 18 jaar of ouder, in 8 steden in Afrika. Je praat met wasvrouwen, kleermakers en gezinnen. Je ziet de vergoeding voordat je begint. Het is geen vaste baan. Kijk hier: "+U+"nl/verdienen/",en:"Hi! I thought of you. Hi Happy Electra has small paid tasks for people aged 18 or older, in 8 cities in Africa. You talk with washerwomen, tailors and families. You see the fee before you start. It is not a permanent job. Look here: "+U+"en/earn/",fr:"Bonjour ! J’ai pensé à vous. Hi Happy Electra propose de petites tâches payées aux personnes de 18 ans ou plus, dans 8 villes en Afrique. Vous parlez avec des laveuses, des tailleurs et des familles. Vous voyez le montant avant de commencer. Ce n’est pas un emploi fixe. Regardez ici : "+U+"?lang=fr#earn"},
+elek:{p:"zon",nl:"Hallo! Hi Happy Electra werkt aan wassen, naaien en koken op zonnestroom. Wassen en naaien zijn nog een ontwerp. Ken jij iemand van 18 jaar of ouder die kleine betaalde taken wil doen, zoals een zoon, dochter, neef of nicht? Stuur dit dan door: "+U+"nl/verdienen/",en:"Hello! Hi Happy Electra is working on washing, sewing and cooking on solar power. Washing and sewing are still a design. Do you know someone aged 18 or older who would like small paid tasks, perhaps a son, daughter, niece or nephew? Please pass this on: "+U+"en/earn/",fr:"Bonjour ! Hi Happy Electra travaille sur le lavage, la couture et la cuisine à l’énergie solaire. Le lavage et la couture sont encore des projets. Connaissez-vous quelqu’un de 18 ans ou plus qui voudrait faire de petites tâches payées, un fils, une fille, une nièce ou un neveu ? Faites passer : "+U+"?lang=fr#earn"},
+naai:{p:"naai",nl:"Hallo! Heb jij een oude gietijzeren naaimachine met een trapper? Hi Happy Electra ontwerpt een kleine motor op zonnestroom. Het is nog een ontwerp, we beloven niets. Kijk hier: "+U+"nl/ons-doel/",en:"Hello! Do you have an old cast-iron sewing machine with a pedal? Hi Happy Electra is designing a small motor on solar power. It is still a design, we promise nothing. Look here: "+U+"en/our-goal/",fr:"Bonjour ! Avez-vous une vieille machine à coudre en fonte avec une pédale ? Hi Happy Electra dessine un petit moteur à l’énergie solaire. C’est encore un projet, nous ne promettons rien. Regardez ici : "+U+"?lang=fr#our-goal"},
+oma:{p:"oma",nl:"Hoi! Dit is leuk om samen te doen, jong en oud. Een film van 1 minuut, vragen voor aan tafel, en samen een kaart maken. Kijk hier: "+U+"meedoen/",en:"Hi! This is nice to do together, young and old. Watch a 1-minute film and ask: how did you wash and cook when you were young? Look here: "+U+"en/film/",fr:"Bonjour ! À faire ensemble, petits et grands. Regardez un film d’une minute et demandez : comment lavait-on et cuisinait-on dans votre enfance ? Regardez ici : "+U+"?lang=fr#film"},
+anders:{p:"zon",nl:"Hallo! Ken je dit al? Hi Happy Electra werkt aan wassen, naaien en koken op zonnestroom in Afrika. Je ziet ook eerlijk wat nog een ontwerp is. Kijk hier: "+U+"?lang=nl",en:"Hello! Have you seen this? Hi Happy Electra is working on washing, sewing and cooking on solar power in Africa. It also shows honestly what is still a design. Look here: "+U+"?lang=en",fr:"Bonjour ! Connaissez-vous ceci ? Hi Happy Electra travaille sur le lavage, la couture et la cuisine à l’énergie solaire en Afrique. Le site dit aussi ce qui est encore un projet. Regardez ici : "+U+"?lang=fr"}};
+var m=document.getElementById("m"),BL=L,kb=null;
+function n(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function talen(nu,zet){var d=n("div","tl");d.setAttribute("role","group");[["nl","Nederlands"],["en","English"],["fr","Français"]].forEach(function(l){var b=n("button","",l[1]);b.type="button";b.lang=l[0];b.setAttribute("aria-pressed",nu===l[0]);b.onclick=function(){zet(l[0])};d.appendChild(b)});return d}
+function toon(f){var t=W[L],h=location.hash.slice(1),o=B[h];document.documentElement.lang=L;document.title=t.h+" — Hi Happy Electra";m.textContent="";
+ var fb=document.getElementById("fB"),fh=document.getElementById("fH");fb.textContent=t.b;fb.style.display=o?"":"none";fh.textContent=t.s;fh.href="../?lang="+L;
+ if(!o){m.appendChild(talen(L,function(l){L=BL=l;toon()}));m.appendChild(n("h1","",t.h)).tabIndex=-1;m.appendChild(n("p","",t.p));var v=m.appendChild(n("p",""));v.appendChild(n("b","",t.w));
+  Object.keys(t.k).forEach(function(k){var a=n("a","k");a.href="#"+k;var i=n("img");i.src=B[k].p+"-"+L+"-klein.webp?v=0.345";i.alt="";i.width=62;i.height=78;i.loading="lazy";a.appendChild(i);var s=n("span","",t.k[k][0]);s.appendChild(n("small","",t.k[k][1]));a.appendChild(s);m.appendChild(a)})}
+ else{var src=o.p+"-"+BL+".jpg?v=0.345",tx=o[BL],naam="Hi-Happy-Electra-"+o.p+"-"+BL+".jpg";kb=null;
+  m.appendChild(n("h1","",t.k[h][0])).tabIndex=-1;m.appendChild(n("p","",t.ta+":"));m.appendChild(talen(BL,function(l){BL=l;toon()}));
+  var i=n("img","po");i.src=src;i.alt=t.h+": "+t.k[h][0];i.width=1080;i.height=1350;m.appendChild(i);var p=n("p","vb",tx);p.lang=BL;m.appendChild(p);
+  var a=n("a","d geel",t.wa);a.href="https://wa.me/?text="+encodeURIComponent(tx);a.target="_blank";a.rel="noopener";m.appendChild(a);
+  var d=n("button","d",t.po);d.type="button";d.hidden=true;m.appendChild(d);
+  /* eerst ophalen, dan pas de knop tonen: delen moet direct na de tik gebeuren */
+  if(navigator.canShare&&window.File)fetch(src).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){var fl=new File([b],naam,{type:"image/jpeg"});if(navigator.canShare({files:[fl]})){d.hidden=false;d.onclick=function(){navigator.share({files:[fl],text:tx}).catch(function(){})}}}).catch(function(){});
+  var s=n("a","d",t.be);s.href=src;s.download=naam;m.appendChild(s);
+  var c=n("button","d",t.ko);c.type="button";c.setAttribute("aria-live","polite");c.onclick=function(){var g=function(){c.textContent=t.ok;setTimeout(function(){c.textContent=t.ko},2200)},z=function(){var y=document.createRange();y.selectNodeContents(p);var e=getSelection();e.removeAllRanges();e.addRange(y);try{if(document.execCommand("copy"))g()}catch(_){}};navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(tx).then(g,z):z()};m.appendChild(c);
+  m.appendChild(n("p","",t.u))}
+ if(f){window.scrollTo(0,0);m.querySelector("h1").focus({preventScroll:true})}}
+window.addEventListener("hashchange",function(){toon(true)});toon(false);
+})();
+</script>
+</body>
+</html>
