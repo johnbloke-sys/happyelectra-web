@@ -2,7 +2,7 @@
 /* 0.338 (John 23-12): complete lijst met open taken, oud en nieuw vergelijken, en afspraken over waarschuwen.
  * Claude houdt deze lijst bij elke versie bij. Klaar? Dan gaat de regel weg. Een code (eerste veld) nooit hergebruiken.
  * Deze code is openbaar: zet hier nooit namen van mensen of geheimen. Alleen John ziet het scherm (wash/beheer.php). */
-function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.347', 'lijst' => [
+function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.348', 'lijst' => [
   ['john', 'Jij: kan nu', [
     ['bot', 'Ama en Kofi aanzetten in n8n', 'Lees het nieuwe bestand in dat Claude je stuurt en kies je sleutels.'],
     ['tien', 'Tien teksten nakijken', 'Knop Teksten nakijken op het scherm Vandaag.'],
@@ -39,7 +39,6 @@ function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.347', 'l
     ['toets', 'Instructiefilm: de toets van 3 dagen', ''],
     ['festival', 'Festival: knoppen voor water, zeep en handwas', 'Eerst nakijken wat er al is.'],
     ['fotovert', 'Nieuwe fotoregel in Twi en Susu vertalen', 'Tot dan zien mensen de Engelse zin.'],
-    ['kleervert', 'Nieuwe vragen voor kleermakers vertalen', 'Nu Nederlands en Engels.'],
     ['milvert', 'Milieupagina vertalen', 'Nu Nederlands en Engels. Daarna Frans, Spaans en Swahili.'],
     ['invullen', 'Leefstijl: scherm Invullen rustiger', ''],
     ['vinkje', 'Overzicht van de site: vinkje per vraag en per prijs', ''],
@@ -90,6 +89,7 @@ function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.347', 'l
     ['horloge', 'Sporthorloge koppelen', 'Bij ongeveer 20 lopers.'],
   ]],
 ], 'vgl' => [
+  ['startfilm', 'Startscherm: rode kaart voor de film', 'De knop Wat doen wij heeft nu een felle kleur en een beeld uit de film.', 'startfilm', '../?lang=nl', '', ''],
   ['filmkaart', 'Films hebben een kleurige titelkaart', 'Zes films, elk met een eigen kleur en titel. Ook als je de link deelt.', 'filmkaart', '../?lang=nl#our-goal', '', ''],
   ['mening', 'Na elke film: wat vind je ervan?', 'Vier knoppen en Anders. Het antwoord gaat via WhatsApp naar jou. Niet bij de film voor scholen, omdat daar kinderen kijken.', 'mening', '../film/straat.html?lang=nl', '', 'nieuw'],
   ['straat', 'Nieuwe film: een wandeling door de wijk', 'Zandweg, markt met houtskool, twee naaiateliers en de grote weg. Met straatgeluid, geen muziek.', 'straat', '../film/straat.html?lang=nl&stad=conakry', '', 'nieuw'],
