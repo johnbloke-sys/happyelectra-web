@@ -131,14 +131,17 @@ function machine(t){var h=hoek(t),uit1=1-deel(t,33,33.900),mt=deel(t,28,29.600)*
  wiel(TX0,TY,TR,h*1.07,"#2c3039",5);
  var pd=sin(h*1.07)*.12;x.save();x.translate(188,592);x.rotate(pd);x.fillStyle="#3a3f4a";x.beginPath();x.roundRect(-62,-5,124,10,4);x.fill();x.fillStyle="#565d6b";for(var i=0;i<9;i++)x.fillRect(-54+i*13,-5,5,10);x.restore();
  x.strokeStyle="#565d6b";x.lineWidth=4;x.beginPath();x.moveTo(TX0+cos(h*1.07)*18,TY+sin(h*1.07)*18);x.lineTo(214,590);x.stroke();
- /* riem van de trapper */
- var slap=deel(t,23.200,24)*(1-deel(t,24.800,25.400)),ra=1-los*.0;x.strokeStyle=los>.5?"#8d5f3a":"#7a4a28";x.lineWidth=t>19.500&&t<26?6.500:4.500;
- if(los<.02){x.beginPath();x.moveTo(WX-WR*.86,WY);x.quadraticCurveTo(WX-WR*.9-slap*22+sin(t*24)*slap*2,410,TX0-TR*.9,TY);x.stroke();x.beginPath();x.moveTo(WX+WR*.86,WY);x.quadraticCurveTo(WX+WR*.9+slap*18,410,TX0+TR*.9,TY);x.stroke();x.beginPath();x.arc(WX,WY,WR*.88,PI,TAU);x.stroke()}
- else{var q=los*34;x.beginPath();x.moveTo(TX0-TR*.9,TY);x.quadraticCurveTo(WX-WR-10-q*.6,430,WX-WR-6-q*.3,382+q*.4);x.quadraticCurveTo(WX,410+q*.5,WX+WR+4,384+q*.4);x.quadraticCurveTo(WX+WR+12,440,TX0+TR*.9,TY);x.stroke()}
+ /* riem van de trapper: lichte riem met donkere rand, zodat hij los komt van het hout */
+ var slap=deel(t,23.200,24)*(1-deel(t,24.800,25.400)),dik=t>19.500&&t<26?6.500:5;
+ function lijn(f){x.lineCap="butt";x.strokeStyle="#4a2a12";x.lineWidth=dik+2.600;x.beginPath();f();x.stroke();x.strokeStyle="#f3cf86";x.lineWidth=dik;x.beginPath();f();x.stroke();x.lineCap="round"}
+ function kant(s){return function(){x.moveTo(WX+s*WR*.86,WY);x.quadraticCurveTo(WX+s*(WR*.9+slap*20)+sin(t*24)*slap*2,410,TX0+s*TR*.9,TY)}}
+ if(los<.02){lijn(kant(-1));lijn(kant(1));lijn(function(){x.arc(WX,WY,WR*.88,PI,TAU)})}
+ else{var q=los*34;lijn(function(){x.moveTo(TX0-TR*.9,TY);x.quadraticCurveTo(WX-WR-10-q*.6,430,WX-WR-6-q*.3,382+q*.4);x.quadraticCurveTo(WX,410+q*.5,WX+WR+4,384+q*.4);x.quadraticCurveTo(WX+WR+12,440,TX0+TR*.9,TY)})}
  /* tafel en grondplaat */
  x.fillStyle="#8a5a36";x.beginPath();x.roundRect(38,400,284,20,4);x.fill();x.fillStyle="rgba(255,226,178,.28)";x.fillRect(38,400,284,4);x.fillStyle="#15171d";x.beginPath();x.roundRect(82,386,196,15,4);x.fill();
- /* riem door de tafel */
- if(los<.02){x.strokeStyle="#7a4a28";x.lineWidth=t>19.500&&t<26?6.500:4.500;[-1,1].forEach(function(s){x.beginPath();x.moveTo(WX+s*WR*.885,380);x.lineTo(WX+s*WR*.9+s*slap*7,404);x.stroke()})}
+ /* twee gaten: de riem gaat vrij door grondplaat en tafel */
+ [-1,1].forEach(function(s){var a=WX+s*WR*.9+s*slap*9;var g=WX+s*(WR*.9+4);x.fillStyle="#d9ab78";x.beginPath();x.roundRect(g-13,385,26,36,3);x.fill();x.fillStyle="#2b1a10";x.beginPath();x.roundRect(g-11,385,22,36,2);x.fill()});
+ if(los<.02){x.save();x.beginPath();x.rect(60,380,240,44);x.clip();lijn(kant(-1));lijn(kant(1));x.restore()}
  /* kolom achter het wiel */
  x.fillStyle="#1b1e26";x.beginPath();x.moveTo(140,388);x.quadraticCurveTo(150,340,146,262);x.quadraticCurveTo(148,232,178,230);x.quadraticCurveTo(210,232,212,262);x.quadraticCurveTo(208,340,220,388);x.closePath();x.fill();x.strokeStyle="#c9a24a";x.lineWidth=1.600;x.beginPath();x.moveTo(156,380);x.quadraticCurveTo(162,330,158,268);x.stroke();
  /* het blokje met het schroefgat */

@@ -2,7 +2,7 @@
 /* 0.338 (John 23-12): complete lijst met open taken, oud en nieuw vergelijken, en afspraken over waarschuwen.
  * Claude houdt deze lijst bij elke versie bij. Klaar? Dan gaat de regel weg. Een code (eerste veld) nooit hergebruiken.
  * Deze code is openbaar: zet hier nooit namen van mensen of geheimen. Alleen John ziet het scherm (wash/beheer.php). */
-function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.343', 'lijst' => [
+function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.344', 'lijst' => [
   ['john', 'Jij: kan nu', [
     ['bot', 'Ama en Kofi aanzetten in n8n', 'Lees het nieuwe bestand in dat Claude je stuurt en kies je sleutels.'],
     ['tien', 'Tien teksten nakijken', 'Knop Teksten nakijken op het scherm Vandaag.'],
@@ -89,7 +89,8 @@ function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.343', 'l
     ['horloge', 'Sporthorloge koppelen', 'Bij ongeveer 20 lopers.'],
   ]],
 ], 'vgl' => [
-  ['kleerfilm', 'Nieuwe film: praten met een kleermaker', '43 Seconden, met korte tekst. Over het wiel, de riem, de trapper en de motor. In vijf talen.', 'kleerfilm', '../film/kleermaker.html?lang=nl', '', 'nieuw'],
+  ['reizen', 'Nieuwe pagina: Op reis in Afrika?', 'Voor bekenden die door Afrika reizen. Zes dingen om te zien, Zuid-Afrika en één foto per week.', 'reizen', '../reizen/', '', 'nieuw'],
+  ['kleerfilm', 'Nieuwe film: praten met een kleermaker', '43 Seconden, met korte tekst. Over het wiel, de riem, de trapper en de motor. In vijf talen. De riem is nu licht en gaat zichtbaar door gaten in de tafel.', 'kleerfilm', '../film/kleermaker.html?lang=nl', '', 'nieuw'],
   ['kleervraag', 'Vragen voor kleermakers: 9 erbij', 'Over trapper, riem, draairichting, ombouw en benzine. Wie het niet nodig heeft, krijgt de vraag niet.', 'kleervraag', '../?lang=nl', '', ''],
   ['eenh', 'Milieu: kies kilo CO2, vliegen of bomen', 'Een staafje per apparaat, naast het plaatje. Met drie knoppen erboven vergelijk je.', 'eenh', '../milieu/?lang=nl&voor=nl#apparaten', '', ''],
   ['steden', 'Kaart: waar past wat het best?', 'Acht steden, voor naaien en voor koken. Een eerste inschatting met bronnen.', 'steden', '../milieu/?lang=nl&voor=nl#steden', '', 'nieuw'],
