@@ -91,7 +91,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
 <script>
 (function(){
   const PHONE = '31623164839';
-  let lang = (window.__LANG === 'en' || new URLSearchParams(location.search).get('lang') === 'en') ? 'en' : 'nl';
+  let lang = (l => l && l !== 'nl' ? 'en' : 'nl')(window.__LANG || new URLSearchParams(location.search).get('lang')); /* 0.327: andere talen zien Engels, niet Nederlands */
   let kaartOpen = false, ctx = 'nl'; // 'nl' | 'af'
   let activeCity = 'kumasi';
 
