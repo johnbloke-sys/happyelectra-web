@@ -4,10 +4,10 @@
  * Deze code is openbaar: zet hier nooit namen van mensen of geheimen. Alleen John ziet het scherm (wash/beheer.php). */
 function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.352', 'lijst' => [
   ['john', 'Jij: kan nu', [
-    ['bot', 'Ama en Kofi aanzetten in n8n', 'Bestand versie 7. Maak een nieuwe Telegram-bot, kies je sleutels en stuur zelf /john.'],
+    ['bot', 'Ama en Kofi aanzetten in n8n', 'Bestand versie 8. Maak een nieuwe Telegram-bot, kies je sleutels en stuur zelf /john.'],
     ['sleutels', 'n8n opruimen', 'De punten staan in de chat van 23 december.'],
     ['twintig', 'Ama en Kofi: 20 vragen stellen', '10 aan Ama, 10 aan Kofi. Ook 5 gesproken.'],
-    ['kokerkennis', 'Alles-Kokers: 29 antwoorden nakijken', 'Google Sheet, tabblad 04.24. Kijk eerst naar de regels met John nakijken.'],
+    ['kokerkennis', 'Alles-Kokers: antwoorden nakijken', 'Google Sheet Kennis van Ama en Kofi, tabblad Koken. Begin bij de gele vakjes en bij Veilig gebruiken.'],
     ['tien', 'Tien teksten nakijken', 'Knop Teksten nakijken op het scherm Vandaag.'],
     ['luister', 'Films beluisteren op je telefoon', 'Stoort de muziek de stem?'],
     ['kerst', 'Film Leefstijl laten zien met kerst', 'Vraag daarna: waar ging dit over?'],
