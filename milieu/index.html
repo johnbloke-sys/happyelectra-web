@@ -8,14 +8,14 @@
 <link rel="icon" href="../icon-192.png">
 <title>Milieu, eerlijk uitgerekend — Hi Happy Electra</title>
 <meta name="description" content="Wat doen onze apparaten met het milieu? Oud en nieuw naast elkaar, per apparaat. Ook over AI en werken op afstand.">
-<!-- 0.340 (John 23-12): milieu op één plek, niet verspreid over de site; te vinden via Zoeken, Rondkijken en de veelgestelde vragen. Rekenwerk: som.js en tabblad 01.19. Regels: altijd met respect over houtskool; nooit 'schone brandstof'. Eén ding per scherm. Nederlands en Engels; andere talen zien Engels. -->
+<!-- 0.340 (John 23-12): milieu op één plek, niet verspreid over de site; te vinden via Zoeken, Rondkijken en de veelgestelde vragen. Rekenwerk: som.js en tabblad 01.19. Regels: altijd met respect over houtskool; nooit 'schone brandstof'. Eén ding per scherm. Nederlands, Engels, Frans, Spaans en Swahili (taal.js, 0.362); Susu ziet Frans, Twi ziet Engels. -->
 <style>
 :root{--ink:#1d2433;--navy:#1b2350;--sun:#e0a019;--bg:#f6f3ec;--wit:#fff;--lijn:#1b2350;--zacht:#5a5f6e;--geel:#fff3d2}
 html[data-d="1"]{--ink:#f1efe8;--bg:#141a2c;--wit:#1f2740;--lijn:#8fa3d9;--zacht:#c3c8d6;--geel:#3a3115}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;min-height:100dvh}
 header{position:sticky;top:0;z-index:3;background:var(--navy);color:#fff;display:flex;gap:8px;justify-content:space-between;align-items:center;padding:8px 12px}
-header a,header button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:6px 14px;border:1px solid #8fa3d9;border-radius:12px;background:transparent;color:#fff;font-weight:700;font-size:15px;line-height:1.2;font-family:inherit;text-decoration:none;cursor:pointer}
+header a,header button,header select{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:6px 14px;border:1px solid #8fa3d9;border-radius:12px;background:transparent;color:#fff;font-weight:700;font-size:15px;line-height:1.2;font-family:inherit;text-decoration:none;cursor:pointer}
 main{max-width:640px;margin:0 auto;padding:18px 16px 40px}
 h1{font-size:28px;line-height:1.2;margin:0 0 10px}h1:focus{outline:none}h2{font-size:20px;margin:22px 0 8px}
 p{margin:0 0 14px}ul,ol{margin:0 0 16px;padding-left:24px}li{margin:0 0 8px}
@@ -29,8 +29,9 @@ p{margin:0 0 14px}ul,ol{margin:0 0 16px;padding-left:24px}li{margin:0 0 8px}
 .pl{display:block;width:100%;height:auto;margin:0 0 16px;border-radius:16px}
 table{width:100%;border-collapse:collapse;margin:0 0 14px}td,th{padding:9px 6px;border-bottom:1px solid var(--zacht);text-align:left}
 .st{font-size:15.5px;color:var(--zacht);margin:0 0 12px}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:4px solid #2a78d6;outline-offset:3px}
-@media(max-width:345px){body{font-size:17px}h1{font-size:25px}header a,header button{padding:6px 9px;font-size:14px}}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:4px solid #2a78d6;outline-offset:3px}
+header select{appearance:none;-webkit-appearance:none;text-align:center;max-width:36vw}header select option{color:#1d2433;background:#fff}
+@media(max-width:345px){body{font-size:17px}h1{font-size:25px}header a,header button,header select{padding:6px 9px;font-size:14px}}
 .k img{width:64px;height:48px;object-fit:contain;flex:none;border-radius:8px;background:#e8e4d8}
 .b{margin:0 0 14px}.b span{display:flex;justify-content:space-between;gap:12px}.b b{white-space:nowrap}
 .b i{display:block;height:26px;min-width:4px;margin:4px 0 0;border-radius:0 6px 6px 0;background:#7f8b98}.b.nw i{background:var(--sun)}
@@ -46,16 +47,18 @@ a.br{color:inherit;display:inline-flex;align-items:center;min-height:44px;overfl
 </style>
 </head>
 <body>
-<header><button type="button" id="terug"></button><a id="site" href="../"></a><button type="button" id="taal"></button></header>
+<header><button type="button" id="terug"></button><a id="site" href="../"></a><select id="taal"><option value="nl">Nederlands</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="sw">Kiswahili</option></select></header>
 <main id="m"></main>
-<script src="som.js?v=0.361"></script>
+<script src="taal.js?v=0.362"></script>
+<script src="som.js?v=0.362"></script>
 <script>
 (function(){
 "use strict";
 var q=new URLSearchParams(location.search), G=function(k){try{return localStorage.getItem(k)||""}catch(e){return ""}};
-var LG=(q.get("lang")||G("he_lang")||navigator.language||"en").slice(0,2), NL=LG==="nl", T=function(n,e){return NL?n:e};
+var LG=(q.get("lang")||G("he_lang")||navigator.language||"en").slice(0,2), NL=LG==="nl", TL=LG==="su"?"fr":LG, TX=(window.MILIEU_TR||{})[TL], T=function(n,e){return NL?n:(TX&&TX[e])||e};
+var LOC=NL?"nl-NL":TX?({fr:"fr-FR",es:"es-ES",sw:"en-GB"}[TL]):"en-GB";
 try{ var th=G("electraTheme"); if(th==="dark"||(!th&&matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.dataset.d="1"; }catch(e){}
-document.documentElement.lang=NL?"nl":"en";
+document.documentElement.lang=NL?"nl":TX?TL:"en"; document.title=T("Milieu, eerlijk uitgerekend","Environment, worked out honestly")+" — Hi Happy Electra";
 /* 0.342 (John 23-12): met bezoekers in Afrika praten we over houtskool en benzine, niet over CO2. In Nederland over CO2, kilometers vliegen of bomen. */
 var REG=q.get("voor")||(function(){try{return sessionStorage.getItem("he_regio2")||""}catch(e){return ""}})(); if(REG!=="af"&&REG!=="nl") REG=NL?"nl":"af"; var AF=REG==="af";
 var EH="co2"; try{EH=sessionStorage.getItem("he_eenheid")||"co2"}catch(e){} if(!/^(co2|km|boom)$/.test(EH)) EH="co2";
@@ -65,9 +68,9 @@ var I={app:sv('<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" 
 function kn(naar,ic,t,s,g){return '<a class="k'+(g?' geel':'')+'" href="'+naar+'">'+(I[ic]||ic||'')+'<span>'+t+(s?'<small>'+s+'</small>':'')+'</span></a>'}
 /* afronden: grove getallen, want het zijn schattingen */
 function R(x){x=Math.abs(x);var s=x<20?1:x<100?5:x<1000?50:100;return Math.round(x/s)*s}
-function N(x){return R(x).toLocaleString(NL?"nl-NL":"en-GB")}
+function N(x){return R(x).toLocaleString(LOC)}
 var KM=349/5200, BOOM=22; /* KLM: 349 kg voor Amsterdam - Accra, ongeveer 5.200 km; EEA: 22 kg per volwassen boom per jaar */
-function L(x){return x.toLocaleString(NL?"nl-NL":"en-GB")}
+function L(x){return x.toLocaleString(LOC)}
 function W(x){x=Math.abs(x); if(EH==="km"){x=x/KM;var s=x<1000?50:x<10000?100:500;return L(Math.max(50,Math.round(x/s)*s))+" km"} if(EH==="boom"){x=x/BOOM;return x<.75?T("minder dan 1 boom","less than 1 tree"):(x=Math.round(x))+(x===1?T(" boom"," tree"):T(" bomen"," trees"))} return N(x)+" kg"}
 var KOP={co2:T("CO2 per jaar","CO2 per year"),km:T("Kilometers vliegen per jaar","Kilometres of flying per year"),boom:T("Zoveel nemen volwassen bomen in een jaar op","What full-grown trees take up in a year")};
 var UIT={co2:T("CO2 is een gas dat de aarde warmer maakt.","CO2 is a gas that warms the earth."),km:T("Voor één persoon in een vliegtuig. Amsterdam naar Accra is ongeveer 5.200 km.","For one person in a plane. Amsterdam to Accra is about 5,200 km."),boom:T("We rekenen met 22 kg CO2 per boom per jaar. Dat verschilt veel per boom.","We use 22 kg of CO2 per tree per year. That differs a lot from tree to tree.")};
@@ -87,7 +90,7 @@ kist:[T("ZonKist","Sun-Cooker"),T("per gezin","per family"),T("Hij kookt op zon.
 tap:[T("ZonTap","SunTap"),T("per tap, samen voor 3 tot 5 gezinnen","per tap, shared by 3 to 5 families"),T("Heet water van de zon, ongeveer 7 thermosflessen per dag. Dat water hoef je niet meer op het vuur te verwarmen.","Hot water from the sun, about 7 thermos flasks a day. You no longer need to heat that water on the fire.")]};
 var OR=["tap","prem","start","kist","besch","pers","was","naai"];
 function kort(k){var c=S.M[k].co2[1];if(EH==="km")return T("Ongeveer ","About ")+W(c)+(c>0?T(" minder vliegen per jaar"," less flying a year"):T(" vliegen erbij per jaar"," of extra flying a year"));
- if(EH==="boom")return c>0?T("Net zoveel als ","As much as ")+W(c)+T(" in een jaar opnemen"," take up in a year"):T("Hier is "+W(c)+" extra voor nodig","It takes "+W(c)+" extra");
+ if(EH==="boom")return c>0?T("Net zoveel als ","As much as ")+W(c)+T(" in een jaar opnemen"," take up in a year"):T("Hier is ","It takes ")+W(c)+T(" extra voor nodig"," extra");
  return T("Ongeveer ","About ")+N(c)+" kg "+(c>0?T("minder per jaar","less a year"):T("meer per jaar","more a year"))}
 function hk(k){return S.M[k].hk}
 function wissel(){return '<h2>'+T("Is overstappen lastig?","Is switching hard?")+'</h2>'+U([T("De motor zit op een <b>klapbeugel</b>. Klap hem weg en leg de riem van de trapper terug. We verwachten ongeveer 2 minuten. Dat testen we nog.","The motor sits on a <b>hinged bracket</b>. Fold it away and put the pedal belt back. We expect about 2 minutes. We still have to test that."),T("Je machine heeft een <b>bevestigingspunt</b> nodig onder het handwiel. Veel zwarte gietijzeren machines hebben dat.","Your machine needs a <b>mounting point</b> below the hand wheel. Many black cast-iron machines have one.")])+'<a class="k" href="../3d.html?lang='+encodeURIComponent(LG)+'#naai">'+T("Bekijk hem in 3D","See it in 3D")+'</a>'}
@@ -110,7 +113,7 @@ function toestel(k){if(k==="naai")return naaien();var d=D[k], m=S.M[k], c=m.co2,
   +P('<b>'+T("Dit is een schatting.","This is an estimate.")+'</b> '+T("We hebben het nog niet bij gezinnen gemeten.","We have not measured it with families yet."),"let");
  } else {
   x+=keuze()+'<p class="gr">'+kort(k)+'</p>'+P(KOP[EH]+", "+d[1],"st")
-  +P(T("Met de hand wassen kost bijna geen CO2. Staal"+(k==="was"?", een zonnepaneel en accu’s":"")+" maken kost wel CO2. Daarom komt er iets bij.","Washing by hand causes almost no CO2. Making steel"+(k==="was"?", a solar panel and batteries":"")+" does. So a little is added."))
+  +P(k==="was"?T("Met de hand wassen kost bijna geen CO2. Staal, een zonnepaneel en accu’s maken kost wel CO2. Daarom komt er iets bij.","Washing by hand causes almost no CO2. Making steel, a solar panel and batteries does. So a little is added."):T("Met de hand wassen kost bijna geen CO2. Staal maken kost wel CO2. Daarom komt er iets bij.","Washing by hand causes almost no CO2. Making steel does. So a little is added."))
   +'<h2>'+T("Waarom dan toch?","Then why do it?")+'</h2>'+P(k==="was"?T("Het is bedoeld voor lichter werk en minder water. We denken aan een derde minder water. Dat meten we eerst.","It is meant for lighter work and less water. We expect one third less water. We will measure that first."):T("Je hoeft niet meer met je handen te wringen. De pers gebruikt geen stroom.","You no longer wring by hand. The press uses no electricity."))
   +P('<b>'+T("Dit is een schatting.","This is an estimate.")+'</b> '+T("Het ligt tussen ","It lies between ")+W(c[2])+T(" en "," and ")+W(c[0])+T(" meer per jaar."," more a year."),"let")}
  return x+kn("#apparaten","app",T("Andere apparaten","Other devices"))}
@@ -202,16 +205,16 @@ reis:function(){var mx=S.VL[0]*3;return H(T("Werken op afstand","Working remotel
  +P('<b>'+T("Eerlijk:","To be honest:")+'</b> '+T("ons AI-getal is onzeker. Bij heel veel gebruik kan een jaar AI meer CO2 kosten dan één vlucht.","our AI number is uncertain. With very heavy use, a year of AI can cause more CO2 than one flight."),"let")},
 som:function(){if(AF)return H(T("Zo rekenen we","How we calculate"))+U([T("Een gezin gebruikt ongeveer <b>1,6 kg houtskool per dag</b>. Dat ligt tussen 1,2 en 2 kg.","A family uses about <b>1.6 kg of charcoal a day</b>. It lies between 1.2 and 2 kg."),T("We vergelijken met een gezin dat <b>alleen op houtskool</b> kookt.","We compare with a family that cooks <b>only on charcoal</b>."),T("<b>Eén pan of twee:</b> bij rijst met saus heb je twee pannen nodig. Met één pan op stroom blijft het vuur nodig voor de andere pan.","<b>One pot or two:</b> rice with sauce needs two pots. With one pot on electricity, you still need the fire for the other pot."),T("Hoeveel houtskool een apparaat vervangt, is <b>onze eigen schatting</b>.","How much charcoal a device replaces is <b>our own estimate</b>."),T("Een kleine generator gebruikt ongeveer <b>0,6 liter benzine per uur</b>.","A small generator uses about <b>0.6 litres of petrol an hour</b>.")])+"<h2>"+T("Bronnen","Sources")+"</h2>"+B.filter(function(b){return b[2]}).map(function(b){return '<a class="br" target="_blank" rel="noopener" href="'+b[0]+'">'+b[1]+'</a><br>'}).join("");return H(T("Zo rekenen we","How we calculate"))+P(T("We nemen steeds drie getallen: als het tegenzit, gewoon, en als het meezit.","We always use three numbers: if things go badly, normal, and if things go well."))
  +'<table><tr><th>'+T("Wat","What")+'</th><th>'+T("Drie getallen","Three numbers")+'</th></tr>'+[
- [T("Houtskool per gezin per dag","Charcoal per family per day"),S.HK," kg"],[T("CO2 per kilo houtskool, met het maken","CO2 per kilo of charcoal, including making it"),S.EF," kg"],[T("CO2 per kWh stroom in Ghana","CO2 per kWh of electricity in Ghana"),S.NET," kg"],[T("Stroom per dag, als je alles op stroom kookt","Electricity per day, if you cook everything on it"),S.KWH," kWh"]].map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1].map(function(x){return x.toLocaleString(NL?"nl-NL":"en-GB")}).join(" / ")+r[2]+'</td></tr>'}).join("")+'</table>'
+ [T("Houtskool per gezin per dag","Charcoal per family per day"),S.HK," kg"],[T("CO2 per kilo houtskool, met het maken","CO2 per kilo of charcoal, including making it"),S.EF," kg"],[T("CO2 per kWh stroom in Ghana","CO2 per kWh of electricity in Ghana"),S.NET," kg"],[T("Stroom per dag, als je alles op stroom kookt","Electricity per day, if you cook everything on it"),S.KWH," kWh"]].map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1].map(function(x){return x.toLocaleString(LOC)}).join(" / ")+r[2]+'</td></tr>'}).join("")+'</table>'
  +U([T("We vergelijken met een gezin dat <b>alleen op houtskool</b> kookt.","We compare with a family that cooks <b>only on charcoal</b>."),T("Een deel van het hout groeit terug. In Ghana groeit volgens de Verenigde Naties <b>35 van de 100 delen niet terug</b>. In ons gewone getal telt alleen dat deel mee voor het hout.","Part of the wood grows back. In Ghana, the United Nations says <b>35 of every 100 parts do not</b>. In our normal number, only that part of the wood counts."),T("Hoeveel houtskool een apparaat vervangt, is <b>onze eigen schatting</b>. Dat is het meest onzekere getal.","How much charcoal a device replaces is <b>our own estimate</b>. That is the most uncertain number."),T("<b>Eén pan of twee:</b> we schatten dat 25 van de 100 maaltijden in één pan passen. Bij de andere maaltijden spaart één pan op stroom maar een derde van de houtskool.","<b>One pot or two:</b> we estimate that 25 of every 100 meals fit in one pot. For the other meals, one pot on electricity saves only a third of the charcoal."),T("<b>Generator:</b> 0,6 liter benzine per uur, zes uur per dag. <b>Motoren met lampen:</b> 2 kWh per dag voor vier kleermakers.","<b>Generator:</b> 0.6 litres of petrol per hour, six hours a day. <b>Motors with lamps:</b> 2 kWh a day for four tailors."),T("Het maken van panelen, accu’s en staal verdelen we over de jaren dat ze meegaan. <b>Vervoer per schip</b> zit er nog niet in.","We spread the making of panels, batteries and steel over the years they last. <b>Shipping</b> is not included yet."),T("We rekenen met cijfers uit <b>Ghana</b>. In andere landen is het anders.","We use numbers from <b>Ghana</b>. Other countries are different.")])
- +'<h2>'+T("Bronnen","Sources")+'</h2>'+B.map(function(b){return '<a class="br" target="_blank" rel="noopener" href="'+b[0]+'">'+b[1]+'</a><br>'}).join("")+'<h2>'+T("Zie je een fout?","Do you see a mistake?")+'</h2><a class="k" href="mailto:happyelectra.africa@gmail.com?subject='+encodeURIComponent(T("Milieu: ik zie een fout","Environment: I see a mistake"))+'">'+T("Mail John","E-mail John")+'</a>'}
+ +'<h2>'+T("Bronnen","Sources")+'</h2>'+B.map(function(b){return '<a class="br" target="_blank" rel="noopener" href="'+b[0]+'">'+b[1]+'</a><br>'}).join("")+'<h2>'+T("Zie je een fout?","Do you see a mistake?")+'</h2><a class="k" href="mailto:happy.electra.africa@gmail.com?subject='+encodeURIComponent(T("Milieu: ik zie een fout","Environment: I see a mistake"))+'">'+T("Mail John","E-mail John")+'</a>'}
 };
 function teken(){var y=window.scrollY;toon(false);window.scrollTo(0,y)}
 M.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-e],[data-w]");if(!b)return;var w=b.dataset.w?"w":"e",v=b.dataset[w];if(w==="e"){EH=v;try{sessionStorage.setItem("he_eenheid",v)}catch(x){}}else WT=v;teken();var n=M.querySelector("[data-"+w+'="'+v+'"]');if(n)n.focus({preventScroll:true})});
 function toon(f){var h=location.hash.slice(1); if(AF&&/^(ai|reis|pan)$/.test(h)) h=""; var d=h.slice(0,2)==="d-"&&D[h.slice(2)]; M.innerHTML=d?toestel(h.slice(2)):(X[h]||X[""])(); if(!h) M.insertAdjacentHTML("beforeend",'<button type="button" class="k" id="ander"><span>'+(AF?T("Ik woon in Nederland of elders","I live in the Netherlands or elsewhere"):T("Ik woon in Afrika","I live in Africa"))+'<small>'+(AF?T("Dan vergelijk je met vliegen en bomen","Then you compare with flying and trees"):T("Dan zie je houtskool en benzine","Then you see charcoal and petrol"))+'</small></span></button>'), $("ander").onclick=function(){REG=AF?"nl":"af";AF=!AF;toon(true)};
  $("terug").style.visibility=h?"":"hidden"; window.scrollTo(0,0); var k=M.querySelector("h1"); if(f&&k) k.focus({preventScroll:true})}
-$("terug").textContent=T("◀ Terug","◀ Back"); $("site").textContent=T("Hele website","Whole website"); $("site").href="../?lang="+encodeURIComponent(LG); $("taal").textContent=NL?"English":"Nederlands";
-$("taal").onclick=function(){q.set("lang",NL?"en":"nl");q.set("voor",REG);location.href="?"+q.toString()+location.hash};
+$("terug").textContent=T("◀ Terug","◀ Back"); $("site").textContent=T("Hele website","Whole website"); $("site").href="../?lang="+encodeURIComponent(LG); $("taal").value=NL?"nl":TX?TL:"en"; $("taal").setAttribute("aria-label",T("Taal","Language"));
+$("taal").onchange=function(){q.set("lang",this.value);q.set("voor",REG);location.href="?"+q.toString()+location.hash};
 $("terug").onclick=function(){var h=location.hash;location.hash=(h.slice(0,3)==="#d-"||h==="#pan")?"apparaten":""};
 window.addEventListener("hashchange",function(){toon(true)}); toon(false);
 })();
