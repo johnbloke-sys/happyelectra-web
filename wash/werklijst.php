@@ -3,13 +3,12 @@
  * Claude houdt deze lijst bij elke versie bij. Klaar? Dan gaat de regel weg. Een code (eerste veld) nooit hergebruiken.
  * Deze code is openbaar: zet hier nooit namen van mensen of geheimen. Alleen John ziet het scherm (wash/beheer.php). */
 function he_veiligprompt() { return "Je controleert de veiligheid van Hi Happy Electra. Wij verhuren kookapparaten en wasmachines op binnenplaatsen in Kumasi, Kitale, Conakry, Dakar, Lagos, Nairobi, Kampala en Kigali. Schrijf in eenvoudig Nederlands.\n\nLEES\nWerkdocument 3 (3): 04.27 Aarde, 04.28 Bouwhulp, 04.29 Ontwerp assistenten, 04.30 Toets, 06.19 Reactie Neon High, 02.03 BOM Kookapparaten en 02.26 Boorlijst staal.\nBestand Kennis van Ama en Kofi: Koken en Elektriciens.\nSite: happyelectra.africa.\nOpen nooit het tabblad Creds en geen tabbladen met namen of contacten.\n\nZOEK\n1. Wat is er sinds de vorige controle veranderd in kennis, normen, producten of prijzen?\n2. Wat is bij ons gevaarlijk, fout of verouderd?\n3. Waar spreken twee teksten elkaar tegen?\n4. Welke betaalbare oplossing werkt in onze steden, met onderdelen die daar te koop zijn?\n\nZO WERK JE\n- Noem bij elk probleem meteen een haalbare oplossing. Een probleem zonder oplossing helpt niemand.\n- Schrijf met respect. Elektriciens en bouwers in Afrika zijn vakmensen. Leg geen norm op, maar leg uit wat hij oplost.\n- Zeg bij elk punt: gemeten, geschat of mening. Geef de link en de datum.\n- Niets gevonden? Schrijf: niet gevonden, en waar je zocht. Verzin niets.\n- Vat niets samen als het over gevaar gaat. Schrijf het volledig op.\n- Verander zelf niets. Stuur niemand een bericht.\n\nEINDIG MET\nDe 3 belangrijkste punten, met per punt een meerkeuzevraag voor John."; }
-function he_werklijst() { return ['op' => '24 december 2026', 'v' => '0.354', 'lijst' => [
+function he_werklijst() { return ['op' => '24 december 2026', 'v' => '0.355', 'lijst' => [
   ['john', 'Jij: kan nu', [
     ['carbon', 'Carbon weer aanzetten zodra hij tokens heeft', 'Kan vanaf vrijdag 25 december. Zeg: ga verder waar je was. Nog te doen: winkelprijzen van aardlekschakelaars en prijzen voor extra inkomsten, per stad. Zijn antwoord plak je in de chat van Claude.'],
-    ['neonhigh', 'Vragen aan Neon High stellen', 'De tekst staat in 3 (3), tabblad 07.28. Kopieer hem in de chat van Gemini.'],
-    ['lezen', 'Tabbladen nakijken in de Google Sheet', 'Pas als Carbon klaar is, dan hoef je maar één keer te lezen. Werkdocument 3 (3): 06.19 Reactie Neon High, 04.27 Aarde, 04.28 Bouwhulp en 04.29 Ontwerp assistenten.'],
-    ['aardtekst', 'Nieuwe tekst over aarde: ja of nee', 'Vriendelijker, met oplossingen voorop. Staat klaar, nog niet live. Kies in de chat.'],
-    ['bout3d', '3D: bouten en gaten laten nakijken', 'Door een metaalbewerker. Open punten staan in 3 (3), tabblad 02.26.'],
+    ['lezen', 'Tabbladen nakijken in de Google Sheet', 'Begin bij de inkomsten: 01.20, 01.21 en 01.22. Daarna 06.20 Reactie Neon High 2 en 04.27 Aarde, deel 17. De rest als Carbon klaar is.'],
+    ['veiligsessie', 'Nieuwe sessie over veiligheid starten', 'Kopieer de tekst uit 3 (3), tabblad 07.30, in een nieuwe chat met Opus 5.6 Extra.'],
+    ['bout3d', '3D: bouten en gaten laten nakijken', 'Door een metaalbewerker. Nog niet boren: 64 gaten zitten te dicht bij de hoek. Open punten staan in 3 (3), tabblad 02.26.'],
     ['tafelmaat', 'Maten van de tafeltjes voor de Alles-Koker opschrijven', 'Er zijn verschillende hoogtes. Per tafel: hoogte, breedte, diepte en voor welk model.'],
     ['blokjes', 'Blokjes tegen draaien van de pan testen', 'Met stevig deeg, zoals banku of fufu.'],
     ['bot', 'Ama en Kofi: nog niet aanzetten in n8n', 'Eerst kies je het ontwerp van de assistenten. Daarna komt er een nieuwe versie.'],
@@ -47,7 +46,8 @@ function he_werklijst() { return ['op' => '24 december 2026', 'v' => '0.354', 'l
     ['trailer', 'Trailer laten zien aan 2 of 3 mensen uit de doelgroep', 'Vraag: wat heb je onthouden?'],
   ]],
   ['claude', 'Claude: kan nu', [
-    ['aardvert', 'Teksten over aarde vertalen', 'Nu Nederlands en Engels. Daarna Frans, Spaans, Swahili, Twi en Susu.'],
+    ['aardvert', 'Teksten over stroom in Twi en Susu vertalen', 'Alleen samen met iemand die de taal spreekt. Tot dan: Engels in Kumasi en Frans in Conakry.'],
+    ['geefvert', 'Geef dit door: posters in Spaans en Swahili', 'De posters zijn plaatjes. Nu Nederlands, Engels en Frans.'],
     ['bouwhulp', 'Bouwhulp per stap, met een foto bij de belangrijke stappen', 'Eerst voor de Alles-Koker Start, daarna voor de andere machines.'],
     ['veilig', 'Instructiefilm: Stop. Eerst veilig.', 'Een elektricien kijkt hem na.'],
     ['toets', 'Instructiefilm: de toets van 3 dagen', ''],
