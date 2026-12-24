@@ -4,7 +4,7 @@
  * Deze code is openbaar: zet hier nooit namen van mensen of geheimen. Alleen John ziet het scherm (wash/beheer.php). */
 function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.352', 'lijst' => [
   ['john', 'Jij: kan nu', [
-    ['bot', 'Ama en Kofi aanzetten in n8n', 'Bestand versie 5. Maak een nieuwe Telegram-bot, kies je sleutels en stuur zelf /john.'],
+    ['bot', 'Ama en Kofi aanzetten in n8n', 'Bestand versie 6. Maak een nieuwe Telegram-bot, kies je sleutels en stuur zelf /john.'],
     ['sleutels', 'n8n opruimen', 'De punten staan in de chat van 23 december.'],
     ['twintig', 'Ama en Kofi: 20 vragen stellen', '10 aan Ama, 10 aan Kofi. Ook 5 gesproken.'],
     ['tien', 'Tien teksten nakijken', 'Knop Teksten nakijken op het scherm Vandaag.'],
