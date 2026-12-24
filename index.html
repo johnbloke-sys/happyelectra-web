@@ -263,8 +263,8 @@ details summary{min-height:44px;display:list-item;padding-top:10px;padding-botto
 .s7star.on{color:#f2a900;background:#fff3cc}
 .s7ok{margin:12px 0 0;font-weight:600}
 </style>
-<script src="rekenhart.js?v=0.362"></script><script src="teller.js?v=0.362"></script>
-<script src="games/punten.js?v=0.362"></script><script src="wassom.js?v=0.362"></script><script src="veranderd.js?v=0.362"></script><script src="mijlpalen.js?v=0.362"></script><script src="taaltickets.js?v=0.362"></script>
+<script src="rekenhart.js?v=0.363"></script><script src="teller.js?v=0.363"></script>
+<script src="games/punten.js?v=0.363"></script><script src="wassom.js?v=0.363"></script><script src="veranderd.js?v=0.363"></script><script src="mijlpalen.js?v=0.363"></script><script src="taaltickets.js?v=0.363"></script>
 <script>/* 0.176 (besluit John 12-12): één bron. RKB(blok, sleutel, reserve) = basis uit het Rekenhart; RKnl/RKen = getal met komma of punt */
 window.RKB=function(b,k,d){ try{ var x=window.HE_REKENHART[b][k]||window.HE_REKENHART.heet[k]; return (x&&typeof x.basis==="number"&&isFinite(x.basis))?x.basis:d; }catch(e){ return d; } };
 window.RKK=function(){ try{ var k=window.HE_REKENHART.algemeen.koers.basis; if(k>0) return k; }catch(e){} try{ var k2=window.HE_REKENHART.koers; if(k2>0) return k2; }catch(e){} return 13; };
@@ -1182,9 +1182,9 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
         +'<p style="margin:0">'+belzin().replace(/^(Elke dinsdag|Every Tuesday|Chaque mardi|Cada martes|Kila Jumanne|Benada biara|Talaata o talaata)/,'<b>$1</b>')+'</p></details>'
         +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">'
         /* 0.256 (John 17-12): originele iconen van WhatsApp en Telegram (bestanden in img/, niet nagetekend); de naam staat voor de voorleeshulp in aria-label */
-        +'<a class="btn heci" href="'+WA+'" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><img src="img/whatsapp.svg?v=0.362" alt="" width="36" height="36"></a>'
+        +'<a class="btn heci" href="'+WA+'" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><img src="img/whatsapp.svg?v=0.363" alt="" width="36" height="36"></a>'
         +'<a class="btn heci" href="mailto:'+MAIL+'" aria-label="E-mail" title="E-mail"><span class="hico hico-envelop" aria-hidden="true"></span></a>'
-        +'<a class="btn heci" href="https://t.me/JohnHappyElectraAfrica" target="_blank" rel="noopener" translate="no" aria-label="Telegram" title="Telegram"><img src="img/telegram.svg?v=0.362" alt="" width="36" height="36"></a>'
+        +'<a class="btn heci" href="https://t.me/JohnHappyElectraAfrica" target="_blank" rel="noopener" translate="no" aria-label="Telegram" title="Telegram"><img src="img/telegram.svg?v=0.363" alt="" width="36" height="36"></a>'
         +'</div></div>';
     }
     var j=document.getElementById('contactjump'); if(j&&j.dataset.l!==lg()){ j.dataset.l=lg(); j.innerHTML='<span class="hico hico-ballon" aria-hidden="true" style="margin:0;width:24px;height:24px;background:var(--sun,#e0a019)"></span>'+t(0); }
@@ -1208,8 +1208,8 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
  function datum(d,l){ var p=d.split('-'), m=(MND[l]||MND.en)[(+p[1])-1]; var t=p[2]?((+p[2])+' '+m+' '+p[0]):(m+' '+p[0]); return t.charAt(0).toUpperCase()+t.slice(1); }
  var UPD={nl:'Bijgewerkt',en:'Updated',fr:'Mis à jour',es:'Actualizado',sw:'Imesasishwa',tw:'Wɔasiesie',su:'Masaraxi'};
  var VER={nl:'Versie',en:'Version',fr:'Version',es:'Versión',sw:'Toleo',tw:'Version',su:'Version'};
- var DT={nl:"14:48, 24 december 2026",en:"14:48, 24 December 2026",fr:"14:48 24 déc. 2026",es:"14:48 24 dic. 2026",sw:"14:48 24 Des 2026",tw:"14:48 24 Ɔpɛnimma 2026",su:"14:48 24 Desanburu 2026"};
- var VNUM='0.362';
+ var DT={nl:"15:34, 24 december 2026",en:"15:34, 24 December 2026",fr:"15:34 24 déc. 2026",es:"15:34 24 dic. 2026",sw:"15:34 24 Des 2026",tw:"15:34 24 Ɔpɛnimma 2026",su:"15:34 24 Desanburu 2026"};
+ var VNUM='0.363';
  window.__heStamp=function(){ var l=lg(); return (DT[l]||DT.en).replace(/^\S+\s/,''); };
  /* 0.189 (besluit John 12-12): alleen mijlpalen die bezoekers merken; bron tabblad '04.19 Mijlpalen site (bezoekers)', bestand mijlpalen.js */
  var LOG=window.HE_MIJLPALEN||[];
@@ -1593,7 +1593,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
  }
  var b3=document.getElementById('bb-3d'); 
  /* 21-11-2026: 3D-pagina opent in een scherm boven de pagina (claude.ai blokkeert 3d.html als eigen tabblad) */
- var D3=null; var D3_SL={pers:'press',was:'washer',naai:'sewing-hub',besch:'all-protector',start:'all-cooker-start',prem:'all-cooker-premium',kist:'sun-cooker',tap:'suntap'}; function open3d(h){ if(window.__heRouter&&!window.__heRouter.busy()) window.__heRouter.push(h&&D3_SL[h]?('3d/'+D3_SL[h]):'3d'); var tx=function(s){ var old0=document.getElementById('d3ov'); if(old0) old0.remove(); var o=document.createElement('div'); o.id='d3ov'; o.dataset.m=h||''; o.style.cssText='position:fixed;inset:0;z-index:100000;background:#fff;display:flex;flex-direction:column'; var bar=document.createElement('div'); bar.style.cssText='flex:none;padding:8px 10px;background:#eef2ff;border-bottom:1px solid #9aa7b8;display:flex;justify-content:flex-start'; var x=document.createElement('button'); x.type='button'; x.textContent=(nl()?'◀ Terug':'◀ Back'); x.style.cssText='font:inherit;font-weight:700;min-height:44px;padding:0 16px;border:2px solid #1e293b;border-radius:12px;background:#fff;color:#1e293b'; var cl=function(){ if(window.__heRouter&&!window.__heRouter.busy()&&/^3d(\/|$)/.test(window.__heRouter.cur())){ window.__heRouter.back(); return; } if(o.parentNode)o.parentNode.removeChild(o); document.body.style.overflow=''; }; x.onclick=cl; bar.appendChild(x); var f=document.createElement('iframe'); f.style.cssText='flex:1;border:0;width:100%'; f.setAttribute('title','3D'); var _lg=lg(); s=s.replace(/location\.hash\.slice\(1\)/g,'(window.__H||"")').replace('history.replaceState(null,"","#"+b.dataset.m);','try{history.replaceState(null,"","#"+b.dataset.m)}catch(_){}').replace('<head>','<head><script>window.__H='+JSON.stringify(h||'')+';window.__LANG='+JSON.stringify(_lg)+';<\/script>'); f.srcdoc=s; o.appendChild(bar); o.appendChild(f); document.body.appendChild(o); document.body.style.overflow='hidden'; }; if(D3){ tx(D3); } else { fetch('3d.html?v=0.362').then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(s){ D3=s; tx(s); }).catch(function(){ var m={nl:'Dit werkt nog niet zonder internet. Probeer het opnieuw als je weer internet hebt.',en:'This does not work without internet yet. Try again when you are back online.',fr:'Ceci ne fonctionne pas encore sans internet. Réessayez quand vous aurez de nouveau internet.',es:'Esto todavía no funciona sin internet. Inténtalo de nuevo cuando tengas internet.',sw:'Hii bado haifanyi kazi bila intaneti. Jaribu tena ukipata intaneti.',tw:'Intanɛt nni hɔ a, eyi nnya nyɛ adwuma. San sɔ hwɛ berɛ a wowɔ intanɛt.',su:'Yi mu walima fɔlɔ xa ɛntɛrɛnɛti mu na. A matɔ sɔnɔn xa ɛntɛrɛnɛti na.'}; tx('<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;padding:32px 20px;font:700 17px/1.5 system-ui,sans-serif;text-align:center;color:#1d2433"><p role="status">'+(m[lg()]||m.en)+'</p></body></html>'); }); } }
+ var D3=null; var D3_SL={pers:'press',was:'washer',naai:'sewing-hub',besch:'all-protector',start:'all-cooker-start',prem:'all-cooker-premium',kist:'sun-cooker',tap:'suntap'}; function open3d(h){ if(window.__heRouter&&!window.__heRouter.busy()) window.__heRouter.push(h&&D3_SL[h]?('3d/'+D3_SL[h]):'3d'); var tx=function(s){ var old0=document.getElementById('d3ov'); if(old0) old0.remove(); var o=document.createElement('div'); o.id='d3ov'; o.dataset.m=h||''; o.style.cssText='position:fixed;inset:0;z-index:100000;background:#fff;display:flex;flex-direction:column'; var bar=document.createElement('div'); bar.style.cssText='flex:none;padding:8px 10px;background:#eef2ff;border-bottom:1px solid #9aa7b8;display:flex;justify-content:flex-start'; var x=document.createElement('button'); x.type='button'; x.textContent=(nl()?'◀ Terug':'◀ Back'); x.style.cssText='font:inherit;font-weight:700;min-height:44px;padding:0 16px;border:2px solid #1e293b;border-radius:12px;background:#fff;color:#1e293b'; var cl=function(){ if(window.__heRouter&&!window.__heRouter.busy()&&/^3d(\/|$)/.test(window.__heRouter.cur())){ window.__heRouter.back(); return; } if(o.parentNode)o.parentNode.removeChild(o); document.body.style.overflow=''; }; x.onclick=cl; bar.appendChild(x); var f=document.createElement('iframe'); f.style.cssText='flex:1;border:0;width:100%'; f.setAttribute('title','3D'); var _lg=lg(); s=s.replace(/location\.hash\.slice\(1\)/g,'(window.__H||"")').replace('history.replaceState(null,"","#"+b.dataset.m);','try{history.replaceState(null,"","#"+b.dataset.m)}catch(_){}').replace('<head>','<head><script>window.__H='+JSON.stringify(h||'')+';window.__LANG='+JSON.stringify(_lg)+';<\/script>'); f.srcdoc=s; o.appendChild(bar); o.appendChild(f); document.body.appendChild(o); document.body.style.overflow='hidden'; }; if(D3){ tx(D3); } else { fetch('3d.html?v=0.363').then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(s){ D3=s; tx(s); }).catch(function(){ var m={nl:'Dit werkt nog niet zonder internet. Probeer het opnieuw als je weer internet hebt.',en:'This does not work without internet yet. Try again when you are back online.',fr:'Ceci ne fonctionne pas encore sans internet. Réessayez quand vous aurez de nouveau internet.',es:'Esto todavía no funciona sin internet. Inténtalo de nuevo cuando tengas internet.',sw:'Hii bado haifanyi kazi bila intaneti. Jaribu tena ukipata intaneti.',tw:'Intanɛt nni hɔ a, eyi nnya nyɛ adwuma. San sɔ hwɛ berɛ a wowɔ intanɛt.',su:'Yi mu walima fɔlɔ xa ɛntɛrɛnɛti mu na. A matɔ sɔnɔn xa ɛntɛrɛnɛti na.'}; tx('<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;padding:32px 20px;font:700 17px/1.5 system-ui,sans-serif;text-align:center;color:#1d2433"><p role="status">'+(m[lg()]||m.en)+'</p></body></html>'); }); } }
  function openWorkshops(){ if(window.__heRouter&&!window.__heRouter.busy()) window.__heRouter.push('workshops'); var old0=document.getElementById('wsov'); if(old0) old0.remove(); var o=document.createElement('div'); o.id='wsov'; o.style.cssText='position:fixed;inset:0;z-index:100000;background:#fbf7ef;display:flex;flex-direction:column'; var bar=document.createElement('div'); bar.style.cssText='flex:none;padding:8px 10px;background:#fff6df;border-bottom:3px solid #1b1433;display:flex;justify-content:flex-start;align-items:center;gap:10px'; var x=document.createElement('button'); x.type='button'; x.textContent=(nl()?'◀ Terug':'◀ Back'); x.style.cssText='font:inherit;font-weight:700;min-height:44px;padding:0 16px;border:2px solid #1b2030;border-radius:12px;background:#fff;color:#1b2030;cursor:pointer'; var cl=function(){ if(window.__heRouter&&!window.__heRouter.busy()&&window.__heRouter.cur()==='workshops'){ window.__heRouter.back(); return; } if(o.parentNode)o.parentNode.removeChild(o); document.body.style.overflow=''; }; x.onclick=cl; bar.appendChild(x); var f=document.createElement('iframe'); f.style.cssText='flex:1;border:0;width:100%'; f.setAttribute('title','Happy Electra Workshops'); f.src='workshops/index.html?lang='+encodeURIComponent(lg()); o.appendChild(bar); o.appendChild(f); document.body.appendChild(o); document.body.style.overflow='hidden'; }
  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href^="3d.html"]'); if(a){ e.preventDefault(); open3d((a.getAttribute('href').split('#')[1])||''); } },true);
  window.__open3d=open3d; if(b3) b3.onclick=function(e){ if(e&&e.preventDefault)e.preventDefault(); open3d(''); };
@@ -1828,7 +1828,7 @@ const trFill=(tpl,src)=>{ const s=String(src).replace(/<[^>]*>/g,""), cur=s.matc
 const TRX=(src,l)=>{ if(!l||!TRL[l]||typeof src!=="string"||!src) return null; if(/<(li|ul|ol|table|tr|td|div|h3)\b/i.test(src)) return null; const e=TRL[l][trKey(src)]; return e?trFill(e,src):null; };
 /* 0.298: de Engelse teksten noemen nu 8 steden; tot de vertaalronde houden de 5 andere talen hun bestaande vertaling (nieuwe sleutel -> oude vertaling) */
 function stadSleutels(t){ Object.keys(t).forEach(k=>{ const q=trKey(k); if(q!==k&&!(q in t)) t[q]=t[k]; }); /* 0.300: ook FCFA, USh, RWF en ₦ tellen als munt */ const R=[['Work for young adults (Kumasi, Kitale, Conakry)','Work for young adults (8 cities)'],['in Kumasi, Kitale, Conakry and Dakar','in 8 African cities'],['Measured in Kumasi, Kitale, Conakry and Dakar','Progress of the measurements in our 8 cities'],['people who like to help build solar power in Kumasi, Kitale, Conakry and Dakar','people who like to help build solar power in Africa'],['in four cities (Kumasi, Conakry, Kitale and Dakar)','in 8 African cities'],['our four pilot cities','our 8 cities'],['Why four cities?','Why 8 cities?'],['Ready to use in 4 cities and 7 languages:','Ready to use in 8 cities and 7 languages:']]; Object.keys(t).forEach(k=>R.forEach(([o,n])=>{ if(k.includes(o)){ const q=trKey(k.replace(o,n)); if(!(q in t)) t[q]=t[k]; } })); }
-function ensureTR(){ ["tw","sw","su","es","fr"].forEach(l=>{ if((uiLang===l||lang===l)&&!TRL[l]&&!TRLOAD[l]){ TRLOAD[l]=1; const s=document.createElement("script"); s.src="tr_"+l+".js?v=0.362"; s.onload=()=>{ try{ TRL[l]=(window.__TRL||{})[l]||{}; stadSleutels(TRL[l]); const ln=document.getElementById("langnote"); if(ln){ ln.hidden=true; ln.textContent=""; } applyAll(); if(window.__draw7) window.__draw7(); if(window.__heRouter) setTimeout(window.__heRouter.refreshTitle,60); }catch(e){} }; s.onerror=()=>{ TRL[l]={}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=false; ln.textContent=({fr:"La traduction n’a pas pu se charger sans internet. Connectez-vous une fois pour la garder sur votre téléphone.",es:"La traducción no se pudo cargar sin internet. Conéctate una vez para guardarla en tu teléfono.",sw:"Tafsiri haikuweza kupakia bila intaneti. Unganisha mara moja ili ihifadhiwe kwenye simu yako.",tw:"Nkyerɛaseɛ no antumi amma a intanɛt nni hɔ. Fa wo ho bɔ intanɛt mpɛn baako na ɛbɛtena wo telefon so.",su:"Xui maliga mu nɔxi faade internɛti mu na. Internɛti sɔtɔ sanya keren alako a xa lu i xa telefɔni ma."})[l]||"Translation file could not load offline. Reconnect once to keep it on your phone."; } }; document.head.appendChild(s); } }); }
+function ensureTR(){ ["tw","sw","su","es","fr"].forEach(l=>{ if((uiLang===l||lang===l)&&!TRL[l]&&!TRLOAD[l]){ TRLOAD[l]=1; const s=document.createElement("script"); s.src="tr_"+l+".js?v=0.363"; s.onload=()=>{ try{ TRL[l]=(window.__TRL||{})[l]||{}; stadSleutels(TRL[l]); const ln=document.getElementById("langnote"); if(ln){ ln.hidden=true; ln.textContent=""; } applyAll(); if(window.__draw7) window.__draw7(); if(window.__heRouter) setTimeout(window.__heRouter.refreshTitle,60); }catch(e){} }; s.onerror=()=>{ TRL[l]={}; const ln=document.getElementById("langnote"); if(ln){ ln.hidden=false; ln.textContent=({fr:"La traduction n’a pas pu se charger sans internet. Connectez-vous une fois pour la garder sur votre téléphone.",es:"La traducción no se pudo cargar sin internet. Conéctate una vez para guardarla en tu teléfono.",sw:"Tafsiri haikuweza kupakia bila intaneti. Unganisha mara moja ili ihifadhiwe kwenye simu yako.",tw:"Nkyerɛaseɛ no antumi amma a intanɛt nni hɔ. Fa wo ho bɔ intanɛt mpɛn baako na ɛbɛtena wo telefon so.",su:"Xui maliga mu nɔxi faade internɛti mu na. Internɛti sɔtɔ sanya keren alako a xa lu i xa telefɔni ma."})[l]||"Translation file could not load offline. Reconnect once to keep it on your phone."; } }; document.head.appendChild(s); } }); }
 function trDOM(){ TRDONE.forEach(n=>{ if(n.__o!==undefined&&n.isConnected&&n.nodeValue===n.__t) n.nodeValue=n.__o; }); TRDONE.clear(); const l=uiLang; if(!TRL[l]||l==="en"||l==="nl") return; const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const v=n.nodeValue; if(!v||v.trim().length<3) return NodeFilter.FILTER_REJECT; const p=n.parentNode; if(!p||/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(p.tagName)) return NodeFilter.FILTER_REJECT; if(p.closest&&p.closest('.notr')) return NodeFilter.FILTER_REJECT; return NodeFilter.FILTER_ACCEPT; }}); const list=[]; let n; while((n=w.nextNode())) list.push(n); list.forEach(n=>{ const v=n.nodeValue, lead=v.match(/^\s*/)[0], trail=v.match(/\s*$/)[0], core=v.trim(); let r=TRX(core,l); /* 19-11-2026: was const: de zin-voor-zin vertaling gaf een fout en brak alle vertalingen af */ if(!r&&core.length>18){ /* 30-10-2026: gemengde tekstknoop (deels vertaald, deels Engels): per zin vertalen */ const ps=core.split(/(?<=[.!?])(?=[A-ZÁÉÍÓÚÑÀÂÊÔÇ¡¿])|(?<=[.!?])\s+/); if(ps.length>1){ let ch=false; const o=ps.map(p=>{ const q=TRX(p.trim(),l); if(q){ ch=true; return q; } return p; }); if(ch) r=o.join(" "); } } if(!r){ const mn=core.match(/^(\d+\. )(.+)$/); if(mn){ const q=TRX(mn[2],l); if(q) r=mn[1]+q; } } /* 0.303: genummerde vraag in het overzicht */ if(r&&r!==core){ n.__o=v; n.nodeValue=lead+r+trail; n.__t=n.nodeValue; TRDONE.add(n); } }); document.querySelectorAll("[aria-label],[title],[placeholder]").forEach(el=>{ ["aria-label","title","placeholder"].forEach(at=>{ const cur=el.getAttribute(at); if(!cur||cur.trim().length<3) return; const ok="__oa_"+at; if(el[ok]===undefined) el[ok]=cur; const r=TRX(el[ok].trim(),l); if(r&&r!==cur) el.setAttribute(at,r); }); }); }
 const t = k => { if(TX[uiLang]&&TX[uiLang][k]!==undefined) return TX[uiLang][k]; if(lang==="tw"){ const x=TRX(T.en[k],"tw"); if(x) return x; if(T.tw[k]!==undefined) return T.tw[k]; twMiss("t:"+k); return T.en[k]||k; } if(lang==='en'&&uiLang!=='en'){ const x=TRX(T.en[k],uiLang); if(x) return x; } return (T[lang] && T[lang][k]) || T.nl[k] || k; };
 const Xl=(a,b,c)=>lang==="nl"?a:(lang==="tw"?(TRX(b,"tw")||((c===undefined||c==="")?(twMiss(a),b):c)):(TRX(b,uiLang)||b)); /* 30-10-2026: vertaalbestanden eerst; lege Twi-tekst valt terug op Engels */
@@ -5080,9 +5080,9 @@ function doelHtml(){ /* 0.258 (besluit John 17-12): eigen knop Ons doel nu; ook 
   +'<p><b>'+(nl?'Wij zoeken in jouw wijk 3 binnenplaatsen waar vrouwen kleren wassen voor klanten én geschikte naai-ateliers (kleermakers) — beide zijn even belangrijk.':'In your area we are looking for 3 compounds where women wash clothes for customers and suitable sewing workshops (tailors) — both are equally important.')+'</b> '+(nl?'Ken je zo’n plek? Vul de korte vragenlijst in.':'Do you know such a place? Fill in the short question list.')+'</p>'
   +'<button type="button" class="btn primary" id="fase1go">'+(nl?'Ik ken een binnenplaats ▶':'I know a compound ▶')+'</button> <button type="button" class="btn primary" id="fase1ate">'+(nl?'Ik ken een naai-atelier ▶':'I know a sewing workshop ▶')+'</button>'
   +'<p class="note">'+(nl?'Je krijgt een kleine vergoeding als je alle vragen over een binnenplaats of naai-atelier invult. Past de plek? Dan kun je er ook op bezoek gaan, voor een hogere vergoeding.':'You receive a small fee when you fill in all the questions about a compound or sewing workshop. Does the place fit? Then you can also visit it, for a higher fee.')+'</p></section>'
-  +'<section class="rbox"><h3>'+(nl?'Een wandeling door de wijk':'A walk through the neighbourhood')+'</h3><p>'+(nl?'Een film van 52 seconden, met straatgeluid. Je ziet de zandweg, de markt, twee naai-ateliers en de grote weg.':'A film of 52 seconds, with street sounds. You see the dirt road, the market, two sewing workshops and the main road.')+'</p><a class="filmkaart" href="film/straat.html?lang='+encodeURIComponent((window.curUILang&&window.curUILang())||'en')+'"><img src="film/kaart/straat-'+((window.curUILang&&{nl:'nl',fr:'fr'}[window.curUILang()])||'en')+'.webp?v=0.362" alt="" width="135" height="240" loading="lazy"><b>'+(nl?'Kijk de film':'Watch the film')+'</b></a></section>'
-  +'<section class="rbox"><h3>'+(nl?'Zo bekijk je een binnenplaats':'How to look at a compound')+'</h3><p>'+(nl?'Een film van 1 minuut, zonder woorden. Vraag eerst of het mag. Maak dan een foto.':'A film of 1 minute, without words. First ask permission. Then take a photo.')+'</p><a class="filmkaart" href="film/binnenplaats.html?lang='+encodeURIComponent((window.curUILang&&window.curUILang())||'en')+'"><img src="film/kaart/plaats-'+((window.curUILang&&{nl:'nl',fr:'fr'}[window.curUILang()])||'en')+'.webp?v=0.362" alt="" width="135" height="240" loading="lazy"><b>'+(nl?'Kijk de film ▶':'Watch the film ▶')+'</b></a></section>'
-  +'<section class="rbox"><h3>'+(nl?'Zo praat je met een kleermaker':'How to talk with a tailor')+'</h3><p>'+(nl?'Een film van 43 seconden. Je ziet waar je op let bij het wiel, de riem en de trapper.':'A film of 43 seconds. You see what to look at: the wheel, the belt and the pedal.')+'</p><a class="filmkaart" href="film/kleermaker.html?lang='+encodeURIComponent((window.curUILang&&window.curUILang())||'en')+'"><img src="film/kaart/naai-'+((window.curUILang&&{nl:'nl',fr:'fr'}[window.curUILang()])||'en')+'.webp?v=0.362" alt="" width="135" height="240" loading="lazy"><b>'+(nl?'Kijk de film ▶':'Watch the film ▶')+'</b></a></section>'
+  +'<section class="rbox"><h3>'+(nl?'Een wandeling door de wijk':'A walk through the neighbourhood')+'</h3><p>'+(nl?'Een film van 52 seconden, met straatgeluid. Je ziet de zandweg, de markt, twee naai-ateliers en de grote weg.':'A film of 52 seconds, with street sounds. You see the dirt road, the market, two sewing workshops and the main road.')+'</p><a class="filmkaart" href="film/straat.html?lang='+encodeURIComponent((window.curUILang&&window.curUILang())||'en')+'"><img src="film/kaart/straat-'+((window.curUILang&&{nl:'nl',fr:'fr'}[window.curUILang()])||'en')+'.webp?v=0.363" alt="" width="135" height="240" loading="lazy"><b>'+(nl?'Kijk de film':'Watch the film')+'</b></a></section>'
+  +'<section class="rbox"><h3>'+(nl?'Zo bekijk je een binnenplaats':'How to look at a compound')+'</h3><p>'+(nl?'Een film van 1 minuut, zonder woorden. Vraag eerst of het mag. Maak dan een foto.':'A film of 1 minute, without words. First ask permission. Then take a photo.')+'</p><a class="filmkaart" href="film/binnenplaats.html?lang='+encodeURIComponent((window.curUILang&&window.curUILang())||'en')+'"><img src="film/kaart/plaats-'+((window.curUILang&&{nl:'nl',fr:'fr'}[window.curUILang()])||'en')+'.webp?v=0.363" alt="" width="135" height="240" loading="lazy"><b>'+(nl?'Kijk de film ▶':'Watch the film ▶')+'</b></a></section>'
+  +'<section class="rbox"><h3>'+(nl?'Zo praat je met een kleermaker':'How to talk with a tailor')+'</h3><p>'+(nl?'Een film van 43 seconden. Je ziet waar je op let bij het wiel, de riem en de trapper.':'A film of 43 seconds. You see what to look at: the wheel, the belt and the pedal.')+'</p><a class="filmkaart" href="film/kleermaker.html?lang='+encodeURIComponent((window.curUILang&&window.curUILang())||'en')+'"><img src="film/kaart/naai-'+((window.curUILang&&{nl:'nl',fr:'fr'}[window.curUILang()])||'en')+'.webp?v=0.363" alt="" width="135" height="240" loading="lazy"><b>'+(nl?'Kijk de film ▶':'Watch the film ▶')+'</b></a></section>'
   +'<section class="rbox"><h3>'+(nl?'Waarom eerst de plek?':'Why the place first?')+'</h3>'
   +'<p>'+(nl?'Kleren wassen met de hand is zwaar werk. Een wasmachine op zonnestroom kan helpen, maar alleen op een plek die past.':'Washing clothes by hand is heavy work. A solar washing machine can help, but only in a place that fits.')+'</p>'
   +'<p><b>'+(nl?'Een goede binnenplaats heeft:':'A good compound has:')+'</b></p><ul>'
@@ -6961,7 +6961,7 @@ window.__johnJump=function(mode){
           cb.style.cssText="min-height:44px;padding:6px 14px;border:2px solid #2a78d6;border-radius:10px;background:#fff;color:#1d2433;font:700 14.5px system-ui,sans-serif;cursor:pointer;flex:none";
           cb.onclick=function(){ if(window.__heStopAllAudio) window.__heStopAllAudio(); ov.remove(); document.body.style.overflow=""; if(window.__kruimel) setTimeout(window.__kruimel,40); };
           topBar.appendChild(cb);
-          var fr=document.createElement("iframe"); fr.id="tryout-frame"; fr.src="wat-als/index.html?v=0.362&lang="+encodeURIComponent(lg);
+          var fr=document.createElement("iframe"); fr.id="tryout-frame"; fr.src="wat-als/index.html?v=0.363&lang="+encodeURIComponent(lg);
           fr.setAttribute("title",tryLbls[lg]||tryLbls.en);
           fr.setAttribute("allow","autoplay; fullscreen");
           fr.style.cssText="border:0;width:100%;height:100%;flex:1 1 auto";
@@ -6969,7 +6969,7 @@ window.__johnJump=function(mode){
         } else {
           var cb2=document.getElementById("tryout-close"); if(cb2) cb2.textContent=bh;
           var fr2=document.getElementById("tryout-frame");
-          if(fr2) fr2.src="wat-als/index.html?v=0.362&lang="+encodeURIComponent(lg);
+          if(fr2) fr2.src="wat-als/index.html?v=0.363&lang="+encodeURIComponent(lg);
           ov.hidden=false;
         }
         document.body.style.overflow="hidden";
@@ -7308,7 +7308,7 @@ window.__johnJump=function(mode){
         cb.onclick=function(){ if(window.__heStopAllAudio) window.__heStopAllAudio(); ov.remove(); renderEscBoard(); document.body.style.overflow=(escBox&&!escBox.hidden)?"hidden":""; if(window.__kruimel) setTimeout(window.__kruimel,40); };
         topBar.appendChild(cb);
         var fr=document.createElement("iframe"); fr.id="groove-frame";
-        fr.src="groove/index.html?v=0.362&lang="+encodeURIComponent(curLang);
+        fr.src="groove/index.html?v=0.363&lang="+encodeURIComponent(curLang);
         fr.setAttribute("title","Solar Beat");
         fr.setAttribute("allow","autoplay; fullscreen");
         fr.style.cssText="border:0;width:100%;height:100%;flex:1 1 auto";
@@ -7332,7 +7332,7 @@ window.__johnJump=function(mode){
         cb.onclick=function(){ if(window.__heStopAllAudio) window.__heStopAllAudio(); ov.remove(); renderEscBoard(); document.body.style.overflow=(escBox&&!escBox.hidden)?"hidden":""; if(window.__kruimel) setTimeout(window.__kruimel,40); };
         topBar.appendChild(cb);
         var fr=document.createElement("iframe"); fr.id="bouwspel-frame";
-        fr.src="3d.html?v=0.362&mode=bouwspel&lang="+encodeURIComponent(curLang)+"#was";
+        fr.src="3d.html?v=0.363&mode=bouwspel&lang="+encodeURIComponent(curLang)+"#was";
         fr.setAttribute("title",bldLbls[curLang]||"3D Bouwspel");
         fr.style.cssText="border:0;width:100%;height:100%;flex:1 1 auto";
         ov.appendChild(topBar); ov.appendChild(fr); document.body.appendChild(ov);
@@ -7356,7 +7356,7 @@ window.__johnJump=function(mode){
         cb.onclick=function(){ if(window.__heStopAllAudio) window.__heStopAllAudio(); ov.remove(); renderEscBoard(); document.body.style.overflow=(escBox&&!escBox.hidden)?"hidden":""; if(window.__kruimel) setTimeout(window.__kruimel,40); };
         topBar.appendChild(cb);
         var fr=document.createElement("iframe"); fr.id="bdm-frame";
-        fr.src="games/breekt-de-muur.html?v=0.362&lang="+encodeURIComponent(curLang);
+        fr.src="games/breekt-de-muur.html?v=0.363&lang="+encodeURIComponent(curLang);
         fr.setAttribute("title",bdmLbls[curLang]||"Breek de muur");
         fr.style.cssText="border:0;width:100%;height:100%;flex:1 1 auto";
         ov.appendChild(topBar); ov.appendChild(fr); document.body.appendChild(ov);
@@ -7380,7 +7380,7 @@ window.__johnJump=function(mode){
         cb.onclick=function(){ if(window.__heStopAllAudio) window.__heStopAllAudio(); ov.remove(); renderEscBoard(); document.body.style.overflow=(escBox&&!escBox.hidden)?"hidden":""; if(window.__kruimel) setTimeout(window.__kruimel,40); };
         topBar.appendChild(cb);
         var fr=document.createElement("iframe"); fr.id="sdr-frame";
-        fr.src="games/zonne-runner.html?v=0.362&lang="+encodeURIComponent(curLang);
+        fr.src="games/zonne-runner.html?v=0.363&lang="+encodeURIComponent(curLang);
         fr.setAttribute("title",sdrLbls[curLang]||"Zonne-Runner");
         fr.style.cssText="border:0;width:100%;height:100%;flex:1 1 auto";
         ov.appendChild(topBar); ov.appendChild(fr); document.body.appendChild(ov);
@@ -7404,7 +7404,7 @@ window.__johnJump=function(mode){
         cb.onclick=function(){ ov.remove(); document.body.style.overflow=(escBox&&!escBox.hidden)?"hidden":""; if(window.__kruimel) setTimeout(window.__kruimel,40); };
         topBar.appendChild(cb);
         var fr=document.createElement("iframe"); fr.id="ls-frame";
-        fr.src="lifestyle/index.html?v=0.362&lang="+encodeURIComponent(appLang);
+        fr.src="lifestyle/index.html?v=0.363&lang="+encodeURIComponent(appLang);
         fr.setAttribute("title",lsLbls[curLang]||"Leefstijl");
         fr.style.cssText="border:0;width:100%;height:100%;flex:1 1 auto";
         ov.appendChild(topBar); ov.appendChild(fr); document.body.appendChild(ov);
@@ -7428,7 +7428,7 @@ window.__johnJump=function(mode){
         cb.onclick=function(){ ov.remove(); document.body.style.overflow=(escBox&&!escBox.hidden)?"hidden":""; if(window.__kruimel) setTimeout(window.__kruimel,40); };
         topBar.appendChild(cb);
         var fr=document.createElement("iframe"); fr.id="hl-frame";
-        fr.src="runners/index.html?v=0.362&lang="+encodeURIComponent(appLang);
+        fr.src="runners/index.html?v=0.363&lang="+encodeURIComponent(appLang);
         fr.setAttribute("title",hlLbls[curLang]||"Hardlopers");
         fr.style.cssText="border:0;width:100%;height:100%;flex:1 1 auto";
         ov.appendChild(topBar); ov.appendChild(fr); document.body.appendChild(ov);
@@ -7452,7 +7452,7 @@ window.__johnJump=function(mode){
         cb.onclick=function(){ if(window.__heStopAllAudio) window.__heStopAllAudio(); ov.remove(); renderEscBoard(); document.body.style.overflow=(escBox&&!escBox.hidden)?"hidden":""; if(window.__kruimel) setTimeout(window.__kruimel,40); };
         topBar.appendChild(cb);
         var fr=document.createElement("iframe"); fr.id="kfk-frame";
-        fr.src="games/zonne-flipper.html?v=0.362&lang="+encodeURIComponent(curLang);
+        fr.src="games/zonne-flipper.html?v=0.363&lang="+encodeURIComponent(curLang);
         fr.setAttribute("title",kfkLbls[curLang]||"Zonne-Flipper");
         fr.style.cssText="border:0;width:100%;height:100%;flex:1 1 auto";
         ov.appendChild(topBar); ov.appendChild(fr); document.body.appendChild(ov);
@@ -11076,7 +11076,7 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
  /* het mijlpaal-vinkje (#bbar > .bitem) blijft werken: tegels staan in #mtegels, daarom ook die selector */
 })();
 </script>
-<script src="wordfix.js?v=0.362"></script>
+<script src="wordfix.js?v=0.363"></script>
 <script>(function(){try{
   var ref=Date.UTC(2000,0,6,18,14),syn=29.530588853,age=(((Date.now()-ref)/864e5)%syn+syn)%syn;
   var mc=Math.cos(2*Math.PI*age/syn),mr=Math.min(9.6,Math.abs(mc)*10).toFixed(2),p={d:'M12 2A10 10 0 0 1 12 22A'+mr+' 10 0 0 '+(mc<0?1:0)+' 12 2Z',f:age>syn/2}; /* echte stand van de maan */
@@ -11151,7 +11151,7 @@ html body:not(.hf-meer) .book>#tourbtn,html body:not(.hf-meer) .book>#story7btn,
   var b=document.createElement('button'); b.type='button'; b.id='film-close'; b.textContent=t('terug'); b.style.cssText='min-height:44px;padding:6px 14px;border:2px solid #2a78d6;border-radius:10px;background:#fff;color:#1d2433;font:700 14.5px system-ui,sans-serif;cursor:pointer;flex:none';
   b.onclick=function(){ if(R()&&R().cur()==='film') R().goHome(); else { o.remove(); document.body.style.overflow=''; } };
   var f=document.createElement('iframe'); f.id='film-frame'; f.dataset.l=L(); f.title=t('titel'); f.setAttribute('allow','autoplay; fullscreen'); f.style.cssText='border:0;width:100%;flex:1 1 auto;min-height:0';
-  f.src='film/index.html?ver=0.362&lang='+encodeURIComponent(L())+(c==='nl'?'&v=nl':(c?'&stad='+c:''))+(st?'&start=1':'');
+  f.src='film/index.html?ver=0.363&lang='+encodeURIComponent(L())+(c==='nl'?'&v=nl':(c?'&stad='+c:''))+(st?'&start=1':'');
   top.appendChild(b); o.appendChild(top); o.appendChild(f); document.body.appendChild(o); document.body.style.overflow='hidden'; weg();
   if(window.__kruimel) setTimeout(window.__kruimel,40);
  }
@@ -11181,7 +11181,7 @@ html body:not(.hf-meer) .book>#tourbtn,html body:not(.hf-meer) .book>#story7btn,
   var ff=document.getElementById('film-frame'); if(ff&&ff.dataset.l&&ff.dataset.l!==L()) window.__openFilm();
   var ec=document.getElementById('earncity'); if(ec&&ec.dataset.film&&ec.dataset.film!==L()) vraag();
   var k=L()+nl+gez; if(k===vorig&&h.firstChild) return; vorig=k;
-  h.innerHTML='<button type="button" id="filmbtn"><span class="fdoek" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z" fill="#e0a019" stroke="#1d2433" stroke-width="1.5" stroke-linejoin="round"/></svg></span><span><b>'+t('kijk')+'</b><small>'+t('sub')+'</small></span><img class="fbeeld" src="film/kaart/wat-beeld.webp?v=0.362" alt="" width="165" height="165">'+(gez?'<i class="fgez" aria-hidden="true"></i>':'')+'</button>'
+  h.innerHTML='<button type="button" id="filmbtn"><span class="fdoek" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z" fill="#e0a019" stroke="#1d2433" stroke-width="1.5" stroke-linejoin="round"/></svg></span><span><b>'+t('kijk')+'</b><small>'+t('sub')+'</small></span><img class="fbeeld" src="film/kaart/wat-beeld.webp?v=0.363" alt="" width="165" height="165">'+(gez?'<i class="fgez" aria-hidden="true"></i>':'')+'</button>'
    +'<div class="rij"><button type="button" class="s3 geld" data-s3="'+(nl?'geef':'geld')+'">'+IC[nl?'geef':'geld']+'<span>'+t(nl?'geef':'geld')+'</span></button><button type="button" class="s3" data-s3="rond">'+IC.rond+'<span>'+t('rond')+'</span></button><button type="button" class="s3" data-s3="spel">'+IC.spel+'<span>'+t('spel')+'</span></button></div>';
   h.querySelector('#filmbtn').onclick=function(){ window.__filmOp=true; if(R()&&!R().busy()) R().push('film'); window.__openFilm(true); window.__filmOp=false; };
   h.querySelectorAll('[data-s3]').forEach(function(b){ b.onclick=function(){ var d=b.getAttribute('data-s3'); if(d==='rond'){ window.__hfOpen('meer'); return; } if(d==='geef'){ R().push('donate'); R().apply('donate'); return; } var x=document.getElementById(d==='spel'?'escapebtn':'r2werk'); if(x) x.click(); }; });
@@ -11232,7 +11232,7 @@ html body #roledia,html body #tour,html body #story7,html body #earncity .ecbox{
  window.__hfUit=function(){ var b=document.body; if(!b.classList.contains('hf')) return; b.classList.remove('hf','hf-meer','hf-fig','hf-nieuw'); b.dataset.hf=''; var c=document.getElementById('changelogbox'); if(c) c.hidden=true;};
  window.__hfAan=function(k){ window.__hfUit(); window.__vanMeer=false; var b=document.body; b.classList.add('hf','hf-'+k); b.dataset.hf=k;
   if(k==='nieuw'){ var c=document.getElementById('changelogbox'); if(c) c.hidden=false; if(window.__renderCL) window.__renderCL(); }
-  if(k==='fig'){ try{ localStorage.setItem('he_fig_seen','1'); }catch(e){} if(window.HEVH) window.HEVH.teken(); else if(!document.getElementById('vhjs')){ var vs=document.createElement('script'); vs.id='vhjs'; vs.src='verhaal.js?v=0.362'; vs.onerror=function(){ vs.remove(); }; document.head.appendChild(vs); } }
+  if(k==='fig'){ try{ localStorage.setItem('he_fig_seen','1'); }catch(e){} if(window.HEVH) window.HEVH.teken(); else if(!document.getElementById('vhjs')){ var vs=document.createElement('script'); vs.id='vhjs'; vs.src='verhaal.js?v=0.363'; vs.onerror=function(){ vs.remove(); }; document.head.appendChild(vs); } }
   kop(); window.scrollTo(0,0); requestAnimationFrame(function(){ window.scrollTo(0,0); }); if(window.__kruimel) setTimeout(window.__kruimel,40); };
  window.__hfOpen=function(k){ var r=window.__heRouter; window.__hfAan(k); if(r&&!r.busy()) r.push(AD[k]); };
  document.getElementById('hfback').onclick=function(){ window.__heRouter.goHome(); };
@@ -11253,5 +11253,5 @@ document.addEventListener('keydown',function(e){ if(e.key!=='Escape'||e.defaultP
  var b=[].slice.call(document.querySelectorAll('button,a')).filter(function(n){ return n.getClientRects().length&&/^\s*(◀|✕|×)/.test(n.textContent||''); }); if(!b.length) return;
  b.sort(function(p,q){ var z=function(n){ var m=0; for(;n&&n!==document.body;n=n.parentElement){ var v=parseInt(getComputedStyle(n).zIndex,10); if(v>m) m=v; } return m; }; return z(q)-z(p); }); e.preventDefault(); b[0].click(); });
 </script>
-<script src="snel.js?v=0.362" defer></script>
+<script src="snel.js?v=0.363" defer></script>
 </body></html>

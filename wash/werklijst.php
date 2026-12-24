@@ -109,6 +109,7 @@ function he_werklijst() { return ['op' => '24 december 2026', 'v' => '0.358', 'l
   ['kopie', 'Reservekopie van 3 (3) maken', 7, 'Elke week. Alles staat in dat bestand, dus een fout raakt alles.', 'Open 3 (3) in Google Sheets. Kies Bestand, Kopie maken. Zet de datum in de naam. Deel de kopie met niemand.', ''],
   ['regelsai', 'Regels en kosten van Google AI nakijken', 90, 'Elke 3 maanden. Regels en prijzen veranderen.', 'Vraag Claude: klopt nog wat in 04.29 en 04.31 staat over Google AI?', ''],
 ], 'vgl' => [
+  ['schuif', 'Leefstijl: tegels zelf verschuiven', 'Onder de tegels op Invullen. Vasthouden en slepen, of tikken en dan op de nieuwe plek tikken. Ook voor de tegels van Bewegen.', 'schuif', '../lifestyle/?lang=nl', '', 'nieuw'],
   ['staal2', 'Wasmachine: staal opnieuw getekend', 'Geen gat zit meer te dicht bij de hoek. Er zijn 16 hoekplaatjes en 2 vulplaatjes bij. De twee motorbalken hebben nu ook bouten: die ontbraken. Nog niet getest.', 'staal2', '../3d.html?lang=nl#was', '', 'nieuw'],
   ['mil5', 'Milieu in vijf talen', 'Frans, Spaans en Swahili erbij. Kies je taal rechtsboven.', 'mil5', '../milieu/?lang=fr', '', 'nieuw'],
   ['bouten', '3D: gaten, bouten en moeren', 'In de wasmachine, de pers en de Naai-Hub. Tik op een onderdeel en je ziet waar je boort, in millimeters. Met de knop Bouten in kleur worden ze oranje. 16 Hoekijzers stonden verkeerd om en zijn gedraaid.', 'bouten', '../3d.html?lang=nl#was', '', 'nieuw'],
