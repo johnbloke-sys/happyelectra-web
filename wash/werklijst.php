@@ -2,9 +2,14 @@
 /* 0.338 (John 23-12): complete lijst met open taken, oud en nieuw vergelijken, en afspraken over waarschuwen.
  * Claude houdt deze lijst bij elke versie bij. Klaar? Dan gaat de regel weg. Een code (eerste veld) nooit hergebruiken.
  * Deze code is openbaar: zet hier nooit namen van mensen of geheimen. Alleen John ziet het scherm (wash/beheer.php). */
-function he_werklijst() { return ['op' => '24 december 2026', 'v' => '0.353', 'lijst' => [
+function he_veiligprompt() { return "Je controleert de veiligheid van Hi Happy Electra. Wij verhuren kookapparaten en wasmachines op binnenplaatsen in Kumasi, Kitale, Conakry, Dakar, Lagos, Nairobi, Kampala en Kigali. Schrijf in eenvoudig Nederlands.\n\nLEES\nWerkdocument 3 (3): 04.27 Aarde, 04.28 Bouwhulp, 04.29 Ontwerp assistenten, 04.30 Toets, 06.19 Reactie Neon High, 02.03 BOM Kookapparaten en 02.26 Boorlijst staal.\nBestand Kennis van Ama en Kofi: Koken en Elektriciens.\nSite: happyelectra.africa.\nOpen nooit het tabblad Creds en geen tabbladen met namen of contacten.\n\nZOEK\n1. Wat is er sinds de vorige controle veranderd in kennis, normen, producten of prijzen?\n2. Wat is bij ons gevaarlijk, fout of verouderd?\n3. Waar spreken twee teksten elkaar tegen?\n4. Welke betaalbare oplossing werkt in onze steden, met onderdelen die daar te koop zijn?\n\nZO WERK JE\n- Noem bij elk probleem meteen een haalbare oplossing. Een probleem zonder oplossing helpt niemand.\n- Schrijf met respect. Elektriciens en bouwers in Afrika zijn vakmensen. Leg geen norm op, maar leg uit wat hij oplost.\n- Zeg bij elk punt: gemeten, geschat of mening. Geef de link en de datum.\n- Niets gevonden? Schrijf: niet gevonden, en waar je zocht. Verzin niets.\n- Vat niets samen als het over gevaar gaat. Schrijf het volledig op.\n- Verander zelf niets. Stuur niemand een bericht.\n\nEINDIG MET\nDe 3 belangrijkste punten, met per punt een meerkeuzevraag voor John."; }
+function he_werklijst() { return ['op' => '24 december 2026', 'v' => '0.354', 'lijst' => [
   ['john', 'Jij: kan nu', [
-    ['lezen', 'Tabbladen nakijken in de Google Sheet', 'Werkdocument 3 (3): 04.27 Aarde, 04.28 Bouwhulp en 04.29 Ontwerp assistenten. Kennis van Ama en Kofi: Koken. Kies per regel Akkoord of Niet akkoord.'],
+    ['carbon', 'Carbon weer aanzetten zodra hij tokens heeft', 'Kan vanaf vrijdag 25 december. Zeg: ga verder waar je was. Nog te doen: winkelprijzen van aardlekschakelaars en prijzen voor extra inkomsten, per stad. Zijn antwoord plak je in de chat van Claude.'],
+    ['neonhigh', 'Vragen aan Neon High stellen', 'De tekst staat in 3 (3), tabblad 07.28. Kopieer hem in de chat van Gemini.'],
+    ['lezen', 'Tabbladen nakijken in de Google Sheet', 'Pas als Carbon klaar is, dan hoef je maar één keer te lezen. Werkdocument 3 (3): 06.19 Reactie Neon High, 04.27 Aarde, 04.28 Bouwhulp en 04.29 Ontwerp assistenten.'],
+    ['aardtekst', 'Nieuwe tekst over aarde: ja of nee', 'Vriendelijker, met oplossingen voorop. Staat klaar, nog niet live. Kies in de chat.'],
+    ['bout3d', '3D: bouten en gaten laten nakijken', 'Door een metaalbewerker. Open punten staan in 3 (3), tabblad 02.26.'],
     ['tafelmaat', 'Maten van de tafeltjes voor de Alles-Koker opschrijven', 'Er zijn verschillende hoogtes. Per tafel: hoogte, breedte, diepte en voor welk model.'],
     ['blokjes', 'Blokjes tegen draaien van de pan testen', 'Met stevig deeg, zoals banku of fufu.'],
     ['bot', 'Ama en Kofi: nog niet aanzetten in n8n', 'Eerst kies je het ontwerp van de assistenten. Daarna komt er een nieuwe versie.'],
@@ -43,7 +48,6 @@ function he_werklijst() { return ['op' => '24 december 2026', 'v' => '0.353', 'l
   ]],
   ['claude', 'Claude: kan nu', [
     ['aardvert', 'Teksten over aarde vertalen', 'Nu Nederlands en Engels. Daarna Frans, Spaans, Swahili, Twi en Susu.'],
-    ['kopiesite', 'Tekst en vragenlijsten van de site automatisch naar de Google Sheet', 'Dan is er maar één bron.'],
     ['bouwhulp', 'Bouwhulp per stap, met een foto bij de belangrijke stappen', 'Eerst voor de Alles-Koker Start, daarna voor de andere machines.'],
     ['veilig', 'Instructiefilm: Stop. Eerst veilig.', 'Een elektricien kijkt hem na.'],
     ['toets', 'Instructiefilm: de toets van 3 dagen', ''],
@@ -98,7 +102,14 @@ function he_werklijst() { return ['op' => '24 december 2026', 'v' => '0.353', 'l
     ['bord', 'Bord voor bouwers', ''],
     ['horloge', 'Sporthorloge koppelen', 'Bij ongeveer 20 lopers.'],
   ]],
+], 'per' => [
+  ['veilig', 'Veiligheid nakijken met AI', 30, 'Elke maand. Veiligheid gaat altijd eerst, en nieuwe kennis kan beter zijn.', 'Kopieer de tekst, plak hem in Gemini of een andere AI, en geef hem toegang tot de tabbladen. Plak het antwoord daarna in de chat van Claude.', he_veiligprompt()],
+  ['elektricien', 'Een elektricien laten meelezen', 90, 'Elke 3 maanden. Kies iemand uit een van onze steden.', 'Vraag wat hij anders zou doen, en waarom. Hij kent zijn wijk beter dan wij.', "Goedendag. Wij maken een kookplek met rijstkokers op stroom, voor een binnenplaats. Ik wil graag leren van uw ervaring.\n\n1. Hoe zou u de stroom naar 6 rijstkokers brengen, veilig en betaalbaar?\n2. Wat doet u als er in een huis geen aarde is?\n3. Welke aardlekschakelaar kunt u bij u in de buurt kopen, en wat kost die?\n4. Wat gaat er in de praktijk het vaakst stuk?\n5. Wat zou u aan ons plan veranderen?\n\nHartelijk dank, John"],
+  ['kopie', 'Reservekopie van 3 (3) maken', 7, 'Elke week. Alles staat in dat bestand, dus een fout raakt alles.', 'Open 3 (3) in Google Sheets. Kies Bestand, Kopie maken. Zet de datum in de naam. Deel de kopie met niemand.', ''],
+  ['regelsai', 'Regels en kosten van Google AI nakijken', 90, 'Elke 3 maanden. Regels en prijzen veranderen.', 'Vraag Claude: klopt nog wat in 04.29 en 04.31 staat over Google AI?', ''],
 ], 'vgl' => [
+  ['bouten', '3D: gaten, bouten en moeren', 'In de wasmachine, de pers en de Naai-Hub. Tik op een onderdeel en je ziet waar je boort, in millimeters. Met de knop Bouten in kleur worden ze oranje. 16 Hoekijzers stonden verkeerd om en zijn gedraaid.', 'bouten', '../3d.html?lang=nl#was', '', 'nieuw'],
+  ['kookvraag', 'Vragen over samen koken', 'Een bij de tip over een binnenplaats, drie bij het bezoek: waar koken ze, hoe ver uit elkaar, en willen ze op de binnenplaats blijven koken?', 'kookvraag', '../?lang=nl#earn', '', 'nieuw'],
   ['aarde', 'Koken: aarde eerlijk uitgelegd', 'In hoofdstuk 6 en bij de veelgestelde vragen. We eisen geen aarde, maar vertellen het risico. De groeipot betaalt eerst aarde op de binnenplaats zelf. De zin dat 450 watt veilig is, is weg.', 'aarde', '../?lang=nl#all-details/6', '', 'nieuw'],
   ['aardvraag', 'Erf-tip: vraag over een aardpen erbij', 'Geen voorwaarde. Zo zien we welke binnenplaatsen al aarde hebben.', 'aardvraag', '../?lang=nl#earn', '', 'nieuw'],
   ['bedrijven', 'Nieuwe pagina: voor bedrijven', 'Een bedrijf kiest wat het is, ziet wat het eraan heeft en antwoordt via WhatsApp of e-mail. Onderaan staat wat we met gegevens doen en dat jij zelf antwoordt. Alleen wie de link krijgt, ziet de pagina.', 'bedrijven', '../bedrijven/?lang=nl', '', 'nieuw'],

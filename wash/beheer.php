@@ -186,7 +186,7 @@ if ($act === 'kring') { // stap 0: ging mis, 1: passen we aan, 2: kijken of het 
 if (!isset($db['wl']) || !is_array($db['wl'])) $db['wl'] = [];
 if ($act === 'wl') { // lijst met tikken, ook tikken die zonder internet zijn gedaan; de nieuwste telt
   foreach (array_slice(isset($in['l']) && is_array($in['l']) ? array_values($in['l']) : [], 0, 200) as $x) {
-    if (!is_array($x) || !isset($x['i'], $x['s'], $x['t']) || !is_string($x['i']) || !preg_match('/^[tvc]-[a-z0-9]{1,20}$/D', $x['i']) || !in_array($x['s'], ['klaar', 'nieuw', 'oud', 'beide', 'gelijk', 'anders', 'ja', 'meer', 'minder', 'alles', 'weg'], true) || !is_int($x['t'])) continue;
+    if (!is_array($x) || !isset($x['i'], $x['s'], $x['t']) || !is_string($x['i']) || !preg_match('/^[tvcp]-[a-z0-9]{1,20}$/D', $x['i']) || !in_array($x['s'], ['klaar', 'nieuw', 'oud', 'beide', 'gelijk', 'anders', 'ja', 'meer', 'minder', 'alles', 'weg'], true) || !is_int($x['t'])) continue;
     $t = min($x['t'], time()); if (isset($db['wl'][$x['i']]) && $db['wl'][$x['i']]['t'] > $t) continue; if (!isset($db['wl'][$x['i']]) && count($db['wl']) >= 600) continue;
     $n = hb_tekst(isset($x['x']) ? $x['x'] : '', 400); if ($x['s'] === 'anders' && $n === '') continue;
     $db['wl'][$x['i']] = ['s' => $x['s'], 'x' => $x['s'] === 'anders' ? $n : '', 't' => $t]; }
