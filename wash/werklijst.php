@@ -2,9 +2,9 @@
 /* 0.338 (John 23-12): complete lijst met open taken, oud en nieuw vergelijken, en afspraken over waarschuwen.
  * Claude houdt deze lijst bij elke versie bij. Klaar? Dan gaat de regel weg. Een code (eerste veld) nooit hergebruiken.
  * Deze code is openbaar: zet hier nooit namen van mensen of geheimen. Alleen John ziet het scherm (wash/beheer.php). */
-function he_werklijst() { return ['op' => '24 december 2026', 'v' => '0.352', 'lijst' => [
+function he_werklijst() { return ['op' => '24 december 2026', 'v' => '0.353', 'lijst' => [
   ['john', 'Jij: kan nu', [
-    ['lezen', 'Vier tabbladen nakijken in de Google Sheet', 'Kennis van Ama en Kofi. Begin bij Lees mij: daar staat de volgorde. Kies per regel Akkoord of Niet akkoord.'],
+    ['lezen', 'Tabbladen nakijken in de Google Sheet', 'Werkdocument 3 (3): 04.27 Aarde, 04.28 Bouwhulp en 04.29 Ontwerp assistenten. Kennis van Ama en Kofi: Koken. Kies per regel Akkoord of Niet akkoord.'],
     ['tafelmaat', 'Maten van de tafeltjes voor de Alles-Koker opschrijven', 'Er zijn verschillende hoogtes. Per tafel: hoogte, breedte, diepte en voor welk model.'],
     ['blokjes', 'Blokjes tegen draaien van de pan testen', 'Met stevig deeg, zoals banku of fufu.'],
     ['bot', 'Ama en Kofi: nog niet aanzetten in n8n', 'Eerst kies je het ontwerp van de assistenten. Daarna komt er een nieuwe versie.'],
@@ -42,6 +42,7 @@ function he_werklijst() { return ['op' => '24 december 2026', 'v' => '0.352', 'l
     ['trailer', 'Trailer laten zien aan 2 of 3 mensen uit de doelgroep', 'Vraag: wat heb je onthouden?'],
   ]],
   ['claude', 'Claude: kan nu', [
+    ['aardvert', 'Teksten over aarde vertalen', 'Nu Nederlands en Engels. Daarna Frans, Spaans, Swahili, Twi en Susu.'],
     ['kopiesite', 'Tekst en vragenlijsten van de site automatisch naar de Google Sheet', 'Dan is er maar één bron.'],
     ['bouwhulp', 'Bouwhulp per stap, met een foto bij de belangrijke stappen', 'Eerst voor de Alles-Koker Start, daarna voor de andere machines.'],
     ['veilig', 'Instructiefilm: Stop. Eerst veilig.', 'Een elektricien kijkt hem na.'],
@@ -98,6 +99,8 @@ function he_werklijst() { return ['op' => '24 december 2026', 'v' => '0.352', 'l
     ['horloge', 'Sporthorloge koppelen', 'Bij ongeveer 20 lopers.'],
   ]],
 ], 'vgl' => [
+  ['aarde', 'Koken: aarde eerlijk uitgelegd', 'In hoofdstuk 6 en bij de veelgestelde vragen. We eisen geen aarde, maar vertellen het risico. De groeipot betaalt eerst aarde op de binnenplaats zelf. De zin dat 450 watt veilig is, is weg.', 'aarde', '../?lang=nl#all-details/6', '', 'nieuw'],
+  ['aardvraag', 'Erf-tip: vraag over een aardpen erbij', 'Geen voorwaarde. Zo zien we welke binnenplaatsen al aarde hebben.', 'aardvraag', '../?lang=nl#earn', '', 'nieuw'],
   ['bedrijven', 'Nieuwe pagina: voor bedrijven', 'Een bedrijf kiest wat het is, ziet wat het eraan heeft en antwoordt via WhatsApp of e-mail. Onderaan staat wat we met gegevens doen en dat jij zelf antwoordt. Alleen wie de link krijgt, ziet de pagina.', 'bedrijven', '../bedrijven/?lang=nl', '', 'nieuw'],
   ['startfilm', 'Startscherm: rode kaart voor de film', 'De knop Wat doen wij heeft nu een felle kleur en een beeld uit de film.', 'startfilm', '../?lang=nl', '', ''],
   ['filmkaart', 'Films hebben een kleurige titelkaart', 'Zes films, elk met een eigen kleur en titel. Ook als je de link deelt.', 'filmkaart', '../?lang=nl#our-goal', '', ''],
