@@ -8,6 +8,7 @@ function he_werklijst() { return ['op' => '24 december 2026', 'v' => '0.358', 'l
     ['carbon', 'Carbon weer aanzetten zodra hij tokens heeft', 'Kan vanaf vrijdag 25 december. Zeg: ga verder waar je was. Nog te doen: winkelprijzen van aardlekschakelaars en prijzen voor extra inkomsten, per stad. Zijn antwoord plak je in de chat van Claude.'],
     ['lezen', 'Tabbladen nakijken in de Google Sheet', 'Begin bij de inkomsten: 01.20, 01.21 en 01.22. Daarna 06.20 Reactie Neon High 2 en 04.27 Aarde, deel 17. De rest als Carbon klaar is.'],
     ['veiligsessie', 'Drie nieuwe sessies starten in Opus 5.6 Extra', 'De teksten staan in 3 (3): 07.30 veiligheid, 07.31 sociale kant van de site, 07.32 regionale talen. Begin met veiligheid.'],
+    ['ijzer24', 'Bericht sturen: strijkijzer op 24 volt', 'Later, als de site klaar is. Het bericht staat in 3 (3), tabblad 01.21, onderaan. Eerst 2 proefstukken, geen bestelling.'],
     ['bout3d', '3D: bouten en gaten laten nakijken', 'Door een metaalbewerker. Nog niet boren: 64 gaten zitten te dicht bij de hoek. Open punten staan in 3 (3), tabblad 02.26.'],
     ['tafelmaat', 'Maten van de tafeltjes voor de Alles-Koker opschrijven', 'Er zijn verschillende hoogtes. Per tafel: hoogte, breedte, diepte en voor welk model.'],
     ['blokjes', 'Blokjes tegen draaien van de pan testen', 'Met stevig deeg, zoals banku of fufu.'],
