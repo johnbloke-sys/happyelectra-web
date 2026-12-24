@@ -2,12 +2,15 @@
 /* 0.338 (John 23-12): complete lijst met open taken, oud en nieuw vergelijken, en afspraken over waarschuwen.
  * Claude houdt deze lijst bij elke versie bij. Klaar? Dan gaat de regel weg. Een code (eerste veld) nooit hergebruiken.
  * Deze code is openbaar: zet hier nooit namen van mensen of geheimen. Alleen John ziet het scherm (wash/beheer.php). */
-function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.352', 'lijst' => [
+function he_werklijst() { return ['op' => '24 december 2026', 'v' => '0.352', 'lijst' => [
   ['john', 'Jij: kan nu', [
-    ['bot', 'Ama en Kofi aanzetten in n8n', 'Bestand versie 8. Maak een nieuwe Telegram-bot, kies je sleutels en stuur zelf /john.'],
+    ['lezen', 'Vier tabbladen nakijken in de Google Sheet', 'Kennis van Ama en Kofi. Begin bij Lees mij: daar staat de volgorde. Kies per regel Akkoord of Niet akkoord.'],
+    ['tafelmaat', 'Maten van de tafeltjes voor de Alles-Koker opschrijven', 'Er zijn verschillende hoogtes. Per tafel: hoogte, breedte, diepte en voor welk model.'],
+    ['blokjes', 'Blokjes tegen draaien van de pan testen', 'Met stevig deeg, zoals banku of fufu.'],
+    ['bot', 'Ama en Kofi: nog niet aanzetten in n8n', 'Eerst kies je het ontwerp van de assistenten. Daarna komt er een nieuwe versie.'],
     ['sleutels', 'n8n opruimen', 'De punten staan in de chat van 23 december.'],
     ['twintig', 'Ama en Kofi: 20 vragen stellen', '10 aan Ama, 10 aan Kofi. Ook 5 gesproken.'],
-    ['kokerkennis', 'Alles-Kokers: antwoorden nakijken', 'Google Sheet Kennis van Ama en Kofi, tabblad Koken. Begin bij de gele vakjes en bij Veilig gebruiken.'],
+    ['kokerkennis', 'Alles-Kokers: antwoorden nakijken', 'Google Sheet Kennis van Ama en Kofi, tabblad Koken. Begin bij de gele vakjes en bij het deel over aarde.'],
     ['tien', 'Tien teksten nakijken', 'Knop Teksten nakijken op het scherm Vandaag.'],
     ['luister', 'Films beluisteren op je telefoon', 'Stoort de muziek de stem?'],
     ['kerst', 'Film Leefstijl laten zien met kerst', 'Vraag daarna: waar ging dit over?'],
@@ -39,6 +42,8 @@ function he_werklijst() { return ['op' => '23 december 2026', 'v' => '0.352', 'l
     ['trailer', 'Trailer laten zien aan 2 of 3 mensen uit de doelgroep', 'Vraag: wat heb je onthouden?'],
   ]],
   ['claude', 'Claude: kan nu', [
+    ['kopiesite', 'Tekst en vragenlijsten van de site automatisch naar de Google Sheet', 'Dan is er maar één bron.'],
+    ['bouwhulp', 'Bouwhulp per stap, met een foto bij de belangrijke stappen', 'Eerst voor de Alles-Koker Start, daarna voor de andere machines.'],
     ['veilig', 'Instructiefilm: Stop. Eerst veilig.', 'Een elektricien kijkt hem na.'],
     ['toets', 'Instructiefilm: de toets van 3 dagen', ''],
     ['festival', 'Festival: knoppen voor water, zeep en handwas', 'Eerst nakijken wat er al is.'],
