@@ -144,6 +144,44 @@ if ($act === 'tg') {
   hb_uit($goed ? ['ok' => true, 'tg' => hb_tg()] : ['ok' => false, 'fout' => 'tgweg'], $goed ? 200 : 502);
 }
 
+/* ---------- Ama en Kofi op Telegram (wash/ak.php): John plakt zelf de sleutels; die gaan nooit terug naar het scherm ---------- */
+function hb_ak() { require_once __DIR__ . '/ak.php'; $s = ak_stand(); $q = json_decode((string)@file_get_contents(ak_map() . '/he_ak_v.json'), true); $v = is_array($q) && isset($q['v']) ? $q['v'] : [];
+  return ['aan' => !empty($s['aan']), 'naam' => isset($s['n']) ? $s['n'] : '', 'bot' => !empty($s['t']), 'ai' => !empty($s['g']), 'mis' => isset($s['mis']) ? $s['mis'] : null, 'tel' => isset($s['tel']) ? array_slice($s['tel'], -7, null, true) : new stdClass, 'v' => array_slice(array_reverse($v), 0, 200)]; }
+if ($act === 'ak') {
+  require_once __DIR__ . '/ak.php'; $wat = isset($in['wat']) && is_string($in['wat']) ? $in['wat'] : ''; $fout = '';
+  if (!hb_rem('ak', 40, 900)) hb_uit(['ok' => false, 'fout' => 'wacht'], 429);
+  if ($wat === 'bot') {
+    $t = isset($in['t']) && is_string($in['t']) ? trim($in['t']) : ''; $q = he_tg($t, 'getMe', new stdClass);
+    if (!is_array($q)) hb_uit(['ok' => false, 'fout' => preg_match('/^\d{5,12}:[A-Za-z0-9_-]{30,60}$/D', $t) ? 'tgweg' : 'tgsleutel'], 422);
+    if (empty($q['ok']) || empty($q['result']['username'])) hb_uit(['ok' => false, 'fout' => 'tgsleutel'], 422);
+    if (isset($db['tg']['t']) && strtok($db['tg']['t'], ':') === strtok($t, ':')) hb_uit(['ok' => false, 'fout' => 'akzelfde'], 422);
+    $r = ak_doe('he_ak', function (&$x) use ($t, $q) { $x['t'] = $t; $x['n'] = preg_replace('/[^A-Za-z0-9_]/', '', (string)$q['result']['username']); $x['aan'] = 0; return true; });
+  } elseif ($wat === 'ai') { // proef: alleen de lijst met modellen opvragen, dat kost niets
+    $g = isset($in['t']) && is_string($in['t']) ? trim($in['t']) : ''; if (!preg_match('/^[A-Za-z0-9_.-]{30,200}$/D', $g)) hb_uit(['ok' => false, 'fout' => 'aksleutel'], 422);
+    $q = ak_web((ak_test('HE_AK_TEST') ?: 'https://generativelanguage.googleapis.com') . '/v1beta/models?pageSize=1', ['x-goog-api-key: ' . $g], null, 15);
+    if ($q[0] !== 200) hb_uit(['ok' => false, 'fout' => $q[0] === 0 ? 'akweg' : 'aksleutel'], 422);
+    $r = ak_doe('he_ak', function (&$x) use ($g) { $x['g'] = $g; return true; });
+  } elseif ($wat === 'aan') {
+    $s = ak_stand(); if (empty($s['t']) || empty($s['g'])) hb_uit(['ok' => false, 'fout' => 'weg'], 404); $geheim = bin2hex(random_bytes(24));
+    $r = ak_doe('he_ak', function (&$x) use ($geheim) { $x['s'] = $geheim; $x['aan'] = 1; unset($x['mis']); return true; });
+    if ($r) { $q = he_tg($s['t'], 'setWebhook', ['url' => 'https://happyelectra.africa/wash/ak.php', 'secret_token' => $geheim, 'allowed_updates' => ['message', 'callback_query'], 'max_connections' => 5, 'drop_pending_updates' => true]);
+      if (!is_array($q) || empty($q['ok'])) { ak_doe('he_ak', function (&$x) { $x['aan'] = 0; }); hb_uit(['ok' => false, 'fout' => 'tgweg'], 502); } }
+  } elseif ($wat === 'uit' || $wat === 'wis') {
+    $s = ak_stand(); if (!empty($s['t'])) he_tg($s['t'], 'deleteWebhook', ['drop_pending_updates' => true]);
+    $r = ak_doe('he_ak', function (&$x) use ($wat) { $x['aan'] = 0; unset($x['s']); if ($wat === 'wis') unset($x['t'], $x['g'], $x['n']); return true; });
+  } elseif ($wat === 'proef') { // John stelt hier zelf een vraag; niets gaat naar Telegram en niets wordt bewaard
+    $s = ak_stand(); $vr = hb_tekst(isset($in['v']) ? $in['v'] : '', 600); if (empty($s['g']) || $vr === '') hb_uit(['ok' => false, 'fout' => 'weg'], 404); flock($lock, LOCK_UN); @set_time_limit(120);
+    $x = ['vraag' => $vr, 'stem' => null, 'coach' => isset($in['c']) && $in['c'] === 'kofi' ? 'kofi' : 'ama', 'stijl' => 'direct', 'L' => 'nl', 'hist' => [], 'taak' => '']; $k = ak_kennis(ak_hulp($x)); $a = $k === '' ? null : ak_gemini($s['g'], ak_opdracht($x, $k, '')); $a = $a === null ? ['stuk', ''] : ak_nakijk($x, $a, $k);
+    hb_uit($a[0] === 'stuk' ? ['ok' => false, 'fout' => 'akweg'] : ['ok' => true, 'soort' => $a[0], 'tekst' => $a[0] === 'onbekend' ? ak_t()['ONB']['nl'] : $a[1]]);
+  } elseif ($wat === 'antw' || $wat === 'vweg') { $id = isset($in['i']) && is_string($in['i']) ? $in['i'] : ''; $a = hb_tekst(isset($in['a']) ? $in['a'] : '', 1500); $vv = hb_tekst(isset($in['v']) ? $in['v'] : '', 200);
+    $r = ak_doe('he_ak_v', function (&$x) use ($id, $a, $vv, $wat) { if (!isset($x['v'])) $x['v'] = [];
+      if ($wat === 'antw' && $id === '') { if ($a === '' || $vv === '' || count($x['v']) > 1000) return false; $x['v'][] = ['i' => bin2hex(random_bytes(8)), 't' => time(), 'c' => '', 'l' => 'nl', 'v' => $vv, 'a' => $a]; return true; }
+      foreach ($x['v'] as $j => $q) if ($q['i'] === $id) { if ($wat === 'vweg') array_splice($x['v'], $j, 1); else { $x['v'][$j]['a'] = $a; if ($vv !== '') $x['v'][$j]['v'] = $vv; } return true; } return false; });
+    if ($r === false) hb_uit(['ok' => false, 'fout' => 'weg'], 404);
+  } else hb_uit(['ok' => false], 400);
+  if ($r === null) hb_uit(['ok' => false, 'fout' => 'opslag'], 503); hb_uit(['ok' => true, 'ak' => hb_ak()]);
+}
+
 /* ---------- taken ---------- */
 function hb_taak($x, $oud = null) {
   $t = hb_tekst(isset($x['t']) ? $x['t'] : '', 140); if ($t === '') return null;
@@ -259,7 +297,7 @@ if ($act === 'verhaal') { // zin van een bezoeker goedkeuren, gelezen, terugzett
 
 /* ---------- controle: zijn de bestanden op de server dezelfde als in onze code? ---------- */
 if ($act === 'bestanden') { $r = dirname(__DIR__); $uit = [];
-  foreach (['index.html', '3d.html', 'sw.js', 'rekenhart.js', 'teller.js', 'lifestyle/index.html', 'runners/index.html', 'beheer/index.html', 'wash/ontvang.php', 'wash/foto.php', 'wash/scores.php', 'wash/teller.php', 'wash/runners.php', 'wash/beheer.php', 'wash/alarm.php', 'wash/feedback.php', 'wash/woorden.php', 'wash/stem.php', 'wash/werklijst.php', 'wash/verhaal.php', 'verhaal.js', 'wash/maan.php', 'feedback.js'] as $f) $uit[$f] = is_file($r . '/' . $f) ? hash_file('sha256', $r . '/' . $f) : '';
+  foreach (['index.html', '3d.html', 'sw.js', 'rekenhart.js', 'teller.js', 'lifestyle/index.html', 'runners/index.html', 'beheer/index.html', 'wash/ontvang.php', 'wash/foto.php', 'wash/scores.php', 'wash/teller.php', 'wash/runners.php', 'wash/beheer.php', 'wash/alarm.php', 'wash/feedback.php', 'wash/ak.php', 'wash/ak_tekst.json', 'wash/producten.php', 'wash/woorden.php', 'wash/stem.php', 'wash/werklijst.php', 'wash/verhaal.php', 'verhaal.js', 'wash/maan.php', 'feedback.js'] as $f) $uit[$f] = is_file($r . '/' . $f) ? hash_file('sha256', $r . '/' . $f) : '';
   $extra = []; foreach (array_merge((array)glob($r . '/*.php'), (array)glob($r . '/wash/*'), (array)glob($r . '/img/*.php'), (array)glob($r . '/runners/*.php'), (array)glob($r . '/beheer/*.php')) as $f) { $n = substr($f, strlen($r) + 1); if (!isset($uit[$n])) $extra[] = $n; }
   hb_uit(['ok' => true, 'som' => $uit, 'extra' => array_slice($extra, 0, 20)]); }
 
@@ -315,6 +353,7 @@ $tg4 = []; if (is_array($h) && isset($h['t'])) { $per = []; foreach ($h['p'] as 
   foreach ($h['t'] as $id => $t) { $q = isset($per[$id]) ? $per[$id] : ['l' => 0, 'z' => 0, 'w' => [], 'km' => 0, 'tr' => 0, 'zelf' => 0]; $tg4[] = ['id' => (string)$id, 'n' => $t['n'], 'c' => $t['c'], 'ci' => $t['ci'], 'open' => $t['open'], 'm' => $t['m'] * 86400, 's' => $t['s'] * 86400, 'l' => $q['l'], 'z' => $q['z'], 'w' => count($q['w']), 'km' => round($q['km'], 1), 'tr' => $q['tr'], 'zelf' => $q['zelf']]; }
   usort($tg4, function ($a, $b) { return $b['s'] <=> $a['s'] ?: $b['l'] <=> $a['l']; }); }
 $uit['trainers'] = array_slice($tg4, 0, 200);
+$uit['ak'] = hb_ak();
 // feedback uit de apps, nieuwste eerst
 $fb = json_decode((string)@file_get_contents(hb_map('he_feedback') . '/he_feedback.json'), true); $uit['feedback'] = is_array($fb) && isset($fb['f']) && is_array($fb['f']) ? array_slice(array_reverse($fb['f']), 0, 200) : [];
 require_once __DIR__ . '/maan.php'; $hm = is_array($h) && isset($h['p']) ? $h : ['p' => [], 't' => []]; if (!isset($hm['t'])) $hm['t'] = []; hm_ronde($hm, hm_vandaag()); $uit['maan'] = hm_beheer($hm, hm_vandaag());

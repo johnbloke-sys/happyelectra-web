@@ -68,7 +68,7 @@ body.bouwspel #d3crumb{display:none!important}
 #view{position:relative}
 .draaibox{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.draaibox button{min-height:44px;font-weight:700;padding:6px 12px}.draai90{background:#2a3a8f!important;color:#fff!important;border-color:#2a3a8f!important}.draaitxt{flex-basis:100%;font-size:14px;color:#4a5164}
 /* 0.260 (besluit John 17-12): Zo werkt de wasmachine en Onderdelen uit elkaar */
-#wasbar button{flex:1 1 150px;min-height:48px;font-weight:700;background:#fff}#uw-btn{background:#1e8a4a!important;border-color:#1e8a4a;color:#fff}
+#wasbar button{flex:1 1 150px;min-height:48px;font-weight:700;background:#fff}#wasbar{flex-wrap:wrap}#echt-btn[aria-pressed="true"]{background:#2a3a8f;color:#fff}#echt-uit{flex:1 1 100%;margin:0;font-size:15px}#uw-btn{background:#1e8a4a!important;border-color:#1e8a4a;color:#fff}
 #uitleg{margin:8px 14px;padding:12px 14px;border:2px solid #2a3a8f;border-radius:12px;background:#fff}
 #ul-kop{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:18px}#ul-tel{font-size:14px;color:#4a5164;white-space:nowrap}
 #ul-tekst{margin:6px 0 10px;font-size:16.5px;line-height:1.45;min-height:3em}#ul-knoppen,#ul-onder{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}#ul-knoppen button{flex:1 1 0;font-weight:700;padding:6px 3px;font-size:15px;white-space:nowrap}#ul-volgende{background:#1e8a4a;border-color:#1e8a4a;color:#fff}#ul-knoppen button:disabled{opacity:.35}#ul-onder button{flex:1 1 0}
@@ -116,7 +116,7 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
 <div id="bs-top" hidden><div class="bs-title"><span id="bs-title-txt">3D Bouwspel</span><span id="bs-prog">0 / 19</span></div><div id="bs-top-btns"><button type="button" class="bs-tbtn" id="bs-snd">Geluid: aan</button><button type="button" class="bs-tbtn" id="bs-inst">Marimba</button><button type="button" class="bs-tbtn" id="bs-resetcam">Startstand</button><button type="button" class="bs-tbtn" id="bs-menu">Ander spel</button></div></div>
 <header style="padding:8px 14px 2px"><h1 id="d3h1">Onze machines in 3D</h1><p id="d3sub" style="font-size:13.5px;margin:2px 0 4px">Kies een machine: je ziet hem van alle kanten, en bij machines met ▶ laat de groene knop zien hoe ze werken.</p></header>
 <section id="navwrap"><div id="nav" role="group" aria-label="Kies een machine"></div></section>
-<div class="bar" id="wasbar" hidden><button type="button" id="uw-btn"></button><button type="button" id="ue-btn"></button></div>
+<div class="bar" id="wasbar" hidden><button type="button" id="uw-btn"></button><button type="button" id="ue-btn"></button><button type="button" id="echt-btn" aria-pressed="false" hidden></button><p id="echt-uit" role="status" hidden></p></div>
 <div id="view" aria-label="Draaibare 3D-tekening"></div>
 <section id="uitleg" hidden aria-live="polite"><div id="ul-kop"><b id="ul-titel"></b><span id="ul-tel"></span></div><p id="ul-tekst"></p><label id="ul-schuif"><span id="ul-schuiflbl"></span><input type="range" id="ul-e" min="0" max="100" value="100"></label><div id="ul-voort" aria-hidden="true"><i></i></div><div id="ul-knoppen"><button type="button" id="ul-vorige"></button><button type="button" id="ul-auto"></button><button type="button" id="ul-volgende"></button></div><div id="ul-onder"><button type="button" id="ul-stem"></button><button type="button" id="ul-opnieuw"></button><button type="button" id="ul-sluit"></button></div></section>
 <div id="bs-bubble" hidden>Top! Nu vliegt de was erdoorheen.</div>
@@ -129,7 +129,7 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
 <h2 id="titel" hidden></h2><p id="tekst" hidden></p>
 <div id="controle" hidden></div>
 <p class="sm" hidden>Alle maten komen uit één maatlijst (stand 21-11-2026). De pers en de wasmachine volgen de zaaglijsten; bij de kookapparaten zijn veel maten nog een aanname. Eenvoudige tekeningen om het idee te zien, geen bouwtekeningen.</p>
-<script src="games/ander.js?v=0.365"></script><script>const MATEN=[
+<script src="games/ander.js?v=0.366"></script><script>const MATEN=[
  {
   "m": "pers",
   "nm": "Staander van de pers (lang, buitenkant) = paal van de waslijn: buis 50,8 mm (2 inch), wand 2,0 mm, staal",
@@ -11883,7 +11883,7 @@ if(!BOUW && !SHOT) (function(){
  const nm=p=>String(p.userData.nm||""), vind=re=>PARTS.filter(p=>re.test(nm(p))), ease=u=>u<=0?0:u>=1?1:u*u*(3-2*u), lerp=(a,b,u)=>a+(b-a)*u, deel=(u,a,b)=>ease((u-a)/(b-a));
  function cam1(x,y,z,r,h,p){ const a=cam.aspect; r*=a<1?Math.min(1.75,0.92/a):1; let d=(h-th)%(2*Math.PI); if(d>Math.PI) d-=2*Math.PI; if(d<-Math.PI) d+=2*Math.PI; camG={t:performance.now(),f:[tgt.x,tgt.y,tgt.z,R,th,ph],g:[x,y,z,r,th+d,p]}; }
  ren.domElement.addEventListener("pointerdown",()=>{ camG=null; }); ren.domElement.addEventListener("wheel",()=>{ camG=null; });
- function bewaar(){ isoleer(null); oud=PARTS.map(p=>({p,o:p.parent,pos:p.position.clone(),q:p.quaternion.clone(),s:p.scale.clone(),m:p.material,v:p.visible})); LAB.visible=false; }
+ function bewaar(){ if(window.__echtUit) window.__echtUit(); isoleer(null); oud=PARTS.map(p=>({p,o:p.parent,pos:p.position.clone(),q:p.quaternion.clone(),s:p.scale.clone(),m:p.material,v:p.visible})); LAB.visible=false; }
  function herstel(){ if(!oud) return; oud.forEach(b=>{ if(b.p.parent!==b.o) b.o.add(b.p); b.p.position.copy(b.pos); b.p.quaternion.copy(b.q); b.p.scale.copy(b.s); b.p.material=b.m; b.p.visible=b.v; }); oud=null; [EX,W].forEach(x=>{ if(x&&x.g) scene.remove(x.g); }); EX=null; W=null; if(grid) grid.visible=true; ren.localClippingEnabled=false; LAB.visible=$("maten").checked; }
  function zeg(t,wacht){ clearTimeout(ZT); try{ speechSynthesis.cancel(); if(!stem||!t) return; ZT=setTimeout(()=>{ const u=new SpeechSynthesisUtterance(t); u.lang=nl?"nl-NL":({fr:"fr-FR",sw:"sw-KE",es:"es-ES"}[U3TAAL]||"en-GB"); u.rate=.92; speechSynthesis.speak(u); },wacht||60); }catch(_){} }
  function stapTekst(){ const q=W&&W.ST[W.i]; return q?q.t+". "+q.tx:""; }
@@ -12731,7 +12731,37 @@ function namenSmal(){
   _lv.set((x-W/2)*u,(H/2-y+(b?h/2:-h/2))*u,-d).applyMatrix4(cam.matrixWorld);
   const a=r._ln.geometry.attributes.position; a.setXYZ(0,r._an0.x,r._an0.y,r._an0.z); a.setXYZ(1,_lv.x,_lv.y,_lv.z); a.needsUpdate=true; r._ln.frustumCulled=false; }); });
 }
-(function loop(){ if(bsTick) bsTick(); if(ulTick) ulTick(); place(); namenSmal(); ren.render(scene,cam); miniTeken(); if(!SHOT) requestAnimationFrame(loop); else window.__done=true; })();
+/* 0.366 (akkoord John 24-12): knop Echt, alleen bij de wasmachine. Zelfde onderdelen en maten, maar met echt licht, schaduw en materiaal.
+   Pas gemaakt na een tik. De schaduw wordt één keer berekend. Is de telefoon te langzaam, dan gaat eerst de schaduw uit en daarna Echt zelf. */
+const ECHT=(function(){ if(SHOT) return {tik(){},uit(){}};
+ const knop=document.getElementById("echt-btn"), uitleg=document.getElementById("echt-uit"), T=(a,...r)=>isEN3()?LXT(...r):a;
+ let aan=false, g0=null, oud=null, env=null, vloer=null, stap=0, n=0, t0=0, tijd=[]; const NW=new Map(), licht=scene.children.filter(o=>o.isLight), basis=licht.map(l=>l.intensity), bg0=scene.background, pr0=ren.getPixelRatio();
+ /* soort: [metaal, ruw, vlekken, nerf, kleur] */
+ const S={staal:[.85,.46,.16,0,0x9aa2ab],bout:[.95,.34,.08,0,0x8d949c],zink:[.95,.36,.14,0],betonijzer:[.3,.5,.1,0],hout:[0,.78,.16,1],hout2:[0,.78,.16,1],plank:[0,.8,.16,1],rubber:[0,.92,.1,0],zwart:[0,.5,.05,0],wit:[0,.42,.03,0],rood:[0,.4,.04,0],geel:[0,.42,.05,0],groen:[0,.42,.04,0],ton:[0,.36,.05,0],teil:[0,.38,.05,0],teil2:[0,.38,.05,0],hdpe:[0,.4,.03,0],beton:[0,.95,.22,0],grind:[0,1,.35,0],grijs:[.1,.55,.05,0],paneel:[.35,.12,.05,0,0x14264f],kleding:[0,1,.1,0],kleding2:[0,1,.1,0],was:[0,1,.14,0],huid:[0,.62,.04,0],vloer:[0,1,.3,0,0xb78f66]};
+ function maakM(o,k){ const q=S[k]||[0,.6,.05,0], m=new THREE.MeshStandardMaterial({color:q[4]!=null?q[4]:o.color.getHex(),metalness:q[0],roughness:q[1],side:o.side,transparent:o.transparent,opacity:o.opacity,depthWrite:o.depthWrite}); m.envMapIntensity=q[0]>.5?1.15:.75;
+  m.onBeforeCompile=h=>{ h.uniforms.uV={value:q[2]}; h.uniforms.uN={value:q[3]}; h.vertexShader="varying vec3 vEp;\n"+h.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nvEp=position;");
+   h.fragmentShader=("varying vec3 vEp;uniform float uV;uniform float uN;\nfloat eh(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}\nfloat en(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(eh(i),eh(i+vec3(1,0,0)),f.x),mix(eh(i+vec3(0,1,0)),eh(i+vec3(1,1,0)),f.x),f.y),mix(mix(eh(i+vec3(0,0,1)),eh(i+vec3(1,0,1)),f.x),mix(eh(i+vec3(0,1,1)),eh(i+vec3(1,1,1)),f.x),f.y),f.z);}\n"+h.fragmentShader)
+    .replace("#include <color_fragment>","#include <color_fragment>\nvec3 ep=uN>.5?vEp*vec3(.004,.09,.09):vEp*.02;float ev=en(ep)*.65+en(ep*4.7)*.35;diffuseColor.rgb*=1.+uV*(ev*2.-1.);")
+    .replace("#include <roughnessmap_fragment>","#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor+uV*(ev-.5)*1.4,.05,1.);"); };
+  m.customProgramCacheKey=()=>"echt"; return m; }
+ function soort(m){ for(const B of [MAT,HMAT,BMAT]) for(const k in B) if(B[k]===m) return B===BMAT?(k==="ring"?"zink":"bout"):k; const h=m.color&&m.color.getHex(); for(const k in K) if(K[k]===h) return k; return ""; }
+ function nieuw(m){ if(!m||!m.isMeshLambertMaterial) return m; const k=soort(m); if(k==="emmer"||k==="isol") return m; if(!NW.has(m)) NW.set(m,maakM(m,k)); return NW.get(m); }
+ function hemel(){ const P=new THREE.PMREMGenerator(ren), s=new THREE.Scene(), g=new THREE.SphereGeometry(10,32,16), c=[], a=g.attributes.position, z=new THREE.Color(0x7fb2e6), w=new THREE.Color(0xfdf3e2), gr=new THREE.Color(0x8a6f52), q=new THREE.Color(); for(let i=0;i<a.count;i++){ const y=a.getY(i)/10; if(y>0) q.copy(w).lerp(z,Math.min(1,y*1.6)); else q.copy(w).lerp(gr,Math.min(1,-y*6)); c.push(q.r,q.g,q.b); } g.setAttribute("color",new THREE.Float32BufferAttribute(c,3)); s.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide}))); const zon=new THREE.Mesh(new THREE.SphereGeometry(1.1,16,8),new THREE.MeshBasicMaterial({color:new THREE.Color(9,8.2,7)})); zon.position.set(4,8.2,5); s.add(zon); const r=P.fromScene(s,.03).texture; P.dispose(); return r; }
+ function schaduw(a){ ren.shadowMap.enabled=a; sun.castShadow=a; G.traverse(o=>{ if(o.isMesh){ o.castShadow=a&&!(o.material&&o.material.transparent); o.receiveShadow=a; } }); if(vloer) vloer.receiveShadow=a; NW.forEach(m=>{ m.needsUpdate=true; }); ren.shadowMap.autoUpdate=false; ren.shadowMap.needsUpdate=a; }
+ function zet(){ if(aan) return; aan=true; g0=G; oud=[]; if(!env) env=hemel();
+  G.traverse(o=>{ if(o.isLineSegments&&o.visible){ oud.push([o,null]); o.visible=false; } else if(o.isMesh&&o.material){ oud.push([o,o.material]); o.material=Array.isArray(o.material)?o.material.map(nieuw):nieuw(o.material); } });
+  const c=BOX.getCenter(new THREE.Vector3()), d=BOX.getSize(new THREE.Vector3()).length()/2; if(!vloer){ vloer=new THREE.Mesh(new THREE.CircleGeometry(1,64),maakM(new THREE.MeshLambertMaterial(),"vloer")); vloer.geometry.rotateX(-Math.PI/2); vloer.geometry.scale(d*5,1,d*5); vloer.position.set(c.x,-6,c.z); } scene.add(vloer); grid.visible=false;
+  scene.environment=env; scene.background=new THREE.Color(0xdfeaf3); scene.fog=new THREE.Fog(0xdfeaf3,d*4,d*9); licht.forEach(l=>{ l.intensity=l===sun?2.6:.35; }); sun.position.set(c.x+d*.9,c.y+d*1.9,c.z+d*1.1); sun.target.position.copy(c); scene.add(sun.target); sun.target.updateMatrixWorld();
+  const C=sun.shadow.camera; C.left=C.bottom=-d; C.right=C.top=d; C.near=1; C.far=d*5; C.updateProjectionMatrix(); sun.shadow.mapSize.set(2048,2048); sun.shadow.bias=-.0006; sun.shadow.normalBias=3; sun.shadow.radius=3; ren.shadowMap.type=THREE.PCFSoftShadowMap;
+  ren.toneMapping=THREE.ACESFilmicToneMapping; ren.toneMappingExposure=.95; ren.setPixelRatio(Math.min(1.5,pr0)); resize(); schaduw(true); stap=0; n=0; tijd=[]; toon(T("Dit is een indruk. We hebben deze machine nog niet gebouwd.","This is an impression. We have not built this machine yet.","C’est une impression. Nous n’avons pas encore construit cette machine.","Es una impresión. Todavía no hemos construido esta máquina.","Hii ni picha ya jinsi itakavyoonekana. Bado hatujaijenga mashine hii.")); }
+ function uit(w){ if(!aan) return; aan=false; oud.forEach(x=>{ if(x[1]) x[0].material=x[1]; else x[0].visible=true; }); oud=null; if(g0) g0.traverse(o=>{ o.castShadow=o.receiveShadow=false; }); ren.shadowMap.enabled=false; sun.castShadow=false; if(vloer) scene.remove(vloer); grid.visible=true; scene.environment=null; scene.fog=null; scene.background=bg0; licht.forEach((l,i)=>{ l.intensity=basis[i]; }); sun.position.set(1200,2600,1800); sun.target.position.set(0,0,0); sun.target.updateMatrixWorld(); ren.toneMapping=THREE.NoToneMapping; ren.toneMappingExposure=1; ren.setPixelRatio(pr0); resize(); toon(w||""); }
+ function toon(t){ knop.setAttribute("aria-pressed",String(aan)); knop.textContent=aan?T("Gewone tekening","Simple drawing","Dessin simple","Dibujo sencillo","Mchoro wa kawaida"):T("Echt","Realistic","Réaliste","Realista","Kama halisi"); uitleg.textContent=t; uitleg.hidden=!t; }
+ knop.onclick=()=>{ if(aan) uit(); else { try{ zet(); }catch(e){ uit(); } } }; let gz=null, iso=null;
+ window.__echtUit=()=>uit();
+ return {uit,tik(){ if(G!==gz){ gz=G; if(aan) uit(); toon(""); knop.hidden=!(PARTS[0]&&PARTS[0].userData.m==="was"); }
+  if(!aan||document.hidden){ t0=0; return; } if(ISO!==iso){ iso=ISO; ren.shadowMap.needsUpdate=true; } const t=performance.now(); if(t0&&n++>4) tijd.push(t-t0); t0=t;
+  if(tijd.length===24){ const m=tijd.slice().sort((a,b)=>a-b)[12]; if(m>45&&!window.__echtTest){ if(stap===0){ stap=1; ren.setPixelRatio(1); resize(); schaduw(false); n=0; tijd=[]; } else if(m>70) uit(T("Echt gaat te langzaam op dit apparaat. Je ziet weer de gewone tekening.","Realistic is too slow on this device. You see the simple drawing again.","Le mode réaliste est trop lent sur cet appareil. Vous voyez de nouveau le dessin simple.","El modo realista va demasiado lento en este aparato. Ves otra vez el dibujo sencillo.","Picha ya kihalisi ni nzito kwa kifaa hiki. Unaona tena mchoro wa kawaida.")); } } }}; })();
+(function loop(){ ECHT.tik(); if(bsTick) bsTick(); if(ulTick) ulTick(); place(); namenSmal(); ren.render(scene,cam); miniTeken(); if(!SHOT) requestAnimationFrame(loop); else window.__done=true; })();
 })();
 </script>
 
@@ -12798,5 +12828,5 @@ function namenSmal(){
  function go(){ tree(document.body); mo.observe(document.body,{childList:true,subtree:true,characterData:true}); }
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go(); })();
 </script>
-<script src="teller.js?v=0.365"></script>
+<script src="teller.js?v=0.366"></script>
 </body></html>
