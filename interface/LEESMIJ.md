@@ -1,0 +1,26 @@
+# Map interface (sessie schermen, 25-12-2026)
+
+Tak `interface`. **Nog niet live en nog niet gekoppeld.** Deze tak voegt alleen nieuwe bestanden toe. Er is geen bestaand bestand veranderd.
+Samenvoegen met `live` kan dus zonder botsing. Daarna verandert er op de site nog niets, tot iemand het koppelprogramma draait.
+
+## Wat zit erin
+- `profiel.js`: één profiel voor de hele site (hoeveel op één scherm, letters, licht). Ook de laptopindeling en donker op alle pagina's.
+- `scherm.js`: drie standen (Rustig, Gewoon, Vol), de knop Meer en het paneel met instellingen.
+- `oppad.js`: groot scherm voor de vragen op een binnenplaats of bij een naai-atelier.
+- `hulp.js`: vaste hulp per vraag. Werkt zonder internet.
+- `../wash/ak_start.php`: startcode voor Ama en Kofi. Staat nog uit (de naam van de bot is leeg in `oppad.js`).
+- `koppel.py`: zet alles vast aan de site. Eerst controleren, dan pas doen.
+
+## Koppelen (één sessie, als alle andere sessies klaar zijn)
+1. Pak de nieuwste `live` en voeg deze tak toe.
+2. `python3 interface/koppel.py` (alleen kijken). Staat er GESTOPT? Dan is er iets veranderd op de plek waar het programma zoekt. Eerst uitzoeken, niet met de hand forceren.
+3. `python3 interface/koppel.py --doe`. Twee keer draaien mag.
+4. Versienummer en stempel Bijgewerkt aanpassen, zoals altijd.
+5. Weer los: `python3 interface/koppel.py --los`. De reparatie van 'Zelf invullen' blijft dan staan.
+
+Losse onderdelen uitzetten kan in `modules.js`: `standen` en `oppad`.
+
+## Afspraken
+- Nieuwe teksten zijn alleen Nederlands. In andere talen blijft het scherm zoals het was. Een taal erbij: teksten in `scherm.js`, `oppad.js` en `hulp.js`, en de taal in `TALEN` in `profiel.js`.
+- Vragen, antwoorden, volgorde en bedragen blijven gelijk.
+- Er gaat niets extra naar de server. De keuzes staan op het toestel: `he_profiel_v1`, `he_later_v1`, `he_zon_v1`.
