@@ -4,16 +4,17 @@
      koers  lokale munt per euro                                    rond  [grens, stap eronder, stap erboven]: altijd naar boven
      kwh    prijs van 1 eenheid stroom: [laag, gewoon, hoog]
      prijs  vier keuzeknoppen: prijs van 1 portie                   brand vier keuzeknoppen: brandstof per dag
-     huur   (mag weg) eigen huur per week in euro                   af    (mag weg) eigen afspraken, vervangt KRAAM.af
+     huur   (mag weg) eigen huur per week in euro                   af    (mag weg) eigen afspraken [titel, tekst, plaatje], vervangt KRAAM.af
    Koers, afronding en stroomprijs komen uit index.html (MUNT, CITYDEF, CITYPOW), versie 0.371. Het zijn aannames.
    De keuzeknoppen zijn geen gemeten prijzen: ze geven alleen een reeks. De verkoper kiest of vult zelf in. */
 window.KRAAM={
- huur:3,        /* euro per week, Alles-Koker met twee pannen, voor wie eten verkoopt. Besluit John 25-12-2026: ongeveer 3 euro */
+ huur:3,        /* euro per week: paneel met twee knoppen en twee stalen pannen, voor wie eten verkoopt (John 25-12-2026: ongeveer 3 euro).
+                   Rijstkokers zoekt de huurder zelf; die financieren we niet. Stalen pan: 25 euro per stuk, zit in de huur. */
  dagen:6, uren:35.5, panmax:40,
  nodig:[30,85], /* eenmalig in euro: tafeltje, bakken en afdak (tabblad 01.20) */
  /* per portie: stroom in eenheden, deel van de prijs voor inkopen, verpakking in euro (tabblad 01.20, aannames) */
  som:{laag:{kwh:.10,grond:.50,verp:.023},gewoon:{kwh:.15,grond:.55,verp:.023},hoog:{kwh:.20,grond:.60,verp:.038}},
- af:[["Je betaalt per week.","Dat doe je achteraf, met je telefoon. Het begint in de eerste week."],["Werkt hij niet?","Dan betaal je die dagen niet."],["Stoppen mag altijd.","Er is geen borg."],["Gaat dat bij jullie anders?","Zeg het gerust. We spreken het samen af."]],
+ af:[["Je betaalt per week.","Dat doe je achteraf, met je telefoon. Het begint in de eerste week.","telefoon"],["Werkt het paneel niet?","Dan ruilen we het om. Dagen zonder paneel betaal je niet.","ruilen"],["Stoppen mag altijd.","Er is geen borg. Je geeft het paneel en de pannen schoon terug.","terug"],["Gaat dat bij jullie anders?","Zeg het gerust. We spreken het samen af.","praten"]],
  steden:[
   {k:"conakry",n:"Conakry",m:"GNF", koers:9738, rond:[10000,100,500],kwh:[250,255,500],   prijs:[10000,15000,20000,30000],brand:[10000,20000,40000,60000]},
   {k:"dakar",  n:"Dakar",  m:"FCFA",koers:656,  rond:[1000,50,100],  kwh:[105,115,160],   prijs:[500,750,1000,1500],      brand:[500,1000,2000,3000]},
