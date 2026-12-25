@@ -1565,6 +1565,17 @@ function fillSearch(){
   var use=useCounts(),prior=useCountsPrior(),fav={},stk=STK();
   GA().forEach(function(g){D.f.filter(function(f){return f.g===g&&(use[f.id]||0)>=2;}).sort(function(a,b){return use[b.id]-use[a.id];}).slice(0,5).forEach(function(f){fav[f.id]=1;});});
   var out="",any=false,mine=MYP().filter(mpOK).map(function(id){return FOOD[id];}).filter(function(f){return fmatch(f,q);}).sort(function(a,b){return ((prior[b.id]||0)-(prior[a.id]||0))||((use[b.id]||0)-(use[a.id]||0))||fname(a).localeCompare(fname(b),L);}),hasMy=MYP().filter(mpOK).length>0;
+  var sc=zoekScore(zonder(q)),naam=function(a,b){return fname(a).localeCompare(fname(b),L);},opScore=function(a,b){return (sc[b.id]||0)-(sc[a.id]||0);};
+  var lijst=function(kop,l){return l.length?'<p class="sg-h">'+esc(kop)+'</p><ul class="list">'+l.map(function(f){return LI(f,fav,stk);}).join("")+"</ul>":"";};
+  if(q){
+    var mijn={};mine.forEach(function(f){mijn[f.id]=1;});
+    var begin=function(f){return zonder(fname(f)).indexOf(zonder(q))===0?0:1;};
+    var raak=D.f.filter(function(f){return !glHide(f)&&fmatch(f,q);}).sort(function(a,b){return opScore(a,b)||begin(a)-begin(b)||naam(a,b);});
+    var eigen=raak.filter(function(f){return sc[f.id]>0||mijn[f.id];}),meer=raak.filter(function(f){return !(sc[f.id]>0||mijn[f.id]);});
+    any=raak.length>0;out=lijst(LX("Jouw producten","Your products"),eigen)+lijst(LX("Meer producten","More products"),meer.slice(0,60));
+  }else{
+  var vaak=D.f.filter(function(f){return sc[f.id]>0&&!f.arch&&!glHide(f);}).sort(opScore).slice(0,8);
+  if(vaak.length){any=true;out+=lijst(LX("Vaak en pas gekozen","Often and recently chosen"),vaak);}
   if(mine.length){any=true;out+='<p class="sg-h">'+esc(T("LS_T_1137"))+'</p><ul class="list mylist">'+mine.map(function(f){return LI(f,fav,stk);}).join("")+"</ul>";}
   if(hasMy)out+='<p class="sg-h">'+esc(T("LS_T_1138"))+"</p>";
   GA().forEach(function(g){
@@ -1572,6 +1583,7 @@ function fillSearch(){
     if(q&&!items.length)return;any=true;
     out+='<details class="sg" style="--gc:'+GCOL[g-1]+'"'+(q?" open":"")+'><summary><span class="gn">'+esc(GN(g))+'</span><span class="n">'+items.length+"</span></summary><ul class=\"list\">"+items.map(function(f){return LI(f,fav,stk);}).join("")+"</ul></details>";
   });
+  }
   el.innerHTML='<div class="sp-top"><span class="small">'+esc(T("LS_T_972"))+'</span><button data-act="srchClose">'+esc(T("LS_T_970"))+'</button></div><div class="sp-scroll">'+(any?out:'<p class="small" style="padding:12px 2px">'+esc(T("LS_T_822"))+"</p>")+(q&&!D.f.some(function(f){return !f.arch&&(fname(f).toLowerCase()===q||f.nl.toLowerCase()===q||fname(f).toLowerCase().split(/[^a-zäëïöüéè]+/).indexOf(q)>=0);})?'<button class="btn sec" data-act="cpNew" data-cpq="'+esc(inp.value.trim())+'" style="--k:var(--groen)">'+esc(T("LS_T_1080",{term:inp.value.trim().slice(0,40)}))+"</button>"+(q.length>2?'<button class="btn sec" data-act="prodMist" data-q="'+esc(inp.value.trim().slice(0,40))+'" style="--k:var(--lijn)">'+esc(LX("Vraag ons dit product toe te voegen","Ask us to add this product"))+"</button>":""):"")+"</div>";
 }
 document.addEventListener("focusin",function(e){if(e.target&&e.target.id==="q"){document.body.classList.add("typing");if(!SOPEN){SOPEN=true;fillSearch();}}});
@@ -1949,11 +1961,20 @@ document.addEventListener("visibilitychange",function(){if(document.visibilitySt
 
 /* ---------- acties ---------- */
 function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.style.display="block";clearTimeout(toast._t);toast._t=setTimeout(function(){t.style.display="none";},2600);}
+/* 0.378: zoekgeschiedenis (alleen op dit toestel, laatste 300 keuzes): wat je koos na welk zoekwoord */
+function zoekOnthoud(id){var q=document.getElementById("q");if(!q)return;var w=zonder(q.value.trim()).slice(0,30);if(!w&&!SOPEN)return;if(!Array.isArray(ST.zoek))ST.zoek=[];ST.zoek.push({f:id,q:w,d:today()});if(ST.zoek.length>300)ST.zoek.splice(0,ST.zoek.length-300);}
+/* score per product: hoe vaker en hoe recenter gekozen, hoe hoger; na hetzelfde zoekwoord telt het driedubbel */
+function zoekScore(q){
+  var s={},nu=noon(today()).getTime(),w=function(k){return 1/(1+Math.max(0,(nu-noon(k).getTime())/864e5)/14);};
+  Object.keys(ST.days||{}).forEach(function(k){(ST.days[k]||[]).forEach(function(e){s[e.f]=(s[e.f]||0)+w(k);});});
+  (ST.zoek||[]).forEach(function(z){var zelfde=q&&z.q&&(z.q.indexOf(q)===0||q.indexOf(z.q)===0);s[z.f]=(s[z.f]||0)+w(z.d)*(zelfde?3:0.5);});
+  return s;
+}
 function addEntry(id,g){
   var first=!ST.celebrated,e={f:id,g:g},stk=STK(),have=stk[id]||0;
   if(DAY===today()){var nw=new Date();e.t=nw.getHours()*60+nw.getMinutes();}   /* 0.279: tijdstip, alleen als je het op het moment zelf invult */
   if(have>0){var sub=Math.min(have,g);e.s=r1(sub);stk[id]=r1(have-sub);if(stk[id]<=0)delete stk[id];}   /* voorraad: gegeten portie gaat eraf */
-  (ST.days[DAY]=ST.days[DAY]||[]).push(e);pilErbij(e);
+  (ST.days[DAY]=ST.days[DAY]||[]).push(e);pilErbij(e);zoekOnthoud(id);
   if(first){ST.celebrated=true;}
   mpAuto(id);
   save();if(navigator.vibrate)try{navigator.vibrate(12);}catch(e){}
