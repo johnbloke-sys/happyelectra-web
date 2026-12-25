@@ -4924,7 +4924,10 @@ var KEYS={st:'wash_st',q:'wash_q'};
 var st={role:null,blok:'',code:'',a:{},t0:0,saved:null,stop:''};
 function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-function persist(){lsSet(KEYS.st,st)}
+/* 0.371 module stad: onthoud bij open werk ook de stad, anders zag iemand uit Conakry of Kitale na terugkomen bedragen in GH₵ */
+function stadNu(){var b=document.querySelector('#cityseg button[aria-pressed="true"]');return (b&&b.dataset.c)||''}
+function stadTerug(c){if(!c||stadNu()||(window.heMod&&!window.heMod('stad')))return;var b=document.querySelector('#cityseg button[data-c="'+String(c).replace(/[^a-z]/g,'')+'"]');if(b)b.click()}
+function persist(){if(st.role&&st.role!=='kennis')st.stad=stadNu()||st.stad||'';lsSet(KEYS.st,st)}
 function queue(){return lsGet(KEYS.q)||[]}
 function setQueue(q){lsSet(KEYS.q,q)}
 var WASH_URL='/wash/ontvang.php',WASH_SLEUTEL='';/* zelfde sleutel als in config.php op de server; leeg bij de droogtest */
@@ -6745,7 +6748,7 @@ document.body.classList.remove('washadv');document.body.classList.remove('washst
  setTimeout(function(){try{if(document.body.classList.contains('focuson'))window.scrollTo(0,0);else wrap.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}},250);
 }
 /* 0.256: onthoud waar je was in een taak, voor 'Ga verder waar je was' */
-function bewaarPlek(){ try{ if(!st.role||st.role==='kennis') return; if(st.saved){ localStorage.removeItem('he_verder'); return; } var naam=window.__wash.naam(); localStorage.setItem('he_verder',JSON.stringify({role:st.role,blok:st.blok,fromDC:st.fromDC,startRij:st.startRij,dcDeel:st.dcDeel,tTicket:st.tTicket,naam:naam})); }catch(e){} }
+function bewaarPlek(){ try{ if(!st.role||st.role==='kennis') return; if(st.saved){ localStorage.removeItem('he_verder'); return; } var naam=window.__wash.naam(); localStorage.setItem('he_verder',JSON.stringify({role:st.role,blok:st.blok,fromDC:st.fromDC,startRij:st.startRij,dcDeel:st.dcDeel,tTicket:st.tTicket,naam:naam,stad:stadNu()||st.stad||''})); }catch(e){} }
 function plek(){ try{ return JSON.parse(localStorage.getItem('he_verder')||'null'); }catch(e){ return null; } }
 function close(){if(!st.role)return;bewaarPlek();st.role=null;st.tTicket=undefined;st.dcDeel=undefined;st.startRij=undefined;document.body.classList.remove('washadv');document.body.classList.remove('washstory');document.body.classList.remove('washent');persist();paint();render()}
 function setA(b,k,v){if(b.getAttribute(k)!==v)b.setAttribute(k,v)}
@@ -6786,9 +6789,9 @@ document.addEventListener('click',function(e){
  setTimeout(plaats,0);
 });
 var d0=lsGet(KEYS.st);if(d0){st=Object.assign(st,d0);}
-window.addEventListener('load',function(){plaats();if(st.role&&!INTERCEPT[st.role])render();sync();verstuur();});
+window.addEventListener('load',function(){if(st.role&&st.role!=='kennis'&&location.hash.length<2)stadTerug(st.stad);plaats();if(st.role&&!INTERCEPT[st.role])render();sync();verstuur();});
 window.__loc=loc;
-window.__wash={plek:plek,verder:function(){ if(!st.role||st.role==='kennis'){ var p=plek(); if(!p||!p.role) return false; ['role','blok','fromDC','startRij','dcDeel','tTicket'].forEach(function(k){ st[k]=p[k]; }); persist(); } focusPaused=false; syncFocus(); render(); window.scrollTo(0,0); return true; },naam:function(){ return st.role?(st.fromDC&&DC_NAAM[st.fromDC]?DC_NAAM[st.fromDC][NL()?0:1]:tx(T.kop[st.blok]||T.kop.kennis)):''; },render:render,activate:activate,close:close,state:function(){return st}};
+window.__wash={plek:plek,verder:function(){ if(!st.role||st.role==='kennis'){ var p=plek(); if(!p||!p.role) return false; ['role','blok','fromDC','startRij','dcDeel','tTicket'].forEach(function(k){ st[k]=p[k]; }); st.stad=p.stad||''; stadTerug(p.stad); persist(); } focusPaused=false; syncFocus(); render(); window.scrollTo(0,0); return true; },naam:function(){ return st.role?(st.fromDC&&DC_NAAM[st.fromDC]?DC_NAAM[st.fromDC][NL()?0:1]:tx(T.kop[st.blok]||T.kop.kennis)):''; },render:render,activate:activate,close:close,state:function(){return st}};
 window.__johnJump=function(mode){
  try{
   window.__skipRoleDia=true; var jb=document.getElementById('johnbar'); if(jb) jb.open=false;

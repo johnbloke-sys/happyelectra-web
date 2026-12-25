@@ -6,6 +6,7 @@ window.HE_MOD={
  leeftijd:{aan:1,sinds:'0.370',naam:'Aanmelden: eerst antwoord op 18 jaar of ouder',soort:'schakelaar'},
  kaarttaal:{aan:1,sinds:'0.370',naam:'Taakkaarten helemaal in Frans, Spaans en Swahili',soort:'schakelaar'},
  bedacht:{aan:1,sinds:'0.370',naam:'Ons verhaal in 8 minuten: eerst zeggen dat het bedacht is',soort:'schakelaar'},
- kookveilig:{aan:1,sinds:'0.370',naam:'Koken: zes dingen die iedereen moet weten',soort:'schakelaar'}
+ kookveilig:{aan:1,sinds:'0.370',naam:'Koken: zes dingen die iedereen moet weten',soort:'schakelaar'},
+ stad:{aan:1,sinds:'0.371',naam:'Verder waar je was: ook jouw stad en jouw munt blijven staan',soort:'schakelaar'}
 };
 window.heMod=function(k){ var m=window.HE_MOD[k]; return !m||m.aan!==0; };
