@@ -679,8 +679,10 @@ var HANDJE=["Walnoten ongezouten","Cashewnoten ongezouten","Hazelnoten ongezoute
 var u="stuk",g=STUKS[f.id]||STUKNAAM[f.nl];if(!g&&HANDJE.indexOf(f.nl)>=0){u="handje";g=/bessen|Frambozen|Bramen/.test(f.nl)?50:25;}return g?[[1,u,g],[2,u,2*g],[100,"gram",100]]:f.p;}
 /* 0.378: meer producten (meer.js) worden pas geladen als je zoekt. Wat je kiest wordt op dit toestel bewaard (ST.meer), zodat het ook zonder internet blijft werken. */
 var MEERLADEN=0;
-function meerKort(c,k){var v={},i;for(i=0;i<k.length;i++)if(c[6][i]!==null)v[k[i]]=c[6][i];if(typeof v.ev==="number"||typeof v.mv==="number")v.ov=r1((v.ev||0)+(v.mv||0));return {nl:c[1],en:c[2],z:c[3],g:c[4],ml:c[5],v:v};}
-function meerProduct(id,m){var g=m.gr||100,ml=m.ml&&g===100;return {id:id,nl:m.nl,en:m.en,z:m.z,g:m.g,gl:"j",v:m.v,p:ml?[[1,"glas",200]]:[[g,"gram",g]]};}
+function meerKort(c,k){var v={},i;for(i=0;i<k.length;i++)if(c[6][i]!==null)v[k[i]]=c[6][i];if(typeof v.ev==="number"||typeof v.mv==="number")v.ov=r1((v.ev||0)+(v.mv||0));return {nl:c[1],en:c[2],z:c[3],g:c[4],ml:c[5],s:c[7]||"b",v:v};}
+function meerProduct(id,m){var g=m.gr||100,ml=m.ml&&g===100;var s=m.s||"b",f={id:id,nl:m.nl,en:m.en,z:m.z,g:s==="i"?m.g:6,nv:s,gl:"j",v:m.v,p:ml?[[1,"glas",200]]:[[g,"gram",g]]};if(s==="b")f.bs=keuze(f,ml?200:g);return f;}
+/* Voedingscentrum: dagkeuze is hooguit 75 kcal, 1,7 g verzadigd vet en 0,5 g zout (200 mg natrium). Meer, of niet bekend: weekkeuze. */
+function keuze(f,g){var v=f.v,k=g/100;return typeof v.kcal==="number"&&typeof v.vv==="number"&&typeof v.na==="number"&&v.kcal*k<=75&&v.vv*k<=1.7&&v.na*k<=200?"d":"w";}
 function applyMeer(){if(!obj(ST.meer))return;Object.keys(ST.meer).forEach(function(id){var m=ST.meer[id];if(!/^LS_F_V\d+$/.test(id)||!m||typeof m.nl!=="string"||!obj(m.v)||D.f.some(function(f){return f.id===id;}))return;var f=meerProduct(id,m);D.f.push(f);FOOD[id]=f;});}
 function meerLaad(){if(window.LS_MEER||MEERLADEN)return;MEERLADEN=1;var sc=document.createElement("script");sc.src="meer.js?v="+LSVER;sc.onload=function(){MEERLADEN=0;fillSearch();};sc.onerror=function(){MEERLADEN=0;sc.remove();};document.head.appendChild(sc);}
 function meerZoek(q){
@@ -866,7 +868,7 @@ function fmtC(x){return fmtN(Math.round(x*10)/10);}
 /* aantal dagkeuzes (d) en weekkeuzes (w) op een dag: per portie gewogen (halve portie = 0,5, dubbele = 2) plus de snelle dag */
 function choiceCount(k){
   var c={d:0,w:0};
-  entries(k).forEach(function(e){var f=FOOD[e.f];if(!f||f.sup||(f.bs!=="d"&&f.bs!=="w"))return;var g0=origDef(f)[2]||e.g;c[f.bs]+=e.g/g0;});
+  entries(k).forEach(function(e){var f=FOOD[e.f];if(!f||f.sup)return;if(f.nv){if(f.nv==="b")c[keuze(f,e.g)]+=1;return;}if(f.bs!=="d"&&f.bs!=="w")return;var g0=origDef(f)[2]||e.g;c[f.bs]+=e.g/g0;});
   var q=quickOf(k);if(q){c.d+=q.d||0;c.w+=q.w||0;}
   return c;
 }
@@ -1084,7 +1086,7 @@ function eyeGuide(l){
   var SUP=["LS_F_085","LS_F_134","LS_F_N401","LS_F_N402"];
   var zuiP=0,alcN=0,extN=0,wmG=0,rmG=0;
   var zuIds=catIds("zu"),kaIds=catIds("ka");
-  td.forEach(function(e){if(zuIds.indexOf(e.f)>=0||kaIds.indexOf(e.f)>=0)zuiP++;if(AL.indexOf(e.f)>=0)alcN++;var f=FOOD[e.f];if(f&&f.g===6&&AL.indexOf(e.f)<0&&SUP.indexOf(e.f)<0)extN++;});
+  td.forEach(function(e){if(zuIds.indexOf(e.f)>=0||kaIds.indexOf(e.f)>=0)zuiP++;var f=FOOD[e.f],alc=AL.indexOf(e.f)>=0||!!(f&&f.nv&&f.v.alc>0.5);if(alc)alcN++;if(f&&f.g===6&&!alc&&f.nv!=="n"&&AL.indexOf(e.f)<0&&SUP.indexOf(e.f)<0)extN++;});
   all.forEach(function(e){if(WM.indexOf(e.f)>=0)wmG+=e.g;if(RM.indexOf(e.f)>=0)rmG+=e.g;});
   h+=gb(T("LS_T_1426"),zuiP,2,T("LS_T_1436"),"zu");
   h+=gb(LX("Wit vlees ({N} d)","White meat ({N} d)",N),wmG,Math.round(200*scale),"g","wm");
@@ -1591,7 +1593,7 @@ function fillSearch(){
     if(q.length>=2)meerLaad();
     var extra=meerZoek(q),rest=meer.slice(0,60),over=Math.max(0,40-rest.length);
     var rijen=rest.map(function(f){return LI(f,fav,stk);}).join("")+extra.slice(0,Math.max(over,20)).map(function(c){var nm=L==="nl"?c[1]:c[2];return '<li><button class="it" data-meer="'+c[0]+'"><span>'+esc(nm)+"<small>"+esc(LX("Kies de hoeveelheid","Choose the amount"))+'</small></span><span class="pl" aria-hidden="true">+</span></button></li>';}).join("");
-    any=raak.length+extra.length>0;out=lijst(LX("Jouw producten","Your products"),eigen)+(rijen?'<p class="sg-h">'+esc(LX("Meer producten","More products"))+'</p><ul class="list">'+rijen+"</ul>"+(extra.length?'<p class="small">Gebaseerd op gegevens van NEVO-online versie 2025/9.0, RIVM, Bilthoven en andere gegevens.</p>':""):"");
+    any=raak.length+extra.length>0;out=lijst(LX("Jouw producten","Your products"),eigen)+(rijen?'<p class="sg-h">'+esc(LX("Meer producten","More products"))+'</p><ul class="list">'+rijen+"</ul>"+(extra.length?'<p class="small">Gebaseerd op gegevens van NEVO-online versie 2025/9.0, RIVM, Bilthoven en andere gegevens. De indeling in dag- en weekkeuzes is van ons, volgens de regels van het Voedingscentrum.</p>':""):"");
   }else{
   var vaak=D.f.filter(function(f){return sc[f.id]>0&&!f.arch&&!glHide(f);}).sort(opScore).slice(0,8);
   if(vaak.length){any=true;out+=lijst(LX("Vaak en pas gekozen","Often and recently chosen"),vaak);}
@@ -2066,7 +2068,7 @@ function eigenHoeveel(f){
 }
 function eetEigen(id,g){
   if(!(g>=0.1&&g<=5000)){toast(T("LS_T_1096"));return;}
-  addEntry(id,r1(g));if(obj(ST.meer)&&ST.meer[id]){ST.meer[id].gr=r1(g);var nf=meerProduct(id,ST.meer[id]);FOOD[id].p=FOOD[id].p0=nf.p;save();}closePicker();render();toast("+ "+hoeveel(id,g)+" · "+fname(FOOD[id]));
+  addEntry(id,r1(g));if(obj(ST.meer)&&ST.meer[id]){ST.meer[id].gr=r1(g);var nf=meerProduct(id,ST.meer[id]);FOOD[id].p=FOOD[id].p0=nf.p;FOOD[id].bs=FOOD[id].bs0=nf.bs;save();}closePicker();render();toast("+ "+hoeveel(id,g)+" · "+fname(FOOD[id]));
 }
 function closePicker(){var el=document.getElementById("px");if(el)el.remove();}
 document.addEventListener("pointerdown",function(e){
