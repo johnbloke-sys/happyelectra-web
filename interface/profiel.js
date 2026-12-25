@@ -37,7 +37,7 @@ function toon(){
  H.setAttribute('data-hoeveel',P.h); H.setAttribute('data-letters',String(P.l)); H.setAttribute('data-licht',P.c==='buiten'?'buiten':donker()?'donker':'licht'); H.setAttribute('data-deel',DEEL);
  if(DEEL==='site'){ if(P.c==='auto') H.removeAttribute('data-theme'); else H.setAttribute('data-theme',P.c==='dark'?'dark':'light'); if(window.__themaVerf) try{ window.__themaVerf(); }catch(e){} }
  else if(EIGEN){ if(P.c!=='auto'&&!H.hasAttribute('data-theme')) H.setAttribute('data-theme',P.c==='dark'?'dark':'light'); }
- else if(/^(milieu|pan|kraam)$/.test(DEEL)){ H.setAttribute('data-d',donker()?'1':'0'); }
+ else if(/^(milieu|pan|kraam|ontwerp)$/.test(DEEL)){ H.setAttribute('data-d',donker()?'1':'0'); }
  if(DEEL!=='site'&&DEEL!=='film'&&DEEL!=='3d'&&!/^(wat-als|games|groove)$/.test(DEEL)) H.style.colorScheme=donker()?'dark':'light';
  luister.forEach(function(f){ try{ f(P); }catch(e){} });
 }
@@ -47,13 +47,15 @@ var S=[], z1=['','1.18','1.4'];
 [1,2].forEach(function(n){
  var q='html[data-letters="'+n+'"]', z=z1[n];
  S.push(q+'[data-deel="meedoen"] main,'+q+'[data-deel="reizen"] main{zoom:'+(n===1?1:1.14)+'}');
- S.push(q+'[data-deel="bedrijven"] .kop>div,'+q+'[data-deel="bedrijven"] main,'+q+'[data-deel="milieu"] main,'+q+'[data-deel="pan"] main,'+q+'[data-deel="kraam"] main,'+q+'[data-deel="geefdoor"] main{zoom:'+(n===1?1.14:1.34)+'}');
+ S.push(q+'[data-deel="bedrijven"] .kop>div,'+q+'[data-deel="bedrijven"] main,'+q+'[data-deel="milieu"] main,'+q+'[data-deel="pan"] main,'+q+'[data-deel="kraam"] main,'+q+'[data-deel="ontwerp"] main,'+q+'[data-deel="geefdoor"] main{zoom:'+(n===1?1.14:1.34)+'}');
  S.push(q+'[data-deel="workshops"] .wrap{zoom:'+z+'}');
  S.push(q+'[data-deel="lifestyle"] main,'+q+'[data-deel="runners"] main{zoom:'+(n===1?1.16:1.26)+'}');
  S.push(q+'[data-deel="milieu"] table,'+q+'[data-deel="milieu"] svg.pl{zoom:'+(n===1?.9:.76)+'}');
 });
 /* heel groot op de hoofdsite: snel.js kent alleen groot */
 S.push('html[data-letters="2"].let-groot .book,html[data-letters="2"].let-groot #panelfocus>*:not(.focusbar):not(#kfocusbar),html[data-letters="2"].let-groot #sitekaart>*:not(.focusbar),html[data-letters="2"].let-groot #earncity>*:not(.focusbar){zoom:1.36}html[data-letters="2"].let-groot header .tools,html[data-letters="2"].let-groot .adtab,html[data-letters="2"].let-groot #kfocusbar,html[data-letters="2"].let-groot .book .focusbar{zoom:.74}');
+/* in het Engels was dit blok smaller dan de rest */
+S.push('html[data-deel="site"] #start3{width:100%;box-sizing:border-box}');
 S.push('@media(max-width:430px){html[data-deel="site"].let-groot #filmbtn{gap:10px;padding:14px 37% 14px 12px}html[data-deel="site"].let-groot #filmbtn .fbeeld{width:36%}html[data-deel="site"].let-groot #filmbtn .fdoek{width:42px;height:42px}html[data-deel="site"][data-letters="2"] #filmbtn{padding:14px 12px}html[data-deel="site"][data-letters="2"] #filmbtn .fbeeld{display:none}}');
 S.push('html[data-deel="site"] label.skown{display:block;max-width:100%}html[data-deel="site"] label.skown input{max-width:100%;box-sizing:border-box}');
 /* donker voor de pagina's die het nog niet kenden */
@@ -76,7 +78,7 @@ S.push('@media(min-width:900px){html[data-deel="site"][data-waar="thuis"] body:n
  +'html[data-letters="0"][data-deel="site"]:not(.let-groot) #panelfocus>*:not(.focusbar):not(#kfocusbar),html[data-letters="0"][data-deel="site"]:not(.let-groot) body.kfocus #johnview{zoom:1.16}}');
 /* ---------- startscherm en Rondkijken: wat zie je in welke stand ----------
    Alles blijft bestaan en staat achter de knop Meer. Hier staat de hele indeling, op één plek. */
-var RANG={ thuis:{ gewoon:['#themaseg','#intro','#workwrap','#hecontact'], rustig:['#themaseg','#zoekknop','#start3 .rij','#intro','#workwrap','#hecontact'] },
+var RANG={ thuis:{ gewoon:['#themaseg','#intro','#workwrap','#hecontact'], rustig:['#themaseg','#zoekknop','#hskies','#start3 .rij','#intro','#workwrap','#hecontact'] },
  rond:{ gewoon:['#story7btn','#tryoutbtn','#bi-geef','#bi-part','#bi-workshops','#bi-spel','#bi-reset'], rustig:['#story7btn','#tryoutbtn','#bi-pan','#bi-john','#mtegels','#bi-prijs','#bi-faq','#bi-geef','#bi-part','#bi-werk','#bi-workshops','#bi-spel','#bi-kaart','#bi-reset'] } };
 Object.keys(RANG).forEach(function(w){ Object.keys(RANG[w]).forEach(function(h){ RANG[w][h].forEach(function(k){
  S.push('html[data-scherm="1"][data-hoeveel="'+h+'"][data-waar="'+w+'"]:not([data-meer])'+(k==='#workwrap'?':not([data-werk])':'')+(k==='#hecontact'?':not([data-contact])':'')+' .book '+k+'{display:none!important}'); }); }); });
@@ -108,7 +110,7 @@ if(mq&&mq.addEventListener) mq.addEventListener('change',function(){ if(P.c==='a
 window.addEventListener('storage',function(e){ if(!e.isTrusted) return; if(e.key==='he_profiel_v1'||e.key==='he_lees_v1'||e.key==='electraTheme'){ P=haal(); toon(); } });
 /* Leefstijl en Hardlopers halen data-theme weg als hun eigen stand op automatisch staat: dan geldt het profiel */
 if(EIGEN) new MutationObserver(function(){ if(P.c!=='auto'&&!H.hasAttribute('data-theme')) H.setAttribute('data-theme',P.c==='dark'?'dark':'light'); }).observe(H,{attributes:true,attributeFilter:['data-theme']});
-if(/^(milieu|pan|kraam)$/.test(DEEL)) new MutationObserver(function(){ var w=donker()?'1':'0'; if(P.c!=='auto'&&H.getAttribute('data-d')!==w) H.setAttribute('data-d',w); }).observe(H,{attributes:true,attributeFilter:['data-d']});
+if(/^(milieu|pan|kraam|ontwerp)$/.test(DEEL)) new MutationObserver(function(){ var w=donker()?'1':'0'; if(P.c!=='auto'&&H.getAttribute('data-d')!==w) H.setAttribute('data-d',w); }).observe(H,{attributes:true,attributeFilter:['data-d']});
 /* de oude knoppen (Licht, Donker, het oude paneel, de vraag Hoe lees je graag) blijven werken: na een tik lezen we opnieuw */
 var VS=(lees('he_lees_v1')||{}).s||'';
 if(DEEL==='site') D.addEventListener('click',function(){ setTimeout(function(){ var oud=JSON.stringify(P), s=(lees('he_lees_v1')||{}).s||'', n=haal(); if(s!==VS&&STIJL[s]&&(s!=='')){ n.h=STIJL[s].h; n.l=STIJL[s].l; n.k=1; } VS=s; if(JSON.stringify(n)!==oud){ P=n; zet('he_profiel_v1',P); toon(); } },30); },true);
@@ -118,5 +120,5 @@ if(DEEL==='site'&&!BINNEN&&navigator.serviceWorker&&!navigator.serviceWorker.con
 function laad(n){ var s=D.createElement('script'); s.src=BASIS+n+(V?'?'+V:''); s.async=false; if(n==='scherm.js') s.onerror=function(){ stuk=true; H.removeAttribute('data-scherm'); }; D.head.appendChild(s); }
 if(DEEL==='site'&&!BINNEN){ var klaar=function(){ /* schakelaars in modules.js: standen en oppad */
   var mod=function(k){ return !window.heMod||window.heMod(k); }; if(mod('oppad')){ laad('hulp.js'); laad('oppad.js'); } if(!mod('standen')){ stuk=true; H.removeAttribute('data-scherm'); return; } laad('scherm.js'); setTimeout(function(){ if(!window.HE_SCHERM){ stuk=true; H.removeAttribute('data-scherm'); } },8000); }; if(D.readyState==='loading') D.addEventListener('DOMContentLoaded',klaar); else klaar(); }
-else if(!BINNEN&&/^(meedoen|bedrijven|milieu|pan|kraam|reizen|geefdoor|workshops)$/.test(DEEL)){ if(D.readyState==='loading') D.addEventListener('DOMContentLoaded',function(){ laad('scherm.js'); }); else laad('scherm.js'); }
+else if(!BINNEN&&/^(meedoen|bedrijven|milieu|pan|kraam|ontwerp|reizen|geefdoor|workshops)$/.test(DEEL)){ if(D.readyState==='loading') D.addEventListener('DOMContentLoaded',function(){ laad('scherm.js'); }); else laad('scherm.js'); }
 })();

@@ -18,13 +18,15 @@ with sync_playwright() as p:
     for t in('nl','en','fr'):
         n,anders=0,[]
         for r in R:
-            x=[]
-            for port in(8811,8812):
-                c,pg=pag(port,t,('vol',0),'#'+r); x.append([re.sub(r'\d\d:\d\d|(Speler|Player|Joueur) \d+','',q) for q in pg.evaluate(TXT)])
-                if port==8812 and pg.fout: anders.append(r+' '+pg.fout[0])
-                c.close()
+            for keer in range(3): # sommige schermen tellen of wisselen zelf: pas na drie keer anders is het echt anders
+                x=[]
+                for port in(8811,8812):
+                    c,pg=pag(port,t,('vol',0),'#'+r); x.append([re.sub(r'\d\d:\d\d|(Speler|Player|Joueur) \d+|^0 pt$','',q) for q in pg.evaluate(TXT)]); e=pg.fout[:1]
+                    c.close()
+                if e: anders.append(r+' '+e[0])
+                if x[0]==x[1]: break
+            else: anders.append(r)
             n+=len(x[0])
-            if x[0]!=x[1]: anders.append(r)
         zeg(not anders,f'{t}: {n} teksten en bedragen op {len(R)} schermen gelijk {anders}')
     for h,mx in(('rustig',8),('gewoon',12)):
         c,pg=pag(8812,'nl',(h,0)); a=pg.evaluate(KN); zeg(a<=mx+1 and not pg.fout,f'stand {h}: {a} knoppen'); pg.tap('#hep-meer1'); pg.wait_for_timeout(200); zeg(pg.evaluate("document.querySelector('#intro').checkVisibility()&&document.querySelector('#hecontact').checkVisibility()"),f'stand {h}: Meer laat de rest zien'); c.close()

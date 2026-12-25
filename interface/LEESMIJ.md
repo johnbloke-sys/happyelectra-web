@@ -14,10 +14,10 @@ Samenvoegen met `live` kan dus zonder botsing. Daarna verandert er op de site no
 ## Koppelen (één sessie, als alle andere sessies klaar zijn)
 1. Pak de nieuwste `live` en voeg deze tak toe.
 2. `python3 interface/koppel.py` (alleen kijken). Staat er GESTOPT? Dan is er iets veranderd op de plek waar het programma zoekt. Eerst uitzoeken, niet met de hand forceren.
-3. `python3 interface/koppel.py --doe`. Twee keer draaien mag.
+3. Doet tak `verhuur` ook mee? Draai dan eerst `python3 kraam/koppel.py --doe`. Daarna `python3 interface/koppel.py --doe`. Samen getest met versie 0.372. Twee keer draaien mag.
 4. `python3 interface/test.py` (zie de uitleg bovenin dat bestand). Alles moet GOED zijn.
 5. Versienummer en stempel Bijgewerkt aanpassen, zoals altijd.
-6. Weer los: `python3 interface/koppel.py --los`. De reparatie van 'Zelf invullen' blijft dan staan.
+6. Weer los: `python3 interface/koppel.py --los`.
 
 Losse onderdelen uitzetten kan in `modules.js`: `standen` en `oppad`.
 
