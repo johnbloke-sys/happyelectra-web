@@ -677,7 +677,23 @@ var STUKS={LS_F_N034:20,LS_F_N242:20,LS_F_N243:30};
 var STUKNAAM={"Cherrytomaten":15,"Paprika rood rauw":150,"Paprika groen rauw":150,"Paprika geel rauw":150,"Paprika oranje rauw":150,"Wortel rauw":75,"Radijs rauw":10,"Lente-ui (bosui)":15,"Abrikozen vers":40,"Abrikozen gedroogd":8,"Dadels gedroogd":8};
 var HANDJE=["Walnoten ongezouten","Cashewnoten ongezouten","Hazelnoten ongezouten","Pinda's ongezouten","Pistachenoten ongezouten","Pecannoten ongezouten","Paranoten ongezouten","Macadamianoten ongezouten","Gemengde noten ongezouten","Blauwe bessen","Frambozen","Bramen"];
 var u="stuk",g=STUKS[f.id]||STUKNAAM[f.nl];if(!g&&HANDJE.indexOf(f.nl)>=0){u="handje";g=/bessen|Frambozen|Bramen/.test(f.nl)?50:25;}return g?[[1,u,g],[2,u,2*g],[100,"gram",100]]:f.p;}
-function applyCU(){applyCP();D.f.forEach(function(f){if(!f.p0)f.p0=perStuk(f);var u=origDef(f)[1],c=CU()[f.id];
+/* 0.378: meer producten (meer.js) worden pas geladen als je zoekt. Wat je kiest wordt op dit toestel bewaard (ST.meer), zodat het ook zonder internet blijft werken. */
+var MEERLADEN=0;
+function meerKort(c,k){var v={},i;for(i=0;i<k.length;i++)if(c[6][i]!==null)v[k[i]]=c[6][i];if(typeof v.ev==="number"||typeof v.mv==="number")v.ov=r1((v.ev||0)+(v.mv||0));return {nl:c[1],en:c[2],z:c[3],g:c[4],ml:c[5],v:v};}
+function meerProduct(id,m){var g=m.gr||100,ml=m.ml&&g===100;return {id:id,nl:m.nl,en:m.en,z:m.z,g:m.g,gl:"j",v:m.v,p:ml?[[1,"glas",200]]:[[g,"gram",g]]};}
+function applyMeer(){if(!obj(ST.meer))return;Object.keys(ST.meer).forEach(function(id){var m=ST.meer[id];if(!/^LS_F_V\d+$/.test(id)||!m||typeof m.nl!=="string"||!obj(m.v)||D.f.some(function(f){return f.id===id;}))return;var f=meerProduct(id,m);D.f.push(f);FOOD[id]=f;});}
+function meerLaad(){if(window.LS_MEER||MEERLADEN)return;MEERLADEN=1;var sc=document.createElement("script");sc.src="meer.js?v="+LSVER;sc.onload=function(){MEERLADEN=0;fillSearch();};sc.onerror=function(){MEERLADEN=0;sc.remove();};document.head.appendChild(sc);}
+function meerZoek(q){
+  var X=window.LS_MEER;if(!X||gluOn()||q.length<2)return [];
+  var w=zonder(q).split(/\s+/).filter(Boolean),b=zonder(q);
+  return X.f.filter(function(c){if(FOOD["LS_F_V"+c[0]])return false;var h=zonder(c[1]+" "+c[3]+(L==="nl"?"":" "+c[2]));return w.every(function(x){return h.indexOf(x)>=0;});})
+    .sort(function(a,c){var n=L==="nl"?1:2;return (zonder(a[n]).indexOf(b)===0?0:1)-(zonder(c[n]).indexOf(b)===0?0:1)||a[n].length-c[n].length;});
+}
+function meerKies(code){
+  var X=window.LS_MEER,c=X&&X.f.filter(function(x){return x[0]===+code;})[0];if(!c)return;var id="LS_F_V"+c[0];
+  if(!obj(ST.meer))ST.meer={};ST.meer[id]=meerKort(c,X.k);applyMeer();applyCU();save();openPicker(id);
+}
+function applyCU(){applyCP();applyMeer();D.f.forEach(function(f){if(!f.p0)f.p0=perStuk(f);var u=origDef(f)[1],c=CU()[f.id];
   if(c&&c.unit===u&&c.grams>0&&!calBad(u)){f.p=f.p0.map(function(p){return p[1]===u?[p[0],p[1],r1(p[0]*c.grams)]:p;});}else f.p=f.p0;});applyKader();}
 function calName(f,n){var u=origDef(f)[1],un=D.u[u]?LU(u):[u,u];return n===1?un[0]:un[1];}
 function calMaat(f,n,g){return fmtN(n)+" "+calName(f,n)+" = "+fmtN(r1(g))+" g";}
@@ -1572,7 +1588,10 @@ function fillSearch(){
     var begin=function(f){return zonder(fname(f)).indexOf(zonder(q))===0?0:1;};
     var raak=D.f.filter(function(f){return !glHide(f)&&fmatch(f,q);}).sort(function(a,b){return opScore(a,b)||begin(a)-begin(b)||naam(a,b);});
     var eigen=raak.filter(function(f){return sc[f.id]>0||mijn[f.id];}),meer=raak.filter(function(f){return !(sc[f.id]>0||mijn[f.id]);});
-    any=raak.length>0;out=lijst(LX("Jouw producten","Your products"),eigen)+lijst(LX("Meer producten","More products"),meer.slice(0,60));
+    if(q.length>=2)meerLaad();
+    var extra=meerZoek(q),rest=meer.slice(0,60),over=Math.max(0,40-rest.length);
+    var rijen=rest.map(function(f){return LI(f,fav,stk);}).join("")+extra.slice(0,Math.max(over,20)).map(function(c){var nm=L==="nl"?c[1]:c[2];return '<li><button class="it" data-meer="'+c[0]+'"><span>'+esc(nm)+"<small>"+esc(LX("Kies de hoeveelheid","Choose the amount"))+'</small></span><span class="pl" aria-hidden="true">+</span></button></li>';}).join("");
+    any=raak.length+extra.length>0;out=lijst(LX("Jouw producten","Your products"),eigen)+(rijen?'<p class="sg-h">'+esc(LX("Meer producten","More products"))+'</p><ul class="list">'+rijen+"</ul>"+(extra.length?'<p class="small">Gebaseerd op gegevens van NEVO-online versie 2025/9.0, RIVM, Bilthoven en andere gegevens.</p>':""):"");
   }else{
   var vaak=D.f.filter(function(f){return sc[f.id]>0&&!f.arch&&!glHide(f);}).sort(opScore).slice(0,8);
   if(vaak.length){any=true;out+=lijst(LX("Vaak en pas gekozen","Often and recently chosen"),vaak);}
@@ -2047,7 +2066,7 @@ function eigenHoeveel(f){
 }
 function eetEigen(id,g){
   if(!(g>=0.1&&g<=5000)){toast(T("LS_T_1096"));return;}
-  addEntry(id,r1(g));closePicker();render();toast("+ "+hoeveel(id,g)+" · "+fname(FOOD[id]));
+  addEntry(id,r1(g));if(obj(ST.meer)&&ST.meer[id]){ST.meer[id].gr=r1(g);var nf=meerProduct(id,ST.meer[id]);FOOD[id].p=FOOD[id].p0=nf.p;save();}closePicker();render();toast("+ "+hoeveel(id,g)+" · "+fname(FOOD[id]));
 }
 function closePicker(){var el=document.getElementById("px");if(el)el.remove();}
 document.addEventListener("pointerdown",function(e){
@@ -2125,6 +2144,7 @@ document.addEventListener("click",function(e){
   if(d.px){var pf=FOOD[d.pid],pg1=defPortion(pf)[2]*(+d.px);addEntry(d.pid,pg1);if(!PXT[d.pid])PXT={};var xt=PXT[d.pid]||(PXT[d.pid]={n:0,g:0});xt.n++;xt.g+=pg1;render();var pe=document.getElementById("pxt");if(pe){pe.textContent=T("LS_T_1170",{n:xt.n,g:fmtN(Math.round(xt.g))});pe.hidden=false;}var pz=document.getElementById("pxz");if(pz)pz.hidden=false;return;}
   if(d.pickx){openPicker(d.pickx);return;}
   if(d.eet!==undefined){eetEigen(d.pid,+d.eet||cpNum("eg"));return;}
+  if(d.meer){meerKies(d.meer);return;}
   if(d.eetn){eetEigen(d.pid,cpNum("eg")*(+d.eetn));return;}
   if(d.tijd!==undefined){openTijd(+d.tijd);return;}
   if(d.mode){var m6=MV();m6.mode=d.mode;save();render();return;}
