@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#1b2350">
+<link rel="icon" href="../icon-192.png">
+<title>Verkoop jij eten? — Hi Happy Electra</title>
+<meta name="description" content="Verkoop jij eten? Reken uit wat koken op stroom jou moet opleveren.">
+<!-- PROEFVERSIE, tak 'verhuur' (John 25-12-2026: de eerste huurder van de Alles-Koker is een eetkraam). Staat los: geen enkel bestaand bestand is aangepast.
+     Alleen Nederlands; vertalen na akkoord. Eén ding per scherm. Getallen: huur en koers uit rekenhart.js; stroom en grondstoffen uit tabblad 01.20 (aannames, nog niet akkoord).
+     teller.js staat hier bewust NIET bij: die telt deze map nu nog als startscherm. Eerst bij het samenvoegen regelen.
+     Bewaart alleen he_kraam in sessionStorage. Raakt wash_q, wash_st, he_ls_v1, he_verder en he_stad niet aan. -->
+<style>
+:root{--ink:#1d2433;--navy:#1b2350;--sun:#e0a019;--bg:#f6f3ec;--wit:#fff;--lijn:#1b2350;--zacht:#5a5f6e;--geel:#fff3d2}
+html[data-d="1"]{--ink:#f1efe8;--bg:#141a2c;--wit:#1f2740;--lijn:#8fa3d9;--zacht:#c3c8d6;--geel:#3a3115}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;min-height:100dvh}
+header{position:sticky;top:0;z-index:3;background:var(--navy);color:#fff;display:flex;gap:8px;justify-content:space-between;align-items:center;padding:8px 12px}
+header a,header button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 14px;border:1px solid #8fa3d9;border-radius:12px;background:transparent;color:#fff;font-weight:700;font-size:15px;line-height:1.2;font-family:inherit;text-decoration:none;cursor:pointer}
+main{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:28px;line-height:1.2;margin:0 0 10px}h1:focus{outline:none}h2{font-size:20px;line-height:1.3;margin:0 0 8px}
+p{margin:0 0 14px}ul{margin:0 0 14px;padding-left:20px}li{margin:0 0 8px}
+.k{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;margin:0 0 12px;padding:12px 16px;border:2px solid var(--lijn);border-radius:14px;background:var(--wit);color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;font-family:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.k small{display:block;font-weight:500;font-size:15.5px;color:var(--zacht);margin-top:2px}
+.k.geel{background:var(--sun);border-color:#6b4700;color:#1d2433;justify-content:center;text-align:center}
+.k.geel small{color:#1d2433}
+.k[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--sun)}
+.st2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.st2 .k{margin:0;justify-content:center;text-align:center}
+.let{margin:0 0 16px;padding:12px 14px;border-left:6px solid var(--sun);background:var(--geel);border-radius:0 12px 12px 0}
+.r{margin:0 0 14px;padding:15px;border:2px solid #2a78d6;border-radius:14px;background:rgba(42,120,214,.11)}
+.r.groen{border-color:#1b8f6a;background:rgba(27,143,106,.11)}.r p:last-child,.r ul:last-child{margin-bottom:0}
+.pl{display:block;width:100%;height:auto;margin:0 0 16px;border-radius:16px}
+table{width:100%;border-collapse:collapse;margin:0 0 10px}td{padding:9px 0;border-bottom:1px solid rgba(42,120,214,.45);vertical-align:top}td:last-child{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.tot td{border-bottom:0;font-weight:800;font-size:20px}
+.vg{height:8px;border-radius:9px;background:rgba(127,135,160,.35);margin:0 0 8px;overflow:hidden}.vg i{display:block;height:100%;background:var(--sun)}
+.st{font-size:15.5px;color:var(--zacht);margin:0 0 12px}
+details{margin:0 0 14px;border:1px solid var(--zacht);border-radius:12px;padding:0 14px}summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}summary::-webkit-details-marker{display:none}summary:after{content:"";margin-left:auto;width:9px;height:9px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg)}details[open] summary:after{transform:rotate(-135deg)}
+input{width:100%;min-height:52px;margin:0 0 12px;padding:10px 14px;border:2px solid var(--lijn);border-radius:12px;background:var(--wit);color:var(--ink);font-weight:500;font-size:18px;font-family:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:4px solid #2a78d6;outline-offset:3px}
+@media(max-width:345px){body{font-size:17px}h1{font-size:25px}header a,header button{padding:6px 9px;font-size:14px}}
+@media(prefers-reduced-motion:no-preference){.damp{animation:d 4s ease-in-out infinite}.damp.b{animation-delay:1.3s}@keyframes d{0%,100%{opacity:.25;transform:translateY(3px)}50%{opacity:.85;transform:translateY(-3px)}}}
+</style>
+</head>
+<body>
+<header><button type="button" id="terug">◀ Terug</button><a id="site" href="../">Hele website</a></header>
+<main id="m"></main>
+<script src="../rekenhart.js"></script>
+<script>
+(function(){
+"use strict";
+var M=document.getElementById("m"), $=function(i){return document.getElementById(i)}, WA="https://wa.me/31623164839?text=", MAIL="mailto:happyelectra.africa@gmail.com?subject=";
+try{var th=localStorage.getItem("electraTheme");if(th==="dark"||(!th&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.d="1"}catch(e){}
+
+/* ---------- Getallen ---------- */
+var H=window.HE_REKENHART||{}, KO=H.koken||{}, KOERS=H.koers>0?H.koers:13, HK=KO.huur_alleskoker||{laag:39,basis:48.62,hoog:65};
+/* huur per maand -> per week: maand x 12 : 52. Premium = Start + 0,94 euro, zelfde verhouding als in de prijslijst */
+var FP=(HK.basis+0.94*KOERS)/HK.basis;
+/* AANNAMES uit tabblad 01.20, nog niet akkoord. Bij het samenvoegen naar het Rekenhart. */
+var ST={laag:{kwh:.10,prijs:2.10,grond:.50,verp:.30},basis:{kwh:.15,prijs:2.142,grond:.55,verp:.30},hoog:{kwh:.20,prijs:2.70,grond:.60,verp:.50}};
+var DAGEN=6, PANMAX=40; /* twee pannen, twee keer per dag vol, ongeveer 10 porties per pan */
+var geld=function(v){return "GH₵\u00a0"+Math.ceil(v-1e-9)};
+function som(p,prijs,brand){var k=Math.min(p,PANMAX),u={};["laag","basis","hoog"].forEach(function(z){var s=ST[z],h=HK[z]*FP*12/52,st=k*s.kwh*DAGEN*s.prijs,over=prijs*(1-s.grond)-s.verp-s.kwh*s.prijs;u[z]={huur:Math.ceil(h),stroom:Math.ceil(st),samen:Math.ceil(h)+Math.ceil(st),porties:over>0?Math.ceil((h+st)/over):null}});u.brand=brand*DAGEN;return u}
+window.__kraam={som:som};
+
+/* ---------- Vragen: vier knoppen en een eigen antwoord ---------- */
+var STEDEN=[["kumasi","Kumasi"],["conakry","Conakry"],["kitale","Kitale"],["dakar","Dakar"],["lagos","Lagos"],["nairobi","Nairobi"],["kampala","Kampala"],["kigali","Kigali"]];
+var Q=[
+["eten","Wat verkoop je het meest?",[["Rijst of bonen"],["Soep of stoofpot"],["Pap"],["Gebakken eten in olie"]],"Anders, namelijk …","tekst"],
+["porties","Hoeveel porties verkoop je op een gewone dag?",[["Minder dan 20",15],["20 tot 49",35],["50 tot 99",75],["100 of meer",100]],"Zelf invullen, aantal","getal",500],
+["prijs","Wat betaalt een klant voor 1 portie?",[["GH₵ 10",10],["GH₵ 15",15],["GH₵ 20",20],["GH₵ 30",30]],"Zelf invullen, bedrag","getal",500],
+["brand","Hoeveel geef je op een gewone dag uit aan houtskool, gas of hout?",[["GH₵ 10",10],["GH₵ 20",20],["GH₵ 40",40],["GH₵ 60",60]],"Zelf invullen, bedrag","getal",2000],
+["stroom","Is er stroom op de plek waar je kookt?",[["Ja, bijna altijd"],["Ja, maar hij valt vaak uit"],["Alleen bij mij thuis"],["Nee"]],"Anders, namelijk …","tekst"]];
+var A={};try{A=JSON.parse(sessionStorage.getItem("he_kraam")||"{}")||{}}catch(e){A={}}
+if(!A.stad){try{var s0=localStorage.getItem("he_stad");if(STEDEN.some(function(x){return x[0]===s0}))A.stad=s0}catch(e){}}
+function bewaar(){try{sessionStorage.setItem("he_kraam",JSON.stringify(A))}catch(e){}}
+function stadNaam(){var x=STEDEN.filter(function(y){return y[0]===A.stad})[0];return x?x[1]:""}
+
+/* ---------- Tekening: het eigen vuur en de koker staan naast elkaar ---------- */
+function kraam(){return '<svg class="pl" viewBox="0 0 360 214" role="img" aria-label="Een eetkraam in de straat. Links staat een pan op houtskool, rechts staan twee pannen op stroom. Er staan borden klaar.">'
++'<defs><linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d79a"/><stop offset="1" stop-color="#e8a765"/></linearGradient></defs>'
++'<rect width="360" height="214" fill="url(#l)"/>'
++'<path d="M0 78h58v92H0zM64 58h74v112H64zM222 66h66v104h-66zM294 48h66v122h-66z" fill="#c9804d"/><path d="M0 78h58v8H0zM64 58h74v8H64zM222 66h66v8h-66zM294 48h66v8h-66z" fill="#a9643a"/>'
++'<path d="M12 104h18v20H12zM78 84h18v22H78zM108 84h18v22h-18zM238 92h16v20h-16zM310 76h18v22h-18zM336 76h16v22h-16z" fill="#7a4a35"/>'
++'<rect y="168" width="360" height="46" fill="#8f5a3c"/>'
++'<path d="M176 24h8v150h-8z" fill="#5b3a29"/><path d="M40 66C62 22 118 8 180 8s118 14 140 58z" fill="#fff6e3"/><path d="M86 66c4-34 40-56 94-58-24 14-40 34-42 58zM222 66c-2-24-18-44-42-58 54 2 90 24 94 58z" fill="#c8402c"/><path d="M40 66q12 10 23 0 11 10 23 0 14 10 26 0 13 10 26 0 14 10 42 0 28 10 42 0 13 10 26 0 12 10 26 0 12 10 23 0 11 10 23 0z" fill="#e0a019"/>'
++'<path d="M34 142h292v12H34z" fill="#5b3a29"/><path d="M46 154h10v44H46zM304 154h10v44h-10z" fill="#4a2e20"/>'
++'<path d="M66 126h64l-7 16H73z" fill="#3a3f4b"/><path d="M76 130h44l-3 7H79z" fill="#e8762c"/><path d="M62 98h72v18a12 12 0 0 1-12 12H74a12 12 0 0 1-12-12z" fill="#2b303b"/><path d="M58 94h80v7H58z" fill="#4b5261"/>'
++'<g fill="#f7f4ec"><path d="M196 104h52v30a8 8 0 0 1-8 8h-36a8 8 0 0 1-8-8zM254 104h52v30a8 8 0 0 1-8 8h-36a8 8 0 0 1-8-8z"/></g><path d="M192 98h60v8h-60zM250 98h60v8h-60z" fill="#1b2350"/><path d="M216 92h12v6h-12zM274 92h12v6h-12z" fill="#1b2350"/><circle cx="222" cy="126" r="6" fill="#e0a019"/><circle cx="280" cy="126" r="6" fill="#e0a019"/>'
++'<g fill="#fff"><ellipse cx="158" cy="138" rx="16" ry="5"/><ellipse cx="158" cy="133" rx="16" ry="5"/><ellipse cx="158" cy="128" rx="16" ry="5"/></g><g fill="none" stroke="#c98a0b" stroke-width="1.200"><ellipse cx="158" cy="138" rx="16" ry="5"/><ellipse cx="158" cy="133" rx="16" ry="5"/><ellipse cx="158" cy="128" rx="16" ry="5"/></g>'
++'<g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path class="damp" d="M90 88c-6-6 6-9 0-16M108 88c-6-6 6-9 0-16"/><path class="damp b" d="M222 86c-5-5 5-8 0-13M280 86c-5-5 5-8 0-13"/></g></svg>'}
+
+function kn(naar,t,s,g){return '<a class="k'+(g?' geel':'')+'" href="'+naar+'"><span>'+t+(s?'<small>'+s+'</small>':'')+'</span></a>'}
+var P={
+"":function(){return kraam()+'<h1 tabindex="-1">Verkoop jij eten?</h1><p>Houd je eigen vuur en zet er twee pannen op stroom naast. Voor rijst, bonen, soep en pap.</p><p>Reken eerst uit wat het jou <b>moet</b> opleveren. Dan beslis je zelf.</p>'
++kn(A.stad?"#v1":"#stad","Reken mijn kraam uit","5 Vragen, 1 minuut",1)
++'<p class="let">We zoeken <b>1 eetkraam</b> om dit samen te proberen. De koker is op dit moment niet te huur. Er is niets toegezegd.</p>'
++kn("#past","Past mijn eten erbij?","Wat kan wel, en wat blijft op je eigen vuur")+kn("#lijst","Vraag het aan John","Via WhatsApp of e-mail")},
+"past":function(){return '<h1 tabindex="-1">Past mijn eten erbij?</h1><div class="r groen"><h2>Dit past in onze pannen</h2><ul><li><b>Rijst en bonen:</b> die mogen lang zacht koken, zonder dat je erbij staat.</li><li><b>Soep en stoofpot:</b> de pan is open, dus je kunt roeren en proeven.</li><li><b>Pap:</b> vroeg op de dag. Daarna is de pan vrij voor iets anders.</li></ul></div><div class="r"><h2>Dit blijft op je eigen vuur</h2><ul><li><b>Bakken in olie:</b> de olie moet veel heter worden dan onze pan wordt.</li><li><b>Roosteren:</b> daar is echt vuur beter voor.</li></ul></div><p>In één pan passen ongeveer 10 porties. Je hebt er twee.</p>'+kn(A.stad?"#v1":"#stad","Reken mijn kraam uit","",1)},
+"stad":function(){return '<h1 tabindex="-1">In welke stad verkoop je?</h1><div class="st2">'+STEDEN.map(function(x){return '<button type="button" class="k" data-s="'+x[0]+'" aria-pressed="'+(A.stad===x[0])+'">'+x[1]+'</button>'}).join("")+'</div>'},
+"bakken":function(){return '<h1 tabindex="-1">Bakken blijft op je eigen vuur</h1><p>Voor bakken moet de olie veel heter worden dan onze pan wordt.</p><p>Verkoop je ook rijst, bonen, soep of pap? Tel dan bij de volgende vraag <b>alleen die porties</b>.</p>'+kn("#v2","Ja, die porties reken ik uit","",1)+kn("#","Nee, ik verkoop alleen gebakken eten")}};
+
+function vraag(n){var v=Q[n-1],a=A[v[0]],open=a&&a.i===4,num=v[4]==="getal";
+ M.innerHTML='<div class="vg" aria-hidden="true"><i style="width:'+Math.round(n/Q.length*100)+'%"></i></div><p class="st">Vraag '+n+' van '+Q.length+'</p><h1 tabindex="-1">'+v[1]+'</h1>'
+ +v[2].map(function(t,i){return '<button type="button" class="k" data-i="'+i+'" aria-pressed="'+(!!a&&a.i===i)+'">'+t[0]+'</button>'}).join("")
+ +'<button type="button" class="k" data-i="4" aria-pressed="'+!!open+'" aria-expanded="'+!!open+'">'+v[3]+'</button><form id="eigen" novalidate'+(open?'':' hidden')+'><input id="tx" aria-label="'+v[3]+'" autocomplete="off" '+(num?'inputmode="numeric" maxlength="6"':'maxlength="120"')+'><p class="st" id="fout" role="status"></p><button class="k geel" type="submit">Volgende</button></form>';
+ if(open)$("tx").value=a.t0||a.t;
+ M.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if(i===4){$("eigen").hidden=false;b.setAttribute("aria-expanded","true");$("tx").focus();return}A[v[0]]={i:i,t:v[2][i][0],n:v[2][i][1]};bewaar();verder(n)}});
+ $("eigen").onsubmit=function(e){e.preventDefault();var t=$("tx").value.trim();if(!t){$("tx").focus();return}
+  if(num){var g=parseFloat(t.replace(/[^\d.,]/g,"").replace(",","."));if(!(g>=1&&g<=v[5])){$("fout").textContent="Vul een getal in van 1 tot "+v[5]+".";$("tx").focus();return}A[v[0]]={i:4,t:(v[0]==="porties"?"":"GH₵ ")+g,t0:String(g),n:g}}
+  else A[v[0]]={i:4,t:t};bewaar();verder(n)}}
+function verder(n){location.hash=n===1&&A.eten.i===3?"bakken":n<Q.length?"v"+(n+1):"som"}
+
+function perDag(p){var a=p/DAGEN,l=Math.floor(a),h=Math.ceil(a);return a<1?"nog niet 1 per dag":l===h?"dat is "+l+" per dag":"dat zijn er "+l+" of "+h+" per dag"}
+function uitkomst(){if(!A.stad){location.replace("#stad");return}
+ for(var i=0;i<Q.length;i++)if(!A[Q[i][0]]){location.replace("#v"+(i+1));return}
+ var u=som(A.porties.n,A.prijs.n,A.brand.n),b=u.basis,geen=A.stroom.i===3,w=u.brand>=b.samen;
+ var h='<h1 tabindex="-1">Jouw som per week</h1>';
+ if(geen)h+='<p class="let">Deze koker heeft <b>stroom uit het stopcontact</b> nodig. Zonder stroom op je kookplek werkt hij niet. De som laat alleen zien hoe het zou zijn.</p>';
+ h+='<div class="r"><h2>Dit kost het</h2><table><tr><td>Huur, twee pannen</td><td>'+geld(b.huur)+'</td></tr><tr><td>Stroom, die betaal je zelf</td><td>'+geld(b.stroom)+'</td></tr><tr class="tot"><td>Samen</td><td>'+geld(b.samen)+'</td></tr></table><p>Het kan ook tussen '+geld(u.laag.samen)+' en '+geld(u.hoog.samen)+' zijn. Dit is een schatting.</p></div>';
+ h+='<div class="r groen"><h2>Zo betaalt het zichzelf</h2><ul><li><b>Minder brandstof:</b> je geeft nu ongeveer '+geld(u.brand)+' per week uit. '+(w?'Spaar je daarvan '+geld(b.samen)+', dan is alles betaald.':'Alleen brandstof sparen is <b>niet</b> genoeg.')+'</li>'
+ +(b.porties?'<li><b>'+(w?'Of meer verkopen:':'Meer verkopen:')+'</b> ongeveer '+b.porties+' porties extra per week, '+perDag(b.porties)+'.</li>':'<li><b>Let op:</b> bij deze prijs per portie houd je te weinig over. Meer verkopen helpt dan niet.</li>')+'</ul>'+(b.porties?'<p>Wat daarboven komt, is voor jou.</p>':'')+'</div>';
+ if(A.porties.n>PANMAX)h+='<p>Je verkoopt meer dan in onze pannen past. We rekenden met '+PANMAX+' porties per dag. De rest blijft op je eigen vuur.</p>';
+ h+=kn("#lijst","Ik wil dit proberen","",1)+'<a class="k" href="#v1">Iets veranderen</a>'
+ +'<details><summary>Zo rekenen we</summary><ul><li><b>Dagen:</b> '+DAGEN+' dagen per week.</li><li><b>Stroom:</b> GH₵ 2 tot GH₵ 3 per kWh. Een kWh is één eenheid op je stroommeter. Daarmee kook je ongeveer 7 porties.</li><li><b>Grondstoffen:</b> ongeveer de helft van je prijs gaat op aan eten inkopen.</li><li><b>Huur:</b> uit onze prijslijst, voor de Alles-Koker met twee pannen.</li></ul><p>Klopt een getal niet voor jou? Zeg het ons. In de proef lezen we alles af op de meter.</p></details>';
+ M.innerHTML=h}
+function andereStad(){M.innerHTML='<h1 tabindex="-1">We rekenen nu alleen met prijzen uit Kumasi</h1><p>De prijs van stroom in '+stadNaam()+' kennen we niet goed genoeg. Dan is een som niet eerlijk.</p><p>Je kunt je kraam wel op de lijst zetten.</p>'+kn("#lijst","Zet mijn kraam op de lijst","",1)+kn("#stad","Andere stad kiezen")}
+function lijst(){var R=Q.filter(function(v){return A[v[0]]}).map(function(v){return "• "+v[1]+" "+A[v[0]].t}),t="Dag John, ik verkoop eten"+(A.stad?" in "+stadNaam():"")+". Ik heb interesse in de Alles-Koker.\n"+(R.length?"\n"+R.join("\n")+"\n":"")+"\nMijn naam: \nMijn wijk: ";
+ M.innerHTML='<h1 tabindex="-1">Stuur John een bericht</h1><p>WhatsApp opent met jouw antwoorden erin. Vul je naam en je wijk in, en verstuur het zelf.</p><ul><li><b>John leest het zelf</b> en antwoordt je.</li><li><b>Je naam en nummer</b> deelt hij met niemand zonder het jou te vragen.</li><li><b>Je zit nergens aan vast.</b> Er is niets toegezegd.</li></ul><a class="k geel" id="wa" target="_blank" rel="noopener">Open WhatsApp</a><a class="k" id="ml">Liever per e-mail</a>';
+ $("wa").href=WA+encodeURIComponent(t);$("ml").href=MAIL+encodeURIComponent("Eetkraam en de Alles-Koker")+"&body="+encodeURIComponent(t)}
+
+function toon(f){var h=location.hash.slice(1),v=/^v(\d)$/.exec(h);
+ if(v&&Q[v[1]-1]){if(!A.stad){location.replace("#stad");return}if(A.stad!=="kumasi")andereStad();else vraag(+v[1])}
+ else if(h==="som"){if(A.stad&&A.stad!=="kumasi")andereStad();else uitkomst()}else if(h==="lijst")lijst();else M.innerHTML=(P[h]||P[""])();
+ M.querySelectorAll("[data-s]").forEach(function(b){b.onclick=function(){A.stad=b.dataset.s;bewaar();location.hash="v1"}});
+ $("terug").style.visibility=h?"":"hidden";window.scrollTo(0,0);var k=M.querySelector("h1");if(f&&k)k.focus({preventScroll:true})}
+$("terug").onclick=function(){var h=location.hash.slice(1),v=/^v(\d)$/.exec(h);location.hash=v?(+v[1]>1&&A.stad==="kumasi"?"v"+(v[1]-1):""):h==="som"?"v"+Q.length:h==="bakken"?"v1":h==="lijst"&&A.stroom?"som":""};
+window.addEventListener("hashchange",function(){toon(true)});toon(false);
+})();
+</script>
+</body>
+</html>
