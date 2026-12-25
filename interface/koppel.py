@@ -10,7 +10,7 @@
 import re,sys,pathlib
 W=pathlib.Path(__file__).resolve().parent.parent
 PAG=['index.html','3d.html']+[d+'/index.html' for d in ('meedoen','bedrijven','milieu','pan','reizen','geefdoor','workshops','lifestyle','runners')]
-MERK='interface/profiel.js'
+PAG+=[p for p in ('kraam/index.html',) if (W/p).exists()] # nieuwe pagina van een andere sessie, als die er al is
 VER=re.search(r'snel\.js\?v=([0-9.]+)',(W/'index.html').read_text(encoding='utf-8'))
 def regel(p): return '<script src="%sinterface/profiel.js?v=%s"></script>'%('' if '/' not in p else '../',VER.group(1))
 REG=re.compile(r'\n?<script src="(?:\.\./)?interface/profiel\.js\?v=[0-9.]+"></script>')

@@ -15,8 +15,9 @@ Samenvoegen met `live` kan dus zonder botsing. Daarna verandert er op de site no
 1. Pak de nieuwste `live` en voeg deze tak toe.
 2. `python3 interface/koppel.py` (alleen kijken). Staat er GESTOPT? Dan is er iets veranderd op de plek waar het programma zoekt. Eerst uitzoeken, niet met de hand forceren.
 3. `python3 interface/koppel.py --doe`. Twee keer draaien mag.
-4. Versienummer en stempel Bijgewerkt aanpassen, zoals altijd.
-5. Weer los: `python3 interface/koppel.py --los`. De reparatie van 'Zelf invullen' blijft dan staan.
+4. `python3 interface/test.py` (zie de uitleg bovenin dat bestand). Alles moet GOED zijn.
+5. Versienummer en stempel Bijgewerkt aanpassen, zoals altijd.
+6. Weer los: `python3 interface/koppel.py --los`. De reparatie van 'Zelf invullen' blijft dan staan.
 
 Losse onderdelen uitzetten kan in `modules.js`: `standen` en `oppad`.
 
