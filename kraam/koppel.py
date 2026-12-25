@@ -3,7 +3,7 @@
      python3 kraam/koppel.py              alleen kijken, er verandert niets
      python3 kraam/koppel.py --doe        koppelen + weekprijs + zin over de volgorde (alles akkoord John 25-12-2026)
    Eerst wordt alles gecontroleerd. Klopt er iets niet precies, dan verandert er niets. Twee keer draaien mag.
-   Los van elkaar: 1 weekprijs  2 knoppen naar kraam/  3 teller  4 volgorde.
+   Los van elkaar: 1 weekprijs  2 knoppen naar kraam/  3 teller  4 volgorde  5 twee vragen in de erf-tip (nog vertalen: Frans, Spaans, Swahili, Twi, Susu).
    Draai dit VOOR interface/koppel.py. Verwijder kraam/koppel.py daarna, voordat het live gaat: de server wist oude bestanden niet."""
 import re,sys,pathlib
 W=pathlib.Path(__file__).resolve().parent.parent
@@ -16,6 +16,9 @@ def ruil(p,oud,nieuw,naam,n=1):
     if t.count(nieuw)>=1 and t.count(oud)-(nieuw.count(oud)*t.count(nieuw))==0: klaar.append(naam+': stond er al'); return
     if t.count(oud)!=n: fout.append('%s: %d keer gevonden in %s, verwacht %d'%(naam,t.count(oud),p,n)); return
     D[p]=t.replace(oud,nieuw); klaar.append(naam+': %d keer'%n)
+ERF=""" [307.7,'scout','Verkoopt iemand eten bij de poort van deze binnenplaats?','Does anyone sell food at the gate of this compound?',[L('Ja, bijna elke dag','Yes, almost every day'),L('Ja, soms','Yes, sometimes'),L('Nee, maar iemand wil wel beginnen','No, but someone would like to start'),L('Nee','No'),AN],{i:L('Iemand die binnen kookt en buiten verkoopt, telt ook mee. Zeg altijd: er is niets toegezegd.','Someone who cooks inside and sells outside counts too. Always say: nothing has been promised.')}],
+ [307.8,'scout','Heeft iemand op de binnenplaats een rijstkoker die bijna nooit aanstaat?','Does anyone in the compound have a rice cooker that is hardly ever used?',[L('Ja, één','Yes, one'),L('Ja, twee of meer','Yes, two or more'),L('Nee','No'),L('Weet ik niet','I do not know'),AN]],
+"""
 def main(a):
     I='index.html'; v=re.search(r'snel\.js\?v=([0-9.]+)',lees(I)); V=v.group(1) if v else None
     if not V: fout.append('versienummer niet gevonden')
@@ -44,6 +47,9 @@ def main(a):
     if 1:
         ruil(I,'Koken begint 3 maanden nadat de eerste wasmachine goed draait. Een volgend apparaat komt pas als het vorige goed loopt.','Koken mag eerder beginnen dan wassen met een machine. Een Alles-Koker kost veel minder om te bouwen, dus daarmee leren we elkaar kennen. We beginnen met wat de mensen op die plek zelf het interessantst vinden. Een volgend apparaat komt pas als het vorige goed loopt.','volgorde NL')
         ruil(I,'Cooking starts 3 months after the first washing machine runs well. A next device only comes when the previous one works well.','Cooking may start before washing with a machine. An All-Cooker costs much less to build, so it is how we get to know each other. We start with what the people in that place find most interesting. A next device only comes when the previous one works well.','volgorde EN')
+    # 5. twee vragen erbij in de erf-tip (akkoord John 25-12-2026), voor de laatste vraag over de wijk
+    if "[307.7,'scout'" in lees(I): klaar.append('erf-tip: stond er al')
+    else: ruil(I," [308,'scout','In welke wijk ligt de binnenplaats?",ERF+" [308,'scout','In welke wijk ligt de binnenplaats?",'erf-tip')
     if fout: print('GESTOPT, er is niets veranderd:'); print('\n'.join(' - '+x for x in fout)); return 1
     print('\n'.join(' - '+x for x in klaar)); uit=[p for p,t in D.items() if t.encode('utf-8')!=(W/p).read_bytes()]
     if '--doe' in a:
