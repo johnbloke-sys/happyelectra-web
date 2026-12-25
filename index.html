@@ -5480,7 +5480,7 @@ function dcFeesPanel(){
  if(curW){
   var wbar=el('div','kmapinfo'); wbar.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;padding:8px 10px;border-radius:8px;background:var(--indigo-soft,#eef0fb);border:1px solid #d6daf0';
   var _sc=String(lsGet('wash_scoutcode')||'').trim();
-  var wl=el('span',''); wl.innerHTML=(nl?'<b>Wijk:</b> ':'<b>Area:</b> ')+curW+(_sc?(' · '+(nl?'Jouw code: ':'Your code: ')+'<b>'+_sc+'</b>'):'');
+  var wl=el('span',''); wl.innerHTML=(nl?'<b>Wijk:</b> ':'<b>Area:</b> ')+curW+(_sc?(' · <span>'+(nl?'Jouw code:':'Your code:')+'</span> <b>'+_sc+'</b>'):'');
   var wb=el('button','btn',nl?'Wijzig':'Change'); wb.type='button'; wb.style.cssText='min-height:36px;padding:4px 10px;font-size:13px';
   wb.onclick=function(){ lsSet('wash_wijk',''); delete st.a[245]; delete st.skip[245]; persist(); render(); };
   wbar.appendChild(wl); wbar.appendChild(wb); box.appendChild(wbar);

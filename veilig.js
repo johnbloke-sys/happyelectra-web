@@ -10,8 +10,8 @@ var L={
  en:{h:"How to stay safe",r:[["Alone or together:","you choose. Feel free to take someone you trust."],["By day:","go when it is light. Are you visiting people at home? Then make an appointment first."],["Tell someone at home","where you are and when you will be back."],["Does it not feel right?","Leave. That is always fine."]],
   g:"Doing a task never costs you money.",gu:"You pay nothing to take part, and we never ask for your PIN. Does someone ask for money in our name? Then it is not us.",gj:"Would you like to see John first? You can, every Tuesday, in a WhatsApp video call.",
   l:"Please choose an answer first. Paid tasks are for people aged 18 and over."},
- fr:{h:"Pour rester en sécurité",r:[["Seul ou à deux :","c’est vous qui choisissez. Vous pouvez venir avec une personne de confiance."],["De jour :","allez-y quand il fait clair. Vous allez chez des gens ? Prenez d’abord rendez-vous."],["Dites à vos proches","où vous êtes et à quelle heure vous rentrez."],["Vous ne vous sentez pas à l’aise ?","Partez. C’est toujours permis."]],
-  g:"Faire une tâche ne vous coûte jamais d’argent.",gu:"Vous ne payez rien pour participer, et nous ne demandons jamais votre code secret. Quelqu’un demande de l’argent en notre nom ? Alors ce n’est pas nous.",gj:"Vous voulez d’abord voir John ? C’est possible chaque mardi, lors d’un appel vidéo WhatsApp.",
+ fr:{h:"Pour rester en sécurité",r:[["Seul ou à deux :","c’est vous qui choisissez. Vous pouvez venir avec une personne de confiance."],["De jour :","allez-y quand il fait clair. Vous allez chez des gens ? Prenez d’abord rendez-vous."],["Dites à vos proches","où vous êtes et à quelle heure vous rentrez."],["Vous ne vous sentez pas à l’aise ?","Partez. C’est toujours permis."]],
+  g:"Faire une tâche ne vous coûte jamais d’argent.",gu:"Vous ne payez rien pour participer, et nous ne demandons jamais votre code secret. Quelqu’un demande de l’argent en notre nom ? Alors ce n’est pas nous.",gj:"Vous voulez d’abord voir John ? C’est possible chaque mardi, lors d’un appel vidéo WhatsApp.",
   l:"Choisissez d’abord une réponse. Les tâches payées sont réservées aux personnes de 18 ans ou plus."},
  es:{h:"Así te mantienes seguro",r:[["Solo o en compañía:","tú eliges. Puedes ir con alguien de confianza."],["De día:","ve cuando haya luz. ¿Vas a casa de alguien? Entonces acuerda antes una cita."],["Avisa en casa","dónde estás y a qué hora vuelves."],["¿No te sientes bien allí?","Vete. Siempre está bien hacerlo."]],
   g:"Hacer una tarea nunca te cuesta dinero.",gu:"No pagas nada por participar, y nunca pedimos tu código secreto. ¿Alguien pide dinero en nuestro nombre? Entonces no somos nosotros.",gj:"¿Quieres ver primero a John? Es posible cada martes, en una videollamada de WhatsApp.",
@@ -26,11 +26,11 @@ var KADER='margin:10px 0;padding:10px 12px;border:2px solid #d98e04;border-radiu
 var BUITEN=/^DC-T(0|0b|1a|1b|1c|1d|2|2b|3|5a|5b|5c|5d|7)$/;
 window.HE_VEILIG={
  kaart:function(num){ if(!aan("veilig")||!BUITEN.test(num)) return ""; var t=l();
-  return '<div class="notr heveilig" style="'+KADER+'"><p style="margin:0 0 6px"><b>'+t.h+'</b></p><ul style="margin:0;padding-left:20px">'+t.r.map(function(x){ return '<li><b>'+x[0]+'</b> '+x[1]+'</li>'; }).join("")+'</ul></div>'; },
+  return '<div class="notr heveilig" style="'+KADER+';font-size:14.5px;line-height:1.45"><p style="margin:0 0 6px"><b>'+t.h+'</b></p><ul style="margin:0;padding-left:18px;font-size:inherit">'+t.r.map(function(x){ return '<li style="font-size:inherit;margin:3px 0"><b>'+x[0]+'</b> '+x[1]+'</li>'; }).join("")+'</ul></div>'; },
  geld:function(){ if(!aan("veilig")) return ""; var t=l();
   return '<div class="notr hegeld" style="'+KADER+'"><p style="margin:0 0 6px"><b>'+t.g+'</b> '+t.gu+'</p><p style="margin:0">'+t.gj+'</p></div>'; },
  /* true = nog geen antwoord, dus blijven staan en het vriendelijk zeggen */
  wacht:function(rij,antwoord,plek){ if(!aan("leeftijd")||(rij!==21&&rij!==140)||antwoord!==undefined) return false;
-  if(plek&&!plek.querySelector(".heleeftijd")){ var p=document.createElement("p"); p.className="notr heleeftijd"; p.setAttribute("role","status"); p.style.cssText="margin:10px 0 0;font-weight:700"; p.textContent=l().l; plek.appendChild(p); } return true; }
+  if(plek&&!plek.querySelector(".heleeftijd")){ var p=document.createElement("p"); p.className="notr heleeftijd"; p.setAttribute("role","status"); p.style.cssText="margin:12px 0 0;font-weight:700"; p.textContent=l().l; var nav=plek.querySelector(".qnavrow"); if(nav) plek.insertBefore(p,nav); else plek.appendChild(p); } return true; }
 };
 })();
