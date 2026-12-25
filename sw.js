@@ -10,6 +10,7 @@ const CORE_ASSETS = [
   './icon-192.png',
   './modules.js?v=0.369',
   './veilig.js?v=0.369',
+  './kaarttaal.js?v=0.369',
   './rekenhart.js?v=0.369',
   './teller.js?v=0.369',
   './games/punten.js?v=0.369',

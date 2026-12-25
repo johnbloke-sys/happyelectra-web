@@ -4,6 +4,7 @@
 window.HE_MOD={
  veilig:{aan:1,sinds:'0.370',naam:'Data Collector: veilig op pad, en een taak doen kost je nooit geld',soort:'schakelaar'},
  leeftijd:{aan:1,sinds:'0.370',naam:'Aanmelden: eerst antwoord op 18 jaar of ouder',soort:'schakelaar'},
+ kaarttaal:{aan:1,sinds:'0.370',naam:'Taakkaarten helemaal in Frans, Spaans en Swahili',soort:'schakelaar'},
  bedacht:{aan:1,sinds:'0.370',naam:'Ons verhaal in 8 minuten: eerst zeggen dat het bedacht is',soort:'schakelaar'},
  kookveilig:{aan:1,sinds:'0.370',naam:'Koken: zes dingen die iedereen moet weten',soort:'schakelaar'}
 };
