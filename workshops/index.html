@@ -638,7 +638,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
 
   function applyLang(l){
     if(!WTALEN.includes(l)) l = 'en';
-    if(l !== 'nl' && l !== 'en' && !WTR[l]){ const s = document.createElement('script'); s.src = 'tr_' + l + '.js?v=0.373'; s.onload = () => { if(wens === l) applyLang(l); }; wens = l; s.onerror = () => { if(wens === l) applyLang('en'); }; document.head.appendChild(s); return; }
+    if(l !== 'nl' && l !== 'en' && !WTR[l]){ const s = document.createElement('script'); s.src = 'tr_' + l + '.js?v=0.374'; s.onload = () => { if(wens === l) applyLang(l); }; wens = l; s.onerror = () => { if(wens === l) applyLang('en'); }; document.head.appendChild(s); return; }
     lang = wens = l;
     document.documentElement.lang = lang;
     if(lang !== 'nl' && lang !== 'en') [CITIES, I18N, ROBOT_LINES, ROLES, TEAM, PHASES, STRING_DATA, QUIZ, BOXES, DEFAULT_NOTES].forEach(vul);
@@ -753,12 +753,12 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
     {c:'#be185d', n:['Vind een plek','Find a place'], r:[['H',120]], rs:1, dt:1,
       eerst:['Ticket 2 is goedgekeurd.','Ticket 2 is approved.'],
       w:[['Bezoek een school, werkplaats of binnenplaats en vraag wie daar beslist.','Visit a school, workshop or compound and ask who decides there.'],['Meet de ruimte met grote stappen. Voor 20 mensen is ongeveer 6 bij 8 meter nodig.','Measure the space with big steps. For 20 people you need about 6 by 8 metres.'],['Zoek een aparte plek om te koken, buiten of met veel frisse lucht.','Find a separate place to cook, outdoors or with plenty of fresh air.'],['Kijk naar schaduw, water, toilet, tafels en stoelen.','Check shade, water, toilet, tables and chairs.'],['Bekijk de stopcontacten. Zijn ze heel? Hoe vaak valt de stroom uit?','Look at the sockets. Are they in good order? How often does the power go out?'],['Teken de plek: waar bouwen, waar koken, waar de uitgang is.','Draw the place: where to build, where to cook, where the exit is.']],
-      mee:[['Je telefoon, papier en pen','Your phone, paper and pen']], vei:[['Raak geen kapotte stopcontacten of losse draden aan.','Do not touch broken sockets or loose wires.'],['Zorg dat er geen kinderen op je foto’s staan.','Make sure no children are in your photos.']],
+      mee:[['Je telefoon, papier en pen','Your phone, paper and pen']], vei:[["Begin in een rustige buurt die je kent, en ga overdag. Neem gerust iemand mee die je vertrouwt.","Start in a quiet area that you know, and go by day. Feel free to take someone you trust."],["Voelt het niet goed? Ga niet, of ga weg. Zijn er echt twee mensen nodig? Bespreek het eerst met John.","Does it not feel right? Do not go, or leave. Are two people really needed? Talk to John first."],['Raak geen kapotte stopcontacten of losse draden aan.','Do not touch broken sockets or loose wires.'],['Zorg dat er geen kinderen op je foto’s staan.','Make sure no children are in your photos.']],
       af:[['Drie foto’s: de ruimte, de kookplek en een stopcontact','Three photos: the space, the cooking spot and a socket'],['Een foto van je tekening','A photo of your drawing'],['De functie van wie daar beslist, bijvoorbeeld directeur','The position of the person who decides, for example head teacher']]},
     {c:'#c2410c', n:['Regel de toestemming','Arrange permission'], r:[['H',90]], rs:1, dt:1,
       eerst:['John vindt de plek geschikt.','John finds the place suitable.'],
       w:[['Vraag de directeur of eigenaar wie toestemming moet geven. Soms is dat een ministerie of onderwijskantoor.','Ask the head teacher or owner who has to give permission. Sometimes that is a ministry or education office.'],['Vertel eerlijk wat we doen: een proef met spelen, bouwen en koken.','Say honestly what we do: a trial with playing, building and cooking.'],['Kies samen twee mogelijke dagen, buiten de examens.','Choose two possible days together, outside exam time.'],['Vraag de toestemming op papier, met datum en handtekening.','Ask for the permission on paper, with date and signature.'],['Bij een school: vraag de school om de ouders in te lichten en naar allergieën te vragen.','For a school: ask the school to inform parents and ask about allergies.']],
-      mee:[['Je tekening van de plek','Your drawing of the place'],['Papier en pen','Paper and pen']], vei:[['Betaal nooit geld om toestemming te krijgen. Vraagt iemand dat, bel dan John.','Never pay money to get permission. If someone asks for it, call John.'],['Begin niet zonder papier, ook niet met een klein stukje.','Do not start without the paper, not even with a small part.']],
+      mee:[['Je tekening van de plek','Your drawing of the place'],['Papier en pen','Paper and pen']], vei:[["Begin in een rustige buurt die je kent, en ga overdag. Neem gerust iemand mee die je vertrouwt.","Start in a quiet area that you know, and go by day. Feel free to take someone you trust."],["Voelt het niet goed? Ga niet, of ga weg. Zijn er echt twee mensen nodig? Bespreek het eerst met John.","Does it not feel right? Do not go, or leave. Are two people really needed? Talk to John first."],['Betaal nooit geld om toestemming te krijgen. Vraagt iemand dat, bel dan John.','Never pay money to get permission. If someone asks for it, call John.'],['Begin niet zonder papier, ook niet met een klein stukje.','Do not start without the paper, not even with a small part.']],
       af:[['Een foto van de toestemming. Bedek telefoonnummers en namen van kinderen.','A photo of the permission. Cover phone numbers and children’s names.'],['De twee dagen','The two days']]},
     {c:'#6d28d9', n:['Doe de veiligheidsronde','Do the safety round'], r:[['H',60],['B',60]], rs:0, dt:0,
       eerst:['De toestemming staat op papier.','The permission is on paper.'],
@@ -857,6 +857,6 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
   if(window.self !== window.top) document.getElementById('naarsite').hidden = true; laadW(); const eersteTaal = wens; applyLang(lang); if(eersteTaal !== lang) applyLang(eersteTaal); toon(history.state && history.state.ws || 'start', false);
 })();
 </script>
-<script src="../snel.js?v=0.373" defer></script>
+<script src="../snel.js?v=0.374" defer></script>
 </body>
 </html>
