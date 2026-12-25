@@ -358,8 +358,8 @@ details.blk .btn+.rbox{margin-top:12px}
 <div id="pil" role="status" hidden></div>
 
 <input id="restorefile" type="file" accept="application/json,.json" hidden>
-<script src="../feedback.js?v=0.372"></script>
-<script src="extra.js?v=0.372"></script>
+<script src="../feedback.js?v=0.373"></script>
+<script src="extra.js?v=0.373"></script>
 <script>
 "use strict";
 /* Leefstijl-app 0.281. Teksten: tabblad 05.29 Teksten leefstijl. Getallen: 05.28 Voedingstabel leefstijl.
@@ -579,7 +579,7 @@ function startLang(){
 var LTR=window.__LTR=window.__LTR||{},LOC={nl:"nl-NL",en:"en-GB",fr:"fr-FR",sw:"sw-KE",es:"es-ES"},LDOEL="";
 var L=startLang();if(L!=="nl"&&L!=="en"){LDOEL=L;L="en";}document.documentElement.lang=L;
 function taalLaad(l,klaar){LDOEL=l;if(l==="nl"||l==="en"||LTR[l]){L=l;document.documentElement.lang=L;klaar();return;}
-  var s=document.createElement("script");s.src="tr_"+l+".js?v=0.372";s.onload=function(){if(LDOEL===l&&LTR[l]){L=l;document.documentElement.lang=L;klaar();}};s.onerror=function(){if(LDOEL===l){L="en";document.documentElement.lang=L;klaar();}};document.head.appendChild(s);}
+  var s=document.createElement("script");s.src="tr_"+l+".js?v=0.373";s.onload=function(){if(LDOEL===l&&LTR[l]){L=l;document.documentElement.lang=L;klaar();}};s.onerror=function(){if(LDOEL===l){L="en";document.documentElement.lang=L;klaar();}};document.head.appendChild(s);}
 function LX(nl,en,N){var s=L==="nl"?nl:L==="en"?en:(LTR[L].n[en]);if(s===undefined){if(window.__MIS)window.__MIS.add(en);s=en;}return N===undefined?s:s.split("{N}").join(N);}
 function LU(k){return D.u[k][L]||LTR[L].u[k]||D.u[k].en;}
 function T(k,vars){if(K!=="nl"){if(AFT[k])k=AFT[k];else if(D.t[k+"_AF"]){k=k+"_AF";vars=vars||{};vars.m=GH().length;}}var o=D.t[k];var s=o?(o[L]||(L!=="nl"&&L!=="en"&&LTR[L].t[k])||(L!=="nl"&&o.en)||o.nl||""):k;if(window.__MIS&&o&&L!=="nl"&&L!=="en"&&!LTR[L].t[k])window.__MIS.add(k+" "+o.en);if(vars)Object.keys(vars).forEach(function(n){s=s.split("{"+n+"}").join(vars[n]);});return s;}
@@ -1863,7 +1863,7 @@ R.data=function(){
     +kp(2)+bx("kpaars",sw("waterAdv","LS_T_1368","LS_T_1369")+sw("alcoholOn","LS_T_1424","LS_T_1425")+sw("eye","LS_T_881","LS_T_942")+fastRow+rdRow+wsRow+bsRow)
     +kp(3)+prof+bx("kblauw",protRow)+moveBox()
     +kp(4)+gegevens
-    +kp(5)+bx("kblauw",gaKnop("why","LS_T_932")+'<a class="btn" href="../film/leefstijl.html?lang='+L+'" style="--k:var(--groen);color:inherit;text-decoration:none;display:flex;align-items:center;gap:14px;text-align:left"><img src="../film/kaart/leef-'+({nl:"nl",fr:"fr"}[L]||"en")+'.webp?v=0.372" alt="" width="68" height="120" loading="lazy" style="border-radius:10px;flex:none"><span>'+esc(LX("Kijk de film (1 minuut, met muziek)","Watch the film (1 minute, with music)"))+"</span></a>"+'<p class="small" style="margin-top:12px">'+inl(T("LS_T_507"))+"</p>")+zet
+    +kp(5)+bx("kblauw",gaKnop("why","LS_T_932")+'<a class="btn" href="../film/leefstijl.html?lang='+L+'" style="--k:var(--groen);color:inherit;text-decoration:none;display:flex;align-items:center;gap:14px;text-align:left"><img src="../film/kaart/leef-'+({nl:"nl",fr:"fr"}[L]||"en")+'.webp?v=0.373" alt="" width="68" height="120" loading="lazy" style="border-radius:10px;flex:none"><span>'+esc(LX("Kijk de film (1 minuut, met muziek)","Watch the film (1 minute, with music)"))+"</span></a>"+'<p class="small" style="margin-top:12px">'+inl(T("LS_T_507"))+"</p>")+zet
     +'<section class="rbox koranje" style="margin-top:34px"><p>'+esc(T("LS_T_1933"))+'</p><button class="btn rood" data-act="askWipe">'+esc(T("LS_T_505"))+"</button></section>";
 };
 var SQ="";
@@ -1906,7 +1906,7 @@ function render(){
   if(window.HEFB&&SCR!=="mylist")el.appendChild(HEFB.knop({taal:L,vers:function(){return {app:"leefstijl",taal:L,land:KNM[landNu()]?landNu():"",scherm:{counter:"invullen",day:"overzicht",data:"instellingen",portion:"portie",shop:"aankopen"}[SCR]||SCR,v:LSVER};}}));
   zoekStand(false);fitNav();pilToon();if(SCR==="data")instStand();
 }
-var LSVER="0.372";
+var LSVER="0.373";
 
 /* ---------- zwevende pil: opsomming van deze maaltijd. Hij staat boven het zoekvak en heeft geen vinkje (besluit John 22-12, 0.326).
    Een uur na de laatste invoer verdwijnt hij; daarna begint een nieuwe lijst. Alleen zichtbaar op Invullen. ---------- */
@@ -2195,6 +2195,6 @@ render();
 if(LDOEL)taalLaad(LDOEL,render);   /* 0.328 */
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){try{navigator.serviceWorker.register("sw.js",{scope:"./"});}catch(e){}}
 </script>
-<script src="../snel.js?v=0.372" defer></script>
+<script src="../snel.js?v=0.373" defer></script>
 </body>
 </html>
