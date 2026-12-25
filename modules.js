@@ -2,6 +2,8 @@
    aan:0 zet alleen die ene module uit; de rest van de site blijft zoals hij is. De versie gaat altijd vooruit, een module kan terug.
    Modules met alleen teksten staan hier ook, met de naam van de wijziging in git (commit 'module <sleutel>'), zodat je precies die ene wijziging kunt terugdraaien. */
 window.HE_MOD={
+ veilig:{aan:1,sinds:'0.370',naam:'Data Collector: veilig op pad, en een taak doen kost je nooit geld',soort:'schakelaar'},
+ leeftijd:{aan:1,sinds:'0.370',naam:'Aanmelden: eerst antwoord op 18 jaar of ouder',soort:'schakelaar'},
  kookveilig:{aan:1,sinds:'0.370',naam:'Koken: zes dingen die iedereen moet weten',soort:'schakelaar'}
 };
 window.heMod=function(k){ var m=window.HE_MOD[k]; return !m||m.aan!==0; };

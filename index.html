@@ -263,7 +263,7 @@ details summary{min-height:44px;display:list-item;padding-top:10px;padding-botto
 .s7star.on{color:#f2a900;background:#fff3cc}
 .s7ok{margin:12px 0 0;font-weight:600}
 </style>
-<script src="modules.js?v=0.369"></script><script src="rekenhart.js?v=0.369"></script><script src="teller.js?v=0.369"></script>
+<script src="modules.js?v=0.369"></script><script src="veilig.js?v=0.369"></script><script src="rekenhart.js?v=0.369"></script><script src="teller.js?v=0.369"></script>
 <script src="games/punten.js?v=0.369"></script><script src="wassom.js?v=0.369"></script><script src="veranderd.js?v=0.369"></script><script src="mijlpalen.js?v=0.369"></script><script src="taaltickets.js?v=0.369"></script>
 <script>/* 0.176 (besluit John 12-12): één bron. RKB(blok, sleutel, reserve) = basis uit het Rekenhart; RKnl/RKen = getal met komma of punt */
 window.RKB=function(b,k,d){ try{ var x=window.HE_REKENHART[b][k]||window.HE_REKENHART.heet[k]; return (x&&typeof x.basis==="number"&&isFinite(x.basis))?x.basis:d; }catch(e){ return d; } };
@@ -1414,7 +1414,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
     "Every job in this project is a separate task: asking prices, checking texts, cutting, building or inspecting. Each task has a fixed fee via "+C.pay+" and a few short agreements.<br><br>You do <b>not need a contract</b>: you <b>pick an open task</b>, finish it and get paid.",
     "Chaque mission de ce projet est une tâche séparée : demander des prix, relire des textes, scier, construire ou contrôler. Chaque tâche a une indemnité fixe via "+C.pay+" et quelques règles simples.<br><br>Vous n’avez <b>pas besoin de contrat</b> : vous <b>choisissez une tâche ouverte</b>, vous la terminez et vous êtes payé.",
     "Cada trabajo en este proyecto es una tarea separada: preguntar precios, revisar textos, cortar, construir o inspeccionar. Cada tarea tiene un pago fijo por "+C.pay+" y unas pocas reglas simples.<br><br>No <b>necesitas contrato</b>: <b>eliges una tarea abierta</b>, la terminas y cobras."
-  )+'</p>';
+  )+'</p>'+(window.HE_VEILIG?window.HE_VEILIG.geld():''); /* 0.370 */
   html+='<div class="tstatbar"><span><b>'+T4('Op deze telefoon:','On this phone:','Sur ce téléphone :','En este teléfono:')+'</b> '+totalDone+T4(' taken gedaan, ',' tasks done, ',' tâches faites, ',' tareas hechas, ')+Math.max(0,totalAvail-totalDone)+T4(' klaar om te beginnen.',' ready to start.',' prêtes à démarrer.',' listas para empezar.')+'</span><span>'+T4('In het hele project zijn er meer dan 100 taken.','The whole project has more than 100 tasks.','Le projet compte plus de 100 tâches au total.','Todo el proyecto tiene más de 100 tareas.')+'</span></div>';
   html+='</section>';
 
@@ -5436,7 +5436,7 @@ function dcTicketBoard(){
    '<button type="button" class="trow" aria-expanded="'+isOpen+'"><span class="trtitle">'+(tk.kort||tk.title)+' <small class="tcode">· '+tk.num+'</small></span><span class="trright"><b>'+tk.amt+'</b><small>'+(isDone?(nl?'✓ Gedaan':'✓ Done'):(tk.cur+'/'+tk.max))+'</small></span><span class="trarr">'+(isOpen?'▴':'▾')+'</span></button>'+
    (isOpen?('<div class="tbody"><div class="ttitle">'+tk.title+'</div><div class="tmeta" style="margin:2px 0 6px">'+tk.meta+'</div><div class="tdesc">'+tk.desc+'</div>'+
    '<div class="tprogwrap"><div class="tprogbar"><div class="tprogfill" style="width:'+pct+'%"></div></div><span class="tprogtxt">'+(isDone?(nl?'✓ Gedaan':'✓ Done'):(tk.cur+'/'+tk.max+' '+tk.unit))+'</span></div>'+
-   (tk.locked?'<p class="note"><span class="hico hico-slot" aria-hidden="true"></span>'+(tk.nslot?(nl?'Deze taak gaat open <b>na een atelier-tip die past</b>.':'This task opens <b>after a workshop tip that fits</b>.'):nl?'Deze taak gaat open <b>zodra er 3 binnenplaatsen gekozen zijn</b>.':'This task opens <b>once 3 compounds have been chosen</b>.')+'</p></div>':'<div class="tact"><button type="button" class="btn primary tstart" style="min-height:44px;font-size:15px">'+(tk.taal?tk.knop:isDone?(nl?'Nogmaals openen ▶':'Open again ▶'):(nl?'Start deze taak ▶':'Start this task ▶'))+'</button></div></div>')):'')+
+   (tk.locked?'<p class="note"><span class="hico hico-slot" aria-hidden="true"></span>'+(tk.nslot?(nl?'Deze taak gaat open <b>na een atelier-tip die past</b>.':'This task opens <b>after a workshop tip that fits</b>.'):nl?'Deze taak gaat open <b>zodra er 3 binnenplaatsen gekozen zijn</b>.':'This task opens <b>once 3 compounds have been chosen</b>.')+'</p></div>':(window.HE_VEILIG?window.HE_VEILIG.kaart(tk.num):'')+'<div class="tact"><button type="button" class="btn primary tstart" style="min-height:44px;font-size:15px">'+(tk.taal?tk.knop:isDone?(nl?'Nogmaals openen ▶':'Open again ▶'):(nl?'Start deze taak ▶':'Start this task ▶'))+'</button></div></div>')):'')+
    '';
   card.querySelector('.trow').onclick=function(){ dcOpenTk=(dcOpenTk===tk.num)?'':tk.num; render(); setTimeout(function(){ var c=document.querySelector('#washwrap .tcompact .trow[aria-expanded="true"]'); if(c) c.scrollIntoView({behavior:'smooth',block:'nearest'}); },60); };
   if(!isOpen||tk.locked){ box.appendChild(card); return; }
@@ -6299,6 +6299,7 @@ function render(){
   kBox.appendChild(cp);
   if(isAan){
    kBox.appendChild(el('p',null,nlx?'Stuur deze code in WhatsApp naar John. Dan weet hij meteen dat het bericht van jou is.':'Send this code in WhatsApp to John. Then he knows right away the message is from you.'));
+   if(window.HE_VEILIG){ var hg=el('div',''); hg.innerHTML=window.HE_VEILIG.geld(); kBox.appendChild(hg); } /* 0.370 */
   }
   if(st.blok==='scout'&&st.a[244]===2) kBox.appendChild(dcDailyFeedback());
   if(st.lastErf&&(st.fromDC==='DC-T0b'||st.fromDC==='DC-T2b')){
@@ -6468,7 +6469,7 @@ function render(){
    rightSlot.appendChild(doneEd);
   } else {
    var nextB=el('button','btn'+(O(curQ).m&&st.a[curQ[0]]!==undefined?' primary':''),window.uiT('next_q')); nextB.type='button';
-   nextB.onclick=function(){ st.mLock=undefined; if(st.a[curQ[0]]===undefined){ st.skip=st.skip||{}; st.skip[curQ[0]]=true; } persist(); render(); };
+   nextB.onclick=function(){ if(window.HE_VEILIG&&window.HE_VEILIG.wacht(curQ[0],st.a[curQ[0]],qCard)) return; /* 0.370 */ st.mLock=undefined; if(st.a[curQ[0]]===undefined){ st.skip=st.skip||{}; st.skip[curQ[0]]=true; } persist(); render(); };
    rightSlot.appendChild(nextB);
   }
   qnav.appendChild(rightSlot);
