@@ -3,8 +3,10 @@
  * Claude houdt deze lijst bij elke versie bij. Klaar? Dan gaat de regel weg. Een code (eerste veld) nooit hergebruiken.
  * Deze code is openbaar: zet hier nooit namen van mensen of geheimen. Alleen John ziet het scherm (wash/beheer.php). */
 function he_veiligprompt() { return "Je controleert de veiligheid van Hi Happy Electra. Wij verhuren kookapparaten en wasmachines op binnenplaatsen in Kumasi, Kitale, Conakry, Dakar, Lagos, Nairobi, Kampala en Kigali. Schrijf in eenvoudig Nederlands.\n\nLEES\nWerkdocument 3 (3): 04.27 Aarde, 04.28 Bouwhulp, 04.29 Ontwerp assistenten, 04.30 Toets, 06.19 Reactie Neon High, 02.03 BOM Kookapparaten en 02.26 Boorlijst staal.\nBestand Kennis van Ama en Kofi: Koken en Elektriciens.\nSite: happyelectra.africa.\nOpen nooit het tabblad Creds en geen tabbladen met namen of contacten.\n\nZOEK\n1. Wat is er sinds de vorige controle veranderd in kennis, normen, producten of prijzen?\n2. Wat is bij ons gevaarlijk, fout of verouderd?\n3. Waar spreken twee teksten elkaar tegen?\n4. Welke betaalbare oplossing werkt in onze steden, met onderdelen die daar te koop zijn?\n\nZO WERK JE\n- Noem bij elk probleem meteen een haalbare oplossing. Een probleem zonder oplossing helpt niemand.\n- Schrijf met respect. Elektriciens en bouwers in Afrika zijn vakmensen. Leg geen norm op, maar leg uit wat hij oplost.\n- Zeg bij elk punt: gemeten, geschat of mening. Geef de link en de datum.\n- Niets gevonden? Schrijf: niet gevonden, en waar je zocht. Verzin niets.\n- Vat niets samen als het over gevaar gaat. Schrijf het volledig op.\n- Verander zelf niets. Stuur niemand een bericht.\n\nEINDIG MET\nDe 3 belangrijkste punten, met per punt een meerkeuzevraag voor John."; }
-function he_werklijst() { return ['op' => '25 december 2026', 'v' => '0.374', 'lijst' => [
+function he_werklijst() { return ['op' => '25 december 2026', 'v' => '0.375', 'lijst' => [
   ['john', 'Jij: kan nu', [
+    ['tienvragen', '10 testvragen door Data Collectors laten stellen', 'Nu. De vragen staan in 3 (3), tabblad 06.23, onderaan ook in het Engels.'],
+    ['foto', 'Goede foto maken en sturen', 'Voor WhatsApp Business en voor Leer John kennen.'],
     ['groet', 'Belangrijk: korte groet met beeld opnemen', 'Ongeveer 10 seconden, voor op de site. Later, maar niet vergeten. Eerst komt de foto op WhatsApp Business.'],
     ['fhtest', 'Filehelden laten testen op een telefoon', 'Vraag daarna: welk van de drie spellen wil je nog een keer doen? Wat snapte je niet? Bleef het beeld vloeiend?'],
     ['carbon', 'Carbon weer aanzetten zodra hij tokens heeft', 'Kan vanaf vrijdag 25 december. Zeg: ga verder waar je was. Nog te doen: winkelprijzen van aardlekschakelaars en prijzen voor extra inkomsten, per stad. Zijn antwoord plak je in de chat van Claude.'],
@@ -41,7 +43,7 @@ function he_werklijst() { return ['op' => '25 december 2026', 'v' => '0.374', 'l
   ]],
   ['ander', 'Anderen helpen', [
     ['twi', 'Iemand zoeken die Twi spreekt en iemand die Susu spreekt', 'Eerst de teksten over veiligheid.'],
-    ['taalcheck', 'Frans, Spaans en Swahili laten nakijken', 'Door mensen die er mee opgroeiden.'],
+    ['taalcheck', 'Frans, Spaans en Swahili laten nakijken', 'Betaalde moedertaalspreker (besluit 25-12). Spreek eerst de prijs af.'],
     ['elek', 'Tekening van 230 volt laten nakijken', 'Door een bevoegde elektricien.'],
     ['server', 'Server: bestanden kleiner versturen, oude uitleg weg', 'Door iemand met toegang tot de server.'],
     ['jong', 'Solar Beat en het verhaal laten testen', 'Door twee jonge bekenden.'],
