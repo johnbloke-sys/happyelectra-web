@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Zet de map kraam/ vast aan de site en herstelt de weekprijs. Zelfde werkwijze als interface/koppel.py.
      python3 kraam/koppel.py              alleen kijken, er verandert niets
-     python3 kraam/koppel.py --doe        koppelen + weekprijs (akkoord John 25-12-2026)
-     python3 kraam/koppel.py --doe --volgorde   ook de zin over de volgorde (pas na ja van John op de tekst)
+     python3 kraam/koppel.py --doe        koppelen + weekprijs + zin over de volgorde (alles akkoord John 25-12-2026)
    Eerst wordt alles gecontroleerd. Klopt er iets niet precies, dan verandert er niets. Twee keer draaien mag.
    Los van elkaar: 1 weekprijs  2 knoppen naar kraam/  3 teller  4 volgorde.
    Draai dit VOOR interface/koppel.py. Verwijder kraam/koppel.py daarna, voordat het live gaat: de server wist oude bestanden niet."""
@@ -41,10 +40,10 @@ def main(a):
     ruil('wash/teller.php',"'bedrijven' => 'Pagina voor bedrijven geopend']","'bedrijven' => 'Pagina voor bedrijven geopend', 'kraam' => 'Eten verkopen geopend']",'teller.php bezoek')
     if '../teller.js' in lees('kraam/index.html').split('</style>')[1]: klaar.append('teller op kraam: stond er al')
     else: ruil('kraam/index.html','</script>\n</body>','</script>\n<script src="../teller.js?v=%s"></script>\n</body>'%V,'teller op kraam')
-    # 4. volgorde (tekst: eerst ja van John)
-    if '--volgorde' in a:
-        ruil(I,'Koken begint 3 maanden nadat de eerste wasmachine goed draait. Een volgend apparaat komt pas als het vorige goed loopt.','Koken mag eerder beginnen dan wassen met een machine. Een Alles-Koker kost veel minder om te bouwen, dus daarmee leren we elkaar kennen. Een volgend apparaat komt pas als het vorige goed loopt.','volgorde NL')
-        ruil(I,'Cooking starts 3 months after the first washing machine runs well. A next device only comes when the previous one works well.','Cooking may start before washing with a machine. An All-Cooker costs much less to build, so it is how we get to know each other. A next device only comes when the previous one works well.','volgorde EN')
+    # 4. volgorde (akkoord John 25-12-2026, met zijn aanvulling: beginnen met wat de mensen daar interessant vinden)
+    if 1:
+        ruil(I,'Koken begint 3 maanden nadat de eerste wasmachine goed draait. Een volgend apparaat komt pas als het vorige goed loopt.','Koken mag eerder beginnen dan wassen met een machine. Een Alles-Koker kost veel minder om te bouwen, dus daarmee leren we elkaar kennen. We beginnen met wat de mensen op die plek zelf het interessantst vinden. Een volgend apparaat komt pas als het vorige goed loopt.','volgorde NL')
+        ruil(I,'Cooking starts 3 months after the first washing machine runs well. A next device only comes when the previous one works well.','Cooking may start before washing with a machine. An All-Cooker costs much less to build, so it is how we get to know each other. We start with what the people in that place find most interesting. A next device only comes when the previous one works well.','volgorde EN')
     if fout: print('GESTOPT, er is niets veranderd:'); print('\n'.join(' - '+x for x in fout)); return 1
     print('\n'.join(' - '+x for x in klaar)); uit=[p for p,t in D.items() if t.encode('utf-8')!=(W/p).read_bytes()]
     if '--doe' in a:
