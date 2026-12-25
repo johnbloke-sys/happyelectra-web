@@ -332,6 +332,7 @@ details.blk .btn+.rbox{margin-top:12px}
 .catchips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
 .catchip{min-height:44px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--gc,var(--lijn));background:var(--wit);color:var(--tekst);font-size:12px;font-weight:700;cursor:pointer}
 .catchip[aria-pressed="true"]{background:var(--gc,var(--groen));color:#fff}
+.grid .tile:not(.sv){padding-bottom:24px!important}.tile .dots{position:absolute;right:0;bottom:0;width:44px;height:28px;border:0;background:transparent;color:var(--tekst);font-size:20px;font-weight:800;line-height:1;z-index:1}
 .actbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .actbar .btn{width:auto!important;flex:1 1 auto;margin:0!important;padding:8px 10px!important;min-height:44px!important;font-size:13.5px!important}
 .chkrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
@@ -358,8 +359,8 @@ details.blk .btn+.rbox{margin-top:12px}
 <div id="pil" role="status" hidden></div>
 
 <input id="restorefile" type="file" accept="application/json,.json" hidden>
-<script src="../feedback.js?v=0.376"></script>
-<script src="extra.js?v=0.376"></script>
+<script src="../feedback.js?v=0.377"></script>
+<script src="extra.js?v=0.377"></script>
 <script>
 "use strict";
 /* Leefstijl-app 0.281. Teksten: tabblad 05.29 Teksten leefstijl. Getallen: 05.28 Voedingstabel leefstijl.
@@ -579,7 +580,7 @@ function startLang(){
 var LTR=window.__LTR=window.__LTR||{},LOC={nl:"nl-NL",en:"en-GB",fr:"fr-FR",sw:"sw-KE",es:"es-ES"},LDOEL="";
 var L=startLang();if(L!=="nl"&&L!=="en"){LDOEL=L;L="en";}document.documentElement.lang=L;
 function taalLaad(l,klaar){LDOEL=l;if(l==="nl"||l==="en"||LTR[l]){L=l;document.documentElement.lang=L;klaar();return;}
-  var s=document.createElement("script");s.src="tr_"+l+".js?v=0.376";s.onload=function(){if(LDOEL===l&&LTR[l]){L=l;document.documentElement.lang=L;klaar();}};s.onerror=function(){if(LDOEL===l){L="en";document.documentElement.lang=L;klaar();}};document.head.appendChild(s);}
+  var s=document.createElement("script");s.src="tr_"+l+".js?v=0.377";s.onload=function(){if(LDOEL===l&&LTR[l]){L=l;document.documentElement.lang=L;klaar();}};s.onerror=function(){if(LDOEL===l){L="en";document.documentElement.lang=L;klaar();}};document.head.appendChild(s);}
 function LX(nl,en,N){var s=L==="nl"?nl:L==="en"?en:(LTR[L].n[en]);if(s===undefined){if(window.__MIS)window.__MIS.add(en);s=en;}return N===undefined?s:s.split("{N}").join(N);}
 function LU(k){return D.u[k][L]||LTR[L].u[k]||D.u[k].en;}
 function T(k,vars){if(K!=="nl"){if(AFT[k])k=AFT[k];else if(D.t[k+"_AF"]){k=k+"_AF";vars=vars||{};vars.m=GH().length;}}var o=D.t[k];var s=o?(o[L]||(L!=="nl"&&L!=="en"&&LTR[L].t[k])||(L!=="nl"&&o.en)||o.nl||""):k;if(window.__MIS&&o&&L!=="nl"&&L!=="en"&&!LTR[L].t[k])window.__MIS.add(k+" "+o.en);if(vars)Object.keys(vars).forEach(function(n){s=s.split("{"+n+"}").join(vars[n]);});return s;}
@@ -670,7 +671,13 @@ function CU(){if(!ST.customUnitGrams||typeof ST.customUnitGrams!=="object")ST.cu
 function origDef(f){var p=f.p0||f.p;for(var i=0;i<p.length;i++){if(p[i][0]===1&&p[i][1]!=="gram")return p[i];}return p[0];}
 function calOK(f){var u=origDef(f)[1];return !calBad(u)&&!!D.u[u];}
 function calUnitG(f){var c=CU()[f.id];return(c&&c.unit===origDef(f)[1]&&c.grams>0)?c.grams:null;}
-function applyCU(){applyCP();D.f.forEach(function(f){if(!f.p0)f.p0=f.p;var u=origDef(f)[1],c=CU()[f.id];
+/* 0.377: per stuk of handje invoeren (richtgewichten in gram); oude invoer blijft in grammen staan */
+function perStuk(f){if(f.bs)return f.p;
+var STUKS={LS_F_N034:20,LS_F_N242:20,LS_F_N243:30};
+var STUKNAAM={"Cherrytomaten":15,"Paprika rood rauw":150,"Paprika groen rauw":150,"Paprika geel rauw":150,"Paprika oranje rauw":150,"Wortel rauw":75,"Radijs rauw":10,"Lente-ui (bosui)":15,"Abrikozen vers":40,"Abrikozen gedroogd":8,"Dadels gedroogd":8};
+var HANDJE=["Walnoten ongezouten","Cashewnoten ongezouten","Hazelnoten ongezouten","Pinda's ongezouten","Pistachenoten ongezouten","Pecannoten ongezouten","Paranoten ongezouten","Macadamianoten ongezouten","Gemengde noten ongezouten","Blauwe bessen","Frambozen","Bramen"];
+var u="stuk",g=STUKS[f.id]||STUKNAAM[f.nl];if(!g&&HANDJE.indexOf(f.nl)>=0){u="handje";g=/bessen|Frambozen|Bramen/.test(f.nl)?50:25;}return g?[[1,u,g],[2,u,2*g],[100,"gram",100]]:f.p;}
+function applyCU(){applyCP();D.f.forEach(function(f){if(!f.p0)f.p0=perStuk(f);var u=origDef(f)[1],c=CU()[f.id];
   if(c&&c.unit===u&&c.grams>0&&!calBad(u)){f.p=f.p0.map(function(p){return p[1]===u?[p[0],p[1],r1(p[0]*c.grams)]:p;});}else f.p=f.p0;});applyKader();}
 function calName(f,n){var u=origDef(f)[1],un=D.u[u]?LU(u):[u,u];return n===1?un[0]:un[1];}
 function calMaat(f,n,g){return fmtN(n)+" "+calName(f,n)+" = "+fmtN(r1(g))+" g";}
@@ -937,7 +944,7 @@ function tilesBase(){
 function MYP(){mpInit(ST);return ST.myProducts;}
 function mpOK(id){var f=FOOD[id];return !!(f&&!f.arch&&!glHide(f));}
 function useCounts30(){var c={},i;for(i=0;i<30;i++){entries(shift(today(),-i)).forEach(function(e){c[e.f]=(c[e.f]||0)+1;});}return c;}
-function mpAuto(id){var m=MYP();if(!m.length||m.indexOf(id)>=0||ST.hiddenProducts.indexOf(id)>=0)return;if((useCounts()[id]||0)>=2)m.push(id);}
+function mpAuto(id){var m=MYP();if(!m.length||m.indexOf(id)>=0||ST.hiddenProducts.indexOf(id)>=0)return;m.push(id);}
 /* ---------- 0.279: eetmomenten, vasten, tegels op tijdstip ---------- */
 function hhmm(m){var h=Math.floor(m/60),mm=m%60;return (h<10?"0":"")+h+":"+(mm<10?"0":"")+mm;}
 function breaksFast(e){var f=FOOD[e.f];if(!f)return true;if(f.sup)return false;var kc=((f.v&&f.v.kcal)||0)*(e.g||0)/100;if(f.g===5&&kc<10)return false;if((f.v&&f.v.kcal)===0)return false;return true;}
@@ -1021,7 +1028,7 @@ function tilesMine(){
 }
 function tiles(){
   var mine=tilesMine();if(mine)return mine;
-  var base=tilesBase(),uc=useCounts();base=base.concat(Object.keys(uc).filter(function(id){return uc[id]>=2&&base.indexOf(id)<0&&mpOK(id)&&(ST.hiddenProducts||[]).indexOf(id)<0;}));   /* 0.319: twee keer ingevuld = eigen tegel */
+  var base=tilesBase(),uc=useCounts();base=base.concat(Object.keys(uc).filter(function(id){return uc[id]>=1&&base.indexOf(id)<0&&mpOK(id)&&(ST.hiddenProducts||[]).indexOf(id)<0;}));   /* 0.319: twee keer ingevuld = eigen tegel */
   var st=STK(),ids=Object.keys(st).filter(function(id){return st[id]>0&&FOOD[id]&&!glHide(FOOD[id]);});
   if(tileOrderMode()==="eigen")return opEigen(base.concat(ids.filter(function(id){return base.indexOf(id)<0&&!FOOD[id].arch;})));
   var fr=frontIds().filter(function(id){return ids.indexOf(id)<0;});
@@ -1520,13 +1527,17 @@ R.counter=function(){
   var catDefs=afr()?GA().map(function(g){return [g,GN(g)];}):[[1,T("LS_T_1448")],[2,T("LS_T_1449")],[3,T("LS_T_1450")],[4,T("LS_T_1451")],[5,T("LS_T_1452")],[6,T("LS_T_1453")]];
   h+='<div class="catchips">'+catDefs.map(function(c){return '<button class="catchip" data-catf="'+c[0]+'" aria-pressed="'+(CATF===c[0])+'" style="--gc:'+GCOL[c[0]-1]+'">'+esc(c[1])+"</button>";}).join("")+'</div>';
   var allT=tiles(),mineOn=!!tilesMine(),filtT=CATF?allT.filter(function(id){return FOOD[id]&&(FOOD[id].g===CATF||(FOOD[id].gx||[]).indexOf(CATF)>=0);}):allT,shownT=(TALL||!mineOn||CATF)?filtT:filtT.slice(0,16);
+  if(mineOn&&!CATF){var recent={},ri;for(ri=0;ri<7;ri++)entries(shift(DAY,-ri)).forEach(function(e){recent[e.f]=1;});
+    /* 0.377: wat je net invulde of zelf maakte staat er altijd bij, onderaan */
+    shownT=shownT.concat(allT.filter(function(id){return shownT.indexOf(id)<0&&(cnt[id]||id.indexOf("LS_U_")===0);}),Object.keys(recent).filter(function(id){return allT.indexOf(id)<0&&mpOK(id)&&(ST.hiddenProducts||[]).indexOf(id)<0;}));}
   h+='<div id="tiles"><div class="grid">'+shownT.map(function(id){
     var f=FOOD[id],c=cnt[id]||0,p=defPortion(f);
-    return '<div class="tile'+(c?" on":"")+'" data-g="'+f.g+'"><button class="tap" data-add="'+id+'" aria-label="'+esc(fname(f)+", "+portionLabel(p))+'"></button><span class="nm">'+esc(kNaam(f))+'</span><span class="pt">'+esc(portionLabel(p))+"</span>"+(STK()[id]>0?'<span class="st">'+esc(T("LS_T_963",{g:fmtG(STK()[id])}))+"</span>":"")+
+    return '<div class="tile'+(c?" on":"")+'" data-g="'+f.g+'"><button class="tap" data-add="'+id+'" aria-label="'+esc(fname(f)+", "+portionLabel(p))+'"></button><button class="dots" data-pickx="'+id+'" aria-label="'+esc(T("LS_T_845")+": "+fname(f))+'">⋯</button><span class="nm">'+esc(kNaam(f))+'</span><span class="pt">'+esc(portionLabel(p))+"</span>"+(STK()[id]>0?'<span class="st">'+esc(T("LS_T_963",{g:fmtG(STK()[id])}))+"</span>":"")+
       (c?'<span class="badge">'+c+'</span><button class="minus" data-min="'+id+'" aria-label="'+esc(T("LS_T_806")+": "+fname(f))+'"><span>−</span></button>':"")+"</div>";
   }).join("")+"</div>";
   h+='<div class="actbar">';
   if(mineOn&&allT.length>16&&!CATF)h+='<button class="btn sec" data-act="tall" style="--k:var(--lijn)">'+esc(TALL?T("LS_T_1136"):T("LS_T_1135",{n:allT.length}))+"</button>";
+  h+='<button class="btn sec" data-go="mylist" style="--k:var(--groen)">'+esc(LX("Kies je eigen tegels","Choose your own tiles"))+'</button>';
   h+='<button class="btn sec" data-act="routine">'+esc(T("LS_T_305"))+'</button><button class="btn sec" data-act="yesterday">'+esc(T("LS_T_304"))+'</button>';
   h+='<button class="btn sec" data-go="shop" style="--k:var(--lijn)">'+esc(T("LS_T_955"))+"</button>";
   h+='<button class="btn sec" data-act="schuif" style="--k:var(--lijn)">'+esc(LX("Tegels verschuiven","Move tiles"))+"</button></div></div>";
@@ -1535,7 +1546,9 @@ R.counter=function(){
 var TALL=false,CATF=0;
 var SOPEN=false,GCOL=["#4CAF50","#F57C00","#EC407A","#FBC02D","#29B6F6","#8a93a3","#AB47BC","#A1673F","#5C7CFA"];
 function zonder(s){s=String(s).toLowerCase();try{return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"");}catch(e){return s;}}   /* 0.328: cafe vindt café */
-function fmatch(f,q){if(f.arch)return false;if(!q)return true;var h=zonder(fname(f)+" "+f.nl+" "+(L==="nl"?"":f.en||"")+" "+(f.z||""));return zonder(q).split(/\s+/).every(function(w){return !w||h.indexOf(w)>=0;});}
+/* 0.377: andere namen waarop je een product ook vindt */
+var ANDERS={"Cherrytomaten":"kerstomaten kerstomaatjes cherrytomaatjes snoeptomaten snoeptomaatjes"};
+function fmatch(f,q){if(f.arch)return false;if(!q)return true;var h=zonder(fname(f)+" "+f.nl+" "+(L==="nl"?"":f.en||"")+" "+(f.z||"")+" "+(ANDERS[f.nl]||""));return zonder(q).split(/\s+/).every(function(w){return !w||h.indexOf(w)>=0;});}
 function LI(f,fav,stk){
   var star=fav[f.id];
       return '<li><button class="it'+(star?" fv":"")+'" data-quick="'+f.id+'"><span>'+(star?'<span class="star" aria-hidden="true">★</span>':"")+esc(fname(f))+"<small>"+esc(portionLabel(defPortion(f))+(f.n?" · "+T(f.n):"")+(f.bs?" · "+T(BSLAB[f.bs]):"")+(gluOn()&&f.gl==="s"?" · "+T("LS_T_886"):"")+(stk[f.id]>0?" · "+T("LS_T_963",{g:fmtG(stk[f.id])}):""))+'</small></span><span class="pl" aria-hidden="true">+</span></button><button class="more" data-pick="'+f.id+'" aria-label="'+esc(T("LS_T_845")+": "+fname(f))+'">⋯</button></li>';
@@ -1863,7 +1876,7 @@ R.data=function(){
     +kp(2)+bx("kpaars",sw("waterAdv","LS_T_1368","LS_T_1369")+sw("alcoholOn","LS_T_1424","LS_T_1425")+sw("eye","LS_T_881","LS_T_942")+fastRow+rdRow+wsRow+bsRow)
     +kp(3)+prof+bx("kblauw",protRow)+moveBox()
     +kp(4)+gegevens
-    +kp(5)+bx("kblauw",gaKnop("why","LS_T_932")+'<a class="btn" href="../film/leefstijl.html?lang='+L+'" style="--k:var(--groen);color:inherit;text-decoration:none;display:flex;align-items:center;gap:14px;text-align:left"><img src="../film/kaart/leef-'+({nl:"nl",fr:"fr"}[L]||"en")+'.webp?v=0.376" alt="" width="68" height="120" loading="lazy" style="border-radius:10px;flex:none"><span>'+esc(LX("Kijk de film (1 minuut, met muziek)","Watch the film (1 minute, with music)"))+"</span></a>"+'<p class="small" style="margin-top:12px">'+inl(T("LS_T_507"))+"</p>")+zet
+    +kp(5)+bx("kblauw",gaKnop("why","LS_T_932")+'<a class="btn" href="../film/leefstijl.html?lang='+L+'" style="--k:var(--groen);color:inherit;text-decoration:none;display:flex;align-items:center;gap:14px;text-align:left"><img src="../film/kaart/leef-'+({nl:"nl",fr:"fr"}[L]||"en")+'.webp?v=0.377" alt="" width="68" height="120" loading="lazy" style="border-radius:10px;flex:none"><span>'+esc(LX("Kijk de film (1 minuut, met muziek)","Watch the film (1 minute, with music)"))+"</span></a>"+'<p class="small" style="margin-top:12px">'+inl(T("LS_T_507"))+"</p>")+zet
     +'<section class="rbox koranje" style="margin-top:34px"><p>'+esc(T("LS_T_1933"))+'</p><button class="btn rood" data-act="askWipe">'+esc(T("LS_T_505"))+"</button></section>";
 };
 var SQ="";
@@ -1906,7 +1919,7 @@ function render(){
   if(window.HEFB&&SCR!=="mylist")el.appendChild(HEFB.knop({taal:L,vers:function(){return {app:"leefstijl",taal:L,land:KNM[landNu()]?landNu():"",scherm:{counter:"invullen",day:"overzicht",data:"instellingen",portion:"portie",shop:"aankopen"}[SCR]||SCR,v:LSVER};}}));
   zoekStand(false);fitNav();pilToon();if(SCR==="data")instStand();
 }
-var LSVER="0.376";
+var LSVER="0.377";
 
 /* ---------- zwevende pil: opsomming van deze maaltijd. Hij staat boven het zoekvak en heeft geen vinkje (besluit John 22-12, 0.326).
    Een uur na de laatste invoer verdwijnt hij; daarna begint een nieuwe lijst. Alleen zichtbaar op Invullen. ---------- */
@@ -1997,12 +2010,23 @@ function openPicker(id){
   PXT={};el.innerHTML='<div class="card"><h3>'+esc(fname(f))+" · "+esc(T("LS_T_861"))+'</h3><p class="tally" id="pxt" role="status" hidden></p>'+
     (f.inf?'<p class="small">'+esc(T(f.inf))+"</p>":"")+(typeof f.v.kcal!=="number"?'<p class="small">'+esc(T("LS_T_1958"))+"</p>":f.sch?'<p class="small">'+esc(T("LS_T_1957"))+"</p>":"")+
     (WAT.indexOf(id)>=0&&!CU()[id]?[["Half glas","Half a glass",100],["Glas","Glass",200],["Groot glas","Large glass",300],["Flesje of halve liter","Small bottle or half a litre",500],["Fles van 1 liter","1 litre bottle",1000],["Fles van 1,5 liter","1.5 litre bottle",1500]].map(function(x){return '<button class="btn" data-px="'+x[2]/g+'" data-pid="'+id+'">'+esc(LX(x[0],x[1]))+" · "+fmtN(x[2])+" ml</button>";}).join("")+'<label class="small" for="wml">'+esc(LX("Anders, namelijk … ml","Other, namely … ml"))+'</label><input type="number" id="wml" inputmode="numeric" min="1" max="5000"><button class="btn" data-act="watMl" data-pid="'+id+'" style="--k:var(--groen)">'+esc(LX("Voeg toe","Add"))+"</button>":(afr()?[[0.5,"LS_T_1954"],[1,"LS_T_1955"],[1.5,"LS_T_1956"]]:[[0.5,"LS_T_854"],[1,"LS_T_855"],[2,"LS_T_856"]]).map(function(x){var z=T(x[1]);return '<button class="btn" data-px="'+x[0]+'" data-pid="'+id+'">'+esc(z.charAt(0).toUpperCase()+z.slice(1))+(afr()?' <small>'+fmtN(Math.round(g*x[0]))+" g</small>":" · "+fmtN(Math.round(g*x[0]))+" g")+"</button>";}).join(""))+
+    (WAT.indexOf(id)>=0&&!CU()[id]?"":eigenHoeveel(f))+
     '<button class="btn sec" id="pxz" data-pxzero="'+id+'" style="--k:var(--lijn)" hidden>'+esc(T("LS_T_1366"))+'</button>'+
-    '<div class="buy">'+(calOK(f)?"<h4>"+esc(T("LS_T_1040"))+"</h4>"+calBox(id,false):"")+'</div><div class="buy"><h4>'+esc(T("LS_T_950"))+(STK()[id]>0?' <small>· '+esc(T("LS_T_954",{g:fmtG(STK()[id])}))+"</small>":"")+'</h4><div class="choice">'+buyPick(id)+'</div>'+(LB()[id]>0?'<p class="small">'+esc(T("LS_T_1031"))+"</p>":"")+
-    '<label class="small" for="bg">'+esc(T("LS_T_952"))+'</label><input type="number" id="bg" inputmode="decimal" min="1" max="50000"><button class="btn" data-act="buyGram" data-bid="'+id+'" style="--k:var(--groen)">'+esc(T("LS_T_953"))+"</button></div>"+
+    '<div class="buy">'+(calOK(f)?"<h4>"+esc(T("LS_T_1040"))+"</h4>"+calBox(id,false):"")+'</div><details class="cal buy"><summary>'+esc(T("LS_T_950"))+(STK()[id]>0?' <small>· '+esc(T("LS_T_954",{g:fmtG(STK()[id])}))+"</small>":"")+'</summary><div class="choice">'+buyPick(id)+'</div>'+(LB()[id]>0?'<p class="small">'+esc(T("LS_T_1031"))+"</p>":"")+
+    '<label class="small" for="bg">'+esc(T("LS_T_952"))+'</label><input type="number" id="bg" inputmode="decimal" min="1" max="50000"><button class="btn" data-act="buyGram" data-bid="'+id+'" style="--k:var(--groen)">'+esc(T("LS_T_953"))+"</button></details>"+
     (f.cu?"":'<details class="cal"><summary>'+esc(LX("Klopt er iets niet?","Is something wrong?"))+'</summary><p class="small">'+esc(LX("Tik aan wat niet klopt. We kijken het na bij de bron.","Tap what is wrong. We check it at the source."))+"</p>"+[["kcal","De calorieën","The calories"],["stof","Een andere voedingsstof","Another nutrient"],["portie","De portie","The portion"],["naam","De naam of de groep","The name or the group"],["anders","Anders, namelijk …","Other, namely …"]].map(function(x){return '<button class="btn sec" data-act="prodFout" data-pid="'+id+'" data-wat="'+x[0]+'" style="--k:var(--lijn)">'+esc(LX(x[1],x[2]))+"</button>";}).join("")+"</details>")+
     '<button class="btn sec" data-act="pxClose" style="--k:var(--lijn)">'+esc(T("LS_T_857"))+"</button></div>";
   document.body.appendChild(el);
+}
+/* 0.377: zelf de hoeveelheid intypen, in gram (of ml) en in stuks, eetlepels enzovoort */
+function eigenHoeveel(f){
+  var p=defPortion(f),u=p[1],ml=u==="glas"||u==="flesje",stuk=u!=="gram"&&!!D.u[u]&&p[2]>0;
+  var snel=u==="gram"?'<div class="choice">'+[25,50,75,150].map(function(g){return '<button data-eet="'+g+'" data-pid="'+f.id+'">'+g+" g</button>";}).join("")+"</div>":"";
+  return '<div class="eigen">'+snel+'<label class="small" for="eg">'+esc(LX("Anders, namelijk …","Other, namely …"))+'</label><input type="number" id="eg" inputmode="decimal" min="0" max="5000" data-pid="'+f.id+'"><div class="choice">'+(stuk?'<button data-eetn="'+p[2]/p[0]+'" data-pid="'+f.id+'">'+esc(LU(u)[1])+"</button>":"")+'<button data-eet="0" data-pid="'+f.id+'">'+(ml?"ml":esc(LX("gram","grams")))+"</button></div></div>";
+}
+function eetEigen(id,g){
+  if(!(g>=0.1&&g<=5000)){toast(T("LS_T_1096"));return;}
+  addEntry(id,r1(g));closePicker();render();toast("+ "+hoeveel(id,g)+" · "+fname(FOOD[id]));
 }
 function closePicker(){var el=document.getElementById("px");if(el)el.remove();}
 document.addEventListener("pointerdown",function(e){
@@ -2079,6 +2103,8 @@ document.addEventListener("click",function(e){
   if(d.tauto){if(ST.eatOv)delete ST.eatOv[d.tauto];TEDIT=null;save();render();return;}
   if(d.px){var pf=FOOD[d.pid],pg1=defPortion(pf)[2]*(+d.px);addEntry(d.pid,pg1);if(!PXT[d.pid])PXT={};var xt=PXT[d.pid]||(PXT[d.pid]={n:0,g:0});xt.n++;xt.g+=pg1;render();var pe=document.getElementById("pxt");if(pe){pe.textContent=T("LS_T_1170",{n:xt.n,g:fmtN(Math.round(xt.g))});pe.hidden=false;}var pz=document.getElementById("pxz");if(pz)pz.hidden=false;return;}
   if(d.pickx){openPicker(d.pickx);return;}
+  if(d.eet!==undefined){eetEigen(d.pid,+d.eet||cpNum("eg"));return;}
+  if(d.eetn){eetEigen(d.pid,cpNum("eg")*(+d.eetn));return;}
   if(d.tijd!==undefined){openTijd(+d.tijd);return;}
   if(d.mode){var m6=MV();m6.mode=d.mode;save();render();return;}
   if(d.qm!==undefined){QMODE=d.qm==="1";render();return;}
@@ -2124,7 +2150,7 @@ document.addEventListener("click",function(e){
   if(d.gplus){var lg3=entries(DAY),hasT3=d.t!==undefined,tk3=hasT3?+d.t:null,last=null;for(var m2=lg3.length-1;m2>=0;m2--){var et3=typeof lg3[m2].t==="number"?lg3[m2].t:-1;if(lg3[m2].f===d.gplus&&(!hasT3||et3===tk3)){last=lg3[m2].g;break;}}if(last!==null){addEntry(d.gplus,last);if(hasT3&&tk3>=0&&ST.days[DAY]&&ST.days[DAY].length){ST.days[DAY][ST.days[DAY].length-1].t=tk3;pilTijd(tk3);save();}else if(hasT3&&tk3<0&&ST.days[DAY]&&ST.days[DAY].length){delete ST.days[DAY][ST.days[DAY].length-1].t;pilTijd();save();}render();}return;}
   if(d.min){var l=entries(DAY);for(var i=l.length-1;i>=0;i--){if(l[i].f===d.min){dropEntry(l,i);break;}}if(!l.length)delete ST.days[DAY];save();render();return;}
   if(d.del!==undefined){var l2=entries(DAY);dropEntry(l2,+d.del);if(!l2.length)delete ST.days[DAY];save();render();return;}
-  if(d.pick){PICK=d.pick;PT={id:null,n:0,g:0};go("portion");return;}
+  if(d.pick){openPicker(d.pick);return;}
   if(d.por!==undefined){var pg0=FOOD[PICK].p[+d.por][2];addEntry(PICK,pg0);if(PT.id!==PICK)PT={id:PICK,n:0,g:0};PT.n++;PT.g+=pg0;render();return;}
   if(d.pf){if(!ST.profile)ST.profile={};if(d.pf==="dr"){if(d.val===""){delete PF.dr;delete ST.profile.dr;}else{PF.dr=+d.val;ST.profile.dr=+d.val;}var pdr0=document.getElementById("pdr");if(pdr0)pdr0.value=PF.dr||"";}else{var pv1=d.pf==="sex"?d.val:+d.val;PF[d.pf]=pv1;ST.profile[d.pf]=pv1;}if(d.pf==="w"){var pw=document.getElementById("pw");if(pw)pw.value=PF.w||"";}if(d.pf==="age"){var pa=document.getElementById("pa");if(pa)pa.value=PF.age||"";}if(d.pf==="h"){var ph0=document.getElementById("ph");if(ph0)ph0.value=PF.h||"";}save();render();return;}
   switch(d.act){
@@ -2195,6 +2221,6 @@ render();
 if(LDOEL)taalLaad(LDOEL,render);   /* 0.328 */
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){try{navigator.serviceWorker.register("sw.js",{scope:"./"});}catch(e){}}
 </script>
-<script src="../snel.js?v=0.376" defer></script>
+<script src="../snel.js?v=0.377" defer></script>
 </body>
 </html>
