@@ -109,8 +109,8 @@ function bord(dl){var s=dl.reduce(function(a,d){return a+d.waarde},0),a=-Math.PI
 
 /* ---------- kommen ---------- */
 function kommen(n,dg){var per=1,m=Math.ceil(n/dg);if(m>7){per=5;m=Math.ceil(Math.ceil(n/5)/dg)}if(m>7)return '';
- var k=Math.ceil(n/per),h=m*27+24,t='',d,i,q;for(d=0;d<dg;d++){q=Math.floor(k/dg)+(d<k%dg?1:0);for(i=0;i<q;i++)t+=g(d*52+8,h-24-27*(i+1)+2,1,kom());t+='<text x="'+(d*52+26)+'" y="'+(h-4)+'" text-anchor="middle" font-size="14" font-weight="600" fill="currentColor" font-family="inherit">dag '+(d+1)+'</text>'}
- return '<svg class="km" viewBox="0 0 '+(dg*52)+' '+h+'" role="img" aria-label="'+n+' porties extra per week, verdeeld over '+dg+' dagen.">'+t+'</svg>'+(per>1?'<p class="st">Elke kom is 5 porties.</p>':'')}
+ var k=Math.ceil(n/per),h=m*27+24,t='',d,i,q;for(d=0;d<dg;d++){q=Math.floor(k/dg)+(d<k%dg?1:0);for(i=0;i<q;i++)t+=g(d*52+8,h-24-27*(i+1)+2,1,kom());t+='<text x="'+(d*52+26)+'" y="'+(h-4)+'" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor" font-family="inherit">'+(d+1)+'</text>'}
+ return '<p class="st">Extra porties op dag 1 tot '+dg+'</p><svg class="km" viewBox="0 0 '+(dg*52)+' '+h+'" role="img" aria-label="'+n+' porties extra per week, verdeeld over '+dg+' dagen.">'+t+'</svg>'+(per>1?'<p class="st">Elke kom is 5 porties.</p>':'')}
 function vier(leeg){var t='',i;for(i=0;i<4;i++)t+=g(i*46+2,2,1,kom('#e0a019',i>=4-leeg));return '<svg class="v4" viewBox="0 0 180 28" role="img" aria-label="Vier kommen. '+leeg+' ervan blijft over.">'+t+'</svg>'}
 /* ---------- twee bedragen, zelfde maat ---------- */
 function balken(l){var m=Math.max.apply(null,l.map(function(x){return x[1]}));return '<div class="bk">'+l.map(function(x){return '<p><span>'+x[0]+'</span><b>'+x[2]+'</b></p><i style="width:'+Math.max(1.5,x[1]/m*100).toFixed(1)+'%;background:'+x[3]+'"></i>'}).join('')+'</div>'}
