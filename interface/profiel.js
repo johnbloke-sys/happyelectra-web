@@ -96,12 +96,12 @@ window.HE_PROFIEL={ deel:DEEL, binnen:BINNEN, stijlen:Object.keys(STIJL), basis:
  terug:function(a){ P={v:1,h:a.p.h,l:a.p.l,c:a.p.c,k:a.p.k}; zet('he_profiel_v1',P); zet('he_lees_v1',a.z||{}); seintje('he_lees_v1'); try{ if(P.c==='auto') localStorage.removeItem('electraTheme'); else localStorage.setItem('electraTheme',P.c==='dark'?'dark':'light'); }catch(e){} toon(); },
  foto:function(){ return {p:{h:P.h,l:P.l,c:P.c,k:P.k},z:lees('he_lees_v1')}; },
  link:function(){ var s=stijlNu(); return 'https://happyelectra.africa/?stijl='+(s||'z-'+P.h+'-'+P.l+'-'+P.c); } };
-/* de standen werken alleen in een taal waarvan de teksten klaar zijn (nu Nederlands). In de andere talen blijft het scherm zoals het was */
-var TALEN=['nl'], stuk=false;
+/* de standen werken alleen in een taal waarvan de teksten klaar zijn (nu Nederlands, Engels en Frans). In de andere talen blijft het scherm zoals het was */
+var TALEN=['nl','en','fr'], stuk=false;
 function plek(){ var h=location.hash.replace(/^#\/?/,''); return h===''?'thuis':h==='look-around'?'rond':'anders'; }
 function gate(l){ if(window.HE_SCHERM) stuk=false; var a=DEEL==='site'&&!BINNEN&&!stuk&&TALEN.indexOf(l)>=0; if(a) H.setAttribute('data-scherm','1'); else H.removeAttribute('data-scherm'); return a; }
 function werk(){ var q=lees('wash_q'); if((Array.isArray(q)&&q.length)||tekst('wash_visitor_code')) H.setAttribute('data-werk','1'); }
-if(DEEL==='site'){ H.setAttribute('data-waar',plek()); werk(); var _l=''; try{ _l=new URLSearchParams(location.search).get('lang')||''; }catch(e){} gate(_l||tekst('he_lang')); }
+if(DEEL==='site'){ H.setAttribute('data-waar',plek()); werk(); var _l=''; try{ _l=new URLSearchParams(location.search).get('lang')||''; }catch(e){} _l=_l||tekst('he_lang'); if(!_l) try{ /* eerste keer: dezelfde keuze als de site, de taal van de telefoon */ _l=[].slice.call(navigator.languages||[navigator.language]).map(function(x){ x=String(x).slice(0,2).toLowerCase(); return x==='ak'?'tw':x; }).filter(function(x){ return /^(en|es|fr|nl|su|sw|tw)$/.test(x); })[0]||'en'; }catch(e){ _l='en'; } gate(_l); }
 HE_PROFIEL.gate=gate; HE_PROFIEL.talen=TALEN; HE_PROFIEL.plek=plek; HE_PROFIEL.werk=werk;
 toon();
 if(mq&&mq.addEventListener) mq.addEventListener('change',function(){ if(P.c==='auto') toon(); });

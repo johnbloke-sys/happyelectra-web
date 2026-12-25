@@ -15,12 +15,12 @@ with sync_playwright() as p:
     def pag(port,taal='nl',prof=None,h='',w=360,hg=740):
         c=b.new_context(viewport={'width':w,'height':hg},is_mobile=w<1000,has_touch=w<1000,service_workers='block'); c.add_init_script("localStorage.setItem('he_telniet','1');localStorage.setItem('he_lang','%s');%s"%(taal,"localStorage.setItem('he_profiel_v1',JSON.stringify({v:1,h:'%s',l:%d,c:'auto',k:1}));localStorage.setItem('he_lees_v1',JSON.stringify({t:%d,q:1}))"%(prof[0],prof[1],1 if prof[1] else 0) if prof else '')); pg=c.new_page(); pg.fout=[]; pg.on('pageerror',lambda e:pg.fout.append(str(e)[:120])); pg.goto(f'http://127.0.0.1:{port}/index.html{h}'); pg.wait_for_timeout(1500); pg.evaluate("document.getElementById('johnbar')?.remove()"); return c,pg
     c,pg=pag(8811); R=pg.evaluate("Object.keys(__heRouter.routes)"); c.close()
-    for t in('nl','fr'):
+    for t in('nl','en','fr'):
         n,anders=0,[]
         for r in R:
             x=[]
             for port in(8811,8812):
-                c,pg=pag(port,t,('vol',0),'#'+r); x.append([re.sub(r'\d\d:\d\d|(Speler|Joueur) \d+','',q) for q in pg.evaluate(TXT)])
+                c,pg=pag(port,t,('vol',0),'#'+r); x.append([re.sub(r'\d\d:\d\d|(Speler|Player|Joueur) \d+','',q) for q in pg.evaluate(TXT)])
                 if port==8812 and pg.fout: anders.append(r+' '+pg.fout[0])
                 c.close()
             n+=len(x[0])
@@ -28,15 +28,17 @@ with sync_playwright() as p:
         zeg(not anders,f'{t}: {n} teksten en bedragen op {len(R)} schermen gelijk {anders}')
     for h,mx in(('rustig',8),('gewoon',12)):
         c,pg=pag(8812,'nl',(h,0)); a=pg.evaluate(KN); zeg(a<=mx+1 and not pg.fout,f'stand {h}: {a} knoppen'); pg.tap('#hep-meer1'); pg.wait_for_timeout(200); zeg(pg.evaluate("document.querySelector('#intro').checkVisibility()&&document.querySelector('#hecontact').checkVisibility()"),f'stand {h}: Meer laat de rest zien'); c.close()
-    c,pg=pag(8812,'fr',('rustig',0)); zeg(not pg.evaluate("document.documentElement.hasAttribute('data-scherm')"),'Frans: scherm zoals het was'); c.close()
+    c,pg=pag(8812,'es',('rustig',0)); zeg(not pg.evaluate("document.documentElement.hasAttribute('data-scherm')"),'Spaans (nog niet vertaald): scherm zoals het was'); c.close()
     for w,hg in((320,568),(360,640),(412,915),(740,360),(768,1024),(1366,768)):
         s=[]
         for h in('rustig','gewoon','vol'):
             for l in(0,2):
                 c,pg=pag(8812,'nl',(h,l),'',w,hg); s.append(pg.evaluate("document.documentElement.scrollWidth-innerWidth")); c.close()
         zeg(max(s)<=0,f'{w} bij {hg}: niets schuift opzij')
-    c,pg=pag(8812,'nl',None,'#data-collector/kumasi'); pg.get_by_text('Verder naar de vragen').click(); pg.wait_for_timeout(500); pg.evaluate(START); pg.wait_for_timeout(400)
-    zeg(pg.evaluate("document.documentElement.dataset.oppad==='1'&&!!document.querySelector('.hop-h')&&Math.min(...[...document.querySelectorAll('#washwrap .opts button')].map(e=>e.getBoundingClientRect().height))>=56"),'op pad: grote knoppen en hulp'); pg.query_selector_all('#washwrap .opts button')[-1].tap(); pg.wait_for_timeout(400); i=pg.query_selector('#washwrap input.iv73in'); zeg(bool(i),'Zelf invullen geeft een invulvak')
-    if i: i.fill('45'); pg.wait_for_timeout(100); zeg(pg.evaluate("__wash.state().open[268]")=='45' and pg.evaluate("document.querySelector('.hop-e').textContent")=='45 stappen','het getal is bewaard, met de eenheid')
-    zeg(not pg.fout,'geen fouten in de browser'); c.close(); b.close()
+    for l,een in(('nl','45 stappen'),('en','45 steps'),('fr','45 pas')):
+        c,pg=pag(8812,l,None,'#data-collector/kumasi'); pg.evaluate("[...document.querySelectorAll('button')].find(b=>/naar de vragen|questions/i.test(b.textContent)&&b.checkVisibility())?.click()"); pg.wait_for_timeout(500); pg.evaluate(START); pg.wait_for_timeout(400)
+        zeg(pg.evaluate("document.documentElement.dataset.oppad==='1'&&!!document.querySelector('.hop-h')&&Math.min(...[...document.querySelectorAll('#washwrap .opts button')].map(e=>e.getBoundingClientRect().height))>=56"),l+': op pad heeft grote knoppen en hulp'); pg.query_selector_all('#washwrap .opts button')[-1].tap(); pg.wait_for_timeout(400); i=pg.query_selector('#washwrap input.iv73in'); zeg(bool(i),l+': Zelf invullen geeft een invulvak')
+        if i: i.fill('45'); pg.wait_for_timeout(100); zeg(pg.evaluate("__wash.state().open[268]")=='45' and pg.evaluate("document.querySelector('.hop-e').textContent")==een,l+': het getal is bewaard, met de eenheid')
+        zeg(not pg.fout,l+': geen fouten in de browser'); c.close()
+    b.close()
 print('KLAAR' if not fout else f'{fout} keer FOUT')

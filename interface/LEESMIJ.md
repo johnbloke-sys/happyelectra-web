@@ -22,6 +22,7 @@ Samenvoegen met `live` kan dus zonder botsing. Daarna verandert er op de site no
 Losse onderdelen uitzetten kan in `modules.js`: `standen` en `oppad`.
 
 ## Afspraken
-- Nieuwe teksten zijn alleen Nederlands. In andere talen blijft het scherm zoals het was. Een taal erbij: teksten in `scherm.js`, `oppad.js` en `hulp.js`, en de taal in `TALEN` in `profiel.js`.
+- Nieuwe teksten zijn er in het Nederlands, Engels en Frans (akkoord John, 25-12-2026). In andere talen blijft het scherm zoals het was. Een taal erbij: teksten in `scherm.js`, `oppad.js` en `hulp.js`, en de taal in `TALEN` in `profiel.js`.
 - Vragen, antwoorden, volgorde en bedragen blijven gelijk.
+- Besluiten John 25-12-2026: de eerste keer 11 knoppen (stand Gewoon). Licht en Donker staan bij Rustig en Gewoon alleen bij Instellingen.
 - Er gaat niets extra naar de server. De keuzes staan op het toestel: `he_profiel_v1`, `he_later_v1`, `he_zon_v1`.
