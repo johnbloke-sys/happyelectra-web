@@ -359,8 +359,8 @@ details.blk .btn+.rbox{margin-top:12px}
 <div id="pil" role="status" hidden></div>
 
 <input id="restorefile" type="file" accept="application/json,.json" hidden>
-<script src="../feedback.js?v=0.377"></script>
-<script src="extra.js?v=0.377"></script>
+<script src="../feedback.js?v=0.378"></script>
+<script src="extra.js?v=0.378"></script>
 <script>
 "use strict";
 /* Leefstijl-app 0.281. Teksten: tabblad 05.29 Teksten leefstijl. Getallen: 05.28 Voedingstabel leefstijl.
@@ -580,7 +580,7 @@ function startLang(){
 var LTR=window.__LTR=window.__LTR||{},LOC={nl:"nl-NL",en:"en-GB",fr:"fr-FR",sw:"sw-KE",es:"es-ES"},LDOEL="";
 var L=startLang();if(L!=="nl"&&L!=="en"){LDOEL=L;L="en";}document.documentElement.lang=L;
 function taalLaad(l,klaar){LDOEL=l;if(l==="nl"||l==="en"||LTR[l]){L=l;document.documentElement.lang=L;klaar();return;}
-  var s=document.createElement("script");s.src="tr_"+l+".js?v=0.377";s.onload=function(){if(LDOEL===l&&LTR[l]){L=l;document.documentElement.lang=L;klaar();}};s.onerror=function(){if(LDOEL===l){L="en";document.documentElement.lang=L;klaar();}};document.head.appendChild(s);}
+  var s=document.createElement("script");s.src="tr_"+l+".js?v=0.378";s.onload=function(){if(LDOEL===l&&LTR[l]){L=l;document.documentElement.lang=L;klaar();}};s.onerror=function(){if(LDOEL===l){L="en";document.documentElement.lang=L;klaar();}};document.head.appendChild(s);}
 function LX(nl,en,N){var s=L==="nl"?nl:L==="en"?en:(LTR[L].n[en]);if(s===undefined){if(window.__MIS)window.__MIS.add(en);s=en;}return N===undefined?s:s.split("{N}").join(N);}
 function LU(k){return D.u[k][L]||LTR[L].u[k]||D.u[k].en;}
 function T(k,vars){if(K!=="nl"){if(AFT[k])k=AFT[k];else if(D.t[k+"_AF"]){k=k+"_AF";vars=vars||{};vars.m=GH().length;}}var o=D.t[k];var s=o?(o[L]||(L!=="nl"&&L!=="en"&&LTR[L].t[k])||(L!=="nl"&&o.en)||o.nl||""):k;if(window.__MIS&&o&&L!=="nl"&&L!=="en"&&!LTR[L].t[k])window.__MIS.add(k+" "+o.en);if(vars)Object.keys(vars).forEach(function(n){s=s.split("{"+n+"}").join(vars[n]);});return s;}
@@ -671,7 +671,7 @@ function CU(){if(!ST.customUnitGrams||typeof ST.customUnitGrams!=="object")ST.cu
 function origDef(f){var p=f.p0||f.p;for(var i=0;i<p.length;i++){if(p[i][0]===1&&p[i][1]!=="gram")return p[i];}return p[0];}
 function calOK(f){var u=origDef(f)[1];return !calBad(u)&&!!D.u[u];}
 function calUnitG(f){var c=CU()[f.id];return(c&&c.unit===origDef(f)[1]&&c.grams>0)?c.grams:null;}
-/* 0.377: per stuk of handje invoeren (richtgewichten in gram); oude invoer blijft in grammen staan */
+/* 0.378: per stuk of handje invoeren (richtgewichten in gram); oude invoer blijft in grammen staan */
 function perStuk(f){if(f.bs)return f.p;
 var STUKS={LS_F_N034:20,LS_F_N242:20,LS_F_N243:30};
 var STUKNAAM={"Cherrytomaten":15,"Paprika rood rauw":150,"Paprika groen rauw":150,"Paprika geel rauw":150,"Paprika oranje rauw":150,"Wortel rauw":75,"Radijs rauw":10,"Lente-ui (bosui)":15,"Abrikozen vers":40,"Abrikozen gedroogd":8,"Dadels gedroogd":8};
@@ -1546,7 +1546,7 @@ R.counter=function(){
   h+='<div class="catchips">'+catDefs.map(function(c){return '<button class="catchip" data-catf="'+c[0]+'" aria-pressed="'+(CATF===c[0])+'" style="--gc:'+GCOL[c[0]-1]+'">'+esc(c[1])+"</button>";}).join("")+'</div>';
   var allT=tiles(),mineOn=!!tilesMine(),filtT=CATF?allT.filter(function(id){return FOOD[id]&&(FOOD[id].g===CATF||(FOOD[id].gx||[]).indexOf(CATF)>=0);}):allT,shownT=(TALL||!mineOn||CATF)?filtT:filtT.slice(0,16);
   if(mineOn&&!CATF){var recent={},ri;for(ri=0;ri<7;ri++)entries(shift(DAY,-ri)).forEach(function(e){recent[e.f]=1;});
-    /* 0.377: wat je net invulde of zelf maakte staat er altijd bij, onderaan */
+    /* 0.378: wat je net invulde of zelf maakte staat er altijd bij, onderaan */
     shownT=shownT.concat(allT.filter(function(id){return shownT.indexOf(id)<0&&(cnt[id]||id.indexOf("LS_U_")===0);}),Object.keys(recent).filter(function(id){return allT.indexOf(id)<0&&mpOK(id)&&(ST.hiddenProducts||[]).indexOf(id)<0;}));}
   h+='<div id="tiles"><div class="grid">'+shownT.map(function(id){
     var f=FOOD[id],c=cnt[id]||0,p=defPortion(f);
@@ -1564,7 +1564,7 @@ R.counter=function(){
 var TALL=false,CATF=0;
 var SOPEN=false,GCOL=["#4CAF50","#F57C00","#EC407A","#FBC02D","#29B6F6","#8a93a3","#AB47BC","#A1673F","#5C7CFA"];
 function zonder(s){s=String(s).toLowerCase();try{return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"");}catch(e){return s;}}   /* 0.328: cafe vindt café */
-/* 0.377: andere namen waarop je een product ook vindt */
+/* 0.378: andere namen waarop je een product ook vindt */
 var ANDERS={"Cherrytomaten":"kerstomaten kerstomaatjes cherrytomaatjes snoeptomaten snoeptomaatjes"};
 function fmatch(f,q){if(f.arch)return false;if(!q)return true;var h=zonder(fname(f)+" "+f.nl+" "+(L==="nl"?"":f.en||"")+" "+(f.z||"")+" "+(ANDERS[f.nl]||""));return zonder(q).split(/\s+/).every(function(w){return !w||h.indexOf(w)>=0;});}
 function LI(f,fav,stk){
@@ -1909,7 +1909,7 @@ R.data=function(){
     +kp(2)+bx("kpaars",sw("waterAdv","LS_T_1368","LS_T_1369")+sw("alcoholOn","LS_T_1424","LS_T_1425")+sw("eye","LS_T_881","LS_T_942")+fastRow+rdRow+wsRow+bsRow)
     +kp(3)+prof+bx("kblauw",protRow)+moveBox()
     +kp(4)+gegevens
-    +kp(5)+bx("kblauw",gaKnop("why","LS_T_932")+'<a class="btn" href="../film/leefstijl.html?lang='+L+'" style="--k:var(--groen);color:inherit;text-decoration:none;display:flex;align-items:center;gap:14px;text-align:left"><img src="../film/kaart/leef-'+({nl:"nl",fr:"fr"}[L]||"en")+'.webp?v=0.377" alt="" width="68" height="120" loading="lazy" style="border-radius:10px;flex:none"><span>'+esc(LX("Kijk de film (1 minuut, met muziek)","Watch the film (1 minute, with music)"))+"</span></a>"+'<p class="small" style="margin-top:12px">'+inl(T("LS_T_507"))+"</p>")+zet
+    +kp(5)+bx("kblauw",gaKnop("why","LS_T_932")+'<a class="btn" href="../film/leefstijl.html?lang='+L+'" style="--k:var(--groen);color:inherit;text-decoration:none;display:flex;align-items:center;gap:14px;text-align:left"><img src="../film/kaart/leef-'+({nl:"nl",fr:"fr"}[L]||"en")+'.webp?v=0.378" alt="" width="68" height="120" loading="lazy" style="border-radius:10px;flex:none"><span>'+esc(LX("Kijk de film (1 minuut, met muziek)","Watch the film (1 minute, with music)"))+"</span></a>"+'<p class="small" style="margin-top:12px">'+inl(T("LS_T_507"))+"</p>")+zet
     +'<section class="rbox koranje" style="margin-top:34px"><p>'+esc(T("LS_T_1933"))+'</p><button class="btn rood" data-act="askWipe">'+esc(T("LS_T_505"))+"</button></section>";
 };
 var SQ="";
@@ -1952,7 +1952,7 @@ function render(){
   if(window.HEFB&&SCR!=="mylist")el.appendChild(HEFB.knop({taal:L,vers:function(){return {app:"leefstijl",taal:L,land:KNM[landNu()]?landNu():"",scherm:{counter:"invullen",day:"overzicht",data:"instellingen",portion:"portie",shop:"aankopen"}[SCR]||SCR,v:LSVER};}}));
   zoekStand(false);fitNav();pilToon();if(SCR==="data")instStand();
 }
-var LSVER="0.377";
+var LSVER="0.378";
 
 /* ---------- zwevende pil: opsomming van deze maaltijd. Hij staat boven het zoekvak en heeft geen vinkje (besluit John 22-12, 0.326).
    Een uur na de laatste invoer verdwijnt hij; daarna begint een nieuwe lijst. Alleen zichtbaar op Invullen. ---------- */
@@ -2060,7 +2060,7 @@ function openPicker(id){
     '<button class="btn sec" data-act="pxClose" style="--k:var(--lijn)">'+esc(T("LS_T_857"))+"</button></div>";
   document.body.appendChild(el);
 }
-/* 0.377: zelf de hoeveelheid intypen, in gram (of ml) en in stuks, eetlepels enzovoort */
+/* 0.378: zelf de hoeveelheid intypen, in gram (of ml) en in stuks, eetlepels enzovoort */
 function eigenHoeveel(f){
   var p=defPortion(f),u=p[1],ml=u==="glas"||u==="flesje",stuk=u!=="gram"&&!!D.u[u]&&p[2]>0;
   var snel=u==="gram"?'<div class="choice">'+[25,50,75,150].map(function(g){return '<button data-eet="'+g+'" data-pid="'+f.id+'">'+g+" g</button>";}).join("")+"</div>":"";
@@ -2264,6 +2264,6 @@ render();
 if(LDOEL)taalLaad(LDOEL,render);   /* 0.328 */
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){try{navigator.serviceWorker.register("sw.js",{scope:"./"});}catch(e){}}
 </script>
-<script src="../snel.js?v=0.377" defer></script>
+<script src="../snel.js?v=0.378" defer></script>
 </body>
 </html>
