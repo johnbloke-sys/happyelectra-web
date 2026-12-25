@@ -3,7 +3,7 @@
      python3 kraam/koppel.py              alleen kijken, er verandert niets
      python3 kraam/koppel.py --doe        koppelen + weekprijs + zin over de volgorde (alles akkoord John 25-12-2026)
    Eerst wordt alles gecontroleerd. Klopt er iets niet precies, dan verandert er niets. Twee keer draaien mag.
-   Los van elkaar: 1 weekprijs  2 knoppen naar kraam/  3 teller  4 volgorde  5 twee vragen in de erf-tip (nog vertalen: Frans, Spaans, Swahili, Twi, Susu).
+   Los van elkaar: 1 weekprijs  2 knoppen naar kraam/  3 teller  4 volgorde  5 twee vragen in de erf-tip (nog vertalen: Frans, Spaans, Swahili, Twi, Susu)  6 tekeningen in de prijslijst.
    Draai dit VOOR interface/koppel.py. Verwijder kraam/koppel.py daarna, voordat het live gaat: de server wist oude bestanden niet."""
 import re,sys,pathlib
 W=pathlib.Path(__file__).resolve().parent.parent
@@ -50,6 +50,11 @@ def main(a):
     # 5. twee vragen erbij in de erf-tip (akkoord John 25-12-2026), voor de laatste vraag over de wijk
     if "[307.7,'scout'" in lees(I): klaar.append('erf-tip: stond er al')
     else: ruil(I," [308,'scout','In welke wijk ligt de binnenplaats?",ERF+" [308,'scout','In welke wijk ligt de binnenplaats?",'erf-tip')
+    # 6. tekeningen in de prijslijst (akkoord John 25-12-2026)
+    ruil(I,"st)=>'<tr><td><b>'+title+'</b><br>'+(st&&window.HE_STAND","st,pl)=>'<tr><td>'+(window.HE_PRIJS?window.HE_PRIJS(pl||st):'')+'<b>'+title+'</b><br>'+(st&&window.HE_STAND",'prijslijst')
+    ruil(I,'"dapɛn biara kuruwa biara")))','"dapɛn biara kuruwa biara")),"","pan")','prijslijst stalen pan')
+    if 'kraam/prijs.js' in lees(I): klaar.append('prijs.js: stond er al')
+    elif 'kraam/knop.js' in lees(I): D[I]=re.sub(r'(<script defer src="kraam/knop\.js\?v=[0-9.]+"></script>)',lambda m:m[1]+'\n<script defer src="kraam/prijs.js?v=%s"></script>'%V,lees(I),count=1); klaar.append('prijs.js: 1 regel erbij')
     if fout: print('GESTOPT, er is niets veranderd:'); print('\n'.join(' - '+x for x in fout)); return 1
     print('\n'.join(' - '+x for x in klaar)); uit=[p for p,t in D.items() if t.encode('utf-8')!=(W/p).read_bytes()]
     if '--doe' in a:
