@@ -13,6 +13,8 @@ window.HE_MOD={
  stad:{aan:1,sinds:'0.371',naam:'Verder waar je was: ook jouw stad en jouw munt blijven staan',soort:'schakelaar'},
  stemmen:{aan:1,sinds:'0.372',naam:'Vier openingen op het startscherm, elk voor een andere lezer',soort:'schakelaar'},
  ontwerp:{aan:1,sinds:'0.372',naam:'Wat werkt al en wat is nog een ontwerp: label bij elke machine (stand.js)',soort:'schakelaar'},
+ labels:{aan:1,sinds:'0.394',naam:'Drie labels op elke taak, en de knop: wat kan ik vanaf huis doen?',soort:'schakelaar'},
+ meerkeuze:{aan:1,sinds:'0.394',naam:'Kies wat past: meer dan één antwoord',soort:'schakelaar'},
  bundel:{aan:1,sinds:'0.372',naam:'Kleine taken samen als een ochtend werk, en een vergoeding per persoon',soort:'schakelaar'}
 };
 window.heMod=function(k){ var m=window.HE_MOD[k]; return !m||m.aan!==0; };

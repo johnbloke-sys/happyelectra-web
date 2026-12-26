@@ -266,7 +266,7 @@ details summary{min-height:44px;display:list-item;padding-top:10px;padding-botto
 </style>
 <script src="modules.js?v=0.393"></script>
 <script defer src="kraam/knop.js?v=0.393"></script>
-<script defer src="kraam/prijs.js?v=0.393"></script><script src="veilig.js?v=0.393"></script><script src="kaarttaal.js?v=0.393"></script><script src="stand.js?v=0.393"></script><script src="stem.js?v=0.393"></script><script src="bundel.js?v=0.393"></script><script src="rekenhart.js?v=0.393"></script><script src="teller.js?v=0.393"></script>
+<script defer src="kraam/prijs.js?v=0.393"></script><script src="veilig.js?v=0.393"></script><script src="kaarttaal.js?v=0.393"></script><script src="stand.js?v=0.393"></script><script src="stem.js?v=0.393"></script><script src="bundel.js?v=0.393"></script><script src="labels.js?v=0.393"></script><script src="rekenhart.js?v=0.393"></script><script src="teller.js?v=0.393"></script>
 <script src="games/punten.js?v=0.393"></script><script src="wassom.js?v=0.393"></script><script src="veranderd.js?v=0.393"></script><script src="mijlpalen.js?v=0.393"></script><script src="taaltickets.js?v=0.393"></script>
 <script>/* 0.176 (besluit John 12-12): één bron. RKB(blok, sleutel, reserve) = basis uit het Rekenhart; RKnl/RKen = getal met komma of punt */
 window.RKB=function(b,k,d){ try{ var x=window.HE_REKENHART[b][k]||window.HE_REKENHART.heet[k]; return (x&&typeof x.basis==="number"&&isFinite(x.basis))?x.basis:d; }catch(e){ return d; } };
@@ -1510,7 +1510,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
     '<div class="tprogwrap"><div class="tprogbar"><div class="tprogfill" style="width:'+c.pct+'%"></div></div><span class="tprogtxt">'+c.prog+'</span></div>'+
     '<div class="tact"><button type="button" class="btn primary" style="min-height:40px;font-size:14px">'+c.btn+'</button></div></div>'+
     '';
-   var btn=elT.querySelector('button');
+   var btn=elT.querySelector('button'); if(window.HE_LABEL) window.HE_LABEL.kaart(elT,c.id,tb);
    btn.onclick=function(){
     if(window.__panelClose) window.__panelClose(true); else { open=null; fill(); }
      if(c.id==='aanmeld'&&window.__earnDC){ var _wc=wCity||'kumasi'; window.__earnDC(_wc); if(window.__heRouter&&!window.__heRouter.busy()) window.__heRouter.push('data-collector/'+_wc); return; }
@@ -5467,6 +5467,7 @@ function dcTicketBoard(){
    '<div class="tprogwrap"><div class="tprogbar"><div class="tprogfill" style="width:'+pct+'%"></div></div><span class="tprogtxt">'+(isDone?(nl?'✓ Gedaan':'✓ Done'):(tk.cur+'/'+tk.max+' '+tk.unit))+'</span></div>'+
    (tk.locked?'<p class="note"><span class="hico hico-slot" aria-hidden="true"></span>'+(tk.nslot?(nl?'Deze taak gaat open <b>na een atelier-tip die past</b>.':'This task opens <b>after a workshop tip that fits</b>.'):nl?'Deze taak gaat open <b>zodra er 3 binnenplaatsen gekozen zijn</b>.':'This task opens <b>once 3 compounds have been chosen</b>.')+'</p></div>':(window.HE_VEILIG?window.HE_VEILIG.kaart(tk.num):'')+'<div class="tact"><button type="button" class="btn primary tstart" style="min-height:44px;font-size:15px">'+(tk.taal?tk.knop:isDone?(nl?'Nogmaals openen ▶':'Open again ▶'):(nl?'Start deze taak ▶':'Start this task ▶'))+'</button></div></div>')):'')+
    '';
+  if(window.HE_LABEL) window.HE_LABEL.kaart(card,tk.num,box);
   card.querySelector('.trow').onclick=function(){ dcOpenTk=(dcOpenTk===tk.num)?'':tk.num; render(); setTimeout(function(){ var c=document.querySelector('#washwrap .tcompact .trow[aria-expanded="true"]'); if(c) c.scrollIntoView({behavior:'smooth',block:'nearest'}); },60); };
   if(!isOpen||tk.locked){ box.appendChild(card); return; }
   card.querySelector('.tstart').onclick=function(){ dcOpenTk='';

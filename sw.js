@@ -14,6 +14,7 @@ const CORE_ASSETS = [
   './stand.js?v=0.393',
   './stem.js?v=0.393',
   './bundel.js?v=0.393',
+  './labels.js?v=0.393',
   './rekenhart.js?v=0.393',
   './teller.js?v=0.393',
   './games/punten.js?v=0.393',
