@@ -74,3 +74,39 @@ Voorstel: nooit onder het plaatselijke minimumloon.
 
 ## 4. Ook nakijken
 - Vraag 91 en de gift van € 10 noemen "ongeveer € 6 per dag" (0.374). Dat is het Kumasi-bedrag; nakijken wat andere steden zien.
+
+---
+
+## Aanvulling 26-12, na antwoorden John (ALLEEN VOORSTEL, niets aan de site)
+
+### Besluiten John
+- Woord i.p.v. "ontwerp": **"Die moeten we nog bouwen. Bouw je mee?"** (alle talen, overal waar nu "nog een ontwerp" staat).
+- Vaste regel: **vergoeding = minuten (incl. lopen, zoeken) x uurtarief van de beroepsgroep die bij het werk past.**
+- Alleen een factor platteland -> stad mag. Andere vermenigvuldigingsfactoren mogen niet.
+- Bestaande bedragen moeten omlaag waar ze te hoog zijn. We zijn geen rijke NGO.
+- Pakket minimaal een halve dag (= 4 uur, dag van 8 uur).
+- Tarief andere steden: eerste Data Collector vraagt het na, nooit onder het minimumloon.
+- Een enquêteur is NIET de laagste beroepsgroep (dit staat tegenover "zelfde als bouwhulp"; vraag aan John staat open).
+
+### Controle: waar gaat het fout?
+1. **Meebouwen (index.html, JDAG/JHALF/JPH):** 4 x stadsdagloon, met plafond; Kumasi vast EUR 5 per halve dag. Geen minuten x tarief. "4 x" is een verboden factor.
+2. **Marktdata 2 (3) rij 49-51:** marktdagloon = 150% van minimumloon in de stad. Verboden factor.
+3. **Stadsfactor DC-tickets (DCSTAD.fac):** twee methodes door elkaar. Conakry 730 en Lagos 107,2 = verhouding minimumloon; Kitale 8, Nairobi 10, Dakar 43,33, Kampala 200, Kigali 60 = dagloon vakman.
+4. **Blad en site verschillen:** 03.07 rekent Kitale 20,4, Nairobi 22,1, Kampala 459, Kigali 92; de site 8, 10, 200, 60.
+5. **01.02 rij 46-51:** Banko (platteland) -> Kumasi (stad) is niet 1 factor: 1,25 / 1,23 / 1,27 / 1,33; opzichter en junior ingenieur zijn op het platteland zelfs HOGER (0,80 en 0,81).
+6. **DC-T5:** site GHS 220, berekening GHS 181,67 (verschil 38,33).
+7. **Beroepsgroep:** gesprekken tegen monteur (18,75), erf en teksten tegen opzichter mbo (25).
+8. **Lopen/zoeken ontbreekt:** DC01-gesprekken, DC02-DC06, kookkast 03.23, workshops 03.21 (wel vervoergeld, geen reistijd), talen 03.22. Wel meegeteld: DC-T3, DC-OV.
+
+### Beroepsgroep enquêteur
+ILO ISCO-08 4227 "survey and market research interviewers" valt onder administratief personeel (niveau 2), niet onder ongeschoold werk (niveau 1).
+Ghana 2015 (GSS, via CEIC), gemiddeld per maand: administratief GHS 1.163, vakman 1.072, ongeschoold 505. Oud en landelijk.
+In 01.02 bestaat geen administratieve groep.
+
+### 5 gesprekken in Kumasi (5 x (35 + 20 min lopen, aanname) = 275 min)
+| Uurtarief | Werk GHS | EUR |
+|---|---|---|
+| bouwhulp 10 | 46 | 3,53 |
+| metselaar/schilder 17,50 | 81 | 6,23 |
+| monteur 18,75 | 86 | 6,62 |
+Nu op de site: GHS 55 werk + 5 data. Met lopen erbij gaat dit ticket alleen bij het bouwhulptarief omlaag.
