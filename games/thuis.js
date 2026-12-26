@@ -12,8 +12,8 @@
   function zet(){
     if(document.getElementById('he-thuis')) return;
     var a=document.createElement('a'); a.id='he-thuis'; a.href=ga(); a.setAttribute('aria-label','Start'); a.title='Start';
-    a.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>';
-    a.style.cssText='flex:0 0 auto;width:36px;height:36px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;background:#fff;border:2.5px solid #111;border-radius:9px;box-shadow:2px 2px 0 #111;margin-right:8px;vertical-align:middle;z-index:50';
+    a.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="#e0a019" aria-hidden="true"><path d="M11.1 3.300a1.400 1.400 0 0 1 1.800 0l8.300 7.100a1 1 0 0 1-.65 1.760H19V19.500A1.500 1.500 0 0 1 17.500 21H14.300V15.500a1 1 0 0 0-1-1h-2.600a1 1 0 0 0-1 1V21H6.500A1.500 1.500 0 0 1 5 19.500V12.160H3.450a1 1 0 0 1-.65-1.760z"/></svg>';
+    a.style.cssText='flex:0 0 auto;width:36px;height:36px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;background:#fff;border:1px solid #9aa7b8;border-radius:10px;margin-right:8px;vertical-align:middle;z-index:50';
     a.addEventListener('click',function(){ a.href=ga(); });
     var kop=document.querySelector('.bdm-header,.kfk-header,.sdr-header'), menu=document.getElementById('sStart'), beat=document.getElementById('gameTitle');
     if(kop){
