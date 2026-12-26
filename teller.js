@@ -46,7 +46,7 @@
   }, true);
   document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'hidden') zend(); });
   w.addEventListener('pagehide', zend);
-  var pad = location.pathname, eigen = /3d\.html/.test(pad) ? '3d-pagina' : /teaser/.test(pad) ? 'teaser' : /trailer/.test(pad) ? 'trailer' : /wat-als/.test(pad) ? 'film-startscherm' : /\/bedrijven\//.test(pad) ? 'bedrijven' : (pad.match(/games\/([a-z-]+)\.html/) || [])[1];
+  var pad = location.pathname, eigen = /3d\.html/.test(pad) ? '3d-pagina' : /teaser/.test(pad) ? 'teaser' : /trailer/.test(pad) ? 'trailer' : /wat-als/.test(pad) ? 'film-startscherm' : /\/bedrijven\//.test(pad) ? 'bedrijven' : /\/kraam\//.test(pad) ? 'kraam' : (pad.match(/games\/([a-z-]+)\.html/) || [])[1];
   if(w.top === w) tel('b', eigen || 'site');
   if(w.top === w) setTimeout(keuze, 1500);
   if(eigen) scherm(eigen); else scherm(location.hash.replace(/^#/, '') || 'start');
