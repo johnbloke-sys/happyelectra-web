@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<script src="../interface/profiel.js?v=0.394"></script>
+<script src="../interface/profiel.js?v=0.395"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="google" content="notranslate">
@@ -127,7 +127,7 @@ function rij(a,b,t){return '<tr'+(t?' class="tot"':'')+'><td>'+a+'</td><td>'+b+'
 function geenStroom(){return koker()+plek()+(A.stroom.i===3?'<p class="let">Rijstkokers hebben <b>stroom uit het stopcontact</b> nodig. Zonder stroom werken ze niet. De som laat alleen zien hoe het zou zijn.</p>':A.stroom.i===1?'<p class="let">Valt de stroom vaak uit? Houd dan een eigen vuur achter de hand.</p>':'')}
 function koker(){var i=A.koker.i;return i===3?'<p class="let">Je hebt eerst <b>rijstkokers</b> nodig. Die verhuren we <b>niet</b>. <a href="#nodig">Zo zoek je een goede</a>.</p>':i===1||i===2?'<p class="let">Deze som gaat over <b>twee</b> rijstkokers. Vraag rond wie er nog een heeft staan. <a href="#nodig">Waar let je op?</a></p>':''}
 function plek(){return A.wie==='start'&&A.plek.i>1&&A.plek.i<4?'<p class="let"><b>Kook op de binnenplaats</b> en verkoop het eten '+(A.plek.i===3?'op de markt':'bij de school of werkplaats')+'. Daar is ons stopcontact niet.</p>':''}
-function uitleg(){var c=stad();return '<details><summary>Zo rekenen we</summary><ul><li><b>Dagen:</b> '+K.dagen+' dagen per week.</li><li><b>Stroom:</b> '+c.m+' '+c.kwh[0].toLocaleString("nl-NL",{maximumFractionDigits:0})+' tot '+c.m+' '+c.kwh[2].toLocaleString("nl-NL",{maximumFractionDigits:0})+' per kWh. Een kWh is één eenheid op je stroommeter. Daarmee kook je ongeveer 7 porties.</li><li><b>Inkopen:</b> iets meer dan de helft van je prijs gaat op aan eten en bakjes inkopen.</li><li><b>Huur:</b> wie eten verkoopt, gebruikt de pannen veel vaker dan een gezin. Daarom is de huur hoger. De twee stalen pannen en het snoer zitten erin.</li><li><b>Samen één meter:</b> gebruikt een binnenplaats veel stroom, dan kan elke eenheid duurder worden. Daarom rekenen we met de dure prijs.</li></ul><p>Is stroom bij jullie goedkoper? Dan houd je meer over. Klopt een getal niet voor jou? Zeg het ons. In de proef lezen we de stroom af op de meter.</p></details>'}
+function uitleg(){var c=stad();return '<details><summary>Zo rekenen we</summary><ul><li><b>Dagen:</b> '+K.dagen+' dagen per week.</li><li><b>Stroom:</b> '+c.m+' '+c.kwh[0].toLocaleString("nl-NL",{maximumFractionDigits:0})+(c.kwh[0]===c.kwh[2]?'':' tot '+c.m+' '+c.kwh[2].toLocaleString("nl-NL",{maximumFractionDigits:0}))+' per kWh. Een kWh is één eenheid op je stroommeter. Daarmee kook je ongeveer 7 porties.</li><li><b>Inkopen:</b> iets meer dan de helft van je prijs gaat op aan eten en bakjes inkopen.</li><li><b>Huur:</b> wie eten verkoopt, gebruikt de pannen veel vaker dan een gezin. Daarom is de huur hoger. De twee stalen pannen en het snoer zitten erin.</li><li><b>Samen één meter:</b> gebruikt een binnenplaats veel stroom, dan kan elke eenheid duurder worden. Daarom rekenen we met de dure prijs.</li></ul><p>Is stroom bij jullie goedkoper? Dan houd je meer over. Klopt een getal niet voor jou? Zeg het ons. In de proef lezen we de stroom af op de meter.</p></details>'}
 function slot(){return kn("#lijst","Ik wil dit proberen","",1)+'<a class="k" href="#v1">Iets veranderen</a>'+uitleg()}
 function uitkomst(){var Q=vragen();for(var i=0;i<Q.length;i++)if(!A[Q[i][0]]){location.replace("#v"+(i+1));return}
  M.innerHTML=A.wie==="start"?beginner():verkoper()}
@@ -159,7 +159,7 @@ var van="",nu=location.hash.slice(1);
 window.addEventListener("hashchange",function(){van=nu;nu=location.hash.slice(1);toon(true)});toon(false);
 })();
 </script>
-<script src="../startknop.js?v=0.394" defer></script>
-<script src="../teller.js?v=0.394"></script>
+<script src="../startknop.js?v=0.395" defer></script>
+<script src="../teller.js?v=0.395"></script>
 </body>
 </html>

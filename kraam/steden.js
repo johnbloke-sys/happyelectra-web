@@ -20,7 +20,7 @@ window.KRAAM={
  steden:[
   {k:"conakry",n:"Conakry",m:"GNF", koers:9738, rond:[10000,100,500],kwh:[255,500,500],   prijs:[10000,15000,20000,30000],brand:[10000,20000,40000,60000]},
   {k:"dakar",  n:"Dakar",  m:"FCFA",koers:656,  rond:[1000,50,100],  kwh:[115,160,160],   prijs:[500,750,1000,1500],      brand:[500,1000,2000,3000]},
-  {k:"kampala",n:"Kampala",m:"USh", koers:4635, rond:[0,500,500],    kwh:[611.43,920,920],prijs:[3000,5000,7000,10000],   brand:[3000,6000,12000,20000]},
+  {k:"kampala",n:"Kampala",m:"USh", koers:4635, rond:[0,500,500],    kwh:[920,920,920],prijs:[3000,5000,7000,10000],   brand:[3000,6000,12000,20000]},
   {k:"kigali", n:"Kigali", m:"RWF", koers:1583, rond:[0,100,100],    kwh:[214,435,435],   prijs:[1000,1500,2000,3000],    brand:[1000,2000,4000,6000]},
   {k:"kitale", n:"Kitale", m:"KSh", koers:139.3,rond:[100,1,5],      kwh:[27.65,30,30],   prijs:[50,100,150,200],         brand:[100,200,400,600]},
   {k:"kumasi", n:"Kumasi", m:"GH₵", koers:13,   rond:[0,1,1],        kwh:[2.142,2.8,2.8], prijs:[10,15,20,30],            brand:[10,20,40,60]},
