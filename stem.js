@@ -6,37 +6,37 @@
 "use strict";
 var L={
  nl:{ik:"Ik ben John.",o:{
-   rust:"Wij werken aan wassen, naaien en koken op zonnestroom in Afrika. Onze kokers worden al gebruikt. De andere machines zijn nog een ontwerp. Kijkt u rustig rond.",
+   rust:"Wij werken aan wassen, naaien en koken op zonnestroom in Afrika. Onze kokers worden al gebruikt. De andere machines moeten we nog bouwen. Kijkt u rustig rond.",
    jong:"Ken jij je buurt goed? Er zijn betaalde taken. Je ziet vooraf wat een taak oplevert.",
-   mama:"U weet hoe een wasdag gaat. Samen met u en uw dochter willen we een wasmachine op zonnestroom maken. Wat moet die volgens u kunnen?",
+   mama:"U weet hoe een wasdag gaat. Samen met u en iemand uit uw familie willen we een wasmachine op zonnestroom maken. Wat moet die volgens u kunnen?",
    vak:"Bouw of repareer jij? Kijk mee naar ons ontwerp en zeg wat beter kan."},
   k:{rust:"Rustig rondkijken",jong:"Een betaalde taak doen",mama:"Wassen op onze binnenplaats",vak:"Bouwen of repareren","":"Geen voorkeur"},
   kies:"Kies wat past",werkt:"Wat werkt al? ▶"},
  en:{ik:"I am John.",o:{
-   rust:"We are working on washing, sewing and cooking with solar power in Africa. Our cookers are already in use. The other machines are still a design. Please take your time to look around.",
+   rust:"We are working on washing, sewing and cooking with solar power in Africa. Our cookers are already in use. We still have to build the other machines. Please take your time to look around.",
    jong:"Do you know your area well? There are paid tasks. You see in advance what a task pays.",
-   mama:"You know how a washing day goes. Together with you and your daughter, we want to make a washing machine that runs on solar power. What should it be able to do?",
+   mama:"You know how a washing day goes. Together with you and someone from your family, we want to make a washing machine that runs on solar power. What should it be able to do?",
    vak:"Do you build or repair things? Look at our design with us, and tell us what could be better."},
   k:{rust:"Just looking around",jong:"Doing a paid task",mama:"Washing on our compound",vak:"Building or repairing","":"No preference"},
   kies:"Choose what fits",werkt:"What works already? ▶"},
  fr:{ik:"Je suis John.",o:{
-   rust:"Nous travaillons sur la lessive, la couture et la cuisine à l’énergie solaire en Afrique. Nos cuiseurs sont déjà utilisés. Les autres machines sont encore des projets. Prenez le temps de regarder.",
+   rust:"Nous travaillons sur la lessive, la couture et la cuisine à l’énergie solaire en Afrique. Nos cuiseurs sont déjà utilisés. Il nous reste à construire les autres machines. Prenez le temps de regarder.",
    jong:"Vous connaissez bien votre quartier ? Il y a des tâches payées. Vous voyez d’avance ce qu’une tâche rapporte.",
-   mama:"Vous savez comment se passe un jour de lessive. Avec vous et votre fille, nous voulons créer une machine à laver à l’énergie solaire. Que doit-elle savoir faire, selon vous ?",
+   mama:"Vous savez comment se passe un jour de lessive. Avec vous et quelqu’un de votre famille, nous voulons créer une machine à laver à l’énergie solaire. Que doit-elle savoir faire, selon vous ?",
    vak:"Vous construisez ou réparez ? Regardez notre projet avec nous et dites-nous ce qui peut être mieux."},
   k:{rust:"Regarder tranquillement",jong:"Faire une tâche payée",mama:"Laver dans notre cour",vak:"Construire ou réparer","":"Pas de préférence"},
   kies:"Choisir ce qui convient",werkt:"Qu’est-ce qui marche déjà ? ▶"},
  es:{ik:"Soy John.",o:{
-   rust:"Trabajamos en lavar, coser y cocinar con energía solar en África. Nuestras ollas eléctricas ya se usan. Las otras máquinas todavía son un diseño. Mire con calma.",
+   rust:"Trabajamos en lavar, coser y cocinar con energía solar en África. Nuestras ollas eléctricas ya se usan. Las otras máquinas todavía tenemos que construirlas. Mire con calma.",
    jong:"¿Conoces bien tu barrio? Hay tareas pagadas. Ves de antemano cuánto se paga por una tarea.",
-   mama:"Usted sabe cómo es un día de lavado. Junto con usted y su hija queremos hacer una lavadora que funcione con energía solar. ¿Qué tendría que saber hacer, según usted?",
+   mama:"Usted sabe cómo es un día de lavado. Junto con usted y alguien de su familia queremos hacer una lavadora que funcione con energía solar. ¿Qué tendría que saber hacer, según usted?",
    vak:"¿Construyes o reparas cosas? Mira nuestro diseño con nosotros y dinos qué se puede mejorar."},
   k:{rust:"Mirar con calma",jong:"Hacer una tarea pagada",mama:"Lavar en nuestro patio",vak:"Construir o reparar","":"Sin preferencia"},
   kies:"Elegir lo que encaja",werkt:"¿Qué funciona ya? ▶"},
  sw:{ik:"Mimi ni John.",o:{
-   rust:"Tunafanyia kazi kufua, kushona na kupika kwa umeme wa jua barani Afrika. Majiko yetu ya umeme tayari yanatumika. Mashine nyingine bado ni muundo tu. Angalia kwa utulivu.",
+   rust:"Tunafanyia kazi kufua, kushona na kupika kwa umeme wa jua barani Afrika. Majiko yetu ya umeme tayari yanatumika. Mashine nyingine bado tunahitaji kuzijenga. Angalia kwa utulivu.",
    jong:"Je, unalijua vizuri eneo lako? Kuna kazi zenye malipo. Unaona mapema kazi italipa kiasi gani.",
-   mama:"Unajua siku ya kufua inavyokuwa. Pamoja nawe na binti yako tunataka kutengeneza mashine ya kufulia inayotumia umeme wa jua. Kwa maoni yako, inapaswa kuweza kufanya nini?",
+   mama:"Unajua siku ya kufua inavyokuwa. Pamoja nawe na mtu wa familia yako tunataka kutengeneza mashine ya kufulia inayotumia umeme wa jua. Kwa maoni yako, inapaswa kuweza kufanya nini?",
    vak:"Je, wewe hujenga au hutengeneza vitu? Angalia muundo wetu pamoja nasi, na utuambie nini kinaweza kuwa bora."},
   k:{rust:"Kutazama kwa utulivu",jong:"Kufanya kazi yenye malipo",mama:"Kufua kwenye boma letu",vak:"Kujenga au kutengeneza","":"Sina upendeleo"},
   kies:"Chagua kinachofaa",werkt:"Nini kinafanya kazi tayari? ▶"}};

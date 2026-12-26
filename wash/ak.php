@@ -11,6 +11,7 @@
 require_once __DIR__ . '/alarm.php';
 
 /* ---------- opslag ---------- */
+require_once __DIR__ . '/ak_start.php';
 function ak_map() { $d = he_al_map('he_beheer'); if (!is_dir($d)) @mkdir($d, 0700, true); return $d; }
 function ak_doe($naam, $doe) { // lezen, veranderen en bewaren onder een slot; een kapot bestand overschrijven we nooit
   $p = ak_map() . '/' . $naam . '.json'; $l = @fopen(ak_map() . '/' . $naam . '.lock', 'c'); if (!$l || !flock($l, LOCK_EX)) return null;
@@ -123,6 +124,7 @@ function ak_lees($u, &$G, $nu) {
   foreach ($G['s'] as $k => $x) if ($nu - $x['t'] > 86400) unset($G['s'][$k]); // na 24 uur is een gesprek vergeten
   if (!isset($G['s'][$wie])) $G['s'][$wie] = ['c' => 'ama', 'h' => [], 'n' => 0, 'd' => $dag]; $S = &$G['s'][$wie]; $S['t'] = $nu; if ($S['d'] !== $dag) { $S['d'] = $dag; $S['n'] = 0; }
   $van = $cb ? $cb : $m; $L = isset($van['from']['language_code']) && is_string($van['from']['language_code']) ? substr($van['from']['language_code'], 0, 2) : 'en'; if (!in_array($L, ['nl', 'en', 'fr', 'es', 'sw'], true)) $L = 'en';
+  if (isset($S['taal'])) $L = $S['taal']; // startcode van de site
   $A = new AkGesprek($G, $S, $L, $chat, $cb && isset($cb['id']) ? (string)$cb['id'] : '');
   if ($cb) { $d = isset($cb['data']) && is_string($cb['data']) ? $cb['data'] : '';
     if (preg_match('/^(oefen|oe:(terug|taak|verder|nu|[0-4]:[0-3]))$/D', $d)) return $A->oTik($d);
@@ -136,6 +138,7 @@ function ak_lees($u, &$G, $nu) {
   $vraag = ak_kort(trim((string)preg_replace('/[\x00-\x08\x0b-\x1f]/', ' ', $ruw)), 600);
   $vraag = (string)preg_replace('/[^\s@]+@[^\s@]+\.[^\s@]+/u', '[e-mail weg]', $vraag); // lange nummers en adressen gaan niet naar Google
   $vraag = (string)preg_replace_callback('/\+?\d[\d\s().-]{7,}\d/', function ($x) { return strlen(preg_replace('/\D/', '', $x[0])) >= 9 ? '[nummer weg]' : $x[0]; }, $vraag);
+  if (($r = ak_start($vraag, $G, $S, $chat)) !== null) return $r; // startcode van de site
   if (preg_match('~^/start~', $vraag)) { $S['h'] = []; unset($S['tk']); return $A->uit('hoi'); }
   if (preg_match('~^/(wis|clear|stop)~', $vraag)) { $r = $A->uit('weg'); unset($G['s'][$wie]); return $r; }
   if (preg_match('~^/(ama|kofi)~', $vraag, $q)) { $S['c'] = $q[1]; $S['h'] = []; return $A->uit($S['c']); }
