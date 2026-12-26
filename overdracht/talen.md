@@ -27,3 +27,6 @@ Dit is nog niet getoetst of aangepast. Eerst voorleggen aan de opdrachtgever.
 
 ## Klein, niet nodig
 `taaltickets.js` staat niet in `CORE_ASSETS` van `sw.js`. Het wordt wel bewaard zodra het online is geladen.
+
+## Samenhang met een ander voorstel
+Tak `voorstel/26-12-teksten-en-vergoeding` (bestand `voorstellen/26-12-voor-de-live-sessie.md`) heeft de nieuwe vergoedingsregel al uitgewerkt, ook voor talen: o.a. de twee grootste Kigali-tickets samenvoegen en een uurtarief per beroepsgroep. Volg bij bedragen dat voorstel en de keuzes van de opdrachtgever, niet de berekening van 24-12.
