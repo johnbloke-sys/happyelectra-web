@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<script src="../interface/profiel.js?v=0.396"></script>
+<script src="../interface/profiel.js?v=0.397"></script><script src="../steden.js?v=0.397"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google" content="notranslate">
 <title>Workshops: knutselen, koken en kletsen – Hi Happy Electra</title>
@@ -639,7 +639,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
 
   function applyLang(l){
     if(!WTALEN.includes(l)) l = 'en';
-    if(l !== 'nl' && l !== 'en' && !WTR[l]){ const s = document.createElement('script'); s.src = 'tr_' + l + '.js?v=0.396'; s.onload = () => { if(wens === l) applyLang(l); }; wens = l; s.onerror = () => { if(wens === l) applyLang('en'); }; document.head.appendChild(s); return; }
+    if(l !== 'nl' && l !== 'en' && !WTR[l]){ const s = document.createElement('script'); s.src = 'tr_' + l + '.js?v=0.397'; s.onload = () => { if(wens === l) applyLang(l); }; wens = l; s.onerror = () => { if(wens === l) applyLang('en'); }; document.head.appendChild(s); return; }
     lang = wens = l;
     document.documentElement.lang = lang;
     if(lang !== 'nl' && lang !== 'en') [CITIES, I18N, ROBOT_LINES, ROLES, TEAM, PHASES, STRING_DATA, QUIZ, BOXES, DEFAULT_NOTES].forEach(vul);
@@ -739,9 +739,9 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
   /* 0.326: taaktickets. r = [rol, minuten]; rollen H Host, B Chef Bouwen, K Chef Koken. Bedrag = minuten ÷ 60 × tarief per uur van die rol (tabblad 03.21). */
   const WROL = {H:['Host','Host'], B:['Chef Bouwen','Chef Build'], K:['Chef Koken','Chef Cook']}, UUR = {B:20, K:18.75},
     /* 0.390 (John 26-12-2026, tabblad 03.24): uurbedrag van de Host per stad = enquêteur; niemand krijgt minder dan dat */
-    HOST = {kumasi:14, kitale:147.45, nairobi:161.34, conakry:10220, dakar:900, lagos:1500.8, kampala:5000, kigali:1220};
+    HOST = HE_STEDEN.map((s,k)=>HE_STEDEN.uur(k).vraag);
   /* per stad: omrekening van het tarief, teken, afronding, data, vervoer heen en terug, betaaldienst */
-  const TAR = {kumasi:[1,'GH₵',1,5,16], kitale:[8,'KSh',10,50,200], conakry:[937.5,'GNF',1000,5000,20000], dakar:[43.33,'FCFA',100,300,1000], lagos:[107.2,'₦',100,350,1500], nairobi:[10,'KSh',10,50,200], kampala:[200,'USh',1000,2000,6000], kigali:[60,'RWF',100,500,1000]};
+  const TAR = HE_STEDEN.map(s=>[s.ws[0],s.munt,s.ws[1],s.data[0],s.vervoer]); /* 0.397: uit ../steden.js */
   const TK = [
     {c:'#6d28d9', n:['Loop het programma door','Walk through the programme'], r:[['H',45],['B',45],['K',45]], rs:0, dt:1,
       eerst:['John heeft je antwoorden gelezen en je teruggeschreven.','John has read your answers and written back to you.'],
@@ -862,7 +862,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
   if(window.self !== window.top) document.getElementById('naarsite').hidden = true; laadW(); const eersteTaal = wens; applyLang(lang); if(eersteTaal !== lang) applyLang(eersteTaal); toon(history.state && history.state.ws || 'start', false);
 })();
 </script>
-<script src="../snel.js?v=0.396" defer></script>
-<script src="../startknop.js?v=0.396" defer></script>
+<script src="../snel.js?v=0.397" defer></script>
+<script src="../startknop.js?v=0.397" defer></script>
 </body>
 </html>
