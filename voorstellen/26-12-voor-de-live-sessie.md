@@ -110,3 +110,52 @@ In 01.02 bestaat geen administratieve groep.
 | metselaar/schilder 17,50 | 81 | 6,23 |
 | monteur 18,75 | 86 | 6,62 |
 Nu op de site: GHS 55 werk + 5 data. Met lopen erbij gaat dit ticket alleen bij het bouwhulptarief omlaag.
+
+---
+
+## Ronde 2, 26-12 07:36 (ALLEEN VOORSTEL, niets aan de site)
+
+### Besluiten John
+- Enquêteur: nieuwe beroepsgroep tussen bouwhulp (10) en metselaar (17,50). Uitwerking: **GHS 14 per uur** in Kumasi (Banko 10,50).
+- Meebouwen: ook minuten x tarief.
+- Geen denigrerend kleine tickets: samenvoegen tot ongeveer een halve dag (240 min). Strikt.
+- Andere steden: laagste van de twee factoren, nooit onder minimumloon.
+- Platteland -> stad: 1,33. Voorstel: Kumasi blijft de basis, Banko = Kumasi / 1,33 (anders gaan bedragen omhoog).
+
+### Is 1,33 ook elders zo?
+ILO, 58 landen: platteland gemiddeld 24% minder per uur (= stad 1,32 x). Nigeria, Uganda, Tanzania na correctie voor opleiding enz.: stad maar 6 tot 11% hoger.
+
+### DC-pakketten Kumasi (werk, zonder data en vervoer; minuten met lopen zijn AANNAME)
+| Pakket | Minuten | GHS werk |
+|---|---|---|
+| Wassen (T1a) | 275 | 65 |
+| Koken (T1b) | 275 | 65 |
+| Naaien (T1d) | 290 | 68 |
+| Erf en buurt (T0 + T2 + T1c + T3) | 250 | 59 |
+| Atelier en online (T0b + T2b + T0m + T4 + T6) | 231 | 54 |
+| Markt 1 (T5a + T7) | 255 | 60 |
+| Markt 2, 3, naaien (T5b, T5c, T5d) | 225 elk | 53 elk |
+
+Gesprekken en markt gaan hiermee deels OMHOOG t.o.v. de site, door het meetellen van lopen.
+
+### Andere pakketten
+- **Kookkast:** KK-D1+D2+D3 samen 1 ticket (vragen = enquêteurswerk, nu tegen elektricien/metselaar). KK-B1 t/m B6 samen 1 halve dag (215 min + 30 lopen), per regel eigen tarief.
+- **Workshops (Host):** T1+T2+T3 (225 min) / T4+T5+T7 (240) / T8 (420) met T9. Chef Bouwen en Chef Koken: T1+T5+T6(+T7). Open: Host betaald als opzichter (25) - past dat?
+- **Talen:** Kigali T6+T7 samen (265 min). Wolof stem (T2+T4, 80 min), luisteraar (30), Kigali T8 (45) halen geen halve dag.
+- **Meebouwen:** halve dag = 4 x 10 (bouwhulp) = GHS 40, nu GHS 65. Voorbereiding/administratie: enquêteursgroep, 56.
+- **Werkboek 03.01:** 41 betaalde tickets onder GHS 40 per persoon (Dochter 15, Bouwer 1: 9, Bouwer 2: 8, Mama 3, Monteur 3, Patricia 2, Elektricien 1). Inkooptickets GHS 2: reistijd ontbreekt.
+
+### Enquêteur per stad (met laagste factor)
+| Stad | per uur | halve dag |
+|---|---|---|
+| Kitale KSh | 112 | 448 |
+| Nairobi KSh | 140 | 560 |
+| Conakry GNF | 10220 | 40880 |
+| Dakar FCFA | 607 | 2426 |
+| Lagos NGN | 1501 | 6003 |
+| Kampala USh | 2800 | 11200 |
+| Kigali RWF | 840 | 3360 |
+Bouwhulp Kitale: 80 ligt onder minimum -> 83. Minimumloon Dakar: nog niet gecontroleerd.
+
+### Botst met eerder besluit van vandaag
+"Elk klein taakje direct betalen" (kookkast, bouwtickets) tegenover "samenvoegen tot halve dag". Vraag aan John staat open.
