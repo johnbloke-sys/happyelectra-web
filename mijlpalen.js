@@ -1,7 +1,7 @@
 /* Wat is er nieuw: korte lijst (John 22-12-2026: niet te gedetailleerd), gemaakt uit het tabblad '04.19 Mijlpalen site (bezoekers)', kolommen E t/m G.
    Hooguit 10 regels, elke regel één korte zin. De lange lijst blijft bewaard in kolom A t/m C van dat tabblad. */
 window.HE_MIJLPALEN=[
- {"d": "2026-12-26", "nl": "Startscherm: kies Rustig, Gewoon of Vol. Jij bepaalt hoeveel je ziet.", "en": "Home screen: choose how much you see. Calm, normal or full."},
+ {"d": "2026-12-26", "nl": "Startscherm: kies Rustig, Gewoon of Vol. Jij bepaalt hoeveel je ziet.", "en": "Home screen: choose how much you see. Calm, normal or full.", "niet": ["es", "sw", "tw", "su"]},
  {"d": "2026-12-26", "nl": "Taken: je ziet nu waar het is, of ervaring nodig is en hoe lang het duurt.", "en": "Tasks: you now see where it is, if you need experience and how long it takes."},
  {"d": "2026-12-26", "nl": "Geld verdienen: tik op Wat kan ik vanaf huis doen?", "en": "Earn money: see which tasks you can do from home."},
  {"d": "2026-12-26", "nl": "Taken op slot: je kunt ze nu al rustig lezen.", "en": "Locked tasks: you can already read them now."},
