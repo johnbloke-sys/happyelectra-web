@@ -12,5 +12,20 @@ Object.keys(H.lijst).forEach(function(k){var s=H.lijst[k],x=H.taken(k).fee,m=s.m
  Object.keys(x).forEach(function(c){var n=NAAM[c]?NAAM[c][0]:c.indexOf('LANG')===0?taal(c):'';if(n)t+='Taak in '+s.naam+': '+n.replace(/\?$/,'')+' | vergoeding '+m+' '+nl(x[c])+'\n'})});
 var A='### Vergoedingen, mobiel geld en stroomprijs per stad\n',B='### Vragenlijsten op de site',i=oud.indexOf(A),j=oud.indexOf(B);if(j<0)throw 'nl.txt klopt niet';
 var nieuw=oud.slice(0,i<0?j:i)+t+'\n'+oud.slice(j);
-if(process.argv[2]==='--kijk'){console.log(nieuw===oud?'gelijk':'NIET gelijk: draai node kennis/maak_steden.js');process.exit(nieuw===oud?0:1)}
-fs.writeFileSync(f,nieuw);console.log('klaar');
+// Alle bronnen eerst controleren. Ook --kijk controleert de prijzen in beide talen.
+const vul = require('./bedragen.js');
+const bestanden = [[f,oud,vul(html,H,'nl',nieuw)]];
+for (const [naam,taal] of [['en.txt','en'],['koken.json','koken']]) {
+  const pad=p.join(__dirname,naam), voor=fs.readFileSync(pad,'utf8');
+  const na=vul(html,H,taal,voor);
+  if(taal==='koken') JSON.parse(na);
+  bestanden.push([pad,voor,na]);
+}
+const anders=bestanden.filter(([,voor,na])=>voor!==na);
+if(process.argv[2]==='--kijk'){
+  console.log(anders.length?'NIET gelijk: draai node kennis/maak_steden.js':'gelijk');
+  process.exitCode=anders.length?1:0;
+}else{
+  for(const [pad,,na] of anders) fs.writeFileSync(pad,na);
+  console.log('klaar');
+}

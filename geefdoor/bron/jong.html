@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title></title>
 <script>
+  const leeftijd = 18;
+  const steden = 8;
   const teksten = {
   "en": {
     "kop": "Your city.",
     "vervolg": "Paid tasks.",
-    "leeftijd": "18+  ·  8 cities in Africa",
+    "leeftijd": `${leeftijd}+  ·  ${steden} cities in Africa`,
     "nummer0": "1",
     "actie0": "Choose your",
     "nummer1": "2",
@@ -24,7 +26,7 @@
   "es": {
     "kop": "Tu ciudad.",
     "vervolg": "Tareas pagadas.",
-    "leeftijd": "18+  ·  8 ciudades de África",
+    "leeftijd": `${leeftijd}+  ·  ${steden} ciudades de África`,
     "nummer0": "1",
     "actie0": "Elige tu",
     "nummer1": "2",
@@ -39,7 +41,7 @@
   "sw": {
     "kop": "Jiji lako.",
     "vervolg": "Kazi za malipo.",
-    "leeftijd": "18+  ·  Majiji 8 barani Afrika",
+    "leeftijd": `${leeftijd}+  ·  Majiji ${steden} barani Afrika`,
     "nummer0": "1",
     "actie0": "Chagua jiji",
     "nummer1": "2",
@@ -49,6 +51,36 @@
     "stad": "lako",
     "mobiel": "simu yako",
     "voet": "Si kazi ya kudumu",
+    "site": "happyelectra.africa"
+  },
+  "nl": {
+    "kop": "Jouw stad.",
+    "vervolg": "Betaalde taken.",
+    "leeftijd": `${leeftijd}+  ·  ${steden} steden in Afrika`,
+    "nummer0": "1",
+    "actie0": "Kies je stad",
+    "nummer1": "2",
+    "actie1": "Zie eerst de\nvergoeding",
+    "nummer2": "3",
+    "actie2": "Doe de taak",
+    "stad": "",
+    "mobiel": "met je telefoon",
+    "voet": "Geen vaste baan",
+    "site": "happyelectra.africa"
+  },
+  "fr": {
+    "kop": "Votre ville.",
+    "vervolg": "Des tâches payées.",
+    "leeftijd": `${leeftijd}+  ·  ${steden} villes en Afrique`,
+    "nummer0": "1",
+    "actie0": "Choisissez",
+    "nummer1": "2",
+    "actie1": "Voyez d’abord\nle montant",
+    "nummer2": "3",
+    "actie2": "Faites la tâche",
+    "stad": "votre ville",
+    "mobiel": "avec votre\ntéléphone",
+    "voet": "Pas un emploi fixe",
     "site": "happyelectra.africa"
   }
 };
@@ -214,7 +246,24 @@
 </svg>
 <script>
   for (const vak of document.querySelectorAll("svg text")) {
-    vak.textContent = tekst[vak.id];
+    const regels = tekst[vak.id].split("\n");
+    if (regels.length > 1) {
+      const muntzin = vak.id === "deel";
+      if (muntzin) vak.setAttribute("font-size", "12");
+      regels.forEach((regel, i) => {
+        const span = document.createElementNS(vak.namespaceURI, "tspan");
+        span.setAttribute("x", vak.getAttribute("x"));
+        span.setAttribute("dy", i ? 14 : muntzin ? -7 : 0);
+        span.textContent = regel;
+        vak.append(span);
+        const lengte = span.getComputedTextLength();
+        if (lengte > +vak.dataset.max) {
+          span.setAttribute("font-size", vak.getAttribute("font-size") * vak.dataset.max / lengte);
+        }
+      });
+      continue;
+    }
+    vak.textContent = regels[0];
     if (tekst[vak.id] === teksten.en[vak.id]) {
       vak.setAttribute("textLength", vak.dataset.width);
       vak.setAttribute("lengthAdjust", "spacingAndGlyphs");
