@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<script src="../interface/profiel.js?v=0.407"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#0f6f9c">
+<link rel="icon" href="../icon-192.png">
+<title>Voor ouderen — Hi Happy Electra</title>
+<meta name="description" content="You have seen many projects come and go. What went well, and what went wrong?">
+<meta property="og:title" content="One question for elders"><meta property="og:description" content="You have seen many projects come and go. What went well, and what went wrong?"><meta property="og:image" content="https://happyelectra.africa/og/bedrijven.jpg?v=0.407"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://happyelectra.africa/ouderen/">
+<!-- 0.407 (John 27-12): een vraag voor ouderen in Afrika, in de beleefde vorm. Antwoord gaat via WhatsApp of e-mail, typen of inspreken. -->
+<style>
+:root{--ink:#1d2433;--navy:#1b2350;--sun:#ffc93c;--bg:#fdf6e6}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.kop{background:repeating-conic-gradient(from 5deg at 50% 0,#0c6089 0 10deg,#0f6f9c 10deg 20deg);color:#fff;padding:18px 16px 26px}
+.kop>div,main{width:100%;max-width:560px;margin:0 auto}
+main{flex:1;padding:20px 16px 26px}
+h1{font-size:31px;line-height:1.15;margin:16px 0 10px}h1 em{font-style:normal;color:#ffd34d;display:block}h1:focus{outline:none}h2{font-size:21px;line-height:1.25;margin:24px 0 8px}.kop p{margin:0;font-size:18px}
+p{margin:0 0 14px}ul{margin:0 0 14px;padding-left:22px}li{margin:0 0 8px}
+.tl{display:flex;flex-wrap:wrap;gap:8px}.tl button{flex:1 1 28%;min-height:46px;border:2px solid #fff;border-radius:12px;background:transparent;color:#fff;font:700 16px/1.2 system-ui,sans-serif;cursor:pointer}.tl button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.k,.d{display:flex;align-items:center;width:100%;min-height:60px;margin:0 0 11px;padding:10px 16px;border:2px solid var(--navy);border-radius:15px;background:#fff;color:var(--ink);font-weight:800;font-size:19px;line-height:1.25;text-decoration:none}
+.k:after{content:"";margin-left:auto;width:10px;height:10px;flex:none;border-right:3px solid #a06a00;border-top:3px solid #a06a00;transform:rotate(45deg)}
+.d{justify-content:center;text-align:center}.d.geel{background:var(--sun);border-color:#6b4700}
+.let{padding:14px 16px;border-left:7px solid #e0a019;background:#fff3d2;border-radius:0 12px 12px 0}
+footer{position:sticky;bottom:0;background:var(--navy);padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center}
+footer a{flex:1 1 0;max-width:270px;min-height:50px;padding:6px 10px;border-radius:12px;background:#fff;color:var(--ink);font-weight:800;font-size:17px;line-height:1.2;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center}
+a:focus-visible,button:focus-visible{outline:4px solid #2a78d6;outline-offset:3px}
+</style>
+</head>
+<body>
+<header class="kop"><div id="k"></div></header>
+<main id="m"></main>
+<footer><a id="fH" href="../"></a></footer>
+<script>
+(function(){
+"use strict";
+var q=new URLSearchParams(location.search).get("lang"),V="";try{V=(q||localStorage.getItem("he_lang")||navigator.language||"en").slice(0,2)}catch(e){V=(q||"en").slice(0,2)}
+var W={"nl": {"on": "Voor ouderen", "h": "U hebt veel projecten zien komen en gaan.", "v": "Wat ging goed, en wat ging mis?", "p": "Wij werken aan wassen, naaien en koken op zonnestroom, in 8 steden in Afrika. We willen niet dezelfde fouten maken. Daarom vragen we het aan u.", "a": "Antwoorden via WhatsApp", "i": "Typen mag. Inspreken mag ook: open WhatsApp en houd de microfoon vast.", "m": "Liever per e-mail", "j": "John leest uw antwoord en schrijft zelf terug. Uw antwoord wordt niet op deze site bewaard. We noemen uw naam niet.", "s": "Hele site", "w": "Dag John, ik heb veel projecten zien komen en gaan. Dit ging goed: … Dit ging mis: …"}, "en": {"on": "For elders", "h": "You have seen many projects come and go.", "v": "What went well, and what went wrong?", "p": "We are working on washing, sewing and cooking with solar power, in 8 cities in Africa. We do not want to make the same mistakes. That is why we ask you.", "a": "Answer by WhatsApp", "i": "You can type. You can also speak: open WhatsApp and hold down the microphone.", "m": "Rather by e-mail", "j": "John reads your answer and writes back himself. Your answer is not kept on this site. We do not mention your name.", "s": "Whole site", "w": "Hello John, I have seen many projects come and go. This went well: … This went wrong: …"}, "fr": {"on": "Pour les aînés", "h": "Vous avez vu beaucoup de projets arriver et repartir.", "v": "Qu’est-ce qui a bien marché, et qu’est-ce qui a mal tourné ?", "p": "Nous travaillons sur la lessive, la couture et la cuisine à l’énergie solaire, dans 8 villes d’Afrique. Nous ne voulons pas refaire les mêmes erreurs. C’est pourquoi nous vous demandons votre avis.", "a": "Répondre par WhatsApp", "i": "Vous pouvez écrire. Vous pouvez aussi parler : ouvrez WhatsApp et gardez le doigt sur le micro.", "m": "Plutôt par e-mail", "j": "John lit votre réponse et vous écrit lui-même. Votre réponse n’est pas gardée sur ce site. Nous ne citons pas votre nom.", "s": "Tout le site", "w": "Bonjour John, j’ai vu beaucoup de projets arriver et repartir. Ce qui a bien marché : … Ce qui a mal tourné : …"}, "es": {"on": "Para mayores", "h": "Usted ha visto llegar y marcharse muchos proyectos.", "v": "¿Qué salió bien y qué salió mal?", "p": "Trabajamos en lavar, coser y cocinar con energía solar, en 8 ciudades de África. No queremos cometer los mismos errores. Por eso le preguntamos a usted.", "a": "Responder por WhatsApp", "i": "Puede escribir. También puede hablar: abra WhatsApp y mantenga pulsado el micrófono.", "m": "Mejor por correo", "j": "John lee su respuesta y le contesta él mismo. Su respuesta no se guarda en este sitio. No mencionamos su nombre.", "s": "Todo el sitio", "w": "Hola John, he visto llegar y marcharse muchos proyectos. Esto salió bien: … Esto salió mal: …"}, "sw": {"on": "Kwa wazee", "h": "Umeona miradi mingi ikija na kuondoka.", "v": "Ni nini kilienda vizuri, na ni nini kiliharibika?", "p": "Tunafanyia kazi kufua, kushona na kupika kwa umeme wa jua, katika miji 8 ya Afrika. Hatutaki kurudia makosa yaleyale. Ndiyo maana tunakuuliza wewe.", "a": "Jibu kwa WhatsApp", "i": "Unaweza kuandika. Unaweza pia kuzungumza: fungua WhatsApp na ushikilie kipaza sauti.", "m": "Afadhali kwa barua pepe", "j": "John husoma jibu lako na kukujibu mwenyewe. Jibu lako halihifadhiwi kwenye tovuti hii. Hatutaji jina lako.", "s": "Tovuti nzima", "w": "Habari John, nimeona miradi mingi ikija na kuondoka. Hiki kilienda vizuri: … Hiki kiliharibika: …"}};
+var L=W[V]?V:V==="su"?"fr":"en",terug=V;
+function n(p,t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;p.appendChild(e);return e}
+function toon(){var t=W[L],k=document.getElementById("k"),m=document.getElementById("m");document.documentElement.lang=L;document.title=t.on+" — Hi Happy Electra";k.textContent="";m.textContent="";
+ var tl=n(k,"div","tl");tl.setAttribute("role","group");tl.setAttribute("aria-label","Taal / Language / Langue");[["nl","Nederlands"],["en","English"],["fr","Français"],["es","Español"],["sw","Kiswahili"]].forEach(function(l){var b=n(tl,"button","",l[1]);b.type="button";b.lang=l[0];b.setAttribute("aria-pressed",L===l[0]);b.onclick=function(){L=terug=l[0];toon()}});
+ var h=n(k,"h1");h.textContent=t.h+" ";n(h,"em","",t.v);
+ n(m,"p","",t.p);
+ var a=n(m,"a","d geel",t.a);a.href="https://wa.me/31623164839?text="+encodeURIComponent(t.w);a.target="_blank";a.rel="noopener";a.id="ou-whatsapp";
+ n(m,"p","let",t.i);
+ var e=n(m,"a","d",t.m);e.id="ou-mail";e.href="mailto:happyelectra.africa@gmail.com?subject="+encodeURIComponent(t.on)+"&body="+encodeURIComponent(t.w);
+ n(m,"p","",t.j);
+ var f=document.getElementById("fH");f.textContent=t.s;f.href="../?lang="+terug}
+toon();
+})();
+</script>
+<script src="../teller.js?v=0.407"></script>
+<script src="../startknop.js?v=0.407" defer></script>
+</body>
+</html>
