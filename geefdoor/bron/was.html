@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title></title>
+<script>
+  // Een regelovergang in een kaartje geef je aan met \n.
+  const teksten = {
+    en: {
+      was: "One tub of laundry.",
+      tijd: "45 minutes of work.",
+      uitleg: "This is how hard a washerwoman works:",
+      minuten: "45",
+      perTeil: "minutes per\ntub",
+      teilen: "3 to 4",
+      perDag: "tubs a day",
+      dagen: "6",
+      perWeek: "days a week",
+      schatting: "First estimate. We will measure.",
+      site: "happyelectra.africa",
+      beeld: "Two women wash clothes by hand in tubs."
+    },
+    es: {
+      was: "Un barreño de ropa.",
+      tijd: "45 minutos de trabajo.",
+      uitleg: "Así de duro trabaja una lavandera:",
+      minuten: "45",
+      perTeil: "minutos por\nbarreño",
+      teilen: "3 a 4",
+      perDag: "barreños\nal día",
+      dagen: "6",
+      perWeek: "días a la\nsemana",
+      schatting: "Primera estimación. Vamos a medirlo.",
+      site: "happyelectra.africa",
+      beeld: "Dos mujeres lavan ropa a mano en barreños."
+    },
+    sw: {
+      was: "Beseni moja la nguo.",
+      tijd: "Dakika 45 za kazi.",
+      uitleg: "Hivi ndivyo mfuaji wa nguo anavyojitahidi:",
+      minuten: "45",
+      perTeil: "dakika kwa\nbeseni",
+      teilen: "3 hadi 4",
+      perDag: "mabeseni kwa\nsiku",
+      dagen: "6",
+      perWeek: "siku kwa wiki",
+      schatting: "Haya ni makadirio ya awali. Tutapima.",
+      site: "happyelectra.africa",
+      beeld: "Wanawake wawili wanafua nguo kwa mikono kwenye mabeseni."
+    }
+  };
+  const keuze = new URLSearchParams(location.search).get("lang");
+  const taal = Object.hasOwn(teksten, keuze) ? keuze : "en";
+  const tekst = teksten[taal];
+  document.documentElement.lang = taal;
+  document.title = tekst.was + " " + tekst.tijd;
+</script>
+<style>
+  body { margin: 0; }
+  svg {
+    display: block;
+    width: min(100%, 1080px);
+    height: auto;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-weight: 800;
+    text-size-adjust: none;
+    -webkit-text-size-adjust: none;
+  }
+  text { fill: white; }
+  #tijd { fill: #ffd24e; }
+  #uitleg { fill: #1b2351; }
+  #schatting, #site { fill: #ffbc23; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+  <rect width="1080" height="820" fill="#0a8f8c"/>
+  <g fill="none" stroke="#fff" stroke-width="5" opacity=".14">
+    <circle cy="60" r="14"/>
+    <circle cx="510" cy="150" r="20"/><circle cx="605" cy="135" r="19"/>
+    <circle cx="700" cy="120" r="18"/><circle cx="795" cy="105" r="17"/>
+    <circle cx="890" cy="90" r="16"/><circle cx="985" cy="75" r="15"/>
+    <circle cx="21" cy="323" r="39"/><circle cx="116" cy="308" r="38"/>
+    <circle cx="211" cy="293" r="37"/><circle cx="306" cy="278" r="36"/>
+    <circle cx="401" cy="263" r="35"/><circle cx="496" cy="248" r="34"/>
+    <circle cx="591" cy="233" r="33"/>
+    <circle cx="7" cy="421" r="53"/><circle cx="102" cy="406" r="52"/>
+    <circle cx="197" cy="391" r="51"/>
+    <circle cx="707" cy="481" r="57"/><circle cx="802" cy="466" r="56"/>
+    <circle cx="897" cy="451" r="55"/><circle cx="992" cy="436" r="54"/>
+    <circle cx="14" cy="778" r="42"/><circle cx="109" cy="763" r="41"/>
+    <circle cx="204" cy="748" r="40"/><circle cx="299" cy="733" r="39"/>
+    <circle cx="394" cy="718" r="38"/><circle cx="489" cy="703" r="37"/>
+  </g>
+  <text id="was" x="54" y="150" font-size="96" data-breedte="940"/>
+  <text id="tijd" x="54" y="254" font-size="96" data-breedte="966"/>
+
+  <g role="img" aria-labelledby="beeld">
+    <title id="beeld"></title>
+    <rect y="742" width="1080" height="78" fill="#d98a4f"/>
+    <g fill="#381f19" opacity=".36">
+      <ellipse cx="581" cy="749" rx="228" ry="27"/>
+      <ellipse cx="470" cy="772" rx="102" ry="5"/>
+      <ellipse cx="730" cy="772" rx="77" ry="4"/>
+      <path d="M262 789Q290 775 567 811L513 820Q329 808 262 789M390 767L466 769 536 820H469Z"/>
+      <path d="M264 788Q289 778 526 808L675 789 505 820Q270 800 264 788M433 771L434 795 528 818Z"/>
+      <path d="M462 820L608 791 715 807 633 805 524 820ZM655 787L1046 820H955L691 797Z"/>
+      <path d="M693 768L804 778 1044 797 956 820ZM792 786Q1036 777 1046 796L1036 820H948Z"/>
+      <path d="M763 770L1018 820H924L671 791 895 808ZM901 807Q946 770 1044 796L958 815Z"/>
+    </g>
+    <defs>
+      <g id="kruk" fill="#39251e">
+        <rect width="129" height="31" rx="8"/>
+        <path d="M13 25H30V95H13ZM99 25H116V95H99Z"/>
+      </g>
+      <g id="teil">
+        <path fill="#4d6f79" d="M0 0H275L241 98H35Z"/>
+        <ellipse rx="137.5" ry="25" cx="137.5" fill="#6c909b"/>
+        <ellipse rx="120" ry="19" cx="137.5" cy="2" fill="#dee7e6"/>
+      </g>
+      <g id="schuim" fill="white" opacity=".76">
+        <circle cx="0" cy="0" r="21"/><circle cx="30" cy="0" r="14"/>
+        <circle cx="61" cy="2" r="25"/>
+      </g>
+    </defs>
+    <use href="#kruk" x="176" y="670"/>
+    <use href="#kruk" x="856" y="670"/>
+    <path fill="#52301f" d="M362 670L379 731 436 731 430 660Z"/>
+    <path fill="#39221d" stroke="#ffe2aa" stroke-width="5" d="M803 665L785 730Q821 756 784 762L730 747 744 656Z"/>
+    <path fill="#291a17" d="M398 724Q347 740 370 766Q393 770 504 763L537 737ZM756 724Q811 737 794 763L784 768 654 763Q630 753 679 737Z"/>
+
+    <!-- Links, van de mouw tot de vingers. -->
+    <path fill="#3d5548" d="M199 604L318 431 388 493 439 657 389 685 225 668Q187 647 199 604"/>
+    <path fill="#5e7d6b" d="M200 607L302 437Q323 417 363 427L379 449 386 469 440 510 405 549 361 516 281 647 268 663 250 670 231 670 213 662 201 648 197 625Z"/>
+    <path fill="none" stroke="#ffe3ad" stroke-width="7" d="M364 425L378 448 383 469 440 510 531 548 540 549 582 534M406 546L433 639"/>
+    <path fill="#543222" d="M320 437L337 402 331 365 400 339 416 353 410 384 407 391 409 405Q404 418 397 403L373 425 368 427 357 458 340 441 330 437Z"/>
+    <path fill="none" stroke="#ffe3ad" stroke-width="6" d="M417 351L413 376 407 390 410 405"/>
+    <path fill="#16131a" d="M332 329Q321 304 349 292Q365 286 377 300L388 301 405 310 417 325 421 344 416 361 412 355 409 369 397 382 380 388 360 387 329 376 320 365 318 353 320 342Z"/>
+    <path fill="#543222" stroke="#ffe3ad" stroke-width="5" stroke-linejoin="round" paint-order="stroke"
+      d="M418 516L431 512 529 552 540 551 575 535Q586 533 579 542L567 551 596 552Q604 557 595 562L583 563 606 567Q615 574 604 576L577 581 576 589 552 595 475 560 512 585 523 589 549 585 585 597 577 628 562 633 522 625 500 608 411 554Q398 545 407 531Q416 519 431 527Z"/>
+    <path fill="#543222" d="M404 536Q410 519 432 527L418 516 431 512 499 543 494 566 473 560 516 589 508 613 409 552Z"/>
+
+    <!-- Rechts -->
+    <path fill="#8a5f28" d="M771 500L813 478 951 638 929 669 751 688 728 653Z"/>
+    <path fill="#c08b3f" d="M727 521L777 477 783 451 807 418 837 425 858 434 874 454 913 516 949 585 964 601 969 620 961 647 948 662 930 670 910 670 893 662 881 646 795 514 749 546Z"/>
+    <path fill="none" stroke="#ffe3ad" stroke-width="6" d="M817 405L832 425 839 426 858 434 871 450 912 515 949 586 965 602 969 620 961 648 949 663"/>
+    <path fill="#39221d" d="M742 354L748 382 754 392 750 411Q754 419 762 406L783 426 789 429 800 458 819 443 836 437 820 403 827 355Z"/>
+    <path fill="#7c3023" d="M739 350L743 331 755 315 779 303 810 296 827 296 840 309 850 329 840 342 833 344 825 368 812 384 795 392 775 393 756 386 744 372Z"/>
+    <path fill="none" stroke="#ffe3ad" stroke-width="6" d="M762 311Q793 295 824 295L834 298 851 324Q855 333 834 342L828 362 823 400 831 414"/>
+    <path fill="#5d211c" d="M798 314Q804 290 828 300L844 321Q854 341 836 345L806 332Q797 328 798 314"/>
+    <path fill="#39221d" d="M727 521Q752 515 750 543L737 553 759 540 752 564 680 615 612 628 594 632Q586 628 595 623L585 629Q577 628 583 619L574 623Q564 621 573 614L587 607 572 611Q560 608 571 601L592 595 575 595Q565 589 578 586L601 580 588 576Q582 566 594 566L629 577 641 576Z"/>
+    <path fill="#0a8f8c" d="M637 605L688 577 657 603Z"/>
+    <path fill="#ffe3ad" d="M637 605L649 598 658 600 670 594 654 605Z"/>
+
+    <!-- Wasgoed, teilen en zeepbellen -->
+    <use href="#teil" x="369" y="659"/>
+    <use href="#schuim" x="413" y="646"/>
+    <path fill="#e5d6ba" d="M448 635L458 621 469 615 482 616 554 630 531 668 467 666Q445 659 448 635"/>
+    <path fill="#405056" d="M505 757Q484 741 543 727L556 757Z"/>
+    <use href="#teil" x="516" y="659"/>
+    <use href="#schuim" x="566" y="651"/>
+    <use href="#schuim" transform="translate(749 653) scale(-1 1)"/>
+    <path fill="#b6533c" d="M589 649Q591 631 610 629L672 615Q696 613 702 640L700 652 693 662 681 666 606 669Q589 665 589 649"/>
+  </g>
+
+  <rect y="820" width="1080" height="426" fill="#fef6e1"/>
+  <text id="uitleg" x="540" y="882" text-anchor="middle" font-size="37" data-breedte="786"/>
+  <g text-anchor="middle">
+    <rect x="54" y="912" width="300" height="290" rx="34" fill="#e5472c"/>
+    <rect x="390" y="912" width="300" height="290" rx="34" fill="#f49b1b"/>
+    <rect x="726" y="912" width="300" height="290" rx="34" fill="#1d7fb0"/>
+    <g font-size="128">
+      <text id="minuten" x="204" y="1050" data-breedte="160"/>
+      <text id="teilen" x="540" y="1050" font-size="96" data-breedte="254"/>
+      <text id="dagen" x="876" y="1050" data-breedte="74"/>
+    </g>
+    <g font-size="34">
+      <text id="perTeil" x="204" y="1108" data-breedte="210 60"/>
+      <text id="perDag" x="540" y="1108" data-breedte="184"/>
+      <text id="perWeek" x="876" y="1108" data-breedte="216"/>
+    </g>
+  </g>
+  <rect y="1246" width="1080" height="104" fill="#1b2351"/>
+  <g font-size="30">
+    <text id="schatting" x="56" y="1312" data-breedte="490"/>
+    <text id="site" x="1024" y="1312" text-anchor="end" data-breedte="320"/>
+  </g>
+</svg>
+<script>
+  document.getElementById("beeld").textContent = tekst.beeld;
+  for (const vak of document.querySelectorAll("svg text")) {
+    const regels = tekst[vak.id].split("\n");
+    const breedtes = vak.dataset.breedte.split(" ");
+    regels.forEach((regel, i) => {
+      const span = document.createElementNS(vak.namespaceURI, "tspan");
+      span.setAttribute("x", vak.getAttribute("x"));
+      span.setAttribute("dy", i ? 41 : 0);
+      span.textContent = regel;
+      vak.append(span);
+      // Volg de Engelse voorbeeldbreedtes. Geef vertalingen de ruimte van hun vak.
+      const breedte = breedtes[i];
+      if (taal === "en" || tekst[vak.id] === teksten.en[vak.id]) {
+        span.setAttribute("textLength", breedte);
+        span.setAttribute("lengthAdjust", "spacingAndGlyphs");
+      } else {
+        const max = { was: 970, tijd: 970, uitleg: 980, schatting: 620 }[vak.id] || 264;
+        const lengte = span.getComputedTextLength();
+        if (lengte > max) {
+          span.setAttribute("font-size", parseFloat(getComputedStyle(span).fontSize) * max / lengte);
+        }
+      }
+    });
+  }
+</script>
+</body>
+</html>
