@@ -144,5 +144,5 @@ sw:{
  '307':['Hujui? Chagua: Sijui. Usikisie.'],
  '307.5':['Angalia tu. Usiguse chochote.'],
  '307.6':['Angalia mwenyewe, au muulize mwanamke anayeishi hapo.'],
- '308':['Andika jina la mtaa au eneo tu. Hakuna barabara, hakuna namba ya nyumba na hakuna jina la mtu.']
+ '308':['Andika jina la eneo tu. Usiandike jina la barabara, namba ya nyumba wala jina la mtu.']
 }};
