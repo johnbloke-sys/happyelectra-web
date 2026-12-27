@@ -36,7 +36,7 @@ function veld(n){ return (n>=267&&n<=274)||(n>=300&&n<326); } /* binnenplaats be
 var EENH={'268':['stap',150],'273.7':['stap',100],'273':['wasvrouw',40],'273.1':['teil',400],'303':['vrouw',40],'304':['teil',400]};
 var WOORD={nl:{stap:['stap','stappen'],wasvrouw:['wasvrouw','wasvrouwen'],teil:['teil','teilen'],vrouw:['vrouw','vrouwen']},en:{stap:['step','steps'],wasvrouw:['washerwoman','washerwomen'],teil:['tub','tubs'],vrouw:['woman','women']},fr:{stap:['pas','pas'],wasvrouw:['laveuse','laveuses'],teil:['bassine','bassines'],vrouw:['femme','femmes']},es:{ stap:['paso','pasos'], wasvrouw:['lavandera','lavanderas'], teil:['barreño','barreños'], vrouw:['mujer','mujeres'] },sw:{ stap:['hatua','hatua'], wasvrouw:['mfuaji','wafuaji'], teil:['beseni','mabeseni'], vrouw:['mwanamke','wanawake'] }};
 function eenheid(w,v){ return WOORD[taal()][w][v===1?0:1]; }
-function wacht(){ var q=lees('wash_q'); return Array.isArray(q)?q.filter(function(x){ return x&&!(x.synced||x.hetzner); }).length:0; }
+function wacht(){ var q=lees('wash_q'); return Array.isArray(q)?HE_PERSONEN.mijn(q).filter(function(x){ return x&&!(x.synced||x.hetzner); }).length:0; }
 function bewaard(){ try{ var s=window.__wash&&window.__wash.state&&window.__wash.state(), b=lees('wash_st'); return !!(s&&b&&b.code===s.code&&JSON.stringify(b.a||{})===JSON.stringify(s.a||{})); }catch(e){ return false; } }
 /* kan deze telefoon iets bewaren? Alleen waarschuwen als dat echt niet lukt */
 function kan(){ try{ localStorage.setItem('he_kan','1'); var x=localStorage.getItem('he_kan')==='1'; localStorage.removeItem('he_kan'); return x; }catch(e){ return false; } }
