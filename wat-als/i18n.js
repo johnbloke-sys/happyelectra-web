@@ -245,6 +245,7 @@
     ["Laatste vragen", "Last questions", "Dernières questions", "Últimas preguntas", "Maswali ya mwisho", "Nsɛmmisa a ɛtwa toɔ", "Maxɔrinyi dɔnxɔɛe"],
     ["Stap # van #", "Step # of #", "Étape # sur #", "Paso # de #", "Hatua # kati ya #", "Anammɔn # wɔ # mu", "Sanke # # kui"],
     ["Tijdlijn van het festival", "Festival timeline", "Chronologie du festival", "Línea de tiempo del festival", "Mfuatano wa tamasha", "Afahyɛ no berɛ nhyehyɛeɛ", "Fɛtɛ waxati"],
+    ["Rekenmodel zonder muziek", "Calculator without music", "Calculateur sans musique", "Calculadora sin música", "Kikokotoo bila muziki", "Calculator without music", "Calculateur sans musique"],
     ["Nerd-versie", "Detailed version", "Version détaillée", "Versión detallada", "Toleo la kina", "Nsɛm nyinaa wɔ mu", "Fe birin na a kui"],
     ["Techno with the washing machine.", "Techno with the washing machine.", "De la techno avec la machine à laver.", "Techno con la lavadora.", "Techno na mashine ya kufulia.", "Techno ne ntoma-horo afiri no.", "Techno nun dugi maxa masini."],
     ["Teaser (# s)", "Teaser (# s)", "Aperçu (# s)", "Avance (# s)", "Kionjo (sekunde #)", "Nhwɛanim (# s)", "Singe matoma (# s)"],
