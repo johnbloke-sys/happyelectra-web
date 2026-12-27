@@ -6,7 +6,7 @@
   var H = window.HE_REKENHART || {}, W = H.wassen || {}, A = H.algemeen || {};
   function b(o, k, d){ var x = o[k]; return (x && typeof x.basis === "number" && isFinite(x.basis)) ? x.basis : d; }
   var C = {};
-  C.K = b(A, "koers", (H.koers > 0 ? H.koers : 13));          /* GH₵ per euro (A1) */
+  C.K = (window.HE_STEDEN && window.HE_STEDEN.lijst.kumasi.koers > 0) ? window.HE_STEDEN.lijst.kumasi.koers : b(A, "koers", (H.koers > 0 ? H.koers : 13));          /* GH₵ per euro (A1) */
   C.SAMEN_T = b(W, "samen_t", 0.80);                          /* regel 3 */
   C.POT_T = b(W, "pot_t", 0.45);                              /* regel 4 */
   C.ERF = b(W, "erf", C.SAMEN_T + C.POT_T);                   /* regel 5 */

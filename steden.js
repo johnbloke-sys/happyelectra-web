@@ -24,7 +24,7 @@ var S={
  kampala:{naam:'Kampala',land:{nl:'Oeganda',en:'Uganda',fr:'Ouganda',es:'Uganda',tw:'Oeganda'},munt:'USh',koers:4635,geld:'MTN MoMo / Airtel Money',tz:'Africa/Kampala',uitval:{nl:'stroomuitval (load shedding)',en:'power cuts (load shedding)'},
   uur:{minimum:0,helper:2250,vraag:5000},data:[2000,4000],vervoer:6000,rond:500,prijs:{zak:110000,gas:9667,stroom:920},vak:30000,ws:[200,1000],fac:200,doos:89000,stuk:1100,txt:3500,markt:'Nakasero / Katwe / Ndeeba',markt1:'Nakasero / Katwe',vv:'matatu / boda boda',erven:0},
  kigali:{naam:'Kigali',land:{nl:'Rwanda',en:'Rwanda',fr:'Rwanda',es:'Rwanda',tw:'Rwanda'},munt:'RWF',koers:1583,geld:'MTN MoMo / Airtel Money',tz:'Africa/Kigali',uitval:{nl:'stroomuitval (outages)',en:'power cuts (outages)'},
-  uur:{minimum:0,helper:625,vraag:1220},data:[500,1000],vervoer:1000,rond:100,prijs:{zak:20000,gas:2083,stroom:214},vak:9000,ws:[60,100],fac:60,doos:30500,stuk:380,txt:1000,markt:'Nyabugogo / Gakinjiro',vv:'bus / moto',erven:0}
+  uur:{minimum:0,helper:625,vraag:1220},data:[500,1000],vervoer:1000,rond:100,prijs:{zak:20000,gas:2083,stroom:366},vak:9000,ws:[60,100],fac:60,doos:30500,stuk:380,txt:1000,markt:'Nyabugogo / Gakinjiro',vv:'bus / moto',erven:0}
 };
 /* Minuten per taak, gelijk aan 03.24: [vakwerk, gewoon werk met lopen en reizen, data (0, .1, 1 = klein, 2 = groot), 1 = ook vervoer, 1 = uurbedrag van een monteur] */
 var T={'DC-T0':[0,20,.1],'DC-T0b':[0,20,.1],'DC-T0m':[0,15,0],'DC-T1a':[0,275,1],'DC-T1b':[0,275,1],'DC-T1c':[0,110,1],'DC-T1d':[0,290,1],'DC-T2b':[0,72,1],'DC-T5d':[165,60,1,1,1],'DC-T2':[0,70,1],'DC-T3':[0,50,1],'DC-T4':[0,50,2],
