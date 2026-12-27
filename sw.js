@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zonton-pwa-v2-0407';
+const CACHE_NAME = 'zonton-pwa-v2-0408';
 /* 0.163: alleen wat nodig is om de site te openen; de 3D-pagina en de vertalingen worden pas geladen als iemand ze kiest.
    0.165 (besluit John 11-12): de startpagina maar één keer opslaan, en de Try-out Show pas als iemand hem opent (dan bewaart de offline-opslag hem vanzelf). 
    0.176: hersteld (was per ongeluk leeg sinds 0.169); het bestand met de getallen (rekenhart.js) ook meteen opslaan.
@@ -8,24 +8,24 @@ const CORE_ASSETS = [
   './',
   './manifest.json',
   './icon-192.png',
-  './modules.js?v=0.407',
-  './steden.js?v=0.407',
-  './veilig.js?v=0.407',
-  './kaarttaal.js?v=0.407',
-  './stand.js?v=0.407',
-  './stem.js?v=0.407',
-  './bundel.js?v=0.407',
-  './labels.js?v=0.407',
-  './rekenhart.js?v=0.407',
-  './kas.js?v=0.407',
-  './teller.js?v=0.407',
-  './games/punten.js?v=0.407',
-  './games/thuis.js?v=0.407',
-  './startknop.js?v=0.407',
-  './wassom.js?v=0.407',
-  './veranderd.js?v=0.407',
-  './mijlpalen.js?v=0.407',
-  './snel.js?v=0.407',
+  './modules.js?v=0.408',
+  './steden.js?v=0.408',
+  './veilig.js?v=0.408',
+  './kaarttaal.js?v=0.408',
+  './stand.js?v=0.408',
+  './stem.js?v=0.408',
+  './bundel.js?v=0.408',
+  './labels.js?v=0.408',
+  './rekenhart.js?v=0.408',
+  './kas.js?v=0.408',
+  './teller.js?v=0.408',
+  './games/punten.js?v=0.408',
+  './games/thuis.js?v=0.408',
+  './startknop.js?v=0.408',
+  './wassom.js?v=0.408',
+  './veranderd.js?v=0.408',
+  './mijlpalen.js?v=0.408',
+  './snel.js?v=0.408',
   './wat-als/teaser.html',
   './wat-als/trailer.html'
 ];

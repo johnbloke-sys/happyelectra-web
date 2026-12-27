@@ -103,7 +103,8 @@ function hr_fase($ma) {
   }
   return array_search(max($t), $t, true);
 }
-function hr_soort($km, $t) { // zes soorten uit Johns structuur
+function hr_soort($km, $t) { // zes soorten uit Johns structuur, en wandelen als zevende (0.408, besluit John 27-12)
+  if ($t === 'w') return 6;
   if ($t === 'i') return 5;
   if ($t === 't') return 4;
   if ($t === 's' && $km > 9) return 3;
@@ -115,19 +116,19 @@ function hr_bord($p, $ma, $vandaag, $ik, $ac = -1, $len = 7, $dicht = 1) { // $d
   $f = $ac >= 0 ? $ac : hr_fase($ma); $w = $len > 7 ? HR_MAANDWEEG : $WEEG[$f]; $rows = [];
   foreach ($p as $key => $u) {
     if ($len === 7 && isset($u['uit']) && $u['uit'] === $ma) continue; // door John apart gezet voor deze week
-    $d = array_fill(0, $len > 7 ? (int)ceil($len / 7) : 7, 0); $v = [0, 0, 0, 0, 0]; $s = [0, 0, 0, 0, 0, 0]; $n = 0; $gis = 0;
+    $d = array_fill(0, $len > 7 ? (int)ceil($len / 7) : 7, 0); $v = [0, 0, 0, 0, 0]; $s = [0, 0, 0, 0, 0, 0, 0]; $n = 0; $gis = 0; $wk = 0;
     foreach ($u['r'] as $r) {
       if ($r['d'] === $vandaag - 1) $gis += $r['k'];
       if ($r['d'] < $ma || $r['d'] >= $ma + $len || (isset($u['uit']) && hr_maandag($r['d']) === $u['uit'])) continue;
-      $n++; $d[$len > 7 ? intdiv($r['d'] - $ma, 7) : $r['d'] - $ma] += $r['k']; $v[0] += $r['k']; $v[2] += $r['m'];
+      $n++; $d[$len > 7 ? intdiv($r['d'] - $ma, 7) : $r['d'] - $ma] += $r['k']; $v[0] += $r['k']; if ($r['t'] === 'w') $wk += $r['k']; $v[2] += $r['m'];
       $v[3] += $r['x'] & 1; $v[4] += ($r['x'] >> 1) & 1; $s[hr_soort($r['k'], $r['t'])]++;
     }
     if (!$n) continue;
     $q = 0; foreach ($s as $c) $q += ($c / $n) * ($c / $n);
-    $v[1] = 10 / (6 * $q);
+    $v[1] = min(10, 10 / (6 * $q));
     $fac = (isset($FAC[$u['g']]) && $u['a'] >= 0) ? $FAC[$u['g']][$u['a']] : 1;
     $jg = $dicht && hr_jong($u) && ($dicht === 2 || (string)$key !== $ik); if ($jg) { $u['n'] = ''; $u['ci'] = ''; }
-    $rows[] = ($jg ? ['jg' => 1] : []) + ['key' => (string)$key, 'id' => hr_pub($key), 'n' => $u['n'], 'c' => $u['c'], 'ci' => $u['ci'], 'y' => round($gis, 1),
+    $rows[] = ($jg ? ['jg' => 1] : []) + ($wk > 0 ? ['wk' => round($wk, 1)] : []) + ['key' => (string)$key, 'id' => hr_pub($key), 'n' => $u['n'], 'c' => $u['c'], 'ci' => $u['ci'], 'y' => round($gis, 1),
       'd' => array_map(function ($x) { return round($x, 1); }, $d), 'v' => $v, 'z' => array_map(function ($x) use ($fac) { return round($x * $fac, 6); }, $v), 'p' => [0, 0, 0, 0, 0], 't' => 0];
   }
   for ($i = 0; $i < 5; $i++) {
@@ -407,7 +408,7 @@ if ($act === 'team') {
     elseif ($wat === 'training') {
       $d = hr_dag(isset($in['d']) ? $in['d'] : null); $b = isset($in['b']) && is_string($in['b']) && preg_match('/^[a-z0-9]{8,16}$/D', $in['b']) ? $in['b'] : '';
       if ($d === null || $d > $nu + 1 || $d < $nu - 8 || $b === '') hr_uit(['ok' => false, 'fout' => 'dag'], 422);
-      $t = isset($in['t']) && is_string($in['t']) && in_array($in['t'], ['r', 's', 't', 'i', 'o'], true) ? $in['t'] : 'o'; $x = isset($in['x']) && is_int($in['x']) ? $in['x'] & 3 : 0; $m = isset($in['m']) && is_int($in['m']) ? max(0, min(HR_MAXHOOG, $in['m'])) : 0;
+      $t = isset($in['t']) && is_string($in['t']) && in_array($in['t'], ['r', 's', 't', 'i', 'o', 'w'], true) ? $in['t'] : 'o'; $x = isset($in['x']) && is_int($in['x']) ? $in['x'] & 3 : 0; $m = isset($in['m']) && is_int($in['m']) ? max(0, min(HR_MAXHOOG, $in['m'])) : 0;
       foreach (array_slice(isset($in['r']) && is_array($in['r']) ? array_values($in['r']) : [], 0, HR_MAXLEDEN) as $q) {
         if (!is_array($q) || !isset($q[0], $q[1]) || !is_string($q[0]) || !(is_int($q[1]) || is_float($q[1]))) continue;
         $k = hr_lid($db, $tid, $q[0]); if ($k === '') continue; $km = round($q[1], 1); $id = substr(hash('sha256', $b . '|' . $q[0]), 0, 14);
@@ -464,7 +465,7 @@ if ($act === 'opslaan') {
     if (!($km >= 0.5 && $km <= HR_MAXKM)) { $nee[] = [$id, 'km']; continue; }
     $m = isset($r['m']) && (is_int($r['m']) || is_float($r['m'])) ? (int)round(min(99999, max(-1, $r['m']))) : -1;
     if ($m < 0 || $m > HR_MAXHOOG || $m > $km * HR_HOOGPERKM) { $nee[] = [$id, 'hoog']; continue; }
-    $t = isset($r['t']) && is_string($r['t']) && in_array($r['t'], ['r', 's', 't', 'i', 'o'], true) ? $r['t'] : 'o';
+    $t = isset($r['t']) && is_string($r['t']) && in_array($r['t'], ['r', 's', 't', 'i', 'o', 'w'], true) ? $r['t'] : 'o';
     $x = isset($r['x']) && is_int($r['x']) ? $r['x'] & 3 : 0;
     $dkm = $km; $dn = 1; foreach ($u['r'] as $o) if ($o['d'] === $d) { $dkm += $o['k']; $dn++; }
     if ($dn > HR_MAXPERDAG || $dkm > HR_MAXKM) { $nee[] = [$id, 'vol']; continue; }
