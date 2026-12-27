@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<script src="../interface/profiel.js?v=0.415"></script><script src="../steden.js?v=0.415"></script>
+<script src="../interface/profiel.js?v=0.416"></script><script src="../steden.js?v=0.416"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google" content="notranslate">
 <title>Workshops: bouwen, koken en praten over stroom – Hi Happy Electra</title>
@@ -71,6 +71,8 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
 /* 0.402 (John 27-12-2026): rustig voor volwassenen; robot, slingers en felle patronen alleen bij Met je klas */
 .tafel{border:2px solid var(--ink);border-radius:16px;overflow:hidden}.tafel svg{display:block;width:100%;height:auto;max-height:300px}
 .titel{font:800 clamp(28px,7.6vw,44px)/1.15 var(--f-head);letter-spacing:-.02em;margin:18px 0 8px;text-wrap:balance}
+/* 0.416: kaarten blijven wit, dus ook in de donkere stand donkere letters */
+#start .tg{--ink:#1b1433}#start .tg .bol,#start .tg .bol *{color:#fff!important}
 #start .tg,#start .tg:nth-child(odd),#start .tg:nth-child(even){transform:none;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:16px;box-shadow:none;min-height:124px;font-size:18px}
 #start .tg.breed{min-height:84px;font-size:20px}#start .tg.c6{background:var(--sun)}#start .tg .bol{width:44px;height:44px;border:0;background:var(--ink);color:#fff}#start .tg .bol .ic{width:26px;height:26px}#start .tg .bol path[stroke="#fff"]{stroke:var(--ink)}#start .tg .bol .ic [stroke="#fff"]{stroke:var(--ink)}
 #start .eerlijk{border:2px solid var(--ink)}#robotvak{margin:0 0 14px}
@@ -652,7 +654,7 @@ body:not(.klas) .kopband{border-width:2px;border-radius:16px;background:#1b1433}
 
   function applyLang(l){
     if(!WTALEN.includes(l)) l = 'en';
-    if(l !== 'nl' && l !== 'en' && !WTR[l]){ const s = document.createElement('script'); s.src = 'tr_' + l + '.js?v=0.415'; s.onload = () => { if(wens === l) applyLang(l); }; wens = l; s.onerror = () => { if(wens === l) applyLang('en'); }; document.head.appendChild(s); return; }
+    if(l !== 'nl' && l !== 'en' && !WTR[l]){ const s = document.createElement('script'); s.src = 'tr_' + l + '.js?v=0.416'; s.onload = () => { if(wens === l) applyLang(l); }; wens = l; s.onerror = () => { if(wens === l) applyLang('en'); }; document.head.appendChild(s); return; }
     lang = wens = l;
     document.documentElement.lang = lang;
     if(lang !== 'nl' && lang !== 'en') [CITIES, I18N, ROBOT_LINES, ROLES, TEAM, PHASES, STRING_DATA, QUIZ, BOXES, DEFAULT_NOTES].forEach(vul);
@@ -876,7 +878,7 @@ body:not(.klas) .kopband{border-width:2px;border-radius:16px;background:#1b1433}
   if(window.self !== window.top) document.getElementById('naarsite').hidden = true; laadW(); const eersteTaal = wens; applyLang(lang); if(eersteTaal !== lang) applyLang(eersteTaal); toon(history.state && history.state.ws || 'start', false);
 })();
 </script>
-<script src="../snel.js?v=0.415" defer></script>
-<script src="../startknop.js?v=0.415" defer></script>
+<script src="../snel.js?v=0.416" defer></script>
+<script src="../startknop.js?v=0.416" defer></script>
 </body>
 </html>
