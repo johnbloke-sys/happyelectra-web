@@ -22,7 +22,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--tekst);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
 body.typing .nav{display:none}
-body.zoekt #app>*:not(#q):not(#res):not(#pil),body.zoekt .nav,body.zoekt .he-fb,body.zoekt #hefbknop{display:none!important}body.zoekt{padding-bottom:12px}body.zoekt .sp-scroll{max-height:max(190px,calc(var(--vrij,72vh) - 250px))}
+body.zoekt #app>*:not(#q):not(#res):not(#pil):not(.lsdesk2),body.zoekt .lsdesk2 .dcol:first-child>*:not(#q):not(#res):not(#pil),body.zoekt .lsdesk2 .dcol:last-child,body.zoekt .nav,body.zoekt .he-fb,body.zoekt #hefbknop{display:none!important}body.zoekt{padding-bottom:12px}body.zoekt .sp-scroll{max-height:max(190px,calc(var(--vrij,72vh) - 250px))}
 .hint{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:8px 8px 8px 12px;border:2px solid var(--blauw);border-radius:12px;background:rgba(42,120,214,.11);font-size:14px}.hint span{flex:1}.hint button{width:44px;height:44px;border:0;background:transparent;font-size:20px;font-weight:800}
 body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 #app{max-width:560px;margin:0 auto;padding:12px 14px}
@@ -61,7 +61,8 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .groups div.on i{background:var(--gc)!important}.groups div.on{color:var(--tekst);font-weight:700}
 .topcard{display:flex;align-items:center;gap:16px;width:100%;min-height:44px;padding:0;border:0;background:transparent;text-align:left;font-weight:700;margin-bottom:6px}
 .topcard .ico{width:30px;height:30px;flex:none}.topcard{position:relative}.mbadge{position:absolute;left:20px;top:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--groen);color:#fff;font-size:12px;line-height:18px;text-align:center;font-weight:800;padding:0 4px}.topcard small{display:block;font-weight:400;color:var(--zacht);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:340px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .tile{position:relative;min-height:90px;padding:22px 4px 6px;border:2px solid var(--lijn);border-radius:12px;background:var(--wit);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.2}
 .tile .nm{font-weight:700;font-size:15px;word-break:break-word;hyphens:auto}
 .tile .pt{font-size:13px;color:var(--zacht);margin-top:3px}
@@ -97,7 +98,7 @@ details[open] summary::after{transform:rotate(180deg)}
 #px h3{margin:0 0 10px;font-size:19px}
 #px .btn{margin-top:8px}
 .note{width:100%;min-height:96px;padding:10px 12px;border:2px solid var(--lijn);border-radius:12px;background:var(--wit);color:var(--tekst);font:inherit;resize:vertical}
-#toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top,0px));transform:translateX(-50%);max-width:92vw;background:var(--groen);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14.5px;box-shadow:0 6px 20px rgba(0,0,0,.22);z-index:9999;display:none;text-align:center}
+#toast{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom,0px));top:auto;transform:translateX(-50%);max-width:92vw;background:var(--groen);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14.5px;box-shadow:0 6px 20px rgba(0,0,0,.22);z-index:9999;display:none;text-align:center}
 .foot{margin-top:18px;font-size:13px;color:var(--zacht);text-align:center}
 /* ronde C: schakelaars, beweging zonder teller, oogvriendelijke score */
 .swrow{display:flex;align-items:flex-start;gap:12px;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--lijn)}
@@ -243,15 +244,36 @@ input[type=text],select{width:100%;min-height:48px;padding:8px 12px;border:2px s
 .mpbar .btn{margin:0;width:auto;flex:1}.mpbar #mpc{flex:0 1 auto}
 /* maanvak: groot icoon links, tekst rechts */
 .maanvak{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 12px;padding:6px 14px 6px 6px;border:2px solid var(--groen);border-radius:26px;background:var(--wit);color:inherit;font:inherit;text-align:left;cursor:pointer}
-.maanvak .mgroot{width:104px;height:104px;flex:none;display:block}.maanvak .mtxt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:7px;line-height:1.3}.maanvak b{font-size:16.5px}
+.maanvak .mgroot{width:104px;height:104px;flex:none;display:block}.maanvak .mtxt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:7px;line-height:1.3}.maanvak b{font-size:16.5px}.maanvak .mphase{white-space:normal;max-width:100%}
 /* zwevende pil: wat je nu invoert */
 #pil{position:sticky;top:6px;z-index:12;box-sizing:border-box;width:100%;margin:0 0 10px;display:flex;align-items:center;gap:6px;padding:3px 3px 3px 16px;border:2px solid var(--groen);border-radius:26px;background:var(--wit);color:var(--tekst);box-shadow:0 5px 16px rgba(0,0,0,.2)}
 #pil[hidden]{display:none}#pil .pl{flex:1;min-width:0;max-height:92px;overflow-y:auto;font-size:15px;line-height:1.45;overflow-wrap:anywhere;padding:5px 0}#pil .pl span:not(:last-child)::after{content:"·";margin:0 3px 0 7px;color:var(--groent);font-weight:800}
 #pil button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--zacht);display:flex;align-items:center;justify-content:center;cursor:pointer}#pil button svg{width:20px;height:20px}
 [data-big="1"] #pil .pl{font-size:18px}.wtijd{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:8px 0 0;padding:0 14px 0 0;border:0;background:transparent;font-weight:800;font-size:16px;color:var(--tekst)}.wtijd svg{width:18px;height:18px;color:var(--groent);flex:none}.wtijd small{font-weight:600;font-size:14px;color:var(--groent)}.wgrpbox .who small{font-size:14px}#px .tv{display:flex;align-items:center;gap:12px;min-height:46px}#px .tv input{width:26px;height:26px;flex:none;accent-color:var(--groen)}#px input[type=time]{width:100%;min-height:54px;font:inherit;font-size:24px;font-weight:700;padding:6px 12px;border:2px solid var(--lijn);border-radius:12px;background:var(--wit);color:var(--tekst)}
 
-/* 0.281 */
-@media (min-width:900px){.nav{top:0;bottom:auto;border-top:0;border-bottom:2px solid var(--lijn);left:50%;right:auto;transform:translateX(-50%);width:min(560px,100%);padding:8px 6px;border:2px solid var(--lijn);border-top:0;border-radius:0 0 14px 14px}body{padding-top:76px;padding-bottom:24px}[data-big="1"] body{padding-top:86px;padding-bottom:24px}#toast{bottom:24px}[data-big="1"] #toast{bottom:24px}}
+/* 0.281 + opdracht 26: laptop >=900 breed (Invullen links, Overzicht rechts, Start + menu vrij) en Regels weergave */
+.regels{display:flex;flex-direction:column;gap:6px}
+.regel{display:flex;align-items:center;gap:8px;min-height:44px;padding:2px 4px 2px 10px;border:2px solid var(--lijn);border-left:5px solid var(--rg,var(--lijn));border-radius:10px;background:var(--wit)}
+.regel.on{border-color:var(--groen);background:rgba(27,143,106,.11)}
+.regel .rnm{flex:1 1 40%;min-width:0;font-weight:700;font-size:15px;line-height:1.2;overflow-wrap:anywhere}
+.regel .rnm .rbadge{display:inline-block;margin-left:6px;min-width:20px;padding:0 5px;border-radius:10px;background:var(--groen);color:#fff;font-size:12px;text-align:center;line-height:20px}
+.regel .rpt{flex:0 1 auto;font-size:13px;color:var(--zacht);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34%}
+.regel .ract{display:flex;align-items:center;gap:2px;flex:none}
+.regel .ract button{min-width:44px;min-height:44px;border:0;border-radius:10px;background:transparent;font-weight:800;font-size:20px;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.regel .ract button.rplus{color:var(--groent);border:2px solid var(--lijn);background:var(--wit)}
+.regel .ract button.rmin{color:var(--oranje);border:2px solid var(--oranje);background:var(--wit);font-size:18px}
+.regel .ract button.rmore{color:var(--zacht)}
+.regel[data-g="1"]{--rg:#4CAF50}.regel[data-g="2"]{--rg:#F57C00}.regel[data-g="3"]{--rg:#EC407A}.regel[data-g="4"]{--rg:#FBC02D}.regel[data-g="5"]{--rg:#29B6F6}.regel[data-g="6"]{--rg:#8a93a3}
+@media (min-width:900px){
+  #he-startrij{position:fixed!important;top:6px;left:10px;width:auto!important;padding:0!important;z-index:60}
+  .nav{top:0;bottom:auto;border-top:0;border-bottom:2px solid var(--lijn);left:50%;right:auto;transform:translateX(-50%);width:min(480px,calc(100% - 260px));padding:8px 6px;border:2px solid var(--lijn);border-top:0;border-radius:0 0 14px 14px}
+  body{padding-top:76px;padding-bottom:24px}[data-big="1"] body{padding-top:86px;padding-bottom:24px}
+  #toast{bottom:24px;top:auto}[data-big="1"] #toast{bottom:24px;top:auto}
+  #app.lsd{max-width:1180px}
+  .lsdesk2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+  .lsdesk2 .dcol{min-width:0}
+  .lsdesk2 .ov2{grid-template-columns:1fr}
+}
 .mchk{min-height:44px;padding:6px 12px;margin:0 6px 6px 0;border:2px solid var(--lijn);border-radius:12px;background:var(--wit);font-weight:700}.mchk[aria-checked="true"]{border-color:var(--groen);background:rgba(27,143,106,.14)}.mti{display:block;width:100%;min-height:44px;margin:2px 0 8px;padding:6px 10px;border:2px solid var(--lijn);border-radius:12px;background:var(--wit);color:inherit;font:inherit}.moed{margin-top:10px}
 /* 0.279 */
 .tl{list-style:none;margin:6px 0;padding:0}.tl li{padding:4px 0;border-bottom:1px solid var(--lijn);font-size:14px}
@@ -476,10 +498,12 @@ function migrateData(s){
     s.myProducts=s.myProducts.map(function(i){return A[i]||i;}).filter(function(i,x,a){return a.indexOf(i)===x;});
     if(Array.isArray(s.hiddenProducts))s.hiddenProducts=s.hiddenProducts.map(function(i){return A[i]||i;});
     Object.keys(s.stock).forEach(function(i){if(A[i]){s.stock[A[i]]=(s.stock[A[i]]||0)+s.stock[i];delete s.stock[i];}});})();
+  if(s.profile&&typeof s.profile.age==="number"&&s.profile.age<=18)delete s.profile.age;
   if(!s.moonMine||typeof s.moonMine!=="object")s.moonMine={use:false,rows:{bew:true,eten:true,werk:true,rust:true},txt:{}};
   if(s.settings.tilePos!==undefined&&typeof s.settings.tilePos!=="string")delete s.settings.tilePos;   /* 0.363: eigen volgorde van de tegels */
   if(typeof s.settings.timeT!=="boolean")s.settings.timeT=true;   /* 0.279: tegels op tijdstip, standaard aan */
-  ["gluten","big","eye"].forEach(function(k){if(typeof s.settings[k]!=="boolean")s.settings[k]=false;}); /* ronde C: nieuwe schakelaars, standaard uit */
+  ["gluten","big","eye","kcalOn"].forEach(function(k){if(typeof s.settings[k]!=="boolean")s.settings[k]=false;}); /* ronde C + opdracht 26: schakelaars, standaard uit */
+  if(s.settings.viewMode!=="regels")s.settings.viewMode="tegels";
   if(!s.toets||typeof s.toets!=="object"||Array.isArray(s.toets))s.toets={s:"",uit:null,keus:"",oud:null};   /* 0.329: toets van 3 dagen; dagen zelf blijven gewoon in days */
   s.schemaVersion=SCHEMA;
   return s;
@@ -686,10 +710,12 @@ function meerProduct(id,m){var g=m.gr||100,ml=m.ml&&g===100;var s=m.s||"b",f={id
 function keuze(f,g){var v=f.v,k=g/100;return typeof v.kcal==="number"&&typeof v.vv==="number"&&typeof v.na==="number"&&v.kcal*k<=75&&v.vv*k<=1.7&&v.na*k<=200?"d":"w";}
 function applyMeer(){if(!obj(ST.meer))return;Object.keys(ST.meer).forEach(function(id){var m=ST.meer[id];if(!/^LS_F_V\d+$/.test(id)||!m||typeof m.nl!=="string"||!obj(m.v)||D.f.some(function(f){return f.id===id;}))return;var f=meerProduct(id,m);D.f.push(f);FOOD[id]=f;});}
 function meerLaad(){if(window.LS_MEER||MEERLADEN)return;MEERLADEN=1;var sc=document.createElement("script");sc.src="meer.js?v="+LSVER;sc.onload=function(){MEERLADEN=0;fillSearch();};sc.onerror=function(){MEERLADEN=0;sc.remove();};document.head.appendChild(sc);}
+function nlStoreTxt(s){return /\b(Lidl|Albert Heijn|AH|Jumbo|Aldi|Kruidvat|Dirk|Plusmarkt)\b/i.test(String(s||""));}
+function storeHide(f){return landNu()!=="NL"&&!!f&&nlStoreTxt((f.nl||"")+" "+(f.en||""));}
 function meerZoek(q){
   var X=window.LS_MEER;if(!X||gluOn()||q.length<2)return [];
-  var w=zonder(q).split(/\s+/).filter(Boolean),b=zonder(q);
-  return X.f.filter(function(c){if(FOOD["LS_F_V"+c[0]])return false;var h=zonder(c[1]+" "+c[3]+(L==="nl"?"":" "+c[2]));return w.every(function(x){return h.indexOf(x)>=0;});})
+  var w=zonder(q).split(/\s+/).filter(Boolean),b=zonder(q),isNL=landNu()==="NL";
+  return X.f.filter(function(c){if(FOOD["LS_F_V"+c[0]])return false;if(!isNL&&nlStoreTxt(c[1]+" "+c[2]))return false;var h=zonder(c[1]+" "+c[3]+(L==="nl"?"":" "+c[2]));return w.every(function(x){return h.indexOf(x)>=0;});})
     .sort(function(a,c){var n=L==="nl"?1:2;return (zonder(a[n]).indexOf(b)===0?0:1)-(zonder(c[n]).indexOf(b)===0?0:1)||a[n].length-c[n].length;});
 }
 function meerKies(code){
@@ -946,15 +972,17 @@ function moveEnergy(mv){
 function r10(x){return fmt(Math.round(x/10)*10);}
 /* glutenvrij: filter op productnaam (kolom gluten in 05.28: j = ja, s = sporen, n = nee) */
 function gluOn(){return !!(ST.settings&&ST.settings.gluten);}
-function glHide(f){return gluOn()&&f.gl==="j";}
+function kcalOn(){return !!(ST.settings&&ST.settings.kcalOn);}
+function viewMode(){return (ST.settings&&ST.settings.viewMode)==="regels"?"regels":"tegels";}
+function glHide(f){return (gluOn()&&f.gl==="j")||storeHide(f);}
 var GALT={LS_F_136:"LS_F_108"},GFALL=["LS_F_001","LS_F_108","LS_F_152","LS_F_011","LS_F_078"];
 function tilesBase(){
   if(afr())return KTG[K].filter(function(id){return FOOD[id]&&!glHide(FOOD[id]);});
-  if(!gluOn())return D.tiles;
-  var used=D.tiles.filter(function(id){return FOOD[id]&&FOOD[id].gl!=="j";}),res=[];
+  if(!gluOn())return D.tiles.filter(function(id){return FOOD[id]&&!storeHide(FOOD[id]);});
+  var used=D.tiles.filter(function(id){return FOOD[id]&&FOOD[id].gl!=="j"&&!storeHide(FOOD[id]);}),res=[];
   D.tiles.forEach(function(id){
-    var f=FOOD[id];if(f&&f.gl!=="j"){res.push(id);return;}
-    var c=[GALT[id]].concat(GFALL).filter(function(x){return x&&FOOD[x]&&FOOD[x].gl!=="j"&&used.indexOf(x)<0;})[0];
+    var f=FOOD[id];if(f&&f.gl!=="j"&&!storeHide(f)){res.push(id);return;}
+    var c=[GALT[id]].concat(GFALL).filter(function(x){return x&&FOOD[x]&&FOOD[x].gl!=="j"&&!storeHide(FOOD[x])&&used.indexOf(x)<0;})[0];
     if(c){used.push(c);res.push(c);}
   });
   return res;
@@ -1369,9 +1397,9 @@ function coachBox(t){
     +'<p class="small">'+esc(tip)+'</p></div>';
 }
 function numTiles(t){
-  var g=guides();
+  var g=guides(),kc=kcalOn();
   function tl(lab,v,gd){return '<div class="'+scoreCls(v,gd)+'"><small>'+esc(T(lab))+"</small><b>"+fmt(v||0)+"</b>"+(gd?"<span>/ "+fmt(gd)+"</span>":"<span>&nbsp;</span>")+"</div>";}
-  return '<div class="nt">'+tl("LS_T_1145",t.kcal,g.kcal)+tl("LS_T_1146",t.eiw,g.eiw)+tl("LS_T_1147",t.vez,g.vez)+tl(LX("Koolhydraten (g)","Carbohydrates (g)"),t.kh)+"</div>"+coachBox(t)+nutBox(entries(DAY));
+  return '<div class="nt">'+(kc?tl("LS_T_1145",t.kcal,g.kcal):"")+tl("LS_T_1146",t.eiw,g.eiw)+tl("LS_T_1147",t.vez,g.vez)+tl(LX("Koolhydraten (g)","Carbohydrates (g)"),t.kh)+"</div>"+(kc?coachBox(t):"")+nutBox(entries(DAY));
 }
 /* zonebalk: neutrale balk met zachte zone; nooit rood */
 function zoneBar(val,max,lo,hi,label,warm){
@@ -1379,6 +1407,7 @@ function zoneBar(val,max,lo,hi,label,warm){
   return '<div class="zb" role="img" aria-label="'+esc(label)+'"><i class="zn" style="left:'+pc(lo)+'%;width:'+(pc(hi)-pc(lo))+'%"></i><b class="pt'+(warm?" warm":"")+'" style="left:'+pc(val)+'%"></b></div><p class="small zl">'+esc(label)+"</p>";
 }
 function kcalBar(t){
+  if(!kcalOn())return "";
   var g=guides();if(!g.kcal)return "";
   return zoneBar(t.kcal,g.kcal*1.5,g.kcal*0.9,g.kcal*1.1,T("LS_T_1152"),false);
 }
@@ -1485,14 +1514,19 @@ function runFuelBox(){
   h+='<div style="margin-top:8px;padding-top:6px;border-top:1px solid var(--lijn)">'+rfSummary()+'</div></section>';
   return h;
 }
-function below(){return moodBar()+moveTiles()+fold("rfuel",runFuelBox(),false)+fold("burn",burnBox(),false)+fold("note",noteBox(),false);}
+var MOVOPEN=false;
+function below(){
+  var mv='<button class="btn sec" data-act="toggleMov" aria-expanded="'+MOVOPEN+'" style="--k:var(--paars);margin-top:12px">'+ico("loper")+esc(LX("Bewegen en hardlopen","Moving and running"))+"</button>";
+  if(MOVOPEN)mv+='<div style="margin-top:10px">'+moveTiles()+fold("rfuel",runFuelBox(),false)+(kcalOn()?fold("burn",burnBox(),false):"")+"</div>";
+  return mv+moodBar()+fold("note",noteBox(),false);
+}
 /* ---------- 0.363: tegels verschuiven. Eigen stand, want lang indrukken en tikken hebben op Invullen al een betekenis. ---------- */
 var SCHUIF=false,SVK=null;
 function svZin(){return SVK?LX("Tik nu op de nieuwe plek.","Now tap the new place."):LX("Houd een tegel vast en sleep hem. Of tik op een tegel, en tik dan op de nieuwe plek.","Hold a tile and drag it. Or tap a tile, then tap the new place.");}
 function schuifHtml(){
   var ids=tiles(),mine=!!tilesMine(),F=MF().tiles;SVK=null;
   var h='<div class="svkop"><h2>'+esc(LX("Tegels verschuiven","Move tiles"))+'</h2><button class="btn" data-act="svKlaar" style="--k:var(--groen)">'+esc(LX("Klaar","Done"))+'</button></div><p id="svz" role="status">'+esc(svZin())+"</p>";
-  if(mine&&ids.length>16)h+='<p class="small">'+esc(LX("De eerste 16 zie je meteen op Invullen.","You see the first 16 right away when you log."))+"</p>";
+  if(mine&&ids.length>9)h+='<p class="small">'+esc(LX("De eerste 16 zie je meteen op Invullen.","You see the first 16 right away when you log.").replace("16","9"))+"</p>";
   h+='<div class="grid svg" data-svg="eten">'+ids.map(function(id){var f=FOOD[id];return '<button class="tile sv" data-g="'+f.g+'" data-sv="'+id+'" aria-pressed="false"><span class="nm">'+esc(kNaam(f))+"</span></button>";}).join("")+"</div>";
   h+='<h2 class="svh">'+esc(T("LS_T_1223"))+'</h2><div class="grid svg" data-svg="doen">'+F.map(function(id){return '<button class="tile sv" data-g="m" data-sv="'+id+'" aria-pressed="false"><span class="nm">'+esc(id==="steps"?T("LS_T_1224"):id==="other"?T("LS_T_1227"):actName(id))+"</span></button>";}).join("")+"</div>";
   if(tileOrderMode()==="eigen")h+='<div class="actbar"><button class="btn sec" data-act="svAuto" style="--k:var(--lijn)">'+esc(LX("Terug naar de automatische volgorde","Back to the automatic order"))+"</button></div>";
@@ -1545,17 +1579,24 @@ R.counter=function(){
   h+='<input type="search" id="q" class="srch" placeholder="'+esc(T("LS_T_306"))+'" aria-label="'+esc(T("LS_T_306"))+'" autocomplete="off"><div class="spanel" id="res" hidden></div>';
   var catDefs=afr()?GA().map(function(g){return [g,GN(g)];}):[[1,T("LS_T_1448")],[2,T("LS_T_1449")],[3,T("LS_T_1450")],[4,T("LS_T_1451")],[5,T("LS_T_1452")],[6,T("LS_T_1453")]];
   h+='<div class="catchips">'+catDefs.map(function(c){return '<button class="catchip" data-catf="'+c[0]+'" aria-pressed="'+(CATF===c[0])+'" style="--gc:'+GCOL[c[0]-1]+'">'+esc(c[1])+"</button>";}).join("")+'</div>';
-  var allT=tiles(),mineOn=!!tilesMine(),filtT=CATF?allT.filter(function(id){return FOOD[id]&&(FOOD[id].g===CATF||(FOOD[id].gx||[]).indexOf(CATF)>=0);}):allT,shownT=(TALL||!mineOn||CATF)?filtT:filtT.slice(0,16);
-  if(mineOn&&!CATF){var recent={},ri;for(ri=0;ri<7;ri++)entries(shift(DAY,-ri)).forEach(function(e){recent[e.f]=1;});
-    /* 0.378: wat je net invulde of zelf maakte staat er altijd bij, onderaan */
-    shownT=shownT.concat(allT.filter(function(id){return shownT.indexOf(id)<0&&(cnt[id]||id.indexOf("LS_U_")===0);}),Object.keys(recent).filter(function(id){return allT.indexOf(id)<0&&mpOK(id)&&(ST.hiddenProducts||[]).indexOf(id)<0;}));}
-  h+='<div id="tiles"><div class="grid">'+shownT.map(function(id){
-    var f=FOOD[id],c=cnt[id]||0,p=defPortion(f);
-    return '<div class="tile'+(c?" on":"")+'" data-g="'+f.g+'"><button class="tap" data-add="'+id+'" aria-label="'+esc(fname(f)+", "+portionLabel(p))+'"></button><button class="dots" data-pickx="'+id+'" aria-label="'+esc(T("LS_T_845")+": "+fname(f))+'">⋯</button><span class="nm">'+esc(kNaam(f))+'</span><span class="pt">'+esc(portionLabel(p))+"</span>"+(STK()[id]>0?'<span class="st">'+esc(T("LS_T_963",{g:fmtG(STK()[id])}))+"</span>":"")+
-      (c?'<span class="badge">'+c+'</span><button class="minus" data-min="'+id+'" aria-label="'+esc(T("LS_T_806")+": "+fname(f))+'"><span>−</span></button>':"")+"</div>";
-  }).join("")+"</div>";
+  var allT=tiles(),mineOn=!!tilesMine(),filtT=CATF?allT.filter(function(id){return FOOD[id]&&(FOOD[id].g===CATF||(FOOD[id].gx||[]).indexOf(CATF)>=0);}):allT;
+  if(mineOn&&!CATF&&TALL){var recent={},ri;for(ri=0;ri<7;ri++)entries(shift(DAY,-ri)).forEach(function(e){recent[e.f]=1;});
+    filtT=filtT.concat(Object.keys(recent).filter(function(id){return filtT.indexOf(id)<0&&mpOK(id)&&(ST.hiddenProducts||[]).indexOf(id)<0;}));}
+  var shownT=(TALL||CATF)?filtT:filtT.slice(0,9);
+  if(viewMode()==="regels"){
+    h+='<div id="tiles"><div class="regels">'+shownT.map(function(id){
+      var f=FOOD[id],c=cnt[id]||0,p=defPortion(f);
+      return '<div class="regel'+(c?" on":"")+'" data-g="'+f.g+'"><span class="rnm">'+esc(kNaam(f))+(c?'<span class="rbadge">'+c+"</span>":"")+'</span><span class="rpt">'+esc(portionLabel(p))+'</span><span class="ract">'+(c?'<button class="rmin" data-min="'+id+'" aria-label="'+esc(T("LS_T_806")+": "+fname(f))+'">−</button>':"")+'<button class="rplus" data-add="'+id+'" aria-label="'+esc(fname(f)+", "+portionLabel(p))+'">+</button><button class="rmore" data-pickx="'+id+'" aria-label="'+esc(T("LS_T_845")+": "+fname(f))+'">⋯</button></span></div>';
+    }).join("")+"</div>";
+  }else{
+    h+='<div id="tiles"><div class="grid">'+shownT.map(function(id){
+      var f=FOOD[id],c=cnt[id]||0,p=defPortion(f);
+      return '<div class="tile'+(c?" on":"")+'" data-g="'+f.g+'"><button class="tap" data-add="'+id+'" aria-label="'+esc(fname(f)+", "+portionLabel(p))+'"></button><button class="dots" data-pickx="'+id+'" aria-label="'+esc(T("LS_T_845")+": "+fname(f))+'">⋯</button><span class="nm">'+esc(kNaam(f))+'</span><span class="pt">'+esc(portionLabel(p))+"</span>"+(STK()[id]>0?'<span class="st">'+esc(T("LS_T_963",{g:fmtG(STK()[id])}))+"</span>":"")+
+        (c?'<span class="badge">'+c+'</span><button class="minus" data-min="'+id+'" aria-label="'+esc(T("LS_T_806")+": "+fname(f))+'"><span>−</span></button>':"")+"</div>";
+    }).join("")+"</div>";
+  }
   h+='<div class="actbar">';
-  if(mineOn&&allT.length>16&&!CATF)h+='<button class="btn sec" data-act="tall" style="--k:var(--lijn)">'+esc(TALL?T("LS_T_1136"):T("LS_T_1135",{n:allT.length}))+"</button>";
+  if(!CATF&&filtT.length>9)h+='<button class="btn sec" data-act="tall" style="--k:var(--lijn)">'+esc(TALL?T("LS_T_1136"):LX("Meer","More")+" ("+filtT.length+")")+"</button>";
   h+='<button class="btn sec" data-go="mylist" style="--k:var(--groen)">'+esc(LX("Kies je eigen tegels","Choose your own tiles"))+'</button>';
   h+='<button class="btn sec" data-act="routine">'+esc(T("LS_T_305"))+'</button><button class="btn sec" data-act="yesterday">'+esc(T("LS_T_304"))+'</button>';
   h+='<button class="btn sec" data-go="shop" style="--k:var(--lijn)">'+esc(T("LS_T_955"))+"</button>";
@@ -1831,7 +1872,7 @@ R.day=function(){
   h+=tzRegel();
   h+=fold("period",periodBox(),false);
   h+=fold("moon",moonBlock(),false);
-  h+=fold("trend",trendBox(),false);
+  if(kcalOn())h+=fold("trend",trendBox(),false);
   h+='<div style="text-align:right;margin-top:6px"><button class="ibtn" data-info="disc">'+esc(T("LS_T_1393"))+'</button></div>';
   return h;
 };
@@ -1856,7 +1897,7 @@ R.profile=function(){
   function ch(field,val,lab){return '<button data-pf="'+field+'" data-val="'+val+'" aria-pressed="'+(String(p[field])===String(val))+'">'+esc(lab)+"</button>";}
   var h='<section class="rbox kblauw"><h2>'+ico("vraag")+esc(T("LS_T_415"))+"</h2>";
   h+="<p><b>"+esc(T("LS_T_416"))+'</b></p><div class="choice">'+[50,60,70,80].map(function(w){return ch("w",w,w+" kg");}).join("")+'</div><label class="small" for="pw">'+esc(T("LS_T_810"))+'</label><input type="number" id="pw" inputmode="decimal" min="25" max="250" value="'+(p.w||"")+'">';
-  h+="<p style=\"margin-top:14px\"><b>"+esc(T("LS_T_417"))+'</b></p><div class="choice">'+ch("age",16,"14–18")+ch("age",25,"19–30")+ch("age",40,"31–50")+ch("age",57,"51–69")+ch("age",75,T("LS_T_815"))+'</div><label class="small" for="pa">'+esc(T("LS_T_811"))+'</label><input type="number" id="pa" inputmode="numeric" min="12" max="110" value="'+(p.age||"")+'">';
+  h+="<p style=\"margin-top:14px\"><b>"+esc(T("LS_T_417"))+'</b></p><div class="choice">'+ch("age",25,"19–30")+ch("age",40,"31–50")+ch("age",57,"51–69")+ch("age",75,T("LS_T_815"))+'</div><label class="small" for="pa">'+esc(T("LS_T_811"))+'</label><input type="number" id="pa" inputmode="numeric" min="18" max="110" value="'+(p.age||"")+'">';
   h+="<p style=\"margin-top:14px\"><b>"+esc(T("LS_T_851"))+'</b></p><div class="choice">'+[155,165,175,185].map(function(x){return ch("h",x,(x-5)+"–"+(x+4)+" cm");}).join("")+'</div><label class="small" for="ph">'+esc(T("LS_T_852"))+'</label><input type="number" id="ph" inputmode="numeric" min="100" max="230" value="'+(p.h||"")+'">';
   h+="<p style=\"margin-top:14px\"><b>"+esc(T("LS_T_418"))+'</b></p><div class="choice">'+ch("sex","v",T("LS_T_812"))+ch("sex","m",T("LS_T_813"))+ch("sex","x",T("LS_T_814"))+ch("sex","a",T("LS_T_809"))+"</div>";
   h+="<p style=\"margin-top:14px\"><b>"+esc(T("LS_T_1355"))+'</b></p><div class="choice">'+[1.5,2,2.5,3].map(function(d){return ch("dr",d,fmtN(d)+" L");}).join("")+'<button data-pf="dr" data-val="" aria-pressed="'+(!p.dr)+'">'+esc(T("LS_T_1360"))+'</button></div><label class="small" for="pdr">'+esc(T("LS_T_1356"))+'</label><input type="number" id="pdr" inputmode="decimal" step="0.1" min="0.5" max="6" value="'+(p.dr||"")+'"><p class="small">'+esc(T("LS_T_1357"))+"</p>";
@@ -1877,6 +1918,8 @@ R.data=function(){
   var look='<div class="choice one">'+[["auto","LS_T_863"],["light","LS_T_864"],["dark","LS_T_865"]].map(function(x){return '<button data-theme="'+x[0]+'" aria-pressed="'+(th===x[0])+'">'+esc(T(x[1]))+"</button>";}).join("")+"</div>";
   var S=ST.settings||{};
   function sw(key,tk,td){return '<div class="swrow"><div><b>'+esc(T(tk))+'</b>'+kortU(td)+'</div><button class="swb" role="switch" data-set="'+key+'" aria-checked="'+(!!S[key])+'" aria-label="'+esc(T(tk))+'">'+esc(T(S[key]?"LS_T_883":"LS_T_884"))+"</button></div>";}
+  var kcalRow='<div class="swrow"><div><b>'+esc(LX("Calorieën tonen","Show calories"))+'</b><div class="small">'+esc(LX("Calorieën staan standaard uit. Zet dit aan als je kcal wilt zien bij eten, verbrande kcal en het overzicht.","Calories are off by default. Turn this on if you want to see kcal for food, burned kcal and the overview."))+'</div></div><button class="swb" role="switch" data-set="kcalOn" aria-checked="'+(!!S.kcalOn)+'" aria-label="'+esc(LX("Calorieën tonen","Show calories"))+'">'+esc(T(S.kcalOn?"LS_T_883":"LS_T_884"))+"</button></div>";
+  var vm=viewMode(),vmRow='<p style="margin-top:10px"><b>'+esc(LX("Weergave van producten","Product layout"))+'</b></p><div class="choice one"><button data-viewmode="tegels" aria-pressed="'+(vm==="tegels")+'">'+esc(LX("Tegels","Tiles"))+'</button><button data-viewmode="regels" aria-pressed="'+(vm==="regels")+'">'+esc(LX("Regels","Rows"))+'</button></div><p class="small">'+esc(LX("Regels zijn compacte balkjes, zodat er meer op een scherm past.","Rows are compact bars, so more fits on one screen."))+"</p>";
   var rd=(S.rollDays>=1&&S.rollDays<=7)?Math.round(S.rollDays):3,ws=S.weekStart==="zo"?"zo":"ma";
   var fastVal=S.fastOn===false?false:true;
   var fastRow='<div class="swrow"><div><b>'+esc(T("LS_T_1370"))+'</b>'+kortU("LS_T_1371")+'</div><button class="swb" role="switch" data-fastsw="1" aria-checked="'+fastVal+'" aria-label="'+esc(T("LS_T_1370"))+'">'+esc(T(fastVal?"LS_T_883":"LS_T_884"))+"</button></div>";
@@ -1906,8 +1949,8 @@ R.data=function(){
   function kp(i){return '<h2 class="insth" id="in-'+INS[i][0]+'">'+ico(INS[i][1])+esc(T(INS[i][2]))+"</h2>";}
   return '<nav class="inspr" aria-label="'+esc(T("LS_T_1930"))+'">'+INS.map(function(i,n){return '<button data-spr="'+i[0]+'"'+(n?"":' aria-current="true"')+">"+esc(T(i[2]))+"</button>";}).join("")+"</nav>"
     +kp(0)+bx("kblauw",look+sw("big","LS_T_879","LS_T_941"))
-    +kp(1)+bx("kgroen","<p><b>"+esc(T("LS_T_1944"))+"</b></p>"+landKeus()+(afr()?'<p class="small">'+esc(T("LS_T_1960"))+"</p>":"")+gaKnop("mylist","LS_T_1139")+gaKnop("maten","LS_T_1928")+sw("gluten","LS_T_877","LS_T_940")+sw("timeT","LS_T_1266","LS_T_1267")+toRow)
-    +kp(2)+bx("kpaars",sw("waterAdv","LS_T_1368","LS_T_1369")+sw("alcoholOn","LS_T_1424","LS_T_1425")+sw("eye","LS_T_881","LS_T_942")+fastRow+rdRow+wsRow+bsRow)
+    +kp(1)+bx("kgroen","<p><b>"+esc(T("LS_T_1944"))+"</b></p>"+landKeus()+(afr()?'<p class="small">'+esc(T("LS_T_1960"))+"</p>":"")+gaKnop("mylist","LS_T_1139")+gaKnop("maten","LS_T_1928")+vmRow+sw("gluten","LS_T_877","LS_T_940")+sw("timeT","LS_T_1266","LS_T_1267")+toRow)
+    +kp(2)+bx("kpaars",kcalRow+sw("waterAdv","LS_T_1368","LS_T_1369")+sw("alcoholOn","LS_T_1424","LS_T_1425")+sw("eye","LS_T_881","LS_T_942")+fastRow+rdRow+wsRow+bsRow)
     +kp(3)+prof+bx("kblauw",protRow)+moveBox()
     +kp(4)+gegevens
     +kp(5)+bx("kblauw",gaKnop("why","LS_T_932")+'<a class="btn" href="../film/leefstijl.html?lang='+L+'" style="--k:var(--groen);color:inherit;text-decoration:none;display:flex;align-items:center;gap:14px;text-align:left"><img src="../film/kaart/leef-'+({nl:"nl",fr:"fr"}[L]||"en")+'.webp?v=0.408" alt="" width="68" height="120" loading="lazy" style="border-radius:10px;flex:none"><span>'+esc(LX("Kijk de film (1 minuut, met muziek)","Watch the film (1 minute, with music)"))+"</span></a>"+'<p class="small" style="margin-top:12px">'+inl(T("LS_T_507"))+"</p>")+zet
@@ -1942,15 +1985,24 @@ function fitNav(){
     while(sp.scrollWidth>avail&&fs>8){fs-=0.5;sp.style.fontSize=fs+"px";}
   });}catch(e){}
 }
-window.addEventListener("resize",fitNav);
+var LSDESK=window.innerWidth>=900;
+window.addEventListener("resize",function(){fitNav();var d=window.innerWidth>=900;if(d!==LSDESK){LSDESK=d;render();}});
 function render(){
   SOPEN=false;if(SVD)svStop(false);if(SCR!=="counter")SCHUIF=false;
   document.title=T("LS_T_001")+" — Hi Happy Electra";
   var el=document.getElementById("app");
   el.setAttribute("data-scr",SCR);
-  el.innerHTML='<h1 class="vh">'+esc(T("LS_T_001"))+"</h1>"+topbar()+(R[SCR]||R.counter)()+(SCR==="mylist"?mpBar():nav());
-  if(window.HEFB&&HEFB.nodig&&SCR==="day"&&entries(DAY).length>=5){var ni=HEFB.nodig({app:"leefstijl",taal:L,land:KNM[landNu()]?landNu():"",scherm:"overzicht",v:LSVER});if(ni)el.appendChild(ni);}
-  if(window.HEFB&&SCR!=="mylist")el.appendChild(HEFB.knop({taal:L,vers:function(){return {app:"leefstijl",taal:L,land:KNM[landNu()]?landNu():"",scherm:{counter:"invullen",day:"overzicht",data:"instellingen",portion:"portie",shop:"aankopen"}[SCR]||SCR,v:LSVER};}}));
+  var desk=window.innerWidth>=900&&(SCR==="counter"||SCR==="day")&&!SCHUIF;
+  el.classList.toggle("lsd",desk);
+  var bodyHtml;
+  if(desk){
+    var rightHtml=R.day().replace(dayRowHtml(),"");
+    bodyHtml='<div class="lsdesk2"><div class="dcol">'+R.counter()+'</div><div class="dcol">'+rightHtml+"</div></div>";
+  }else{
+    bodyHtml=(R[SCR]||R.counter)();
+  }
+  el.innerHTML='<h1 class="vh">'+esc(T("LS_T_001"))+"</h1>"+topbar()+bodyHtml+(SCR==="mylist"?mpBar():nav());
+  if(window.HEFB&&SCR==="data")el.appendChild(HEFB.knop({taal:L,vers:function(){return {app:"leefstijl",taal:L,land:KNM[landNu()]?landNu():"",scherm:"instellingen",v:LSVER};}}));
   zoekStand(false);fitNav();pilToon();if(SCR==="data")instStand();
 }
 var LSVER="0.408";
@@ -1972,7 +2024,7 @@ function pilTekst(id,g){
 }
 var PILEL=document.getElementById("pil"),PILKL=false;
 function pilToon(){
-  var el=PILEL,app=document.getElementById("app");if(!el||!app)return;var voor=document.getElementById("q")||app.querySelector("h1.vh").nextSibling;if(el.parentNode!==app||el.nextSibling!==voor)app.insertBefore(el,voor);
+  var el=PILEL,app=document.getElementById("app");if(!el||!app)return;var voor=document.getElementById("q")||app.querySelector("h1.vh").nextSibling,par=(voor&&voor.parentNode)||app;if(el.parentNode!==par||el.nextSibling!==voor)par.insertBefore(el,voor);
   var aan=pilVers()&&PIL.day===DAY&&(SCR==="counter"||SCR==="portion"),volg=[],som={};
   if(aan)PIL.l.forEach(function(x){if(!FOOD[x.f])return;if(som[x.f]===undefined){som[x.f]=0;volg.push(x.f);}som[x.f]+=x.g;});
   aan=aan&&volg.length>0;el.hidden=!aan;document.body.classList.toggle("metpil",aan);if(!aan){el.innerHTML="";return;}
@@ -2090,7 +2142,7 @@ document.addEventListener("input",function(e){
   if(e.target&&e.target.id==="rfFood"){RFD.food=e.target.value;return;}
   if(e.target&&(e.target.id==="cn"||e.target.id==="ct")){calPrev();return;}
   if(e.target&&/^(bg|bs|bm)_\d{4}-\d{2}-\d{2}$/.test(e.target.id)){var bk0=e.target.id.slice(3),gv0=parseInt((document.getElementById("bg_"+bk0)||{}).value,10),sv0=parseInt((document.getElementById("bs_"+bk0)||{}).value,10),mv0=parseInt((document.getElementById("bm_"+bk0)||{}).value,10);if(!ST.burns)ST.burns={};var o0={};if(gv0>=500&&gv0<=10000)o0.garmin=gv0;if(sv0>=500&&sv0<=10000)o0.samsung=sv0;if(mv0>=500&&mv0<=10000)o0.manual=mv0;if(Object.keys(o0).length)ST.burns[bk0]=o0;else delete ST.burns[bk0];DIRTY=true;clearTimeout(window.__bt);window.__bt=setTimeout(save,250);return;}
-  if(e.target&&(e.target.id==="pw"||e.target.id==="pa"||e.target.id==="ph"||e.target.id==="pdr"||e.target.id==="ppg")){var pid0=e.target.id,pv0=parseFloat(String(e.target.value||"").replace(",","."));if(!ST.profile)ST.profile={};if(pid0==="pw"){if(pv0>=25&&pv0<=250){ST.profile.w=pv0;PF.w=pv0;}else if(!e.target.value){ST.profile.w=null;PF.w=null;}}if(pid0==="pa"){if(pv0>=12&&pv0<=110){ST.profile.age=Math.round(pv0);PF.age=Math.round(pv0);}else if(!e.target.value){ST.profile.age=null;PF.age=null;}}if(pid0==="ph"){if(pv0>=100&&pv0<=230){ST.profile.h=pv0;PF.h=pv0;}else if(!e.target.value){ST.profile.h=null;PF.h=null;}}if(pid0==="pdr"){if(pv0>=0.5&&pv0<=6){ST.profile.dr=Math.round(pv0*10)/10;PF.dr=Math.round(pv0*10)/10;}else if(!e.target.value){ST.profile.dr=null;PF.dr=null;}}if(pid0==="ppg"){if(pv0>=20&&pv0<=400){ST.profile.protG=Math.round(pv0);}else if(!e.target.value){delete ST.profile.protG;}}DIRTY=true;clearTimeout(window.__pt);window.__pt=setTimeout(save,250);return;}
+  if(e.target&&(e.target.id==="pw"||e.target.id==="pa"||e.target.id==="ph"||e.target.id==="pdr"||e.target.id==="ppg")){var pid0=e.target.id,pv0=parseFloat(String(e.target.value||"").replace(",","."));if(!ST.profile)ST.profile={};if(pid0==="pw"){if(pv0>=25&&pv0<=250){ST.profile.w=pv0;PF.w=pv0;}else if(!e.target.value){ST.profile.w=null;PF.w=null;}}if(pid0==="pa"){if(pv0>=18&&pv0<=110){ST.profile.age=Math.round(pv0);PF.age=Math.round(pv0);}else if(!e.target.value){ST.profile.age=null;PF.age=null;}}if(pid0==="ph"){if(pv0>=100&&pv0<=230){ST.profile.h=pv0;PF.h=pv0;}else if(!e.target.value){ST.profile.h=null;PF.h=null;}}if(pid0==="pdr"){if(pv0>=0.5&&pv0<=6){ST.profile.dr=Math.round(pv0*10)/10;PF.dr=Math.round(pv0*10)/10;}else if(!e.target.value){ST.profile.dr=null;PF.dr=null;}}if(pid0==="ppg"){if(pv0>=20&&pv0<=400){ST.profile.protG=Math.round(pv0);}else if(!e.target.value){delete ST.profile.protG;}}DIRTY=true;clearTimeout(window.__pt);window.__pt=setTimeout(save,250);return;}
   if(e.target&&e.target.id==="sq"){SQ=e.target.value;var sf=document.getElementById("sfind");if(sf)sf.innerHTML=shopFind();}
   if(e.target&&e.target.id==="stp"){var n=parseInt(e.target.value,10);var m=MV();if(n>0&&n<=100000)m.steps=n;else delete m.steps;var el=document.getElementById("stk");if(el)el.textContent=m.steps?T("LS_T_869",{kcal:fmt(stepKcal(m.steps))}):"";DIRTY=true;clearTimeout(window.__st);window.__st=setTimeout(save,300);}
   if(e.target&&e.target.classList&&e.target.classList.contains("note")){var v=e.target.value,nk=e.target.dataset.d||DAY;if(!ST.notes)ST.notes={};if(v.trim())ST.notes[nk]=v;else delete ST.notes[nk];DIRTY=true;clearTimeout(window.__nt);window.__nt=setTimeout(save,300);}
@@ -2196,8 +2248,10 @@ document.addEventListener("click",function(e){
   if(d.del!==undefined){var l2=entries(DAY);dropEntry(l2,+d.del);if(!l2.length)delete ST.days[DAY];save();render();return;}
   if(d.pick){openPicker(d.pick);return;}
   if(d.por!==undefined){var pg0=FOOD[PICK].p[+d.por][2];addEntry(PICK,pg0);if(PT.id!==PICK)PT={id:PICK,n:0,g:0};PT.n++;PT.g+=pg0;render();return;}
+  if(d.viewmode){if(!ST.settings)ST.settings={};ST.settings.viewMode=d.viewmode==="regels"?"regels":"tegels";save();render();return;}
   if(d.pf){if(!ST.profile)ST.profile={};if(d.pf==="dr"){if(d.val===""){delete PF.dr;delete ST.profile.dr;}else{PF.dr=+d.val;ST.profile.dr=+d.val;}var pdr0=document.getElementById("pdr");if(pdr0)pdr0.value=PF.dr||"";}else{var pv1=d.pf==="sex"?d.val:+d.val;PF[d.pf]=pv1;ST.profile[d.pf]=pv1;}if(d.pf==="w"){var pw=document.getElementById("pw");if(pw)pw.value=PF.w||"";}if(d.pf==="age"){var pa=document.getElementById("pa");if(pa)pa.value=PF.age||"";}if(d.pf==="h"){var ph0=document.getElementById("ph");if(ph0)ph0.value=PF.h||"";}save();render();return;}
   switch(d.act){
+    case "toggleMov": MOVOPEN=!MOVOPEN; render(); break;
     case "back": if(!IN_FRAME&&STACK.length){try{history.back();return;}catch(e){}} back(); break;
     case "introNext": var i=INTRO.indexOf(SCR); if(i>=INTRO.length-1){ST.introDone=true;save();STACK=[];SCR="counter";render();}else{SCR=INTRO[i+1];render();} window.scrollTo(0,0); break;
     case "introPrev": var j=INTRO.indexOf(SCR); SCR=INTRO[Math.max(0,j-1)]; render(); window.scrollTo(0,0); break;
@@ -2222,7 +2276,7 @@ document.addEventListener("click",function(e){
     case "addGram": var g=parseFloat(String((document.getElementById("g")||{}).value||"").replace(",",".")); if(g>0&&g<=2000){addEntry(PICK,g);if(PT.id!==PICK)PT={id:PICK,n:0,g:0};PT.n++;PT.g+=g;render();} break;
     case "saveProfile":
       var pw2=parseFloat(String(document.getElementById("pw").value||"").replace(",",".")); if(pw2>=25&&pw2<=250)PF.w=pw2;
-      var pa2=parseInt(document.getElementById("pa").value,10); if(pa2>=12&&pa2<=110)PF.age=pa2;
+      var pa2=parseInt(document.getElementById("pa").value,10); if(pa2>=18&&pa2<=110)PF.age=pa2;
       var ph2=parseFloat(String((document.getElementById("ph")||{}).value||"").replace(",",".")); if(ph2>=100&&ph2<=230)PF.h=ph2;
       var pdr2=parseFloat(String((document.getElementById("pdr")||{}).value||"").replace(",",".")); if(pdr2>=0.5&&pdr2<=6)PF.dr=Math.round(pdr2*10)/10;
       ST.profile={w:PF.w||null,age:PF.age||null,sex:PF.sex||null,h:PF.h||null,dr:PF.dr||null,protPerKg:(ST.profile&&ST.profile.protPerKg)||0.83,protG:(ST.profile&&ST.profile.protG)||null}; save(); toast(T("LS_T_1385")); if(SCR==="profile")back(); else render(); break;
