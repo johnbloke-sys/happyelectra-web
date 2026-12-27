@@ -10,7 +10,7 @@ window.HE_MIJLPALEN=[
  {"d": "2026-12-26", "nl": "Eten verkopen: reken uit wat koken op stroom jou oplevert.", "en": "Selling food: work out what cooking on electricity earns you."},
  {"d": "2026-12-25", "nl": "Elke machine: je ziet of hij al gebruikt wordt, of dat we hem nog moeten bouwen.", "en": "Every machine: you see if it is already used, or if we still have to build it."},
  {"d": "2026-12-24", "nl": "3D: korte films laten zien hoe je de kookapparaten gebruikt.", "en": "3D: short films show how to use the cooking appliances."},
- {"d": "2026-12-24", "nl": "Fit en fun: probeer het nieuwe spel Filehelden, alleen in het Nederlands.", "en": "Fit and fun: try the new game Filehelden, in Dutch only."}
+ {"d": "2026-12-24", "nl": "Fit & Fun: probeer het nieuwe spel Filehelden, alleen in het Nederlands.", "en": "Fit & Fun: try the new game Filehelden, in Dutch only."}
 ];
 /* 0.398 (John 26-12): alles van eerder, achter de knop Toon wat eerder kwam */
 window.HE_MIJLPALEN_EERDER=[
