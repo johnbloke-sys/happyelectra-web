@@ -185,11 +185,11 @@ a{color:var(--indigo)}
 #pagefoot #reset,#pagefoot button[data-r="john"],#pagefoot .btn[data-r="john"]{min-height:56px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important}
 #kennisbtn{min-height:44px!important}
 </style>
-<style>/* 21-11-2026: kop niet meer vast, grijze lijn weg; alleen taal- en licht/donker-knoppen blijven bovenaan staan; SketchUp-knop van het beginscherm weg */
+<style>/* 21-11-2026: kop niet meer vast, grijze lijn weg; alleen taal- en licht/donker-knoppen blijven bovenaan staan */
 header{display:contents!important;position:static!important;border:0!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 header .tools{position:sticky;top:0;z-index:50;background:var(--bg);padding:10px 0 8px;margin:0 0 14px}
 header h1{margin:28px 0 20px;font-size:24.1px!important;line-height:1.2;overflow-wrap:anywhere}header .sub{border:0!important;margin:0 0 20px;padding:0 0 4px}
-#skbtn{display:none!important}</style><style>/* 21-11-2026: knoppen bovenaan even groot; titel groter; startknop gecentreerd */
+</style><style>/* 21-11-2026: knoppen bovenaan even groot; titel groter; startknop gecentreerd */
 header .seg button{font-size:11px!important;line-height:1.2}
 header .seg.lang button{padding-left:2px!important;padding-right:2px!important;letter-spacing:0}
 header .seg{min-height:60px}
@@ -1296,7 +1296,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
  function refresh(){
   if(document.getElementById('panelfocus')&&window.__pfKey&&window.__panelOpen) window.__panelOpen(window.__pfKey);
   relang();
-  if(document.getElementById('earncity')&&window.__earnDC){ document.body.classList.remove('pfon'); document.getElementById('earncity').remove(); window.__earnDC(); }
+  if(document.getElementById('earncity')&&window.__earnDC){ document.body.classList.remove('pfon'); var ended=!!document.getElementById('task-ended'); document.getElementById('earncity').remove(); window.__earnDC(null,ended); }
   add();
  }
  var pend=false; new MutationObserver(function(){ if(pend) return; pend=true; setTimeout(function(){ pend=false; add(); },60); }).observe(document.body,{childList:true,subtree:true});
@@ -1397,7 +1397,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
   var txtDone=!!getLs('wash_taal_done');
   var dcDone=(hhCnt>=5?1:0)+(compCnt>=1?1:0)+(matCnt>=5?1:0)+(waQuotes>=3?1:0)+(matCnt>=50?1:0);
   var totalDone=dcDone+(txtDone?1:0);
-  var totalAvail=9;
+  var totalAvail=8;
 
   var isEur=false; try{ isEur=N||(window.__cur&&window.__cur()==='eur'); }catch(e){} if(!N&&wCity==='kumasi'&&!(window.__cur&&window.__cur()==='eur')) isEur=false;
   function wGhs(v){ return isEur ? ('€ '+(Math.round((v/13)*100)/100).toLocaleString(N?'nl-NL':'en-GB',{minimumFractionDigits:v%13?2:0,maximumFractionDigits:2})) : ('GH₵ '+v.toLocaleString(N?'nl-NL':'en-GB')); }
@@ -1472,10 +1472,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
     T4('Zorgen voor de machine op de binnenplaats: opbergen, elke week controleren en gebruikers helpen.','Look after the machine on the compound: store it, check it every week and help users.','Prendre soin de la machine dans la cour : la ranger, la vérifier chaque semaine et aider les utilisatrices.','Cuidar la máquina en el patio: guardarla, revisarla cada semana y ayudar a las usuarias.')],
    [T4('Vakmensen en eerste testwasvrouwen','Experts and first test washers','Artisans et premières laveuses testeuses','Técnicos y primeras lavanderas de prueba'),
     T4('10 Taken, samen ','10 Tasks, together ','10 tâches, ensemble ','10 tareas, juntas ')+wB(310),
-    T4('Een automonteur en een elektricien keuren de veiligheid; vrouwen doen de eerste proefwas.','A car mechanic and an electrician check safety; women do the first test washes.','Un mécanicien auto et un électricien contrôlent la sécurité ; des femmes font les premiers lavages d’essai.','Un mecánico y un electricista revisan la seguridad; mujeres hacen los primeros lavados de prueba.')],
-   [T4('Tekenen en techniek (op afstand)','Drawing and tech (remote)','Dessin et technique (à distance)','Dibujo y técnica (a distancia)'),
-    T4('Bedrag vooraf afgesproken','Fee agreed in advance','Montant convenu à l’avance','Importe acordado de antemano'),
-    T4('3D-tekeningen en software voor de machines.','3D drawings and software for the machines.','Plans 3D et logiciel pour les machines.','Planos 3D y software para las máquinas.')]
+    T4('Een automonteur en een elektricien keuren de veiligheid; vrouwen doen de eerste proefwas.','A car mechanic and an electrician check safety; women do the first test washes.','Un mécanicien auto et un électricien contrôlent la sécurité ; des femmes font les premiers lavages d’essai.','Un mecánico y un electricista revisan la seguridad; mujeres hacen los primeros lavados de prueba.')]
   ];
   sums.forEach(function(s){
    html+='<div class="tsumcard"><b>'+s[0]+'</b><div class="tsumval">'+s[1]+'</div><small>'+s[2]+'</small></div>';
@@ -1510,11 +1507,6 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
     d:T4('Lees de vragen en teksten op deze pagina na en geef aan welke zinnen niet natuurlijk klinken of beter kunnen. Losse taak, helemaal apart van Data Collection.','Read through the questions and texts on this page and point out sentences that do not sound natural or can be improved. Separate task, unrelated to Data Collection.','Relisez les questions et les textes de cette page et signalez les phrases qui ne sonnent pas naturel ou peuvent être améliorées. Tâche séparée, indépendante de la collecte de données.','Revisa las preguntas y textos de esta página e indica qué frases no suenan naturales o pueden mejorar. Tarea separada de la recolección de datos.'),
     prog:txtDone?T4('✓ Gedaan','✓ Done','✓ Fait','✓ Hecho'):T4('Open (0/1)','Open (0/1)','Ouvert (0/1)','Abierta (0/1)'),pct:txtDone?100:0,done:txtDone,
     btn:T4('Start TEXT-T1 ▶','Start TEXT-T1 ▶','Démarrer TEXT-T1 ▶','Iniciar TEXT-T1 ▶')},
-   {id:'sketchup',num:'SKETCH-T1',cls:'remote',amt:T4('Vaktarief × tijd','Craft rate × time','Tarif métier × temps','Tarifa de oficio × tiempo'),meta:T4('Op afstand · vooraf afgesproken','Remote · agreed in advance','À distance · convenu à l’avance','A distancia · acordado antes'),
-    t:T4('SketchUp Tekenaar (3D-machines)','SketchUp Drawer (3D machines)','Dessinateur SketchUp (machines 3D)','Dibujante SketchUp (máquinas 3D)'),
-    d:T4('Teken de pers, wasmachine, Solar Naai-Hub en kookapparaten netjes in SketchUp. Alle maten en 3D-voorbeelden staan al klaar.','Draw the press, washing machine, Solar Sewing Hub and cooking devices neatly in SketchUp. All measurements and 3D examples are ready.','Dessine proprement la presse, la machine à laver et les appareils de cuisine dans SketchUp. Toutes les mesures et les modèles 3D sont prêts.','Dibuja la prensa, la lavadora y los equipos de cocina en SketchUp. Todas las medidas y ejemplos 3D están listos.'),
-    prog:T4('Open','Open','Ouvert','Abierta'),pct:0,done:false,
-    btn:T4('Bekijk SketchUp-ticket ▶','View SketchUp ticket ▶','Voir la tâche SketchUp ▶','Ver tarea SketchUp ▶')},
    {id:'jong_gh',num:'BUILD-T1',cls:'market',amt:T4('Alle bouwtaken: ','All building tasks: ','Toutes les tâches de construction : ','Todas las tareas de construcción: ')+wB(5597),meta:cKort+' · '+C.pay+T4(' per afgerond ticket',' per completed ticket',' par tâche terminée',' por tarea completada'),
         t:T4('Meebouwen aan de zonne-wasmachine en de pers ('+cKort+')','Build the solar washing machine and the press ('+cKort+')','Construire la machine à laver solaire et la presse ('+cKort+')','Construir la lavadora solar y la prensa ('+cKort+')'),
     d:T4('Bouw in tweetallen aan het stalen frame (bouten, niet lassen), de ton, de pers en de elektra — stap voor stap per goedgekeurd ticket. Ook voor de Solar Naai-Hub zijn bouwers nodig: paneel op het dak, kast met accu en motoren aan naaimachines. Dat bedrag volgt na de prijsmetingen.','Build in pairs on the steel frame (bolted, no welding), drum, press and wiring — step by step per approved ticket. The Solar Sewing Hub needs builders too: panel on the roof, battery box and motors on sewing machines. That amount follows after the price checks.','Construisez en binôme le cadre en acier (boulonné, sans soudure), le tambour, la presse et le câblage — étape par étape par tâche approuvée. Le Hub Couture Solaire (modèle) a aussi besoin de constructeurs : panneau sur le toit, coffre à batterie et moteurs sur les machines à coudre. Ce montant suivra après les relevés de prix.','Construye en pareja el marco de acero (atornillado, sin soldar), el tambor, la prensa y el cableado — paso a paso por tarea aprobada. El Hub de Costura Solar (diseño) también necesita constructores: panel en el techo, caja de batería y motores en máquinas de coser. Ese importe se fijará tras medir los precios.'),
@@ -1545,15 +1537,15 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
    btn.onclick=function(){
     if(window.__panelClose) window.__panelClose(true); else { open=null; fill(); }
      if(c.id==='aanmeld'&&window.__earnDC){ var _wc=wCity||'kumasi'; window.__earnDC(_wc); if(window.__heRouter&&!window.__heRouter.busy()) window.__heRouter.push('data-collector/'+_wc); return; }
-     if(c.id!=='sketchup'&&c.id!=='taal_ticket'&&window.__goRole){ var _wc2=wCity||'kumasi', _rm={jong_gh:'build/'+_wc2,ondernemer:'enterprise/'+_wc2,jong_nl:'build-nl'}; window.__goRole(c.id, c.id==='jong_nl'?'nl':'af', _wc2); if(window.__heRouter&&!window.__heRouter.busy()&&_rm[c.id]) window.__heRouter.push(_rm[c.id]); return; } /* 0.85: eerst regio en stad, dan de rol (knoppen deden niets vanaf een vers scherm) */
+     if(c.id!=='taal_ticket'&&window.__goRole){ var _wc2=wCity||'kumasi', _rm={jong_gh:'build/'+_wc2,ondernemer:'enterprise/'+_wc2,jong_nl:'build-nl'}; window.__goRole(c.id, c.id==='jong_nl'?'nl':'af', _wc2); if(window.__heRouter&&!window.__heRouter.busy()&&_rm[c.id]) window.__heRouter.push(_rm[c.id]); return; } /* 0.85: eerst regio en stad, dan de rol (knoppen deden niets vanaf een vers scherm) */
     try{ var sk=document.querySelector('#tour:not([hidden]) [data-tv="skip"]'); if(sk) sk.click(); }catch(e){}
     if(c.id==='taal_ticket'){
      if(window.__openTextTicket){ window.__openTextTicket(); if(window.__heRouter&&!window.__heRouter.busy()) window.__heRouter.push('work-with-us/check-texts'); return; }
     }
-    var src=c.id==='sketchup'?document.getElementById('skbtn'):document.querySelector('#rolegroups .role[data-r="'+c.id+'"]');
+    var src=document.querySelector('#rolegroups .role[data-r="'+c.id+'"]');
     var blocked=!!(src&&src.disabled);
-    if(src&&!blocked){ if(c.id==='sketchup'){ if(src.getAttribute('aria-pressed')!=='true') src.click(); if(window.__heRouter&&!window.__heRouter.busy()) window.__heRouter.push('work-with-us/sketchup'); } else src.click(); }
-    try{ var m=document.getElementById('main'); var tg=blocked?document.getElementById('rolegroups'):(c.id==='sketchup'?document.getElementById('roledia'):null); (tg||document.querySelector('h1')||m).scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){}
+    if(src&&!blocked) src.click();
+    try{ var m=document.getElementById('main'); var tg=blocked?document.getElementById('rolegroups'):null; (tg||document.querySelector('h1')||m).scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){}
    };
    tb.appendChild(elT);
   });
@@ -3959,7 +3951,7 @@ const FAQ_GROUPS = () => NL() ? [
     ["Wat ga ik bouwen en leer ik er iets van?", "Je bouwt in tweetallen aan het stalen frame (alles met bouten, geen lassen), de ton, de Natte Kleding Pers en de zonnetechniek. Zo leer je een echt vak met zonnestroom en techniek."],
     ["Hoe werkt de vergoeding bij het bouwen?", "Elke bouwklus is opgedeeld in kleine taken met vooraf een vaste vergoeding per goedgekeurde taak (gebaseerd op lokale vaktarieven)."],
     ["Moet ik zelf duur gereedschap hebben?", "Nee. Het project betaalt het gereedschap: we huren een boormachine, of kopen er een tweedehands als huren niet kan. Ook boortjes voor staal en handgereedschap koopt het project. Het gereedschap blijft van het project en wordt veilig opgeborgen, zodat de volgende bouwers het ook kunnen gebruiken."],
-    ["Kan ik ook vanuit huis of Nederland meedoen?", "Ja! Vanuit huis kun je teksten nakijken in jouw taal (TEXT-T1), 3D-tekeningen maken in SketchUp (SKETCH-T1) of meedenken aan software en techniek."],
+    ["Kan ik ook vanuit huis of Nederland meedoen?", "Ja! Vanuit huis kun je teksten nakijken in jouw taal (TEXT-T1) of meedenken aan software en techniek."],
     ["Wat als er tijdens het bouwen een fout gebeurt?", "Eerlijk melden wordt beloond, niet gestraft. Wie iets bouwt maakt soms een fout; door het direct te melden lossen we het samen veilig op."]
   ]},
   {t:"Donateur, organisatie of fonds", qs:[
@@ -4012,7 +4004,7 @@ const FAQ_GROUPS = () => NL() ? [
     ["What will I build and what do I learn?", "You build in pairs on the steel frame (all bolted, no welding), drum, Wet Clothes Press and solar wiring. You learn a real trade in solar technology and engineering."],
     ["How does payment work for building?", "Every job is split into small tasks with a fixed fee agreed in advance per approved task (based on local craft rates)."],
     ["Do I need my own expensive tools?", "No. The project pays for the tools: we rent a drill, or buy a second-hand one if renting is not possible. The project also buys steel drill bits and hand tools. The tools stay with the project and are stored safely, so the next builders can use them too."],
-    ["Can I also help from home or the Netherlands?", "Yes! From home you can check texts in your language (TEXT-T1), create 3D drawings in SketchUp (SKETCH-T1), or help with software and engineering."],
+    ["Can I also help from home or the Netherlands?", "Yes! From home you can check texts in your language (TEXT-T1) or help with software and engineering."],
     ["What if a mistake happens while building?", "Honest reporting is rewarded, not punished. Anyone who builds makes mistakes sometimes; reporting it straight away lets us fix it safely together."]
   ]},
   {t:"Donor, organisation or fund", qs:[
@@ -6921,7 +6913,7 @@ window.__johnJump=function(mode){
   };
   document.addEventListener('click',function(e){ if(e.isTrusted&&e.target.closest&&e.target.closest('#cityseg button')){ try{ sessionStorage.setItem('he_stad_gekozen','1'); }catch(_){} } },true);
   window.__setReg = function(r){ if(reg!==r) setReg(r); }; /* 0.305: voor 'Waar woon je?' vóór de film */
-  window.__earnDC = function(city){
+  window.__earnDC = function(city,taskEnded){
     if(window.__panelClose && document.getElementById('panelfocus')) window.__panelClose(true);
     if(reg!=="af") setReg("af");
     function go(){
@@ -6940,6 +6932,12 @@ window.__johnJump=function(mode){
         +'<div class="ecbox"><h3>'+(nl?'Betaalde taken':'Paid tasks')+'</h3><p>'+(nl?'In welke stad woon je?':'Which city do you live in?')+'</p>'
         +'<div class="ecopts">'
         +'</div></div>'; /* 0.91 (verzoek John): zelfde lichte, bekaderde stijl als de andere schermen */
+      if(taskEnded){
+        var notice=document.createElement('p');
+        notice.id='task-ended';
+        notice.textContent=nl?'Deze taak is gestopt. Bekijk de andere taken.':'This task has ended. See the other tasks.';
+        ov.querySelector('h3').after(notice);
+      }
       document.body.appendChild(ov); document.body.classList.add('pfon'); window.scrollTo(0,0);
       if(window.__heRouter&&!window.__heRouter.busy()) window.__heRouter.push('earn');
       function shut(){ ov.remove(); document.body.classList.remove('pfon'); }
@@ -8128,7 +8126,6 @@ grpMeer(adT("4. Water en afvalwater","4. Water and wastewater"),[
       adT("Data Collectors zoeken","Finding Data Collectors"),
       adT("Interviews met jongvolwassenen","Interviews with young adults"),
       adT("De beste binnenplaatsen zoeken","Finding the best compounds"),
-      adT("John tekent de machines in SketchUp (een tekenprogramma voor 3D-tekeningen; de gratis versie werkt in je browser, kijk op sketchup.com), als het potentieel bewezen is","John draws the machines in SketchUp (a 3D drawing tool; the free version works in your browser, see sketchup.com), once the potential is proven"),
       adT("We houden rekening met lokale feestdagen, ramadan, kerkdagen en familiegebeurtenissen; de planning schuift rustig mee","We take into account local holidays, Ramadan, church days and family events; the schedule shifts along calmly"),
       adT("Waslijnen, als kennismaking","Washing lines, as an introduction"),
       adT("Een paar teilen","A few wash tubs"),
@@ -8402,8 +8399,8 @@ const DIAS=nl=>[ /* 0.99: onze stijl: korte blokken, vet voor kernwoorden, lijst
   p:nl?["We beginnen met <b>Data Collectors</b> uit de buurt.","Elke volgende machine komt pas als de vorige zich <b>in de praktijk bewezen</b> heeft, één tegelijk.","<b>Kies hieronder wie jij bent</b>, dan vertellen we wat dit voor jou betekent."]
       :["We start with <b>Data Collectors</b> from the neighbourhood.","Each next machine only comes once the previous one has <b>proven itself in practice</b>, one at a time.","<b>Choose below who you are</b>, and we tell you what this means for you."]}];
 function css(){ if(document.getElementById("tourcss")) return; const st=document.createElement("style"); st.id="tourcss";
- st.textContent='body.touron .cityrow,body.touron #rolegroups,body.touron #skbtn,body.touron #citynote,body.touron #intro{display:none!important}#tour{margin:10px auto 14px;max-width:720px;width:100%;padding:14px;border:3px solid var(--indigo,#2a3a8f);border-radius:12px;background:var(--indigo-soft,#eef0fb);display:flex;flex-direction:column;min-height:480px;box-sizing:border-box}#tour .tvis{height:auto;min-height:195px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:14px 0 18px;padding:8px 0}#tour .tvis svg{max-height:215px;max-width:100%;height:auto}#tour h3{margin:12px 0 8px;font-size:1.15rem}#tour .tic{font-size:2.6rem;line-height:1;color:var(--sun)}#tour p{margin:6px 0;font-size:15.5px;line-height:1.5}#tour .tnav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:14px}#tour .tnav button{min-height:44px}#tour .tdots{display:flex;gap:8px;flex-basis:100%;justify-content:center;margin:4px 0 0}#tour .tdots i{width:10px;height:10px;border-radius:50%;background:#c5c9dd;display:inline-block}#tour .tdots i.on{background:var(--indigo,#2a3a8f)}#tour .tskip{background:none;border:0;text-decoration:underline;cursor:pointer;font:inherit;padding:0 4px}#tourbtn{display:block;margin:6px 0 10px}#tour .timg{display:block;text-align:center;text-decoration:none;color:inherit}#tour .timg img{max-width:100%;max-height:195px;height:auto;margin:6px auto}#tour .timg span{display:inline-flex;align-items:center;justify-content:center;margin-top:10px;font-size:13.5px;text-decoration:underline}'+
- '#roledia{margin:10px 0 14px;padding:14px;border:3px solid var(--indigo,#2a3a8f);border-radius:12px;background:var(--indigo-soft,#eef0fb)}#roledia h3{margin:2px 0 8px}#roledia p{margin:6px 0;font-size:15.5px;line-height:1.5}#roledia button,#roledia .btn{min-height:44px;margin-top:8px}#roledia .skopts{display:flex;flex-direction:column;gap:6px}#roledia .skopts .btn[aria-pressed=true]{background:var(--indigo,#2a3a8f);color:#fff}#roledia .skown input{font:inherit;padding:6px;min-height:40px;flex:1;min-width:0;max-width:100%}#roledia .skown{display:flex;gap:6px;align-items:center}#roledia .naaidt{margin:10px 0;border:1px solid #c5c9dd!important;border-radius:14px;padding:2px 14px 6px!important;box-shadow:none!important}#roledia .naaidt ol,#roledia .naaidt ul{padding-left:20px;margin:6px 0}#roledia .naaidt summary{min-height:44px;display:flex;align-items:center;cursor:pointer}#roledia .naaidt summary::after{content:"▾";margin-left:auto;padding:0 6px}#roledia .naaidt[open] summary::after{content:"▴"}#roledia .naaidt li{margin:6px 0}body.rdon #knobswrap,body.rdon #washwrap,body.rdon #askwrap,body.rdon #meanswrap,body.rdon #storywrap,body.rdon #nextwrap{display:none!important}';
+ st.textContent='body.touron .cityrow,body.touron #rolegroups,body.touron #citynote,body.touron #intro{display:none!important}#tour{margin:10px auto 14px;max-width:720px;width:100%;padding:14px;border:3px solid var(--indigo,#2a3a8f);border-radius:12px;background:var(--indigo-soft,#eef0fb);display:flex;flex-direction:column;min-height:480px;box-sizing:border-box}#tour .tvis{height:auto;min-height:195px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:14px 0 18px;padding:8px 0}#tour .tvis svg{max-height:215px;max-width:100%;height:auto}#tour h3{margin:12px 0 8px;font-size:1.15rem}#tour .tic{font-size:2.6rem;line-height:1;color:var(--sun)}#tour p{margin:6px 0;font-size:15.5px;line-height:1.5}#tour .tnav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:14px}#tour .tnav button{min-height:44px}#tour .tdots{display:flex;gap:8px;flex-basis:100%;justify-content:center;margin:4px 0 0}#tour .tdots i{width:10px;height:10px;border-radius:50%;background:#c5c9dd;display:inline-block}#tour .tdots i.on{background:var(--indigo,#2a3a8f)}#tour .tskip{background:none;border:0;text-decoration:underline;cursor:pointer;font:inherit;padding:0 4px}#tourbtn{display:block;margin:6px 0 10px}#tour .timg{display:block;text-align:center;text-decoration:none;color:inherit}#tour .timg img{max-width:100%;max-height:195px;height:auto;margin:6px auto}#tour .timg span{display:inline-flex;align-items:center;justify-content:center;margin-top:10px;font-size:13.5px;text-decoration:underline}'+
+ '#roledia{margin:10px 0 14px;padding:14px;border:3px solid var(--indigo,#2a3a8f);border-radius:12px;background:var(--indigo-soft,#eef0fb)}#roledia h3{margin:2px 0 8px}#roledia p{margin:6px 0;font-size:15.5px;line-height:1.5}#roledia button,#roledia .btn{min-height:44px;margin-top:8px}#roledia .naaidt{margin:10px 0;border:1px solid #c5c9dd!important;border-radius:14px;padding:2px 14px 6px!important;box-shadow:none!important}#roledia .naaidt ol,#roledia .naaidt ul{padding-left:20px;margin:6px 0}#roledia .naaidt summary{min-height:44px;display:flex;align-items:center;cursor:pointer}#roledia .naaidt summary::after{content:"▾";margin-left:auto;padding:0 6px}#roledia .naaidt[open] summary::after{content:"▴"}#roledia .naaidt li{margin:6px 0}body.rdon #knobswrap,body.rdon #washwrap,body.rdon #askwrap,body.rdon #meanswrap,body.rdon #storywrap,body.rdon #nextwrap{display:none!important}';
  document.head.appendChild(st); }
 function host(){ const cr=document.querySelector(".cityrow"); return cr&&cr.parentNode?cr:null; }
 function draw(){ css(); const cr=host(); if(!cr) return; const nl=isNL();
@@ -8467,21 +8464,13 @@ const RD={ /* 20-11-2026: vloeiende tekst (besluit John) */
         es:["Construir juntos", "¿Quieres pensar y construir con nosotros?\n\nNo construimos alta tecnología cara, sino **aparatos sencillos y resistentes** que se pueden fabricar y reparar en el lugar.\n\nAyudas con tu tiempo y tus ideas: dibujos, software o una mejora práctica. Eso ya es posible ahora, durante la preparación.\n\nPrimero te hacemos unas preguntas cortas sobre tu tiempo y tu talento."],
         sw:["Jenga pamoja nasi", "Je, unataka kufikiri na kujenga pamoja nasi?\n\nHatujengi teknolojia ghali ya hali ya juu, bali **vifaa rahisi na imara** vinavyoweza kutengenezwa na kurekebishwa hapohapo.\n\nUnasaidia kwa muda na mawazo yako: michoro, programu au uboreshaji wa vitendo. Hilo linawezekana sasa, wakati wa maandalizi.\n\nKwanza tunakuuliza maswali machache mafupi kuhusu muda na kipaji chako."],
         tw:["Si ka yɛn ho", "Wopɛ sɛ wo ne yɛn dwene na yɛsi bom?\n\nYɛnsi mfiridwuma a ne bo yɛ den, na mmom **nneɛma a ɛyɛ mmerɛw na ɛyɛ den** a wobetumi ayɛ na wɔasiesie wɔ ha ara.\n\nWode wo bere ne w’adwene boa: mfonini, kɔmputa nhyehyɛe anaa nsakrae pa bi. Ɛno betumi ayɛ seesei ara, bere a yɛresiesie yɛn ho yi.\n\nDi kan no, yɛbɛbisa wo nsɛmmisa tiaa kakra fa wo bere ne wo talɛnt ho."],
-        su:["Ti won xɔn", "I waxi miride nun tide won xɔn ba?\n\nMuxu mu tɛknoloji xɔrɔxɔ sare gbo tima, koni **sɛɛ dɔnxɔɛ sɛnbɛmae** naxee nɔma rafalade nun yailande be.\n\nI malima i xa waxati nun i xa miriyae ra: sawuranyie, lɔgisiyɛli xa na mu yailanyi fanyi nde. Na nɔma rabade iki, yailanyi waxatini ito.\n\nA fɔlɔ, muxu maxɔrinyi dɔnxɔɛ ndee tima i ma i xa waxati nun i xa fe kolonyi xa fe ma."]},
- sketchup:{nl:["Tekenen in SketchUp, tegen betaling","We zoeken mensen die onze machines netjes in SketchUp tekenen: de pers, de wasmachine, de Solar Naai-Hub en de kookapparaten.\n\n• **Alle maten staan al klaar:** in onze maatlijst en in de draaibare 3D-tekening.\n• **Vaste vergoeding vooraf:** de tijd van een vakman maal het uurtarief, vooraf samen afgesproken.\n\nEerst willen we weten hoeveel ervaring je hebt."],
-          en:["Drawing in SketchUp, paid","We are looking for people who neatly draw our machines in SketchUp: the press, the washing machine, the Solar Sewing Hub and the cooking devices.\n\n• **All sizes are ready:** in our measurement list and in the rotatable 3D drawing.\n• **Fixed fee agreed in advance:** a craftsman’s time times the hourly rate, agreed together upfront.\n\nFirst we want to know how much experience you have."]}};
+        su:["Ti won xɔn", "I waxi miride nun tide won xɔn ba?\n\nMuxu mu tɛknoloji xɔrɔxɔ sare gbo tima, koni **sɛɛ dɔnxɔɛ sɛnbɛmae** naxee nɔma rafalade nun yailande be.\n\nI malima i xa waxati nun i xa miriyae ra: sawuranyie, lɔgisiyɛli xa na mu yailanyi fanyi nde. Na nɔma rabade iki, yailanyi waxatini ito.\n\nA fɔlɔ, muxu maxɔrinyi dɔnxɔɛ ndee tima i ma i xa waxati nun i xa fe kolonyi xa fe ma."]}};
 RD.giver_gh=RD.giver; RD.jong_gh=RD.jong_nl;
 RD.scout={nl:["Data Collector: aan de slag","**Welkom terug!**\n\nKies hieronder je wijk en open meteen een taak.\n\n• **Vaste vergoeding** via MoMo voor elke taak\n• **Korte afspraken** die je altijd kunt teruglezen\n• **Alles blijft bewaard** op je telefoon, ook zonder internet op straat"],
           en:["Data Collector: let\u2019s get started","**Welcome back!**\n\nPick your area below and open a task straight away.\n\n• **Fixed fee** via MoMo for every task\n• **Short agreements** you can always read again\n• **Everything is saved** on your phone, also without internet on the street"]};
 const SEEN={}; let CUR="";
-let LASTR="", SKA="";
-function skForm(nl){ const O=nl?["Ik begin net","Ik heb al een paar tekeningen gemaakt","Ik teken regelmatig","Ik teken voor mijn werk"]:["I am just starting","I have made a few drawings","I draw regularly","I draw for my work"];
- const body=encodeURIComponent((nl?"Hoi John,\n\nIk wil tegen betaling tekenen in SketchUp.\nMijn ervaring: ":"Hi John,\n\nI would like to draw in SketchUp for a fee.\nMy experience: ")+(SKA||"…")+"\n\n");
- return '<p><b>'+(nl?"Hoeveel ervaring heb je met SketchUp?":"How much experience do you have with SketchUp?")+'</b></p><div class="skopts">'+O.map(o=>'<button type="button" class="btn" data-ska="'+o+'" aria-pressed="'+(SKA===o)+'">'+o+'</button>').join("")+'<label class="skown">'+(nl?"Anders, namelijk":"Other, namely")+' <input type="text" id="skown" value="'+(O.includes(SKA)?"":SKA.replace(/"/g,""))+'"></label></div>'+
-  '<p><a href="3d.html" target="_blank" rel="noopener">'+(nl?"Bekijk eerst de 3D-tekeningen (~1,6 MB)":"First look at the 3D drawings (~1.6 MB)")+'</a></p><a class="btn primary" id="skmail" href="mailto:happyelectra.africa@gmail.com?subject='+encodeURIComponent(nl?"Tekenen in SketchUp":"Drawing in SketchUp")+'&body='+body+'">'+(nl?"Stuur je antwoord naar John":"Send your answer to John")+'</a> <button type="button" class="btn" id="skclose">'+(nl?"Sluiten":"Close")+'</button>'; }
-function skBtn(){ const rg=document.getElementById("rolegroups"); if(!rg) return; let b=document.getElementById("skbtn"); if(!b){ b=document.createElement("button"); b.id="skbtn"; b.type="button"; b.className="advbtn"; b.style.cssText="display:block;margin:10px 0"; b.onclick=()=>{ const on=b.getAttribute("aria-pressed")!=="true"; b.setAttribute("aria-pressed",String(on)); LASTR=on?"sketchup":""; delete SEEN.sketchup; roleDia(); if(on) setTimeout(()=>{ const d=document.getElementById("roledia"); if(d) d.scrollIntoView({behavior:"smooth",block:"start"}); },60); }; }
- if(b.previousElementSibling!==rg) rg.after(b); const t=isNL()?"Ik wil tegen betaling tekenen in SketchUp":"I want to draw in SketchUp for a fee"; if(b.dataset.t!==t){ b.dataset.t=t; b.innerHTML='<span class="bigic" aria-hidden="true">'+HIC.bouw+'</span> '; b.appendChild(document.createTextNode(t)); } }
-function curRole(){ if(LASTR==="sketchup"){ const b=document.getElementById("skbtn"); return b&&b.getAttribute("aria-pressed")==="true"?"sketchup":""; } if(!LASTR) return ""; const b=LASTR==="was0"?document.getElementById("washbtn"):LASTR==="naai0"?document.getElementById("naaibtn"):document.querySelector('#rolegroups [data-r="'+LASTR+'"][aria-pressed="true"]'); return b&&b.getAttribute("aria-pressed")==="true"?LASTR:""; }
+let LASTR="";
+function curRole(){ if(!LASTR) return ""; const b=LASTR==="was0"?document.getElementById("washbtn"):LASTR==="naai0"?document.getElementById("naaibtn"):document.querySelector('#rolegroups [data-r="'+LASTR+'"][aria-pressed="true"]'); return b&&b.getAttribute("aria-pressed")==="true"?LASTR:""; }
 function rdMd(t){ /* 0.98: witregels, opsommingen en **vet** in de introschermen */ t=String(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'); return t.split('\n\n').map(function(bl){ var ls=bl.split('\n'); if(ls.every(function(l){return l.indexOf('• ')===0})) return '<ul>'+ls.map(function(l){return '<li>'+l.slice(2)+'</li>'}).join('')+'</ul>'; var h=ls[0]; if(ls.length>1&&ls.slice(1).every(function(l){return l.indexOf('• ')===0})) return '<p>'+h+'</p><ul>'+ls.slice(1).map(function(l){return '<li>'+l.slice(2)+'</li>'}).join('')+'</ul>'; return '<p>'+ls.join('<br>')+'</p>'; }).join(''); }
 function stadGekozen(){ try{ return sessionStorage.getItem("he_stad_gekozen")==="1" && !!document.querySelector('#cityseg button[aria-pressed="true"]'); }catch(e){ return false; } }
 function roleDia(){ css(); if(window.__skipRoleDia){ const d0=document.getElementById("roledia"); if(d0) d0.hidden=true; document.body.classList.remove("rdon"); LASTR=""; return; } const r=curRole(), cr=host(); let d=document.getElementById("roledia");
@@ -8490,13 +8479,12 @@ function roleDia(){ css(); if(window.__skipRoleDia){ const d0=document.getElemen
  const sec=cr.parentNode; if(d.previousElementSibling!==sec) sec.parentNode.insertBefore(d,sec.nextSibling);
  const nl=isNL(), hasSt=stadGekozen(), _cb=hasSt?document.querySelector('#cityseg button[aria-pressed="true"]'):null, _C=hasSt?((window.__DCSTAD&&window.__DCSTAD[(_cb&&_cb.dataset.c)||'kumasi'])||{sym:'GH₵',pay:'MoMo'}):{sym:'€',pay:nl?'mobiel geld':'mobile money'}, _sy=(nl||!hasSt||(window.__cur&&window.__cur()==='eur'))?'€':_C.sym, x=RD[r][nl?"nl":((window.curUILang&&RD[r][window.curUILang()])?window.curUILang():"en")].map(function(t){return String(t).replace(/GH₵/g,_sy).replace(/MoMo/g,_C.pay)}), L=nl?[/^(was0|giver|giver_gh)$/.test(r)?"Wat betekent dit voor u?":"Wat betekent dit voor jou?","Wie?","Wat?","Waarom?","Wanneer?","Verder naar de vragen"]:["What does this mean for you?","Who?","What?","Why?","When?","On to the questions"];
  d.hidden=false; document.body.classList.add("rdon"); CUR=r;
- const key=r+"|"+(r==="naai0"?(hasSt?stad():"geen"):"")+"|"+hasSt+"|"+nl+"|"+(window.curUILang?window.curUILang():"")+"|"+_C.sym+"|"+(r==="sketchup"&&["Ik begin net","Ik heb al een paar tekeningen gemaakt","Ik teken regelmatig","Ik teken voor mijn werk","I am just starting","I have made a few drawings","I draw regularly","I draw for my work"].includes(SKA)?SKA:"");
- if(d.dataset.k!==key){ d.dataset.k=key; d.innerHTML=('<div class="focusbar"><span></span><button type="button" class="btn" id="rdback">'+(nl?'◀ Terug naar startscherm':'◀ Back to home screen')+'</button></div>')+'<h3>'+L[0]+'</h3><p><b>'+x[0]+'</b></p>'+(window.__figR?window.__figR(r):'')+rdMd(x[1])+(r==="naai0"&&hasSt?naaiExtra(nl):"")+(r==="sketchup"?skForm(nl):'<button type="button" class="btn primary" id="rdgo">'+L[5]+'</button>'); }
+ const key=r+"|"+(r==="naai0"?(hasSt?stad():"geen"):"")+"|"+hasSt+"|"+nl+"|"+(window.curUILang?window.curUILang():"")+"|"+_C.sym;
+ if(d.dataset.k!==key){ d.dataset.k=key; d.innerHTML=('<div class="focusbar"><span></span><button type="button" class="btn" id="rdback">'+(nl?'◀ Terug naar startscherm':'◀ Back to home screen')+'</button></div>')+'<h3>'+L[0]+'</h3><p><b>'+x[0]+'</b></p>'+(window.__figR?window.__figR(r):'')+rdMd(x[1])+(r==="naai0"&&hasSt?naaiExtra(nl):"")+('<button type="button" class="btn primary" id="rdgo">'+L[5]+'</button>'); }
 }
 window.__roleIntro=function(){ if(CUR){ delete SEEN[CUR]; document.body.classList.remove("kfocus"); roleDia(); window.scrollTo(0,0); } }; /* 0.112: Vorige vraag bij doneren gaat terug naar het introscherm */
 function openNaarVragen(){ SEEN[CUR]=1; if(document.body.classList.contains("washon")) document.body.classList.add("focuson"); else if(document.querySelector('#rolegroups [data-r][aria-pressed="true"]')) document.body.classList.add("kfocus"); roleDia(); const w=document.getElementById("washwrap"), k=document.getElementById("knobswrap"), tgt=(w&&!w.hidden&&w.offsetHeight)?w:k; if(tgt) tgt.scrollIntoView({block:"start"}); else window.scrollTo(0,0); }
-document.addEventListener("click",e=>{ if(e.target.closest&&e.target.closest("#rdback")){ if(window.__heRouter&&!window.__heRouter.busy()&&(window.__heRouter.cur()==='work-with-us/sketchup'||window.__heRouter.isRole(window.__heRouter.cur()))){ window.__heRouter.back(); return; } const r0=CUR; try{ if(window.__wash&&window.__wash.state().role) window.__wash.close(); }catch(_){} const b0=r0==="sketchup"?document.getElementById("skbtn"):document.querySelector('#rolegroups [data-r="'+r0+'"][aria-pressed="true"], #johnslot [data-r="'+r0+'"][aria-pressed="true"]'); if(b0&&(r0!=="sketchup"||b0.getAttribute("aria-pressed")==="true")) b0.click(); LASTR=""; const d0=document.getElementById("roledia"); if(d0) d0.hidden=true; document.body.classList.remove("rdon"); window.scrollTo({top:0,behavior:"smooth"}); return; }
- const sa=e.target.closest&&e.target.closest("[data-ska]"); if(sa){ SKA=sa.dataset.ska; roleDia(); return; } if(e.target.closest&&e.target.closest("#skclose")){ const b=document.getElementById("skbtn"); if(b) b.setAttribute("aria-pressed","false"); LASTR=""; roleDia(); return; }
+document.addEventListener("click",e=>{ if(e.target.closest&&e.target.closest("#rdback")){ if(window.__heRouter&&!window.__heRouter.busy()&&(window.__heRouter.isRole(window.__heRouter.cur()))){ window.__heRouter.back(); return; } const r0=CUR; try{ if(window.__wash&&window.__wash.state().role) window.__wash.close(); }catch(_){} const b0=document.querySelector('#rolegroups [data-r="'+r0+'"][aria-pressed="true"], #johnslot [data-r="'+r0+'"][aria-pressed="true"]'); if(b0) b0.click(); LASTR=""; const d0=document.getElementById("roledia"); if(d0) d0.hidden=true; document.body.classList.remove("rdon"); window.scrollTo({top:0,behavior:"smooth"}); return; }
  if(e.target.closest&&e.target.closest("#rdgo")){
   if(/^(was0|naai0|hh_charcoal|ondernemer|mama|jong_gh|wasvrouw)$/.test(CUR)&&!stadGekozen()&&window.__afKies){
    const nl=isNL(), ul=(window.curUILang&&window.curUILang())||(nl?'nl':'en');
@@ -8520,9 +8508,7 @@ document.addEventListener("click",e=>{ if(e.target.closest&&e.target.closest("#r
  setTimeout(()=>{ const s=((document.querySelector('.seg.lang button[aria-pressed="true"]')||{}).id||'')+stad(); if(s!==LAST){ LAST=s; draw(); } roleDia(); },30); });
 document.addEventListener("click",e=>{ const rb=e.target.closest&&e.target.closest('#rolegroups [data-r], #washbtn, #naaibtn'); if(rb){ window.__skipRoleDia=false; LASTR=rb.id==="washbtn"?"was0":rb.id==="naaibtn"?"naai0":rb.dataset.r; setTimeout(roleDia,80); setTimeout(roleDia,300); } },true);
 document.addEventListener("click",e=>{ if(e.target.closest&&e.target.closest("#reset")){ try{localStorage.setItem("he_tour_done","1")}catch(_){} I=0; ON=false; Object.keys(SEEN).forEach(k=>delete SEEN[k]); LASTR=""; setTimeout(()=>{ draw(); roleDia(); window.scrollTo({top:0,behavior:"smooth"}); },60); } }); /* 21-11-2026: Begin opnieuw opent de dia's niet meer (besluit John); de knop "Ons verhaal in 6 dia's" blijft staan */
-document.addEventListener("input",e=>{ if(e.target&&e.target.id==="skown"){ SKA=e.target.value; const m=document.getElementById("skmail"); if(m){ const nl=isNL(); m.href="mailto:happyelectra.africa@gmail.com?subject="+encodeURIComponent(nl?"Tekenen in SketchUp":"Drawing in SketchUp")+"&body="+encodeURIComponent((nl?"Hoi John,\n\nIk wil tegen betaling tekenen in SketchUp.\nMijn ervaring: ":"Hi John,\n\nI would like to draw in SketchUp for a fee.\nMy experience: ")+SKA+"\n\n"); } } });
-setInterval(skBtn,700);
-window.addEventListener("load",()=>setTimeout(()=>{ LAST=((document.querySelector('.seg.lang button[aria-pressed="true"]')||{}).id||'')+stad(); draw(); skBtn(); },80));
+window.addEventListener("load",()=>setTimeout(()=>{ LAST=((document.querySelector('.seg.lang button[aria-pressed="true"]')||{}).id||'')+stad(); draw(); },80));
 setTimeout(draw,400);
 })();
 </script>
@@ -9329,7 +9315,6 @@ setTimeout(draw,400);
     if(keep!=='roledia'){
       var rd=document.getElementById('roledia');
       if(rd&&!rd.hidden){
-        var skb=document.getElementById('skbtn'); if(skb&&skb.getAttribute('aria-pressed')==='true') skb.click();
         document.querySelectorAll('#rolegroups [data-r][aria-pressed="true"], #washbtn[aria-pressed="true"], #naaibtn[aria-pressed="true"]').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
         if(window.__wash&&window.__wash.state&&window.__wash.state().role) window.__wash.close();
         rd.hidden=true; document.body.classList.remove('rdon'); document.body.classList.remove('kfocus');
@@ -9458,11 +9443,11 @@ setTimeout(draw,400);
       title:function(){ return (window.uiT&&window.uiT('story7_h'))||'Ons verhaal in 8 minuten'; }
     },
     'earn':{
-      open:function(){
+      open:function(r){
         closeAll('earncity');
-        if(!document.getElementById('earncity')&&window.__earnDC){
+        if((!document.getElementById('earncity')||(r&&r.taskEnded))&&window.__earnDC){
           try{ sessionStorage.removeItem('he_stad_gekozen'); }catch(_){}
-          window.__earnDC();
+          window.__earnDC(null,r && r.taskEnded);
         }
       },
       close:function(){ closeAll(); },
@@ -9478,20 +9463,6 @@ setTimeout(draw,400);
       open:function(){ closeAll('wash'); if(window.__openTextTicket) window.__openTextTicket(); },
       close:function(){ closeAll(); },
       title:function(){ return (txt('#washwrap > h2'))||'Teksten nakijken (TEXT-T1)'; }
-    },
-    'work-with-us/sketchup':{
-      parent:'work-with-us',
-      open:function(){
-        closeAll('roledia');
-        var go=function(n){
-          var sb=document.getElementById('skbtn');
-          if(sb){ var pr=routing; routing=true; try{ if(sb.getAttribute('aria-pressed')!=='true') sb.click(); }finally{ routing=pr; } setTitle(resolve(cur())); return; }
-          if(n>0) setTimeout(function(){ go(n-1); },100);
-        };
-        go(15);
-      },
-      close:function(){ closeAll(); },
-      title:function(){ return txt('#roledia h3')||'SketchUp Tekenaar (SKETCH-T1)'; }
     }
   };
   var CH_DEF={
@@ -9700,6 +9671,7 @@ setTimeout(draw,400);
   }
   function resolve(h){
     var k=norm(h);
+    if(k==='work-with-us/sketchup') return {key:k,parent:null,def:ROUTES.earn,taskEnded:true};
     if(k==='donate'){ var w=window.__filmStad?window.__filmStad():''; k=(w&&w!=='nl')?'give/'+w:'give-nl'; } /* 0.305 */
     var mE=k&&k.match(/^earn\/([a-z]+)$/); if(mE&&CITIES[mE[1]]) k='data-collector/'+mE[1];
     if(!k) return {key:'',parent:null,def:null};
@@ -9723,6 +9695,10 @@ setTimeout(draw,400);
   }
   function applyRoute(h){
     var r=resolve(h);
+    if(r && r.taskEnded){
+      r.key='earn';
+      history.replaceState({heRoute:r.key,heN:diep()},'',baseUrl()+'#earn');
+    }
     if(!r||!r.def||/^(look-around|storytellers|whats-new)$/.test(r.key)) window.__vanMeer=false;
     toon=(r&&r.def)?r.key:''; try{ window.__teller&&window.__teller.scherm(toon); }catch(_){}
     routing=true;

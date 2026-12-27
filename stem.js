@@ -72,7 +72,7 @@ document.addEventListener("click",function(e){ var b=e.target&&e.target.closest&
  if(b.id==="hsklaar"){ open=false; zet(); var hk=document.getElementById("hskies"); if(hk) hk.focus({preventScroll:true}); return; }
  if(meer()&&b.dataset.stem&&b.closest("#hestem")){ var ks=lijst(), i=ks.indexOf(b.dataset.stem); if(i>=0) ks.splice(i,1); else ks.push(b.dataset.stem); bewaar(ks[0]||"",ks.length>0,ks); zet(); var zelfde=document.querySelector('#hestem [data-stem="'+b.dataset.stem+'"]'); if(zelfde) zelfde.focus({preventScroll:true}); return; }
  if(b.dataset.stem!==undefined&&b.closest("#hestem")){ open=false; kies(b.dataset.stem,true); var h=document.getElementById("hskies"); if(h) h.focus({preventScroll:true}); return; }
- var v=b.id==="washbtn"?"mama":b.id==="naaibtn"||b.id==="skbtn"?"vak":b.closest("#rolegroups")?ROL[b.dataset.r]:undefined;
+ var v=b.id==="washbtn"?"mama":b.id==="naaibtn"?"vak":b.closest("#rolegroups")?ROL[b.dataset.r]:undefined;
  if(v) setTimeout(function(){ if(b.getAttribute("aria-pressed")==="true") kies(v,false); },0);
  else if(b.classList.contains("r2btn")) setTimeout(function(){ var nu=lees(), r=""; try{ r=sessionStorage.getItem("he_regio2")||""; }catch(x){} if(r==="nl"&&!nu.v) kies("rust",false); else if(r==="af"&&!nu.z&&nu.v==="rust") kies("",false); },90);
 });

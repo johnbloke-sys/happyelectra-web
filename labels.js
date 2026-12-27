@@ -7,7 +7,7 @@
 var K={"DC-T0":["b",0,20],"DC-T0b":["b",0,20],"DC-T1a":["b",0,275],"DC-T1b":["b",0,275],"DC-T1c":["b",0,110],"DC-T1d":["b",0,290],"DC-T2":["b",0,70],"DC-T2b":["b",0,72],"DC-T3":["b",0,50],"DC-T4":["h",0,50],
  "DC-T5a":["m",1,162],"DC-T5b":["m",1,276],"DC-T5c":["m",0,236],"DC-T5d":["m",1,225],"DC-T6":["h",0,74],"DC-T7":["m",0,30],
  "LANG-T1":["h",0,30],"LANG-T2":["h",0,60],"LANG-T3":["h",0,30],"LANG-T4":["h",0,20],"LANG-T5":["h",0,30],"LANG-T6":["h",3,40],"LANG-T7":["h",3,225],"LANG-T8":["h",3,45],
- aanmeld:["d",0,0],taal_ticket:["h",4,0],sketchup:["h",2,0],jong_gh:["b",1,0],ondernemer:["b",1,0],jong_nl:["h",0,0]};
+ aanmeld:["d",0,0],taal_ticket:["h",4,0],jong_gh:["b",1,0],ondernemer:["b",1,0],jong_nl:["h",0,0]};
 var T={nl:{h:"Vanaf huis",b:"In je buurt",m:"Op de markt",d:"Deels vanaf huis",k:["Voor iedereen","Ervaring helpt","Vakwerk","Twee talen nodig","Je kent de taal goed"],min:"ongeveer {n} minuten",uur:"ongeveer {n} uur",huis:"Wat kan ik vanaf huis doen?",alles:"Laat alle taken zien",n:"{n} taken vanaf huis",een:"1 taak vanaf huis"},
  en:{h:"From home",b:"In your area",m:"At the market",d:"Partly from home",k:["For everyone","Experience helps","Skilled work","Two languages needed","You know the language well"],min:"about {n} minutes",uur:"about {n} hours",huis:"What can I do from home?",alles:"Show all tasks",n:"{n} tasks from home",een:"1 task from home"},
  /* 0.399: Frans, Spaans en Swahili (vertaling Gemini, nagekeken door Claude; nog geen moedertaalspreker) */
