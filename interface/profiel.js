@@ -16,8 +16,8 @@ function lees(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ re
 function zet(k,v){ try{ localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v)); return true; }catch(e){ return false; } }
 function tekst(k){ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }
 function haal(){
- var o=lees('he_profiel_v1'), z=lees('he_lees_v1')||{}, th=tekst('electraTheme'), p={v:1,h:EERSTE,l:0,c:'auto',k:0};
- if(o&&typeof o==='object'){ if(HOEVEEL.indexOf(o.h)>=0) p.h=o.h; if(o.l===1||o.l===2) p.l=o.l; if(LICHT.indexOf(o.c)>=0) p.c=o.c; p.k=o.k===1?1:0; }
+ var o=lees('he_profiel_v1'), z=lees('he_lees_v1')||{}, th=tekst('electraTheme'), p={v:1,h:EERSTE,l:0,c:'auto',k:0,d:0};
+ if(o&&typeof o==='object'){ if(HOEVEEL.indexOf(o.h)>=0) p.h=o.h; if(o.l===1||o.l===2) p.l=o.l; if(LICHT.indexOf(o.c)>=0) p.c=o.c; p.k=o.k===1?1:0; p.d=o.d===1?1:0; }
  else if(STIJL[z.s]){ p.h=STIJL[z.s].h; p.k=1; }
  /* is er in de oude instellingen iets veranderd, dan wint dat */
  if(z.t===1&&p.l===0) p.l=1; if(z.t!==1&&p.l>0&&o) p.l=0;
@@ -34,7 +34,7 @@ var P=haal(), mq=null; try{ mq=matchMedia('(prefers-color-scheme:dark)'); }catch
 function donker(){ return P.c==='dark'||(P.c==='auto'&&!!(mq&&mq.matches)); }
 var EIGEN=/^(lifestyle|runners)$/.test(DEEL); /* deze twee hebben een eigen keuze voor licht: die wint als iemand hem daar zelf zette */
 function toon(){
- H.setAttribute('data-hoeveel',P.h); H.setAttribute('data-letters',String(P.l)); H.setAttribute('data-licht',P.c==='buiten'?'buiten':donker()?'donker':'licht'); H.setAttribute('data-deel',DEEL);
+ H.setAttribute('data-hoeveel',P.h); H.setAttribute('data-letters',String(P.l)); H.setAttribute('data-licht',P.c==='buiten'?'buiten':donker()?'donker':'licht'); H.setAttribute('data-deel',DEEL); H.setAttribute('data-data',P.d?'weinig':'gewoon');
  if(DEEL==='site'){ if(P.c==='auto') H.removeAttribute('data-theme'); else H.setAttribute('data-theme',P.c==='dark'?'dark':'light'); if(window.__themaVerf) try{ window.__themaVerf(); }catch(e){} }
  else if(EIGEN){ if(P.c!=='auto'&&!H.hasAttribute('data-theme')) H.setAttribute('data-theme',P.c==='dark'?'dark':'light'); }
  else if(/^(milieu|pan|kraam|ontwerp)$/.test(DEEL)){ H.setAttribute('data-d',donker()?'1':'0'); }
@@ -58,6 +58,8 @@ S.push('html[data-letters="2"].let-groot .book,html[data-letters="2"].let-groot 
 S.push('html[data-deel="site"] #start3{width:100%;box-sizing:border-box}');
 S.push('@media(max-width:430px){html[data-deel="site"].let-groot #filmbtn{gap:10px;padding:14px 37% 14px 12px}html[data-deel="site"].let-groot #filmbtn .fbeeld{width:36%}html[data-deel="site"].let-groot #filmbtn .fdoek{width:42px;height:42px}html[data-deel="site"][data-letters="2"] #filmbtn{padding:14px 12px}html[data-deel="site"][data-letters="2"] #filmbtn .fbeeld{display:none}}');
 S.push('html[data-deel="site"] label.skown{display:block;max-width:100%}html[data-deel="site"] label.skown input{max-width:100%;box-sizing:border-box}');
+/* weinig data: grote plaatjes pas na een tik */
+S.push('html[data-data="weinig"] #filmbtn{padding-right:16px!important}html[data-data="weinig"] #filmbtn .fbeeld{display:none!important}.he-ld-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;margin:6px 0;border:2px dashed var(--line,#64748b);border-radius:12px;background:var(--panel,#fff);color:var(--ink,#1d2433);font:600 15px/1.3 Inter,system-ui,sans-serif;cursor:pointer}.he-ld-gate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px 16px;text-align:center;min-height:220px;background:var(--panel,#fff);color:var(--ink,#1d2433);border-radius:16px}.he-ld-gate button{min-height:48px;padding:12px 20px;border:0;border-radius:14px;background:#1f5fbf;color:#fff;font:700 16px/1.25 Inter,system-ui,sans-serif;cursor:pointer}');
 /* donker voor de pagina's die het nog niet kenden */
 var dk='html[data-licht="donker"]';
 ['meedoen','reizen','bedrijven','geefdoor'].forEach(function(d){ var q=dk+'[data-deel="'+d+'"]';
@@ -91,13 +93,31 @@ var VRAAG='';
  if(P.k) VRAAG=s; else { neem(s); P.k=0; zet('he_profiel_v1',P); try{ sessionStorage.setItem('he_stijl_link',s); }catch(e){} }
 })();
 function neem(s){ var z=/^z-(rustig|gewoon|vol)-([012])-(auto|light|dark|buiten)$/.exec(s); if(STIJL[s]){ var d=STIJL[s]; P.h=d.h; P.l=d.l; var e=lees('he_lees_v1')||{}; e.l=d.lees.l; e.t=d.lees.t; e.u=d.lees.u; e.s=s; if(e.q===undefined) e.q=1; zet('he_lees_v1',e); } else if(z){ P.h=z[1]; P.l=+z[2]; P.c=z[3]; } P.k=1; bewaar(); toon(); }
+function spaarBeeld(root){
+ if(!P.d) return;
+ var L={nl:'Laad plaatje',en:'Load image',fr:'Charger l’image',es:'Cargar imagen',sw:'Pakia picha'};
+ var lg=(H.lang||'en').slice(0,2); var lbl=L[lg]||L.en;
+ (root||D).querySelectorAll('img[src]').forEach(function(im){
+  if(im.dataset.heLdDone||im.closest('#filmbtn')) return;
+  var src=im.getAttribute('src')||''; if(!src||/^data:/.test(src)||/icon-/.test(src)) return;
+  var w=parseInt(im.getAttribute('width')||'0',10)||im.naturalWidth||0;
+  if(w>0&&w<120) return;
+  im.dataset.heLdSrc=src; im.dataset.heLdDone='1'; im.removeAttribute('src'); im.hidden=true;
+  var b=D.createElement('button'); b.type='button'; b.className='he-ld-btn'; b.textContent=lbl;
+  b.onclick=function(e){ e.preventDefault(); e.stopPropagation(); im.setAttribute('src',im.dataset.heLdSrc); im.hidden=false; b.remove(); };
+  if(im.parentNode) im.parentNode.insertBefore(b,im);
+ });
+}
 window.HE_PROFIEL={ deel:DEEL, binnen:BINNEN, stijlen:Object.keys(STIJL), basis:BASIS, wortel:WORTEL,
- nu:function(){ return {h:P.h,l:P.l,c:P.c,k:P.k,s:stijlNu()}; },
- zet:function(o){ if(HOEVEEL.indexOf(o.h)>=0) P.h=o.h; if(o.l===0||o.l===1||o.l===2) P.l=o.l; if(LICHT.indexOf(o.c)>=0) P.c=o.c; P.k=1; bewaar(); toon(); },
+ nu:function(){ return {h:P.h,l:P.l,c:P.c,k:P.k,d:P.d,s:stijlNu()}; },
+ weinig:function(){ return P.d===1; },
+ spaarBeeld:spaarBeeld,
+ zet:function(o){ if(HOEVEEL.indexOf(o.h)>=0) P.h=o.h; if(o.l===0||o.l===1||o.l===2) P.l=o.l; if(LICHT.indexOf(o.c)>=0) P.c=o.c; if(o.d===0||o.d===1) P.d=o.d; P.k=1; bewaar(); toon(); },
  stijl:neem, vraag:function(){ var v=VRAAG; VRAAG=''; return v; }, bij:function(f){ luister.push(f); f(P); },
- terug:function(a){ P={v:1,h:a.p.h,l:a.p.l,c:a.p.c,k:a.p.k}; zet('he_profiel_v1',P); zet('he_lees_v1',a.z||{}); seintje('he_lees_v1'); try{ if(P.c==='auto') localStorage.removeItem('electraTheme'); else localStorage.setItem('electraTheme',P.c==='dark'?'dark':'light'); }catch(e){} toon(); },
- foto:function(){ return {p:{h:P.h,l:P.l,c:P.c,k:P.k},z:lees('he_lees_v1')}; },
+ terug:function(a){ P={v:1,h:a.p.h,l:a.p.l,c:a.p.c,k:a.p.k,d:a.p.d?1:0}; zet('he_profiel_v1',P); zet('he_lees_v1',a.z||{}); seintje('he_lees_v1'); try{ if(P.c==='auto') localStorage.removeItem('electraTheme'); else localStorage.setItem('electraTheme',P.c==='dark'?'dark':'light'); }catch(e){} toon(); },
+ foto:function(){ return {p:{h:P.h,l:P.l,c:P.c,k:P.k,d:P.d},z:lees('he_lees_v1')}; },
  link:function(){ var s=stijlNu(); return 'https://happyelectra.africa/?stijl='+(s||'z-'+P.h+'-'+P.l+'-'+P.c); } };
+if(D.readyState==='loading') D.addEventListener('DOMContentLoaded',function(){ spaarBeeld(D); }); else spaarBeeld(D);
 /* de standen werken alleen in een taal waarvan de teksten klaar zijn (nu Nederlands, Engels en Frans). In de andere talen blijft het scherm zoals het was */
 var TALEN=['nl','en','fr'], stuk=false;
 function plek(){ var h=location.hash.replace(/^#\/?/,''); return h===''?'thuis':h==='look-around'?'rond':'anders'; }
