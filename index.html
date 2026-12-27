@@ -1132,6 +1132,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
 <div id="bbar" role="group" aria-label="Meer / More">
  <div class="bitem" id="bi-doel"><button type="button" class="btn bbtn" id="bb-doel" aria-expanded="false"></button><div class="bpanel kinfo" id="bp-doel" hidden></div></div>
  <div class="bitem" id="bi-kennis"></div>
+ <div class="bitem" id="bi-media"><button type="button" class="btn bbtn" id="bb-media"></button></div>
  <div class="bitem" id="bi-3d"><button type="button" class="btn bbtn" id="bb-3d"></button></div>
  <div class="bitem" id="bi-pan"><button type="button" class="btn bbtn" id="bb-pan"></button></div><!-- 0.336 (John 23-12): stalen binnenpan beter vindbaar, eigen pagina pan/ -->
  <div class="bitem" id="bi-john"><span id="johnslot"></span></div>
@@ -1601,6 +1602,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
   '#bb-doel':mk("<circle cx='12' cy='12' r='10'/>","","<circle cx='12' cy='12' r='6'/><circle cx='12' cy='12' r='1.6'/>"),
   '#bb-faq':mk("<path d='M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z'/>","","<path d='M9.6 7.6a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5M12 14v.1'/>"),
   '#bb-3d':mk("<path d='M12 2l9 5v10l-9 5-9-5V7z'/>","","<path d='M12 12l9-5M12 12v10M12 12L3 7'/>"),
+  '#bb-media':mk("<rect x='1' y='3' width='22' height='18' rx='3'/>","","<path d='M10 8l6 4-6 4zM5 7v1m0 4v1m0 4v.1M19 7v1m0 4v1m0 4v.1'/>"),
   '#bb-geef':mk("<path d='M18 2a4 4 0 1 1-3 6.600L9 11.500a4 4 0 0 1 0 1l6 2.900a4 4 0 1 1-.9 1.800L8 14.300a4 4 0 1 1 0-4.600l6.100-2.900A4 4 0 0 1 18 2z'/>","",""),
   '#bb-pan':mk("<path d='M1.500 6.500h21v3h-2l-1.300 9.200a2.300 2.300 0 0 1-2.300 2H7.100a2.300 2.300 0 0 1-2.300-2L3.500 9.500h-2z'/>","","<path d='M8 13v4M12 13v4M16 13v4'/>"),
   '#bb-prijs':mk("<circle cx='12' cy='12' r='10'/>","","<path d='M15.5 8.5a4.5 4.5 0 1 0 0 7M7.5 11h6M7.5 13.5h6'/>"),
@@ -1613,17 +1615,33 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
   '#bb-kaart':mk("<rect x='2' y='2.5' width='9' height='7' rx='1.6'/><rect x='12' y='10' width='10' height='5.5' rx='1.6'/><rect x='12' y='17' width='10' height='5.5' rx='1.6'/>","<path d='M6.5 9.5v10.25h5.5M6.5 12.75h5.5'/>","<path d='M14.6 12.8l1.4 1.3 2.8-2.7M14.6 19.8l1.4 1.3 2.8-2.7'/>"), /* 0.192: Overzicht van de site (nieuw icoon) */
   '#reset':mk("<circle cx='12' cy='12' r='10'/>","","<path d='M16.5 9.5A5.5 5.5 0 1 0 17 14M16.5 5.5v4h-4'/>")};
  var css="#r2werk,#tryoutbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px}#r2werk::before{content:'';flex:none;width:24px;height:24px;background:var(--sun);-webkit-mask:url(\""+I['#bb-werk']+"\") center/contain no-repeat;mask:url(\""+I['#bb-werk']+"\") center/contain no-repeat}#tryoutbtn::before{content:'';flex:none;width:24px;height:24px;background:var(--sun);-webkit-mask:url(\"data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20fill='%23000'%20d='M9%2018a3%203%200%201%201-2-2.83V6l12-2.4v9.57A3%203%200%201%201%2017%2016V7.6L9%209.2V18z'/%3E%3C/svg%3E\") center/contain no-repeat;mask:url(\"data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20fill='%23000'%20d='M9%2018a3%203%200%201%201-2-2.83V6l12-2.4v9.57A3%203%200%201%201%2017%2016V7.6L9%209.2V18z'/%3E%3C/svg%3E\") center/contain no-repeat}"; Object.keys(I).forEach(function(s){ css+="#bbar "+s+"::before{content:'';flex:none;width:30px;height:30px;background:var(--sun);-webkit-mask:url(\""+I[s]+"\") center/contain no-repeat;mask:url(\""+I[s]+"\") center/contain no-repeat}"; });
+ css+='#bi-media{grid-column:1/-1}html body #media-meer{display:none!important}html[data-waar="thuis"][data-meer] body #media-meer{display:flex!important;align-items:center;justify-content:center;gap:10px;grid-column:1/-1;min-height:48px;margin:6px auto}#media-meer::before{content:"";width:24px;height:24px;background:var(--sun);mask:url("'+I['#bb-media']+'") center/contain no-repeat}';
  var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
  function nl(){var b=document.getElementById('lang-nl');return !!b&&b.getAttribute('aria-pressed')==='true'}
  function lg(){var a=['nl','es','fr','sw','su','tw'];for(var i=0;i<a.length;i++){var x=document.getElementById('lang-'+a[i]);if(x&&x.getAttribute('aria-pressed')==='true')return a[i]}return 'en'}
  function lab(){
    var b=document.getElementById('bb-3d'); if(b){ var T={nl:'Onze machines in 3D (~1,6 MB)',es:'Nuestras máquinas en 3D (~1,6 MB)',fr:'Nos machines en 3D (~1,6 Mo)',sw:'Mashine zetu katika 3D (~1.6 MB)',tw:'Yɛn mfiri wɔ 3D mu (~1.6 MB)',su:'Muxu xa masinie 3D kui (~1,6 MB)'}; var t=T[lg()]||'Our machines in 3D (~1.6 MB)'; if(b.textContent!==t)b.textContent=t; }
+   document.querySelectorAll('#bb-media,#media-meer').forEach(function(b){ var tekst=window.mediaTitel(); if(b.textContent!==tekst) b.textContent=tekst; });
    var bg=document.getElementById('bb-geef'); if(bg){ var GT={nl:'Geef dit door: posters',en:'Pass this on: posters',fr:'Faites passer : affiches',es:'Pásalo: carteles',sw:'Sambaza: mabango'}, gt=GT[lg()]||GT.en; if(bg.textContent!==gt) bg.textContent=gt; if(!bg.onclick) bg.onclick=function(){ location.href='geefdoor/?lang='+encodeURIComponent(lg()); }; }
    var bo=document.getElementById('bb-ouder'); if(bo){ var OT={nl:'Voor ouderen in Afrika: één vraag',en:'For elders in Africa: one question',fr:'Pour les aînés en Afrique : une question',es:'Para mayores en África: una pregunta',sw:'Kwa wazee barani Afrika: swali moja',su:'Pour les aînés en Afrique : une question'}, ot=OT[lg()]||OT.en; if(bo.textContent!==ot) bo.textContent=ot; if(!bo.onclick) bo.onclick=function(){ location.href='ouderen/?lang='+encodeURIComponent(lg()); }; }    var bp=document.getElementById('bb-pan'); if(bp){ var PT={nl:'Stalen pan voor je rijstkoker',en:'Steel pot for your rice cooker',fr:'Cuve en acier pour votre cuiseur',es:'Olla de acero para tu arrocera',sw:'Sufuria ya chuma cha pua ya jiko la wali'}; var pt=PT[lg()]||PT.en; if(bp.textContent!==pt) bp.textContent=pt; if(!bp.onclick) bp.onclick=function(){ window.__openPan(); }; }
    var bw=document.getElementById('bb-workshops'); if(bw){ var TW={nl:'Workshops: bouwen, koken en praten',en:'Workshops: build, cook and talk',fr:'Ateliers : Construire & Cuisiner',es:'Talleres: Construir y Cocinar',sw:'Warsha: Kujenga na Kupika',tw:'Adwuma-sua: Si na Noa',su:'Ateliers : Ti nun Tabe'}; var tw=TW[lg()]||TW.en; if(bw.textContent!==tw)bw.textContent=tw; }
    var br=document.getElementById('bb-runners'); if(br){ var TR={nl:'Hardloop-app',en:'Running app',fr:'Appli course à pied',es:'App para correr',sw:'Programu ya kukimbia',tw:'Running app',su:'Appli course à pied'}, tr=TR[lg()]||TR.en; if(br.textContent!==tr) br.textContent=tr; if(!br.onclick) br.onclick=function(){ location.href='runners/?lang='+encodeURIComponent(lg()); }; }
    var bl=document.getElementById('bb-lifestyle'); if(bl){ var TL={nl:'Voedingsapp',en:'Food & lifestyle app',fr:'Appli alimentation',es:'App de alimentación',sw:'Programu ya chakula',tw:'Food & lifestyle app',su:'Appli alimentation'}, tl=TL[lg()]||TL.en; if(bl.textContent!==tl) bl.textContent=tl; if(!bl.onclick) bl.onclick=function(){ location.href='lifestyle/?lang='+encodeURIComponent(lg()); }; }
  }
+ window.mediaTitel=function(){ return lg()==='nl'?'Films en plaatjes':(window.__TRL?.[lg()==='tw'?'en':lg()]?.['Films and pictures']||'Films and pictures'); };
+ document.addEventListener('load',function(e){
+   if(e.target.tagName==='SCRIPT' && e.target.src.includes('tr_')){
+     lab();
+     window.heMedia?.vertaal();
+   }
+ },true);
+ var meerMedia=document.createElement('button');
+ meerMedia.type='button'; meerMedia.className='btn'; meerMedia.id='media-meer';
+ document.querySelector('.book>section.part').after(meerMedia);
+ meerMedia.onclick=document.getElementById('bb-media').onclick=function(){
+   window.__heRouter.push('films-en-plaatjes');
+   window.__heRouter.apply('films-en-plaatjes');
+ };
  var b3=document.getElementById('bb-3d'); 
  /* 21-11-2026: 3D-pagina opent in een scherm boven de pagina (claude.ai blokkeert 3d.html als eigen tabblad) */
  var D3=null; var D3_SL={pers:'press',was:'washer',naai:'sewing-hub',besch:'all-protector',start:'all-cooker-start',prem:'all-cooker-premium',kist:'sun-cooker',tap:'suntap'}; function open3d(h,force){ if(window.__heRouter&&!window.__heRouter.busy()) window.__heRouter.push(h&&D3_SL[h]?('3d/'+D3_SL[h]):'3d'); var mkOv=function(){ var old0=document.getElementById('d3ov'); if(old0) old0.remove(); var o=document.createElement('div'); o.id='d3ov'; o.dataset.m=h||''; o.style.cssText='position:fixed;inset:0;z-index:100000;background:#fff;display:flex;flex-direction:column'; var bar=document.createElement('div'); bar.style.cssText='flex:none;padding:8px 10px;background:#eef2ff;border-bottom:1px solid #9aa7b8;display:flex;justify-content:flex-start'; var x=document.createElement('button'); x.type='button'; x.textContent=(nl()?'◀ Terug':'◀ Back'); x.style.cssText='font:inherit;font-weight:700;min-height:44px;padding:0 16px;border:2px solid #1e293b;border-radius:12px;background:#fff;color:#1e293b'; var cl=function(){ if(window.__heRouter&&!window.__heRouter.busy()&&/^3d(\/|$)/.test(window.__heRouter.cur())){ window.__heRouter.back(); return; } if(o.parentNode)o.parentNode.removeChild(o); document.body.style.overflow=''; }; x.onclick=cl; bar.appendChild(x); o.appendChild(bar); document.body.appendChild(o); document.body.style.overflow='hidden'; return o; }; var tx=function(s){ var o=mkOv(); var f=document.createElement('iframe'); f.style.cssText='flex:1;border:0;width:100%'; f.setAttribute('title','3D'); var _lg=lg(); s=s.replace(/location\.hash\.slice\(1\)/g,'(window.__H||"")').replace('history.replaceState(null,"","#"+b.dataset.m);','try{history.replaceState(null,"","#"+b.dataset.m)}catch(_){}').replace('<head>','<head><script>window.__H='+JSON.stringify(h||'')+';window.__LANG='+JSON.stringify(_lg)+';<\/script>'); f.srcdoc=s; o.appendChild(f); }; if(!force&&!D3&&window.HE_PROFIEL&&window.HE_PROFIEL.weinig&&window.HE_PROFIEL.weinig()){ var o=mkOv(), g=document.createElement('div'); g.className='he-ld-gate'; var _l=lg(); var gm={nl:'Weinig data staat aan. 3D laden kost ongeveer 1,6 MB.',en:'Low data is on. Loading 3D uses about 1.6 MB.',fr:'Peu de données est activé. Charger la 3D utilise environ 1,6 Mo.',es:'Pocos datos está activado. Cargar 3D usa unos 1,6 MB.',sw:'Data kidogo imewashwa. Kupakia 3D kunatumia takriban MB 1.6.'}; var gb={nl:'Laad 3D (~1,6 MB)',en:'Load 3D (~1.6 MB)',fr:'Charger la 3D (~1,6 Mo)',es:'Cargar 3D (~1,6 MB)',sw:'Pakia 3D (~1.6 MB)'}; var p=document.createElement('p'); p.textContent=gm[_l]||gm.en; var bt=document.createElement('button'); bt.type='button'; bt.textContent=gb[_l]||gb.en; bt.onclick=function(){ open3d(h,true); }; g.appendChild(p); g.appendChild(bt); o.appendChild(g); return; } if(D3){ tx(D3); } else { fetch('3d.html?v=0.413').then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(s){ D3=s; tx(s); }).catch(function(){ var m={nl:'Dit werkt nog niet zonder internet. Probeer het opnieuw als je weer internet hebt.',en:'This does not work without internet yet. Try again when you are back online.',fr:'Ceci ne fonctionne pas encore sans internet. Réessayez quand vous aurez de nouveau internet.',es:'Esto todavía no funciona sin internet. Inténtalo de nuevo cuando tengas internet.',sw:'Hii bado haifanyi kazi bila intaneti. Jaribu tena ukipata intaneti.',tw:'Intanɛt nni hɔ a, eyi nnya nyɛ adwuma. San sɔ hwɛ berɛ a wowɔ intanɛt.',su:'Yi mu walima fɔlɔ xa ɛntɛrɛnɛti mu na. A matɔ sɔnɔn xa ɛntɛrɛnɛti na.'}; tx('<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;padding:32px 20px;font:700 17px/1.5 system-ui,sans-serif;text-align:center;color:#1d2433"><p role="status">'+(m[lg()]||m.en)+'</p></body></html>'); }); } }
@@ -9289,6 +9307,7 @@ setTimeout(draw,400);
   }
   function txt(sel){ var e=document.querySelector(sel); return e?e.textContent.replace(/\s+/g,' ').trim():''; }
   function closeAll(keep){
+    if(keep!=='media') window.heMedia?.sluit();
     if(keep!=='hf'&&window.__hfUit) window.__hfUit();
     if(keep!=='werkplek'&&window.__workClose) window.__workClose();
     if(keep!=='panel'&&document.getElementById('panelfocus')&&window.__panelClose) window.__panelClose(true);
@@ -9354,6 +9373,16 @@ setTimeout(draw,400);
       open:function(){ closeAll('film'); if(!document.getElementById('film-overlay')&&!document.getElementById('earncity')&&window.__openFilm) window.__openFilm(); },
       close:function(){ closeAll(); },
       title:function(){ return window.__filmT?window.__filmT('titel'):'Film'; }
+    },
+    'films-en-plaatjes':{
+      open:function(){
+        closeAll('media');
+        import('./interface/media.js').then(function(m){
+          if(cur()==='films-en-plaatjes'){ window.heMedia=m; m.open(); }
+        }).catch(function(e){ console.error(e); back(); });
+      },
+      close:function(){ closeAll(); },
+      title:window.mediaTitel
     },
     'look-around':{ open:function(){ closeAll('hf'); if(window.__hfAan) window.__hfAan('meer'); }, close:function(){ closeAll(); }, title:function(){ return window.__filmT?window.__filmT('rond'):'Rondkijken'; } },
     'storytellers':{ open:function(){ closeAll('hf'); if(window.__hfAan) window.__hfAan('fig'); }, close:function(){ closeAll(); }, title:function(){ return txt('#figbtn b')||'Bouw mee aan ons verhaal'; } },
@@ -9569,8 +9598,8 @@ setTimeout(draw,400);
     su:{pers:'Dugi-Mɔtɔ',naai:'Soge Dugi-Dege Yire',was:'Soge dugi maxa masini',besch:'Kuran Kantanyi',start:'Donse Masini Start',prem:'Donse Masini Premium',kist:'Soge Donse Masini',tap:'Soge Robine'}
   };
   function curLg(){ return (window.curUILang&&window.curUILang())||'nl'; }
-  function d3Name(mk){
-    var l=curLg();
+  function d3Name(mk,taal){
+    var l=taal||curLg();
     var m=(D3_NM[l]&&D3_NM[l][mk])||(D3_NM.en[mk])||'';
     if(!m&&window.HE_PN&&window.HE_PN[l]){
       var en=D3_NM.en[mk]||'', P=window.HE_PN[l];
@@ -9718,7 +9747,7 @@ setTimeout(draw,400);
         closeAll();
         setTitle(null);
       } else {
-        try{ if(r.key&&!/^(whats-new|site-overview|look-around|storytellers|my-workspace|film)$/.test(r.key)) localStorage.setItem('he_laatst',r.key); }catch(_){}
+        try{ if(r.key&&!/^(whats-new|site-overview|look-around|storytellers|my-workspace|film|films-en-plaatjes)$/.test(r.key)) localStorage.setItem('he_laatst',r.key); }catch(_){}
         r.def.open(r);
         setTitle(r);
       }
@@ -9732,7 +9761,7 @@ setTimeout(draw,400);
     var r=resolve(h);
     if(!r) return;
     var target=r.key;
-    toon=target; if(target&&!/^(whats-new|site-overview|look-around|storytellers|my-workspace|film)$/.test(target)){ try{ localStorage.setItem('he_laatst',target); localStorage.removeItem('he_verder'); }catch(_){} }
+    toon=target; if(target&&!/^(whats-new|site-overview|look-around|storytellers|my-workspace|film|films-en-plaatjes)$/.test(target)){ try{ localStorage.setItem('he_laatst',target); localStorage.removeItem('he_verder'); }catch(_){} }
     try{ window.__teller&&window.__teller.scherm(target); }catch(_){}
     if(cur()===target){ setTitle(r); return; }
     /* 0.255 (John 17-12): een andere knop op het startscherm vervangt het vorige venster; terug gaat dan echt naar het startscherm */
@@ -9807,7 +9836,7 @@ setTimeout(draw,400);
       applyRoute(h); return;
     }
     if(!h){
-      var hasRouted=!!(document.getElementById('panelfocus')||document.getElementById('sitekaart')||document.getElementById('earncity')||document.getElementById('d3ov')||document.getElementById('film-overlay')||document.getElementById('tryout-overlay')||document.getElementById('bouwspel-overlay')||document.getElementById('groove-overlay')||document.getElementById('bdm-overlay')||document.getElementById('sdr-overlay')||document.getElementById('kfk-overlay')||document.getElementById('ls-overlay')||document.getElementById('hl-overlay')||document.getElementById('fh-overlay')||document.body.classList.contains('hf')||(document.getElementById('escapebox')&&!document.getElementById('escapebox').hidden)||(document.getElementById('changelogbox')&&!document.getElementById('changelogbox').hidden)||(document.getElementById('adNL')&&!document.getElementById('adNL').hidden)||(document.getElementById('tour')&&!document.getElementById('tour').hidden)||(document.getElementById('story7')&&!document.getElementById('story7').hidden)||(document.getElementById('washwrap')&&!document.getElementById('washwrap').hidden)||(document.getElementById('roledia')&&!document.getElementById('roledia').hidden));
+      var hasRouted=!!(document.getElementById('media-venster')||document.getElementById('panelfocus')||document.getElementById('sitekaart')||document.getElementById('earncity')||document.getElementById('d3ov')||document.getElementById('film-overlay')||document.getElementById('tryout-overlay')||document.getElementById('bouwspel-overlay')||document.getElementById('groove-overlay')||document.getElementById('bdm-overlay')||document.getElementById('sdr-overlay')||document.getElementById('kfk-overlay')||document.getElementById('ls-overlay')||document.getElementById('hl-overlay')||document.getElementById('fh-overlay')||document.body.classList.contains('hf')||(document.getElementById('escapebox')&&!document.getElementById('escapebox').hidden)||(document.getElementById('changelogbox')&&!document.getElementById('changelogbox').hidden)||(document.getElementById('adNL')&&!document.getElementById('adNL').hidden)||(document.getElementById('tour')&&!document.getElementById('tour').hidden)||(document.getElementById('story7')&&!document.getElementById('story7').hidden)||(document.getElementById('washwrap')&&!document.getElementById('washwrap').hidden)||(document.getElementById('roledia')&&!document.getElementById('roledia').hidden));
       if(hasRouted){ applyRoute(''); return; }
       var b=backBtn();
       /* 0.234: vragen met de knop 'Terug naar startscherm' (kfocus): telefoon-terug doet hetzelfde */
@@ -11381,7 +11410,7 @@ html body:not(.hf-meer) .book>#tourbtn,html body:not(.hf-meer) .book>#story7btn,
   h.querySelectorAll('[data-s3]').forEach(function(b){ b.onclick=function(){ var d=b.getAttribute('data-s3'); if(d==='rond'){ window.__hfOpen('meer'); return; } if(d==='geef'){ R().push('donate'); R().apply('donate'); return; } var x=document.getElementById(d==='spel'?'escapebtn':'r2werk'); if(x) x.click(); }; });
  }
  window.addEventListener('message',function(e){ if(e.origin!==location.origin||!e.data) return; if(e.data.type==='he-film-klaar'){ teken(); return; }
-  if(e.data.type!=='he-film-kies'||!document.getElementById('film-overlay')) return; var n=String(e.data.naar||''); if(!/^(earn(\/[a-z]+)?|donate|look-around|relax)$/.test(n)) return;
+  if(e.data.type!=='he-film-kies'||(!document.getElementById('film-overlay')&&e.source!==document.querySelector('#media-venster iframe')?.contentWindow)) return; var n=String(e.data.naar||''); if(!/^(earn(\/[a-z]+)?|donate|look-around|relax)$/.test(n)) return;
   var c=weet(); if(n==='earn'&&c&&c!=='nl') n='earn/'+c; R().ga(n); });
  function stadFilm(){ if(HE_PERSONEN.vertrek()) return; try{ var s=weet(); if(s&&s!=='nl') sessionStorage.setItem('he_film_stad',s); else sessionStorage.removeItem('he_film_stad'); }catch(e){} } window.addEventListener('pagehide',stadFilm);
  document.addEventListener('click',function(e){ setTimeout(stadFilm,60); if(e.target&&e.target.closest&&e.target.closest('#reset')){ try{ sessionStorage.removeItem('he_stad_gekozen'); }catch(_){} } setTimeout(teken,60); setTimeout(teken,320); },true);
@@ -11443,7 +11472,7 @@ html body #roledia,html body #tour,html body #story7,html body #earncity .ecbox{
 </style>
 <script>
 /* 0.315: Escape doet hetzelfde als de terugknop die je ziet (bediening met toetsen) */
-document.addEventListener('keydown',function(e){ if(e.key!=='Escape'||e.defaultPrevented) return; var a=document.activeElement; if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)){ a.blur(); return; }
+document.addEventListener('keydown',function(e){ if(e.key!=='Escape'||e.defaultPrevented||document.getElementById('media-venster')) return; var a=document.activeElement; if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)){ a.blur(); return; }
  var b=[].slice.call(document.querySelectorAll('button,a')).filter(function(n){ return n.getClientRects().length&&/^\s*(◀|✕|×)/.test(n.textContent||''); }); if(!b.length) return;
  b.sort(function(p,q){ var z=function(n){ var m=0; for(;n&&n!==document.body;n=n.parentElement){ var v=parseInt(getComputedStyle(n).zIndex,10); if(v>m) m=v; } return m; }; return z(q)-z(p); }); e.preventDefault(); b[0].click(); });
 </script>
