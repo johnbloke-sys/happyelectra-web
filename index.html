@@ -999,7 +999,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
   if(a.nextSibling!==b) a.after(b);
   var k=document.getElementById('washkies'); if(k) k.remove();
   var W=window.__wash; var on=String(!!(W&&W.state().role==='was0')); if(a.getAttribute('aria-pressed')!==on) a.setAttribute('aria-pressed',on);
-  var ref=document.querySelector('#rolegroups .role[data-r="hh_charcoal"]'); if(ref&&a.disabled!==ref.disabled) a.disabled=ref.disabled; if(ref&&b.disabled!==ref.disabled) b.disabled=ref.disabled;
+  a.disabled=false; b.disabled=false;
   var W2=window.__wash,s2=W2&&W2.state(),on2=String(!!(s2&&s2.role==='naai0'&&!s2.fromDC)); if(b.getAttribute('aria-pressed')!==on2) b.setAttribute('aria-pressed',on2);
  }
  var rg=document.getElementById('rolegroups');
@@ -2783,8 +2783,8 @@ function buildRoles(){
   const mk=(lbl,list,note,cls)=>{ const g=document.createElement("div"); g.className="rolegroup "+cls; g.innerHTML=(lbl?'<span class="lbl">'+lbl+'</span>':"")+'<div class="roles"></div>'+(note?'<span class="rolenote">'+note+'</span>':"");
     const r=g.querySelector(".roles"); list.forEach(id=>{ const b=document.createElement("button"); b.className="role"+(id==="john"?" john":""); b.dataset.r=id; b.innerHTML='<span class="ic" aria-hidden="true">'+ICON[id]+'</span><span>'+rn(id)+'</span>'; b.setAttribute("aria-pressed",String(roles.includes(id))); b.onclick=()=>pickRole(id); r.appendChild(b); }); box.appendChild(g); };
   /* PAUZE 29-10-2026: mk(cityLbl(),lang!=="tw"?ROLES.ghana.concat(["john"]):ROLES.ghana,"","gh"); en mk("",["john"],"","") -- "Alle details!" staat nu links naast "Begin opnieuw" onderaan */
-  mk(cityLbl(),ROLES.ghana,cityPicked?"":Xl("Kies eerst waar je woont.","Choose first where you live."),"gh");
-  box.querySelectorAll(".rolegroup.gh .role").forEach(b=>{ b.disabled=!cityPicked; });
+  mk(cityLbl(),ROLES.ghana,"","gh");
+  box.querySelectorAll(".rolegroup.gh .role").forEach(b=>{ b.disabled=!cityPicked&&!/^(hh_charcoal|ondernemer)$/.test(b.dataset.r); });
   { /* 0.405 (John 27-12): eigen knop voor vakmensen, opent de pagina voor bedrijven. Twi: Engels en Susu: Frans, tot iemand het nakijkt */
     const vt={nl:"Ik ben elektricien, monteur of bouwer",en:"I am an electrician, mechanic or builder",fr:"Je suis électricien, monteur ou constructeur",es:"Soy electricista, técnico o constructor",sw:"Mimi ni fundi umeme, fundi mitambo au mjenzi"};
     const vl=uiLang==="tw"?"en":(uiLang==="su"?"fr":uiLang), g=box.querySelector(".rolegroup.gh .roles"), na=g&&g.querySelector('[data-r="ondernemer"]');
@@ -8459,19 +8459,40 @@ function skBtn(){ const rg=document.getElementById("rolegroups"); if(!rg) return
  if(b.previousElementSibling!==rg) rg.after(b); const t=isNL()?"Ik wil tegen betaling tekenen in SketchUp":"I want to draw in SketchUp for a fee"; if(b.dataset.t!==t){ b.dataset.t=t; b.innerHTML='<span class="bigic" aria-hidden="true">'+HIC.bouw+'</span> '; b.appendChild(document.createTextNode(t)); } }
 function curRole(){ if(LASTR==="sketchup"){ const b=document.getElementById("skbtn"); return b&&b.getAttribute("aria-pressed")==="true"?"sketchup":""; } if(!LASTR) return ""; const b=LASTR==="was0"?document.getElementById("washbtn"):LASTR==="naai0"?document.getElementById("naaibtn"):document.querySelector('#rolegroups [data-r="'+LASTR+'"][aria-pressed="true"]'); return b&&b.getAttribute("aria-pressed")==="true"?LASTR:""; }
 function rdMd(t){ /* 0.98: witregels, opsommingen en **vet** in de introschermen */ t=String(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'); return t.split('\n\n').map(function(bl){ var ls=bl.split('\n'); if(ls.every(function(l){return l.indexOf('• ')===0})) return '<ul>'+ls.map(function(l){return '<li>'+l.slice(2)+'</li>'}).join('')+'</ul>'; var h=ls[0]; if(ls.length>1&&ls.slice(1).every(function(l){return l.indexOf('• ')===0})) return '<p>'+h+'</p><ul>'+ls.slice(1).map(function(l){return '<li>'+l.slice(2)+'</li>'}).join('')+'</ul>'; return '<p>'+ls.join('<br>')+'</p>'; }).join(''); }
+function stadGekozen(){ try{ return sessionStorage.getItem("he_stad_gekozen")==="1" && !!document.querySelector('#cityseg button[aria-pressed="true"]'); }catch(e){ return false; } }
 function roleDia(){ css(); if(window.__skipRoleDia){ const d0=document.getElementById("roledia"); if(d0) d0.hidden=true; document.body.classList.remove("rdon"); LASTR=""; return; } const r=curRole(), cr=host(); let d=document.getElementById("roledia");
  if(!r||!RD[r]||SEEN[r]){ if(d) d.hidden=true; document.body.classList.remove("rdon"); return; }
  if(!cr) return; if(!d){ d=document.createElement("section"); d.id="roledia"; d.setAttribute("aria-live","polite"); }
  const sec=cr.parentNode; if(d.previousElementSibling!==sec) sec.parentNode.insertBefore(d,sec.nextSibling);
- const nl=isNL(), _cb=document.querySelector('#cityseg button[aria-pressed="true"]'), _C=(window.__DCSTAD&&window.__DCSTAD[(_cb&&_cb.dataset.c)||'kumasi'])||{sym:'GH₵',pay:'MoMo'}, _sy=(nl||(window.__cur&&window.__cur()==='eur'))?'€':_C.sym, x=RD[r][nl?"nl":((window.curUILang&&RD[r][window.curUILang()])?window.curUILang():"en")].map(function(t){return String(t).replace(/GH₵/g,_sy).replace(/MoMo/g,_C.pay)}), L=nl?[/^(was0|giver|giver_gh)$/.test(r)?"Wat betekent dit voor u?":"Wat betekent dit voor jou?","Wie?","Wat?","Waarom?","Wanneer?","Verder naar de vragen"]:["What does this mean for you?","Who?","What?","Why?","When?","On to the questions"];
+ const nl=isNL(), hasSt=stadGekozen(), _cb=hasSt?document.querySelector('#cityseg button[aria-pressed="true"]'):null, _C=hasSt?((window.__DCSTAD&&window.__DCSTAD[(_cb&&_cb.dataset.c)||'kumasi'])||{sym:'GH₵',pay:'MoMo'}):{sym:'€',pay:nl?'mobiel geld':'mobile money'}, _sy=(nl||!hasSt||(window.__cur&&window.__cur()==='eur'))?'€':_C.sym, x=RD[r][nl?"nl":((window.curUILang&&RD[r][window.curUILang()])?window.curUILang():"en")].map(function(t){return String(t).replace(/GH₵/g,_sy).replace(/MoMo/g,_C.pay)}), L=nl?[/^(was0|giver|giver_gh)$/.test(r)?"Wat betekent dit voor u?":"Wat betekent dit voor jou?","Wie?","Wat?","Waarom?","Wanneer?","Verder naar de vragen"]:["What does this mean for you?","Who?","What?","Why?","When?","On to the questions"];
  d.hidden=false; document.body.classList.add("rdon"); CUR=r;
- const key=r+"|"+(r==="naai0"?stad():"")+"|"+nl+"|"+(window.curUILang?window.curUILang():"")+"|"+_C.sym+"|"+(r==="sketchup"&&["Ik begin net","Ik heb al een paar tekeningen gemaakt","Ik teken regelmatig","Ik teken voor mijn werk","I am just starting","I have made a few drawings","I draw regularly","I draw for my work"].includes(SKA)?SKA:"");
- if(d.dataset.k!==key){ d.dataset.k=key; d.innerHTML=('<div class="focusbar"><span></span><button type="button" class="btn" id="rdback">'+(nl?'◀ Terug naar startscherm':'◀ Back to home screen')+'</button></div>')+'<h3>'+L[0]+'</h3><p><b>'+x[0]+'</b></p>'+(window.__figR?window.__figR(r):'')+rdMd(x[1])+(r==="naai0"?naaiExtra(nl):"")+(r==="sketchup"?skForm(nl):'<button type="button" class="btn primary" id="rdgo">'+L[5]+'</button>'); }
+ const key=r+"|"+(r==="naai0"?(hasSt?stad():"geen"):"")+"|"+hasSt+"|"+nl+"|"+(window.curUILang?window.curUILang():"")+"|"+_C.sym+"|"+(r==="sketchup"&&["Ik begin net","Ik heb al een paar tekeningen gemaakt","Ik teken regelmatig","Ik teken voor mijn werk","I am just starting","I have made a few drawings","I draw regularly","I draw for my work"].includes(SKA)?SKA:"");
+ if(d.dataset.k!==key){ d.dataset.k=key; d.innerHTML=('<div class="focusbar"><span></span><button type="button" class="btn" id="rdback">'+(nl?'◀ Terug naar startscherm':'◀ Back to home screen')+'</button></div>')+'<h3>'+L[0]+'</h3><p><b>'+x[0]+'</b></p>'+(window.__figR?window.__figR(r):'')+rdMd(x[1])+(r==="naai0"&&hasSt?naaiExtra(nl):"")+(r==="sketchup"?skForm(nl):'<button type="button" class="btn primary" id="rdgo">'+L[5]+'</button>'); }
 }
 window.__roleIntro=function(){ if(CUR){ delete SEEN[CUR]; document.body.classList.remove("kfocus"); roleDia(); window.scrollTo(0,0); } }; /* 0.112: Vorige vraag bij doneren gaat terug naar het introscherm */
+function openNaarVragen(){ SEEN[CUR]=1; if(document.body.classList.contains("washon")) document.body.classList.add("focuson"); else if(document.querySelector('#rolegroups [data-r][aria-pressed="true"]')) document.body.classList.add("kfocus"); roleDia(); const w=document.getElementById("washwrap"), k=document.getElementById("knobswrap"), tgt=(w&&!w.hidden&&w.offsetHeight)?w:k; if(tgt) tgt.scrollIntoView({block:"start"}); else window.scrollTo(0,0); }
 document.addEventListener("click",e=>{ if(e.target.closest&&e.target.closest("#rdback")){ if(window.__heRouter&&!window.__heRouter.busy()&&(window.__heRouter.cur()==='work-with-us/sketchup'||window.__heRouter.isRole(window.__heRouter.cur()))){ window.__heRouter.back(); return; } const r0=CUR; try{ if(window.__wash&&window.__wash.state().role) window.__wash.close(); }catch(_){} const b0=r0==="sketchup"?document.getElementById("skbtn"):document.querySelector('#rolegroups [data-r="'+r0+'"][aria-pressed="true"], #johnslot [data-r="'+r0+'"][aria-pressed="true"]'); if(b0&&(r0!=="sketchup"||b0.getAttribute("aria-pressed")==="true")) b0.click(); LASTR=""; const d0=document.getElementById("roledia"); if(d0) d0.hidden=true; document.body.classList.remove("rdon"); window.scrollTo({top:0,behavior:"smooth"}); return; }
  const sa=e.target.closest&&e.target.closest("[data-ska]"); if(sa){ SKA=sa.dataset.ska; roleDia(); return; } if(e.target.closest&&e.target.closest("#skclose")){ const b=document.getElementById("skbtn"); if(b) b.setAttribute("aria-pressed","false"); LASTR=""; roleDia(); return; }
- if(e.target.closest&&e.target.closest("#rdgo")){ SEEN[CUR]=1; if(document.body.classList.contains("washon")) document.body.classList.add("focuson"); else if(document.querySelector('#rolegroups [data-r][aria-pressed="true"]')) document.body.classList.add("kfocus"); /* 0.112: eerst de rustige stand, dan pas het introscherm weg: geen flits van het startscherm */ roleDia(); const w=document.getElementById("washwrap"), k=document.getElementById("knobswrap"), tgt=(w&&!w.hidden&&w.offsetHeight)?w:k; if(tgt) tgt.scrollIntoView({block:"start"}); else window.scrollTo(0,0); return; }
+ if(e.target.closest&&e.target.closest("#rdgo")){
+  if(/^(was0|naai0|hh_charcoal|ondernemer|mama|jong_gh|wasvrouw)$/.test(CUR)&&!stadGekozen()&&window.__afKies){
+   const nl=isNL(), ul=(window.curUILang&&window.curUILang())||(nl?'nl':'en');
+   const qt={nl:'In welke stad woon je?',en:'Which city do you live in?',fr:'Dans quelle ville habitez-vous ?',es:'¿En qué ciudad vives?',sw:'Unaishi katika mji gani?'}[ul]||'Which city do you live in?';
+   const bk={nl:'◀ Terug',en:'◀ Back',fr:'◀ Retour',es:'◀ Volver',sw:'◀ Rudi'}[ul]||'◀ Back';
+   let ov=document.getElementById('earncity'); if(ov) ov.remove();
+   ov=document.createElement('div'); ov.id='earncity';
+   ov.innerHTML='<div class="focusbar"><span></span><button type="button" class="btn" id="earncityback">'+bk+'</button></div><div class="ecbox"><h3>'+qt+'</h3><div class="ecopts"></div></div>';
+   document.body.appendChild(ov); document.body.classList.add('pfon'); window.scrollTo(0,0);
+   ov.querySelector('#earncityback').onclick=function(){ ov.remove(); document.body.classList.remove('pfon'); };
+   ov.querySelector('.ecopts').replaceWith(window.__afKies('data-earncity','',function(c){
+    try{ sessionStorage.setItem('he_stad_gekozen','1'); }catch(_){}
+    const cb=document.querySelector('#cityseg button[data-c="'+c+'"]'); if(cb&&cb.getAttribute('aria-pressed')!=='true') cb.click();
+    ov.remove(); document.body.classList.remove('pfon');
+    setTimeout(openNaarVragen,60);
+   }));
+   return;
+  }
+  openNaarVragen(); return;
+ }
  setTimeout(()=>{ const s=((document.querySelector('.seg.lang button[aria-pressed="true"]')||{}).id||'')+stad(); if(s!==LAST){ LAST=s; draw(); } roleDia(); },30); });
 document.addEventListener("click",e=>{ const rb=e.target.closest&&e.target.closest('#rolegroups [data-r], #washbtn, #naaibtn'); if(rb){ window.__skipRoleDia=false; LASTR=rb.id==="washbtn"?"was0":rb.id==="naaibtn"?"naai0":rb.dataset.r; setTimeout(roleDia,80); setTimeout(roleDia,300); } },true);
 document.addEventListener("click",e=>{ if(e.target.closest&&e.target.closest("#reset")){ try{localStorage.setItem("he_tour_done","1")}catch(_){} I=0; ON=false; Object.keys(SEEN).forEach(k=>delete SEEN[k]); LASTR=""; setTimeout(()=>{ draw(); roleDia(); window.scrollTo({top:0,behavior:"smooth"}); },60); } }); /* 21-11-2026: Begin opnieuw opent de dia's niet meer (besluit John); de knop "Ons verhaal in 6 dia's" blijft staan */
