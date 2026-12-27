@@ -248,10 +248,11 @@
       transform: translate(2px, 2px);
       box-shadow: 1px 1px 0 var(--kfk-ink);
     }
-    .kfk-btn-flip   { background: var(--kfk-blue); color: var(--kfk-white); font-size: 15px; }
+    .kfk-btn-flip   { background: #027cbc; color: var(--kfk-white); font-size: 15px; }
+    #kfk-launch-btn { background: #05875f; }
     .kfk-btn-launch { background: var(--kfk-green); color: var(--kfk-white); font-size: 12px; }
 
-    /* Onderste rij: Tech-gids, Fix woord en Tips & tricks */
+    /* Onderste rij: Tech-gids, Verbeter woord en Tips & tricks */
     .kfk-sub-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -365,6 +366,7 @@
     .kfk-flipper-row, .kfk-sub-row { margin-top: 6px !important; gap: 6px !important; }
     .kfk-sub-row { display: grid !important; grid-template-columns: 1fr 1fr !important; }
     .kfk-sub-row > * { grid-column: auto !important; margin: 0 !important; min-width: 0; }
+    html:lang(nl) #kfk-fix-btn { font-size: 13px !important; }
     .kfk-sub-row .kfk-btn { padding: 4px 6px !important; font-size: 11.5px !important; }
     .kfk-sub-row .kfk-lang-select { height: 100%; padding: 4px 20px 4px 30px !important; font-size: 12px !important; letter-spacing: 0 !important; }
   </style>
@@ -406,10 +408,10 @@
     <button type="button" class="kfk-btn kfk-btn-flip" id="kfk-right-btn">Rechts ▶</button>
   </div>
 
-  <!-- Tech-Gids, Fix woord en Tips & tricks -->
+  <!-- Tech-Gids, Verbeter woord en Tips & tricks -->
   <div class="kfk-sub-row">
     <button type="button" class="kfk-btn kfk-btn-tech" id="kfk-tech-btn"><span class="he-ico he-ico-zon" aria-hidden="true"></span>24V DC &amp; Motor Tech-Gids (<span id="kfk-fact-count">0/8</span>)</button>
-    <button type="button" class="kfk-btn kfk-btn-fix" id="kfk-fix-btn"><span class="he-ico he-ico-edit" aria-hidden="true"></span>Fix woord</button>
+    <button type="button" class="kfk-btn kfk-btn-fix" id="kfk-fix-btn"><span class="he-ico he-ico-edit" aria-hidden="true"></span>Verbeter woord</button>
     <button type="button" class="kfk-btn kfk-btn-tips" id="kfk-tips-btn">Tips &amp; tricks</button>
   <!-- Taalkeuze (Stijlgids 15.1) -->
   <div class="kfk-lang-wrap">
@@ -504,7 +506,7 @@
           msgBalls:'Nog {n} zonne-bal(len) over. Tik op SCHIET!',
           msgEnd:'Score: {s} • Record: {b}! Tik op OPNIEUW.',
           left:'◀ Links', right:'Rechts ▶', launch:'▶ Schiet', again:'↻ Opnieuw',
-          tech:'24V DC & Motor Tech-Gids', fix:'Fix woord', tips:'Tips & tricks',
+          tech:'24V DC & Motor Tech-Gids', fix:'Verbeter woord', tips:'Tips & tricks',
           closePlay:'Sluit & Speel verder', gotit:'Begrepen',
           modalTitle:'Corrigeer woord', item:'Onderdeel', lang:'Taal', word:'Jouw verbetering',
           ph:'Typ het juiste woord...', save:'Opslaan', close:'Sluit',
@@ -710,7 +712,7 @@
         }
       ];
 
-      // Technische woorden in EN, FR, Swahili, Susu en Twi (aanpasbaar via Fix woord, Stijlgids 15.1)
+      // Technische woorden in EN, FR, Swahili, Susu en Twi (aanpasbaar via Verbeter woord, Stijlgids 15.1)
       const STORAGE_PAIR  = 'he_kfk_lang_pair';
       const STORAGE_FIXES = 'he_kfk_word_corrections';
       const LANG_PAIRS = {
@@ -802,7 +804,7 @@
       const factListEl = root.querySelector('#kfk-fact-list');
       const bestBadge  = root.querySelector('#kfk-best-badge');
 
-      // Tips & tricks modal + Fix woord modal (Stijlgids 15.1 & 15.8)
+      // Tips & tricks modal + Verbeter woord modal (Stijlgids 15.1 & 15.8)
       const tipsBtn = root.querySelector('#kfk-tips-btn'), tipsModal = root.querySelector('#kfk-tips-modal'), closeTips = root.querySelector('#kfk-close-tips');
       if (tipsBtn && tipsModal && closeTips) {
         tipsBtn.addEventListener('click', () => { paused = true; tipsModal.classList.add('open'); });
