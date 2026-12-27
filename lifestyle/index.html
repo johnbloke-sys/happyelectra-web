@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<script src="../interface/profiel.js?v=0.408"></script>
+<script src="../interface/profiel.js?v=0.409"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="google" content="notranslate">
 <title>Leefstijl — Hi Happy Electra</title>
@@ -252,10 +252,11 @@ input[type=text],select{width:100%;min-height:48px;padding:8px 12px;border:2px s
 [data-big="1"] #pil .pl{font-size:18px}.wtijd{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:8px 0 0;padding:0 14px 0 0;border:0;background:transparent;font-weight:800;font-size:16px;color:var(--tekst)}.wtijd svg{width:18px;height:18px;color:var(--groent);flex:none}.wtijd small{font-weight:600;font-size:14px;color:var(--groent)}.wgrpbox .who small{font-size:14px}#px .tv{display:flex;align-items:center;gap:12px;min-height:46px}#px .tv input{width:26px;height:26px;flex:none;accent-color:var(--groen)}#px input[type=time]{width:100%;min-height:54px;font:inherit;font-size:24px;font-weight:700;padding:6px 12px;border:2px solid var(--lijn);border-radius:12px;background:var(--wit);color:var(--tekst)}
 
 /* 0.281 + opdracht 26: laptop >=900 breed (Invullen links, Overzicht rechts, Start + menu vrij) en Regels weergave */
+.weerg{margin:4px 0 10px;flex-wrap:nowrap}.weerg button{display:flex;align-items:center;justify-content:center;gap:8px}.weerg svg{width:20px;height:20px;fill:currentColor;flex:none}
 .regels{display:flex;flex-direction:column;gap:6px}
 .regel{display:flex;align-items:center;gap:8px;min-height:44px;padding:2px 4px 2px 10px;border:2px solid var(--lijn);border-left:5px solid var(--rg,var(--lijn));border-radius:10px;background:var(--wit)}
 .regel.on{border-color:var(--groen);background:rgba(27,143,106,.11)}
-.regel .rnm{flex:1 1 40%;min-width:0;font-weight:700;font-size:15px;line-height:1.2;overflow-wrap:anywhere}
+.regel .rnm,.regel .rpt{cursor:pointer}.regel .rnm{padding:9px 0;flex:1 1 40%;min-width:0;font-weight:700;font-size:15px;line-height:1.2;overflow-wrap:anywhere}
 .regel .rnm .rbadge{display:inline-block;margin-left:6px;min-width:20px;padding:0 5px;border-radius:10px;background:var(--groen);color:#fff;font-size:12px;text-align:center;line-height:20px}
 .regel .rpt{flex:0 1 auto;font-size:13px;color:var(--zacht);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34%}
 .regel .ract{display:flex;align-items:center;gap:2px;flex:none}
@@ -382,8 +383,8 @@ details.blk .btn+.rbox{margin-top:12px}
 <div id="pil" role="status" hidden></div>
 
 <input id="restorefile" type="file" accept="application/json,.json" hidden>
-<script src="../feedback.js?v=0.408"></script>
-<script src="extra.js?v=0.408"></script>
+<script src="../feedback.js?v=0.409"></script>
+<script src="extra.js?v=0.409"></script>
 <script>
 "use strict";
 /* Leefstijl-app 0.281. Teksten: tabblad 05.29 Teksten leefstijl. Getallen: 05.28 Voedingstabel leefstijl.
@@ -498,7 +499,7 @@ function migrateData(s){
     s.myProducts=s.myProducts.map(function(i){return A[i]||i;}).filter(function(i,x,a){return a.indexOf(i)===x;});
     if(Array.isArray(s.hiddenProducts))s.hiddenProducts=s.hiddenProducts.map(function(i){return A[i]||i;});
     Object.keys(s.stock).forEach(function(i){if(A[i]){s.stock[A[i]]=(s.stock[A[i]]||0)+s.stock[i];delete s.stock[i];}});})();
-  if(s.profile&&typeof s.profile.age==="number"&&s.profile.age<=18)delete s.profile.age;
+  if(s.profile&&typeof s.profile.age==="number"&&s.profile.age<18)delete s.profile.age;
   if(!s.moonMine||typeof s.moonMine!=="object")s.moonMine={use:false,rows:{bew:true,eten:true,werk:true,rust:true},txt:{}};
   if(s.settings.tilePos!==undefined&&typeof s.settings.tilePos!=="string")delete s.settings.tilePos;   /* 0.363: eigen volgorde van de tegels */
   if(typeof s.settings.timeT!=="boolean")s.settings.timeT=true;   /* 0.279: tegels op tijdstip, standaard aan */
@@ -605,7 +606,7 @@ function startLang(){
 var LTR=window.__LTR=window.__LTR||{},LOC={nl:"nl-NL",en:"en-GB",fr:"fr-FR",sw:"sw-KE",es:"es-ES"},LDOEL="";
 var L=startLang();if(L!=="nl"&&L!=="en"){LDOEL=L;L="en";}document.documentElement.lang=L;
 function taalLaad(l,klaar){LDOEL=l;if(l==="nl"||l==="en"||LTR[l]){L=l;document.documentElement.lang=L;klaar();return;}
-  var s=document.createElement("script");s.src="tr_"+l+".js?v=0.408";s.onload=function(){if(LDOEL===l&&LTR[l]){L=l;document.documentElement.lang=L;klaar();}};s.onerror=function(){if(LDOEL===l){L="en";document.documentElement.lang=L;klaar();}};document.head.appendChild(s);}
+  var s=document.createElement("script");s.src="tr_"+l+".js?v=0.409";s.onload=function(){if(LDOEL===l&&LTR[l]){L=l;document.documentElement.lang=L;klaar();}};s.onerror=function(){if(LDOEL===l){L="en";document.documentElement.lang=L;klaar();}};document.head.appendChild(s);}
 function LX(nl,en,N){var s=L==="nl"?nl:L==="en"?en:(LTR[L].n[en]);if(s===undefined){if(window.__MIS)window.__MIS.add(en);s=en;}return N===undefined?s:s.split("{N}").join(N);}
 function LU(k){return D.u[k][L]||LTR[L].u[k]||D.u[k].en;}
 function T(k,vars){if(K!=="nl"){if(AFT[k])k=AFT[k];else if(D.t[k+"_AF"]){k=k+"_AF";vars=vars||{};vars.m=GH().length;}}var o=D.t[k];var s=o?(o[L]||(L!=="nl"&&L!=="en"&&LTR[L].t[k])||(L!=="nl"&&o.en)||o.nl||""):k;if(window.__MIS&&o&&L!=="nl"&&L!=="en"&&!LTR[L].t[k])window.__MIS.add(k+" "+o.en);if(vars)Object.keys(vars).forEach(function(n){s=s.split("{"+n+"}").join(vars[n]);});return s;}
@@ -1583,10 +1584,14 @@ R.counter=function(){
   if(mineOn&&!CATF&&TALL){var recent={},ri;for(ri=0;ri<7;ri++)entries(shift(DAY,-ri)).forEach(function(e){recent[e.f]=1;});
     filtT=filtT.concat(Object.keys(recent).filter(function(id){return filtT.indexOf(id)<0&&mpOK(id)&&(ST.hiddenProducts||[]).indexOf(id)<0;}));}
   var shownT=(TALL||CATF)?filtT:filtT.slice(0,9);
+  /* 0.409: wat je vandaag invulde of zelf maakte blijft zichtbaar, ook buiten de eerste 9 */
+  if(!TALL&&!CATF)shownT=shownT.concat(filtT.filter(function(id){return shownT.indexOf(id)<0&&(cnt[id]||id.indexOf("LS_U_")===0);}));
+  /* 0.409 (John 27-12): Tegels of Regels kies je hier, vlak boven de producten */
+  h+='<div class="choice weerg" role="group" aria-label="'+esc(LX("Weergave van producten","Product layout"))+'">'+[["tegels","Tegels","Tiles"],["regels","Regels","Rows"]].map(function(x){return '<button data-viewmode="'+x[0]+'" aria-pressed="'+(viewMode()===x[0])+'">'+(x[0]==="tegels"?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v3H4zM4 10.5h16v3H4zM4 16h16v3H4z"/></svg>')+esc(LX(x[1],x[2]))+"</button>";}).join("")+"</div>";
   if(viewMode()==="regels"){
     h+='<div id="tiles"><div class="regels">'+shownT.map(function(id){
       var f=FOOD[id],c=cnt[id]||0,p=defPortion(f);
-      return '<div class="regel'+(c?" on":"")+'" data-g="'+f.g+'"><span class="rnm">'+esc(kNaam(f))+(c?'<span class="rbadge">'+c+"</span>":"")+'</span><span class="rpt">'+esc(portionLabel(p))+'</span><span class="ract">'+(c?'<button class="rmin" data-min="'+id+'" aria-label="'+esc(T("LS_T_806")+": "+fname(f))+'">−</button>':"")+'<button class="rplus" data-add="'+id+'" aria-label="'+esc(fname(f)+", "+portionLabel(p))+'">+</button><button class="rmore" data-pickx="'+id+'" aria-label="'+esc(T("LS_T_845")+": "+fname(f))+'">⋯</button></span></div>';
+      return '<div class="regel'+(c?" on":"")+'" data-g="'+f.g+'"><span class="rnm" data-add="'+id+'">'+esc(kNaam(f))+(c?'<span class="rbadge">'+c+"</span>":"")+'</span><span class="rpt" data-add="'+id+'">'+esc(portionLabel(p))+(STK()[id]>0?"<br>"+esc(T("LS_T_963",{g:fmtG(STK()[id])})):"")+'</span><span class="ract">'+(c?'<button class="rmin" data-min="'+id+'" aria-label="'+esc(T("LS_T_806")+": "+fname(f))+'">−</button>':"")+'<button class="rplus" data-add="'+id+'" aria-label="'+esc(fname(f)+", "+portionLabel(p))+'">+</button><button class="rmore" data-pickx="'+id+'" aria-label="'+esc(T("LS_T_845")+": "+fname(f))+'">⋯</button></span></div>';
     }).join("")+"</div>";
   }else{
     h+='<div id="tiles"><div class="grid">'+shownT.map(function(id){
@@ -1953,7 +1958,7 @@ R.data=function(){
     +kp(2)+bx("kpaars",kcalRow+sw("waterAdv","LS_T_1368","LS_T_1369")+sw("alcoholOn","LS_T_1424","LS_T_1425")+sw("eye","LS_T_881","LS_T_942")+fastRow+rdRow+wsRow+bsRow)
     +kp(3)+prof+bx("kblauw",protRow)+moveBox()
     +kp(4)+gegevens
-    +kp(5)+bx("kblauw",gaKnop("why","LS_T_932")+'<a class="btn" href="../film/leefstijl.html?lang='+L+'" style="--k:var(--groen);color:inherit;text-decoration:none;display:flex;align-items:center;gap:14px;text-align:left"><img src="../film/kaart/leef-'+({nl:"nl",fr:"fr"}[L]||"en")+'.webp?v=0.408" alt="" width="68" height="120" loading="lazy" style="border-radius:10px;flex:none"><span>'+esc(LX("Kijk de film (1 minuut, met muziek)","Watch the film (1 minute, with music)"))+"</span></a>"+'<p class="small" style="margin-top:12px">'+inl(T("LS_T_507"))+"</p>")+zet
+    +kp(5)+bx("kblauw",gaKnop("why","LS_T_932")+'<a class="btn" href="../film/leefstijl.html?lang='+L+'" style="--k:var(--groen);color:inherit;text-decoration:none;display:flex;align-items:center;gap:14px;text-align:left"><img src="../film/kaart/leef-'+({nl:"nl",fr:"fr"}[L]||"en")+'.webp?v=0.409" alt="" width="68" height="120" loading="lazy" style="border-radius:10px;flex:none"><span>'+esc(LX("Kijk de film (1 minuut, met muziek)","Watch the film (1 minute, with music)"))+"</span></a>"+'<p class="small" style="margin-top:12px">'+inl(T("LS_T_507"))+"</p>")+zet
     +'<section class="rbox koranje" style="margin-top:34px"><p>'+esc(T("LS_T_1933"))+'</p><button class="btn rood" data-act="askWipe">'+esc(T("LS_T_505"))+"</button></section>";
 };
 var SQ="";
@@ -2005,7 +2010,7 @@ function render(){
   if(window.HEFB&&SCR==="data")el.appendChild(HEFB.knop({taal:L,vers:function(){return {app:"leefstijl",taal:L,land:KNM[landNu()]?landNu():"",scherm:"instellingen",v:LSVER};}}));
   zoekStand(false);fitNav();pilToon();if(SCR==="data")instStand();
 }
-var LSVER="0.408";
+var LSVER="0.409";
 
 /* ---------- zwevende pil: opsomming van deze maaltijd. Hij staat boven het zoekvak en heeft geen vinkje (besluit John 22-12, 0.326).
    Een uur na de laatste invoer verdwijnt hij; daarna begint een nieuwe lijst. Alleen zichtbaar op Invullen. ---------- */
@@ -2150,7 +2155,7 @@ document.addEventListener("input",function(e){
 document.addEventListener("focusout",function(e){if(e.target&&(e.target.id==="note"||e.target.id==="stp")){clearTimeout(window.__nt);clearTimeout(window.__st);if(DIRTY)save();}});
 document.addEventListener("click",function(e){
   if(LPDONE){LPDONE=false;e.preventDefault();return;}
-  var b=e.target.closest("button,a[data-go]");if(!b)return;
+  var b=e.target.closest("button,a[data-go],.regel [data-add]");if(!b)return;
   var d=b.dataset;
   if(d.sv){if(Date.now()-SVNET>350)svKies(b);return;}
   if(d.go)SCHUIF=false;
@@ -2319,7 +2324,7 @@ render();
 if(LDOEL)taalLaad(LDOEL,render);   /* 0.328 */
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){try{navigator.serviceWorker.register("sw.js",{scope:"./"});}catch(e){}}
 </script>
-<script src="../snel.js?v=0.408" defer></script>
-<script src="../startknop.js?v=0.408" defer></script>
+<script src="../snel.js?v=0.409" defer></script>
+<script src="../startknop.js?v=0.409" defer></script>
 </body>
 </html>
