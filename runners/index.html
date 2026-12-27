@@ -114,7 +114,11 @@ textarea{width:100%;min-height:150px;padding:10px 12px;border:2px solid var(--li
 .stappen{list-style:none;padding:0;margin:0 0 12px;counter-reset:s}.stappen li{counter-increment:s;display:flex;gap:10px;margin:9px 0}.stappen li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--groen);color:#fff;font-weight:800;text-align:center;line-height:26px;font-size:14.5px}
 .seg.smal button{padding:4px 3px;font-size:14px;min-width:0;line-height:1.2}
 @media (min-width:700px){#app{padding-top:22px}.dag td.l{max-width:170px}}
+@media (min-width:900px){#app{max-width:1120px;padding:18px 20px}.desk2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start}.desk2 .dcol{min-width:0}.nav div{max-width:1120px}}
 @media (max-width:350px){.keus.twee{grid-template-columns:1fr}}
+.intro{margin:0 0 8px;font-size:15px;line-height:1.35;color:var(--tekst)}
+.kort{padding:10px 12px;margin:0 0 10px}.kort .krij{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.kort .kkm{font-size:24px;font-weight:800;line-height:1.15;margin:0}.kort .ksub{font-size:13.5px;color:var(--zacht);margin:2px 0 0}.kort .maanrij{margin:6px 0 0;gap:8px}.kort .maanrij .mn{width:28px;height:28px}.kort .maanrij p{font-size:13.5px;margin:0}
+.rijknop{display:flex;gap:8px;align-items:center;margin:0 0 10px;flex-wrap:wrap}.rijknop .seg{flex:1 1 160px}.rijknop .ptk{flex:0 0 auto;width:auto;min-height:44px;margin:0;padding:4px 12px;font-size:14px;border-color:var(--lijn)}
 .inspr{position:sticky;top:0;z-index:4;display:flex;gap:6px;overflow-x:auto;margin:0 -14px 14px;padding:8px 14px;background:var(--bg);border-bottom:1px solid var(--lijn);scrollbar-width:none}.inspr::-webkit-scrollbar{display:none}
 .inspr button{flex:none;min-height:44px;padding:4px 13px;border:2px solid var(--lijn);border-radius:22px;background:var(--wit);font-weight:700;font-size:14.5px;white-space:nowrap}.inspr button[aria-current="true"]{border-color:var(--groen);background:rgba(27,143,106,.14)}
 .deelv{--k:var(--lijn);--kb:var(--wit);scroll-margin-top:72px}
@@ -157,9 +161,11 @@ nl:{titel:"Hardlopers",mnd:"Deze maand",mndl:"Stand per maand",mndk:"Je ziet ook
  mz:"Maan",ls:"Leefstijl-app",lsu:"Je runs komen ook in de leefstijl-app, en andersom. Dit gebeurt alleen op jouw telefoon.",lsg:"Je gebruikt de leefstijl-app nog niet. Zodra je hem opent, werken ze samen.",tempo:"Hoeveel minuten doe je over 1 km?",tempou:"De leefstijl-app telt minuten. Zo weet de app hoeveel minuten bij jouw kilometers horen.",blok:"John heeft je van het bord gehaald. Heb je een vraag? Stuur John een bericht.",uitls:"uit de leefstijl-app",terug:"◀ Hi Happy Electra",bord:"Scorebord",erbij:"Run toevoegen",mijn:"Mijn week",uitleg:"Uitleg",taal:"Taal",
  samen:"Samen liepen we",dezeweek:"Deze week",vorige:"Vorige week",lopers:function(n,l){return n+(n===1?" loper":" lopers")+" uit "+l+(l===1?" land":" landen")},
  accent:["**Kracht** telt deze week extra.","**Lange afstand** telt deze week extra.","**Tempo** telt deze week extra.","**Afwisseling en rust** tellen deze week extra."],
- tabs:["Punten","Km per dag","Gemiddeld"],rang:"Plaats",loper:"Loper",gis:"km gisteren",km:"km",pt:"punten",groep:["Fanatieke lopers","Gemotiveerde lopers"],groepk:["Fanatiek","Gemotiveerd"],ik:"jij",
- tik:"Tik op een naam om te zien waar de punten vandaan komen.",jouwplek:"Jouw plek",
- leeg:"Nog geen runs deze week",leegt:"Loop een rondje en zet je run als eerste op het bord.",leegv:"Er zijn geen runs van vorige week.",
+ tabs:["Kilometers","Km per dag","Gemiddeld"],rang:"Plaats",loper:"Loper",gis:"km gisteren",km:"km",pt:"punten",groep:["Fanatieke lopers","Gemotiveerde lopers"],groepk:["Fanatiek","Gemotiveerd"],ik:"jij",
+ intro:"Loop mee, vul je kilometers in en zie hoe iedereen deze week loopt.",lijst1:"Eén lijst",lijst2:"Twee lijsten",toonpt:"Toon punten",verbergpt:"Alleen km",leesmeer:"Lees meer",
+ qact:"Wat deed je?",hlop:"Hardlopen",wand:"Wandelen",wandu:"Telt apart, niet als hardlopen.",wandk:"Gewandeld deze week",
+ tik:"Tik op een naam om de punten te zien.",jouwplek:"Jouw plek",
+ leeg:"Wees de eerste deze week",leegt:"Loop een rondje en zet je run als eerste op het bord.",leegv:"Er zijn geen runs van vorige week.",
  voorb:"Bekijk een voorbeeld",voorbt:"Voorbeeld",voorbu:"Deze lopers zijn **verzonnen** en het is hier **zondag**, zodat de week vol is. Probeer gerust alles uit: er wordt **niets** opgeslagen.",stopv:"Stop het voorbeeld",
  deel:["Kilometers","Soorten lopen","Hoogtemeters","Sprints","Oefeningen"],eenh:[" km"," van 10"," m","×","×"],eenk:["km per loper","van 0 tot 10","meter per loper","keer per loper","keer per loper"],van:"van",max:"meeste punten",
  oud:"Geen internet. Dit is het bord van",nooit:"Geen internet. Zodra je weer internet hebt, zie je het bord.",laden:"Het bord wordt geladen…",storing:"Het scorebord is even niet bereikbaar. Je runs staan veilig op deze telefoon.",
@@ -172,6 +178,7 @@ nl:{titel:"Hardlopers",mnd:"Deze maand",mndl:"Stand per maand",mndk:"Je ziet ook
  qx:"Deed je nog iets extra?",xs:[[1,"3 sprints of meer"],[2,"7 minuten oefeningen of meer"],[3,"Allebei"],[0,"Geen van beide"]],eigenx:"Zelf invullen, wat deed je extra?",
  qc:"Klopt dit?",opslaan:"Zet op het bord",wijzig:"Verander",gelukt:"Je run staat op het bord",wacht:"Je run is bewaard op deze telefoon. Hij gaat naar het bord zodra je internet hebt.",mooi:"Mooi gelopen!",naarbord:"Bekijk het bord",nogeen:"Nog een run",
  wk:"Wat iedereen kan zien",wku:"Voordat je meedoet, dit is goed om te weten.",
+ zienk:["**Iedereen ziet:** je bijnaam, land, stad en runs.","**Anderen zien niet:** je leeftijd en man of vrouw.","**Zelf wissen:** altijd mogelijk bij Mijn week."],
  zien:["**Iedereen ziet:** je bijnaam, je land, je stad als je die invult, en je runs van de week met de punten.","**Anderen zien niet:** je leeftijdsgroep en of je man of vrouw bent. Die zijn vrijwillig en alleen voor de punten.","**We vragen niet:** je echte naam, telefoonnummer, route of gezondheid.","**Zelf wissen:** dat kan altijd bij Mijn week, op deze telefoon."],
  begrepen:"Begrepen, ik doe mee",
  qn:"Welke bijnaam wil je?",qnu:"Kies geen echte naam. Je bijnaam staat op het bord.",bijn:"Bijnaam",foutn:"Kies een andere bijnaam, met letters en hooguit 4 cijfers.",
@@ -184,10 +191,10 @@ nl:{titel:"Hardlopers",mnd:"Deze maand",mndl:"Stand per maand",mndk:"Je ziet ook
  meedoen:"Doe mee",meedoent:"Meedoen kost een minuut. Je hebt geen horloge of app nodig.",plek:function(r,n){return "Plaats "+r+" van "+n},punten:function(p){return p+(p===1?" punt":" punten")},
  nee2:{dag:"Een run was te oud en is niet meegeteld.",km:"Een afstand klopte niet en is niet meegeteld.",hoog:"De hoogtemeters pasten niet bij de afstand. Vul de run opnieuw in.",vol:"Op één dag tellen hooguit 4 runs en 100 km."},druk:"Het is even druk. Je run staat veilig op deze telefoon.",naamfout:"Je bijnaam kan niet op het bord. Kies een andere bij Mijn week.",
  u:[["ster","Zo krijg je punten",["Elke week begint op maandag en stopt op zondag om 24.00 uur. Je kunt **100 punten** halen in 5 onderdelen.","@w","Wie het meeste doet in een onderdeel, krijgt alle punten. Daarna steeds 1 punt minder. Wie meedoet, krijgt altijd minstens 1 punt.","Heel veel kilometers lopen is dus **niet** genoeg. Wie afwisselt, staat hoger.","Bij **Deze maand** tellen alle runs van de eerste tot de laatste dag. De maan kiest dan niets: elk onderdeel telt zoals gemiddeld."]],
-  ["schoen","Soorten lopen",["Hoe meer verschillende soorten, hoe meer punten.","• **Kort rustig:** tot en met 5 km","• **Middel rustig:** tussen 5 en 10 km","• **Lang rustig:** 10 km of meer","• **Lang stevig:** meer dan 9 km","• **Tempo:** stukken van 7 minuten of langer, hard","• **Korte snelle stukken:** tot 7 minuten, met rust ertussen"]],
+  ["schoen","Soorten lopen",["Hoe meer verschillende soorten, hoe meer punten.","• **Kort rustig:** tot en met 5 km","• **Middel rustig:** tussen 5 en 10 km","• **Lang rustig:** 10 km of meer","• **Lang stevig:** meer dan 9 km","• **Tempo:** stukken van 7 minuten of langer, hard","• **Korte snelle stukken:** tot 7 minuten, met rust ertussen","• **Wandelen:** telt apart, niet als hardlopen"]],
   ["maan","De maan kiest het accent",["Bij elke maanfase horen andere punten. Zo is geen week hetzelfde.","• **Nieuwe maan:** kracht","• **Eerste kwartier:** lange afstand","• **Volle maan:** tempo","• **Laatste kwartier:** afwisseling en rust"]],
   ["bord","Groepjes van 22",["Je loopt een week lang in een groepje van hooguit 22 lopers. Zo blijft het bord klein en gezellig.","Eerst loopt iedereen door elkaar. Zijn er veel lopers? Dan komt een stad in Nederland zoveel mogelijk samen met een stad in Afrika."]],
-  ["fluit","Hardloopgroepen en trainers",["Een trainer kan voor zijn groep een eigen bord maken. Tik op **Scorebord** en dan op **Voor trainers**.","Loop je mee met een groep? Dan staan je runs op het bord van die groep. Je trainer kan runs voor je invullen, en jij kunt die weer wissen bij **Mijn week**.","Heeft een loper zonder telefoon er nu wel één? De trainer maakt een code van 6 cijfers. Met die code neemt de loper zijn eigen runs over."]],
+  ["fluit","Hardloopgroepen en trainers",["Een trainer kan voor zijn groep een eigen bord maken. Tik hieronder op **Voor trainers**.","Loop je mee met een groep? Dan staan je runs op het bord van die groep. Je trainer kan runs voor je invullen, en jij kunt die weer wissen bij **Mijn week**.","Heeft een loper zonder telefoon er nu wel één? De trainer maakt een code van 6 cijfers. Met die code neemt de loper zijn eigen runs over."]],
   ["weeg","Eerlijk voor jong en oud",["Vrouwen en oudere lopers krijgen een beetje extra bij elk onderdeel. Hoeveel dat is, rekenen we uit met de wereldrecords van elke leeftijd.","Vul je dit niet in? Dan telt je run gewoon mee, maar zonder extra."]],
   ["hart","Eerlijk invullen",["Dit bord werkt op vertrouwen. Vul in wat je echt liep.","Een run is hooguit 100 km. Op één dag tellen hooguit 4 runs.","Zie je iets dat niet klopt? Tik op de naam en dan op **Klopt dit niet?** John kijkt ernaar.","Voel je pijn? Neem rust. Ook rust hoort bij lopen."]],
   ["slot","Jouw gegevens",["@z","Ben je 15, 16 of 17 jaar? Dan staat er op het bord voor iedereen ‘Jonge loper’, zonder bijnaam en stad.","Na **60 dagen** zonder run verdwijnen je gegevens vanzelf. Je runs verdwijnen ook na 60 dagen.","Je gegevens horen bij deze telefoon. Wis je alle gegevens van je browser? Dan kun je je runs hier niet meer zelf weghalen. Ze verdwijnen dan vanzelf na 60 dagen."]]]},
@@ -218,9 +225,11 @@ en:{titel:"Runners",mnd:"This month",mndl:"Monthly standings",mndk:"You also see
  mz:"Moon",ls:"Lifestyle app",lsu:"Your runs also appear in the lifestyle app, and the other way round. This only happens on your phone.",lsg:"You do not use the lifestyle app yet. As soon as you open it, they work together.",tempo:"How many minutes do you take for 1 km?",tempou:"The lifestyle app counts minutes. This tells the app how many minutes belong to your kilometres.",blok:"John has taken you off the board. Do you have a question? Send John a message.",uitls:"from the lifestyle app",terug:"◀ Hi Happy Electra",bord:"Scoreboard",erbij:"Add a run",mijn:"My week",uitleg:"How it works",taal:"Language",
  samen:"Together we ran",dezeweek:"This week",vorige:"Last week",lopers:function(n,l){return n+(n===1?" runner":" runners")+" from "+l+(l===1?" country":" countries")},
  accent:["**Strength** counts extra this week.","**Long distance** counts extra this week.","**Tempo** counts extra this week.","**Variety and rest** count extra this week."],
- tabs:["Points","Km per day","Average"],rang:"Place",loper:"Runner",gis:"km yesterday",km:"km",pt:"points",groep:["Keen runners","Motivated runners"],groepk:["Keen","Motivated"],ik:"you",
- tik:"Tap a name to see where the points come from.",jouwplek:"Your place",
- leeg:"No runs yet this week",leegt:"Go for a run and be the first on the board.",leegv:"There are no runs from last week.",
+ tabs:["Kilometres","Km per day","Average"],rang:"Place",loper:"Runner",gis:"km yesterday",km:"km",pt:"points",groep:["Keen runners","Motivated runners"],groepk:["Keen","Motivated"],ik:"you",
+ intro:"Join in, add your kilometres and see how everyone is running this week.",lijst1:"One list",lijst2:"Two lists",toonpt:"Show points",verbergpt:"Km only",leesmeer:"Read more",
+ qact:"What did you do?",hlop:"Running",wand:"Walking",wandu:"Counts separately, not as running.",wandk:"Walked this week",
+ tik:"Tap a name to see the points.",jouwplek:"Your place",
+ leeg:"Be the first this week",leegt:"Go for a run and be the first on the board.",leegv:"There are no runs from last week.",
  voorb:"See an example",voorbt:"Example",voorbu:"These runners are **made up** and it is **Sunday** here, so the week is full. Feel free to try everything: **nothing** is saved.",stopv:"Stop the example",
  deel:["Kilometres","Types of running","Metres climbed","Sprints","Exercises"],eenh:[" km"," of 10"," m","×","×"],eenk:["km per runner","from 0 to 10","metres per runner","times per runner","times per runner"],van:"of",max:"most points",
  oud:"No internet. This is the board from",nooit:"No internet. You will see the board when you are back online.",laden:"Loading the board…",storing:"The scoreboard cannot be reached right now. Your runs are safe on this phone.",
@@ -233,6 +242,7 @@ en:{titel:"Runners",mnd:"This month",mndl:"Monthly standings",mndk:"You also see
  qx:"Did you do anything extra?",xs:[[1,"3 sprints or more"],[2,"7 minutes of exercises or more"],[3,"Both"],[0,"Neither"]],eigenx:"Fill in yourself, what did you do extra?",
  qc:"Is this right?",opslaan:"Put it on the board",wijzig:"Change",gelukt:"Your run is on the board",wacht:"Your run is saved on this phone. It goes to the board when you are back online.",mooi:"Well run!",naarbord:"See the board",nogeen:"Another run",
  wk:"What everyone can see",wku:"This is good to know before you join.",
+ zienk:["**Everyone sees:** your nickname, country, town and runs.","**Others do not see:** your age and whether you are male or female.","**Delete yourself:** always possible at My week."],
  zien:["**Everyone sees:** your nickname, your country, your city if you fill it in, and your runs of the week with the points.","**Others do not see:** your age group and whether you are a man or a woman. These are optional and only for the points.","**We do not ask for:** your real name, phone number, route or health.","**Delete it yourself:** you can always do that at My week, on this phone."],
  begrepen:"I understand, count me in",
  qn:"Which nickname would you like?",qnu:"Do not use your real name. Your nickname is shown on the board.",bijn:"Nickname",foutn:"Choose another nickname, with letters and at most 4 digits.",
@@ -245,10 +255,10 @@ en:{titel:"Runners",mnd:"This month",mndl:"Monthly standings",mndk:"You also see
  meedoen:"Join in",meedoent:"Joining takes a minute. You do not need a watch or an app.",plek:function(r,n){return "Place "+r+" of "+n},punten:function(p){return p+(p===1?" point":" points")},
  nee2:{dag:"One run was too old and was not counted.",km:"One distance was not right and was not counted.",hoog:"The metres climbed did not fit the distance. Please add the run again.",vol:"On one day at most 4 runs and 100 km count."},druk:"It is busy right now. Your run is safe on this phone.",naamfout:"Your nickname cannot go on the board. Choose another at My week.",
  u:[["ster","How you get points",["Each week starts on Monday and stops on Sunday at midnight. You can get **100 points** in 5 parts.","@w","Whoever does the most in a part gets all the points. After that it is 1 point less each time. Everyone who takes part gets at least 1 point.","So running a lot of kilometres is **not** enough. Runners who mix it up rank higher.","**This month** adds up all runs from the first to the last day. The moon then has no focus: the parts count as they do on average."]],
-  ["schoen","Types of running",["The more different types, the more points.","• **Short easy:** up to 5 km","• **Medium easy:** between 5 and 10 km","• **Long easy:** 10 km or more","• **Long and strong:** more than 9 km","• **Tempo:** hard parts of 7 minutes or longer","• **Short fast parts:** up to 7 minutes, with rest in between"]],
+  ["schoen","Types of running",["The more different types, the more points.","• **Short easy:** up to 5 km","• **Medium easy:** between 5 and 10 km","• **Long easy:** 10 km or more","• **Long and strong:** more than 9 km","• **Tempo:** hard parts of 7 minutes or longer","• **Short fast parts:** up to 7 minutes, with rest in between","• **Walking:** counts separately, not as running"]],
   ["maan","The moon sets the focus",["Each phase of the moon has its own points. So no week is the same.","• **New moon:** strength","• **First quarter:** long distance","• **Full moon:** tempo","• **Last quarter:** variety and rest"]],
   ["bord","Groups of 22",["For a week you run in a group of at most 22 runners. That keeps the board small and friendly.","At first everyone is mixed. Are there many runners? Then a city in the Netherlands is joined with a city in Africa as much as possible."]],
-  ["fluit","Running groups and coaches",["A coach can make a separate board for a group. Tap **Scoreboard** and then **For coaches**.","Do you run with a group? Then your runs are on the board of that group. Your coach can add runs for you, and you can delete them at **My week**.","Does a runner without a phone have one now? The coach makes a code of 6 digits. With that code the runner takes over their own runs."]],
+  ["fluit","Running groups and coaches",["A coach can make a separate board for a group. Tap **For coaches** below.","Do you run with a group? Then your runs are on the board of that group. Your coach can add runs for you, and you can delete them at **My week**.","Does a runner without a phone have one now? The coach makes a code of 6 digits. With that code the runner takes over their own runs."]],
   ["weeg","Fair for young and old",["Women and older runners get a little extra in each part. We work out how much with the world records of each age.","Did you leave this out? Then your run simply counts without extra."]],
   ["hart","Honest runs",["This board works on trust. Fill in what you really ran.","One run is at most 100 km. On one day at most 4 runs count.","Do you see something that is not right? Tap the name and then **Is this not right?** John will look at it.","Do you feel pain? Take a rest. Rest is part of running too."]],
   ["slot","Your details",["@z","Are you 15, 16 or 17? Then the board for everyone says ‘Young runner’, without your nickname and town.","After **60 days** without a run your details disappear by themselves. Your runs also disappear after 60 days.","Your details belong to this phone. If you clear your browser, you can no longer delete them yourself, but they disappear after 60 days."]]]}
@@ -325,14 +335,15 @@ var KEY="he_run_v1";
 function leegST(){return{v:1,sec:"",prof:null,runs:[],del:[],bord:null}}
 var ST=lees(KEY);if(!ST||ST.v!==1||!Array.isArray(ST.runs))ST=leegST();if(ST.prof&&!ST.prof.lf&&ST.prof.g&&ST.prof.a>0)ST.prof.lf=2;
 var KMS=[1,2,3,4,5,6,7,8,9,10,11,12,14,15,16,18,20,21,25,30,35,42],KSTD=[2,3,4,5,6,7,8,10,12,15,18,21];
-function keuze(k){var c=S().set||{},d={t:1,m:1,x:1,deel:1,maan:1,dag:1,gem:1,mnd:1,ls:1,g0:1,g1:1,g2:1,g3:1,g4:1,g5:1,tempo:6.5,thema:"auto",km:KSTD};return c[k]===undefined?d[k]:c[k]}
+function keuze(k){var c=S().set||{},d={t:1,m:1,x:1,deel:1,maan:1,dag:1,gem:1,mnd:1,ls:1,g0:1,g1:1,g2:1,g3:1,g4:1,g5:1,tempo:6.5,thema:"auto",km:KSTD,lijst:1};return c[k]===undefined?d[k]:c[k]}
 function zet(k,v){var s=S();if(!s.set)s.set={};s.set[k]=v;bewaar();thema();teken(true)}
 function thema(){var h=keuze("thema"),e=document.documentElement;if(h==="light"||h==="dark")e.setAttribute("data-theme",h);else e.removeAttribute("data-theme")}
 /* samen met de leefstijl-app: die telt minuten hardlopen per dag. Alleen op deze telefoon. */
 var LSK="he_ls_v1";
 function lsMin(dag,min){if(V.voorbeeld||!min)return 0;try{var l=JSON.parse(localStorage.getItem(LSK));if(!l||!l.days)return 0;if(!l.moves||typeof l.moves!=="object")l.moves={};var m=l.moves[dag]||(l.moves[dag]={});if(!m.extra)m.extra={};var o=m.extra.run||0,n=Math.max(0,Math.min(960,o+min));if(n)m.extra.run=n;else delete m.extra.run;if(!Object.keys(m.extra).length)delete m.extra;if(m.kinds&&min>0)m.kinds=m.kinds.filter(function(x){return x!=="rust"});localStorage.setItem(LSK,JSON.stringify(l));return n-o}catch(e){return 0}}
-function wisLoop(x){var s=S();s.runs=s.runs.filter(function(y){return y.i!==x.i});if(!V.voorbeeld)s.del.push(x.i);if(x.lm)lsMin(x.d,-x.lm);bewaar()}
-var V={tab:"bord",sub:0,vorige:false,open:null,voorbeeld:LOS,bord:null,bezig:false,net:"",form:null,melding:"",vraag:null,oud:0};
+function wisLoop(x){var s=S();s.runs=s.runs.filter(function(y){return y.i!==x.i});if(!V.voorbeeld&&x.t!=="w")s.del.push(x.i);if(x.lm)lsMin(x.d,-x.lm);bewaar()}
+var V={tab:"bord",sub:0,vorige:false,open:null,voorbeeld:LOS,bord:null,bezig:false,net:"",form:null,melding:"",vraag:null,oud:0,toonpt:false,deskR:"mijn"};
+function isDesk(){return window.innerWidth>=900}
 function S(){return V.voorbeeld?DEMO:ST}
 function bewaar(){if(!V.voorbeeld)schrijf(KEY,ST)}
 /* ---------- puntentelling voor het voorbeeld: precies dezelfde som als wash/runners.php ---------- */
@@ -344,7 +355,7 @@ function fase(ma){var c=[0,0,0,0],b=Math.floor((ma-10962)/29.530588861*4)-3;for(
 function soort(k,s){return s==="i"?5:s==="t"?4:s==="s"&&k>9?3:k<=5?0:k<10?1:2}
 function telBord(ps,ma,nu,ik,ac,len){len=len||7;var f=ac>=0?ac:fase(ma),w=len>7?[28,31,12,14,15]:WEEG[f],R=[],r1=function(x){return Math.round(x*10)/10};
  ps.forEach(function(u){var d=[],v=[0,0,0,0,0],s=[0,0,0,0,0,0],n=0,g=0,i0;for(i0=0;i0<(len>7?Math.ceil(len/7):7);i0++)d.push(0);
-  u.r.forEach(function(r){if(r.d===nu-1)g+=r.k;if(r.d<ma||r.d>=ma+len)return;n++;d[len>7?Math.floor((r.d-ma)/7):r.d-ma]+=r.k;v[0]+=r.k;v[2]+=r.m;v[3]+=r.x&1;v[4]+=(r.x>>1)&1;s[soort(r.k,r.t)]++});
+  u.r.forEach(function(r){if(r.t==="w")return;if(r.d===nu-1)g+=r.k;if(r.d<ma||r.d>=ma+len)return;n++;d[len>7?Math.floor((r.d-ma)/7):r.d-ma]+=r.k;v[0]+=r.k;v[2]+=r.m;v[3]+=r.x&1;v[4]+=(r.x>>1)&1;s[soort(r.k,r.t)]++});
   if(!n)return;var q=0;s.forEach(function(c){q+=(c/n)*(c/n)});v[1]=10/(6*q);var fc=FAC[u.g]&&u.a>=0?FAC[u.g][u.a]:1;
   R.push({key:u.key,id:u.key,n:u.n,c:u.c,ci:u.ci,y:r1(g),d:d.map(r1),v:v,z:v.map(function(x){return Math.round(x*fc*1e6)/1e6}),p:[0,0,0,0,0],t:0})});
  for(var i=0;i<5;i++)R.forEach(function(r){if(r.v[i]>0){var h=1;R.forEach(function(o){if(o.z[i]>r.z[i])h++});r.p[i]=Math.max(1,w[i]+1-h);r.t+=r.p[i]}});
@@ -367,7 +378,7 @@ function vraagServer(b,cb){if(V.voorbeeld){var a=b.act==="team"?demoTeam(b):demo
  var x=new XMLHttpRequest(),klaar=false,af=function(r){if(!klaar){klaar=true;cb(r)}};x.open("POST","../wash/runners.php");x.timeout=15000;x.setRequestHeader("Content-Type","application/json");
  x.onload=function(){var r=null;try{r=JSON.parse(x.responseText)}catch(e){}if(!r||typeof r!=="object")r={ok:false,fout:"storing"};if(!r.ok&&!r.fout)r.fout="storing";af(r)};
  x.onerror=x.ontimeout=function(){af({ok:false,fout:navigator.onLine===false?"net":"storing"})};b.sec=ST.sec||(ST.sec=willek(32));b.vandaag=iso(vandaag());bewaar();x.send(JSON.stringify(b))}
-function openRuns(){return S().runs.filter(function(r){return!r.s})}
+function openRuns(){return S().runs.filter(function(r){return!r.s&&r.t!=="w"})}
 /* welk bord: een groep uit een link (kijk), een open groep (gid), je eigen groep, of iedereen (alg) */
 function metBord(b){if(V.mnd)b.maand=true;if(V.kijk)b.j=V.kijk;else if(V.gid)b.gid=V.gid;else if(V.alg)b.alg=true;return b}
 function mist(){return ST.prof&&ST.prof.lf&&(ST.prof.nieuw||openRuns().length||ST.del.length)}
@@ -422,13 +433,22 @@ function maanScherm(){var Z=MZ,o=[el("div",{style:"margin:0 0 14px"},[knop(t("na
 function beloning(){var m=V.bord&&V.bord.maan||(MZ&&MZ.aan&&MZ);if(m&&!V.voorbeeld)return[p(mt("ko")),knop(mt("tt"),maanOpen,"vol","maan"),window.HEFB&&!LOS&&knop(t("belk"),function(){HEFB.open(fbOpt("idee"))},"","hart")];return[p(t("belu")),window.HEFB&&!LOS&&knop(t("belk"),function(){HEFB.open(fbOpt("idee"))},"","hart")]}
 function teken(stil){document.documentElement.lang=L;document.title=t("titel")+" — Hi Happy Electra";
  var y=window.pageYOffset,k=[kopbalk()];
- if(V.voorbeeld&&!V.form&&!V.tf&&!V.b)k.push(el("section",{cls:"box oranje vb"},[el("div",{cls:"vbt"},[ico("let"),p(t("voorbu"))]),!LOS&&knop(t("stopv"),function(){var tr=V.tab==="trainer"||V.dtr;V.voorbeeld=false;V.dtr=false;DEMO=null;V.bord=null;V.tz=null;V.vorige=false;V.open=null;ga(tr?"trainer":"bord")})]));
+ var desk=isDesk()&&(V.tab==="bord"||V.tab==="erbij"||V.tab==="mijn");
+ if(V.voorbeeld&&(!V.form||desk)&&!V.tf&&!V.b)k.push(el("section",{cls:"box oranje vb"},[el("div",{cls:"vbt"},[ico("let"),p(t("voorbu"))]),!LOS&&knop(t("stopv"),function(){var tr=V.tab==="trainer"||V.dtr;V.voorbeeld=false;V.dtr=false;DEMO=null;V.bord=null;V.tz=null;V.vorige=false;V.open=null;ga(tr?"trainer":"bord")})]));
  if(!V.voorbeeld&&ST.prof&&!ST.prof.lf&&!V.form&&!V.tf&&!V.b&&V.tab!=="mee")k.push(lfVak());
  if(V.melding)k.push(el("section",{cls:"box oranje",role:"status"},[p(V.melding)]));
- var s=V.tab==="bord"?bordScherm():V.tab==="erbij"?formScherm():V.tab==="mijn"?mijnScherm():V.tab==="trainer"?trainerScherm():V.tab==="mee"?meeScherm():V.tab==="deel"?deelScherm():V.tab==="maan"?maanScherm():uitlegScherm();
- app.textContent="";k.concat(s).forEach(function(x){if(x)app.appendChild(x)});if(window.HEFB&&!LOS&&!V.form&&!V.b&&!V.tf)app.appendChild(HEFB.knop({taal:L,vers:function(){return fbOpt()}}));
+ var s;
+ if(desk){
+  if(V.tab==="erbij"){V.deskR="erbij";if(!V.form)startForm()}else if(V.tab==="mijn")V.deskR="mijn";
+  var rSw=el("div",{cls:"seg",role:"group",style:"margin-bottom:12px"},[["erbij",t("erbij")],["mijn",t("mijn")]].map(function(x){return el("button",{type:"button","aria-pressed":String(V.deskR===x[0]),on:function(){V.deskR=x[0];V.tab=x[0];if(x[0]==="erbij"){if(!V.form)startForm()}else{V.form=null;V.sc=""}teken()}},x[1])}));
+  var rIn=V.deskR==="erbij"?(V.form?formScherm():(startForm(),formScherm())):mijnScherm();
+  s=[el("div",{cls:"desk2"},[el("div",{cls:"dcol"},bordScherm()),el("div",{cls:"dcol"},[rSw].concat(rIn))])];
+ }else{
+  s=V.tab==="bord"?bordScherm():V.tab==="erbij"?formScherm():V.tab==="mijn"?mijnScherm():V.tab==="trainer"?trainerScherm():V.tab==="mee"?meeScherm():V.tab==="deel"?deelScherm():V.tab==="maan"?maanScherm():uitlegScherm();
+ }
+ app.textContent="";k.concat(s).forEach(function(x){if(x)app.appendChild(x)});if(window.HEFB&&!LOS&&V.tab==="uitleg")app.appendChild(HEFB.knop({taal:L,vers:function(){return fbOpt()}}));
  nav.textContent="";nav.appendChild(el("div",null,["bord","erbij","mijn","uitleg"].map(function(n){return el("button",{type:"button","aria-current":V.tab===n||(n==="bord"&&/^(trainer|mee|deel|maan)$/.test(V.tab))?"page":null,on:function(){ga(n)}},[ico(n),t(n)])})));
- if(stil){window.scrollTo(0,y);instStand()}else{window.scrollTo(0,0);if(V.form){var h=app.querySelector("h2");if(h)h.focus({preventScroll:true})}}}
+ if(stil){window.scrollTo(0,y);instStand()}else{window.scrollTo(0,0);if(V.form&&!desk){var h=app.querySelector("h2");if(h)h.focus({preventScroll:true})}}}
 /* voorlezen met de stem van de telefoon; Twi en Susu hebben geen eigen stem */
 var SPR=window.speechSynthesis,LEEST=0;
 function luister(z){if(!SPR||typeof SpeechSynthesisUtterance!=="function")return null;var b=knop(t("luis"),function(){if(LEEST){LEEST=0;SPR.cancel();b.lastChild.nodeValue=t("luis");return}
@@ -448,37 +468,42 @@ function groepKop(B){var o=[],T=B&&B.team,eigen=B&&B.mijngroep;
 function bordVoet(B){var o=[],T=B&&B.team;
  if(B&&B.n&&keuze("deel"))o.push(knop(t("pl"),function(){V.dl=null;V.dlv="bord";ga("deel");vraagServer(metBord({act:"bord",vorige:V.vorige,groep:V.groep||0,plaatje:true}),function(a){V.dl=a.ok?a:{fout:1};if(V.tab==="deel")teken()})},"","deel"));
  if(!T&&B&&B.open&&B.open.length)o.push(el("section",{cls:"vlak",style:"margin-top:14px"},[el("h2",null,[ico("fluit"),t("tgroepen")])].concat(B.open.map(function(g){return el("div",{cls:"rij"},[el("div",null,[el("b",null,g.n),el("small",null,[g.ci,land(g.c),t("tlop")(g.lopers),getal(g.km)+" km"].filter(Boolean).join(" · "))]),el("button",{type:"button","aria-label":t("naarbord")+": "+g.n,on:function(){V.gid=g.id;V.alg=0;V.groep=0;V.bord=null;teken();ververs()}},"▶")])}))));
- if((!T||!T.lid)&&!trainer())o.push(el("section",{cls:"box paars",style:"margin-top:14px"},[el("h2",null,[ico("fluit"),t("tvoor")]),p(t("tvooru")),knop(t("tvoor"),function(){ga("trainer")},"","fluit")]));
  return o}
 function trainer(){return V.voorbeeld?(V.dtr?DEMO.tm:null):ST.tr||null}
 function bordScherm(){return groepKop(V.bord).concat(trainer()?[trVak()]:[],bordMidden(),[maanKaart(V.bord)],bordVoet(V.bord))}
 function trVak(){return el("section",{cls:"box paars",style:"margin-top:0"},[el("h2",null,[ico("fluit"),trainer().n]),knop(t("ttr"),function(){ga("trainer");startTraining()},"vol","erbij"),knop(t("tmijn"),function(){ga("trainer")},"","fluit")])}
 function bordMidden(){var o=[],B=V.bord;
  if(V.mnd&&!keuze("mnd"))V.mnd=0;
+ o.push(p(t("intro"),"intro"));
+ var rk=knop(t("erbij"),function(){if(isDesk()){V.deskR="erbij";V.tab="erbij";if(!V.form)startForm();teken()}else ga("erbij")},"vol","erbij");rk.style.margin="0 0 10px";o.push(rk);
  var kz=function(m,v){return function(){if(!!V.mnd===!!m&&V.vorige===v)return;V.mnd=m;V.vorige=v;V.bord=null;V.groep=0;V.open=null;V.gk=null;teken(true);ververs()}};
- o.push(el("div",{cls:"seg smal",role:"group",style:"margin-bottom:14px"},[[0,false,"dezeweek"],[0,true,"vorige"]].concat(keuze("mnd")?[[1,false,"mnd"]]:[]).map(function(x){return el("button",{type:"button","aria-pressed":String(x[0]?!!V.mnd:!V.mnd&&V.vorige===x[1]),on:kz(x[0],x[1])},t(x[2]))})));
- var mv=mndStart(vandaag(),1);if(V.mnd&&(V.vorige||mv>=vandaag()-59))o.push(el("div",{style:"margin:-6px 0 14px"},knop(t("mndv")(mndNaam(V.vorige?vandaag():mv)),kz(1,!V.vorige),"klein2")));
+ o.push(el("div",{cls:"seg smal",role:"group",style:"margin-bottom:8px"},[[0,false,"dezeweek"],[0,true,"vorige"]].concat(keuze("mnd")?[[1,false,"mnd"]]:[]).map(function(x){return el("button",{type:"button","aria-pressed":String(x[0]?!!V.mnd:!V.mnd&&V.vorige===x[1]),on:kz(x[0],x[1])},t(x[2]))})));
+ var mv=mndStart(vandaag(),1);if(V.mnd&&(V.vorige||mv>=vandaag()-59))o.push(el("div",{style:"margin:-2px 0 10px"},knop(t("mndv")(mndNaam(V.vorige?vandaag():mv)),kz(1,!V.vorige),"klein2")));
  if(!B){o.push(el("section",{cls:"box "+(V.net?"oranje":"blauw"),role:"status"},[p(V.net==="net"?t("nooit"):V.net?t("storing"):t("laden"))]));if(V.net&&!V.voorbeeld)o.push(knop(t("voorb"),startVoorbeeld,"","oog"));return o}
  if(V.oud){var d=new Date(V.oud);o.push(el("section",{cls:"box oranje",role:"status"},[p(t("oud")+" "+dagtekst(dagnr(d))+", "+twee(d.getHours())+":"+twee(d.getMinutes())+".")]))}
- if(!B.n){o.push(el("section",{cls:"box groen"},[el("h2",null,[ico("schoen"),t("leeg")]),p(V.mnd?t("leegm"):V.vorige?t("leegv"):t("leegt")),!V.vorige&&knop(t("erbij"),function(){ga("erbij")},"vol","erbij")]));if(V.vorige||V.mnd)o[o.length-1].firstChild.remove();if(!V.voorbeeld)o.push(knop(t("voorb"),startVoorbeeld,"","oog"));return o}
- o.push(el("section",{cls:"box groen"},[el("div",null,t("samen")),el("p",{cls:"big"},getal(B.km)+" km"),el("p",{cls:"klein",style:"margin-bottom:8px"},t("lopers")(B.allen||B.n,B.landen)+" · "+periode(B)),B.maand?p(t("mndu")):keuze("maan")&&!(B.team&&B.team.ac>=0)?el("div",{cls:"maanrij"},[maanT(maanP(V.vorige?nr(B.week)+3:dagnr(new Date()))),p(t("maan")[B.fase]+". "+t("accent")[B.fase])]):p(t("accent")[B.fase])]));
+ if(!B.n){o.push(el("section",{cls:"box groen"},[el("h2",null,[ico("schoen"),t("leeg")]),p(V.mnd?t("leegm"):V.vorige?t("leegv"):t("leegt"))]));if(V.vorige||V.mnd)o[o.length-1].firstChild.remove();if(!V.voorbeeld)o.push(knop(t("voorb"),startVoorbeeld,"","oog"));return o}
+ o.push(el("section",{cls:"box groen kort"},[el("div",{cls:"krij"},[el("div",null,[el("div",{cls:"kkm"},getal(B.km)+" km"),el("div",{cls:"ksub"},t("lopers")(B.allen||B.n,B.landen)+" · "+periode(B))])]),B.maand?p(t("mndu"),"ksub"):keuze("maan")&&!(B.team&&B.team.ac>=0)?el("div",{cls:"maanrij"},[maanT(maanP(V.vorige?nr(B.week)+3:dagnr(new Date()))),p(t("maan")[B.fase]+". "+t("accent")[B.fase])]):p(t("accent")[B.fase],"ksub")]));
  if(B.team&&B.team.ac>=0)o.push(p(t("tdoel"),"klein"));
  if(B.groepen&&B.groepen.length>1){var gi=B.groepen.indexOf(B.groep),gk=function(d,l){return el("button",{type:"button","aria-label":l,disabled:!B.groepen[gi+d],on:function(){V.groep=B.groepen[gi+d];V.open=null;ververs()}},d<0?"◀":"▶")};
   o.push(el("div",{cls:"grnav"},[gk(-1,t("vgr")),el("div",null,[el("b",null,t("groepje")(gi+1,B.groepen.length)),el("small",null,[(B.steden||[]).join(" + "),B.groep===B.eigen&&((B.steden||[]).length?" · ":"")+t("jouwgr")])]),gk(1,t("ngr"))]))}
  var gb=[0,1,2].filter(function(i){return keuze("g"+i)}),tb=[[0,t("tabs")[0],1],[3,t("graf"),gb.length],[1,B.maand?t("km7"):t("tabs")[1],keuze("dag")],[2,t("tabs")[2],keuze("gem")]].filter(function(x){return x[2]});
  if(!tb.some(function(x){return x[0]===V.sub}))V.sub=0;
- if(tb.length>1)o.push(el("div",{cls:"seg smal",role:"group"},tb.map(function(x){return el("button",{type:"button","aria-pressed":String(V.sub===x[0]),on:function(){V.sub=x[0];V.open=null;V.gk=null;teken(true)}},x[1])})));
- o.push(el("section",{cls:"vlak"},V.sub===0?punten(B):V.sub===3?grafiek(gb,B):V.sub===1?dagen(B):gemiddeld(B)));return o}
+ if(tb.length>1)o.push(el("div",{cls:"seg smal",role:"group",style:"margin-bottom:8px"},tb.map(function(x){return el("button",{type:"button","aria-pressed":String(V.sub===x[0]),on:function(){V.sub=x[0];V.open=null;V.gk=null;teken(true)}},x[1])})));
+ if(V.sub===0)o.push(el("div",{cls:"rijknop"},[
+  el("div",{cls:"seg smal",role:"group"},[[1,t("lijst1")],[2,t("lijst2")]].map(function(x){return el("button",{type:"button","aria-pressed":String(keuze("lijst")===x[0]),on:function(){zet("lijst",x[0])}},x[1])})),
+  el("button",{type:"button",cls:"btn ptk","aria-pressed":String(!!V.toonpt),on:function(){V.toonpt=!V.toonpt;teken(true)}},t(V.toonpt?"verbergpt":"toonpt"))
+ ]));
+ o.push(el("section",{cls:"vlak",style:"margin-top:0"},V.sub===0?punten(B):V.sub===3?grafiek(gb,B):V.sub===1?dagen(B):gemiddeld(B)));return o}
 function startVoorbeeld(){V.voorbeeld=true;maakDemo();V.bord=null;V.vorige=false;V.net="";ga("bord")}
 function delen(r,B){return el("div",{cls:"delen"},t("deel").map(function(n,i){return el("div",null,[el("span",null,n+": "+getal(r.v[i])+t("eenh")[i]),el("b",null,r.p[i]+" "+t("van")+" "+B.w[i])])}))}
 function jongN(R){R.forEach(function(r){if(r.jg){r.n=t("jong");r.ci=""}});return R}
 function rijen(B){var R=jongN(B.rows.slice());if(B.mijn&&!R.some(function(r){return r.me}))R.push(B.mijn);return R}
-function punten(B){var tb=el("tbody"),vg=-1;
- rijen(B).forEach(function(r,i){if(r.h!==vg){vg=r.h;tb.appendChild(el("tr",{cls:"groep"},[el("td",{colspan:"5"},t("groep")[vg])]))}
+function punten(B){var tb=el("tbody"),vg=-1,tweeL=keuze("lijst")===2,toonG=!V.vorige&&!V.mnd,cols=(toonG?4:3)+(V.toonpt?1:0);
+ rijen(B).forEach(function(r,i){if(tweeL&&r.h!==vg){vg=r.h;tb.appendChild(el("tr",{cls:"groep"},[el("td",{colspan:String(cols)},t("groep")[vg])]))}
   var open=V.open===i;
-  tb.appendChild(el("tr",{cls:r.me?"ik":""},[el("td",{cls:"rang l"},r.r),el("td",{cls:"l"},el("button",{type:"button",cls:"open","aria-expanded":String(open),on:function(){V.open=open?null:i;V.meld=null;V.meldt="";teken(true)}},[r.n,r.me&&el("span",{cls:"tag"},t("ik")),el("small",null,plaats(r)+(V.voorbeeld&&!r.me?" · "+t("voorbt").toLowerCase():""))])),!V.vorige&&!V.mnd&&el("td",null,r.y?getal(r.y):"–"),el("td",null,getal(r.v[0])),el("td",{cls:"pt"},r.t)]));
-  if(open)tb.appendChild(el("tr",{cls:"deel"},[el("td",{colspan:"5"},[delen(r,B),!r.me&&meldVak(r)])]))});
- return[el("table",null,[el("thead",null,el("tr",null,[el("th",{cls:"l",colspan:"2"},t("loper")),!V.vorige&&!V.mnd&&el("th",null,t("gis")),el("th",null,t("km")),el("th",null,t("pt"))])),tb]),el("p",{cls:"klein",style:"margin:10px 0 0"},t("tik"))]}
+  tb.appendChild(el("tr",{cls:r.me?"ik":""},[el("td",{cls:"rang l"},r.r),el("td",{cls:"l"},el("button",{type:"button",cls:"open","aria-expanded":String(open),on:function(){V.open=open?null:i;V.meld=null;V.meldt="";teken(true)}},[r.n,r.me&&el("span",{cls:"tag"},t("ik")),el("small",null,plaats(r)+(V.voorbeeld&&!r.me?" · "+t("voorbt").toLowerCase():""))])),toonG&&el("td",null,r.y?getal(r.y):"–"),el("td",{cls:V.toonpt?"":"pt"},getal(r.v[0])),V.toonpt&&el("td",{cls:"pt"},r.t)]));
+  if(open)tb.appendChild(el("tr",{cls:"deel"},[el("td",{colspan:String(cols)},[el("p",{style:"margin:0 0 8px;font-weight:700"},t("punten")(r.t)),delen(r,B),!r.me&&meldVak(r)])]))});
+ return[el("table",null,[el("thead",null,el("tr",null,[el("th",{cls:"l",colspan:"2"},t("loper")),toonG&&el("th",null,t("gis")),el("th",null,t("km")),V.toonpt&&el("th",null,t("pt"))])),tb]),el("p",{cls:"klein",style:"margin:10px 0 0"},t("tik"))]}
 function meldVak(r){if(V.meldt)return p(V.meldt,"klein");if(V.meld!==r.id)return knop(t("meld"),function(){V.meld=r.id;teken(true)},"klein2");
  return el("div",{style:"margin-top:10px"},[el("b",null,t("meldv")),keuzes(t("melds"),undefined,function(k){var af=function(a){V.meld=null;V.meldt=a.ok?t("meldd"):t("meldf");teken(true)};if(V.voorbeeld)af({ok:true});else vraagServer({act:"meld",id:r.id,reden:k,vorige:V.vorige},af)},true),knop(t("meldn"),function(){V.meld=null;teken(true)},"klein2")])}
 function dagen(B){var q=B.maand?4:1;return el("table",{cls:"dag",style:B.maand?"table-layout:fixed":null},[el("thead",null,el("tr",null,[el("th",{cls:"l",style:B.maand?"width:30%":null},t("loper"))].concat(kol(B).map(function(d){return el("th",null,d)})))),el("tbody",null,rijen(B).map(function(r){return el("tr",{cls:r.me?"ik":""},[el("td",{cls:"l",title:r.n},r.n)].concat(r.d.map(function(k,i){return el("td",null,k?el("span",{cls:"g"+(k<5*q?1:k<10*q?2:k<18*q?3:4),"aria-label":(B.maand?kol(B)[i]:DAG[L][i])+" "+getal(k)+" km"},k<10?getal(k):Math.round(k)):"")})))}))])}
@@ -508,7 +533,7 @@ function gVier(B){var R=rijen(B),w=B.w,W=330,H=300,l=24,bd=24,pw=W-l,ph=H-bd,kd=
  P.forEach(function(q){var r=q.r,a=V.gk===r.id,zin=r.n+(r.me?" ("+t("ik")+")":"")+": "+t("kwe")[q.y>=.5?(q.x>=.5?1:0):(q.x>=.5?3:2)]+". "+t("punten")(r.t)+".";if(a)uit=q.j+". "+zin;
   kd.push(sv("g",{role:"button",tabindex:0,"aria-label":q.j+". "+zin,on:kiesG(r.id)},[sv("circle",{cx:X(q.x),cy:Y(q.y),r:22,fill:"transparent"}),sv("circle",{cx:X(q.x),cy:Y(q.y),r:11,fill:r.me?"var(--sun)":"var(--wit)",stroke:a||r.me?"var(--tekst)":"var(--c0)","stroke-width":2}),sv("text",{x:X(q.x),y:Y(q.y)+4,"text-anchor":"middle","font-weight":700,style:r.me?"fill:#1d2433":null},String(q.j))]))});
  return[sv("svg",{"class":"gf",viewBox:"0 0 "+W+" "+H,role:"group","aria-label":t("gt")[2]},kd),uit&&p(uit,"gk")]}
-function perDag(){var m={};S().runs.forEach(function(r){var n=nr(r.d);m[n]=(m[n]||0)+r.k});return m}
+function perDag(){var m={};S().runs.forEach(function(r){if(r.t==="w")return;var n=nr(r.d);m[n]=(m[n]||0)+r.k});return m}
 function gWeken(){var m=perDag(),ma=maandag(vandaag()),w=[],i,j;for(i=7;i>=0;i--){var k=0;for(j=0;j<7;j++)k+=m[ma-i*7+j]||0;w.push([ma-i*7,k])}while(w.length>4&&!w[0][1])w.shift();var mx=Math.max.apply(0,w.map(function(x){return x[1]}).concat([1]));
  return[el("div",{cls:"kolom"},w.map(function(x,i){var d=new Date(x[0]*864e5),n=i===w.length-1;return el("div",null,[el("b",null,x[1]?getal(x[1]):"–"),el("i",{style:"height:"+Math.round(x[1]/mx*92)+"px"+(n?"":";opacity:.6")}),n?t("dezew"):d.getUTCDate()+" "+MND[L][d.getUTCMonth()].slice(0,3)])}))]}
 function gReeks(){var m=perDag(),nu=vandaag(),ma=maandag(nu),rs=[],st=0,n,i;for(i=3;i>=0;i--)rs.push(ma-i*7);for(n=m[nu]?nu:nu-1;m[n];n--)st++;
@@ -518,7 +543,7 @@ function gIk(B){if(!B||!B.mijn||V.vorige||B.maand)return[p(t("gleeg"))];var N=B.
  return el("div",{style:"padding:8px 0;border-top:"+(i?"1px solid var(--lijn)":"0")},[el("b",{style:"font-size:14px"},n),rg(a,"var(--c0)",t("jij")),rg(g,"var(--zacht)",t("gemg"))])}))]}
 /* ---------- invullen: één vraag per scherm ---------- */
 function startForm(alleenProfiel){var P=S().prof;V.form={i:0,v:{},oud:null,pr:P?{lf:P.lf,ou:P.ou,n:P.n,c:P.c,ci:P.ci,g:P.g,a:P.a}:{n:"",c:"",ci:"",g:"",a:-1},ap:!!alleenProfiel,prof:!P||!!alleenProfiel,eigen:false,fout:""};if(alleenProfiel)V.form.i=1}
-function stappen(){var F=V.form,a=[];if(F.prof){a=["wk","lf"].concat(F.pr.lf===1&&(!F.pr.ou||F.oudz)?["ou"]:[],["n","c","ci","g"]);if(F.pr.g&&F.pr.lf!==1){a.push("a");if(F.pr.ag!=null&&F.pr.ag>=0)a.push("a2")}a.push("pc")}if(!F.ap)a=a.concat(["d","k"],["t","m","x"].filter(function(k){return keuze(k)||(F.oud&&F.oud[k+"0"])}),["check"]);return a}
+function stappen(){var F=V.form,a=[];if(F.prof){a=["wk","lf"].concat(F.pr.lf===1&&(!F.pr.ou||F.oudz)?["ou"]:[],["n","c","ci","g"]);if(F.pr.g&&F.pr.lf!==1){a.push("a");if(F.pr.ag!=null&&F.pr.ag>=0)a.push("a2")}a.push("pc")}if(!F.ap){var ex=F.v.act==="w"?["m"]:["t","m","x"];a=a.concat(["act","d","k"],ex.filter(function(k){return keuze(k)||(F.oud&&F.oud[k+"0"])}),["check"])}return a}
 function volg(){var F=V.form;F.i++;F.eigen=false;F.fout="";F.zeker=0;document.body.classList.remove("typing");teken()}
 function terug(){var F=V.form;document.body.classList.remove("typing");if(!F)return false;if(F.eigen){F.eigen=false;F.fout="";F.zeker=0;teken();return true}if(F.klaar||F.i<=(F.ap?1:0)){ga(F.ap?"mijn":"bord");return true}F.i--;F.fout="";teken();return true}
 function keuzes(lijst,nu,f,twk){return el("div",{cls:"keus"+(twk?" twee":"")},lijst.map(function(k){return el("button",{type:"button",cls:k[3]?"breed":"","aria-pressed":String(nu!==undefined&&nu===k[0]),on:function(){f(k[0])}},[k[1],k[2]&&el("small",null,k[2])])}))}
@@ -543,6 +568,7 @@ function formScherm(){var F=V.form,st=stappen(),s=st[F.i],v=F.v,P=F.pr,b=[],kl="
  else if(s==="a")b=[kop("weeg",t("qa")),p(t("qgu").split(". ").pop()),keuzes(LFT.map(function(r,i){return[i,i===3?"75"+t("enouder"):(i?r[0]:18)+"–"+(r[3]+4)+t("jr")]}).concat([[-1,t("liever"),null,true]]),P.a>=0?Math.floor(P.a/4):undefined,function(i){P.ag=i;if(i<0){P.a=-1;P.g=""; F.i=stappen().indexOf("pc")-1}volg()},true)];
  else if(s==="a2")b=[kop("weeg",t("qa")),keuzes([0,1,2,3].map(function(j){var i=P.ag*4+j;return[i,lft(i,2)]}).concat([[-1,t("liever"),null,true]]),P.a>=0?P.a:undefined,function(i){P.a=i;if(i<0){P.g="";P.ag=-1;F.i=stappen().indexOf("pc")-1}volg()},true)];
  else if(s==="pc"){kl="groen";b=[kop("oog",t("bekijk")),el("div",{cls:"vlak",style:"margin-top:0"},[el("b",null,P.n),el("div",{cls:"klein"},plaats(P))]),knop(F.ap?t("akkoord"):t("akkoord"),function(){S().prof={hw:(S().prof||{}).hw||[],ho:(S().prof||{}).ho||"",lf:P.lf,ou:P.lf===1?1:0,n:P.n,c:P.c,ci:P.ci,g:P.a>=0?P.g:"",a:P.g?P.a:-1,nieuw:((S().prof||{}).nieuw||0)+1};bewaar();if(F.ap&&ST.mee&&!V.voorbeeld){V.form=null;V.tab="mee";V.meeb=1;teken();ververs()}else if(F.ap){ga("mijn");V.sc="prof";V.vak="geg";teken();naarVak()}else{F.prof=false;F.i=-1;volg()}},"vol")]}
+ else if(s==="act"){b=[kop("schoen",t("qact")),keuzes([["r",t("hlop")],["w",t("wand"),t("wandu")]],v.act,function(k){v.act=k;if(k==="w"){v.t="w";v.x=0;v.tn="";v.xn=""}else if(v.t==="w"){v.t=undefined}volg()})]}
  else if(s==="d"){var nu=vandaag(),n=(nu+3)%7+1,ds=[];for(var j=0;j<n;j++)ds.push([nu-j,j===0?t("vandaag"):j===1?t("gisteren"):DAG[L][(nu-j+3)%7].replace(/^./,function(c){return c.toUpperCase()}),dagtekst(nu-j).split(" ").slice(1).join(" ")]);
   if(F.eigen)b=[kop("mijn",t("welked")),keuzes(ds.slice(4),v.d,function(d){ops("d",d)},true)];else b=[kop("mijn",t("qd")),keuzes(ds.slice(0,4).concat(n>4?[["anders",t("andered"),null,true]]:[]),v.d,function(d){if(d==="anders"){F.eigen=true;teken()}else ops("d",d)},n>1),n===1&&el("p",{cls:"klein",style:"margin:12px 0 0"},t("alleend"))]}
  else if(s==="k"){if(F.eigen)b=[kop("schoen",t("qk")),veld(t("eigenk"),F.kt!=null?F.kt:v.k?getal(v.k):"","decimal",function(x){F.kt=x;var k=/^\s*\d{1,3}([.,]\d+)?\s*$/.test(x)?Math.round(parseFloat(x.replace(",","."))*10)/10:NaN;if(!(k>=0.5&&k<=100)){F.fout=t("foutk");F.zeker=0;teken();return}if(k>42.5&&F.zeker!==k){F.zeker=k;F.fout=t("zeker")(getal(k));teken();return}ops("k",k)},null,F.zeker?t("zekerj"):null)];
@@ -550,30 +576,32 @@ function formScherm(){var F=V.form,st=stappen(),s=st[F.i],v=F.v,P=F.pr,b=[],kl="
  else if(s==="t"){if(F.eigen)b=[kop("schoen",t("qt")),veld(t("eigent"),v.tn,"",function(x){v.tn=schoon(x).slice(0,40);ops("t","o")},t("blijft"))];else{b=[kop("schoen",t("qt")),keuzes(t("ts").concat([eig()]),v.t,function(k){if(k==="anders"){F.eigen=true;teken()}else{v.tn="";ops("t",k)}})];b[1].className+=" kleur"}}
  else if(s==="m"){var mx=Math.min(5000,Math.floor(v.k*250));if(F.eigen)b=[kop("schoen",t("qm")),veld(t("eigenm"),F.mt,"numeric",function(x){F.mt=x;var m=/^\s*\d{1,4}\s*$/.test(x)?parseInt(x,10):-1;if(m<0||m>mx){F.fout=t("foutm")(mx);teken();return}ops("m",m)})];else b=[kop("schoen",t("qm")),keuzes(t("ms").filter(function(m){return m[0]<=mx}).concat([eig()]),v.m,function(k){if(k==="anders"){F.eigen=true;teken()}else ops("m",k)})]}
  else if(s==="x"){if(F.eigen)b=[kop("schoen",t("qx")),veld(t("eigenx"),v.xn,"",function(x){v.xn=schoon(x).slice(0,40);ops("x",0)},t("blijft"))];else b=[kop("schoen",t("qx")),keuzes(t("xs").concat([eig()]),v.x,function(k){if(k==="anders"){F.eigen=true;teken()}else{v.xn="";ops("x",k)}})]}
- else{kl="groen";var dub=0;((V.bord&&V.bord.trr)||[]).forEach(function(q){if(q[1]===iso(v.d)&&S().del.indexOf(q[0])<0)dub+=q[2]});b=[kop("schoen",t("qc")),dub>0&&p(t("trdub")(getal(dub)),"fout"),el("div",{cls:"vlak",style:"margin-top:0"},[["d",dagtekst(v.d)],["k",getal(v.k)+" km"],["t",soortNaam(v)],["m",getal(v.m)+t("eenh")[2]+" · "+t("deel")[2].toLowerCase()],["x",xNaam(v)]].filter(function(r){return st.indexOf(r[0])>=0}).map(function(r){return el("div",{cls:"rij"},[el("div",null,r[1]),el("button",{type:"button","aria-label":t("wijzig")+": "+r[1],on:function(){F.i=st.indexOf(r[0]);F.eigen=false;teken()}},t("wijzig"))])})),knop(t("opslaan"),bewaarLoop,"vol","bord")]}
+ else{kl="groen";var dub=0;if(v.act!=="w")((V.bord&&V.bord.trr)||[]).forEach(function(q){if(q[1]===iso(v.d)&&S().del.indexOf(q[0])<0)dub+=q[2]});b=[kop("schoen",t("qc")),dub>0&&p(t("trdub")(getal(dub)),"fout"),el("div",{cls:"vlak",style:"margin-top:0"},[["act",v.act==="w"?t("wand"):t("hlop")],["d",dagtekst(v.d)],["k",getal(v.k)+" km"],["t",soortNaam(v)],["m",getal(v.m)+t("eenh")[2]+" · "+t("deel")[2].toLowerCase()],["x",xNaam(v)]].filter(function(r){return st.indexOf(r[0])>=0}).map(function(r){return el("div",{cls:"rij"},[el("div",null,r[1]),el("button",{type:"button","aria-label":t("wijzig")+": "+r[1],on:function(){F.i=st.indexOf(r[0]);F.eigen=false;teken()}},t("wijzig"))])})),knop(t("opslaan"),bewaarLoop,"vol","bord")]}
  var o=[];if(s!=="wk")o.push(el("p",{cls:"stap"},(V.voorbeeld?t("voorbt")+" · ":"")+t("stap")(F.i+(F.prof&&!F.ap?0:F.ap?0:1),st.length-(F.prof?1:0))));
  o.push(el("section",{cls:"box "+kl},b));o.push(knop(F.i<=(F.ap?1:0)&&!F.eigen?t("stopk"):t("vorigev"),terug));return o}
 function kmTegels(l,aan,f,extra){return el("div",{cls:"tegels"},l.map(function(k){var a=aan(k);return el("button",{type:"button",cls:"z"+(k<5?1:k<10?2:k<18?3:4),"aria-pressed":a===null?null:String(a),on:function(){f(k)}},[String(k),el("small",null,"km")])}).concat([extra]))}
-function soortNaam(r){var n=r.tn;if(r.t==="o"&&!n)return t("nt");t("ts").forEach(function(x){if(x[0]===r.t)n=x[1]});return n||t("anders").split(",")[0]}
+function soortNaam(r){if(r.t==="w")return t("wand");var n=r.tn;if(r.t==="o"&&!n)return t("nt");t("ts").forEach(function(x){if(x[0]===r.t)n=x[1]});return n||t("anders").split(",")[0]}
 function xNaam(r){var n="";t("xs").forEach(function(x){if(x[0]===r.x)n=x[1]});return r.xn||n}
-function bewaarLoop(){var F=V.form,v=F.v,s=S(),zelfde=s.runs.filter(function(r){return r.d===iso(v.d)&&(!F.oud||r.i!==F.oud.i)});
- if(v.t===undefined)v.t="o";if(v.m===undefined)v.m=0;if(v.x===undefined)v.x=0;
+function bewaarLoop(){var F=V.form,v=F.v,s=S(),isW=v.act==="w"||v.t==="w",zelfde=s.runs.filter(function(r){return r.d===iso(v.d)&&(!F.oud||r.i!==F.oud.i)&&(isW?r.t==="w":r.t!=="w")});
+ if(isW){v.t="w";v.x=0}if(v.t===undefined)v.t="o";if(v.m===undefined)v.m=0;if(v.x===undefined)v.x=0;
  if(F.klaar)return;if(zelfde.length>=4||zelfde.reduce(function(a,r){return a+r.k},v.k)>100){V.melding=t("nee2").vol;teken();return}
- V.melding="";if(F.oud){wisLoop(F.oud);s=S()}s.runs.push({i:willek(12),d:iso(v.d),k:v.k,m:v.m,t:v.t,x:v.x,tn:v.tn||"",xn:v.xn||"",s:0,lm:keuze("ls")?lsMin(iso(v.d),Math.round(v.k*keuze("tempo"))):0});bewaar();F.klaar=1;F.op=null;teken();V.vorige=false;V.mnd=0;V.groep=0;V.alg=0;V.gid="";V.kijk="";if(!V.voorbeeld){ST.kijk="";bewaar()}ververs(function(ok){F.op=ok})}
+ V.melding="";if(F.oud){wisLoop(F.oud);s=S()}s.runs.push({i:willek(12),d:iso(v.d),k:v.k,m:v.m,t:v.t,x:v.x,tn:v.tn||"",xn:v.xn||"",s:isW?1:0,lm:!isW&&keuze("ls")?lsMin(iso(v.d),Math.round(v.k*keuze("tempo"))):0});bewaar();F.klaar=1;F.op=isW?true:null;teken();V.vorige=false;V.mnd=0;V.groep=0;V.alg=0;V.gid="";V.kijk="";if(!V.voorbeeld){ST.kijk="";bewaar()}if(!isW)ververs(function(ok){F.op=ok})}
 function restVak(){return el("section",{cls:"vlak",style:"margin-top:14px"},[p(t("rest")),el("a",{cls:"btn",href:"../?lang="+L,target:INFRAME?"_top":null,on:function(){tel("hl-naar-site")}},t("restk"))])}
 function klaarScherm(){var F=V.form,B=V.bord,ok=V.voorbeeld||(F.op&&!openRuns().length),m=ok&&B&&B.mijn;
  return[el("section",{cls:"box groen",role:"status"},[kop("schoen",t("mooi")),V.voorbeeld&&el("p",{cls:"stap"},t("voorbt")),p(ok?t("gelukt")+".":F.op===null?t("laden"):V.net==="druk"?t("druk"):t("wacht")),m&&el("p",{cls:"big"},t("punten")(m.t)),m&&p(t("plek")(m.r,B.n)),knop(t("naarbord"),function(){ga("bord")},"vol","bord")]),knop(t("nogeen"),function(){ga("erbij")},"","erbij"),!(S().prof.hw||[]).length&&knop(t("horq"),function(){ga("mijn");V.sc="prof";V.vak="hor";teken();naarVak()},"","horl"),window.HEFB&&HEFB.nodig&&!LOS&&ok&&HEFB.nodig(fbOpt()),!INFRAME&&!LOS&&restVak()]}
-function zien(){return el("ul",null,t("zien").map(function(z){return vet(el("li"),z)}))}
+function zien(){return el("div",null,[el("ul",null,t("zienk").map(function(z){return vet(el("li"),z)})),el("details",{style:"margin-top:8px"},[el("summary",null,t("leesmeer")),el("div",null,el("ul",null,t("zien").map(function(z){return vet(el("li"),z)})))])])}
 /* ---------- mijn week ---------- */
 function mijnScherm(){if(V.sc==="prof")return profScherm();var s=S(),o=[];
  if(!s.prof)return[el("section",{cls:"box paars"},[el("h2",null,[ico("schoen"),t("meedoen")]),p(t("meedoent")),knop(t("erbij"),function(){ga("erbij")},"vol","erbij")])];
  var ma=maandag(vandaag()),R=s.runs.filter(function(r){return nr(r.d)>=ma-7}).sort(function(a,b){return a.d<b.d?1:-1}),B=V.bord,w=openRuns().length;
+ var wkm=R.filter(function(x){return x.t==="w"&&nr(x.d)>=ma}).reduce(function(a,x){return a+x.k},0);
  if(w&&!V.voorbeeld)o.push(el("section",{cls:"box oranje",role:"status"},[p(t("wachten")(w))]));
  if(B&&B.mijn&&!V.vorige)o.push(el("section",{cls:"box groen"},[el("div",null,t("jouwplek")),el("p",{cls:"big"},t("punten")(B.mijn.t)),p(t("plek")(B.mijn.r,B.n)),delen(B.mijn,B)]));
+ if(wkm>0)o.push(el("section",{cls:"vlak"},[el("b",null,t("wandk")+": "+getal(wkm)+" km"),el("p",{cls:"klein",style:"margin:4px 0 0"},t("wandu"))]));
  R=R.concat(((B&&B.trr)||[]).filter(function(x){return s.del.indexOf(x[0])<0}).map(function(x){return{i:x[0],d:x[1],k:x[2],m:x[3],t:x[4],x:x[5],s:1,trn:1}})).sort(function(a,b){return a.d<b.d?1:-1});
  [[ma,"dezeweek"],[ma-7,"vorige"]].forEach(function(g){var r=R.filter(function(x){var n=nr(x.d);return n>=g[0]&&n<g[0]+7});if(!r.length&&g[1]==="vorige")return;
   o.push(el("section",{cls:"vlak"},[el("h2",null,[ico("mijn"),t(g[1])])].concat(r.length?r.map(function(x){if(V.vraag===x.i)return el("div",{cls:"rij"},[el("div",null,t("wegz")),el("button",{type:"button",on:function(){wisLoop(x);V.vraag=null;teken(true);ververs()}},t("ja")),el("button",{type:"button",on:function(){V.vraag=null;teken(true)}},t("nee").split(",")[0])]);
-   return el("div",{cls:"rij"},[el("div",null,[el("b",null,getal(x.k)+" km · "+soortNaam(x)),el("small",null,dagtekst(nr(x.d))+(x.m?" · "+x.m+" m":"")+(x.x||x.xn?" · "+xNaam(x):"")+(x.van==="ls"?" · "+t("uitls"):"")+(x.trn?" · "+t("tdoor"):""))]),g[1]==="dezeweek"&&!x.trn&&el("button",{type:"button","aria-label":t("pas")+": "+getal(x.k)+" km",on:function(){V.tab="erbij";startForm();V.form.oud=x;V.form.v={d:nr(x.d),k:x.k,t:x.t,m:x.m,x:x.x,tn:x.tn,xn:x.xn};V.form.i=stappen().length-1;teken();stand()}},t("pas")),el("button",{type:"button","aria-label":t("weg")+": "+getal(x.k)+" km",on:function(){V.vraag=x.i;teken(true)}},t("weg"))])}):[el("p",{style:"margin:0 0 6px"},t("weekleeg"))])))});
+   return el("div",{cls:"rij"},[el("div",null,[el("b",null,getal(x.k)+" km · "+soortNaam(x)),el("small",null,dagtekst(nr(x.d))+(x.m?" · "+x.m+" m":"")+(x.x||x.xn?" · "+xNaam(x):"")+(x.van==="ls"?" · "+t("uitls"):"")+(x.trn?" · "+t("tdoor"):""))]),g[1]==="dezeweek"&&!x.trn&&el("button",{type:"button","aria-label":t("pas")+": "+getal(x.k)+" km",on:function(){V.tab="erbij";startForm();V.form.oud=x;V.form.v={act:x.t==="w"?"w":"r",d:nr(x.d),k:x.k,t:x.t,m:x.m,x:x.x,tn:x.tn,xn:x.xn};V.form.i=stappen().length-1;teken();stand()}},t("pas")),el("button",{type:"button","aria-label":t("weg")+": "+getal(x.k)+" km",on:function(){V.vraag=x.i;teken(true)}},t("weg"))])}):[el("p",{style:"margin:0 0 6px"},t("weekleeg"))])))});
  o.push(knop(t("erbij"),function(){ga("erbij")},"vol","erbij"));
  var gi=[3,4,5].filter(function(i){return keuze("g"+i)});if(gi.length&&s.runs.length)o.push(el("section",{cls:"vlak",style:"margin-top:14px"},[el("h2",null,[ico("graf"),t("mgraf")])].concat(grafiek(gi,B))));
  o.push(knop(t("prof"),function(){V.sc="prof";teken()},"","inst"));
@@ -733,11 +761,15 @@ function demoTeam(b){var T=DEMO.tm,ma=maandag(vandaag()),q=null;DEMO.ps.forEach(
  return{ok:true,code:cd,codeid:b.id,groep:{n:T.n,c:T.c,ci:T.ci,open:T.open,ac:T.ac,j:T.j,id:T.id},week:iso(ma),fase:fase(ma),leden:DEMO.ps.map(function(x){var a=0,v=0,n=0,l=0;x.r.forEach(function(r){if(r.d>=ma){a+=r.k;n++}else if(r.d>=ma-7)v+=r.k;if(r.d>l)l=r.d});return{id:x.key,n:x.n,los:x.los?1:0,lf:x.lf||2,cd:x.cd||"",nu:Math.round(a*10)/10,vor:Math.round(v*10)/10,x:n,lst:l?iso(l):"",r:x.r.filter(function(r){return r.d>=ma-7}).sort(function(p1,p2){return p2.d-p1.d}).map(function(r){return[r.i||"",iso(r.d),r.k,r.m,r.t,r.x,r.tr?1:0]})}}).sort(function(x,y){return x.n.localeCompare(y.n)})}}
 /* ---------- uitleg ---------- */
 function uitlegScherm(){var w=WEEG[V.bord&&!V.vorige&&!V.bord.maand?V.bord.fase:fase(maandag(vandaag()))];
- return t("u").map(function(u,i){var d=el("div"),ul=null;u[2].forEach(function(r){if(r==="@z"){d.appendChild(zien());return}if(u[0]==="maan"&&r===u[2][0]){d.appendChild(p(r));var fn=fase(maandag(vandaag()));d.appendChild(el("div",{cls:"fasen",style:"margin:0 0 12px"},[0,1,2,3].map(function(j){return el("div",{cls:j===fn?"nu":""},[maanT(j===0?0.03:j/4),t("maank")[j]])})));return}
+ var o=t("u").map(function(u,i){var d=el("div"),ul=null;u[2].forEach(function(r){if(r==="@z"){d.appendChild(zien());return}if(u[0]==="maan"&&r===u[2][0]){d.appendChild(p(r));var fn=fase(maandag(vandaag()));d.appendChild(el("div",{cls:"fasen",style:"margin:0 0 12px"},[0,1,2,3].map(function(j){return el("div",{cls:j===fn?"nu":""},[maanT(j===0?0.03:j/4),t("maank")[j]])})));return}
   if(r==="@w"){d.appendChild(p(t("dezeweek")+":"));d.appendChild(el("ul",null,t("deel").map(function(n,j){return vet(el("li"),"**"+n+":** "+w[j]+" "+t("pt"))})));return}
-  if(r.charAt(0)==="•"){if(!ul){ul=el("ul");d.appendChild(ul)}ul.appendChild(vet(el("li"),r.slice(2)));return}ul=null;d.appendChild(p(r))});return el("details",{open:i===0},[el("summary",null,[ico(u[0]),u[1]]),d])}).concat([el("details",null,[el("summary",null,[ico("hart"),t("bel")]),el("div",null,beloning())])])}
+  if(r.charAt(0)==="•"){if(!ul){ul=el("ul");d.appendChild(ul)}ul.appendChild(vet(el("li"),r.slice(2)));return}ul=null;d.appendChild(p(r))});return el("details",{open:i===0},[el("summary",null,[ico(u[0]),u[1]]),d])});
+ o.push(el("details",null,[el("summary",null,[ico("hart"),t("bel")]),el("div",null,beloning())]));
+ if(!trainer())o.push(el("section",{cls:"box paars",style:"margin-top:14px"},[el("h2",null,[ico("fluit"),t("tvoor")]),p(t("tvooru")),knop(t("tvoor"),function(){ga("trainer")},"vol","fluit")]));
+ return o}
 /* ---------- terugtoets van de telefoon (alleen als eigen pagina) ---------- */
-var inStap=false;
+var inStap=false,lastDesk=isDesk();
+window.addEventListener("resize",function(){var d=isDesk();if(d!==lastDesk){lastDesk=d;teken(true)}});
 function stand(){if(INFRAME||LOS)return;if((V.tab!=="bord")&&!inStap){try{history.pushState({r:1},"");inStap=true}catch(e){}}}
 window.addEventListener("popstate",function(){if(INFRAME||LOS)return;inStap=false;if(V.form)terug();else if(V.tf||V.b||V.lid||V.ts)tterug();else if(V.sc){V.sc="";V.vraag=null;teken()}else if(V.tab!=="bord")ga("bord");stand()});
 window.addEventListener("online",function(){ververs();zendTq()});
