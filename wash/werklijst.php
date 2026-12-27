@@ -105,6 +105,7 @@ function he_werklijst() { return ['op' => '27 december 2026', 'v' => '0.404', 'l
     ['kast', 'Voorraadkast voor ondernemers', ''],
     ['wsgeld', 'Vergoeding per workshopticket bevestigen', 'Na de kleine proef.'],
     ['doos', 'Doos van 10 kilo', 'Na het pakket.'],
+    ['dooskosten', 'Kosten van de workshopdozen berekenen', 'Tot dan staan de dozen niet in de prijslijst (besluit 27-12). De cijfers staan in 3 (3), tabblad 05.30, en zijn nu vooral aannames.'],
     ['botsite', 'Ama en Kofi op de site zelf', 'Na 20 goede antwoorden in Telegram.'],
     ['bord', 'Bord voor bouwers', ''],
     ['horloge', 'Sporthorloge koppelen', 'Bij ongeveer 20 lopers.'],
