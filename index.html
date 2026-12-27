@@ -1143,6 +1143,8 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
  <div class="bitem" id="bi-part"><button type="button" class="btn bbtn" id="bb-part" aria-expanded="false"></button><div class="bpanel" id="bp-part" hidden></div></div>
  <div class="bitem" id="bi-werk"><button type="button" class="btn bbtn" id="bb-werk" aria-expanded="false"></button><div class="bpanel" id="bp-werk" hidden></div></div>
  <div class="bitem" id="bi-workshops"><button type="button" class="btn bbtn" id="bb-workshops"></button></div>
+ <div class="bitem" id="bi-runners"><button type="button" class="btn bbtn" id="bb-runners"></button></div>
+ <div class="bitem" id="bi-lifestyle"><button type="button" class="btn bbtn" id="bb-lifestyle"></button></div>
  <div class="bitem" id="bi-spel"><button type="button" class="btn bbtn" id="bb-spel" aria-expanded="false"></button><div class="bpanel" id="bp-spel" hidden></div></div>
  <div class="bitem" id="bi-kaart"><button type="button" class="btn bbtn" id="bb-kaart" aria-haspopup="dialog"></button></div>
  <div class="bitem" id="bi-reset"><button class="btn bbtn" id="reset" data-t="reset"></button></div>
@@ -1612,6 +1614,8 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
   '#bb-prijs':mk("<circle cx='12' cy='12' r='10'/>","","<path d='M15.5 8.5a4.5 4.5 0 1 0 0 7M7.5 11h6M7.5 13.5h6'/>"),
   '#bb-werk':mk("<circle cx='16' cy='8' r='6'/><path d='M2.2 19l2.8 2.8 9.8-9.8-2.8-2.8z'/>","","<path d='M16 8l6-6'/>"),
   '#bb-workshops':mk("<path d='M13 2L4 14h7l-1 8 9-12h-7l1-8z'/>","",""),
+  '#bb-runners':mk("<path d='M9 4.5h6a1 1 0 0 1 1 1V21H8V5.5a1 1 0 0 1 1-1zM2.5 10H7v11H2.5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zM17 13h4.5a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H17z'/>","",""),
+  '#bb-lifestyle':mk("<circle cx='12' cy='12' r='9.5'/>","","<path d='M8.5 13c0-3 2-5.5 5.5-5.5 0 3.5-2.5 5.5-5.5 5.5zM8.5 16.5v-3.5'/>"),
   '#bb-part':mk("<path d='M12 3L3 8v2h18V8zM5 11v8h14v-8z'/>","","<path d='M9 11v8M15 11v8M3 20h18'/>"),
   '#bb-spel':mk("<path d='M5 2h14a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z'/>","","<path d='M8 12.5l3 3 5-6'/>"),
   '#bb-kaart':mk("<rect x='2' y='2.5' width='9' height='7' rx='1.6'/><rect x='12' y='10' width='10' height='5.5' rx='1.6'/><rect x='12' y='17' width='10' height='5.5' rx='1.6'/>","<path d='M6.5 9.5v10.25h5.5M6.5 12.75h5.5'/>","<path d='M14.6 12.8l1.4 1.3 2.8-2.7M14.6 19.8l1.4 1.3 2.8-2.7'/>"), /* 0.192: Overzicht van de site (nieuw icoon) */
@@ -1625,6 +1629,8 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
    var bg=document.getElementById('bb-geef'); if(bg){ var GT={nl:'Geef dit door: posters',en:'Pass this on: posters',fr:'Faites passer : affiches',es:'Pásalo: carteles',sw:'Sambaza: mabango'}, gt=GT[lg()]||GT.en; if(bg.textContent!==gt) bg.textContent=gt; if(!bg.onclick) bg.onclick=function(){ location.href='geefdoor/?lang='+encodeURIComponent(lg()); }; }
    var bo=document.getElementById('bb-ouder'); if(bo){ var OT={nl:'Voor ouderen in Afrika: één vraag',en:'For elders in Africa: one question',fr:'Pour les aînés en Afrique : une question',es:'Para mayores en África: una pregunta',sw:'Kwa wazee barani Afrika: swali moja',su:'Pour les aînés en Afrique : une question'}, ot=OT[lg()]||OT.en; if(bo.textContent!==ot) bo.textContent=ot; if(!bo.onclick) bo.onclick=function(){ location.href='ouderen/?lang='+encodeURIComponent(lg()); }; }    var bp=document.getElementById('bb-pan'); if(bp){ var PT={nl:'Stalen pan voor je rijstkoker',en:'Steel pot for your rice cooker',fr:'Cuve en acier pour votre cuiseur',es:'Olla de acero para tu arrocera',sw:'Sufuria ya chuma cha pua ya jiko la wali'}; var pt=PT[lg()]||PT.en; if(bp.textContent!==pt) bp.textContent=pt; if(!bp.onclick) bp.onclick=function(){ window.__openPan(); }; }
    var bw=document.getElementById('bb-workshops'); if(bw){ var TW={nl:'Workshops: bouwen, koken en praten',en:'Workshops: build, cook and talk',fr:'Ateliers : Construire & Cuisiner',es:'Talleres: Construir y Cocinar',sw:'Warsha: Kujenga na Kupika',tw:'Adwuma-sua: Si na Noa',su:'Ateliers : Ti nun Tabe'}; var tw=TW[lg()]||TW.en; if(bw.textContent!==tw)bw.textContent=tw; }
+   var br=document.getElementById('bb-runners'); if(br){ var TR={nl:'Hardloop-app',en:'Running app',fr:'Appli course à pied',es:'App para correr',sw:'Programu ya kukimbia',tw:'Running app',su:'Appli course à pied'}, tr=TR[lg()]||TR.en; if(br.textContent!==tr) br.textContent=tr; if(!br.onclick) br.onclick=function(){ location.href='runners/?lang='+encodeURIComponent(lg()); }; }
+   var bl=document.getElementById('bb-lifestyle'); if(bl){ var TL={nl:'Voedingsapp',en:'Food & lifestyle app',fr:'Appli alimentation',es:'App de alimentación',sw:'Programu ya chakula',tw:'Food & lifestyle app',su:'Appli alimentation'}, tl=TL[lg()]||TL.en; if(bl.textContent!==tl) bl.textContent=tl; if(!bl.onclick) bl.onclick=function(){ location.href='lifestyle/?lang='+encodeURIComponent(lg()); }; }
  }
  var b3=document.getElementById('bb-3d'); 
  /* 21-11-2026: 3D-pagina opent in een scherm boven de pagina (claude.ai blokkeert 3d.html als eigen tabblad) */
