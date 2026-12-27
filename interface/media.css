@@ -1,0 +1,36 @@
+html:has(#media-venster[open]) { overflow:hidden }
+#media-venster {
+  box-sizing:border-box; width:min(940px,96vw); height:min(920px,94dvh);
+  max-width:none; max-height:none; padding:14px; margin:auto; overflow:hidden;
+  color:var(--ink); background:var(--bg); border:2px solid var(--line); border-radius:20px;
+  font:500 16px/1.35 system-ui,sans-serif;
+}
+#media-venster[open] { display:flex; flex-direction:column; gap:10px }
+#media-venster::backdrop { background:rgba(10,16,45,.72) }
+#media-venster :is(h2,p) { margin:0; color:inherit; overflow-wrap:anywhere }
+#media-venster h2 { font-size:clamp(18px,4vw,24px) }
+#media-venster p { font-size:14px }
+#media-venster button {
+  min-height:46px; min-width:0; padding:7px; cursor:pointer; font:700 15px/1.3 system-ui,sans-serif;
+  color:var(--ink); background:var(--panel); border:2px solid var(--line); border-bottom:4px solid var(--muted);
+  border-radius:14px; overflow-wrap:anywhere; white-space:normal;
+}
+#media-venster button:hover { border-color:var(--sun) }
+#media-venster button[aria-pressed=true] { background:#f6bf39; color:#14172a; border-color:#ac7100 }
+.media-balk,.media-keuze { display:flex; align-items:center; gap:6px; justify-content:space-between }
+.media-balk button { flex:none }
+.media-keuze button { flex:1; align-self:stretch }
+.media-vak {
+  display:grid; grid-auto-rows:max-content; grid-template-columns:repeat(auto-fit,minmax(min(158px,45%),1fr));
+  overflow:auto; overscroll-behavior:contain; gap:10px; align-content:start; padding:4px;
+}
+.media-vak button { display:flex; flex-direction:column; gap:5px; align-items:center }
+.media-vak img { width:100%; height:clamp(116px,23vh,190px); object-fit:contain; border-radius:8px; background:#f6f3eb }
+.media-vak small { margin-top:auto; font:500 14px/1.3 system-ui,sans-serif; color:var(--muted) }
+.media-groot { display:flex; flex:1; min-height:0; flex-direction:column; gap:8px }
+.media-groot img,.media-groot iframe { flex:1; min-height:0; width:100%; object-fit:contain; border:0 }
+@media(max-width:540px),(max-height:500px) {
+  #media-venster { width:100%; height:100dvh; padding:8px; border:0; border-radius:0 }
+  #media-venster button { padding:5px; font-size:14px }
+  .media-vak { gap:6px }
+}
