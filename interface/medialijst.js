@@ -6,7 +6,8 @@ export function medialijst(t, taal, stad) {
   const stem = taal === 'nl' ? 'nl' : 'en';
   const regio = stad === 'nl' ? 1 : 0;
   const kaart = id => 'film/kaart/'+id+'-'+kaartTaal+'.webp';
-  const poster = id => 'geefdoor/'+id+'-'+kaartTaal;
+  const posterTaal = ['es','sw'].includes(taal) ? taal : kaartTaal;
+  const poster = id => 'geefdoor/'+id+'-'+posterTaal;
   const lijst = [];
   function film(titel, adres, mb, duur, beeld, alt) {
     lijst.push({soort:'film', titel, adres, mb, duur, beeld, alt});
@@ -32,14 +33,14 @@ export function medialijst(t, taal, stad) {
   film(t("Wat doen wij? Lange versie", "What do we do? Full version"), intro+"?heel=1", lang[stem], (stem==="nl" ? [136,133] : [144,141])[regio], kaart("wat"), t("Een naaimachine en een pan op de binnenplaats.", "A sewing machine and a pot in the courtyard."));
 
   // Op de gerechtenposter staan stadsnamen in het beeld zelf.
-  if (stad && stad !== "nl") plaat(t("Welk gerecht eerst?", "Which dish first?"), poster("eten")+".jpg", {nl: 0.217559, en: 0.216767, fr: 0.213827}[kaartTaal], t("Verschillende gerechten op borden.", "Different dishes on plates."), poster("eten")+"-klein.webp");
-  plaat(t("Je gift", "Your donation"), poster("gift")+".jpg", {nl: 0.160132, en: 0.161208, fr: 0.161283}[kaartTaal], t("Munten boven een pers en een wasmachine.", "Coins above a press and a washing machine."), poster("gift")+"-klein.webp");
-  plaat(t("Taken in je stad", "Tasks in your city"), poster("jong")+".jpg", {nl: 0.146371, en: 0.140242, fr: 0.154774}[kaartTaal], t("Twee mensen kijken over de wijk uit.", "Two people looking out over the neighbourhood."), poster("jong")+"-klein.webp");
-  plaat(t("Naaien op zonnestroom", "Solar sewing"), poster("naai")+".jpg", {nl: 0.127928, en: 0.117071, fr: 0.127412}[kaartTaal], t("Een naaimachine naast de zon.", "A sewing machine next to the sun."), poster("naai")+"-klein.webp");
-  plaat(t("Hoe waste oma?", "How did grandma wash clothes?"), poster("oma")+".jpg", {nl: 0.170762, en: 0.172967, fr: 0.168349}[kaartTaal], t("Een kind en een oudere vrouw bij de waslijn.", "A child and an older woman by a clothesline."), poster("oma")+"-klein.webp");
-  plaat(t("Gegevens verzamelen", "Collecting information"), poster("stap")+".jpg", {nl: 0.161337, en: 0.156622, fr: 0.166203}[kaartTaal], t("Van een stad kiezen tot een taak afronden.", "From choosing a city to completing a task."), poster("stap")+"-klein.webp");
-  plaat(t("Een teil was", "A tub of laundry"), poster("was")+".jpg", {nl: 0.16366, en: 0.166363, fr: 0.169183}[kaartTaal], t("Twee vrouwen wassen met de hand.", "Two women washing clothes by hand."), poster("was")+"-klein.webp");
-  plaat(t("Eén zon, drie machines", "One sun, three machines"), poster("zon")+".jpg", {nl: 0.168732, en: 0.168034, fr: 0.164503}[kaartTaal], t("De zon boven machines voor wassen, naaien en koken.", "The sun above machines for washing, sewing and cooking."), poster("zon")+"-klein.webp");
+  if (stad && stad !== "nl") plaat(t("Welk gerecht eerst?", "Which dish first?"), poster("eten")+".jpg", {nl: 0.217559, en: 0.216767, fr: 0.213827, es: 0.17, sw: 0.17}[posterTaal], t("Verschillende gerechten op borden.", "Different dishes on plates."), poster("eten")+"-klein.webp");
+  plaat(t("Je gift", "Your donation"), poster("gift")+".jpg", {nl: 0.160132, en: 0.161208, fr: 0.161283, es: 0.17, sw: 0.17}[posterTaal], t("Munten boven een pers en een wasmachine.", "Coins above a press and a washing machine."), poster("gift")+"-klein.webp");
+  plaat(t("Taken in je stad", "Tasks in your city"), poster("jong")+".jpg", {nl: 0.146371, en: 0.140242, fr: 0.154774, es: 0.17, sw: 0.17}[posterTaal], t("Twee mensen kijken over de wijk uit.", "Two people looking out over the neighbourhood."), poster("jong")+"-klein.webp");
+  plaat(t("Naaien op zonnestroom", "Solar sewing"), poster("naai")+".jpg", {nl: 0.127928, en: 0.117071, fr: 0.127412, es: 0.17, sw: 0.17}[posterTaal], t("Een naaimachine naast de zon.", "A sewing machine next to the sun."), poster("naai")+"-klein.webp");
+  plaat(t("Hoe waste oma?", "How did grandma wash clothes?"), poster("oma")+".jpg", {nl: 0.170762, en: 0.172967, fr: 0.168349, es: 0.17, sw: 0.17}[posterTaal], t("Een kind en een oudere vrouw bij de waslijn.", "A child and an older woman by a clothesline."), poster("oma")+"-klein.webp");
+  plaat(t("Gegevens verzamelen", "Collecting information"), poster("stap")+".jpg", {nl: 0.161337, en: 0.156622, fr: 0.166203, es: 0.17, sw: 0.17}[posterTaal], t("Van een stad kiezen tot een taak afronden.", "From choosing a city to completing a task."), poster("stap")+"-klein.webp");
+  plaat(t("Een teil was", "A tub of laundry"), poster("was")+".jpg", {nl: 0.16366, en: 0.166363, fr: 0.169183, es: 0.17, sw: 0.17}[posterTaal], t("Twee vrouwen wassen met de hand.", "Two women washing clothes by hand."), poster("was")+"-klein.webp");
+  plaat(t("Eén zon, drie machines", "One sun, three machines"), poster("zon")+".jpg", {nl: 0.168732, en: 0.168034, fr: 0.164503, es: 0.17, sw: 0.17}[posterTaal], t("De zon boven machines voor wassen, naaien en koken.", "The sun above machines for washing, sewing and cooking."), poster("zon")+"-klein.webp");
   plaat(t("Wat doen wij?", "What do we do?"), kaart("wat"), {nl: 0.013396, en: 0.013494, fr: 0.013312}[kaartTaal], t("Een naaimachine en een pan op de binnenplaats.", "A sewing machine and a pot in the courtyard."));
   plaat(t("De weg vinden", "Finding your way"), kaart("weg"), {nl: 0.014734, en: 0.013902, fr: 0.014542}[kaartTaal], t("Een hand wijst naar de zoekknop.", "A hand pointing to the search button."));
   plaat(t("Door de wijk", "Around the neighbourhood"), kaart("straat"), {nl: 0.019246, en: 0.019264, fr: 0.019012}[kaartTaal], t("Mensen lopen langs marktkramen.", "People walking past market stalls."));
