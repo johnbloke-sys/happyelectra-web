@@ -28,6 +28,7 @@ Lees dit eerst. John beslist. Claude verdeelt het werk, kijkt alles na en zet he
 ## Testen
 18. De site is gewone html, js en php, zonder bouwstap. Start met `php -S 127.0.0.1:8125` of `python3 -m http.server 8125`.
 19. Test op 320, 390 en 1300 breed, in vijf talen (`?lang=nl`, `en`, `fr`, `es`, `sw`), licht en donker. Niets loopt over de rand. Knoppen zijn minstens 44 hoog. Geen foutmelding in de browser.
+20. Test het startscherm ook op 1460 breed, en ook als bezoeker die vaker komt: met `he_prof_v1` (Dit open je vaak) en `wash_visitor_code` (Mijn werkplek) gevuld. Bekijk de schermfoto zelf.
 
 ## Klaar
 Schrijf in de pull request, in het Nederlands: wat is er veranderd, wat is getest, en wat is NIET gelukt of niet getest. Twijfel je over een keuze? Zet er een meerkeuzevraag voor John bij. Schrijf nooit dat John akkoord is.
