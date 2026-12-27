@@ -1,3 +1,225 @@
+/* Vóór de eerste lezer van wash_st, ook bij offline openen vanuit de cache. */
+(function(){
+'use strict';
+if(window.HE_PERSONEN) return;
+var sleutel='he_personen_v1', vertrek=false;
+var vast={
+ wash_visitor_code:'code', wash_scoutcode:'scoutcode', wash_st:'st',
+ wash_wijk:'wijk', wash_taal_done:'taalDone'
+};
+var lokaal=('iv73id iv73d iv73q he_snel_v1 he_prof_v1 he_code he_stad he_taak he_laatst he_verder he_later_v1 he_cult he_s7stars '+
+ 'he_v104 he_v108 he_v151 he_seen_nav he_seen_ad he_done_nav he_done_ad he_workmode he_workmode_hide '+
+ 'he_vh_v1 he_reis he_fest_done he_fest_teaser he_fest_trailer he_fest_v5_state he_fest_v5_review he_fest_v5_seen fest_tl_seen '+
+ 'he_game_alias_v1 he_game_scores_v1 he_game_secret he_player_name he_scoreboard_shared2 he_scoreboard_v1 he_visitor_id '+
+ 'he_kfk_highscore he_sdr_highscore he_kfk_unlocked_facts_v1 he_filehelden_v1 he_solar_beat_v3 he_groove_extra he_ws '+
+ 'he_workshop_tree_notes_v2 he_ws_werk_v1 he_bdm_word_corrections he_kfk_word_corrections he_sdr_word_corrections '+
+ 'he_bdm_seen he_bouw_seen he_fh_seen he_fig_seen he_groove_seen he_kfk_seen he_sdr_seen he_tryout_seen').split(' ');
+var sessie='he_kraam he_pan he_pan_t he_regio2 he_stad_gekozen he_film_stad he_fest_v5_state'.split(' ');
+function eigen(k){
+ return lokaal.indexOf(k)>=0 || /^(wash_(?!q$|lang$)|he_w30_|he_word_fixes_|he_sb_w_)/.test(k);
+}
+function lees(){ return JSON.parse(localStorage.getItem(sleutel)); }
+function geldig(c){ return typeof c==='string' && /^[A-Z0-9]{4,8}$/.test(c); }
+function huidig(){
+ var c='';
+ try{
+  var p=lees();
+  if(p) return p.actief;
+  for(var k of ['wash_visitor_code','wash_scoutcode','wash_code','he_code','wash_st']){
+   var v=localStorage.getItem(k);
+   try{ v=JSON.parse(v); }catch(_){}
+   c=String(k==='wash_st'?(v&&v.code)||'':v||'').trim().toUpperCase();
+   if(geldig(c)) return c;
+  }
+ }catch(_){}
+ return '';
+}
+function nieuw(lijst,q){
+ var abc='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+ for(var n=0;n<100;n++){
+  var c='';
+  for(var i=0;i<4;i++) c+=abc[Math.floor(Math.random()*abc.length)];
+  if(!lijst[c]&&!q.some(function(x){return x.rec&&x.rec.code===c;})) return c;
+ }
+ throw Error();
+}
+function code(){
+ var c=huidig();
+ if(!c){
+  c=nieuw({},[]);
+  localStorage.setItem('wash_visitor_code',JSON.stringify(c));
+ }
+ return c;
+}
+function mijn(q){
+ if(!actief) return q;
+ return q.filter(function(x){return x.rec&&x.rec.code===actief;});
+}
+function kopie(store,test){
+ var data={};
+ for(var i=0;i<store.length;i++){
+  var k=store.key(i);
+  if(test(k)) data[k]=store.getItem(k);
+ }
+ return data;
+}
+function tijdelijk(k){ return sessie.indexOf(k)>=0; }
+function foto(){return {extra:kopie(localStorage,eigen),sessie:kopie(sessionStorage,tijdelijk)};}
+function plaats(store,test,data){
+ var oud=kopie(store,test);
+ Object.keys(oud).forEach(function(k){if(!(k in data)) store.removeItem(k);});
+ // Maak eerst ruimte vrij, ook als we na een quotafout terug moeten.
+ var keys=Object.keys(data).filter(function(k){return test(k)&&oud[k]!==data[k];});
+ function groei(k){return data[k].length-(oud[k]||'').length;}
+ keys.sort(function(a,b){return groei(a)-groei(b);});
+ keys.forEach(function(k){store.setItem(k,data[k]);});
+}
+function herstel(p){
+ var h=p.herstel;
+ plaats(localStorage,eigen,h.extra);
+ plaats(sessionStorage,tijdelijk,h.sessie);
+ delete p.herstel;
+ if(p.actief) localStorage.setItem(sleutel,JSON.stringify(p));
+ else localStorage.removeItem(sleutel);
+}
+function profiel(c,data){
+ var p={code:c,scoutcode:c,st:null,wijk:null,taalDone:null,laatst:Date.now(),extra:data.extra,sessie:data.sessie};
+ Object.keys(vast).forEach(function(k){
+  if(!(k in p.extra)) return;
+  var v=p.extra[k];
+  try{ v=JSON.parse(v); }catch(_){}
+  if(k!=='wash_visitor_code') p[vast[k]]=v;
+  delete p.extra[k];
+ });
+ return p;
+}
+function zet(p){
+ var data=Object.assign({},p.extra);
+ Object.keys(vast).forEach(function(k){
+  var v=p[vast[k]];
+  if(v!=null) data[k]=JSON.stringify(v);
+ });
+ plaats(localStorage,eigen,data);
+ plaats(sessionStorage,tijdelijk,p.sessie||{});
+}
+function tekst(nl,en){
+ var l=window.curUILang&&window.curUILang();
+ return l==='nl'?nl:l==='tw'?en:((window.__TRL||{})[l]||{})[en]||en;
+}
+function fout(){alert(tekst('Opslaan lukt niet. Je bent niet gewisseld.','Could not save. You have not switched.'));}
+function bindCodes(q,van){
+ var gewijzigd=false;
+ q.forEach(function(x){
+  var r=x.rec;
+  if(!r) throw Error();
+  if(!r.code||r.code==='KD'||r.code==='PAN'){
+   r.code=r.scoutcode||van;
+   gewijzigd=true;
+  }
+ });
+ if(gewijzigd) localStorage.setItem('wash_q',JSON.stringify(q));
+}
+function wissel(naar){
+ if(vertrek) return;
+ try{
+  var oud=lees(), q=JSON.parse(localStorage.getItem('wash_q')||'[]');
+  var lijst=Object.assign({},oud&&oud.lijst), van=huidig()||nieuw(lijst,q);
+  if(!geldig(van)||oud&&(!lijst[van]||oud.herstel||oud.actief!==actief)) throw Error();
+  var bron=foto();
+  lijst[van]=profiel(van,{extra:Object.assign({},bron.extra),sessie:bron.sessie});
+  if(!naar) naar=nieuw(lijst,q);
+  if(naar===van) return;
+  if(!geldig(naar)) throw Error();
+  if(!lijst[naar]&&Object.keys(lijst).length>=5){
+   alert(tekst('Er is plaats voor vijf personen.','There is room for five people.')); return;
+  }
+  if(!lijst[naar]) lijst[naar]=profiel(naar,{extra:{},sessie:{}});
+  lijst[naar].laatst=Date.now();
+  // Oude antwoorden één keer vastleggen. Een bestaande bezoekerscode blijft leidend.
+  bindCodes(q,van);
+  // De laatste setItem vervangt het herstelpunt in één keer. Tot dan wint de oude persoon.
+  var punt=oud||{actief:null,lijst:{}};
+  punt.herstel=bron;
+  localStorage.setItem(sleutel,JSON.stringify(punt));
+  try{
+   zet(lijst[naar]);
+   localStorage.setItem(sleutel,JSON.stringify({actief:naar,lijst:lijst}));
+  }catch(e){ herstel(punt); throw e; }
+ }catch(e){ fout(); return; }
+ vertrek=true;
+ history.replaceState(null,'',location.pathname+location.search+'#my-workspace');
+ location.reload();
+}
+function wis(c){
+ try{
+  var p=lees();
+  if(!p||p.herstel||p.actief!==actief||p.actief===c||!p.lijst[c]) return;
+  var q=JSON.parse(localStorage.getItem('wash_q')||'[]');
+  var wacht=q.some(function(x){return x.rec&&x.rec.code===c&&!x.hetzner&&!x.synced;});
+  var interviews=JSON.parse((p.lijst[c].extra||{}).iv73q||'[]');
+  wacht=wacht||interviews.some(function(x){return !x.synced;});
+  var vraag=tekst('Deze persoon van de telefoon verwijderen? De antwoorden blijven in de wachtrij.','Remove this person from the phone? Answers stay in the queue.');
+  if(wacht) vraag=tekst('Er zijn nog antwoorden niet verstuurd.','Some answers have not been sent yet.')+'\n\n'+vraag;
+  if(!confirm(c+'\n\n'+vraag)) return;
+  if(JSON.stringify(lees())!==JSON.stringify(p)) throw Error();
+  delete p.lijst[c];
+  localStorage.setItem(sleutel,JSON.stringify(p));
+ }catch(e){fout();return;}
+ location.reload();
+}
+function toon(box){
+ if(!box) return;
+ box.textContent='';
+ var p;
+ try{p=lees();}catch(_){}
+ function knop(label,actie){
+  var b=document.createElement('button');
+  b.type='button'; b.className='btn'; b.textContent=label;
+  b.style.cssText='min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere';
+  b.onclick=actie; box.appendChild(b); return b;
+ }
+ box.className='he-personen notr';
+ box.style.cssText='display:grid;gap:8px;margin:12px 0;overflow-wrap:anywhere';
+ if(!p||Object.keys(p.lijst).length<5)
+  knop(tekst('Ik ben iemand anders','I am someone else'),function(){wissel();});
+ var uitleg=document.createElement('small');
+ uitleg.textContent=tekst('Er zit geen slot op. De ander kan je antwoorden lezen.','There is no lock. Others can read your answers.')+' '+
+  tekst('De hardloop-app en de voedingsapp blijven gedeeld op deze telefoon.','The running and food apps stay shared on this phone.');
+ box.appendChild(uitleg);
+ if(p) Object.keys(p.lijst).forEach(function(c){
+  if(c===p.actief) return;
+  var rij=document.createElement('div');
+  rij.style.cssText='display:flex;flex-wrap:wrap;gap:6px;align-items:center';
+  var b=knop(tekst('Wisselen','Switch'),function(){wissel(c);});
+  var id=document.createElement('b'); id.textContent=c; rij.appendChild(id);
+  rij.appendChild(b);
+  rij.appendChild(knop(tekst('Wissen','Remove'),function(){wis(c);}));
+  box.appendChild(rij);
+ });
+}
+try{
+ var start=lees();
+ if(start&&start.herstel) herstel(start);
+ var actief=(start&&start.actief)||undefined;
+ start=null;
+ function controle(){
+  if(/\/(runners|lifestyle)\//.test(location.pathname)) return;
+  var nu=lees();
+  if(vertrek||nu&&nu.herstel||(nu||{}).actief===actief) return;
+  vertrek=true;
+  // Een ander tabblad deelt localStorage, maar heeft nog zijn eigen oude sessie.
+  plaats(sessionStorage,tijdelijk,nu&&nu.lijst[nu.actief].sessie||{});
+  location.reload();
+ }
+ window.addEventListener('storage',function(e){if(e.key===sleutel) controle();});
+ window.addEventListener('pageshow',function(e){if(e.persisted) controle();});
+}catch(_){
+ // Een browser zonder opslag moet de gewone site nog kunnen openen.
+ if(start&&start.herstel) fout();
+}
+window.HE_PERSONEN={toon:toon,wissel:wissel,mijn:mijn,code:code,huidig:huidig,
+ bindCodes:bindCodes,gedeeld:function(){return !!actief;},vertrek:function(){return vertrek;}};
+})();
 /* Eén profiel voor de hele site (John 25-12-2026). Wordt als eerste geladen, op elke pagina, ook in een venster binnen de site.
    Alles blijft op dit toestel. Geen naam, leeftijd, plaats of antwoorden. Nieuw bestand: bestaande bestanden veranderen niet.
    Sleutel he_profiel_v1: h = hoeveel op één scherm, l = letters 0 1 2, c = licht, k = zelf gekozen. De oude sleutels he_lees_v1 en electraTheme blijven gelijk lopen. */
