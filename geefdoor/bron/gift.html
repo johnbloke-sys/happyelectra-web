@@ -5,17 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title></title>
 <script>
+  const munt = 1;
+  const groep = 4;
+  const pers = 48;
+  const machine = 1020;
   const teksten = {
   "en": {
     "kop": "What does",
     "vervolg": "your gift do?",
-    "munt0": "€ 1",
-    "munt1": "€ 1",
-    "munt2": "€ 1",
-    "munt3": "€ 1",
-    "deel": "About 1 of every 4 euros goes to local builders and helpers.",
-    "pers": "€ 48",
-    "machine": "€ 985",
+    "munt0": `€ ${munt}`,
+    "munt1": `€ ${munt}`,
+    "munt2": `€ ${munt}`,
+    "munt3": `€ ${munt}`,
+    "deel": `About ${munt} of every ${groep} euros goes to local builders and helpers.`,
+    "pers": `€ ${pers}`,
+    "machine": `€ ${machine.toLocaleString("nl-NL")}`,
     "persNaam": "a Wet Clothes Press",
     "was": "a washing machine on",
     "zon": "solar power",
@@ -25,13 +29,13 @@
   "es": {
     "kop": "¿Para qué sirve",
     "vervolg": "tu donación?",
-    "munt0": "€ 1",
-    "munt1": "€ 1",
-    "munt2": "€ 1",
-    "munt3": "€ 1",
-    "deel": "De cada 4 euros, cerca de 1 va a quienes construyen y ayudan en la zona.",
-    "pers": "€ 48",
-    "machine": "€ 985",
+    "munt0": `€ ${munt}`,
+    "munt1": `€ ${munt}`,
+    "munt2": `€ ${munt}`,
+    "munt3": `€ ${munt}`,
+    "deel": `De cada ${groep} euros, cerca de ${munt} va a quienes\nconstruyen y ayudan en la zona.`,
+    "pers": `€ ${pers}`,
+    "machine": `€ ${machine.toLocaleString("nl-NL")}`,
     "persNaam": "una prensa para ropa mojada",
     "was": "una lavadora con",
     "zon": "energía solar",
@@ -41,17 +45,49 @@
   "sw": {
     "kop": "Mchango wako",
     "vervolg": "unasaidiaje?",
-    "munt0": "€ 1",
-    "munt1": "€ 1",
-    "munt2": "€ 1",
-    "munt3": "€ 1",
-    "deel": "Kati ya kila euro 4, karibu 1 huenda kwa mafundi na wasaidizi wa eneo hilo.",
-    "pers": "€ 48",
-    "machine": "€ 985",
+    "munt0": `€ ${munt}`,
+    "munt1": `€ ${munt}`,
+    "munt2": `€ ${munt}`,
+    "munt3": `€ ${munt}`,
+    "deel": `Kati ya kila euro ${groep}, karibu ${munt} huenda kwa\nmafundi na wasaidizi wa eneo hilo.`,
+    "pers": `€ ${pers}`,
+    "machine": `€ ${machine.toLocaleString("nl-NL")}`,
     "persNaam": "mashine ya kukamua nguo",
     "was": "mashine ya kufua kwa",
     "zon": "umeme wa jua",
     "voet": "Mchango haurudishwi",
+    "site": "happyelectra.africa"
+  },
+  "nl": {
+    "kop": "Wat doet",
+    "vervolg": "jouw gift?",
+    "munt0": `€ ${munt}`,
+    "munt1": `€ ${munt}`,
+    "munt2": `€ ${munt}`,
+    "munt3": `€ ${munt}`,
+    "deel": `Ongeveer ${munt} van elke ${groep} euro gaat naar lokale bouwers en helpers.`,
+    "pers": `€ ${pers}`,
+    "machine": `€ ${machine.toLocaleString("nl-NL")}`,
+    "persNaam": "een Natte Kleding Pers",
+    "was": "een wasmachine op",
+    "zon": "zonnestroom",
+    "voet": "Je krijgt een gift niet terug",
+    "site": "happyelectra.africa"
+  },
+  "fr": {
+    "kop": "À quoi sert",
+    "vervolg": "votre don ?",
+    "munt0": `€ ${munt}`,
+    "munt1": `€ ${munt}`,
+    "munt2": `€ ${munt}`,
+    "munt3": `€ ${munt}`,
+    "deel": `Environ ${munt} euro sur ${groep} va aux artisans et aides locaux.`,
+    "pers": `€ ${pers}`,
+    "machine": `€ ${machine.toLocaleString("nl-NL")}`,
+    "persNaam": "une presse à linge\nmouillé",
+    "was": "une machine à laver",
+    "zon": "solaire",
+    "voet": "Un don n’est pas remboursé",
     "site": "happyelectra.africa"
   }
 };
@@ -141,7 +177,7 @@
   <path d="M107 298q-4 7 0 7t0 -7" fill="#ade7f0" />
   <path d="M117 298q-4 7 0 7t0 -7" fill="#ade7f0" />
   <text id="pers" x="97" y="341" font-size="30" fill="#1b2351" text-anchor="middle" data-width="71" data-max="320"/>
-  <text id="machine" x="262" y="341" font-size="30" fill="#1b2351" text-anchor="middle" data-width="105" data-max="320"/>
+  <text id="machine" x="262" y="341" font-size="28" fill="#1b2351" text-anchor="middle" data-width="126" data-max="320"/>
   <text id="persNaam" x="97" y="360" font-size="12" fill="#1b2351" text-anchor="middle" data-width="120" data-max="151"/>
   <text id="was" x="262" y="360" font-size="12" fill="#1b2351" text-anchor="middle" data-width="140" data-max="151"/>
   <text id="zon" x="262" y="374" font-size="12" fill="#1b2351" text-anchor="middle" data-width="80" data-max="151"/>
@@ -151,7 +187,24 @@
 </svg>
 <script>
   for (const vak of document.querySelectorAll("svg text")) {
-    vak.textContent = tekst[vak.id];
+    const regels = tekst[vak.id].split("\n");
+    if (regels.length > 1) {
+      const muntzin = vak.id === "deel";
+      if (muntzin) vak.setAttribute("font-size", "12");
+      regels.forEach((regel, i) => {
+        const span = document.createElementNS(vak.namespaceURI, "tspan");
+        span.setAttribute("x", vak.getAttribute("x"));
+        span.setAttribute("dy", i ? 14 : muntzin ? -7 : 0);
+        span.textContent = regel;
+        vak.append(span);
+        const lengte = span.getComputedTextLength();
+        if (lengte > +vak.dataset.max) {
+          span.setAttribute("font-size", vak.getAttribute("font-size") * vak.dataset.max / lengte);
+        }
+      });
+      continue;
+    }
+    vak.textContent = regels[0];
     if (tekst[vak.id] === teksten.en[vak.id]) {
       vak.setAttribute("textLength", vak.dataset.width);
       vak.setAttribute("lengthAdjust", "spacingAndGlyphs");

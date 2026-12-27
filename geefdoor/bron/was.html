@@ -6,50 +6,80 @@
 <title></title>
 <script>
   // Een regelovergang in een kaartje geef je aan met \n.
+  const minuten = 45;
+  const dagen = 6;
   const teksten = {
-    en: {
-      was: "One tub of laundry.",
-      tijd: "45 minutes of work.",
-      uitleg: "This is how hard a washerwoman works:",
-      minuten: "45",
-      perTeil: "minutes per\ntub",
-      teilen: "3 to 4",
-      perDag: "tubs a day",
-      dagen: "6",
-      perWeek: "days a week",
-      schatting: "First estimate. We will measure.",
-      site: "happyelectra.africa",
-      beeld: "Two women wash clothes by hand in tubs."
-    },
-    es: {
-      was: "Un barreño de ropa.",
-      tijd: "45 minutos de trabajo.",
-      uitleg: "Así de duro trabaja una lavandera:",
-      minuten: "45",
-      perTeil: "minutos por\nbarreño",
-      teilen: "3 a 4",
-      perDag: "barreños\nal día",
-      dagen: "6",
-      perWeek: "días a la\nsemana",
-      schatting: "Primera estimación. Vamos a medirlo.",
-      site: "happyelectra.africa",
-      beeld: "Dos mujeres lavan ropa a mano en barreños."
-    },
-    sw: {
-      was: "Beseni moja la nguo.",
-      tijd: "Dakika 45 za kazi.",
-      uitleg: "Hivi ndivyo mfuaji wa nguo anavyojitahidi:",
-      minuten: "45",
-      perTeil: "dakika kwa\nbeseni",
-      teilen: "3 hadi 4",
-      perDag: "mabeseni kwa\nsiku",
-      dagen: "6",
-      perWeek: "siku kwa wiki",
-      schatting: "Haya ni makadirio ya awali. Tutapima.",
-      site: "happyelectra.africa",
-      beeld: "Wanawake wawili wanafua nguo kwa mikono kwenye mabeseni."
-    }
-  };
+  "en": {
+    "was": "One tub of laundry.",
+    "tijd": `${minuten} minutes of work.`,
+    "uitleg": "This is how hard a washerwoman works:",
+    "minuten": `${minuten}`,
+    "perTeil": "minutes per\ntub",
+    "teilen": "3 to 4",
+    "perDag": "tubs a day",
+    "dagen": `${dagen}`,
+    "perWeek": "days a week",
+    "schatting": "First estimate. We will measure.",
+    "site": "happyelectra.africa",
+    "beeld": "Two women wash clothes by hand in tubs."
+  },
+  "es": {
+    "was": "Un barreño de ropa.",
+    "tijd": `${minuten} minutos de trabajo.`,
+    "uitleg": "Así de duro trabaja una lavandera:",
+    "minuten": `${minuten}`,
+    "perTeil": "minutos por\nbarreño",
+    "teilen": "3 a 4",
+    "perDag": "barreños\nal día",
+    "dagen": `${dagen}`,
+    "perWeek": "días a la\nsemana",
+    "schatting": "Primera estimación. Vamos a medirlo.",
+    "site": "happyelectra.africa",
+    "beeld": "Dos mujeres lavan ropa a mano en barreños."
+  },
+  "sw": {
+    "was": "Beseni moja la nguo.",
+    "tijd": `Dakika ${minuten} za kazi.`,
+    "uitleg": "Hivi ndivyo mfuaji wa nguo anavyojitahidi:",
+    "minuten": `${minuten}`,
+    "perTeil": "dakika kwa\nbeseni",
+    "teilen": "3 hadi 4",
+    "perDag": "mabeseni kwa\nsiku",
+    "dagen": `${dagen}`,
+    "perWeek": "siku kwa wiki",
+    "schatting": "Haya ni makadirio ya awali. Tutapima.",
+    "site": "happyelectra.africa",
+    "beeld": "Wanawake wawili wanafua nguo kwa mikono kwenye mabeseni."
+  },
+  "nl": {
+    "was": "Eén teil was.",
+    "tijd": `${minuten} minuten werk.`,
+    "uitleg": "Zo zwaar is het werk van een wasvrouw:",
+    "minuten": `${minuten}`,
+    "perTeil": "minuten per\nteil",
+    "teilen": "3 à 4",
+    "perDag": "teilen per dag",
+    "dagen": `${dagen}`,
+    "perWeek": "dagen per\nweek",
+    "schatting": "Eerste schatting. We gaan meten.",
+    "site": "happyelectra.africa",
+    "beeld": "Twee vrouwen wassen met de hand in teilen."
+  },
+  "fr": {
+    "was": "Une bassine de linge.",
+    "tijd": `${minuten} minutes de travail.`,
+    "uitleg": "Le travail d’une laveuse est dur :",
+    "minuten": `${minuten}`,
+    "perTeil": "minutes par\nbassine",
+    "teilen": "3 à 4",
+    "perDag": "bassines par\njour",
+    "dagen": `${dagen}`,
+    "perWeek": "jours par\nsemaine",
+    "schatting": "Première estimation. Nous allons mesurer.",
+    "site": "happyelectra.africa",
+    "beeld": "Deux femmes lavent du linge à la main dans des bassines."
+  }
+};
   const keuze = new URLSearchParams(location.search).get("lang");
   const taal = Object.hasOwn(teksten, keuze) ? keuze : "en";
   const tekst = teksten[taal];
