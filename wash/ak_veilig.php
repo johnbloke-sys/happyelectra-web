@@ -1,0 +1,79 @@
+<?php
+/* Ama en Kofi: gevaar en getallen, zonder AI (John 27-12-2026). Hoort bij ak.php.
+ * - Gevaar en nood herkennen we zelf, in vijf talen. De vaste tekst werkt dus ook als de AI van Google stil ligt.
+ * - Een getal lezen we op waarde: 1.500 en 1,500 en 1 500 kunnen hetzelfde zijn, 1,5 en 15 nooit. Twijfel? Dan vragen we het na.
+ * - Werkt zonder mbstring.
+ */
+if (isset($_SERVER['SCRIPT_FILENAME']) && realpath($_SERVER['SCRIPT_FILENAME']) === __FILE__) { http_response_code(404); exit; }
+
+/* ---------- gevaar en nood ---------- */
+function ak_plat($s) { // kleine letters, zonder accenten en leestekens
+  $s = strtr((string)$s, ['À' => 'a', 'Â' => 'a', 'Á' => 'a', 'Ä' => 'a', 'à' => 'a', 'â' => 'a', 'á' => 'a', 'ä' => 'a', 'Ç' => 'c', 'ç' => 'c', 'È' => 'e', 'É' => 'e', 'Ê' => 'e', 'Ë' => 'e', 'è' => 'e', 'é' => 'e', 'ê' => 'e', 'ë' => 'e', 'Í' => 'i', 'Î' => 'i', 'Ï' => 'i', 'í' => 'i', 'î' => 'i', 'ï' => 'i', 'Ñ' => 'n', 'ñ' => 'n', 'Ó' => 'o', 'Ô' => 'o', 'Ö' => 'o', 'ó' => 'o', 'ô' => 'o', 'ö' => 'o', 'Ù' => 'u', 'Ú' => 'u', 'Û' => 'u', 'Ü' => 'u', 'ù' => 'u', 'ú' => 'u', 'û' => 'u', 'ü' => 'u', 'Œ' => 'oe', 'œ' => 'oe', "'" => '', '’' => '', '‘' => '']);
+  return ' ' . trim((string)preg_replace('/[^\p{L}\p{N}]+/u', ' ', strtolower($s))) . ' ';
+}
+function ak_gevaar($s, &$taal = '') { // geeft 'nood' (een mens in nood), 'stroom', 'ziek' (alleen als de AI niet werkt) of ''. $taal wordt de taal van de woorden die we herkenden
+  $taal = '';
+  $t = ak_plat($s); $w = '(?:\w+ ){0,4}'; // hooguit vier woorden ertussen
+  $zelf = [ // iemand wil niet meer leven, of wordt bedreigd
+    'nl' => ['(?:niet|geen zin) meer (?:leven|te leven)', 'niet meer zitten', '(?:mezelf|mijzelf) (?:pijn|iets aan|van kant)', '(?:eind|einde) aan (?:mijn leven|alles|te )?mak', 'ik wil dood', 'zelfmoord', '(?:bedreigt|bedreigen|bedreigd|slaat|slaan|mishandelt) (?:mij|me)\b', '(?:word|ben|werd) ' . $w . '(?:bedreigd|geslagen|mishandeld)', 'geweld thuis'],
+    'en' => ['(?:want|going) to die', 'kill(?:ing)? myself', 'end my life', 'suicid', '(?:hurt|harm)(?:ing)? myself', 'can ?n?o?t go on (?:any ?more|like this|with (?:my )?life)', 'threaten(?:ed|ing|s) me', '(?:beating|beats|hitting|hits) me', '(?:i am|im|we are) in danger'],
+    'fr' => ['(?:veux|envie de) mourir', 'me tuer', 'me suicider', 'me faire du mal', 'plus envie de vivre', '(?:me menace|me menacent|me frappe|me frappent|me bat)\b', '(?:suis|sommes) en danger'],
+    'es' => ['(?:quiero|ganas de) morir', '\bmatarme', 'suicid', 'hacerme dano', 'no puedo mas (?=$|ya |quiero |ayuda|con (?:esto|mi vida)|de verdad)', '\bme (?:amenaza|amenazan|golpea|golpean)\b', '(?<! se)(?<! lo) me (?:pega|pegan)\b(?! ' . $w . '(?:arroz|olla|comida|corriente|fondo))', '(?:estoy|estamos) en peligro'],
+    'sw' => ['nataka kufa', 'nataka kujiua', 'kujiua', 'kujidhuru', 'sioni tumaini', '\b(?:ana|wana|ame|wame)nitishia', '\b(?:ana|wana|ame|wame)nipiga\b(?! ' . $w . '(?:umeme|simu|picha))', 'niko hatarini', 'tuko hatarini']];
+  $stroom = [
+    'nl' => ['\brook ' . $w . '(?:uit|van de|bij de|boven)\b', '(?:komt|zie|ruik|is er|er is|staat) ' . $w . 'rook\b', '(?:rookt|smeult) ' . $w . '(?:stekker|stopcontact|kast|accu|kabel|snoer|regelaar)', '(?:stekker|stopcontact|kast|accu|kabel|snoer|regelaar) ' . $w . '(?:rookt|smeult|smelt|brandt)', 'brandlucht', '(?:ruik|ruikt|stinkt) ' . $w . 'verbrand', '(?:in|vat|vliegt in|er is|hier is) brand\b', '\bbrand (?:in|bij) (?:de|het|mijn|ons|onze)\b', '\bvlammen\b', '\bvonk(?:en|t)?\b', 'kort ?s(?:lui|liu)ting', 'stroomschok', '\bschok (?:gekregen|gehad|van de|van het|bij)', '(?:kreeg|krijg|kreg?en|voel) ' . $w . 'schok\b', 'onder (?:stroom|spanning)', 'vast ' . $w . 'stroom', '\bstroom (?:door|op) (?:mij|hem|haar|zijn|de pan)', '\bkind\w* ' . $w . '(?:stopcontact|kabel|draad)', '(?:stopcontact|kabel|draad) ' . $w . 'kind\w*', '(?:accu|batterij)\w* ' . $w . '(?:dik|heet|bol|opgezwollen|gezwollen|lekt|sist)\b', '(?:dikke|hete|bolle|opgezwollen) (?:accu|batterij)', '(?:stekker|snoer|kabel|draad) ' . $w . '(?:smelt|gesmolten|heet)\b', '(?:open|blote|losse) (?:draad|draden|kabel)'],
+    'en' => ['\bsmoke (?:is )?(?:coming|comes|from|out)', '(?:see|there is|smell) ' . $w . 'smoke\b', '(?:is|started|starts|its) smoking\b', '(?:smell|smells) ' . $w . 'burn', '\bburn(?:ing|t) (?:smell|plastic|wire)', '\b(?:on|catch|catches|catching|caught) fire\b', '\bfire (?:caught|started|is (?:in|on|at|coming)|in the (?:house|kitchen|box|room|compound))\b', '\bflames?\b', '\bspark(?:s|ing)?\b', '\bshort(?:ing|ed)? circuit', '\bshorting\b', '\belectric(?:al)? shock', '\bsho[ck]+ed (?:me|by|touching)', '(?:got|get|gets|was|were|been) ' . $w . 'sho[ck]+ed\b', '\b(?:gave|gives|give) (?:me|him|her) (?:a |an )?shock (?!haha)(?:when|from|if)', '(?:stuck|attached) (?:to|on) ' . $w . '(?:wire|power|current|electric|cable|socket)', '\b(?:child|kid|baby|son|daughter)\w* ' . $w . '(?:touch|put|grab)\w* ' . $w . '(?:wire|socket|cable|plug)', '\bbatter\w+ ' . $w . '(?:swol\w*|swell\w*|hot|bulg\w*|leak\w*|hiss\w*|fat)\b', '(?:swol\w*|hot|bulging|leaking) batter', '\b(?:plug|wire|cable|socket) ' . $w . '(?:melt\w*|hot|burn\w*)\b', '(?:naked|bare|open|exposed|live) wire'],
+    'fr' => ['\bfumee ' . $w . '(?:sort|sortir|vient)', '(?:sort|il y a|y a) ' . $w . 'fumee ' . $w . '(?:prise|batterie|boitier|cable|fil|appareil)', '(?:odeur|sent|ca sent) ' . $w . 'brul', '\b(?:en|prend|pris|prendre) feu\b', '\bflammes\b', '\betincelles\b', '\bcourt circuit', '\bchoc electrique', 'electrocut', '(?:colle|collee|accroche) ' . $w . 'courant', '(?:pris|recu|prends) ' . $w . '(?:courant|decharge)\b', '\benfant\w* ' . $w . '(?:touch|met|mis)\w* ' . $w . '(?:fil|prise|cable)', '\bfils a touche ' . $w . '(?:fil|prise|cable)', '\bbatterie ' . $w . '(?:gonfl\w*|chaude|brulante|fuit|coule)', '\b(?:prise|fil|cable|fiche) ' . $w . '(?:fond|fondu|brule|brulant\w*|chaude)\b', '\bfils? (?:nu|denude)s?\b'],
+    'es' => ['\bhumo ' . $w . '(?:del|de la|sale) ' . $w . '(?:enchufe|cable|caja|bateria|aparato)', '\b(?:sale|echa|veo|hay|saliendo) (?:\w+ )?humo\b', '(?:huele|olor) (?:a|como a) quemado', '\ben llamas\b', 'se (?:esta quemando|quema|prende|incendi\w+) ' . '(?!el (?:arroz|pan|sol|frijol))', 'se esta quemando', '\bincendio\b', '\bchispas?\b', '\bcorto ?circuito', '\bdescarga (?:electrica|de corriente)', '\bme (?:dio|da|ha dado) (?:la |una )?(?:corriente|descarga|calambre)', '\bpegad\w+ a la corriente', '\bnin[oa]s? ' . $w . '(?:toc|met)\w* ' . $w . '(?:cable|enchufe)', '\bbateria ' . $w . '(?:hinchad\w*|caliente|inflad\w*|gotea|pierde)', '\b(?:enchufe|cable) ' . $w . '(?:derret\w*|derrit\w*|caliente|quemad\w*)', '\bcables? pelad'],
+    'sw' => ['\bmoshi ' . $w . '(?:una\w*tok|kwenye soketi|kwenye betri|kwenye waya|kutoka)', '(?:unatoka|unatokea|natoa|inatoa|naona) moshi\b', 'harufu ya (?:kuungua|moshi)', '\b(?:inawaka|imewaka|imeshika|kushika) moto', '\bmoto (?:unawaka|umewaka|umeshika)', '\bcheche\b', '\bshoti\b', '(?:mshtuko|kupigwa) (?:wa|na) umeme', 'pig\w* ' . $w . 'umeme', '\bumeme ' . $w . '\w*(?:nipiga|mpiga|lipuka)', '\w*shikwa na umeme', '\bmtoto ' . $w . 'ame(?:gusa|shika) ' . $w . '(?:waya|soketi|plagi)', '\bbetri ' . $w . '(?:imevimba|joto|moto|inachemka|inavuja)', '\b(?:plagi|waya|soketi) ' . $w . '(?:inayeyuka|unayeyuka|inawaka|moto|uchi)\b']];
+  $mens = [ // iemand is gewond of buiten bewustzijn
+    'nl' => ['bewusteloos', '(?:ademt|ademen|ademhal\w+) ' . $w . '(?:niet|slecht)', '(?:bloedt|bloed|bloeden) (?:\w+ )?(?:veel|erg|heel)', 'noodgeval'],
+    'en' => ['unconscious', '(?:not|isnt|stopped) breath', 'cant breathe', 'bleed\w* (?:badly|a lot|so much|heavily)', 'medical emergency'],
+    'fr' => ['saigne (?:beaucoup|fort)', 'ne respire (?:plus|pas)', '\b(?:est|sont|elle|il) ' . $w . 'inconscient', '\binconscients?\b', 'urgence medicale'],
+    'es' => ['sangra (?:mucho|muchisimo)', 'no respira\b', 'inconsciente', 'emergencia medica'],
+    'sw' => ['\bhapumui\b', '\bhawapumui\b', '\bamezimia\b', '(?:anavuja|anatoka|kutoka) damu', 'dharura ya']];
+  $ziek = ['nl' => ['(?:erg|heel|ernstig) ziek\b', 'help me nu'], 'en' => ['very sick'], 'fr' => ['tres malade', 'aidez moi vite'], 'es' => ['muy enferm[oa]', 'ayuda urgente'], 'sw' => ['mgonjwa sana']];
+  foreach (['nood' => $zelf, 'stroom' => $stroom, 'mens' => $mens, 'ziek' => $ziek] as $k => $R) foreach ($R as $l => $P) foreach ($P as $r) if (preg_match('~' . $r . '~u', $t)) { $taal = $l; return $k === 'mens' ? 'nood' : $k; }
+  return '';
+}
+
+/* ---------- getallen ---------- */
+function ak_spatie($s) { return (string)preg_replace('/[\x{a0}\x{2007}\x{2009}\x{202f}]/u', ' ', $s); }
+function ak_mogelijk($x, $L) { // alle waarden die dit getal kan hebben: [waarschijnlijk, mogelijk]; [] = geen goed getal
+  $x = trim(ak_spatie($x)); $x = rtrim($x, ' .,'); if (preg_match('/^[.,]\d+$/', $x)) $x = '0' . $x;
+  if (strpos($x, ' ') !== false) { if (!preg_match('/^\d{1,3}( \d{3})+(?:[.,]\d+)?$/D', $x)) return []; return [(float)str_replace([' ', ','], ['', '.'], $x)]; }
+  if (preg_match('/^\d+$/D', $x)) return [(float)$x];
+  $p = substr_count($x, '.'); $k = substr_count($x, ',');
+  if ($p && $k) { $d = strrpos($x, '.') > strrpos($x, ',') ? '.' : ','; $o = $d === '.' ? ',' : '.'; if (!preg_match('/^\d{1,3}(\\' . $o . '\d{3})+\\' . $d . '\d+$/D', $x)) return []; return [(float)str_replace($d, '.', str_replace($o, '', $x))]; }
+  $d = $p ? '.' : ','; if ($p + $k > 1) return preg_match('/^\d{1,3}(\\' . $d . '\d{3})+$/D', $x) ? [(float)str_replace($d, '', $x)] : [];
+  if (!preg_match('/^(\d+)[.,](\d+)$/D', $x, $m)) return []; $komma = (float)($m[1] . '.' . $m[2]);
+  if (strlen($m[2]) !== 3 || strlen($m[1]) > 3 || $m[1][0] === '0') return [$komma];
+  $duizend = (float)($m[1] . $m[2]); return $d === ($L === 'en' || $L === 'sw' ? '.' : ',') ? [$komma, $duizend] : [$duizend, $komma];
+}
+function ak_getal($s, $L = 'nl', $soort = 'bedrag') { // getal, null = geen getal (dus een gewone vraag), false = een getal waar we over twijfelen. $soort 'prijs' = prijs van 1 unit stroom, vaak met drie cijfers achter de komma
+  $x = trim(strtolower(ak_spatie((string)$s))); $x = str_replace(['GH₵', 'gh₵', '₵', '₦', '$', '€', '²'], ['', '', '', '', '', '', '2'], $x); $x = trim($x);
+  $x = trim((string)preg_replace('/^(?:~|±|ongeveer|rond(?: de)?|circa|ca\.?|about|around|environ|unos|unas|como|aproximadamente|kama|takriban)\s*/u', '', $x));
+  if (preg_match('/^(?:-|−|min |minus |moins |menos )\s*\d/u', $x)) return false; // onder nul bestaat hier niet
+  $een = '(?:ghs|ghc|cedis?|ksh|kes|shillings?|fcfa|cfa|xof|francs?|gnf|ngn|naira|ush|ugx|rwf|frw|eur|euros?|kwh|kw|wh|w|watts?|volts?|v|ma|a|mm2|cm|%|min(?:uten|uut|utes?|utos?)?|dakika|uur|hours?|heures?|horas?|h|dagen|days|jours|dias|días|siku|keer|times|stuks?|liter|l)';
+  $x = trim((string)preg_replace('~^' . $een . '\.?\s*(?=[\d.,-])~u', '', $x)); $x = trim((string)preg_replace('~\s*(?:' . $een . '|\+)$~u', '', $x));
+  $x = trim((string)preg_replace('~[.,/]?[-=]{1,2}$~', '', $x)); // 12,- en 12/-
+  if (preg_match('/^\d[\d.,]*\s*(?:-|–|tot|to|à|a|of|or|ou|o|au|hadi)\s*\d[\d.,]*$/u', $x)) return false;
+  if (!preg_match('/^[.,]?\d[\d., ]*$/D', $x)) return null;
+  $m = ak_mogelijk($x, $L); if (!$m) return false; if (count($m) === 1) return $m[0];
+  $punt = strpos($x, '.') !== false; $eigen = $punt === ($L === 'en' || $L === 'sw'); // $eigen: dit teken is in deze taal de komma
+  if ($soort === 'prijs') return $eigen ? $m[0] : false; // 2.142 cedi (en) of 2,142 (nl) is een gewone stroomprijs
+  return $eigen ? false : $m[0]; // 1.500 (nl) en 1,500 (en) zijn duizend; andersom vragen we het na
+}
+function ak_getallen_in($t) { // alle getallen in een tekst; een tijd als 18:00 wordt 18.00
+  $t = (string)preg_replace('/\b(\d{1,2}):(\d{2})\b/', '$1.$2', ak_spatie($t));
+  preg_match_all('/\d{1,3}(?: \d{3})+(?!\d)(?:[.,]\d+)?|\d+(?:[.,]\d+)*/', $t, $m); return $m[0];
+}
+function ak_waarden($t, $L, $ruim) { // [waarde => 1]; ruim: ook de tweede lezing telt mee
+  $r = []; foreach (ak_getallen_in($t) as $x) { $m = ak_mogelijk($x, $L); if (!$m) $r['=' . preg_replace('/[^\d.,]/', '', $x)] = 1; foreach ($ruim ? $m : array_slice($m, 0, 1) as $w) $r[(string)round($w, 6)] = 1;
+    if ($ruim && strpos($x, ' ') !== false) foreach (preg_split('/ /', $x) as $y) foreach (ak_mogelijk($y, $L) as $w) $r[(string)round($w, 6)] = 1; }
+  return $r;
+}
+function ak_getallen_ok($t, $kennis, $L = 'nl', $eigen = '') { // elk getal in het antwoord moet met dezelfde waarde in onze (Nederlandse) kennis of in de vraag staan
+  $t = (string)preg_replace('~https?://\S+~', '', $t); $a = ak_waarden($t, $L, false); if (!$a) return true;
+  $b = ak_waarden($kennis, 'nl', false) + ($eigen === '' ? [] : ak_waarden($eigen, $L, true)); foreach ($a as $w => $x) if (!isset($b[$w])) return false; return true;
+}

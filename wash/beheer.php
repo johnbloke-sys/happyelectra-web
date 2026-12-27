@@ -31,6 +31,7 @@ function hb_cfg() {
   if (!$vast) { $d = sys_get_temp_dir() . '/he_beheer'; if (!is_dir($d)) @mkdir($d, 0700, true); }
   return $r = ['dir' => $d, 'vast' => $vast, 'gevonden' => $gevonden, 'kopie' => $vast ? $BACKUP_FILE : ''];
 }
+function hb_vast() { return hb_cfg()['vast'] || strpos((string)getenv('HE_TG_TEST'), 'http://127.0.0.1:') === 0; } // een sleutel bewaren we alleen op de vaste plek (of in een test op onze eigen computer)
 function hb_map($naam) { // zelfde plek als de andere bestanden; zonder vaste map hebben die elk hun eigen tijdelijke map
   $c = hb_cfg(); if ($c['vast']) return $c['dir'];
   return sys_get_temp_dir() . '/' . $naam;
@@ -122,6 +123,7 @@ function hb_tg() { global $db; $g = isset($db['tg']) && is_array($db['tg']) ? $d
   return ['aan' => !empty($g['c']), 'naam' => isset($g['n']) ? $g['n'] : '', 'code' => isset($g['k']) ? $g['k'] : '', 'mis' => isset($s['mis']) && $s['mis'] > (isset($s['goed']) ? $s['goed'] : 0) ? $s['mis'] : 0]; }
 if ($act === 'tg') {
   require_once __DIR__ . '/alarm.php'; $wat = isset($in['wat']) && is_string($in['wat']) ? $in['wat'] : '';
+  if ($wat === 'sleutel' && !hb_vast()) hb_uit(['ok' => false, 'fout' => 'plek'], 503);
   if (!hb_rem('tg', 30, 900)) hb_uit(['ok' => false, 'fout' => 'wacht'], 429);
   if ($wat === 'uit') { unset($db['tg']); hb_bewaar(); hb_uit(['ok' => true, 'tg' => hb_tg()]); }
   if ($wat === 'sleutel') {
@@ -150,6 +152,7 @@ function hb_ak() { require_once __DIR__ . '/ak.php'; $s = ak_stand(); $q = json_
     'wa' => ['klaar' => !empty($s['wa']['t']), 'aan' => !empty($s['wa']['aan']), 'naam' => isset($s['wa']['n']) ? $s['wa']['n'] : '', 'nr' => isset($s['wa']['nr']) ? $s['wa']['nr'] : '', 'n' => ak_wa_teller(), 'max' => ak_wa_max($s), 'v' => isset($s['wa']['v']) ? $s['wa']['v'] : '']]; }
 if ($act === 'ak') {
   require_once __DIR__ . '/ak.php'; $wat = isset($in['wat']) && is_string($in['wat']) ? $in['wat'] : ''; $fout = '';
+  if (in_array($wat, ['bot', 'ai', 'wa'], true) && !hb_vast()) hb_uit(['ok' => false, 'fout' => 'plek'], 503);
   if (!hb_rem('ak', 40, 900)) hb_uit(['ok' => false, 'fout' => 'wacht'], 429);
   if ($wat === 'bot') {
     $t = isset($in['t']) && is_string($in['t']) ? trim($in['t']) : ''; $q = he_tg($t, 'getMe', new stdClass);
@@ -182,7 +185,7 @@ if ($act === 'ak') {
   } elseif ($wat === 'wamax') { $m = isset($in['m']) ? $in['m'] : 0; if (!in_array($m, [500, 1000, 2000, 5000], true)) hb_uit(['ok' => false], 400); $r = ak_doe('he_ak', function (&$x) use ($m) { if (isset($x['wa'])) $x['wa']['m'] = $m; return true; });
   } elseif ($wat === 'proef') { // John stelt hier zelf een vraag; niets gaat naar Telegram en niets wordt bewaard
     $s = ak_stand(); $vr = hb_tekst(isset($in['v']) ? $in['v'] : '', 600); if (empty($s['g']) || $vr === '') hb_uit(['ok' => false, 'fout' => 'weg'], 404); flock($lock, LOCK_UN); @set_time_limit(120);
-    $x = ['vraag' => $vr, 'stem' => null, 'coach' => isset($in['c']) && $in['c'] === 'kofi' ? 'kofi' : 'ama', 'stijl' => 'direct', 'L' => 'nl', 'hist' => [], 'taak' => '']; $k = ak_kennis(ak_hulp($x)); $a = $k === '' ? null : ak_gemini($s['g'], ak_opdracht($x, $k, '')); $a = $a === null ? ['stuk', ''] : ak_nakijk($x, $a, $k);
+    $x = ['vraag' => $vr, 'stem' => null, 'coach' => isset($in['c']) && $in['c'] === 'kofi' ? 'kofi' : 'ama', 'stijl' => 'direct', 'L' => 'nl', 'hist' => [], 'taak' => '']; $q = ak_gevaar($vr, $gt); if ($q === 'nood' || $q === 'stroom') hb_uit(['ok' => true, 'soort' => 'gevaar', 'tekst' => ak_t()[$q === 'nood' ? 'NOOD' : 'GEVAAR'][ak_taal_van($vr, $gt ?: 'nl')]]); $k = ak_kennis(ak_hulp($x)); $a = $k === '' ? null : ak_gemini($s['g'], ak_opdracht($x, $k, '')); $a = $a === null ? ['stuk', ''] : ak_nakijk($x, $a, $k);
     hb_uit($a[0] === 'stuk' ? ['ok' => false, 'fout' => 'akweg'] : ['ok' => true, 'soort' => $a[0], 'tekst' => $a[0] === 'onbekend' ? ak_t()['ONB']['nl'] : $a[1]]);
   } elseif ($wat === 'antw' || $wat === 'vweg') { $id = isset($in['i']) && is_string($in['i']) ? $in['i'] : ''; $a = hb_tekst(isset($in['a']) ? $in['a'] : '', 1500); $vv = hb_tekst(isset($in['v']) ? $in['v'] : '', 200);
     $r = ak_doe('he_ak_v', function (&$x) use ($id, $a, $vv, $wat) { if (!isset($x['v'])) $x['v'] = [];

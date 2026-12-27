@@ -27,7 +27,7 @@ function ak_wa_tekst($k, $L) { static $W = [
 function ak_wa_naar($v) { return $v['wa']['bs'] ? ['recipient' => $v['wa']['naar']] : ['to' => $v['wa']['naar']]; }
 function ak_wa_stuur($s, $v, $p) { // telt elk bericht; boven de grens gaat er niets weg
   $max = ak_wa_max($s); $wie = $v['wa']['wie']; $mag = ak_doe('he_ak_s', function (&$G) use ($max, $wie) { $d = gmdate('Y-m'); if (!isset($G['wam']['d']) || $G['wam']['d'] !== $d) $G['wam'] = ['d' => $d, 'n' => 0];
-    if ($G['wam']['n'] >= $max) return ['vol', 0]; $dag = gmdate('Y-m-d'); if (isset($G['s'][$wie])) { $x = isset($G['s'][$wie]['wn']) && $G['s'][$wie]['wn'][0] === $dag ? $G['s'][$wie]['wn'][1] : 0; if ($x >= 80) return ['stil', 0]; $G['s'][$wie]['wn'] = [$dag, $x + 1]; }
+    if ($G['wam']['n'] >= $max) return ['vol', 0]; $dag = gmdate('Y-m-d'); $x = isset($G['tl'][$wie]) && $G['tl'][$wie]['d'] === $dag ? $G['tl'][$wie] : ['d' => $dag, 'n' => 0, 'w' => 0]; if ($x['w'] >= 80) return ['stil', 0]; $x['w']++; $G['tl'][$wie] = $x;
     $G['wam']['n']++; return ['ja', $G['wam']['n']]; });
   if (!$mag || $mag[0] !== 'ja') { if ($mag && $mag[0] === 'vol') he_alarm('akwavol', 'Ama en Kofi hebben op WhatsApp de grens van deze maand bereikt. Ze antwoorden daar nu niet meer.', 86400); return false; }
   if ($mag[1] === (int)floor($max * 0.8)) he_alarm('akwa80', 'Ama en Kofi hebben op WhatsApp 80 procent van de berichten van deze maand gebruikt.', 86400);
@@ -101,6 +101,7 @@ function ak_wa_lees($u, &$G, $nu) {
       elseif (preg_match('/^(hi|hello|hey|hallo|hoi|bonjour|salut|hola|habari|hujambo|mambo|start|menu|good (morning|afternoon|evening))$/D', $x)) { $u['message']['text'] = '/start'; $nieuw = false; }
       elseif (preg_match('/^(wis|stop|clear|delete|effacer|arr[eê]t|borrar|futa)$/uD', $x)) { $u['message']['text'] = '/wis'; $nieuw = false; }
       elseif (preg_match('/^(ama|kofi)$/D', $x)) $u['message']['text'] = '/' . $x;
+      elseif (preg_match('/^(taak|taken|task|tasks|t[aâ]che|tarea|kazi)$/uD', $x)) $u['message']['text'] = '/taak';
       elseif (preg_match('/^(rekenhulp|calculator|calculer|calcular|hesabu)$/D', $x)) $u['message']['text'] = '/reken';
       elseif (preg_match('/^(oefenen|practise|practice|practicar|fanya mazoezi|s.{1,3}exercer)$/uD', $x)) $u['message']['text'] = '/oefen'; }
     $v = ak_lees($u, $G, $nu); }
