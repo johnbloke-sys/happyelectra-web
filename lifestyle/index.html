@@ -1730,7 +1730,7 @@ function moveTiles(){
 var RKEY="he_run_v1";
 function runLees(){var r=null;try{r=JSON.parse(localStorage.getItem(RKEY));}catch(e){}return r&&r.v===1&&Array.isArray(r.runs)?r:{v:1,sec:"",prof:null,runs:[],del:[],bord:null};}
 function runKm(){
-  var r=runLees(),st=r.set||{},l=r.runs.filter(function(x){return x.d===DAY;}),km=(st.km||[3,5,8,10]);if(st.ls===0)return "";
+  var r=runLees(),st=r.set||{},l=r.runs.filter(function(x){return x.d===DAY&&x.t!=="w";}),km=(st.km||[3,5,8,10]);if(st.ls===0)return "";
   if(MF().tiles.indexOf("run")<0&&!l.length)return "";
   if(km.length>4)km=[km[Math.floor(km.length*.12)],km[Math.floor(km.length*.35)],km[Math.floor(km.length*.6)],km[Math.floor(km.length*.8)]];
   var h='<p style="margin:14px 0 6px"><b>'+(LX("Hardlopen in kilometers","Running in kilometres"))+'</b></p><div class="grid">'+km.map(function(k){return '<button class="tile" style="min-height:56px;padding:6px 4px;background:rgba(27,143,106,'+(k<5?.1:k<10?.2:.32)+')" data-rkm="'+k+'"><span class="nm">+'+esc(fmtN(k))+'</span><span class="pt">km</span></button>';}).join("")+"</div>";
@@ -1744,7 +1744,7 @@ function runSync(r){ /* de hardloop-app stuurt zelf; we openen hem even onzichtb
   var f=document.createElement("iframe");f.id="runsync";f.src="../runners/index.html?lang="+L;f.setAttribute("aria-hidden","true");f.tabIndex=-1;f.style.cssText="position:absolute;width:1px;height:1px;border:0;opacity:0;pointer-events:none";document.body.appendChild(f);setTimeout(function(){f.remove();},15000);
 }
 function runErbij(k){
-  k=Math.round(k*10)/10;var r=runLees(),l=r.runs.filter(function(x){return x.d===DAY;});
+  k=Math.round(k*10)/10;var r=runLees(),l=r.runs.filter(function(x){return x.d===DAY&&x.t!=="w";});
   if(!(k>=0.5&&k<=100)||l.length>=4||l.reduce(function(a,x){return a+x.k;},k)>100){toast(LX("Vul 0,5 tot 100 km in, hooguit 4 loopjes per dag.","Enter 0.5 to 100 km, at most 4 runs a day."));return;}
   var tp=(r.set&&r.set.tempo)||6.5,oud=((MV().extra||{}).run)||0;mvAdd("run",Math.round(k*tp));var a="abcdefghijkmnpqrstuvwxyz23456789",b=new Uint8Array(12),id="";crypto.getRandomValues(b);for(var i=0;i<12;i++)id+=a[b[i]%32];
   r.runs.push({i:id,d:DAY,k:k,m:0,t:"o",x:0,tn:"",xn:"",s:DAY<shift(today(),-7)?1:0,lm:MV().extra.run-oud,van:"ls"});

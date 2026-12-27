@@ -30,7 +30,7 @@ mnd:["janvier","février","mars","avril","mai","juin","juillet","août","septemb
  accent:["**La force** compte plus cette semaine.","**La longue distance** compte plus cette semaine.","**L’allure rapide** compte plus cette semaine.","**La variété et le repos** comptent plus cette semaine."],
  tabs:["Kilomètres","Km par jour","Moyenne"],rang:"Place",loper:"Coureur",gis:"km hier",groep:["Coureurs passionnés","Coureurs motivés"],groepk:["Passionnés","Motivés"],ik:"vous",
  intro:"Participez, notez vos kilomètres et voyez comment chacun court cette semaine.",lijst1:"Une liste",lijst2:"Deux listes",toonpt:"Afficher les points",verbergpt:"Km seulement",leesmeer:"Lire plus",
- qact:"Qu’avez-vous fait ?",hlop:"Course à pied",wand:"Marche",wandu:"Compte séparément, pas comme de la course.",wandk:"Marché cette semaine",
+ qact:"Qu’avez-vous fait ?",hlop:"Course à pied",wand:"Marche",wandu:"Compte séparément, pas comme de la course.",wandk:"Marché cette semaine",wandb:"Enregistrer",wandok:"Votre marche est enregistrée sur ce téléphone. Elle n’apparaît pas au tableau.",
  zienk:["**Tout le monde voit :** votre surnom, pays, ville et courses.","**Les autres ne voient pas :** votre âge et si vous êtes homme ou femme.","**Supprimer :** toujours possible dans Ma semaine."],
  tik:"Touchez un nom pour voir les points.",jouwplek:"Votre place",
  leeg:"Soyez le premier cette semaine",leegt:"Allez courir et soyez le premier au tableau.",leegv:"Il n’y a pas de courses de la semaine dernière.",

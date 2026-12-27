@@ -30,7 +30,7 @@ mnd:["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiemb
  accent:["**La fuerza** cuenta más esta semana.","**La larga distancia** cuenta más esta semana.","**El ritmo rápido** cuenta más esta semana.","**La variedad y el descanso** cuentan más esta semana."],
  tabs:["Kilómetros","Km por día","Media"],rang:"Puesto",loper:"Corredor",gis:"km ayer",groep:["Corredores entusiastas","Corredores motivados"],groepk:["Entusiastas","Motivados"],ik:"tú",
  intro:"Participa, anota tus kilómetros y mira cómo corre cada uno esta semana.",lijst1:"Una lista",lijst2:"Dos listas",toonpt:"Mostrar puntos",verbergpt:"Solo km",leesmeer:"Leer más",
- qact:"¿Qué hiciste?",hlop:"Correr",wand:"Caminar",wandu:"Cuenta aparte, no como correr.",wandk:"Caminado esta semana",
+ qact:"¿Qué hiciste?",hlop:"Correr",wand:"Caminar",wandu:"Cuenta aparte, no como correr.",wandk:"Caminado esta semana",wandb:"Guardar",wandok:"Tu caminata está guardada en este teléfono. No aparece en la tabla.",
  zienk:["**Todos ven:** tu apodo, país, ciudad y carreras.","**Otros no ven:** tu edad y si eres hombre o mujer.","**Borrar todo:** siempre posible en Mi semana."],
  tik:"Toca un nombre para ver los puntos.",jouwplek:"Tu puesto",
  leeg:"Sé el primero esta semana",leegt:"Sal a correr y sé el primero en la tabla.",leegv:"No hay carreras de la semana pasada.",

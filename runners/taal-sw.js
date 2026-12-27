@@ -30,7 +30,7 @@ mnd:["Januari","Februari","Machi","Aprili","Mei","Juni","Julai","Agosti","Septem
  accent:["**Nguvu** inahesabiwa zaidi wiki hii.","**Umbali mrefu** unahesabiwa zaidi wiki hii.","**Kasi** inahesabiwa zaidi wiki hii.","**Aina mbalimbali na mapumziko** vinahesabiwa zaidi wiki hii."],
  tabs:["Kilomita","Km kwa siku","Wastani"],rang:"Nafasi",loper:"Mkimbiaji",gis:"km jana",pt:"pointi",groep:["Wakimbiaji wenye bidii","Wakimbiaji wenye ari"],groepk:["Wenye bidii","Wenye ari"],ik:"wewe",
  intro:"Shiriki, weka kilomita zako na uone jinsi kila mtu anakimbia wiki hii.",lijst1:"Orodha moja",lijst2:"Orodha mbili",toonpt:"Onyesha pointi",verbergpt:"Km pekee",leesmeer:"Soma zaidi",
- qact:"Ulifanya nini?",hlop:"Kukimbia",wand:"Kutembea",wandu:"Inahesabiwa kando, si kama kukimbia.",wandk:"Umetembea wiki hii",
+ qact:"Ulifanya nini?",hlop:"Kukimbia",wand:"Kutembea",wandu:"Inahesabiwa kando, si kama kukimbia.",wandk:"Umetembea wiki hii",wandb:"Hifadhi",wandok:"Matembezi yako yamehifadhiwa kwenye simu hii. Hayaonekani kwenye ubao.",
  zienk:["**Kila mtu anaona:** jina la utani, nchi, mji na mbio zako.","**Wengine hawaoni:** umri wako na kama wewe ni mwanamke au mwanamume.","**Futa mwenyewe:** inawezekana wakati wowote kwenye Wiki yangu."],
  tik:"Gusa jina uone pointi.",jouwplek:"Nafasi yako",
  leeg:"Kuwa wa kwanza wiki hii",leegt:"Nenda ukimbie uwe wa kwanza kwenye ubao.",leegv:"Hakuna mbio za wiki iliyopita.",
