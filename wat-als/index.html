@@ -1053,6 +1053,7 @@ html.nerd-pauze #btn-nerd-start, html.nerd-pauze #c-nerd{display:none!important}
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor"/></svg>
       Mixen!
     </button>
+    <button type="button" class="btn ghost" id="btn-model">Rekenmodel zonder muziek</button>
     <button type="button" class="btn ghost nerd-start-btn" id="btn-nerd-start">Nerd-versie</button>
     <div class="start-choice" id="start-choice" hidden>
       <button type="button" class="btn primary playbig" id="btn-keep">
@@ -5157,6 +5158,14 @@ html.nerd-pauze #btn-nerd-start, html.nerd-pauze #c-nerd{display:none!important}
   try{ if(window.parent && window.parent !== window){ document.documentElement.classList.add("in-site"); } }catch(e){}
   if(NERD_PAUZE) document.documentElement.classList.add("nerd-pauze");
   function hideTitle(){ try{ window.scrollTo(0, 0); }catch(e){} } /* v5.4: de bovenbalk met titel en knoppen blijft altijd zichtbaar */
+  $("btn-model").onclick = function(){
+    styleIdx = 5; // De bestaande stille stand houdt ook de dansers stil.
+    allMuted = true;
+    pushFestHistory();
+    prepareRestart();
+    playScene(V2_START);
+    hideTitle();
+  };
   $("btn-play").onclick = function(){ FLAVOR = "easy"; syncSceneList(); syncFlavor(); syncNerdBtn(); buildTimelineDOM(); tryFullscreen(); initAudio(); pushFestHistory(); prepareRestart(); playScene(0); hideTitle(); };
   if($("btn-nerd-start")) $("btn-nerd-start").onclick = function(){ FLAVOR = "nerd"; syncSceneList(); syncFlavor(); syncNerdBtn(); buildTimelineDOM(); saveState(); tryFullscreen(); initAudio(); pushFestHistory(); prepareRestart(); playScene(0); hideTitle(); };
   $("btn-keep").onclick = function(){ tryFullscreen(); initAudio(); pushFestHistory(); prepareRestart(); welcomeBack = true; var tgt = (savedSceneIdx >= 0 && savedSceneIdx < SCENES.length) ? savedSceneIdx : (finSeen ? FIN_IDX : V2_START); playScene(tgt); hideTitle(); };
@@ -5457,6 +5466,7 @@ html.nerd-pauze #btn-nerd-start, html.nerd-pauze #c-nerd{display:none!important}
     var st = $("s-title"); if(st){ var svg = st.querySelector("svg"); st.innerHTML = (svg ? svg.outerHTML : "") + esc(FT("Wat als we…?")); }
     set("m-title-txt", FT("Wat als we…?"));
     var bp = $("btn-play"); if(bp){ var s2 = bp.querySelector("svg"); bp.innerHTML = (s2 ? s2.outerHTML : "") + esc(FT("Zelf instellen")); }
+    set("btn-model", FT("Rekenmodel zonder muziek"));
     set("btn-nerd-start", FT("Nerd-versie")); set("txt-btn-teaser", FT("Teaser (18 s)"));
     var bk = $("btn-keep"); if(bk){ var s3 = bk.querySelector("svg"); bk.innerHTML = (s3 ? s3.outerHTML : "") + esc(FT("Verder")); }
     var ba = $("btn-again"); if(ba){ var s4 = ba.querySelector("svg"); ba.innerHTML = (s4 ? s4.outerHTML : "") + esc(FT("Show opnieuw beleven")); }
