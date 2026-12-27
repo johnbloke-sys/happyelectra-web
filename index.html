@@ -1234,7 +1234,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
  function datum(d,l){ var p=d.split('-'), m=(MND[l]||MND.en)[(+p[1])-1]; var t=p[2]?((+p[2])+' '+m+' '+p[0]):(m+' '+p[0]); return t.charAt(0).toUpperCase()+t.slice(1); }
  var UPD={nl:'Bijgewerkt',en:'Updated',fr:'Mis à jour',es:'Actualizado',sw:'Imesasishwa',tw:'Wɔasiesie',su:'Masaraxi'};
  var VER={nl:'Versie',en:'Version',fr:'Version',es:'Versión',sw:'Toleo',tw:'Version',su:'Version'};
- var DT={nl:"05:40, 27 december 2026",en:"05:40, 27 December 2026",fr:"05:40 27 déc. 2026",es:"05:40 27 dic. 2026",sw:"05:40 27 Des 2026",tw:"05:40 27 Ɔpɛnimma 2026",su:"05:40 27 Desanburu 2026"};
+ var DT={nl:"06:30, 27 december 2026",en:"06:30, 27 December 2026",fr:"06:30 27 déc. 2026",es:"06:30 27 dic. 2026",sw:"06:30 27 Des 2026",tw:"06:30 27 Ɔpɛnimma 2026",su:"06:30 27 Desanburu 2026"};
  var VNUM='0.404';
  window.__heStamp=function(){ var l=lg(); return (DT[l]||DT.en).replace(/^\S+\s/,''); };
  /* 0.189 (besluit John 12-12): alleen mijlpalen die bezoekers merken; bron tabblad '04.19 Mijlpalen site (bezoekers)', bestand mijlpalen.js */
@@ -3932,7 +3932,7 @@ const FAQ_GROUPS = () => NL() ? [
   {t:"Data Collector", qs:[
     ["Hoe verdien ik geld als Data Collector?", "Je doet losse taken in je eigen buurt (zoals binnenplaatsen zoeken, korte gesprekken voeren en winkelprijzen meten). Per goedgekeurde taak krijg je een vaste vergoeding via mobiel geld, inclusief telefoondata. We schatten hoeveel minuten een taak duurt en wat voor soort werk het is; die minuten betalen we. Elke persoon krijgt een eigen vergoeding. Gaan jullie samen? Kies dan allebei een eigen taak."],
     ["Heb ik een vast contract of vaste werktijden?", "Nee. Je hebt geen contract nodig: je kiest zelf welke open taak je doet en wanneer, ook met pauzes ertussen."],
-    ["Hoe snel word ik uitbetaald?", "Binnen 2 dagen nadat John je ingestuurde taak heeft goedgekeurd, via mobiel geld (MoMo, M-Pesa, Orange Money of Wave). Wij betalen de transactiekosten."],
+    ["Hoe snel word ik uitbetaald?", "John bekijkt je taak binnen 2 dagen. Keurt hij hem goed, dan krijg je je vergoeding binnen 2 dagen daarna, via mobiel geld (MoMo, M-Pesa, Orange Money of Wave). Wij betalen de transactiekosten."],
     ["Welke spelregels gelden tijdens mijn taken?", "We verkopen niets en beloven niets. We schrijven geen namen op. Vraag altijd eerst of je een foto mag maken. We gebruiken foto’s alleen voor ons eigen werk. Laat mensen zelf antwoorden. Weet je een prijs of maat niet zeker? Kies dan rustig ‘Ik weet het niet’."],
     ["Wat als mijn internet op straat wegvalt?", "Geen probleem: je antwoorden worden direct op je telefoon opgeslagen en pas verstuurd zodra je weer verbinding hebt."]
   ]},
@@ -3985,7 +3985,7 @@ const FAQ_GROUPS = () => NL() ? [
   {t:"Data Collector", qs:[
     ["How do I earn money as a Data Collector?", "You do separate tasks in your own area (such as finding compounds, short talks and checking shop prices). You receive a fixed fee per approved task via mobile money, including phone data. We estimate how many minutes a task takes and what kind of work it is; we pay for those minutes. Every person gets their own fee. Are you going together? Then each choose your own task."],
     ["Do I need a fixed contract or fixed hours?", "No. You do not need a contract: you choose which open task to do and when, with breaks in between if you like."],
-    ["How fast do I get paid?", "Within 2 days after John approves your submitted task, via mobile money (MoMo, M-Pesa, Orange Money or Wave). We cover the transfer fee."],
+    ["How fast do I get paid?", "John looks at your task within 2 days. If he approves it, you get your fee within 2 days after that, via mobile money (MoMo, M-Pesa, Orange Money or Wave). We cover the transfer fee."],
     ["What rules apply during my tasks?", "We sell nothing and promise nothing. We do not write down names. Always ask before you take a photo. We only use photos for our own work. Let people answer for themselves. Not sure of a price or size? Simply choose ‘I do not know’."],
     ["What if my mobile internet drops on the street?", "No problem: your answers are saved on your phone right away and sent as soon as you are back online."]
   ]},
@@ -6919,7 +6919,7 @@ window.__johnJump=function(mode){
       var nl=isNL(), ov=document.getElementById('earncity'); if(ov) ov.remove();
       ov=document.createElement('div'); ov.id='earncity';
       ov.innerHTML='<div class="focusbar"><span></span><button type="button" class="btn" id="earncityback">'+(nl?'◀ Terug naar startscherm':'◀ Back to home screen')+'</button></div>'
-        +'<div class="ecbox"><h3>'+(nl?'Geld verdienen per taak':'Earn money per task')+'</h3><p>'+(nl?'In welke stad woon je?':'Which city do you live in?')+'</p>'
+        +'<div class="ecbox"><h3>'+(nl?'Betaalde taken':'Paid tasks')+'</h3><p>'+(nl?'In welke stad woon je?':'Which city do you live in?')+'</p>'
         +'<div class="ecopts">'
         +'</div></div>'; /* 0.91 (verzoek John): zelfde lichte, bekaderde stijl als de andere schermen */
       document.body.appendChild(ov); document.body.classList.add('pfon'); window.scrollTo(0,0);
@@ -7591,7 +7591,7 @@ window.__johnJump=function(mode){
     var nl=isNL();
     var _u7=((document.querySelector(".seg.lang button[aria-pressed=\"true\"]")||{}).id||"").replace("lang-","")||(nl?"nl":"en");
     btn.textContent=OPEN7?({nl:"✕ Sluit het verhaal",en:"✕ Close the story",fr:"✕ Fermer l'histoire",es:"✕ Cerrar la historia",sw:"✕ Funga hadithi",tw:"✕ To asɛm no mu",su:"✕ Xaabi balan"}[_u7]||"✕ Close the story"):({nl:"▶ Ons verhaal in 8 minuten",en:"▶ Our story (8 minutes to read)",fr:"▶ Notre histoire (8 minutes de lecture)",es:"▶ Nuestra historia (8 minutos de lectura)",sw:"▶ Hadithi yetu (dakika 8 kusoma)",tw:"▶ Yɛn asɛm (simma 8 kenkan)",su:"▶ Muxu xa xaabi (miniti 8 xaranyi)"}[_u7]||"▶ Our story (8 minutes to read)");
-    bW.textContent={nl:"Geld verdienen per taak",en:"Earn money per task",fr:"Gagner de l'argent par tâche",es:"Ganar dinero por tarea",sw:"Pata pesa kwa kila kazi",tw:"Nya sika wɔ adwuma biara ho",su:"Kɔbiri sɔtɔ wali keren ma"}[_u7]||"Earn money per task";
+    bW.textContent={nl:"Betaalde taken",en:"Paid tasks",fr:"Tâches payées",es:"Tareas pagadas",sw:"Kazi zenye malipo",tw:"Nya sika wɔ adwuma biara ho",su:"Kɔbiri sɔtɔ wali keren ma"}[_u7]||"Paid tasks";
     box.hidden=!OPEN7; document.body.classList.toggle("s7on",!!OPEN7);
     if(!OPEN7){ box.dataset.k=""; return; }
     /* 0.99: niet opnieuw tekenen bij elke tik, anders verdwijnt een selectie */
@@ -8370,7 +8370,7 @@ const DIAS=nl=>[ /* 0.99: onze stijl: korte blokken, vet voor kernwoorden, lijst
       :["We start with <b>Data Collectors</b> from the neighbourhood.","Each next machine only comes once the previous one has <b>proven itself in practice</b>, one at a time.","<b>Choose below who you are</b>, and we tell you what this means for you."]}];
 function css(){ if(document.getElementById("tourcss")) return; const st=document.createElement("style"); st.id="tourcss";
  st.textContent='body.touron .cityrow,body.touron #rolegroups,body.touron #skbtn,body.touron #citynote,body.touron #intro{display:none!important}#tour{margin:10px auto 14px;max-width:720px;width:100%;padding:14px;border:3px solid var(--indigo,#2a3a8f);border-radius:12px;background:var(--indigo-soft,#eef0fb);display:flex;flex-direction:column;min-height:480px;box-sizing:border-box}#tour .tvis{height:auto;min-height:195px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:14px 0 18px;padding:8px 0}#tour .tvis svg{max-height:215px;max-width:100%;height:auto}#tour h3{margin:12px 0 8px;font-size:1.15rem}#tour .tic{font-size:2.6rem;line-height:1;color:var(--sun)}#tour p{margin:6px 0;font-size:15.5px;line-height:1.5}#tour .tnav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:14px}#tour .tnav button{min-height:44px}#tour .tdots{display:flex;gap:8px;flex-basis:100%;justify-content:center;margin:4px 0 0}#tour .tdots i{width:10px;height:10px;border-radius:50%;background:#c5c9dd;display:inline-block}#tour .tdots i.on{background:var(--indigo,#2a3a8f)}#tour .tskip{background:none;border:0;text-decoration:underline;cursor:pointer;font:inherit;padding:0 4px}#tourbtn{display:block;margin:6px 0 10px}#tour .timg{display:block;text-align:center;text-decoration:none;color:inherit}#tour .timg img{max-width:100%;max-height:195px;height:auto;margin:6px auto}#tour .timg span{display:inline-flex;align-items:center;justify-content:center;margin-top:10px;font-size:13.5px;text-decoration:underline}'+
- '#roledia{margin:10px 0 14px;padding:14px;border:3px solid var(--indigo,#2a3a8f);border-radius:12px;background:var(--indigo-soft,#eef0fb)}#roledia h3{margin:2px 0 8px}#roledia p{margin:6px 0;font-size:15.5px;line-height:1.5}#roledia button,#roledia .btn{min-height:44px;margin-top:8px}#roledia .skopts{display:flex;flex-direction:column;gap:6px}#roledia .skopts .btn[aria-pressed=true]{background:var(--indigo,#2a3a8f);color:#fff}#roledia .skown input{font:inherit;padding:6px;min-height:40px;flex:1}#roledia .skown{display:flex;gap:6px;align-items:center}#roledia .naaidt{margin:10px 0;border:1px solid #c5c9dd!important;border-radius:14px;padding:2px 14px 6px!important;box-shadow:none!important}#roledia .naaidt ol,#roledia .naaidt ul{padding-left:20px;margin:6px 0}#roledia .naaidt summary{min-height:44px;display:flex;align-items:center;cursor:pointer}#roledia .naaidt summary::after{content:"▾";margin-left:auto;padding:0 6px}#roledia .naaidt[open] summary::after{content:"▴"}#roledia .naaidt li{margin:6px 0}body.rdon #knobswrap,body.rdon #washwrap,body.rdon #askwrap,body.rdon #meanswrap,body.rdon #storywrap,body.rdon #nextwrap{display:none!important}';
+ '#roledia{margin:10px 0 14px;padding:14px;border:3px solid var(--indigo,#2a3a8f);border-radius:12px;background:var(--indigo-soft,#eef0fb)}#roledia h3{margin:2px 0 8px}#roledia p{margin:6px 0;font-size:15.5px;line-height:1.5}#roledia button,#roledia .btn{min-height:44px;margin-top:8px}#roledia .skopts{display:flex;flex-direction:column;gap:6px}#roledia .skopts .btn[aria-pressed=true]{background:var(--indigo,#2a3a8f);color:#fff}#roledia .skown input{font:inherit;padding:6px;min-height:40px;flex:1;min-width:0;max-width:100%}#roledia .skown{display:flex;gap:6px;align-items:center}#roledia .naaidt{margin:10px 0;border:1px solid #c5c9dd!important;border-radius:14px;padding:2px 14px 6px!important;box-shadow:none!important}#roledia .naaidt ol,#roledia .naaidt ul{padding-left:20px;margin:6px 0}#roledia .naaidt summary{min-height:44px;display:flex;align-items:center;cursor:pointer}#roledia .naaidt summary::after{content:"▾";margin-left:auto;padding:0 6px}#roledia .naaidt[open] summary::after{content:"▴"}#roledia .naaidt li{margin:6px 0}body.rdon #knobswrap,body.rdon #washwrap,body.rdon #askwrap,body.rdon #meanswrap,body.rdon #storywrap,body.rdon #nextwrap{display:none!important}';
  document.head.appendChild(st); }
 function host(){ const cr=document.querySelector(".cityrow"); return cr&&cr.parentNode?cr:null; }
 function draw(){ css(); const cr=host(); if(!cr) return; const nl=isNL();
@@ -9411,7 +9411,7 @@ setTimeout(draw,400);
         }
       },
       close:function(){ closeAll(); },
-      title:function(){ return txt('#r2werk')||'Geld verdienen per taak'; }
+      title:function(){ return txt('#r2werk')||'Betaalde taken'; }
     },
     'work-with-us':{
       open:function(){ closeAll('panel'); if(!(document.getElementById('panelfocus')&&window.__pfKey==='werk')&&window.__panelOpen) window.__panelOpen('werk'); },
@@ -11231,7 +11231,7 @@ html body:not(.hf-meer) .book>#tourbtn,html body:not(.hf-meer) .book>#story7btn,
   titel:{nl:'Filmavond op de binnenplaats',en:'Film night in the compound',fr:'Soirée cinéma dans la cour',es:'Noche de cine en el patio',sw:'Usiku wa filamu uani',tw:'Sini anadwo wɔ fie adiwo',su:'Filimu kɔɛ tandɛ kui'},
   kijk:{nl:'Wat doen wij?',en:'What do we do?',fr:'Que faisons-nous ?',es:'¿Qué hacemos?',sw:'Tunafanya nini?',tw:'Hwɛ sini no',su:'Filimu mato'},
   sub:{nl:'Film · 1 minuut · met geluid',en:'Film · 1 minute · with sound',fr:'1 Minute · dessiné · en anglais, texte en français',es:'1 Minuto · dibujado · en inglés, texto en español',sw:'Dakika 1 · imechorwa · kwa Kiingereza, maandishi ya Kiswahili',tw:'Simma 1 · nne ka ho · wɔ Borɔfo mu',su:'Miniti 1 · nun xui · Angle xui'},
-  geld:{nl:'Geld verdienen',en:'Earn money',fr:'Gagner de l’argent',es:'Ganar dinero',sw:'Pata pesa',tw:'Nya sika',su:'Kɔbiri sɔtɔ'},
+  geld:{nl:'Betaalde taken',en:'Paid tasks',fr:'Tâches payées',es:'Tareas pagadas',sw:'Kazi zenye malipo',tw:'Nya sika',su:'Kɔbiri sɔtɔ'},
   geef:{nl:'Doneren',en:'Donate',fr:'Faire un don',es:'Donar',sw:'Changia',tw:'Ma akyɛdeɛ',su:'Kɔbiri fi'},
   rond:{nl:'Rondkijken',en:'Look around',fr:'Découvrir',es:'Explorar',sw:'Tazama',tw:'Hwɛ hwɛ hɔ',su:'I rabilin mato'},
   spel:{nl:'Fit en fun',en:'Fit and fun',fr:'Forme et plaisir',es:'Salud y diversión',sw:'Afya na furaha',tw:'Fit and fun',su:'Forme et plaisir'},
