@@ -289,6 +289,14 @@ var dk='html[data-licht="donker"]';
  +q+' .k.geel,'+q+' .d.geel{background:#e0a019;color:#1d2433;border-color:#6b4700}'+q+' .k svg{color:#ffc93c}'+q+' .k.geel svg{color:#1d2433}'+q+' .let{background:#3a3115;color:#f1efe8}'+q+' footer{background:#0d1222;border-top:2px solid #8fa3d9}'+q+' footer a{background:#1f2740;color:#f1efe8;border:2px solid #8fa3d9}'+q+' .kop{background:#10334a}'+q+' .kop .tl button[aria-pressed=true]{background:#fff;color:#1d2433}'+q+' .tl button[aria-pressed=true]{background:#e0a019;color:#1d2433}'+q+' input,'+q+' textarea{background:#1f2740;color:#f1efe8;border-color:#8fa3d9}'); });
 S.push(dk+'[data-deel="workshops"]{--bg:#1a1533;--paper:#251f45;--ink:#f6f0ff;--muted:#cfc6ea;--sun-deep:#ffd166}'+dk+'[data-deel="workshops"] body{background:#1a1533;color:#f6f0ff}'+dk+'[data-deel="workshops"] :is(.bar a,.bar .terug,.taalkeus,.ballon){background:#251f45;color:#f6f0ff}'+dk+'[data-deel="workshops"] .podium{filter:brightness(.86)}'+dk+'[data-deel="workshops"] .eerlijk{background:#251f45}'+dk+'[data-deel="workshops"] .tg.c6,'+dk+'[data-deel="workshops"] .tg.c6 *{color:#1d1533}');
 S.push(dk+'[data-deel="site"] .he-screen-foot a{color:#c3cbe6!important}');
+/* 0.417: lichte vakken met lichte letters in de donkere stand (gemeten op alle schermen) */
+(function(){ var s=dk+'[data-deel="site"] ', w=dk+'[data-deel="workshops"] ', vak=':is([style*="#fffbeb"],[style*="#fff8e1"],[style*="255, 251, 235"],[style*="255, 248, 225"]):not(#johnbar)';
+ S.push(s+vak+','+s+':is(.s7stars,.kgeel){background:#2c2a24!important}'+s+vak+' [style*="#92400e"]{color:#ffd166!important}'
+ +s+'#adNL .adroute:not(.on):not(:hover){background:#262c50}'+s+'#adNL .adroute:is(.on,:hover) small{color:#1e3a8a}'
+ +s+'.faq-q{background:#262c50;border-color:#4a5380}'+s+'.faq-link{color:#a9bcff}'
+ +s+':is(#washwrap>h2,.wprogtop,.gifttrust,.s7note,.s7hint,.kopiedet,.dcrowsub,[style*="#4a5164"]){color:#c3cbe6!important}'
+ +s+'#regio2step .r2btn[aria-pressed="true"]{color:#14172a}'
+ +w+':is(.btn.vol,.wtab[aria-selected=true]){color:#1a1533}'+w+'.foot{background:#0f0b22}'); })();
 /* buiten in de zon: zwart op wit, dikke randen, geen grijs */
 var bz='html[data-licht="buiten"]';
 S.push(bz+'{--bg:#fff!important;--ink:#000!important;--panel:#fff!important;--muted:#000!important;--line:#000!important;--tekst:#000!important;--zacht:#000!important;--wit:#fff!important;--lijn:#000!important}'+bz+' body{background:#fff!important;color:#000!important}'
