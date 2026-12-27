@@ -11346,7 +11346,7 @@ html body:not(.hf-meer) .book>#tourbtn,html body:not(.hf-meer) .book>#story7btn,
   var ec=document.getElementById('earncity'); if(ec&&ec.dataset.film&&ec.dataset.film!==L()) vraag();
   var ld=!!(window.HE_PROFIEL&&window.HE_PROFIEL.weinig&&window.HE_PROFIEL.weinig());
   var k=L()+nl+gez+ld; if(k===vorig&&h.firstChild) return; vorig=k;
-  var mb=L()==='fr'?' (~1,2 Mo)':(L()==='nl'||L()==='es')?' (~1,2 MB)':' (~1.2 MB)';
+  var mb=L()==='fr'?' (~1,2 Mo)':(L()==='nl'||L()==='es')?' (~1,2 MB)':' (~1.2 MB)';
   h.innerHTML='<button type="button" id="filmbtn"><span class="fdoek" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z" fill="#e0a019" stroke="#1d2433" stroke-width="1.5" stroke-linejoin="round"/></svg></span><span><b>'+t('kijk')+'</b><small>'+t('sub')+mb+'</small></span>'+(ld?'':'<img class="fbeeld" src="film/kaart/wat-beeld.webp?v=0.411" alt="" width="165" height="165">')+(gez?'<i class="fgez" aria-hidden="true"></i>':'')+'</button>'
    +'<div class="rij"><button type="button" class="s3 geld" data-s3="'+(nl?'geef':'geld')+'">'+IC[nl?'geef':'geld']+'<span>'+t(nl?'geef':'geld')+'</span></button><button type="button" class="s3" data-s3="rond">'+IC.rond+'<span>'+t('rond')+'</span></button></div><button type="button" class="s3 klein" data-s3="spel">'+IC.spel+'<span>'+t('spel')+'</span></button>'; /* 0.405 (John 27-12): spel niet naast geld */
   h.querySelector('#filmbtn').onclick=function(){ window.__filmOp=true; if(R()&&!R().busy()) R().push('film'); window.__openFilm(true); window.__filmOp=false; };
