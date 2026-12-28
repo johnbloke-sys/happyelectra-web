@@ -885,6 +885,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
 </script>
 
 <section id="intro"></section>
+<section id="heposts" class="notr" aria-label="Posts" style="min-height:24px"></section>
 <section id="figbox"></section>
 <script>
 /* 18-11-2026: sectie Spelregels; hier staat wat eerst bij elke vraag stond ('Wij kunnen nog niets beloven') */
@@ -8645,14 +8646,61 @@ let LASTR="";
 function curRole(){ if(!LASTR) return ""; const b=LASTR==="was0"?document.getElementById("washbtn"):LASTR==="naai0"?document.getElementById("naaibtn"):document.querySelector('#rolegroups [data-r="'+LASTR+'"][aria-pressed="true"]'); return b&&b.getAttribute("aria-pressed")==="true"?LASTR:""; }
 function rdMd(t){ /* 0.98: witregels, opsommingen en **vet** in de introschermen */ t=String(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'); return t.split('\n\n').map(function(bl){ var ls=bl.split('\n'); if(ls.every(function(l){return l.indexOf('• ')===0})) return '<ul>'+ls.map(function(l){return '<li>'+l.slice(2)+'</li>'}).join('')+'</ul>'; var h=ls[0]; if(ls.length>1&&ls.slice(1).every(function(l){return l.indexOf('• ')===0})) return '<p>'+h+'</p><ul>'+ls.slice(1).map(function(l){return '<li>'+l.slice(2)+'</li>'}).join('')+'</ul>'; return '<p>'+ls.join('<br>')+'</p>'; }).join(''); }
 function stadGekozen(){ try{ return sessionStorage.getItem("he_stad_gekozen")==="1" && !!document.querySelector('#cityseg button[aria-pressed="true"]'); }catch(e){ return false; } }
+function donerenKasHtml(){
+ var k=window.HE_KAS; if(!k) return '';
+ var ul=(window.curUILang&&window.curUILang())||(isNL()?'nl':'en');
+ var l=ul==='su'?'fr':(ul==='tw'?'en':ul); if(!/^(nl|en|fr|es|sw)$/.test(l)) l='en';
+ var loc={nl:'nl-NL',fr:'fr-FR',es:'es-ES'}[l]||'en-GB';
+ var ef=function(v){ return '€ '+Number(v).toLocaleString(loc,{useGrouping:'always'}); };
+ var over=(k.ontvangen||0)-(k.uitgegeven||0);
+ var koers=window.RKK?window.RKK():13;
+ var ak5=window.HE_ROND((window.RKB('koken','bouw_ak_start',950.04)/koers)*5);
+ var plaats=window.HE_P?window.HE_P('plaats'):1180;
+ var T={
+  nl:{h1:'Hoeveel geld is er nu?',gek:'Gekregen aan giften',uit:'Uitgegeven',ov:'Nog over',st:'Stand op '+k.datum+'.',h2:'Wat doen we ermee? Drie dingen naast elkaar',in:'Het een wacht niet op het ander:',
+   d1:['Zoeken:','mensen krijgen een vergoeding om binnenplaatsen te zoeken en prijzen op te vragen. Ongeveer '+ef(250)+'.'],
+   d2:['Losse gezinnen:','de eerste 5 gezinnen koken met een Alles-Koker Start ('+ef(ak5)+', schatting). We meten eerst of de aardlekstekkers goed werken. Hier leren we het snelst.'],
+   d3:['Een binnenplaats:','de eerste met een wasmachine ('+ef(plaats)+', schatting).'],
+   na:'Wat overblijft, houden we vast tot we weten wat werkt. Dit is een plan en een schatting, geen belofte. Vergoeding van mensen staat altijd voor materiaal.'},
+  en:{h1:'How much money is there now?',gek:'Received in gifts',uit:'Spent',ov:'Still left',st:'Amount on '+k.datum+'.',h2:'What do we do with it? Three things side by side',in:'One does not wait for the other:',
+   d1:['Searching:','people receive a fee to find compounds and check prices. About '+ef(250)+'.'],
+   d2:['Single families:','the first 5 families cook with an All-Cooker Start ('+ef(ak5)+', estimate). We test first whether the RCD plugs work properly. This is where we learn fastest.'],
+   d3:['One compound:','the first with a washing machine ('+ef(plaats)+', estimate).'],
+   na:'What remains is kept until we know what works. This is a plan and an estimate, not a promise. Fees for people always come before materials.'},
+  fr:{h1:'Combien d’argent y a-t-il maintenant ?',gek:'Reçu en dons',uit:'Dépensé',ov:'Restant',st:'Montant au '+k.datum+'.',h2:'Qu’en faisons-nous ? Trois pistes en parallèle',in:'L’une n’attend pas l’autre :',
+   d1:['Chercher :','des personnes reçoivent une indemnité pour trouver des cours et vérifier les prix. Environ '+ef(250)+'.'],
+   d2:['Familles seules :','les 5 premières familles cuisinent avec un Tout-Cuiseur Start ('+ef(ak5)+', estimation). Nous vérifions d’abord que les fiches différentielles fonctionnent bien. C’est là que nous apprenons le plus vite.'],
+   d3:['Une cour :','la première avec une machine à laver ('+ef(plaats)+', estimation).'],
+   na:'Ce qui reste est gardé jusqu’à ce que nous sachions ce qui marche. Ceci est un plan et une estimation, pas une promesse. L’indemnité des personnes passe toujours avant le matériel.'},
+  es:{h1:'¿Cuánto dinero hay ahora?',gek:'Recibido en donaciones',uit:'Gastado',ov:'Aún disponible',st:'Saldo el '+k.datum+'.',h2:'¿Qué hacemos con ello? Tres cosas a la vez',in:'Una no espera a la otra:',
+   d1:['Buscar:','las personas reciben una compensación por buscar patios y consultar precios. Unos '+ef(250)+'.'],
+   d2:['Familias sueltas:','las primeras 5 familias cocinan con un Todo-Cocina Start ('+ef(ak5)+', estimación). Primero medimos si los enchufes diferenciales funcionan bien. Aquí aprendemos más rápido.'],
+   d3:['Un patio:','el primero con una lavadora ('+ef(plaats)+', estimación).'],
+   na:'Lo que sobra se guarda hasta saber qué funciona. Es un plan y una estimación, no una promesa. La compensación de las personas siempre va antes que el material.'},
+  sw:{h1:'Kuna pesa kiasi gani sasa?',gek:'Zilizopokelewa kama michango',uit:'Zilizotumika',ov:'Zilizobaki',st:'Hali ya tarehe '+k.datum+'.',h2:'Tunazifanyia nini? Mambo matatu sambamba',in:'Moja halisubiri lingine:',
+   d1:['Kutafuta:','watu wanapata malipo ya kutafuta maboma na kuulizia bei. Takriban '+ef(250)+'.'],
+   d2:['Familia mojamoja:','familia 5 za kwanza zinapika kwa Pika-Yote Start ('+ef(ak5)+', makadirio). Tunapima kwanza kama plagi za kinga zinafanya kazi vizuri. Hapa tunajifunza haraka zaidi.'],
+   d3:['Boma moja:','la kwanza lenye mashine ya kufulia ('+ef(plaats)+', makadirio).'],
+   na:'Kinachobaki tunakihifadhi hadi tujue kinachofanya kazi. Huu ni mpango na makadirio, si ahadi. Malipo ya watu daima yanatangulia vifaa.'}
+ }[l];
+ var r=function(a,b){ return '<tr><td style="padding:4px 8px 4px 0">'+a+'</td><td style="padding:4px 0;text-align:right;white-space:nowrap"><b>'+ef(b)+'</b></td></tr>'; };
+ return '<div class="notr don-kas" style="margin:14px 0;padding-top:12px;border-top:2px solid rgba(42,120,214,.35)">'
+  +'<h4 style="margin:0 0 8px;font-size:17px">'+T.h1+'</h4>'
+  +'<table style="width:100%;max-width:420px;border-collapse:collapse">'+r(T.gek,k.ontvangen)+r(T.uit,k.uitgegeven)+r(T.ov,over)+'</table>'
+  +'<p class="note" style="margin:6px 0 12px">'+T.st+'</p>'
+  +'<h4 style="margin:0 0 6px;font-size:17px">'+T.h2+'</h4>'
+  +'<p style="margin:0 0 6px">'+T.in+'</p>'
+  +'<ul style="margin:0 0 10px;padding-left:20px"><li><b>'+T.d1[0]+'</b> '+T.d1[1]+'</li><li><b>'+T.d2[0]+'</b> '+T.d2[1]+'</li><li><b>'+T.d3[0]+'</b> '+T.d3[1]+'</li></ul>'
+  +'<p style="margin:0"><b>'+T.na+'</b></p></div>';
+}
 function roleDia(){ css(); if(window.__skipRoleDia){ const d0=document.getElementById("roledia"); if(d0) d0.hidden=true; document.body.classList.remove("rdon"); LASTR=""; return; } const r=curRole(), cr=host(); let d=document.getElementById("roledia");
  if(!r||!RD[r]||SEEN[r]){ if(d) d.hidden=true; document.body.classList.remove("rdon"); return; }
  if(!cr) return; if(!d){ d=document.createElement("section"); d.id="roledia"; d.setAttribute("aria-live","polite"); }
  const sec=cr.parentNode; if(d.previousElementSibling!==sec) sec.parentNode.insertBefore(d,sec.nextSibling);
  const nl=isNL(), hasSt=stadGekozen(), _cb=hasSt?document.querySelector('#cityseg button[aria-pressed="true"]'):null, _C=hasSt?((window.__DCSTAD&&window.__DCSTAD[(_cb&&_cb.dataset.c)||'kumasi'])||{sym:'GH₵',pay:'MoMo'}):{sym:'€',pay:nl?'mobiel geld':'mobile money'}, _sy=(nl||!hasSt||(window.__cur&&window.__cur()==='eur'))?'€':_C.sym, x=RD[r][nl?"nl":((window.curUILang&&RD[r][window.curUILang()])?window.curUILang():"en")].map(function(t){return String(t).replace(/GH₵/g,_sy).replace(/MoMo/g,_C.pay)}), L=nl?[/^(was0|giver|giver_gh)$/.test(r)?"Wat betekent dit voor u?":"Wat betekent dit voor jou?","Wie?","Wat?","Waarom?","Wanneer?","Verder naar de vragen"]:["What does this mean for you?","Who?","What?","Why?","When?","On to the questions"];
  d.hidden=false; document.body.classList.add("rdon"); CUR=r;
- const key=r+"|"+(r==="naai0"?(hasSt?stad():"geen"):"")+"|"+hasSt+"|"+nl+"|"+(window.curUILang?window.curUILang():"")+"|"+_C.sym;
- if(d.dataset.k!==key){ d.dataset.k=key; d.innerHTML=('<div class="focusbar"><span></span><button type="button" class="btn" id="rdback">'+(nl?'◀ Terug naar startscherm':'◀ Back to home screen')+'</button></div>')+'<h3>'+L[0]+'</h3><p><b>'+x[0]+'</b></p>'+(window.__figR?window.__figR(r):'')+window.heRelatief(r)+rdMd(x[1])+(r==="naai0"&&hasSt?naaiExtra(nl):"")+('<button type="button" class="btn primary" id="rdgo">'+L[5]+'</button>'); }
+ const key=r+"|"+(r==="naai0"?(hasSt?stad():"geen"):"")+"|"+hasSt+"|"+nl+"|"+(window.curUILang?window.curUILang():"")+"|"+_C.sym+"|"+(window.HE_KAS?window.HE_KAS.ontvangen+":"+window.HE_KAS.uitgegeven:"");
+ if(d.dataset.k!==key){ d.dataset.k=key; d.innerHTML=('<div class="focusbar"><span></span><button type="button" class="btn" id="rdback">'+(nl?'◀ Terug naar startscherm':'◀ Back to home screen')+'</button></div>')+'<h3>'+L[0]+'</h3><p><b>'+x[0]+'</b></p>'+(window.__figR?window.__figR(r):'')+window.heRelatief(r)+((r==="giver"||r==="giver_gh")?donerenKasHtml():"")+rdMd(x[1])+(r==="naai0"&&hasSt?naaiExtra(nl):"")+('<button type="button" class="btn primary" id="rdgo">'+L[5]+'</button>'); }
 }
 window.__roleIntro=function(){ if(CUR){ delete SEEN[CUR]; document.body.classList.remove("kfocus"); roleDia(); window.scrollTo(0,0); } }; /* 0.112: Vorige vraag bij doneren gaat terug naar het introscherm */
 function openNaarVragen(){ SEEN[CUR]=1; if(document.body.classList.contains("washon")) document.body.classList.add("focuson"); else if(document.querySelector('#rolegroups [data-r][aria-pressed="true"]')) document.body.classList.add("kfocus"); roleDia(); const w=document.getElementById("washwrap"), k=document.getElementById("knobswrap"), tgt=(w&&!w.hidden&&w.offsetHeight)?w:k; if(tgt) tgt.scrollIntoView({block:"start"}); else window.scrollTo(0,0); }
@@ -9866,6 +9914,7 @@ setTimeout(draw,400);
     var k=norm(h);
     if(k==='work-with-us/sketchup') return {key:k,parent:null,def:ROUTES.earn,taskEnded:true};
     if(k==='donate'){ var w=window.__filmStad?window.__filmStad():''; k=(w&&w!=='nl')?'give/'+w:'give-nl'; } /* 0.305 */
+    if(/^post\/[a-z0-9-]+$/i.test(k)) return {key:k,parent:null,def:{open:function(){ closeAll(); if(window.__laadPosts) window.__laadPosts(true); },close:function(){},title:function(){ return ''; }}};
     var mE=k&&k.match(/^earn\/([a-z]+)$/); if(mE&&CITIES[mE[1]]) k='data-collector/'+mE[1];
     if(!k) return {key:'',parent:null,def:null};
     if(ROUTES[k]) return {key:k,parent:ROUTES[k].parent||null,def:ROUTES[k]};
@@ -11643,6 +11692,39 @@ html .book>header .tts-wrap.tts-keuze.tts-start .tts-btn.btn .hico-geluid{color:
 document.addEventListener('keydown',function(e){ if(e.key!=='Escape'||e.defaultPrevented||document.getElementById('media-venster')) return; var a=document.activeElement; if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)){ a.blur(); return; }
  var b=[].slice.call(document.querySelectorAll('button,a')).filter(function(n){ return n.getClientRects().length&&/^\s*(◀|✕|×)/.test(n.textContent||''); }); if(!b.length) return;
  b.sort(function(p,q){ var z=function(n){ var m=0; for(;n&&n!==document.body;n=n.parentElement){ var v=parseInt(getComputedStyle(n).zIndex,10); if(v>m) m=v; } return m; }; return z(q)-z(p); }); e.preventDefault(); b[0].click(); });
+</script>
+<script>
+/* Opdracht 65: laad posts pas wanneer de bezoeker ernaartoe scrolt (of bij een gedeelde post-link). */
+(function(){
+ var geladen=false, bezig=false;
+ function laad(scroll){
+  if(geladen){ if(window.__renderPosts) window.__renderPosts(); if(scroll){ var el=document.getElementById('heposts'); if(el) el.scrollIntoView({block:'start'}); } return; }
+  if(bezig) return; bezig=true;
+  var s1=document.createElement('script'); s1.src='posts/posts.js';
+  s1.onload=function(){
+   var s2=document.createElement('script'); s2.src='posts/feed.js';
+   s2.onload=function(){ geladen=true; bezig=false; if(scroll){ var el=document.getElementById('heposts'); if(el) el.scrollIntoView({block:'start'}); } };
+   s2.onerror=function(){ bezig=false; };
+   document.body.appendChild(s2);
+  };
+  s1.onerror=function(){ bezig=false; };
+  document.body.appendChild(s1);
+ }
+ window.__laadPosts=laad;
+ var heeftPost=false;
+ try{ heeftPost=!!(new URLSearchParams(location.search).get('post')||/^#post\/[a-z0-9-]+$/i.test(location.hash||'')); }catch(e){}
+ if(heeftPost){ laad(true); return; }
+ var el=document.getElementById('heposts');
+ if(!el) return;
+ if('IntersectionObserver' in window){
+  var obs=new IntersectionObserver(function(es){
+   if(es.some(function(e){ return e.isIntersecting; })){ obs.disconnect(); laad(false); }
+  },{rootMargin:'120px 0px'});
+  obs.observe(el);
+ } else {
+  window.addEventListener('scroll',function onS(){ if(el.getBoundingClientRect().top<window.innerHeight+120){ window.removeEventListener('scroll',onS); laad(false); } },{passive:true});
+ }
+})();
 </script>
 <script src="snel.js?v=0.422" defer></script>
 </body></html>
