@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<script src="../interface/profiel.js?v=0.420"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#1b2350">
+<link rel="icon" href="../icon-192.png">
+<title>Privacy — Hi Happy Electra</title>
+<meta name="description" content="Hoe Hi Happy Electra omgaat met jouw gegevens, antwoorden, foto's en bezoekerscode.">
+<style>
+:root{--bg:#fdfbf7;--panel:#fff;--ink:#1e293b;--muted:#475569;--line:#cbd5e1;--blauw:#2a78d6;--sun:#e0a019}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14172a;--panel:#1c2038;--ink:#ecebf3;--muted:#a3a7bd;--line:#4a5180}}
+:root[data-theme="dark"]{--bg:#14172a;--panel:#1c2038;--ink:#ecebf3;--muted:#a3a7bd;--line:#4a5180}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:680px;margin:0 auto;padding:12px 16px 40px}
+.top{display:flex;justify-content:flex-end;margin:0 0 10px}
+.taal{min-height:44px;padding:8px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:700 15px/1.2 inherit;cursor:pointer}
+h1{font-size:clamp(24px,5vw,30px);line-height:1.2;margin:0 0 12px}
+.kaart{border:2px solid var(--blauw);border-radius:14px;background:color-mix(in srgb,var(--blauw) 9%,var(--panel));padding:16px;margin:0 0 14px}
+@supports not (background:color-mix(in srgb,red 50%,blue)){.kaart{background:var(--panel)}}
+h2{font-size:18px;margin:14px 0 6px}
+h2:first-child{margin-top:0}
+p,ul{margin:0 0 10px}
+ul{padding-left:20px}
+li{margin:4px 0}
+a{color:var(--blauw);font-weight:600}
+.knop{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:2px solid var(--blauw);border-radius:12px;background:var(--panel);color:var(--ink);text-decoration:none;font-weight:700;margin:6px 8px 0 0}
+.klein{font-size:14px;color:var(--muted)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blauw);outline-offset:2px}
+</style>
+</head>
+<body>
+<main id="m">
+  <div class="top"><button type="button" class="taal" id="taalknop">English</button></div>
+  <div id="inhoud"></div>
+</main>
+<script>
+(function(){
+  'use strict';
+  /* Besluit John 28-12-2026 (opdracht 55.7): nieuw klachtenadres staat op één plek en blijft verborgen zolang dit leeg is. */
+  var HE_KLACHT_ADRES = "";
+
+  var q = new URLSearchParams(location.search);
+  var lg = (q.get('lang') || (function(){ try{ return localStorage.getItem('he_lang'); }catch(e){ return ''; } })() || navigator.language || 'nl').slice(0,2);
+  var nl = lg !== 'en';
+  try{
+    var th = localStorage.getItem('electraTheme');
+    if(th === 'dark' || th === 'light') document.documentElement.setAttribute('data-theme', th);
+  }catch(e){}
+
+  function render(){
+    document.documentElement.lang = nl ? 'nl' : 'en';
+    document.title = nl ? 'Privacy — Hi Happy Electra' : 'Privacy — Hi Happy Electra';
+    document.getElementById('taalknop').textContent = nl ? 'English' : 'Nederlands';
+    var klachtBlok = '';
+    if(HE_KLACHT_ADRES){
+      klachtBlok = nl
+        ? '<h2>Klachten</h2><p>Heb je een klacht of wil je iets vertrouwelijk melden? Stuur een bericht naar: <span id="klacht-adres"></span>.</p>'
+        : '<h2>Complaints</h2><p>Do you have a complaint or something to report in confidence? Send a message to: <span id="klacht-adres"></span>.</p>';
+    }
+    var html = nl ? (
+      '<h1>Privacy (concept)</h1>'
+      + '<div class="kaart">'
+      + '<h2>Wie is verantwoordelijk?</h2>'
+      + '<p>John Loke (Hi Happy Electra). Contact: <a href="mailto:happy.electra.africa@gmail.com">happy.electra.africa@gmail.com</a>.</p>'
+      + '<h2>Welke gegevens krijgen wij?</h2>'
+      + '<ul>'
+      + '<li><b>Op jouw telefoon:</b> je taal, stad, thema, bezoekerscode, bewaarde antwoorden en (als je die gebruikt) je eigen invoer in de voedings- en hardloop-app. Geen reclame of tracking van andere sites.</li>'
+      + '<li><b>Als je antwoorden of een bericht verstuurt:</b> je bezoekerscode, je antwoorden, eventuele foto\u2019s (zonder locatiegegevens uit de foto) en alleen als jij die zelf invult je naam of telefoonnummer.</li>'
+      + '<li><b>Bij Ama en Kofi:</b> je vraag gaat naar de AI van Google (Gemini) om een antwoord te maken. Zet daar geen priv\u00e9gegevens in.</li>'
+      + '</ul>'
+      + '<h2>Waarom, waar staan ze en wie ziet ze?</h2>'
+      + '<p>We gebruiken je gegevens om onderzoek te doen naar wassen, naaien en koken, vergoedingen af te spreken en je vraag te beantwoorden. Verstuurd werk staat op onze server en in een afgeschermde Google Sheet. Alleen John (en wie hem helpt bij het nakijken) kan erbij. We verkopen niets.</p>'
+      + '<h2>Hoe lang bewaren wij gegevens?</h2>'
+      + '<p>Namen, telefoonnummers en foto\u2019s bewaren we tot uiterlijk 6 maanden na het laatste contact. John verwijdert dit nu nog met de hand (dat gaat nog niet automatisch).</p>'
+      + '<h2>Alles wissen of laten weghalen</h2>'
+      + '<p>Op je eigen telefoon wis je alles in <b>Mijn werkplek</b> met de knop <i>Alles wissen</i>. Wat je al hebt verstuurd blijft op onze server staan. Wil je dat wij ook alles van de server weghalen? Stuur John een bericht met je bezoekerscode.</p>'
+      + klachtBlok
+      + '<p><a class="knop" href="../?lang=nl#my-workspace">Naar Mijn werkplek</a><a class="knop" href="../?lang=nl">Terug naar de site</a></p>'
+      + '</div>'
+      + '<p class="klein">Dit is een conceptpagina. John kijkt de tekst nog na.</p>'
+    ) : (
+      '<h1>Privacy (draft)</h1>'
+      + '<div class="kaart">'
+      + '<h2>Who is responsible?</h2>'
+      + '<p>John Loke (Hi Happy Electra). Contact: <a href="mailto:happy.electra.africa@gmail.com">happy.electra.africa@gmail.com</a>.</p>'
+      + '<h2>What data do we receive?</h2>'
+      + '<ul>'
+      + '<li><b>On your phone:</b> your language, city, theme, visitor code, saved answers, and (if you use them) your own entries in the food and running apps. No ads or third-party tracking.</li>'
+      + '<li><b>When you send answers or a message:</b> your visitor code, your answers, any photos (with location metadata removed), and only if you enter them yourself, your name or phone number.</li>'
+      + '<li><b>With Ama and Kofi:</b> your question is sent to Google AI (Gemini) to create a reply. Do not put private details there.</li>'
+      + '</ul>'
+      + '<h2>Why, where is it stored, and who sees it?</h2>'
+      + '<p>We use your data to research washing, sewing and cooking, agree on fees, and answer your question. Sent items are stored on our server and in a restricted Google Sheet. Only John (and people helping him review) can access them. We do not sell data.</p>'
+      + '<h2>How long do we keep data?</h2>'
+      + '<p>We keep names, phone numbers and photos for up to 6 months after last contact. John currently removes them by hand (this is not automatic yet).</p>'
+      + '<h2>Delete everything or ask for removal</h2>'
+      + '<p>On your own phone, you can erase everything in <b>My workspace</b> using <i>Clear all</i>. Items you already sent stay on our server. Want us to remove everything from the server too? Send John a message with your visitor code.</p>'
+      + klachtBlok
+      + '<p><a class="knop" href="../?lang=en#my-workspace">Open My workspace</a><a class="knop" href="../?lang=en">Back to the site</a></p>'
+      + '</div>'
+      + '<p class="klein">This is a draft page. John will review the text first.</p>'
+    );
+    document.getElementById('inhoud').innerHTML = html;
+    if(HE_KLACHT_ADRES){
+      var ka = document.getElementById('klacht-adres');
+      if(ka) ka.textContent = HE_KLACHT_ADRES;
+    }
+  }
+  document.getElementById('taalknop').onclick = function(){
+    nl = !nl;
+    render();
+  };
+  render();
+})();
+</script>
+<script src="../startknop.js?v=0.420" defer></script>
+</body>
+</html>

@@ -1191,7 +1191,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
   }).observe(b,{attributes:true,attributeFilter:['class']});
 })();
 </script>
-<div id="pagefoot" class="tools" style="background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important"><div id="hecontact"></div><div style="display:flex;justify-content:center;width:100%"><button type="button" id="changelogbtn" class="btn" aria-expanded="false" style="min-height:44px;border-radius:14px;padding:10px 18px;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:10px;width:auto!important;max-width:100%;flex-wrap:wrap;text-align:center"><span class="hico hico-document" aria-hidden="true" style="margin:0;flex:0 0 auto;width:30px;height:30px;background:var(--sun)"></span><span id="modelstamp"></span></button></div><div id="changelogbox" class="rbox kblauw" hidden style="max-width:720px;margin:12px auto 0;text-align:left"></div></div>
+<div id="pagefoot" class="tools" style="background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important"><div id="hecontact"></div><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;width:100%"><button type="button" id="changelogbtn" class="btn" aria-expanded="false" style="min-height:44px;border-radius:14px;padding:10px 18px;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:10px;width:auto!important;max-width:100%;flex-wrap:wrap;text-align:center"><span class="hico hico-document" aria-hidden="true" style="margin:0;flex:0 0 auto;width:30px;height:30px;background:var(--sun)"></span><span id="modelstamp"></span></button><a id="he-priv-foot" class="btn" href="privacy/?lang=nl" style="min-height:44px;border-radius:14px;padding:10px 16px;font-size:14px;display:inline-flex;align-items:center;justify-content:center;width:auto!important;text-decoration:none">Privacy</a></div><div id="changelogbox" class="rbox kblauw" hidden style="max-width:720px;margin:12px auto 0;text-align:left"></div></div>
 <script>
 (function(){var c=document.createElement('style');c.textContent='#hecontact .heci{width:68px!important;height:60px;min-height:60px;padding:0!important;display:inline-flex;align-items:center;justify-content:center;color:var(--sun,#e0a019);text-decoration:none}#hecontact .heci svg,#hecontact .heci .hico{width:34px!important;height:34px!important;margin:0!important;flex:none;background-color:transparent}#hecontact .heci .hico{background:var(--sun,#e0a019)!important}';document.head.appendChild(c);})();
 /* 0.226 (verzoek John 13-12): contactgegevens makkelijk vindbaar: knop 'Contact' bovenaan + blok onder 'Begin opnieuw' */
@@ -1224,6 +1224,8 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
   window.__heInloop=function(){ var l=lg(), c=stad(), z=t(3), sa=18*60, sb=21*60; if(c){ var oA=off('Europe/Amsterdam'), oC=off(CTZ[c][0]); if(oA!==null&&oC!==null){ sa+=oC-oA; sb+=oC-oA; z=t(4).replace('{c}',CTZ[c][1]); } } return {a:uur(sa,l),b:uur(sb,l),z:z}; };
   function draw(){
     var c=document.getElementById('hecontact');
+    var pUrl='privacy/?lang='+(lg()==='nl'?'nl':'en');
+    var pf=document.getElementById('he-priv-foot'); if(pf) pf.href=pUrl;
     if(c){
       var key=lg()+'|'+stad(); if(c.dataset.l===key) return; c.dataset.l=key;
       c.innerHTML='<div class="he-contact-card" style="max-width:760px;margin:26px auto 14px;padding:16px 18px;border-radius:14px;border:2px solid var(--line,#CBD5E1);border-bottom:4px solid var(--muted,#5d6278);background:var(--panel,#fff);color:var(--ink,#1d2433);box-shadow:none;text-align:center">'
@@ -1235,7 +1237,8 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
         +'<a class="btn heci" href="'+WA+'" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><img src="img/whatsapp.svg?v=0.420" alt="" width="36" height="36"></a>'
         +'<a class="btn heci" href="mailto:'+MAIL+'" aria-label="E-mail" title="E-mail"><span class="hico hico-envelop" aria-hidden="true"></span></a>'
         +'<a class="btn heci" href="https://t.me/JohnHappyElectraAfrica" target="_blank" rel="noopener" translate="no" aria-label="Telegram" title="Telegram"><img src="img/telegram.svg?v=0.420" alt="" width="36" height="36"></a>'
-        +'</div></div>';
+        +'</div>'
+        +'<p style="margin:10px 0 0"><a href="'+pUrl+'" style="display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-weight:700">'+(lg()==='nl'?'Privacy':'Privacy')+'</a></p></div>';
     }
     var j=document.getElementById('contactjump'); if(j&&j.dataset.l!==lg()){ j.dataset.l=lg(); j.innerHTML='<span class="hico hico-ballon" aria-hidden="true" style="margin:0;width:24px;height:24px;background:var(--sun,#e0a019)"></span>'+t(0); }
   }
@@ -6696,6 +6699,8 @@ function render(){
  }
  var toon=!!(w.end||(w.klaar&&(laatste()||allDone))||(n>0&&st.stopN===n));
  if(!toon){ if(n>0){var sn=el('button','btn wstopbtn',tx(T.stopNu));sn.type='button';sn.onclick=function(){st.stopN=n;persist();save(w.list,true);setTimeout(function(){var k=document.getElementById('wstopkaart');if(k)k.scrollIntoView({block:'center'})},60)};foot.appendChild(sn);} }
+ var pLnk=document.createElement('a'); pLnk.href='privacy/?lang='+(NL()?'nl':'en'); pLnk.target='_blank'; pLnk.rel='noopener'; pLnk.textContent='Privacy'; pLnk.style.cssText='align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600';
+ foot.appendChild(pLnk);
  var qHost=(typeof qCard!=='undefined'&&qCard)?qCard:wrap;
  if(foot.childNodes.length) qHost.appendChild(foot);
  if(toon){
