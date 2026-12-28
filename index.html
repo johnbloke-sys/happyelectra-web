@@ -5684,7 +5684,9 @@ function dcDashboardExtras(){
   bCv.onclick=function(){
    var w=window.open('','_blank'); if(!w){ alert(nl?'Sta pop-ups toe om je cv-bewijs te printen.':'Allow pop-ups to print your CV proof.'); return; }
    var wijk=String(lsGet('wash_wijk')||(HE_STEDEN.naam(stad()))), sc=String(lsGet('wash_scoutcode')||'—');
-   w.document.write('<!doc'+'type html><ht'+'ml><head><meta charset=utf-8><title>Data Collector CV Proof</title><style>body{font:16px/1.5 system-ui,sans-serif;max-width:600px;margin:32px auto;padding:24px;border:2px solid #2a3a8f;border-radius:12px}h1{color:#2a3a8f;margin-top:0}</style></head><body><h1>Hi Happy Electra — Data Collector</h1><p>'+(nl?'Bewijs van inzet als Data Collector (code: <b>'+sc+'</b>) in <b>'+wijk+', '+(HE_STEDEN.naam(stad()))+'</b>:':'Proof of contribution as Data Collector (code: <b>'+sc+'</b>) in <b>'+wijk+', '+(HE_STEDEN.naam(stad()))+'</b>:')+'</p><ul><li>'+(nl?'Materialen geprijsd: ':'Materials priced: ')+matCnt+'</li><li>'+(nl?'Gesprekken met vrouwen: ':'Household talks: ')+hhCnt+'</li><li>'+(nl?'Binnenplaatsen beoordeeld: ':'Compounds checked: ')+compCnt+'</li></ul><p style="font-size:13px;color:#4a5164">'+(nl?'Geverifieerd door John na controle van de metingen.':'Verified by John after review of the recorded data.')+'</p><button onclick="window.print()">Print / Save PDF</button></bo'+'dy></ht'+'ml>');
+   var scSafe=String(sc||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);
+   var wijkSafe=String(wijk||'').replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];});
+   w.document.write('<!doc'+'type html><ht'+'ml><head><meta charset=utf-8><title>Data Collector CV Proof</title><style>body{font:16px/1.5 system-ui,sans-serif;max-width:600px;margin:32px auto;padding:24px;border:2px solid #2a3a8f;border-radius:12px}h1{color:#2a3a8f;margin-top:0}</style></head><body><h1>Hi Happy Electra — Data Collector</h1><p>'+(nl?'Bewijs van inzet als Data Collector (code: <b>'+scSafe+'</b>) in <b>'+wijkSafe+', '+(HE_STEDEN.naam(stad()))+'</b>:':'Proof of contribution as Data Collector (code: <b>'+scSafe+'</b>) in <b>'+wijkSafe+', '+(HE_STEDEN.naam(stad()))+'</b>:')+'</p><ul><li>'+(nl?'Materialen geprijsd: ':'Materials priced: ')+matCnt+'</li><li>'+(nl?'Gesprekken met vrouwen: ':'Household talks: ')+hhCnt+'</li><li>'+(nl?'Binnenplaatsen beoordeeld: ':'Compounds checked: ')+compCnt+'</li></ul><p style="font-size:13px;color:#4a5164">'+(nl?'Geverifieerd door John na controle van de metingen.':'Verified by John after review of the recorded data.')+'</p><button onclick="window.print()">Print / Save PDF</button></bo'+'dy></ht'+'ml>');
    w.document.close();
   };
   rowTools.appendChild(bCv);
@@ -6575,8 +6577,8 @@ function render(){
   return; }
  herreken();
  if(st.role==='scout'&&st.open&&String(st.open[245]||'').trim())lsSet('wash_wijk',String(st.open[245]).trim());
- if(st.role==='scout'&&st.open&&st.a[248]===0){var sc0=String(st.open[248]||'').trim().toUpperCase();if(sc0&&sc0!==T.skipCode[0].toUpperCase()&&sc0!==T.skipCode[1].toUpperCase()){lsSet('wash_scoutcode',sc0);if(!HE_PERSONEN.gedeeld()){lsSet('wash_visitor_code',sc0);st.code=sc0}}}
- if(st.role==='scout'&&st.open&&st.a[262.8]===0){var sc1=String(st.open[262.8]||'').trim().toUpperCase();if(sc1&&sc1!==T.skipCode[0].toUpperCase()&&sc1!==T.skipCode[1].toUpperCase()){lsSet('wash_scoutcode',sc1);if(!HE_PERSONEN.gedeeld()){lsSet('wash_visitor_code',sc1);st.code=sc1}}}
+ if(st.role==='scout'&&st.open&&st.a[248]===0){var sc0=String(st.open[248]||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);if(/^[A-Z0-9]{4,8}$/.test(sc0)&&sc0!==T.skipCode[0].toUpperCase()&&sc0!==T.skipCode[1].toUpperCase()){lsSet('wash_scoutcode',sc0);if(!HE_PERSONEN.gedeeld()){lsSet('wash_visitor_code',sc0);st.code=sc0}}}
+ if(st.role==='scout'&&st.open&&st.a[262.8]===0){var sc1=String(st.open[262.8]||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);if(/^[A-Z0-9]{4,8}$/.test(sc1)&&sc1!==T.skipCode[0].toUpperCase()&&sc1!==T.skipCode[1].toUpperCase()){lsSet('wash_scoutcode',sc1);if(!HE_PERSONEN.gedeeld()){lsSet('wash_visitor_code',sc1);st.code=sc1}}}
  var w=walk(),n=w.list.filter(function(q){return st.a[q[0]]!==undefined}).length;
 
  /* veld na veld, zoals bij de kookvragen: beantwoorde vragen blijven staan, de volgende verschijnt na een antwoord */
@@ -10356,7 +10358,7 @@ body.wpon #workwrap{margin-top:4px}body.wpon #workwrap .focusbar{position:sticky
     location.replace(location.pathname);
   }
   function getCode2(){
-    try{ var v = lsG('wash_visitor_code'); if(v){ try{ v = JSON.parse(v); }catch(e){} if(v) return String(v); } }catch(e){}
+    try{ var v = lsG('wash_visitor_code'); if(v){ try{ v = JSON.parse(v); }catch(e){} var s = String(v||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8); if(/^[A-Z0-9]{4,8}$/.test(s)) return s; } }catch(e){}
     return HE_PERSONEN.huidig()||getCode();
   }
   function qStats(){
@@ -10509,7 +10511,7 @@ window.HE_PN={"fr": [["All-Cooker Premium", "Tout-Cuiseur Premium"], ["All-Cooke
     su:{t:'Xui 30 naxee nafan: maliga fanyi ba?',l:'I waxi wali nde rabafe ba? A fɔlɔ, xui nun masenyi 30 itoe mato i yɛtɛ xa xui kui. Fanyi bɛlɛxɛ dɔxɔ a ma, xa na mu xui fanyi gbɛtɛ sɛbɛ. A miniti 10 nan tima.',ok:'✓ Fanyi',bt:'A fisa…',ph:'I xa xui fanyi xa na mu masenyi fanyi',cnt:function(a){return a+' 30 kui matoxi';},send:'A xɛɛ John ma WhatsApp ra',saved:'A ramaraxi yi telefɔni ma. A fan xɛɛma a yɛtɛ ma i xa yabi gbɛtɛe xɔn.',none:'a mu maligaxi fɔlɔ'}
   };
   function lg(){ try{ return (window.curUILang&&window.curUILang())||'en'; }catch(e){ return 'en'; } }
-  function code(){ try{ var v=localStorage.getItem('wash_visitor_code'); try{ v=JSON.parse(v); }catch(e){} return v||HE_PERSONEN.code(); }catch(e){ return ''; } }
+  function code(){ try{ var v=localStorage.getItem('wash_visitor_code'); try{ v=JSON.parse(v); }catch(e){} var s=String(v||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8); return /^[A-Z0-9]{4,8}$/.test(s)?s:HE_PERSONEN.code(); }catch(e){ return ''; } }
   function val(it,l){
     if(it[0]==='m'){ var e=document.querySelector(it[1]); var t=e?(e.innerText||e.textContent||'').trim():''; return t||null; }
     if(it[0]==='p'){ var P=(window.HE_PN||{})[l]||[]; for(var i=0;i<P.length;i++){ if(P[i][0]===it[1]) return P[i][1]; } return null; }
