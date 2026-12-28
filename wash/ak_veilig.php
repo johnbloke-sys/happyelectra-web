@@ -77,3 +77,18 @@ function ak_getallen_ok($t, $kennis, $L = 'nl', $eigen = '') { // elk getal in h
   $t = (string)preg_replace('~https?://\S+~', '', $t); $a = ak_waarden($t, $L, false); if (!$a) return true;
   $b = ak_waarden($kennis, 'nl', false) + ($eigen === '' ? [] : ak_waarden($eigen, $L, true)); foreach ($a as $w => $x) if (!isset($b[$w])) return false; return true;
 }
+
+/* Alleen Telegram. Twee verschillende aanwijzingen, bij gelijke scores geen wissel. */
+function ak_tg_taal($tekst, $oud) {
+  $woorden = explode(' ', trim(ak_plat($tekst)));
+  $lijsten = [
+    'nl'=>'hoi hallo wie ben jij je wat kost dit dat het de ik wil hoe kan werken werkt waar is mijn geld verdienen mag een taak taken jullie helpen help mij met wassen voor hoeveel krijg betaal huren stroom machine doet niet dank dankje wel goed morgen graag korter kort antwoord geef beginnen moet heb nodig zijn er zeep',
+    'en'=>'hello hi who are you what does this cost it the i want how can work works where is my money earn may a task tasks help me with wash washing for much do get pay rent power machine not thanks thank good morning please shorter short answer give start need to have soap price of',
+    'fr'=>'bonjour salut qui etes vous tu es comment ca marche que quel quoi est le la les je veux peux ou mon argent gagner une un tache travail travailler aide moi laver pour combien coute louer merci beaucoup bon jour plus court reponse machine savon puis faire bonsoir avez des',
+    'es'=>'hola quien eres que como funciona donde esta mi el la los yo quiero puedo dinero ganar una un tarea trabajo trabajar ayuda me lavar para cuanto cuesta alquilar muchas gracias buenos dias mas corto respuesta maquina jabon necesito empezar hacer tienes hay',
+    'sw'=>'habari yako hujambo mambo wewe ni nani nini mimi jinsi gani hii inafanya kazi wapi pesa naweza ninaweza kupata nataka msaada nisaidie kufua kwa bei ya kiasi gani kukodi asante sana nzuri zaidi fupi jibu mashine sabuni nahitaji kuanza umeme nina iko kuna ngapi salama za leo tena tafadhali maji'
+  ];
+  foreach ($lijsten as $l=>$lijst) $punten[$l] = count(array_unique(array_intersect($woorden, explode(' ', $lijst))));
+  $win = array_keys($punten, max($punten));
+  return max($punten) >= 2 && count($win) === 1 ? $win[0] : $oud;
+}
