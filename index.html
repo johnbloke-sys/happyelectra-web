@@ -1460,6 +1460,17 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
   }[wCity];
   function wL(v){ return isEur ? ('€ '+(Math.round((v/C.ex)*100)/100).toLocaleString(locFmt,{minimumFractionDigits:2,maximumFractionDigits:2})) : (C.sym+' '+Number(v).toLocaleString(locFmt)); }
   var isKum=(wCity==='kumasi');
+  function bouwBedrag(){
+    var u=HE_STEDEN.uur(wCity);
+    var tekst=({
+      nl:['Per taak: minuten ÷ 60 × uurtarief','Bouwhulp','Vakwerk','Monteur'],
+      en:['Per task: minutes ÷ 60 × hourly rate','Helper','Skilled work','Mechanic'],
+      fr:['Par tâche : minutes ÷ 60 × tarif horaire','Aide','Travail qualifié','Mécanicien'],
+      es:['Por tarea: minutos ÷ 60 × tarifa por hora','Ayudante','Trabajo especializado','Mecánico'],
+      sw:['Kwa kila kazi: dakika ÷ 60 × malipo ya saa','Msaidizi','Kazi ya ujuzi','Fundi']
+    })[_lg==='su'?'fr':_lg==='tw'?'en':_lg]||[];
+    return tekst[0]+' · '+tekst[1]+' '+wL(u.helper)+' · '+tekst[2]+' '+wL(u.vak)+' · '+tekst[3]+' '+wL(u.motor);
+  }
   function wB(v){ return isKum ? wGhs(v) : T4('bedrag volgt na de marktmetingen in '+cKort,'amount follows after the market checks in '+cKort,'montant fixé après les relevés de marché à '+cKort,'importe definido tras las mediciones de mercado en '+cKort); }
   html+='<section class="rbox" style="margin-top:6px">';
   html+='<h3 style="margin-top:0;color:#0f766e">'+cNaam+T4(': wat je per taak verdient',': what you earn per task',' : ce que vous gagnez par tâche',': lo que ganas por tarea')+'</h3>';
@@ -1483,7 +1494,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
     wL(C.txt)+T4(' per ronde',' per round',' par tour',' por ronda'),
     (({sw:'Soma maandishi yetu kwa '+cTaal+' na useme kinachosikika ajabu. Pamoja na '+wL(C.dS)+' ya data ya simu.',tw:'Kenkan yɛn nsɛm wɔ '+cTaal+' mu na ka nea ɛte nwonwa. Yɛka '+wL(C.dS)+' telefon data ho.',su:'Won ma sɛbɛli xaran '+cTaal+' kui, i a fala naxan mu fanyi tima. '+wL(C.dS)+' telefɔni data na a ra.'})[_lg]||T4('Lees onze teksten in het '+cTaal+' en zeg wat vreemd klinkt. Incl. '+wL(C.dS)+' telefoondata.','Read our texts in '+cTaal+' and say what sounds strange. Incl. '+wL(C.dS)+' phone data.','Relis nos textes en '+cTaal+' et indique ce qui sonne étrangement. Incl. '+wL(C.dS)+' de données mobiles.','Lee nuestros textos en '+cTaal+' y señala qué suena raro. Incl. '+wL(C.dS)+' de datos móviles.'))],
    [T4('Bouwers ('+cKort+', met z’n tweeën)','Builders ('+cKort+', in pairs)','Constructeurs ('+cKort+', en binôme)','Constructores ('+cKort+', en pareja)'),
-    T4('Alle bouwtaken samen: ','All building tasks together: ','Toutes les tâches de construction : ','Todas las tareas de construcción: ')+wB(5597),
+    bouwBedrag(),
     T4('Bouw de zonne-wasmachine en de pers: staal zagen en boren, frame, ton, elektra, plaatsen en testen.','Build the solar washing machine and the press: cut and drill steel, frame, drum, wiring, install and test.','Construisez la machine à laver solaire et la presse : couper et percer l’acier, cadre, tambour, câblage, pose et test.','Construye la lavadora solar y la prensa: cortar y perforar acero, marco, tambor, cableado, instalar y probar.')],
    [T4('Mama van de binnenplaats en haar dochter','Mama of the compound and her daughter','Mama de la cour et sa fille','Mama del patio y su hija'),
     T4('21 Taken, samen ','21 Tasks, together ','21 tâches, ensemble ','21 tareas, juntas ')+wB(1378),
@@ -1576,7 +1587,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
     d:T4('Lees de vragen en teksten op deze pagina na en geef aan welke zinnen niet natuurlijk klinken of beter kunnen. Losse taak, helemaal apart van Data Collection.','Read through the questions and texts on this page and point out sentences that do not sound natural or can be improved. Separate task, unrelated to Data Collection.','Relisez les questions et les textes de cette page et signalez les phrases qui ne sonnent pas naturel ou peuvent être améliorées. Tâche séparée, indépendante de la collecte de données.','Revisa las preguntas y textos de esta página e indica qué frases no suenan naturales o pueden mejorar. Tarea separada de la recolección de datos.'),
     prog:txtDone?T4('✓ Gedaan','✓ Done','✓ Fait','✓ Hecho'):T4('Open (0/1)','Open (0/1)','Ouvert (0/1)','Abierta (0/1)'),pct:txtDone?100:0,done:txtDone,
     btn:T4('Start TEXT-T1 ▶','Start TEXT-T1 ▶','Démarrer TEXT-T1 ▶','Iniciar TEXT-T1 ▶')},
-   {id:'jong_gh',num:'BUILD-T1',cls:'market',amt:T4('Alle bouwtaken: ','All building tasks: ','Toutes les tâches de construction : ','Todas las tareas de construcción: ')+wB(5597),meta:cKort+' · '+C.pay+T4(' per afgerond ticket',' per completed ticket',' par tâche terminée',' por tarea completada'),
+   {id:'jong_gh',num:'BUILD-T1',cls:'market',amt:bouwBedrag(),meta:cKort+' · '+C.pay+T4(' per afgerond ticket',' per completed ticket',' par tâche terminée',' por tarea completada'),
         t:T4('Meebouwen aan de zonne-wasmachine en de pers ('+cKort+')','Build the solar washing machine and the press ('+cKort+')','Construire la machine à laver solaire et la presse ('+cKort+')','Construir la lavadora solar y la prensa ('+cKort+')'),
     d:T4('Bouw in tweetallen aan het stalen frame (bouten, niet lassen), de ton, de pers en de elektra — stap voor stap per goedgekeurd ticket. Ook voor de Solar Naai-Hub zijn bouwers nodig: paneel op het dak, kast met accu en motoren aan naaimachines. Dat bedrag volgt na de prijsmetingen.','Build in pairs on the steel frame (bolted, no welding), drum, press and wiring — step by step per approved ticket. The Solar Sewing Hub needs builders too: panel on the roof, battery box and motors on sewing machines. That amount follows after the price checks.','Construisez en binôme le cadre en acier (boulonné, sans soudure), le tambour, la presse et le câblage — étape par étape par tâche approuvée. Le Hub Couture Solaire (modèle) a aussi besoin de constructeurs : panneau sur le toit, coffre à batterie et moteurs sur les machines à coudre. Ce montant suivra après les relevés de prix.','Construye en pareja el marco de acero (atornillado, sin soldar), el tambor, la prensa y el cableado — paso a paso por tarea aprobada. El Hub de Costura Solar (diseño) también necesita constructores: panel en el techo, caja de batería y motores en máquinas de coser. Ese importe se fijará tras medir los precios.'),
     prog:T4('Start na marktmetingen','Starts after market checks','Démarre après les relevés de marché','Empieza tras los relevamientos de mercado'),pct:0,done:false,
