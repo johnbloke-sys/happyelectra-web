@@ -8408,13 +8408,12 @@ function update(){ const R=calc(ST);
     set("adv-persw","GH₵ "+EX.persw); set("adv-persn",EX.persn);
     set("ad1res",'<p>'+adT("De wasvrouwen brengen samen "+eur(perW,2)+" per week op. Daarmee is de Natte Kleding Pers van "+eur(PERS_EUR)+" terugverdiend na ongeveer "+wk+" weken"+(wk>52?" (ruim een jaar; de bijdrage is bewust laag, we willen vooral leren)":"")+". Daarna gaat de bijdrage naar onderhoud.","Together the washerwomen bring in "+eur(perW,2)+" per week. That pays back the "+eur(PERS_EUR)+" Wet Clothes Press in about "+wk+" weeks"+(wk>52?" (over a year; the contribution is kept low on purpose, we mainly want to learn)":"")+". After that the contribution goes to maintenance.")+'</p>'); }
   { const pr=[(bwL('machine')!=null?bwL('machine'):bw('machine'))/K,MACH_EUR,(bwH('machine')!=null?bwH('machine'):bw('machine'))/K][EX.prijs]; set("adv-prijs",[adT("laag","low"),adT("basis","base"),adT("hoog","high")][EX.prijs]);
-    if(document.getElementById("he-teilkosten") && R.jaar.T>0 && B.LOOPTIJD>0){
+    if(document.getElementById("he-teilkosten") && R.jaar.T>0){
       const taal=window.curUILang()==='nl'?'nl-NL':'en-GB';
       const som=(label,aantal)=>label+' · '+eur(pr)+' ÷ '+aantal.toLocaleString(taal,{maximumFractionDigits:1})+
         ' = € '+(pr/aantal).toLocaleString(taal,{minimumFractionDigits:2,maximumFractionDigits:2});
-      set("he-teilkosten",'<b>'+adT("Bouwkosten per teil (schatting)","Build cost per tub (estimate)")+'</b><br>'+
-        som(adT("Eén jaar","One year"),R.jaar.T)+'<br>'+
-        som(B.LOOPTIJD+adT(" jaar"," years"),R.jaar.T*B.LOOPTIJD));
+      set("he-teilkosten",'<b>'+adT("Alleen bouwkosten per teil (schatting, zonder onderhoud)","Build cost only per tub (estimate, excluding maintenance)")+'</b><br>'+
+        som(adT("Eén jaar","One year"),R.jaar.T));
     }
     set("ad2res",'<p>'+adT("Bouwen kost dan ","Building then costs ")+wasWordt(MACH_EUR,pr,v=>eur(v))+'. '+adT("Dit is een schatting van december 2026.","This is an estimate of December 2026.")+' '+adT("De eerste stap ("+NPAK+" pakketten met pers en de eerste wasmachine) wordt "+eur(NPAK*PAK_EUR+pr)+". Er zit geen reis in: we werken op afstand.","The first step ("+NPAK+" packages with press and the first washing machine) becomes "+eur(NPAK*PAK_EUR+pr)+". There is no travel in it: we work remotely.")+'</p>'); }
   { const tw=ST.tpw/2, uur=Math.max(0,(EX.hand-EX.mmin)*tw/60); set("adv-hand",EX.hand+" min"); set("adv-mmin",EX.mmin+" min");
