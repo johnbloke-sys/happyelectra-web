@@ -327,7 +327,7 @@ if ($act === 'ak_proef') { // automatische proef voor Ama en Kofi (alleen na inl
   @set_time_limit(180);
   if ($wat === 'status') hb_uit(['ok' => true, 'akp' => akp_status()]);
   if ($wat === 'start') {
-    $m = isset($in['modus']) && $in['modus'] === 'heel' ? 'heel' : 'snel';
+    $m = $in['modus'] ?? 'snel';
     $r = akp_start($m);
     hb_uit($r, !empty($r['ok']) ? 200 : 422);
   }
