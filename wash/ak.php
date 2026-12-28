@@ -319,6 +319,21 @@ function ak_bewijs($p, $k) { // letterlijk terug te vinden, of bijna: 6 van de 1
   $w = explode(' ', ak_woorden($p)); if (count($w) < 4) return false; $k = ' ' . ak_woorden($k) . ' '; if (strpos($k, ' ' . implode(' ', $w) . ' ') !== false) return true;
   $n = 0; $g = 0; for ($i = 0; $i + 2 < count($w); $i++) { $n++; if (strpos($k, ' ' . $w[$i] . ' ' . $w[$i + 1] . ' ' . $w[$i + 2] . ' ') !== false) $g++; } return $n >= 3 && $g / $n >= 0.6;
 }
+function ak_vraagt_tekening($vraag) {
+  $zin = trim(ak_plat($vraag));
+  if (preg_match('/\b(geen|niet|no|not|dont|without|pas|sans|sin|sitaki|usitume|bila|schema|wiring|circuit|diagrama|nyaya)\b/u', $zin)) return false;
+  $beeld = '(?:tekening|plaatje|afbeelding|foto|drawing|picture|image|photo|dessin|dibujo|imagen|picha|mchoro)';
+  if (!preg_match('/\b'.$beeld.'\b/u', $zin)) return false;
+  if (preg_match('/^(?:(?:een|a|an|un|une|una|la|the|de|het) )?'.$beeld.'(?: (?:graag|please|svp|por favor|tafadhali|van|of|de|ya|za)\b.*)?$/u', $zin)) return true;
+  return (bool)preg_match('/\b(toon|laat zien|laten zien|laat me|zien|stuur|sturen|geef|graag|mag ik|ik wil|heb je|show|send|please|can i see|can i get|i want|do you have|montre|montrer|envoie|envoyer|voir|je voudrais|muestra|muestrame|envia|enviame|ver|quiero|nionyeshe|onyesha|nitumie|tuma|naomba|nataka|naweza kuona|tafadhali)\b/u', $zin);
+}
+
+function ak_bijschrift($tek, $L) {
+  $D = ak_t();
+  $i = array_search($L, ['nl','en','fr','es','sw'], true);
+  return $D['ONT'][$i] . (in_array($tek, ['start','prem'], true) ? '' : ' ' . $D['BOUW'][$i]);
+}
+
 function ak_nakijk($v, $r, $k) { // geeft [soort, tekst, gehoord, vraag voor John, tekening]
   $t = ''; if (isset($r['candidates'][0]['content']['parts']) && is_array($r['candidates'][0]['content']['parts'])) foreach ($r['candidates'][0]['content']['parts'] as $p) if (empty($p['thought']) && isset($p['text'])) $t .= $p['text'];
   $j = json_decode(trim($t), true); if (!is_array($j) || !isset($j['kind'])) return ['stuk', '', '', '', ''];
@@ -335,7 +350,7 @@ function ak_nakijk($v, $r, $k) { // geeft [soort, tekst, gehoord, vraag voor Joh
   if (!in_array($s, ['antwoord', 'gesprek', 'gevaar'], true) || $a === '') $s = 'onbekend';
   // de vraag voor John: nooit wie het vroeg, geen adressen of lange nummers
   $gat = $f('unknown') !== '' ? $f('unknown') : ($s === 'onbekend' ? $eigen : ''); $gat = (string)preg_replace(['/\S*@\S+/u', '~https?:\S+~', '/\+?\d[\d\s().-]{5,}\d/', '/\s+/u'], ['', '', '', ' '], $gat);
-  $D = ak_t(); $tek = $s === 'antwoord' && isset($D['TN'][$f('drawing')]) ? $f('drawing') : '';
+  $D = ak_t(); $tek = $s === 'antwoord' && isset($D['TN'][$f('drawing')]) && ak_vraagt_tekening($eigen) ? $f('drawing') : '';
   return [$s, $a, $hoor, ak_kort(trim($gat), 140), $tek, ($j['technical'] ?? false) === true];
 }
 
@@ -456,7 +471,7 @@ function ak_werk($s, $u) {
     $t.="\n\n".ak_tg('aanbod',$L);
   }
   ak_bericht($s, ['vraagjohn' => $soort === 'onbekend'] + $v, $t);
-  if ($tek !== '') { $li = array_search($L, ['nl', 'en', 'fr', 'es', 'sw'], true); $url = 'https://happyelectra.africa/img/bot/' . $tek . '.jpg'; $bij = $D['TN'][$tek][$li] . '. ' . $D['ONT'][$li]; if ($wa) ak_wa_plaatje($s, $v, $url, $bij); else ak_tg_uit($s['t'], 'sendPhoto', ['chat_id' => $v['chat'], 'photo' => $url, 'caption' => $bij]); }
+  if ($tek !== '') { $url = 'https://happyelectra.africa/img/bot/' . $tek . '.jpg'; $bij = ak_bijschrift($tek, $L); if ($wa) ak_wa_plaatje($s, $v, $url, $bij); else ak_tg_uit($s['t'], 'sendPhoto', ['chat_id' => $v['chat'], 'photo' => $url, 'caption' => $bij]); }
   ak_doe('he_ak_s', function (&$G) use ($v, $hoor, $t, $soort) { if (isset($G['s'][$v['wie']]) && $soort !== 'onbekend') { $G['s'][$v['wie']]['h'][] = ['v' => $v['stem'] ? $hoor : $v['vraag'], 'a' => $t]; $G['s'][$v['wie']]['h'] = array_slice($G['s'][$v['wie']]['h'], -4); } });
   ak_doe('he_ak', function (&$x) use ($soort) { $d = date('Y-m-d'); if (!isset($x['tel'][$d])) $x['tel'][$d] = [0, 0]; $x['tel'][$d][$soort === 'onbekend' ? 1 : 0]++; $x['tel'] = array_slice($x['tel'], -30, null, true); });
   if (strlen($gat) > 5) { $nieuw = ak_doe('he_ak_v', function (&$x) use ($gat, $v) { if (!isset($x['v'])) $x['v'] = []; $n = ak_woorden($gat); $open = 0; foreach ($x['v'] as $q) { if (ak_woorden($q['v']) === $n) return false; if (empty($q['a'])) $open++; } if ($open >= 100) return false; $x['v'][] = ['i' => bin2hex(random_bytes(8)), 't' => time(), 'c' => $v['coach'], 'l' => $v['L'], 'v' => $gat, 'a' => '']; return true; });

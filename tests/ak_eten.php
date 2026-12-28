@@ -163,6 +163,13 @@ foreach ([
   'fr'=>['Environ 3 € par semaine.'], 'sw'=>['Osha mchele, ongeza maji.'], 'es'=>['Hasta 5 familias.']
 ] as $taal=>$kort) foreach ($kort as $zin) controle(ak_antwoordtaal($zin,$taal),$zin);
 
+foreach (['Stuur een tekening','Show me a picture','Montre-moi un dessin','Envíame una foto','Nitumie picha'] as $vraag)
+  controle(ak_vraagt_tekening($vraag), $vraag);
+foreach (['Wat is de ideale binnenplaats?', 'Ik heb een foto.', 'Geen tekening graag', 'Send a wiring diagram photo'] as $vraag)
+  controle(!ak_vraagt_tekening($vraag), $vraag);
+foreach (['nl','en','fr','es','sw'] as $i=>$L) foreach (ak_t()['TN'] as $tek=>$naam)
+  controle((ak_bijschrift($tek,$L)===ak_t()['ONT'][$i]) === in_array($tek,['start','prem'],true), $tek);
+
 $namen = ['nl'=>'Nederlands','en'=>'Engels','fr'=>'Frans','es'=>'Spaans','sw'=>'Swahili'];
 $zinnen = ['nl'=>'Je betaalt per teil.', 'en'=>'You pay per basin.', 'fr'=>'Vous payez par bassine.',
   'es'=>'Pagas por cada cubeta.', 'sw'=>'Unalipa kwa kila beseni.'];
