@@ -1238,7 +1238,8 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
         +'<a class="btn heci" href="mailto:'+MAIL+'" aria-label="E-mail" title="E-mail"><span class="hico hico-envelop" aria-hidden="true"></span></a>'
         +'<a class="btn heci" href="https://t.me/JohnHappyElectraAfrica" target="_blank" rel="noopener" translate="no" aria-label="Telegram" title="Telegram"><img src="img/telegram.svg?v=0.420" alt="" width="36" height="36"></a>'
         +'</div>'
-        +'<p style="margin:10px 0 0"><a href="'+pUrl+'" style="display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-weight:700">'+(lg()==='nl'?'Privacy':'Privacy')+'</a></p></div>';
+        +'<p style="margin:10px 0 0;font-size:14px;color:var(--muted,#475569)">'+(lg()==='nl'?'John leest elk bericht zelf. Dat kan een paar dagen duren.':'John reads every message himself. That can take a few days.')+'</p>'
+        +'<p style="margin:6px 0 0"><a href="'+pUrl+'" style="display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-weight:700">'+(lg()==='nl'?'Privacy':'Privacy')+'</a></p></div>';
     }
     var j=document.getElementById('contactjump'); if(j&&j.dataset.l!==lg()){ j.dataset.l=lg(); j.innerHTML='<span class="hico hico-ballon" aria-hidden="true" style="margin:0;width:24px;height:24px;background:var(--sun,#e0a019)"></span>'+t(0); }
   }
@@ -4375,7 +4376,7 @@ function done(box){
   const cp=btn(T("Kopieer mijn antwoorden","Copy my answers"),"btn",async()=>{ const txt=JSON.stringify(queue().filter(x=>!x.synced).map(x=>x.rec)); try{ await navigator.clipboard.writeText(txt); cp.textContent=T("Gekopieerd! Plak in WhatsApp.","Copied! Paste into WhatsApp."); }catch(e){ cp.textContent=T("Kopiëren lukte niet","Could not copy"); } });
   cp.style.marginTop="8px"; det.appendChild(cp); box.appendChild(det);
 }
-function status(){ const s=el("iv73status"); if(!s) return; const q=queue(), n=q.filter(x=>!x.synced).length; s.textContent=n?T("Je antwoorden staan veilig op je telefoon en worden verstuurd zodra je internet hebt.","Your answers are safely saved on your phone and will be sent when you have internet."):T("Je antwoorden zijn verstuurd.","Your answers have been sent."); }
+function status(){ const s=el("iv73status"); if(!s) return; const q=queue(), n=q.filter(x=>!x.synced).length; s.textContent=n?T("Je antwoorden staan veilig op je telefoon en worden verstuurd zodra je internet hebt. John leest elk bericht zelf. Dat kan een paar dagen duren.","Your answers are safely saved on your phone and will be sent when you have internet. John reads every message himself. That can take a few days."):T("Je antwoorden zijn verstuurd. John leest elk bericht zelf. Dat kan een paar dagen duren.","Your answers have been sent. John reads every message himself. That can take a few days."); }
 let syncing=false;
 async function sync(){
   if(syncing) return; syncing=true;
@@ -6456,7 +6457,7 @@ function render(){
   var kBox=el('div','rbox kgroen');
   var kH=el('h3'); kH.innerHTML=window.vinkSVG()+(nlx?'Klaar, dank je wel!':'Done, thank you!');
   kBox.appendChild(kH);
-  var stP=el('p',null,isSent?(nlx?'Je antwoorden zijn verstuurd.':'Your answers have been sent.'):(nlx?'Je antwoorden staan veilig op je telefoon en worden verstuurd zodra je internet hebt.':'Your answers are safely saved on your phone and will be sent when you have internet.'));
+  var stP=el('p',null,isSent?(nlx?'Je antwoorden zijn verstuurd. John leest elk bericht zelf. Dat kan een paar dagen duren.':'Your answers have been sent. John reads every message himself. That can take a few days.'):(nlx?'Je antwoorden staan veilig op je telefoon en worden verstuurd zodra je internet hebt. John leest elk bericht zelf. Dat kan een paar dagen duren.':'Your answers are safely saved on your phone and will be sent when you have internet. John reads every message himself. That can take a few days.'));
   kBox.appendChild(stP);
   var cp=el('p'); cp.appendChild(document.createTextNode(nlx?'Jouw code: ':'Your code: ')); cp.appendChild(el('b',null,st.saved));
   cp.appendChild(document.createTextNode(' — '+tx(T.codeUitleg)));
