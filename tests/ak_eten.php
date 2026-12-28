@@ -142,6 +142,8 @@ foreach (['nl', 'en'] as $taal) {
 }
 
 $basis = ak_kennis(false);
+controle(str_contains($basis,ak_washuur()) && str_contains(ak_washuur(),'niet per maand') &&
+  preg_match('/Schatting in Kumasi: .+ [0-9]+ per teil/',ak_washuur()),'Huur uit rekenhart en steden');
 $uitgebreid = ak_kennis(true);
 controle(strlen($basis)>20000 && str_starts_with($uitgebreid,$basis), 'Gemeenschappelijke kennis');
 foreach (['nl','en','fr','es','sw'] as $L) foreach ([false,true] as $wa) foreach (['ama','kofi'] as $coach) foreach (['warm','direct'] as $stijl) {

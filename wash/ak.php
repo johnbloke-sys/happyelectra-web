@@ -250,6 +250,21 @@ function ak_lees($u, &$G, $nu) {
 }
 
 /* ---------- de vraag voor de AI ---------- */
+// Dezelfde basisprijs en omrekening als vraag 183 op de site. Voer geen JavaScript uit.
+function ak_washuur() {
+  $map = dirname(__DIR__);
+  $hart = (string)@file_get_contents($map . '/rekenhart.js');
+  $steden = (string)@file_get_contents($map . '/steden.js');
+  $tekst = 'Wasmachine (ZonTon, SunSpin): je huurt niet per maand. Je betaalt per teil. Deze machine moeten we nog bouwen.';
+  if (!preg_match('/window\.HE_REKENHART\s*=\s*(\{.*\})\s*;/s', $hart, $m)) return $tekst;
+  $huur = json_decode($m[1], true)['wassen']['huur']['basis'] ?? null;
+  if (!is_numeric($huur) || $huur <= 0 ||
+      !preg_match("~\\bkumasi\\s*:\\s*\\{[^\\n]*?munt:\\s*'([^']+)',\\s*koers:\\s*([0-9.]+)~", $steden, $stad) ||
+      !is_numeric($stad[2]) || $stad[2] <= 0) return $tekst;
+  return $tekst . ' Schatting in Kumasi: ' . $stad[1] . ' ' . ceil($huur) . ' per teil (ongeveer € ' .
+    number_format($huur / $stad[2], 2, ',', '') . ' per teil).';
+}
+
 function ak_kennis($hulp) {
   $web = (string)preg_replace('/^\x{feff}/u', '', (string)@file_get_contents(dirname(__DIR__) . '/kennis/nl.txt')); if (strncmp($web, 'Openbare teksten van happyelectra.africa', 40) !== 0) return '';
   $d = explode('### Vragenlijsten op de site', $web, 2); $ko = json_decode((string)@file_get_contents(dirname(__DIR__) . '/kennis/koken.json'), true); if (strlen($d[0]) < 20000 || !is_array($ko) || count($ko) < 5) return '';
@@ -258,7 +273,7 @@ function ak_kennis($hulp) {
   $john = $t;
   $t = "KOKEN MET DE ALLES-KOKER\n";
   foreach ($ko as $r) $t .= 'VRAAG: ' . $r['Vraag'] . "\nKORT: " . $r['Kort antwoord'] . (isset($r['Alle details']) ? "\nDETAILS: " . $r['Alle details'] : '') . (isset($r['Let op']) ? "\nLET OP: " . $r['Let op'] : '') . (isset($r['Hoe zeker?']) && $r['Hoe zeker?'] === 'Eerst meten' ? "\nNOG NIET GEMETEN" : '') . "\nWIE: " . (isset($r['Wie vertelt het?']) ? $r['Wie vertelt het?'] : '') . "\n\n";
-  return $t . "\nTEKST VAN DE SITE\n" . trim($d[0]) . "\n\n" . $john . ($hulp && isset($d[1]) ? "\n\nVRAGENLIJSTEN\n" . trim($d[1]) : '');
+  return $t . "\nWASMACHINE PER MAAND\n" . ak_washuur() . "\nTEKST VAN DE SITE\n" . trim($d[0]) . "\n\n" . $john . ($hulp && isset($d[1]) ? "\n\nVRAGENLIJSTEN\n" . trim($d[1]) : '');
 }
 function ak_opdracht($v, $k, $geluid, $opnieuw = false) {
   $D = ak_t(); $hulp = ak_hulp($v); $toon = $D['TONEN'][$v['coach']][$v['stijl'] === 'direct' ? 'direct' : 'warm'];
