@@ -172,6 +172,9 @@ foreach (['Wat is de ideale binnenplaats?', 'Ik heb een foto.', 'Geen tekening g
 foreach (['nl','en','fr','es','sw'] as $i=>$L) foreach (ak_t()['TN'] as $tek=>$naam)
   controle((ak_bijschrift($tek,$L)===ak_t()['ONT'][$i]) === in_array($tek,['start','prem'],true), $tek);
 
+$rijen = ak_knop(['L'=>'nl','menu'=>false,'k'=>[['Vorige','vorige'],['Volgende','volgende'],['Ik loop vast','vast']]])['inline_keyboard'];
+controle(array_column($rijen[0],'callback_data')===['vorige','volgende'] && $rijen[1][0]['callback_data']==='vast','Taaknavigatie');
+
 $namen = ['nl'=>'Nederlands','en'=>'Engels','fr'=>'Frans','es'=>'Spaans','sw'=>'Swahili'];
 $zinnen = ['nl'=>'Je betaalt per teil.', 'en'=>'You pay per basin.', 'fr'=>'Vous payez par bassine.',
   'es'=>'Pagas por cada cubeta.', 'sw'=>'Unalipa kwa kila beseni.'];

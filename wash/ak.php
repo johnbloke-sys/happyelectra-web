@@ -403,6 +403,9 @@ function ak_knop($v) {
   }
   $rows=[];
   foreach ($k as [$label,$code]) $rows[][]=['text'=>$label]+($code==='john'?['url'=>'https://t.me/JohnHappyElectraAfrica']:['callback_data'=>$code]);
+  if (($k[0][1] ?? '') === 'vorige' && ($k[1][1] ?? '') === 'volgende') {
+    $rows = [[$rows[0][0], $rows[1][0]], ...array_slice($rows, 2)];
+  }
   return ['inline_keyboard'=>$rows];
 }
 function ak_bericht($s, $v, $tekst) { if (!empty($GLOBALS['AK_PROEF'])) { $GLOBALS['AK_PROEF']['uit'][] = ['soort' => 'tekst', 'tekst' => $tekst, 'v' => $v]; return ['ok' => true]; } if (!empty($v['wa'])) return ak_wa_bericht($s, $v, $tekst); if (empty($v['spoed']) && !$v['menu'] && ($v['k'][2][1]??'')==='vast' && empty($v['vraagjohn']) && empty($v['aanbod']) && !in_array($tekst, array_merge(ak_t()['GEVAAR'],ak_t()['NOOD']),true)) $tekst.="\n\n/".($v['L']==='nl'?'meer':'more'); return he_tg($s['t'], 'sendMessage', ['chat_id' => $v['chat'], 'text' => $tekst, 'link_preview_options' => ['is_disabled' => true], 'reply_markup' => ak_knop($v)]); }
