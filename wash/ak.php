@@ -54,7 +54,7 @@ class AkGesprek {
     $m = []; if ($menu) foreach ($this->D['TK'] as $x) $m[] = [$x['n'][$this->li], 't:' . $x['i']];
     return ['chat' => $this->chat, 'cb' => $this->cb, 'direct' => true, 'menu' => $menu, 'tekst' => $tekst, 'L' => $this->L, 'k' => $k ?: $this->gewoon(), 'm' => $m] + $this->voet();
   }
-  function uit($k) { if ($k === 'hoi' && !empty($this->S['tg'])) return $this->stuur(ak_tg('hoi',$this->L)); return $this->stuur($this->D['T'][$k][$this->L]); }
+  function uit($k) { if ($k === 'hoi' && !empty($this->S['tg'])) return $this->stuur(ak_tg($this->S['c']==='kofi'?'hoiKofi':'hoi',$this->L)); return $this->stuur($this->D['T'][$k][$this->L]); }
   function inTaak() { if (isset($this->S['tk'])) foreach ($this->D['TK'] as $x) if ($x['i'] === $this->S['tk']['i']) return $x; return null; }
   function knoppen() { $x = $this->inTaak(); if (!$x) return $this->gewoon(); $n = $this->S['tk']['n']; $Z = $this->Z;
     return [$n > 0 ? [$Z['vorige'], 'vorige'] : [$Z['andere'], 'taak'], $n < count($x['s']) - 1 ? [$Z['volgende'], 'volgende'] : [$Z['klaar'], 'klaar'], [$Z['vast'], 'vast']]; }
@@ -157,7 +157,7 @@ function ak_lees($u, &$G, $nu) {
         return $v;
       }
       if ($d === 'meer' || $d === 'taal') {
-        $v=$A->stuur(ak_tg($d,$L),null,true);
+        $v=$A->stuur(ak_tg($d==='meer'?'wat':$d,$L),null,true);
         $v['m'] = [['Nederlands','l:nl'],['English','l:en'],['Français','l:fr'],['Español','l:es'],['Kiswahili','l:sw']];
         if ($d === 'meer') {
           $v['m']=[[ak_tg('wie',$L),'wie'],[$A->R('knop'),'reken'],[ak_tg('taal',$L),'taal'],['Ask John','john']];
