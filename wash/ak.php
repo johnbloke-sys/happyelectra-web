@@ -136,7 +136,7 @@ function ak_eten($zin) {
   $nl = preg_match('/^(?:ik heb |heb )?(?:net |juist |zojuist )?(.+?) (?:gegeten|gedronken)[.!]*$/iuD', $zin, $m);
   if (!$nl && !preg_match("/^(?:i(?: have|['’]ve)? )?(?:just )?(?:ate|eaten|drank|drunk) (.+?)[.!]*$/iuD", $zin, $m)) return null;
 
-  if (ak_vergiftiging(ak_plat($zin)) !== '') return null;
+  if (ak_vergiftiging($zin) !== '') return null;
   $opnieuw = ['eten'=>'', 'tekst'=>$nl ? 'Noem één product en het aantal, bijvoorbeeld “Ik heb 2 appels gegeten”.' : 'Give one item and the amount, for example “I ate 2 apples”.'];
   $getallen = ['een'=>1,'één'=>1,'a'=>1,'an'=>1,'one'=>1,'twee'=>2,'two'=>2,'drie'=>3,'three'=>3,'vier'=>4,'four'=>4,'vijf'=>5,'five'=>5];
   $deel = explode(' ', strtolower($m[1]), 2);

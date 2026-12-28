@@ -12,31 +12,57 @@ function ak_plat($s) { // kleine letters, zonder accenten en leestekens
   return ' ' . trim((string)preg_replace('/[^\p{L}\p{N}]+/u', ' ', strtolower($s))) . ' ';
 }
 // Alleen bij inname. Een vraag over een batterij of over wassen met zeep blijft mogelijk.
-function ak_vergiftiging($t) {
+function ak_vergiftiging($zin) {
+  // Bewaar de grenzen voordat ak_plat de leestekens verwijdert.
+  foreach (preg_split('/[.,!?;:]+/u', $zin) ?: [] as $deel) {
+    if (trim($deel) === '') continue;
+    $taal = ak_gif_zinsdeel(ak_plat(str_replace(["'", "’", "‘"], ' ', $deel)));
+    if ($taal !== '') return $taal;
+  }
+  return '';
+}
+
+function ak_gif_zinsdeel($t) {
   // Ook korte noodberichten zonder werkwoord, zoals “te veel pillen!”.
   $overdosis = [
     'nl'=>'te ?veel (?:pillen|tabletten|medicijnen)',
     'en'=>'too many (?:pills|tablets)|too much medicine',
-    'fr'=>'trop (?:de |d)(?:pilules|comprimes|medicaments)',
+    'fr'=>'trop (?:de |d )(?:pilules|comprimes|medicaments)',
     'es'=>'demasiadas (?:pastillas|pildoras)|demasiados (?:medicamentos|comprimidos)',
     'sw'=>'vidonge vingi (?:sana|kupita kiasi)|dawa nyingi (?:sana|kupita kiasi)'
   ];
+  // Bij "meenemen" en "gebruiken" alleen een overdosis herkennen.
+  $signalen = [
+    'nl'=>'vergiftigd',
+    'en'=>'poisoned',
+    'fr'=>'empoisonnee?s?',
+    'es'=>'envenenad[oa]s?|envenenaron|intoxicad[oa]s?',
+    'sw'=>'(?:ni|a|tu|wa)(?:me|li|na)(?:pewa sumu|wekewa sumu|tiwa sumu)'
+  ];
+  $nemen = ['nl'=>'nam|genomen|neemt|neem', 'en'=>'took|taken|take|taking',
+             'fr'=>'pris|prend|prends', 'es'=>'tome|tomo|tomado',
+             'sw'=>'(?:ni|a|tu|wa|u|m)(?:me|li|na)(?:sha)?tumia'];
   foreach ($overdosis as $taal=>$patroon) {
+    if (preg_match('~\b(?:'.$signalen[$taal].')\b~u', $t)) return $taal;
     if (preg_match('~^\s*(?:'.$patroon.')\s*$~u', $t)) return $taal;
   }
+  // In het Spaans kan "tomé petróleo" ook direct drinken betekenen.
+  if (preg_match('~\b(?:tome|tomo|tomado) (?:petroleo|queroseno|keroseno)\s*$~u', $t)) return 'es';
   $regels = [
-    'nl' => ['gedronken|gegeten|ingeslikt|geslikt|doorgeslikt|binnengekregen|opgedronken|opgegeten|genomen|ingenomen|dronk|at|slikte|nam|slikt|drinkt|eet',
-             'chloor|bleek(?:water|middel)?|(?:hand|afwas)?zeep|(?:knoop(?:cel)? ?)?batterij(?:en|tje)?|knoopcel|petroleum|lampolie|kerosine|' . $overdosis['nl']],
-    'en' => ['drank|drunk|drinking|drinks|ate|eaten|eating|eats|swallowed|swallowing|swallows|ingested|took|taken',
-             'bleach|chlorine|soap|(?:button |coin )?batter(?:y|ies)|petroleum|kerosene|kerosine|paraffin|' . $overdosis['en']],
-    'fr' => ['bu|boit|mange|avale|ingere|pris|prend',
-             'javel|chlore|savon|piles?|batteries?|petrole|kerosene|' . $overdosis['fr']],
-    'es' => ['bebi|bebio|bebido|bebe|comi|comio|comido|traga|trague|trago|tragado|tome|tomo|tomado|ingeri|ingirio|ingerido',
-             'lejia|cloro|lavandina|jabon|pilas?|baterias?|petroleo|queroseno|keroseno|' . $overdosis['es']],
-    'sw' => ['(?:ni|a|tu|wa)(?:me|li|na)(?:sha)?(?:kunywa|kula|meza|tumia)',
-             'jiki|jik|klorini|bleach|sabuni|betri|mafuta ya taa|petroli|vidonge vingi|dawa nyingi']
+    'nl'=>['gedronken|gegeten|ingeslikt|geslikt|doorgeslikt|binnengekregen|opgedronken|opgegeten|ingenomen|dronk|at|slikte|slikt|drinkt|eet|slok(?:je)?',
+           'chloor|bleek(?:water|middel)?|(?:hand|afwas)?zeep|(?:knoop(?:cel)? ?)?batterij(?:en|tje)?|knoopcel|petroleum|lampolie|kerosine|(?:afwas|vaatwas|was|schoonmaak|reinigings)middel|waspoeder|terpentine|terpentijn|benzine|diesel|pesticide|insecticide|(?:ratten|muizen|ver)?gif|accuzuur|(?:gootsteen)?ontstopper|verf|(?:verf)?verdunner|thinner'],
+    'en'=>['drank|drunk|drinking|drinks|ate|eaten|eating|eats|swallowed|swallowing|swallows|ingested|sipped|sip of',
+           'bleach|chlorine|soap|(?:button |coin )?batter(?:y|ies)|petroleum|kerosene|kerosine|paraffin|detergent|washing up liquid|petrol|gasoline|benzine|diesel|pesticides?|insecticide|poison|battery acid|drain opener|cleaner|cleaning (?:fluid|product|solution)|paint|thinner|turpentine'],
+    'fr'=>['bu|boit|mange|avale|ingere|gorgee',
+           'javel|chlore|savon|piles?|batteries?|petrole|kerosene|detergent|lessive|liquide vaisselle|deboucheur|nettoyant|produit (?:menager|de nettoyage)|peinture|diluant|essence|gazole|diesel|poison|pesticide|insecticide|acide|terebenthine'],
+    'es'=>['bebi|bebio|bebido|bebe|comi|comio|comido|traga|trague|trago|tragado|ingeri|ingirio|ingerido',
+           'lejia|cloro|lavandina|jabon|pilas?|baterias?|petroleo|queroseno|keroseno|detergente|lavavajillas|desatascador|destapacanos|limpiador|producto de limpieza|pintura|diluyente|disolvente|gasolina|diesel|veneno|pesticida|insecticida|acido|aguarras'],
+    'sw'=>['(?:ni|a|tu|wa|u|m)(?:me|li|na)(?:sha)?(?:kunywa|kula|meza|nywa|la)',
+           'jiki|jik|klorini|bleach|sabuni|betri|mafuta ya taa|petroli|vidonge vingi|dawa nyingi|sumu|dawa ya (?:kuzibua|kusafisha|kuua wadudu)|rangi|thinner|kiyeyusho cha rangi|dizeli|asidi|detajenti']
   ];
   foreach ($regels as $taal => [$werkwoord, $stof]) {
+    if (preg_match('~\b(?:'.$overdosis[$taal].')\b~u', $t)
+        && preg_match('~\b(?:'.$werkwoord.'|'.$nemen[$taal].')\b~u', $t)) return $taal;
     $inname = '(?:' . $werkwoord . ')';
     $middel = '(?:' . $stof . ')';
     $tussen = ' (?:\w+ ){0,4}';
@@ -58,7 +84,7 @@ function ak_giftekst($taal) {
 // Vergiftiging blijft ook voor aanroepers zonder de derde parameter een noodsituatie.
 function ak_gevaar($s, &$taal = '', &$gif = false) {
   $t = ak_plat($s);
-  $taal = ak_vergiftiging($t);
+  $taal = ak_vergiftiging($s);
   $gif = $taal !== '';
   if ($gif) return 'nood';
   $w = '(?:\w+ ){0,4}'; // hooguit vier woorden ertussen
