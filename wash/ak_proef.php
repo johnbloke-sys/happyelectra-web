@@ -358,7 +358,7 @@ function akp_status() {
     'snel_google_max' => min(AKP_MAX_GOOGLE, $snelN * 5),
     'heel_vragen' => $heelV,
     'heel_gesprekken' => $heelG,
-    'deel1_max' => $bron ? akp_maximum(akp_plan($bron, 'deel1')) : 0,
+    'deel1_max' => $bron ? min(AKP_MAX_GOOGLE, akp_maximum(akp_plan($bron, 'deel1'))) : 0,
     'deel2_max' => $bron ? akp_maximum(akp_plan($bron, 'deel2')) : 0,
     'zelf_telegram' => $bron ? $bron['zelf_telegram'] : [],
     'proef' => akp_publiek($op['proef']),

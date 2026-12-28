@@ -205,6 +205,11 @@ $r = ['candidates'=>[['content'=>['parts'=>[['text'=>json_encode($nep)]]]]]];
 $uit = ak_nakijk(['stem'=>null,'vraag'=>'Mag ik vooruit betalen?', 'hist'=>[], 'L'=>'nl'], $r, $bronZin);
 controle($uit[6]===$bronZin && $uit[4]==='', 'Geldig bewijs en geen ongevraagde tekening');
 
+$bron = akp_vragen_bron();
+$los = array_column(akp_plan($bron,'snel'),'vraag','id');
+$gesprekken = array_column(akp_plan($bron,'deel2'),'berichten','id');
+controle(array_column($gesprekken['d06'],'vraag')===[$los['j01'],$los['j02'],$los['j03'],$los['j04']], 'Vier losse vragen en hetzelfde gesprek');
+
 $boek = [];
 ak_tel_kosten($boek,'2026-12-28',['promptTokenCount'=>1000000,'cachedContentTokenCount'=>800000,
   'candidatesTokenCount'=>900,'thoughtsTokenCount'=>100,'vraag'=>'privé'],AK_MODELLEN[0]);
