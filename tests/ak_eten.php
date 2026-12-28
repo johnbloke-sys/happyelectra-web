@@ -199,6 +199,12 @@ foreach ($zinnen as $L=>$goed) foreach ([false,true] as $wa) foreach ([null,['mi
   controle(!ak_antwoordtaal($goed.' '.$fout,$L),'Geen taalwissel');
 }
 
+$bronZin = 'Je mag vooruit betalen voor de machine.';
+$nep = ['kind'=>'antwoord','proof'=>$bronZin,'answer'=>'Je mag vooruit betalen.','drawing'=>'was'];
+$r = ['candidates'=>[['content'=>['parts'=>[['text'=>json_encode($nep)]]]]]];
+$uit = ak_nakijk(['stem'=>null,'vraag'=>'Mag ik vooruit betalen?', 'hist'=>[], 'L'=>'nl'], $r, $bronZin);
+controle($uit[6]===$bronZin && $uit[4]==='', 'Geldig bewijs en geen ongevraagde tekening');
+
 $boek = [];
 ak_tel_kosten($boek,'2026-12-28',['promptTokenCount'=>1000000,'cachedContentTokenCount'=>800000,
   'candidatesTokenCount'=>900,'thoughtsTokenCount'=>100,'vraag'=>'privé'],AK_MODELLEN[0]);

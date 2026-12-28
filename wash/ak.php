@@ -366,7 +366,8 @@ function ak_nakijk($v, $r, $k) { // geeft [soort, tekst, gehoord, vraag voor Joh
   // de vraag voor John: nooit wie het vroeg, geen adressen of lange nummers
   $gat = $f('unknown') !== '' ? $f('unknown') : ($s === 'onbekend' ? $eigen : ''); $gat = (string)preg_replace(['/\S*@\S+/u', '~https?:\S+~', '/\+?\d[\d\s().-]{5,}\d/', '/\s+/u'], ['', '', '', ' '], $gat);
   $D = ak_t(); $tek = $s === 'antwoord' && isset($D['TN'][$f('drawing')]) && ak_vraagt_tekening($eigen) ? $f('drawing') : '';
-  return [$s, $a, $hoor, ak_kort(trim($gat), 140), $tek, ($j['technical'] ?? false) === true];
+  return [$s, $a, $hoor, ak_kort(trim($gat), 140), $tek, ($j['technical'] ?? false) === true,
+    $s === 'antwoord' ? $f('proof') : ''];
 }
 
 /* ---------- buiten: Telegram en Google ---------- */
@@ -488,6 +489,8 @@ function ak_werk($s, $u) {
     });
     $t.="\n\n".ak_tg('aanbod',$L);
   }
+  // Alleen het gecontroleerde bewijs van de uiteindelijk gebruikte poging.
+  if (!empty($GLOBALS['AK_PROEF']) && $soort === 'antwoord') $GLOBALS['AK_PROEF']['proof'] = $u2[6] ?? '';
   ak_bericht($s, ['vraagjohn' => $soort === 'onbekend'] + $v, $t);
   if ($tek !== '') { $url = 'https://happyelectra.africa/img/bot/' . $tek . '.jpg'; $bij = ak_bijschrift($tek, $L); if ($wa) ak_wa_plaatje($s, $v, $url, $bij); else ak_tg_uit($s['t'], 'sendPhoto', ['chat_id' => $v['chat'], 'photo' => $url, 'caption' => $bij]); }
   ak_doe('he_ak_s', function (&$G) use ($v, $hoor, $t, $soort) { if (isset($G['s'][$v['wie']]) && $soort !== 'onbekend') { $G['s'][$v['wie']]['h'][] = ['v' => $v['stem'] ? $hoor : $v['vraag'], 'a' => $t]; $G['s'][$v['wie']]['h'] = array_slice($G['s'][$v['wie']]['h'], -4); } });
