@@ -22,7 +22,7 @@ FOUTEN = defaultdict(list)
 
 
 def fout(plek, melding):
-    FOUTEN[str(melding).splitlines()[0][:155]].append(str(plek))
+    FOUTEN[(str(melding).strip() or 'onbekende fout').splitlines()[0][:155]].append(str(plek))
 
 
 def geen_verbind(server=False):
@@ -113,7 +113,7 @@ def meet(p, plek, woorden):
         fout(plek, 'verboden woord ' + woord)
     for href in set(links):
         url = urlsplit(href)
-        if url.netloc != urlsplit(p.url).netloc:
+        if url.netloc not in (urlsplit(p.url).netloc, 'happyelectra.africa', 'www.happyelectra.africa'):
             continue
         pad = ROOT / unquote(url.path).lstrip('/')
         if pad.is_dir():
@@ -159,6 +159,8 @@ def pagina(browser, basis, geval, plaats, taak=False):
     p = ctx.new_page()
     p.on('pageerror', lambda e: fout(plaats[0], 'JavaScript ' + str(e)))
     p.on('console', lambda m: fout(plaats[0], 'console ' + m.text) if m.type == 'error' else None)
+    p.on('requestfailed', lambda r: fout(plaats[0], f'{r.failure} {urlsplit(r.url).path}')
+         if r.url.startswith(basis+'/') and r.failure != 'net::ERR_ABORTED' else None)
     p.on('response', lambda r: fout(plaats[0], f'{r.status} {urlsplit(r.url).path}') if r.status >= 400 else None)
     try:
         yield p
@@ -186,6 +188,13 @@ def schermen(browser, basis, geval, woorden, fotos):
                 else:
                     p.locator('#contactjump').click()
                 p.locator(selector).first.wait_for()
+                # Werkplaats heeft alleen een Nederlandstalig inlogscherm.
+                if naam != 'werkplaats':
+                    p.wait_for_function('t => document.documentElement.lang === t', arg=taal)
+                    actief = p.evaluate('''() => document.documentElement.dataset.theme ||
+                        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')''')
+                    if actief != thema:
+                        fout(plek[0], 'onverwacht thema ' + actief)
                 p.wait_for_timeout(200)
                 meet(p, plek[0], woorden)
                 if fotos and naam == 'start':
