@@ -21,6 +21,20 @@
   var stijl=document.createElement('style');
   stijl.textContent='#he-start{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;box-sizing:border-box;background:#fff;color:#1d2340;border:1px solid #9aa7b8;border-radius:14px;font:600 15px/1 system-ui,sans-serif;text-decoration:none;position:relative;z-index:60}#he-startrij{display:flex;justify-content:flex-start;padding:8px 10px;width:100%;box-sizing:border-box;flex:0 0 auto}.he-oud{display:none!important}';
   function ruim(){ Array.prototype.forEach.call(document.querySelectorAll('a[href]'),function(a){ if(isOud(a)) a.classList.add('he-oud'); }); }
+  function lijn(){
+    var rij=document.getElementById('he-startrij');
+    if(!rij || document.getElementById('btn-back-site')) return;
+    if(getComputedStyle(rij).position==='fixed') return;
+    var el=document.querySelector('main, #app, .wrap, .book, .page, article');
+    if(!el) return;
+    var r=el.getBoundingClientRect();
+    if(r.width>0 && r.width<window.innerWidth-40 && r.left>16){
+      var pl=parseFloat(getComputedStyle(el).paddingLeft)||0;
+      rij.style.paddingLeft=Math.max(10,Math.round(r.left+pl))+'px';
+    } else {
+      rij.style.paddingLeft='';
+    }
+  }
   function zet(){
     if(document.getElementById('he-start')) return;
     document.head.appendChild(stijl);
@@ -31,7 +45,9 @@
     rij.appendChild(a); /* teaser en trailer: film vult het scherm, knop ligt in de lege rand erboven */
     if(document.getElementById('btn-back-site')) rij.style.cssText='position:absolute;top:0;left:0;width:auto;z-index:60';
     document.body.insertBefore(rij,document.body.firstChild);
-    ruim(); new MutationObserver(ruim).observe(document.body,{childList:true,subtree:true});
+    ruim(); new MutationObserver(function(){ ruim(); lijn(); }).observe(document.body,{childList:true,subtree:true});
+    lijn(); window.addEventListener('resize',lijn); window.addEventListener('load',lijn);
+    if(window.requestAnimationFrame) requestAnimationFrame(lijn);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',zet); else zet();
 })();

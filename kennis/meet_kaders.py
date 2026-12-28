@@ -127,7 +127,7 @@ MEASURE_JS = r"""
   }
 
   // Kaders verzamelen (alleen kaders die echt een zichtbare rand hebben)
-  const frames = [...scope.querySelectorAll('.rbox, .card, .bpanel, #stijlkaart, #voorjou, #pasaan, .adblok.rbox')]
+  const frames = [...scope.querySelectorAll('.rbox, .card, .bpanel, section.part, #regio2step, #stijlkaart, #voorjou, #pasaan, .adblok.rbox')]
     .filter(el => {
       if (!vis(el)) return false;
       const s = getComputedStyle(el);
@@ -272,6 +272,56 @@ def run_audit(root, out_json, shots_dir, port=8127):
             for sc in SCREENS[1:]:
                 check_case((360, 740), "nl", sc, take_shot=True)
                 check_case((1460, 800), "en", sc, take_shot=(sc in ("#earn", "#prices", "#organisations")))
+
+            # 5. Losse pagina's: knoppen buiten de lijnen van de inhoud op 1280 tot 2200 breed (Opdracht 52)
+            STANDALONE = [
+                "pan/", "lifestyle/", "runners/", "ontwerp/", "kraam/",
+                "workshops/", "ouderen/", "bedrijven/", "geefdoor/",
+                "meedoen/", "milieu/", "reizen/"
+            ]
+            MARGIN_JS = r"""
+            () => {
+              const issues = [];
+              const main = document.querySelector('main, #app, .wrap, .book, .page, article');
+              if (!main) return issues;
+              const mr = main.getBoundingClientRect();
+              if (mr.width >= window.innerWidth - 40) return issues;
+              const btns = [...document.querySelectorAll('a, button')].filter(el => {
+                const cs = getComputedStyle(el);
+                if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) return false;
+                const r = el.getBoundingClientRect();
+                return r.width > 1 && r.height > 1;
+              });
+              for (const b of btns) {
+                const r = b.getBoundingClientRect();
+                if (r.left < mr.left - 4 || r.right > mr.right + 4) {
+                  const lbl = (b.innerText || b.getAttribute('aria-label') || b.id || b.tagName).trim().slice(0, 40);
+                  issues.push({
+                    soort: 'knop_marge',
+                    el: `${b.tagName.toLowerCase()}${b.id ? '#' + b.id : ''} (${lbl})`,
+                    detail: `buiten inhoud (${Math.round(r.left)}..${Math.round(r.right)} vs inhoud ${Math.round(mr.left)}..${Math.round(mr.right)})`
+                  });
+                }
+              }
+              return issues;
+            }
+            """
+            for sp in STANDALONE:
+                for vp in [(1280, 800), (1800, 1100), (2180, 1100)]:
+                    ctx = browser.new_context(viewport={"width": vp[0], "height": vp[1]})
+                    page = ctx.new_page()
+                    page.route(
+                        "**/*",
+                        lambda r: r.continue_()
+                        if r.request.url.startswith(f"http://127.0.0.1:{port}/") and "/wash/" not in r.request.url
+                        else r.abort(),
+                    )
+                    page.goto(f"http://127.0.0.1:{port}/{sp}?lang=nl", wait_until="domcontentloaded")
+                    page.wait_for_timeout(400)
+                    issues = page.evaluate(MARGIN_JS)
+                    tag = f"{vp[0]}x{vp[1]}_nl_{sp.strip('/')}_margin"
+                    results.append({"case": tag, "vp": f"{vp[0]}x{vp[1]}", "lang": "nl", "screen": sp, "dark": False, "big": False, "returning": False, "stand": "gewoon", "issues": issues})
+                    ctx.close()
 
             browser.close()
     finally:
