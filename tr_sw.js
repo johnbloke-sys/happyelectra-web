@@ -71,3 +71,13 @@ Object.assign(window.__TRL.sw, {
   "An open box with a pot.": "Sanduku lililofunguliwa lenye sufuria.",
   "A tank on a stand with a box underneath.": "Tangi juu ya meza yenye kisanduku chini."
 });
+
+Object.assign(window.__TRL.sw, {
+  "First a combined safety breaker, then earthing as we grow": "Kwanza kivunja mzunguko chenye kinga mbili, kisha mfumo wa ardhi kadiri tunavyokua",
+  "Each All-Cooker will have its own breaker. It cuts power if too much current flows or if current leaks, for example through a person.": "Kila jiko litakuwa na kivunja mzunguko chake. Hukata umeme ukizidi au ukivuja, kwa mfano kupitia mwili wa mtu.",
+  "You do not need an ideal compound. A single family will also be able to rent. An electrician checks the socket and cable first.": "Huhitaji ua kamili. Hata familia moja itaweza kukodisha. Fundi umeme hukagua soketi na kebo kwanza.",
+  "The breaker can also trip without earthing. You may feel a shock first. Even a brief shock is dangerous.": "Hata bila ardhi kifaa kinaweza kukata umeme. Unaweza kupigwa na umeme kwanza. Hata kwa muda mfupi ni hatari.",
+  "With earthing, power usually cuts out before you touch anything. We want to add earthing when the growth fund or a gift can pay for it and the home wiring allows it.": "Kwa mfumo wa ardhi umeme kwa kawaida hukatika kabla hujagusa kitu. Tunataka kuuweka tukipata fedha kutoka mfuko wa ukuaji au mchango na nyaya za nyumba zikifaa.",
+  "An electrician will test # breakers before we start renting to individual families.": "Fundi umeme atapima vifaa # kabla ya kuanza kukodisha kwa familia moja moja.",
+  "Groups can choose a central box. If the device or local rules require earthing, it must come first.": "Vikundi vinaweza kuchagua sanduku la pamoja. Ikiwa kifaa au sheria zinahitaji mfumo wa ardhi, uweke kwanza."
+});

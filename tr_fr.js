@@ -69,3 +69,13 @@ Object.assign(window.__TRL.fr, {
   "An open box with a pot.": "Une caisse ouverte avec une marmite.",
   "A tank on a stand with a box underneath.": "Un réservoir sur un support avec un boîtier dessous."
 });
+
+Object.assign(window.__TRL.fr, {
+  "First a combined safety breaker, then earthing as we grow": "D’abord le disjoncteur différentiel, puis la terre à mesure de nos moyens",
+  "Each All-Cooker will have its own breaker. It cuts power if too much current flows or if current leaks, for example through a person.": "Chaque cuiseur aura son disjoncteur. Il coupe le courant en cas de surcharge ou de fuite, par exemple à travers une personne.",
+  "You do not need an ideal compound. A single family will also be able to rent. An electrician checks the socket and cable first.": "Pas besoin d’une cour idéale. Une famille seule pourra aussi louer. Un électricien vérifie d’abord la prise et le câble.",
+  "The breaker can also trip without earthing. You may feel a shock first. Even a brief shock is dangerous.": "Même sans terre, le disjoncteur peut se déclencher. On peut d’abord recevoir une décharge. Même brève, elle reste dangereuse.",
+  "With earthing, power usually cuts out before you touch anything. We want to add earthing when the growth fund or a gift can pay for it and the home wiring allows it.": "Avec la terre, le courant se coupe généralement avant tout contact. Nous voulons installer la terre dès que le fonds de croissance ou un don le permet et que le câblage convient.",
+  "An electrician will test # breakers before we start renting to individual families.": "Un électricien testera # disjoncteurs avant la location aux familles individuelles.",
+  "Groups can choose a central box. If the device or local rules require earthing, it must come first.": "Un coffret commun est possible en groupe. Si l’appareil ou la réglementation exige la terre, installez-la d’abord."
+});

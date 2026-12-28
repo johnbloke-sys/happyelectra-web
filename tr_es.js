@@ -72,3 +72,13 @@ Object.assign(window.__TRL.es, {
   "An open box with a pot.": "Una caja abierta con una olla.",
   "A tank on a stand with a box underneath.": "Un depósito sobre un soporte con una caja debajo."
 });
+
+Object.assign(window.__TRL.es, {
+  "First a combined safety breaker, then earthing as we grow": "Primero el interruptor diferencial con protección de sobrecorriente y después la puesta a tierra",
+  "Each All-Cooker will have its own breaker. It cuts power if too much current flows or if current leaks, for example through a person.": "Cada olla tendrá su propio interruptor. Corta la corriente si es excesiva o si hay una fuga, por ejemplo a través de una persona.",
+  "You do not need an ideal compound. A single family will also be able to rent. An electrician checks the socket and cable first.": "No hace falta un patio ideal. Una familia también podrá alquilar sola. Un electricista revisa primero la toma y el cable.",
+  "The breaker can also trip without earthing. You may feel a shock first. Even a brief shock is dangerous.": "Puede dispararse incluso sin tierra. Antes puedes recibir una descarga. Incluso breve, es peligrosa.",
+  "With earthing, power usually cuts out before you touch anything. We want to add earthing when the growth fund or a gift can pay for it and the home wiring allows it.": "Con tierra, la corriente suele cortarse antes de tocar nada. Queremos instalarla cuando haya fondos de crecimiento o una donación y el cableado lo permita.",
+  "An electrician will test # breakers before we start renting to individual families.": "Un electricista probará # interruptores antes de alquilar a familias individuales.",
+  "Groups can choose a central box. If the device or local rules require earthing, it must come first.": "Los grupos pueden elegir una caja central. Si el aparato o las normas exigen tierra, hay que instalarla primero."
+});
