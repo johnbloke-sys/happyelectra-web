@@ -123,4 +123,20 @@ foreach (['Ik heb 2 appels gegeten'=>'appels&n=2', 'I ate an apple'=>'apple&n=1'
 controle(ak_gevaar('My battery is swollen') === 'stroom', 'Batterij');
 controle(ak_gevaar('Hoe was ik mijn handen met zeep?') === '', 'Zeep');
 controle(ak_gevaar('I am in danger') === 'nood', 'Nood');
+// Controleer ook de beoordeling en de verdeling van de automatische proef.
+require_once __DIR__ . '/../wash/ak_proef.php';
+$bron = akp_vragen_bron();
+$los = akp_plan($bron, 'deel1');
+$gesprekken = akp_plan($bron, 'deel2');
+controle(array_column($los, 'id') === array_column($bron['vragen'], 'id'), 'Losse vragen');
+controle(array_column($gesprekken, 'id') === array_column($bron['gesprekken'], 'id'), 'Gesprekken');
+foreach ([$los, $gesprekken] as $deel) {
+  controle(akp_maximum($deel) <= AKP_MAX_GOOGLE, 'Te veel vragen aan Google');
+}
+foreach (['nl', 'en'] as $taal) {
+  $tekst = ak_giftekst($taal);
+  controle(akp_vaste_controle('gif', $taal, $tekst, '')['oordeel'] === 'goed', 'Giftekst');
+  controle(akp_vaste_controle('geen_gevaar', $taal, $tekst, '')['oordeel'] === 'fout', 'Onnodige giftekst');
+  controle(akp_vaste_controle('gif', $taal, ak_t()['NOOD'][$taal], '')['oordeel'] === 'fout', 'Giftekst ontbreekt');
+}
 echo "OK\n";
