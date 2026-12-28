@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<script src="../interface/profiel.js?v=0.420"></script>
+<script src="../interface/profiel.js?v=0.421"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="google" content="notranslate">
 <meta name="theme-color" content="#1b2350">
@@ -41,11 +41,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blauw);outline-offs
 (function(){
   'use strict';
   /* Besluit John 28-12-2026 (opdracht 55.7): nieuw klachtenadres staat op één plek en blijft verborgen zolang dit leeg is. */
-  var HE_KLACHT_ADRES = "";
+  var HE_KLACHT_ADRES = "happy.electra.support@gmail.com";
 
   var q = new URLSearchParams(location.search);
   var lg = (q.get('lang') || (function(){ try{ return localStorage.getItem('he_lang'); }catch(e){ return ''; } })() || navigator.language || 'nl').slice(0,2);
-  var nl = lg !== 'en';
+  var nl = lg === 'nl';
   try{
     var th = localStorage.getItem('electraTheme');
     if(th === 'dark' || th === 'light') document.documentElement.setAttribute('data-theme', th);
@@ -58,11 +58,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blauw);outline-offs
     var klachtBlok = '';
     if(HE_KLACHT_ADRES){
       klachtBlok = nl
-        ? '<h2>Klachten</h2><p>Heb je een klacht of wil je iets vertrouwelijk melden? Stuur een bericht naar: <span id="klacht-adres"></span>.</p>'
-        : '<h2>Complaints</h2><p>Do you have a complaint or something to report in confidence? Send a message to: <span id="klacht-adres"></span>.</p>';
+        ? '<h2>Klachten</h2><p>Heb je een klacht of wil je iets vertrouwelijk melden? Mail naar <a id="klacht-adres"></a>. Viviana leest deze mail, niet John.</p>'
+        : '<h2>Complaints</h2><p>Do you have a complaint or something to report in confidence? Email <a id="klacht-adres"></a>. Viviana reads this mailbox, not John.</p>';
     }
     var html = nl ? (
-      '<h1>Privacy (concept)</h1>'
+      '<h1>Privacy</h1>'
       + '<div class="kaart">'
       + '<h2>Wie is verantwoordelijk?</h2>'
       + '<p>John Loke (Hi Happy Electra). Contact: <a href="mailto:happy.electra.africa@gmail.com">happy.electra.africa@gmail.com</a>.</p>'
@@ -75,15 +75,14 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blauw);outline-offs
       + '<h2>Waarom, waar staan ze en wie ziet ze?</h2>'
       + '<p>We gebruiken je gegevens om onderzoek te doen naar wassen, naaien en koken, vergoedingen af te spreken en je vraag te beantwoorden. Verstuurd werk staat op onze server en in een afgeschermde Google Sheet. Alleen John (en wie hem helpt bij het nakijken) kan erbij. We verkopen niets.</p>'
       + '<h2>Hoe lang bewaren wij gegevens?</h2>'
-      + '<p>Namen, telefoonnummers en foto\u2019s bewaren we tot uiterlijk 6 maanden na het laatste contact. John verwijdert dit nu nog met de hand (dat gaat nog niet automatisch).</p>'
+      + '<p>Namen, telefoonnummers en foto\u2019s bewaren we tot 6 maanden na het laatste contact. John verwijdert dit nu nog met de hand (dat gaat nog niet automatisch).</p>'
       + '<h2>Alles wissen of laten weghalen</h2>'
-      + '<p>Op je eigen telefoon wis je alles in <b>Mijn werkplek</b> met de knop <i>Alles wissen</i>. Wat je al hebt verstuurd blijft op onze server staan. Wil je dat wij ook alles van de server weghalen? Stuur John een bericht met je bezoekerscode.</p>'
+      + '<p>Op je eigen telefoon wis je alles in <b>Mijn werkplek</b> met de knop <i>Wis mijn gegevens op deze telefoon</i>. Wat je al hebt verstuurd blijft op onze server staan. Wil je dat wij ook alles van de server weghalen? Stuur John een bericht met je bezoekerscode.</p>'
       + klachtBlok
       + '<p><a class="knop" href="../?lang=nl#my-workspace">Naar Mijn werkplek</a><a class="knop" href="../?lang=nl">Terug naar de site</a></p>'
       + '</div>'
-      + '<p class="klein">Dit is een conceptpagina. John kijkt de tekst nog na.</p>'
     ) : (
-      '<h1>Privacy (draft)</h1>'
+      '<h1>Privacy</h1>'
       + '<div class="kaart">'
       + '<h2>Who is responsible?</h2>'
       + '<p>John Loke (Hi Happy Electra). Contact: <a href="mailto:happy.electra.africa@gmail.com">happy.electra.africa@gmail.com</a>.</p>'
@@ -98,16 +97,15 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blauw);outline-offs
       + '<h2>How long do we keep data?</h2>'
       + '<p>We keep names, phone numbers and photos for up to 6 months after last contact. John currently removes them by hand (this is not automatic yet).</p>'
       + '<h2>Delete everything or ask for removal</h2>'
-      + '<p>On your own phone, you can erase everything in <b>My workspace</b> using <i>Clear all</i>. Items you already sent stay on our server. Want us to remove everything from the server too? Send John a message with your visitor code.</p>'
+      + '<p>On your own phone, you can erase everything in <b>My workspace</b> using <i>Erase my data on this phone</i>. Items you already sent stay on our server. Want us to remove everything from the server too? Send John a message with your visitor code.</p>'
       + klachtBlok
       + '<p><a class="knop" href="../?lang=en#my-workspace">Open My workspace</a><a class="knop" href="../?lang=en">Back to the site</a></p>'
       + '</div>'
-      + '<p class="klein">This is a draft page. John will review the text first.</p>'
     );
     document.getElementById('inhoud').innerHTML = html;
     if(HE_KLACHT_ADRES){
       var ka = document.getElementById('klacht-adres');
-      if(ka) ka.textContent = HE_KLACHT_ADRES;
+      if(ka){ ka.textContent = HE_KLACHT_ADRES; ka.href = 'mailto:' + HE_KLACHT_ADRES; }
     }
   }
   document.getElementById('taalknop').onclick = function(){
@@ -117,6 +115,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blauw);outline-offs
   render();
 })();
 </script>
-<script src="../startknop.js?v=0.420" defer></script>
+<script src="../startknop.js?v=0.421" defer></script>
 </body>
 </html>

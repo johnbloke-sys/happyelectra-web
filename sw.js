@@ -1,44 +1,43 @@
-const CACHE_NAME = 'zonton-pwa-v2-0420';
+const CACHE_NAME = 'zonton-pwa-v2-0421';
 /* 0.163: alleen wat nodig is om de site te openen; de 3D-pagina en de vertalingen worden pas geladen als iemand ze kiest.
    0.165 (besluit John 11-12): de startpagina maar één keer opslaan, en de Try-out Show pas als iemand hem opent (dan bewaart de offline-opslag hem vanzelf). 
    0.176: hersteld (was per ongeluk leeg sinds 0.169); het bestand met de getallen (rekenhart.js) ook meteen opslaan.
    0.180: ook de gedeelde rekensom (wassom.js). 0.181: veranderd.js. 0.189: mijlpalen.js. 0.241: wat-als/teaser.html. 0.247: wat-als/trailer.html.
+   0.421: teaser en trailer pas opslaan als iemand ze opent (scheelt ongeveer 280 kB bij het eerste bezoek).
    0.270: de leefstijl-app (map lifestyle/) heeft een eigen offline-opslag (he-leefstijl-…); die wordt hier niet gewist. */
 const CORE_ASSETS = [
   './',
   './manifest.json',
   './icon-192.png',
-  './interface/profiel.js?v=0.420',
-  './interface/scherm.js?v=0.420',
-  './interface/hulp.js?v=0.420',
-  './interface/oppad.js?v=0.420',
-  './kraam/prijs.js?v=0.420',
-  './kraam/knop.js?v=0.420',
-  './wordfix.js?v=0.420',
-  './taaltickets.js?v=0.420',
+  './interface/profiel.js?v=0.421',
+  './interface/scherm.js?v=0.421',
+  './interface/hulp.js?v=0.421',
+  './interface/oppad.js?v=0.421',
+  './kraam/prijs.js?v=0.421',
+  './kraam/knop.js?v=0.421',
+  './wordfix.js?v=0.421',
+  './taaltickets.js?v=0.421',
   './interface/team.js',
   './img/bot/team.svg',
   './img/bot/ama.svg',
-  './modules.js?v=0.420',
-  './steden.js?v=0.420',
-  './veilig.js?v=0.420',
-  './kaarttaal.js?v=0.420',
-  './stand.js?v=0.420',
-  './stem.js?v=0.420',
-  './bundel.js?v=0.420',
-  './labels.js?v=0.420',
-  './rekenhart.js?v=0.420',
-  './kas.js?v=0.420',
-  './teller.js?v=0.420',
-  './games/punten.js?v=0.420',
-  './games/thuis.js?v=0.420',
-  './startknop.js?v=0.420',
-  './wassom.js?v=0.420',
-  './veranderd.js?v=0.420',
-  './mijlpalen.js?v=0.420',
-  './snel.js?v=0.420',
-  './wat-als/teaser.html',
-  './wat-als/trailer.html'
+  './modules.js?v=0.421',
+  './steden.js?v=0.421',
+  './veilig.js?v=0.421',
+  './kaarttaal.js?v=0.421',
+  './stand.js?v=0.421',
+  './stem.js?v=0.421',
+  './bundel.js?v=0.421',
+  './labels.js?v=0.421',
+  './rekenhart.js?v=0.421',
+  './kas.js?v=0.421',
+  './teller.js?v=0.421',
+  './games/punten.js?v=0.421',
+  './games/thuis.js?v=0.421',
+  './startknop.js?v=0.421',
+  './wassom.js?v=0.421',
+  './veranderd.js?v=0.421',
+  './mijlpalen.js?v=0.421',
+  './snel.js?v=0.421'
 ];
 
 self.addEventListener('install', (event) => {
