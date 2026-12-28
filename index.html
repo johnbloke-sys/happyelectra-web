@@ -6530,6 +6530,9 @@ function render(){
   var act=el('div','eindact');
   if(isAan){
    var wa=el('a','btn primary',tx(T.waKnop));wa.href=waUrl(st.saved);wa.target='_blank';wa.rel='noopener';act.appendChild(wa);
+   var bTakenA=el('button','btn',nlx?'Naar mijn taken':dcVertaal('To my tasks')); bTakenA.type='button';
+   bTakenA.onclick=function(){ st.role='scout'; st.blok='scout'; st.fromDC=undefined; st.startRij=undefined; st.dcDeel=undefined; st.tTicket=undefined; st.a={}; st.skip={}; st.saved=null; st.savedId=undefined; st.editRij=undefined; st.mLock=undefined; persist(); render(); window.scrollTo({top:0,behavior:'smooth'}); };
+   act.appendChild(bTakenA);
    var bHomeA=el('button','btn',nlx?'◀ Terug naar startscherm':'◀ Back to home screen'); bHomeA.type='button';
    bHomeA.onclick=function(){ st.saved=null; st.savedId=undefined; focusPaused=true; syncFocus(); render(); window.scrollTo({top:0,behavior:'smooth'}); };
    act.appendChild(bHomeA);

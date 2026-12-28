@@ -121,5 +121,6 @@ Object.assign(window.__TRL.su, {
   "saved on phone": "enregistré sur le téléphone",
   "▶ Next part:": "▶ Suite :",
   "washerwoman # of #": "laveuse # sur #",
-  "Ticket # is done (compound and # washerwomen). Send your code to John for checking.": "Tâche # terminée (cour et # laveuses). Envoyez votre code à John pour vérification."
+  "Ticket # is done (compound and # washerwomen). Send your code to John for checking.": "Tâche # terminée (cour et # laveuses). Envoyez votre code à John pour vérification.",
+  "To my tasks": "Aller à mes tâches"
 });
