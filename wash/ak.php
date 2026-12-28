@@ -16,6 +16,7 @@ require_once __DIR__ . '/ak_start.php';
 require_once __DIR__ . '/ak_veilig.php';
 function ak_map() { $d = he_al_map('he_beheer'); if (!is_dir($d)) @mkdir($d, 0700, true); return $d; }
 function ak_doe($naam, $doe) { // lezen, veranderen en bewaren onder een slot; een kapot bestand overschrijven we nooit
+  if (!empty($GLOBALS['AK_PROEF'])) { if ($naam !== 'he_ak_s') return false; return $doe($GLOBALS['AK_PROEF']['s']); }
   $p = ak_map() . '/' . $naam . '.json'; $l = @fopen(ak_map() . '/' . $naam . '.lock', 'c'); if (!$l || !flock($l, LOCK_EX)) return null;
   $x = is_file($p) ? json_decode((string)@file_get_contents($p), true) : []; if (!is_array($x)) { flock($l, LOCK_UN); return null; }
   $oud = json_encode($x); $r = $doe($x); $js = json_encode($x, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
@@ -271,9 +272,11 @@ function ak_web($url, $kop, $lichaam, $tijd, $max = 6000000) { // geeft [code, t
   $r = @file_get_contents($url, false, stream_context_create($o), 0, $max); $n = isset($http_response_header[0]) && preg_match('/\s(\d{3})\s/', $http_response_header[0] . ' ', $m) ? (int)$m[1] : 0; return $r === false ? [0, ''] : [$n, $r];
 }
 function ak_test($n) { $b = (string)getenv($n); return strpos($b, 'http://127.0.0.1:') === 0 ? $b : ''; } // alleen op onze eigen computer
-function ak_gemini($sleutel, $p) { $b = ak_test('HE_AK_TEST') ?: 'https://generativelanguage.googleapis.com'; $js = json_encode($p, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+function ak_gemini($sleutel, $p) { if (!empty($GLOBALS['AK_PROEF'])) $GLOBALS['AK_PROEF']['gc'] = (int)($GLOBALS['AK_PROEF']['gc'] ?? 0) + 1; $b = ak_test('HE_AK_TEST') ?: 'https://generativelanguage.googleapis.com'; $js = json_encode($p, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
   for ($i = 0; $i < 2; $i++) { $r = ak_web($b . '/v1beta/models/gemini-flash-latest:generateContent', ['Content-Type: application/json', 'x-goog-api-key: ' . $sleutel], $js, 45); if ($r[0] === 200 || ($r[0] !== 429 && $r[0] < 500 && $r[0] !== 0)) break; if ($i === 0) usleep(1500000); }
   $j = $r[0] === 200 ? json_decode($r[1], true) : null; return is_array($j) ? $j : ['code' => $r[0]]; }
+function ak_tg_uit($tok, $m, $p) { if (!empty($GLOBALS['AK_PROEF'])) { if ($m === 'sendPhoto') $GLOBALS['AK_PROEF']['uit'][] = ['soort' => 'foto', 'tekst' => (string)($p['caption'] ?? '')]; return ['ok' => true]; } return he_tg($tok, $m, $p); }
+function ak_al_uit($k, $t, $w = 0) { if (!empty($GLOBALS['AK_PROEF'])) return; he_alarm($k, $t, $w); }
 function ak_knop($v) {
   $L=$v['L']; $meer=[ak_tg('meer',$L),'meer']; $john=['Ask John','john'];
   $k=$v['k'];
@@ -288,24 +291,24 @@ function ak_knop($v) {
   foreach ($k as [$label,$code]) $rows[][]=['text'=>$label]+($code==='john'?['url'=>'https://t.me/JohnHappyElectraAfrica']:['callback_data'=>$code]);
   return ['inline_keyboard'=>$rows];
 }
-function ak_bericht($s, $v, $tekst) { if (!empty($v['wa'])) return ak_wa_bericht($s, $v, $tekst); if (!$v['menu'] && ($v['k'][2][1]??'')==='vast' && empty($v['vraagjohn']) && empty($v['aanbod']) && !in_array($tekst, array_merge(ak_t()['GEVAAR'],ak_t()['NOOD']),true)) $tekst.="\n\n/".($v['L']==='nl'?'meer':'more'); return he_tg($s['t'], 'sendMessage', ['chat_id' => $v['chat'], 'text' => $tekst, 'link_preview_options' => ['is_disabled' => true], 'reply_markup' => ak_knop($v)]); }
+function ak_bericht($s, $v, $tekst) { if (!empty($GLOBALS['AK_PROEF'])) { $GLOBALS['AK_PROEF']['uit'][] = ['soort' => 'tekst', 'tekst' => $tekst, 'v' => $v]; return ['ok' => true]; } if (!empty($v['wa'])) return ak_wa_bericht($s, $v, $tekst); if (!$v['menu'] && ($v['k'][2][1]??'')==='vast' && empty($v['vraagjohn']) && empty($v['aanbod']) && !in_array($tekst, array_merge(ak_t()['GEVAAR'],ak_t()['NOOD']),true)) $tekst.="\n\n/".($v['L']==='nl'?'meer':'more'); return he_tg($s['t'], 'sendMessage', ['chat_id' => $v['chat'], 'text' => $tekst, 'link_preview_options' => ['is_disabled' => true], 'reply_markup' => ak_knop($v)]); }
 
 function ak_werk($s, $u) {
   $wa = isset($u['wa']); $v = ak_doe('he_ak_s', function (&$G) use ($u, $wa) { $id = !isset($u['update_id']) ? 0 : ($wa ? (string)$u['update_id'] : (int)$u['update_id']); if (!isset($G['u'])) $G['u'] = []; if ($id && in_array($id, $G['u'], true)) return null; $G['u'][] = $id; $G['u'] = array_slice($G['u'], -200); return $wa ? ak_wa_lees($u, $G, time()) : ak_lees($u, $G, time()); });
   if (!$v) return;
-  if (!empty($v['dubbel'])) { he_tg($s['t'],'answerCallbackQuery',['callback_query_id'=>$v['cb']]); return; }
+  if (!empty($v['dubbel'])) { ak_tg_uit($s['t'],'answerCallbackQuery',['callback_query_id'=>$v['cb']]); return; }
   if (!$wa && !empty($v['intro']) && !$v['direct']) ak_bericht($s,$v,ak_tg('intro',$v['L']));
-  if ($wa && ak_wa_teller() >= ak_wa_max($s)) { he_alarm('akwavol', 'Ama en Kofi hebben op WhatsApp de grens van deze maand bereikt. Ze antwoorden daar nu niet meer.', 86400); return; }
+  if ($wa && ak_wa_teller() >= ak_wa_max($s)) { ak_al_uit('akwavol', 'Ama en Kofi hebben op WhatsApp de grens van deze maand bereikt. Ze antwoorden daar nu niet meer.', 86400); return; }
   if (!empty($v['hoi'])) { if ($v['direct'] && $v['tekst'] === $v['hoi']) unset($v['hoi']); else ak_bericht($s, ['taak' => ''] + $v, $v['hoi']); }
-  if ($v['cb'] !== '') he_tg($s['t'], 'answerCallbackQuery', ['callback_query_id' => $v['cb']]);
+  if ($v['cb'] !== '') ak_tg_uit($s['t'], 'answerCallbackQuery', ['callback_query_id' => $v['cb']]);
 
   if (!$wa && !empty($v['foto'])) {
-    $foto=he_tg($s['t'],'sendPhoto',['chat_id'=>$v['chat'],'photo'=>'https://happyelectra.africa/img/bot/team.jpg','caption'=>$v['tekst'],'reply_markup'=>ak_knop($v)]);
+    $foto=ak_tg_uit($s['t'],'sendPhoto',['chat_id'=>$v['chat'],'photo'=>'https://happyelectra.africa/img/bot/team.jpg','caption'=>$v['tekst'],'reply_markup'=>ak_knop($v)]);
     if (!empty($foto['ok'])) return;
   }
   if ($v['direct']) { ak_bericht($s, $v, $v['tekst']); return; }
   $gev = isset($v['gevaar']) ? $v['gevaar'] : ''; if ($gev === 'stroom') ak_bericht($s, ['menu' => false] + $v, ak_t()['GEVAAR'][$v['GL']]); // meteen de vaste tekst, wij wachten niet op Google
-  if ($wa) ak_wa_bezig($s, $v); else he_tg($s['t'], 'sendChatAction', ['chat_id' => $v['chat'], 'action' => 'typing']);
+  if ($wa) ak_wa_bezig($s, $v); else ak_tg_uit($s['t'], 'sendChatAction', ['chat_id' => $v['chat'], 'action' => 'typing']);
   $D = ak_t(); $L = $v['L']; $k = ak_kennis(ak_hulp($v)); $geluid = ''; $r = null; $wat = $k === '' ? 'De tekst van de site kon niet worden gelezen.' : '';
   if ($wat === '' && $v['stem'] && $wa) { $q = ak_wa_geluid($s, $v['stem']['id']); if ($q[1]) { ak_bericht($s, $v, $D['T']['lang'][$L]); return; } $geluid = $q[0]; if ($geluid === '') $wat = 'Een opname kon niet worden opgehaald.'; }
   elseif ($wat === '' && $v['stem']) { $q = he_tg($s['t'], 'getFile', ['file_id' => $v['stem']['id']]); $pad = isset($q['result']['file_path']) ? (string)$q['result']['file_path'] : '';
@@ -331,7 +334,7 @@ function ak_werk($s, $u) {
   }
   if (!$wa && $v['nieuw'] && $gev!=='ziek') ak_bericht($s,$v,ak_tg('hoi',$L));
   if ($soort === 'stil') { ak_bericht($s, $v, $D['STIL'][$L]); return; }
-  if ($soort === 'stuk') { if ($gev !== 'stroom') ak_bericht($s, ['vraagjohn' => true] + $v, $D[$gev === 'ziek' ? 'NOOD' : 'NEE'][$gev === 'ziek' ? $v['GL'] : $L]); ak_doe('he_ak', function (&$x) use ($wat) { $x['mis'] = [time(), $wat]; }); he_alarm('akstuk', 'Ama en Kofi hebben een storing. ' . $wat); return; }
+  if ($soort === 'stuk') { if (!empty($GLOBALS['AK_PROEF'])) $GLOBALS['AK_PROEF']['stuk'] = $wat; if ($gev !== 'stroom') ak_bericht($s, ['vraagjohn' => true] + $v, $D[$gev === 'ziek' ? 'NOOD' : 'NEE'][$gev === 'ziek' ? $v['GL'] : $L]); ak_doe('he_ak', function (&$x) use ($wat) { $x['mis'] = [time(), $wat]; }); ak_al_uit('akstuk', 'Ama en Kofi hebben een storing. ' . $wat); return; }
   if ($wa && $v['stem'] && ($q = ak_gevaar($hoor, $gt)) !== '' && $q !== 'ziek') { $q2 = ak_taal_van($hoor, $gt ?: $L); // een gesproken bericht horen we pas nu
     if ($q === 'nood') { ak_bericht($s, $v, $D['NOOD'][$q2]); return; }
     if ($soort !== 'gevaar') { $a = $D['GEVAAR'][$q2] . ($soort === 'antwoord' ? "\n\n" . $a : ''); if ($soort === 'onbekend') $soort = 'gevaar'; } }
@@ -348,11 +351,11 @@ function ak_werk($s, $u) {
     $t.="\n\n".ak_tg('aanbod',$L);
   }
   ak_bericht($s, ['vraagjohn' => $soort === 'onbekend'] + $v, $t);
-  if ($tek !== '') { $li = array_search($L, ['nl', 'en', 'fr', 'es', 'sw'], true); $url = 'https://happyelectra.africa/img/bot/' . $tek . '.jpg'; $bij = $D['TN'][$tek][$li] . '. ' . $D['ONT'][$li]; if ($wa) ak_wa_plaatje($s, $v, $url, $bij); else he_tg($s['t'], 'sendPhoto', ['chat_id' => $v['chat'], 'photo' => $url, 'caption' => $bij]); }
+  if ($tek !== '') { $li = array_search($L, ['nl', 'en', 'fr', 'es', 'sw'], true); $url = 'https://happyelectra.africa/img/bot/' . $tek . '.jpg'; $bij = $D['TN'][$tek][$li] . '. ' . $D['ONT'][$li]; if ($wa) ak_wa_plaatje($s, $v, $url, $bij); else ak_tg_uit($s['t'], 'sendPhoto', ['chat_id' => $v['chat'], 'photo' => $url, 'caption' => $bij]); }
   ak_doe('he_ak_s', function (&$G) use ($v, $hoor, $t, $soort) { if (isset($G['s'][$v['wie']]) && $soort !== 'onbekend') { $G['s'][$v['wie']]['h'][] = ['v' => $v['stem'] ? $hoor : $v['vraag'], 'a' => $t]; $G['s'][$v['wie']]['h'] = array_slice($G['s'][$v['wie']]['h'], -4); } });
   ak_doe('he_ak', function (&$x) use ($soort) { $d = date('Y-m-d'); if (!isset($x['tel'][$d])) $x['tel'][$d] = [0, 0]; $x['tel'][$d][$soort === 'onbekend' ? 1 : 0]++; $x['tel'] = array_slice($x['tel'], -30, null, true); });
   if (strlen($gat) > 5) { $nieuw = ak_doe('he_ak_v', function (&$x) use ($gat, $v) { if (!isset($x['v'])) $x['v'] = []; $n = ak_woorden($gat); $open = 0; foreach ($x['v'] as $q) { if (ak_woorden($q['v']) === $n) return false; if (empty($q['a'])) $open++; } if ($open >= 100) return false; $x['v'][] = ['i' => bin2hex(random_bytes(8)), 't' => time(), 'c' => $v['coach'], 'l' => $v['L'], 'v' => $gat, 'a' => '']; return true; });
-    if ($nieuw) he_alarm('akvraag', 'Er is een vraag waar Ama en Kofi geen antwoord op weten.', 86400); }
+    if ($nieuw) ak_al_uit('akvraag', 'Er is een vraag waar Ama en Kofi geen antwoord op weten.', 86400); }
 }
 
 require_once __DIR__ . '/ak_wa.php';
