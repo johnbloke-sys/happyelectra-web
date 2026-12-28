@@ -5473,6 +5473,10 @@ function erfOordeel(){
  var nee=Object.keys(h).filter(function(x){return h[x]==='nee'}), twijfel=Object.keys(h).filter(function(x){return h[x]==='?'});
  return {soort:soort, oordeel:nee.length?'past niet':(twijfel.length?'twijfel':'past'), nee:nee, twijfel:twijfel, eisen:h, zacht:zMax?(z+'/'+zMax):undefined};
 }
+function dcVertaal(zin){
+ var taal=window.curUILang();
+ return window.TRX(zin,taal==='su'?'fr':taal)||zin;
+}
 function erfNaam(x,nl){ return ({water:nl?'water op de binnenplaats':'water on the compound',waterdagen:nl?'water op bijna alle dagen':'water on almost all days',wasvrouwen:nl?'minstens 2 wasvrouwen met klanten':'at least 2 washerwomen with customers',teilen:nl?'samen minstens 40 teilen per week':'together at least 40 tubs a week',mama:nl?'mama bijna elke dag op de binnenplaats':'mama on the compound almost every day',helper:nl?'familielid van 18 jaar of ouder met eigen smartphone':'helper aged 18+ with own smartphone',eigenaar:nl?'toestemming van de eigenaar':'permission of the owner'})[x]||x; }
 /* 0.85: ticket 2 in delen achter elkaar: 1 binnenplaats, daarna houtskool en gas bij 3 verkopers, daarna 2 wasvrouwen (besluit John 01-12) */
 function dc2Tel(){ var q=HE_PERSONEN.mijn(queue()).filter(function(x){return x.rec&&x.rec.ticket==='DC-T2'&&x.rec.status!=='gestopt'}); function c(d){return q.filter(function(x){return x.rec.onderdeel===d}).length;} return {erf:c('compound'),brand:c('brandstof'),was:c('bedrijf')}; }
@@ -6481,16 +6485,16 @@ function render(){
   var myIt=qNow.filter(function(x){return x.rec&&((st.savedId&&x.rec.id===st.savedId)||(!st.savedId&&x.rec.code===st.saved))}).slice(-1)[0];
   var isSent=!!(myIt&&(myIt.hetzner||myIt.synced));
   var kBox=el('div','rbox kgroen');
-  var kH=el('h3'); kH.innerHTML=window.vinkSVG()+(nlx?'Klaar, dank je wel!':'Done, thank you!');
+  var kH=el('h3'); kH.innerHTML=window.vinkSVG()+(nlx?'Klaar, dank je wel!':dcVertaal('Done, thank you!'));
   kBox.appendChild(kH);
-  var stP=el('p',null,isSent?(nlx?'Je antwoorden zijn verstuurd.':'Your answers have been sent.'):(nlx?'Je antwoorden staan veilig op je telefoon en worden verstuurd zodra je internet hebt.':'Your answers are safely saved on your phone and will be sent when you have internet.'));
+  var stP=el('p',null,isSent?(nlx?'Je antwoorden zijn verstuurd.':dcVertaal('Your answers have been sent.')):(nlx?'Je antwoorden staan op deze telefoon. Kijk bij Mijn werkplek of ze zijn verstuurd zodra je internet hebt.':dcVertaal('Your answers are saved on this phone. When you are online, check My workspace to see if they were sent.')));
   kBox.appendChild(stP);
-  var cp=el('p'); cp.appendChild(document.createTextNode(nlx?'Jouw code: ':'Your code: ')); cp.appendChild(el('b',null,st.saved));
-  cp.appendChild(document.createTextNode(' — '+tx(T.codeUitleg)));
+  var cp=el('p'); cp.appendChild(document.createTextNode(nlx?'Jouw code:':dcVertaal('Your code:'))); cp.appendChild(document.createTextNode(' ')); cp.appendChild(el('b',null,st.saved));
+  cp.appendChild(document.createTextNode(' — '+dcVertaal(tx(T.codeUitleg))));
   kBox.appendChild(cp);
   var personen=el('div'); HE_PERSONEN.toon(personen); kBox.appendChild(personen);
   if(isAan){
-   kBox.appendChild(el('p',null,nlx?'Stuur deze code in WhatsApp naar John. Dan weet hij meteen dat het bericht van jou is.':'Send this code in WhatsApp to John. Then he knows right away the message is from you.'));
+   kBox.appendChild(el('p',null,nlx?'Stuur deze code in WhatsApp naar John. Dan weet hij meteen dat het bericht van jou is.':dcVertaal('Send this code in WhatsApp to John. Then he knows right away the message is from you.')));
    if(window.HE_VEILIG){ var hg=el('div',''); hg.innerHTML=window.HE_VEILIG.geld(); kBox.appendChild(hg); } /* 0.370 */
   }
   if(st.blok==='scout'&&st.a[244]===2) kBox.appendChild(dcDailyFeedback());
@@ -6503,23 +6507,15 @@ function render(){
   }
   if(st.lastErf&&(st.fromDC==='DC-T0'||st.fromDC==='DC-T2')){
    var eo=st.lastErf;
-   var kop=eo.oordeel==='past'?(nlx?'Deze binnenplaats past: ze voldoet aan alle eisen.':'This compound fits: it meets all the requirements.'):(eo.oordeel==='twijfel'?(nlx?'Deze binnenplaats kan passen, maar nog niet alles is zeker.':'This compound might fit, but not everything is certain yet.'):(nlx?'Deze binnenplaats past niet.':'This compound does not fit.'));
-   var uit=eo.nee.length?('<b>'+(nlx?'Dit ontbreekt:':'This is missing:')+'</b> '+eo.nee.map(function(x){return erfNaam(x,nlx)}).join(', ')+'. '):'';
-   if(eo.twijfel.length) uit+=(uit?'<br>':'')+'<b>'+(nlx?'Dit moet je nog navragen:':'Still to ask:')+'</b> '+eo.twijfel.map(function(x){return erfNaam(x,nlx)}).join(', ')+'. ';
-   var verder=st.fromDC==='DC-T0'?(eo.oordeel==='past niet'?(nlx?'Dank je! Je vergoeding voor deze tip blijft gelden. Zoek gerust een volgende binnenplaats.':'Thank you! Your fee for this tip still counts. Feel free to look for another compound.'):(nlx?'Goed gevonden! Stuur je code naar John, dan plant hij het bezoek.':'Well found! Send your code to John so he can plan the visit.')):(nlx?'Je meting is bewaard. Ga door met het volgende deel van Ticket 2.':'Your measurement is saved. Continue with the next part of Ticket 2.');
-   if(st.fromDC==='DC-T0' && eo.oordeel==='past niet'){
-     var afwijzing={
-       fr:['Cette cour ne convient pas.','Merci. Vous gardez votre rémunération pour ce signalement. Cherchez une autre cour.'],
-       es:['Este patio no cumple los requisitos.','Gracias. Conservas el pago por esta pista. Busca otro patio.'],
-       sw:['Ua huu haufai.','Asante. Bado utalipwa kwa taarifa hii. Tafuta ua mwingine.']
-     }, taal=window.curUILang(), bericht=afwijzing[taal==='su'?'fr':taal];
-     if(bericht){ kop=bericht[0]; verder=bericht[1]; }
-   }
+   var kop=eo.oordeel==='past'?(nlx?'Deze binnenplaats past: ze voldoet aan alle eisen.':dcVertaal('This compound fits: it meets all the requirements.')):(eo.oordeel==='twijfel'?(nlx?'Deze binnenplaats kan passen, maar nog niet alles is zeker.':dcVertaal('This compound might fit, but not everything is certain yet.')):(nlx?'Deze binnenplaats past niet.':dcVertaal('This compound does not fit.')));
+   var uit=eo.nee.length?('<b>'+(nlx?'Dit ontbreekt:':dcVertaal('This is missing:'))+'</b> '+eo.nee.map(function(x){return dcVertaal(erfNaam(x,nlx))}).join(', ')+'. '):'';
+   if(eo.twijfel.length) uit+=(uit?'<br>':'')+'<b>'+(nlx?'Dit moet je nog navragen:':dcVertaal('Still to ask:'))+'</b> '+eo.twijfel.map(function(x){return dcVertaal(erfNaam(x,nlx))}).join(', ')+'. ';
+   var verder=st.fromDC==='DC-T0'?(eo.oordeel==='past niet'?(nlx?'Dank je! Je vergoeding voor deze tip blijft gelden. Zoek gerust een volgende binnenplaats.':dcVertaal('Thank you! Your fee for this tip still counts. Feel free to look for another compound.')):(nlx?'Goed gevonden! Stuur je code naar John, dan plant hij het bezoek.':dcVertaal('Well found! Send your code to John so he can plan the visit.'))):(nlx?'Je meting is bewaard. Ga door met het volgende deel van Ticket 2.':dcVertaal('Your measurement is saved. Continue with the next part of Ticket 2.'));
    var ep=el('p'); ep.innerHTML='<b>'+kop+'</b>'+(uit?'<br>'+uit:'')+'<br>'+verder; kBox.appendChild(ep);
   }
   if(st.fromDC==='DC-T2'){
    var v2=dc2Volgende();
-   if(!v2) kBox.appendChild(el('p',null,nlx?'Ticket 2 is klaar (binnenplaats en 2 wasvrouwen). Stuur je code naar John voor de keuring.':'Ticket 2 is done (compound and 2 washerwomen). Send your code to John for checking.'));
+   if(!v2) kBox.appendChild(el('p',null,nlx?'Ticket 2 is klaar (binnenplaats en 2 wasvrouwen). Stuur je code naar John voor de keuring.':dcVertaal('Ticket 2 is done (compound and 2 washerwomen). Send your code to John for checking.')));
   }
   if(st.fromDC&&/^DC-T1/.test(st.fromDC)){
    var tMax=st.fromDC==='DC-T1c'?2:5, tDone=qNow.filter(function(x){return x.rec&&x.rec.ticket===st.fromDC&&x.rec.status!=='gestopt'}).length;
@@ -6532,7 +6528,7 @@ function render(){
    bHomeA.onclick=function(){ st.saved=null; st.savedId=undefined; focusPaused=true; syncFocus(); render(); window.scrollTo({top:0,behavior:'smooth'}); };
    act.appendChild(bHomeA);
   } else if(isDC){
-   var bBackT=el('button','btn primary',nlx?'◀ Terug naar mijn taken':'◀ Back to my tasks'); bBackT.type='button';
+   var bBackT=el('button','btn primary',nlx?'◀ Terug naar mijn taken':dcVertaal('◀ Back to my tasks')); bBackT.type='button';
    bBackT.onclick=function(){ st.role='scout'; st.blok='scout'; st.fromDC=undefined; st.startRij=undefined; st.dcDeel=undefined; st.tTicket=undefined; st.a={}; st.skip={}; st.saved=null; st.savedId=undefined; st.editRij=undefined; st.mLock=undefined; persist(); render(); window.scrollTo({top:0,behavior:'smooth'}); };
    act.appendChild(bBackT);
    if(st.blok==='scout'&&st.a[244]===1){
@@ -6541,7 +6537,7 @@ function render(){
     act.appendChild(bSec);
    }
    if(st.fromDC==='DC-T0'){
-    var bT=el('button','btn',nlx?'▶ Nog een erf-tip':'▶ Another compound tip'); bT.type='button';
+    var bT=el('button','btn',nlx?'▶ Nog een erf-tip':dcVertaal('▶ Another compound tip')); bT.type='button';
     bT.onclick=function(){ dcStartTip(); window.scrollTo({top:0,behavior:'smooth'}); };
     act.appendChild(bT);
    }
@@ -6552,8 +6548,8 @@ function render(){
    }
    if(st.fromDC==='DC-T2'){
     var v2b=dc2Volgende();
-    if(v2b){ var L2={brandstof:nlx?'houtskool en gas, verkoper '+v2b.nr+' van 3':'charcoal and gas, seller '+v2b.nr+' of 3',bedrijf:nlx?'wasvrouw '+v2b.nr+' van 2':'washerwoman '+v2b.nr+' of 2',compound:nlx?'de binnenplaats':'the compound'}[v2b.deel];
-     var b2=el('button','btn',(nlx?'▶ Volgend deel: ':'▶ Next part: ')+L2); b2.type='button'; b2.onclick=function(){ dc2Start(); window.scrollTo({top:0,behavior:'smooth'}); }; act.appendChild(b2); }
+    if(v2b){ var L2={brandstof:nlx?'houtskool en gas, verkoper '+v2b.nr+' van 3':'charcoal and gas, seller '+v2b.nr+' of 3',bedrijf:nlx?'wasvrouw '+v2b.nr+' van 2':dcVertaal('washerwoman '+v2b.nr+' of 2'),compound:nlx?'de binnenplaats':'the compound'}[v2b.deel];
+     var b2=el('button','btn',(nlx?'▶ Volgend deel: ':dcVertaal('▶ Next part:')+' ')+L2); b2.type='button'; b2.onclick=function(){ dc2Start(); window.scrollTo({top:0,behavior:'smooth'}); }; act.appendChild(b2); }
    }
    if(st.fromDC&&/^DC-T1/.test(st.fromDC)){
     var tMax2=st.fromDC==='DC-T1c'?2:5, tDone2=qNow.filter(function(x){return x.rec&&x.rec.ticket===st.fromDC&&x.rec.status!=='gestopt'}).length;
@@ -6571,7 +6567,7 @@ function render(){
   kBox.appendChild(act);
   wrap.appendChild(kBox);
   var kd=el('details','kopiedet');
-  kd.appendChild(el('summary',null,nlx?'Geen internet of wil je delen? Kopieer of stuur via WhatsApp':'No internet or want to share? Copy or send via WhatsApp'));
+  kd.appendChild(el('summary',null,nlx?'Geen internet of wil je delen? Kopieer of stuur via WhatsApp':dcVertaal('No internet or want to share? Copy or send via WhatsApp')));
   var kRow=el('div','eindact');
   kRow.appendChild(kopieKnop());
   if(!isAan){ var wa2=el('a','btn',tx(T.waKnop)); wa2.href=waUrl(st.saved); wa2.target='_blank'; wa2.rel='noopener'; kRow.appendChild(wa2); }
@@ -6579,14 +6575,14 @@ function render(){
   kd.appendChild(el('p','wnavuitleg',tx(T.kopieUitleg)));
   wrap.appendChild(kd);
   var ld=el('details','kopiedet');
-  ld.appendChild(el('summary',null,nlx?'Wat ik al heb ingevuld (code '+bezoekersCode()+')':'What I have filled in (code '+bezoekersCode()+')'));
+  ld.appendChild(el('summary',null,nlx?'Wat ik al heb ingevuld (code '+bezoekersCode()+')':dcVertaal('What I have filled in')+' ('+bezoekersCode()+')'));
   var ulE=el('ul','eindlijst');
   qNow.slice().reverse().slice(0,20).forEach(function(it){
    if(!it||!it.rec)return;
    var r=it.rec, dt='';
    try{ var d0=new Date(r.einde||r.start||''); if(!isNaN(d0)) dt=d0.toLocaleDateString(nlx?'nl-NL':'en-GB',{day:'2-digit',month:'2-digit'})+' '+d0.toLocaleTimeString(nlx?'nl-NL':'en-GB',{hour:'2-digit',minute:'2-digit'}); }catch(e){}
    var lbl=(T.kop[r.blok]?tx(T.kop[r.blok]):(r.ticket||r.blok||'Vragenlijst'))+(r.onderdeel?' · '+r.onderdeel:'');
-   var stLbl=(it.hetzner||it.synced)?(nlx?'verstuurd':'sent'):(nlx?'bewaard op telefoon':'saved on phone');
+   var stLbl=(it.hetzner||it.synced)?(nlx?'verstuurd':dcVertaal('sent')):(nlx?'bewaard op telefoon':dcVertaal('saved on phone'));
    var li=el('li'); li.appendChild(el('span',null,lbl+(dt?' ('+dt+')':''))); li.appendChild(el('b',null,stLbl)); ulE.appendChild(li);
   });
   if(ulE.childNodes.length) ld.appendChild(ulE);

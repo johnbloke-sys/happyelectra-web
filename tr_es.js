@@ -90,3 +90,39 @@ Object.assign(window.__TRL.es, {
   "RCD plug": "Adaptador diferencial",
   "You do not need an ideal compound. A single family or food stall will also be able to rent. An electrician checks the socket and cable first. The RCD plug can also trip without earthing. You may feel a shock first. Even a brief shock is dangerous. Groups can choose a central box. If the device or local rules require earthing, it must come first. Feel a tingle? Let go, keep others away, switch off at the fuse and call an electrician.": "No hace falta un patio ideal. Una familia o un puesto de comida también podrán alquilar. Un electricista revisa primero la toma y el cable. El adaptador diferencial puede dispararse sin tierra. Antes puedes recibir una descarga. Incluso breve, es peligrosa. Los grupos pueden elegir una caja central. Si el aparato o las normas exigen tierra, hay que instalarla primero. ¿Sientes un cosquilleo? Suelta la olla, aleja a los demás, corta la corriente en el fusible y llama a un electricista."
 });
+
+Object.assign(window.__TRL.es, {
+  "Done, thank you!": "¡Listo, gracias!",
+  "Your answers have been sent.": "Tus respuestas se han enviado.",
+  "Your answers are saved on this phone. When you are online, check My workspace to see if they were sent.": "Tus respuestas están guardadas en este teléfono. Cuando tengas conexión, comprueba el envío en Mi espacio de trabajo.",
+  "Your code:": "Tu código:",
+  "This is your personal code on this phone, with no name. Mention this code if you ever want to ask us something.": "Este código personal en este teléfono no lleva tu nombre. Indícalo si tienes alguna pregunta.",
+  "Send this code in WhatsApp to John. Then he knows right away the message is from you.": "Envía este código a John por WhatsApp para que reconozca tu mensaje.",
+  "This compound fits: it meets all the requirements.": "Este patio cumple los requisitos.",
+  "This compound might fit, but not everything is certain yet.": "Este patio podría servir. Quedan puntos por confirmar.",
+  "This compound does not fit.": "Este patio no cumple los requisitos.",
+  "This is missing:": "Falta lo siguiente:",
+  "Still to ask:": "Por confirmar:",
+  "water on the compound": "agua en el patio",
+  "water on almost all days": "agua casi todos los días",
+  "at least # washerwomen with customers": "al menos # lavanderas con clientes",
+  "together at least # tubs a week": "al menos # barreños semanales en total",
+  "mama on the compound almost every day": "Mama en el patio casi a diario",
+  "helper aged #+ with own smartphone": "un familiar de # años o más con teléfono inteligente propio",
+  "permission of the owner": "permiso del propietario",
+  "Thank you! Your fee for this tip still counts. Feel free to look for another compound.": "Gracias. Conservas el pago por esta pista. Busca otro patio.",
+  "Well found! Send your code to John so he can plan the visit.": "Envía tu código a John para organizar la visita.",
+  "Your measurement is saved. Continue with the next part of Ticket #.": "Medición guardada. Continúa con la tarea #.",
+  "◀ Back to my tasks": "◀ Volver a mis tareas",
+  "▶ Another compound tip": "▶ Proponer otro patio"
+});
+
+Object.assign(window.__TRL.es, {
+  "No internet or want to share? Copy or send via WhatsApp": "¿Sin conexión o quieres compartir? Copia o envía por WhatsApp",
+  "What I have filled in": "Mis respuestas",
+  "sent": "enviado",
+  "saved on phone": "guardado en el teléfono",
+  "▶ Next part:": "▶ Siguiente parte:",
+  "washerwoman # of #": "lavandera # de #",
+  "Ticket # is done (compound and # washerwomen). Send your code to John for checking.": "Tarea # terminada (patio y # lavanderas). Envía tu código a John para revisión."
+});

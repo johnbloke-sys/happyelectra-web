@@ -87,3 +87,39 @@ Object.assign(window.__TRL.fr, {
   "RCD plug": "Prise différentielle",
   "You do not need an ideal compound. A single family or food stall will also be able to rent. An electrician checks the socket and cable first. The RCD plug can also trip without earthing. You may feel a shock first. Even a brief shock is dangerous. Groups can choose a central box. If the device or local rules require earthing, it must come first. Feel a tingle? Let go, keep others away, switch off at the fuse and call an electrician.": "Pas besoin d’une cour idéale. Une famille seule ou un stand de restauration pourra aussi louer. Un électricien vérifie d’abord la prise et le câble. Même sans terre, la prise différentielle peut couper le courant. On peut d’abord recevoir une décharge. Même brève, elle reste dangereuse. Un coffret commun est possible en groupe. Si l’appareil ou la réglementation exige la terre, installez-la d’abord. Un picotement ? Lâchez le cuiseur, éloignez les autres, coupez au fusible et appelez un électricien."
 });
+
+Object.assign(window.__TRL.fr, {
+  "Done, thank you!": "Merci, c’est fait !",
+  "Your answers have been sent.": "Vos réponses ont été envoyées.",
+  "Your answers are saved on this phone. When you are online, check My workspace to see if they were sent.": "Vos réponses sont enregistrées sur ce téléphone. Une fois en ligne, vérifiez l’envoi dans Mon espace de travail.",
+  "Your code:": "Votre code :",
+  "This is your personal code on this phone, with no name. Mention this code if you ever want to ask us something.": "Ce code personnel sur ce téléphone ne contient pas votre nom. Donnez-le si vous avez une question.",
+  "Send this code in WhatsApp to John. Then he knows right away the message is from you.": "Envoyez ce code à John sur WhatsApp pour qu’il reconnaisse votre message.",
+  "This compound fits: it meets all the requirements.": "Cette cour remplit les conditions.",
+  "This compound might fit, but not everything is certain yet.": "Cette cour pourrait convenir. Il reste des points à vérifier.",
+  "This compound does not fit.": "Cette cour ne convient pas.",
+  "This is missing:": "Il manque :",
+  "Still to ask:": "À vérifier :",
+  "water on the compound": "de l’eau dans la cour",
+  "water on almost all days": "de l’eau presque tous les jours",
+  "at least # washerwomen with customers": "au moins # laveuses avec des clients",
+  "together at least # tubs a week": "au moins # bassines par semaine au total",
+  "mama on the compound almost every day": "la présence de Mama presque chaque jour",
+  "helper aged #+ with own smartphone": "une personne de la famille de # ans ou plus avec son propre smartphone",
+  "permission of the owner": "l’accord du propriétaire",
+  "Thank you! Your fee for this tip still counts. Feel free to look for another compound.": "Merci. Vous gardez votre rémunération pour ce signalement. Cherchez une autre cour.",
+  "Well found! Send your code to John so he can plan the visit.": "Envoyez votre code à John pour organiser la visite.",
+  "Your measurement is saved. Continue with the next part of Ticket #.": "Mesure enregistrée. Continuez la tâche #.",
+  "◀ Back to my tasks": "◀ Retour à mes tâches",
+  "▶ Another compound tip": "▶ Signaler une autre cour"
+});
+
+Object.assign(window.__TRL.fr, {
+  "No internet or want to share? Copy or send via WhatsApp": "Sans internet ou envie de partager ? Copiez ou envoyez via WhatsApp",
+  "What I have filled in": "Mes réponses",
+  "sent": "envoyé",
+  "saved on phone": "enregistré sur le téléphone",
+  "▶ Next part:": "▶ Suite :",
+  "washerwoman # of #": "laveuse # sur #",
+  "Ticket # is done (compound and # washerwomen). Send your code to John for checking.": "Tâche # terminée (cour et # laveuses). Envoyez votre code à John pour vérification."
+});

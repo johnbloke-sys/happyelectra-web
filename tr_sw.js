@@ -89,3 +89,39 @@ Object.assign(window.__TRL.sw, {
   "RCD plug": "Plagi ya kinga dhidi ya uvujaji wa umeme",
   "You do not need an ideal compound. A single family or food stall will also be able to rent. An electrician checks the socket and cable first. The RCD plug can also trip without earthing. You may feel a shock first. Even a brief shock is dangerous. Groups can choose a central box. If the device or local rules require earthing, it must come first. Feel a tingle? Let go, keep others away, switch off at the fuse and call an electrician.": "Huhitaji ua kamili. Familia moja au kibanda cha chakula pia kitaweza kukodisha. Fundi umeme hukagua soketi na kebo kwanza. Hata bila ardhi plagi ya kinga inaweza kukata umeme. Unaweza kupigwa na umeme kwanza. Hata kwa muda mfupi ni hatari. Vikundi vinaweza kuchagua sanduku la pamoja. Ikiwa kifaa au sheria zinahitaji mfumo wa ardhi, uweke kwanza. Unahisi mshtuko? Achia jiko, zuia wengine kuligusa, zima umeme kwenye fyuzi na umwite fundi umeme."
 });
+
+Object.assign(window.__TRL.sw, {
+  "Done, thank you!": "Asante, umemaliza!",
+  "Your answers have been sent.": "Majibu yako yametumwa.",
+  "Your answers are saved on this phone. When you are online, check My workspace to see if they were sent.": "Majibu yako yamehifadhiwa kwenye simu hii. Ukipata intaneti, angalia katika eneo lako la kazi kama yametumwa.",
+  "Your code:": "Msimbo wako:",
+  "This is your personal code on this phone, with no name. Mention this code if you ever want to ask us something.": "Huu ni msimbo wako kwenye simu hii bila jina. Taja msimbo huu ukiwa na swali.",
+  "Send this code in WhatsApp to John. Then he knows right away the message is from you.": "Mtumie John msimbo huu kwa WhatsApp ili atambue ujumbe wako.",
+  "This compound fits: it meets all the requirements.": "Ua huu unatimiza masharti.",
+  "This compound might fit, but not everything is certain yet.": "Ua huu unaweza kufaa. Kuna mambo ya kuthibitisha.",
+  "This compound does not fit.": "Ua huu haufai.",
+  "This is missing:": "Kinachokosekana:",
+  "Still to ask:": "Uliza pia:",
+  "water on the compound": "maji uani",
+  "water on almost all days": "maji karibu kila siku",
+  "at least # washerwomen with customers": "angalau wafua nguo # wenye wateja",
+  "together at least # tubs a week": "angalau mabeseni # kwa wiki kwa pamoja",
+  "mama on the compound almost every day": "Mama uani karibu kila siku",
+  "helper aged #+ with own smartphone": "mtu wa familia mwenye miaka # au zaidi na simu janja yake",
+  "permission of the owner": "ruhusa ya mwenye nyumba",
+  "Thank you! Your fee for this tip still counts. Feel free to look for another compound.": "Asante. Bado utalipwa kwa taarifa hii. Tafuta ua mwingine.",
+  "Well found! Send your code to John so he can plan the visit.": "Mtumie John msimbo wako kupanga ziara.",
+  "Your measurement is saved. Continue with the next part of Ticket #.": "Kipimo kimehifadhiwa. Endelea na kazi ya #.",
+  "◀ Back to my tasks": "◀ Rudi kwenye kazi zangu",
+  "▶ Another compound tip": "▶ Taarifa ya ua mwingine"
+});
+
+Object.assign(window.__TRL.sw, {
+  "No internet or want to share? Copy or send via WhatsApp": "Huna intaneti au unataka kushiriki? Nakili au tuma kwa WhatsApp",
+  "What I have filled in": "Majibu yangu",
+  "sent": "yametumwa",
+  "saved on phone": "yamehifadhiwa kwenye simu",
+  "▶ Next part:": "▶ Sehemu inayofuata:",
+  "washerwoman # of #": "mfuaji # kati ya #",
+  "Ticket # is done (compound and # washerwomen). Send your code to John for checking.": "Kazi ya # imekamilika (ua na wafua nguo #). Mtumie John msimbo wako kwa ukaguzi."
+});
