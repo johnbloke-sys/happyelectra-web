@@ -1,0 +1,268 @@
+"""python3 tests/alles.py [--snel] [--fotos MAP]. Linux, PHP en Playwright."""
+import argparse
+import ctypes
+import errno
+import itertools
+import json
+import re
+import shutil
+import socket
+import subprocess
+import time
+from collections import defaultdict
+from contextlib import contextmanager
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+from playwright.sync_api import Error, sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+TALEN = ('nl', 'en', 'fr', 'es', 'sw')
+FOUTEN = defaultdict(list)
+
+
+def fout(plek, melding):
+    FOUTEN[str(melding).splitlines()[0][:155]].append(str(plek))
+
+
+def geen_verbind(server=False):
+    """Linux seccomp, ook voor subprocessen van PHP. De server mag wel luisteren."""
+    lib = ctypes.CDLL('libseccomp.so.2')
+    lib.seccomp_init.restype = ctypes.c_void_p
+    ctx = ctypes.c_void_p(lib.seccomp_init(0x7fff0000))  # SCMP_ACT_ALLOW
+    blokkade = [b'connect', b'io_uring_setup']
+    if not server:
+        blokkade += [b'socket', b'sendto', b'sendmsg', b'sendmmsg']
+    for naam in blokkade:
+        nr = lib.seccomp_syscall_resolve_name(naam)
+        if nr < 0 or lib.seccomp_rule_add(ctx, 0x50000 | errno.EPERM, nr, 0):
+            raise RuntimeError('Netwerkfilter mislukt')
+    if lib.seccomp_load(ctx):
+        raise RuntimeError('Netwerkfilter niet actief')
+
+
+def php():
+    bestanden = sorted(ROOT.rglob('*.php'))
+    tests = [p for p in bestanden if ROOT / 'tests' in p.parents]
+    for vlag, groep in [(['-l'], bestanden), ([], tests)]:
+        for pad in groep:
+            try:
+                r = subprocess.run(['php', *vlag, str(pad)], cwd=ROOT, timeout=30,
+                                   preexec_fn=geen_verbind, capture_output=True, text=True)
+                if r.returncode or r.stderr or re.search(r'(?m)^(Warning|Fatal error|Parse error):', r.stdout):
+                    fout(pad.relative_to(ROOT), (r.stderr or r.stdout).strip() or f'exit {r.returncode}')
+            except subprocess.TimeoutExpired:
+                fout(pad, 'PHP duurde langer dan 30 seconden')
+    print(f'PHP {len(bestanden)} bestanden, {len(tests)} tests', flush=True)
+
+
+@contextmanager
+def server():
+    with socket.socket() as s:
+        s.bind(('127.0.0.1', 0))
+        adres = '127.0.0.1:' + str(s.getsockname()[1])
+    with subprocess.Popen(['php', '-S', adres], cwd=ROOT, stderr=subprocess.DEVNULL,
+                          preexec_fn=lambda: geen_verbind(server=True)) as proc:
+        try:
+            for _ in range(100):
+                if proc.poll() is not None:
+                    raise RuntimeError('PHP-server gestopt')
+                try:
+                    with socket.create_connection(('127.0.0.1', int(adres.split(':')[1])), .1):
+                        break
+                except OSError:
+                    time.sleep(.025)
+            yield 'http://' + adres
+        finally:
+            proc.terminate()
+
+
+METING = """() => {
+ const fouten = [], breedte = innerWidth;
+ const zichtbaar = e => e.checkVisibility({opacityProperty:true,visibilityProperty:true})
+    && e.offsetWidth > 1 && e.offsetHeight > 1;
+ const naam = e => e.id || e.className || e.innerText?.trim().slice(0,30) || e.tagName;
+ if (document.documentElement.scrollWidth > breedte)
+   fouten.push('pagina te breed ' + document.documentElement.scrollWidth);
+ const paneel = ['#earncity','#panelfocus','#sitekaart'].map(s=>document.querySelector(s))
+   .find(e=>e && zichtbaar(e)) || document.body;
+ for (const e of paneel.querySelectorAll('button, [role=button], a.btn, a.advbtn, a.r2btn, a.pil, summary, input[type=submit], input[type=button], label.btn, h1,h2,h3,p,img,table,input,select,textarea')) {
+   if (!zichtbaar(e)) continue;
+   const r=e.getBoundingClientRect();
+   if (e.matches('button,[role=button],a,summary,input[type=submit],input[type=button],label.btn') && r.height < 43.99)
+     fouten.push('knop ' + naam(e) + ' ' + r.height.toFixed(1) + 'px');
+   if (r.left < -1 || r.right > breedte+1) {
+     let ouder=e.parentElement;
+     while(ouder && getComputedStyle(ouder).overflowX==='visible') ouder=ouder.parentElement;
+     if(!ouder || ouder===document.body || ouder===document.documentElement)
+       fouten.push('buiten rand ' + naam(e));
+   }
+ }
+ return [fouten,paneel.innerText,[...paneel.querySelectorAll('a[href]')].filter(zichtbaar).map(a=>a.href)];
+}"""
+
+
+def meet(p, plek, woorden):
+    p.evaluate('() => document.fonts.ready.then(()=>true)')
+    fouten, tekst, links = p.evaluate(METING)
+    if not tekst.strip():
+        fout(plek, 'leeg scherm')
+    for melding in set(fouten):
+        fout(plek, melding)
+    for woord in set(woorden.findall(tekst)):
+        fout(plek, 'verboden woord ' + woord)
+    for href in set(links):
+        url = urlsplit(href)
+        if url.netloc != urlsplit(p.url).netloc:
+            continue
+        pad = ROOT / unquote(url.path).lstrip('/')
+        if pad.is_dir():
+            pad /= 'index.html'
+        if not pad.is_file():
+            fout(plek, 'dode link ' + url.path)
+        elif url.fragment and url.path == urlsplit(p.url).path:
+            ok = p.evaluate("""h=>!!(document.getElementById(h)||document.getElementsByName(h).length
+                ||window.__heRouter?.isRole?.(h) || window.__heRouter?.routes?.[h]
+                ||(h==='donate' && window.__heRouter?.isRole('give-nl'))
+                ||(h==='contact' && document.querySelector('#contactjump'))
+                ||(h==='film' && window.__openFilm))""", unquote(url.fragment))
+            if not ok:
+                fout(plek, 'onbekend anker #' + url.fragment)
+
+
+@contextmanager
+def pagina(browser, basis, geval, plaats, taak=False):
+    breed, taal, thema, terug = geval
+    ctx = browser.new_context(viewport={'width': breed, 'height': 844}, locale=taal,
+                              color_scheme=thema, service_workers='block')
+    ctx.set_default_timeout(3500)
+
+    def filter_url(route):
+        req = route.request
+        pad = unquote(urlsplit(req.url).path).lower()
+        if not req.url.startswith(basis + '/'):
+            route.fulfill(status=204)
+        elif '.php' in pad or req.method != 'GET' or pad.startswith('/wash/'):
+            route.fulfill(json={'ok': True, 'binnen': False, 'start': False})
+        else:
+            route.continue_()
+
+    ctx.route('**/*', filter_url)
+    ctx.route_web_socket('**/*', lambda ws: ws.close())
+    data = {'electraTheme': thema}
+    if terug:
+        data.update(wash_visitor_code='"TST1"', he_prof_v1=json.dumps(
+            dict(a=1, n=15, l=2, c=dict(earn=6, prices=4, wash=3, rules=2))))
+    if taak:
+        data.update(wash_scoutcode='"TST1"', wash_wijk='"Test"')
+    ctx.add_init_script('Object.assign(localStorage,' + json.dumps(data) + ')')
+    p = ctx.new_page()
+    p.on('pageerror', lambda e: fout(plaats[0], 'JavaScript ' + str(e)))
+    p.on('console', lambda m: fout(plaats[0], 'console ' + m.text) if m.type == 'error' else None)
+    p.on('response', lambda r: fout(plaats[0], f'{r.status} {urlsplit(r.url).path}') if r.status >= 400 else None)
+    try:
+        yield p
+    finally:
+        ctx.close()
+
+
+def schermen(browser, basis, geval, woorden, fotos):
+    breed, taal, thema, terug = geval
+    label = f'{breed}-{taal}-{thema}-' + ('terug' if terug else 'nieuw')
+    plek = [label]
+    with pagina(browser, basis, geval, plek) as p:
+        for naam, pad, selector in [
+            ('start', '/', '#start3'), ('contact', '', '#hecontact'),
+            ('taken', '#earn', '#earncity'), ('rondkijken', '#look-around', 'body.hf-meer'),
+            ('doneren', '#donate', '#roledia'), ('privacy', '/privacy/', '#taalknop'),
+            ('voeding', '/lifestyle/', '#app'), ('lopen', '/runners/', '#app'),
+            ('werkplaats', '/beheer/', 'input[type=password]')]:
+            plek[0] = label + '/' + naam
+            try:
+                if pad.startswith('/'):
+                    p.goto(f'{basis}{pad}?lang={taal}', wait_until='domcontentloaded')
+                elif pad:
+                    p.evaluate('h=>location.hash=h', pad)
+                else:
+                    p.locator('#contactjump').click()
+                p.locator(selector).first.wait_for()
+                p.wait_for_timeout(200)
+                meet(p, plek[0], woorden)
+                if fotos and naam == 'start':
+                    p.screenshot(path=fotos / (label+'.png'))
+            except Error as e:
+                fout(plek[0], f'{selector} {e}')
+
+
+def bezoek(p, stad, foto, woorden, plek):
+    q = p.locator('#washwrap')
+    p.locator('#rdgo').click()
+    q.locator('.trow').filter(has=p.locator('.tcode', has_text=re.compile(r'DC-T2$'))).click()
+    q.locator('.tstart').click()
+    for nr in range(1, 26):
+        if q.locator('.save button.primary:visible').count():
+            q.locator('.save button.primary:visible').first.click()
+            break
+        k = q.locator('.knob').last
+        k.wait_for()
+        meet(p, f'{plek}/vraag {nr}', woorden)
+        if k.locator('input[type=file]').count():
+            if foto:
+                k.locator('input[type=file]').set_input_files(ROOT / 'icon-192.png')
+            else:
+                k.locator('input[type=file] ~ button').first.click()
+            q.locator('.save button.primary').first.wait_for()
+        elif k.locator('input').count():
+            k.locator('input').first.fill('1234')
+            k.locator('button.tvbtn').click()
+        else:
+            k.locator('[aria-pressed]').first.click()
+    q.locator('.kgroen h3', has_text='Klaar').wait_for()
+    p.wait_for_function("!document.body.classList.contains('kvnieuw')")
+    meet(p, plek+'/Klaar', woorden)
+    opgeslagen = p.evaluate("""()=>{const r=JSON.parse(localStorage.wash_q).at(-1).rec;
+        const a=r.antwoorden.find(x=>x.rij===274);
+        return [r.stad,r.ticket,!!a,!!a?.foto]}""")
+    if opgeslagen != [stad, 'DC-T2', True, foto]:
+        fout(plek, f'onjuist opgeslagen {opgeslagen}')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--snel', action='store_true')
+    parser.add_argument('--fotos', type=Path)
+    args = parser.parse_args()
+    start = time.monotonic()
+    php()
+    lijst = re.search(r'Schrijf nooit: ([^.]+)', (ROOT/'AGENTS.md').read_text())[1]
+    woorden = re.compile(r'\b(?:'+'|'.join(map(re.escape, lijst.split(', ')))+r')\b', re.I)
+    gevallen = list(itertools.product([320, 390, 1300, 1460], TALEN, ['light','dark'], [False, True]))
+    if args.snel:
+        gevallen = [(320,'nl','light',False), (390,'en','dark',True), (1300,'es','dark',False),
+                    (1460,'fr','light',False), (1460,'sw','dark',True)]
+    with server() as basis, sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=shutil.which('chromium'),
+            args=['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1', '--disable-background-networking',
+                  '--proxy-server=http://127.0.0.1:1', '--proxy-bypass-list=127.0.0.1'])
+        for geval in gevallen:
+            schermen(browser, basis, geval, woorden, args.fotos)
+            if not args.snel and geval[-1] and geval[2]=='dark':
+                print('Gemeten', *geval[:2], flush=True)
+        for stad, foto in itertools.product(['kumasi','kitale'], [False,True]):
+            plek = stad + (' met foto' if foto else ' zonder foto')
+            with pagina(browser, basis, (390,'nl','light',True), [plek], taak=True) as p:
+                try:
+                    p.goto(f'{basis}/?lang=nl#i-am-data-collector/{stad}')
+                    bezoek(p, stad, foto, woorden, plek)
+                except Error as e:
+                    fout(plek, str(e))
+        browser.close()
+    for melding, plekken in sorted(FOUTEN.items()):
+        print(f'FOUT {plekken[0]} {melding} ({len(plekken)}×)')
+    print('FOUT' if FOUTEN else 'GOED', len(gevallen)*9, 'schermen, 4 erfbezoeken,',
+          round(time.monotonic()-start), 'seconden')
+    return int(bool(FOUTEN))
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
