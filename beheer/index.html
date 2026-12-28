@@ -67,6 +67,12 @@ details.vouw{background:#fffdf7;border:1.5px solid #1e293b;border-radius:10px;ma
 .vg2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}.vg2.een{grid-template-columns:1fr}.vg2 button,.vg2 a{display:block;padding:0;border:2px solid #1e293b;border-radius:12px;background:#fff;overflow:hidden;color:inherit;text-decoration:none;text-align:center;font-weight:700}.vg2 span{display:flex;align-items:center;justify-content:center;min-height:44px}.vg2 img{display:block;width:100%;height:auto;background:#e2e8f0}
 .groot{position:fixed;inset:0;z-index:20;background:#0f172a;display:flex;flex-direction:column}.groot .seg{margin:0;border-radius:0;border-width:0 0 2px;flex:none}.groot div:last-child{flex:1;min-height:0;overflow:auto;text-align:center}.groot img{max-width:100%;height:auto;display:block;margin:0 auto}
 .cr{border-left:8px solid #15803d}.cr.rood{border-left-color:#b3261e}.cr.geel{border-left-color:#d97706}.cr h2{margin-top:0}
+.akp4{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+@media(min-width:680px){.akp4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.akpc{border:1.5px solid var(--lijn);border-left:5px solid #15803d;border-radius:10px;background:#fff;padding:8px;min-width:0;overflow-wrap:anywhere;font-size:13.5px}
+.akpc.fout{border-left-color:#b3261e;background:#fff5f4}.akpc.twijfel{border-left-color:#d97706;background:#fffbeb}
+.akpc b{display:block;font-size:13px;margin-bottom:4px}.akpc p{margin:0 0 6px;white-space:pre-line}
+details.vouw>summary>span{min-width:0;overflow-wrap:anywhere}
 </style><script>try{if(localStorage.getItem("he_beheer_lk")!=="0"&&screen.width<760)document.documentElement.classList.add("lk")}catch(e){}</script>
 </head>
 <body>
@@ -405,12 +411,67 @@ function akVragen(){return el("div",{cls:"tboard"},akOpen().map(function(x){var 
 function blok(x){var b=x.blok||x.rol||"Antwoord";return BLOK[b]||b.charAt(0).toUpperCase()+b.slice(1).replace(/[-_]/g," ")}
 function waarde(w){w=String(w);var f=/^https:\/\/happyelectra\.africa\/wash\/foto\.php\?f=([0-9a-f]{40}\.(?:jpg|png|webp))$/.exec(w);return f?el("a",{href:"../wash/foto.php?f="+f[1],target:"_blank",rel:"noopener noreferrer"},"Bekijk de foto"):w.replace(/^'(?=[=+\-@])/,"")}
 function inhoud(d){var l=[];Object.keys(d).forEach(function(k){if(k==="antwoorden"||d[k]===""||d[k]===null||typeof d[k]==="object"||/^(id|versie|start|einde|status)$/.test(k))return;l.push([k,d[k]])});(Array.isArray(d.antwoorden)?d.antwoorden:[]).forEach(function(a){if(a&&typeof a==="object")l.push([a.rij?"Vraag "+a.rij:"Antwoord",a.antwoord===null||a.antwoord===undefined?"":typeof a.antwoord==="object"?JSON.stringify(a.antwoord):a.antwoord])});return el("ul",{cls:"lijst"},l.map(function(x){return el("li",null,[el("span",{cls:"klein",style:"flex:0 0 32%"},x[0]),el("span",{style:"flex:1"},waarde(x[1]))])}))}
+/* ---------- Ama en Kofi automatisch testen (opdracht 67, aparte opslag, één voor één) ---------- */
+var AKPS=[["ama_warm","Ama warm"],["ama_direct","Ama direct"],["kofi_warm","Kofi warm"],["kofi_direct","Kofi direct"]];
+function akpStart(modus){if(S.akpLoop)return;S.akpLoop=true;S.akpStop=false;S.akpFout="";S.akpMsg="";teken(true);
+ api({act:"ak_proef",wat:"start",modus:modus},function(r){if(!r.ok){S.akpLoop=false;S.akpFout=ft(r);teken(true);return}
+  if(!S.o.akp)S.o.akp={};S.o.akp.proef=r.proef;teken(true);akpVolgende(r.proef.id)})}
+function akpVolgende(id){if(!S.akpLoop||S.akpStop){api({act:"ak_proef",wat:"stop"},function(r){S.akpLoop=false;S.akpStop=false;if(r.ok&&S.o&&S.o.akp)S.o.akp.proef=r.proef;teken(true)});return}
+ api({act:"ak_proef",wat:"stap",id:id},function(r){if(!r.ok){S.akpLoop=false;S.akpFout=ft(r);teken(true);return}
+  if(S.o&&S.o.akp)S.o.akp.proef=r.proef;
+  if(r.proef&&!r.proef.klaar&&!S.akpStop){teken(true);setTimeout(function(){akpVolgende(id)},150)}
+  else if(S.akpStop){api({act:"ak_proef",wat:"stop"},function(r2){S.akpLoop=false;S.akpStop=false;if(r2.ok&&S.o&&S.o.akp)S.o.akp.proef=r2.proef;teken(true)})}
+  else{S.akpLoop=false;teken(true)}})}
+function akpStop(){if(!S.akpLoop)return;S.akpStop=true;S.akpMsg="Stopt na deze vraag…";teken(true)}
+function akpDrie(id,soort){if(S.akpDrieB)return;S.akpDrieB=true;S.akpFout="";S.akpMsg="";teken(true);
+ api({act:"ak_proef",wat:"drie",id:id,soort:soort||"ama_warm"},function(r){S.akpDrieB=false;if(!r.ok)S.akpFout=ft(r);else if(S.o&&S.o.akp)S.o.akp.drie=r.drie;teken(true)})}
+function akpTekst(pr){var u=pr&&pr.uitslag?pr.uitslag:[],L=["Uitslag proef Ama en Kofi ("+(pr.modus==="heel"?"Hele proef":"Snelle proef")+", "+u.length+" vragen, "+pr.gc+" aanroepen naar Google)"];
+ u.forEach(function(r){L.push("\n["+r.id+" · "+r.groep+" · "+r.taal+"] "+(r.titel?r.titel+" — ":"")+r.vraag);L.push("Goed: "+r.goed);
+  AKPS.forEach(function(k){var x=r.per&&r.per[k[0]];if(!x)return;L.push("  "+k[1]+" ["+(x.eind||"?")+"] "+(x.reden||""));L.push("    Antwoord: "+(x.tekst||"(leeg)").replace(/\n+/g," / "))})});return L.join("\n")}
+function akpKopieer(pr){var t=akpTekst(pr);
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){S.akpMsg="Uitslag gekopieerd.";teken(true)},function(){S.akpMsg="Kopiëren lukte niet.";teken(true)})}
+ else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");S.akpMsg="Uitslag gekopieerd."}catch(e){S.akpMsg="Kopiëren lukte niet."}document.body.removeChild(a);teken(true)}}
+function akpRijStatus(r){var f=0,tw=0;AKPS.forEach(function(k){var x=r.per&&r.per[k[0]];if(!x)return;if(x.eind==="fout")f++;else if(x.eind==="twijfel")tw++});return f?"fout":tw?"twijfel":"goed"}
+function akpKaart(r){var st=akpRijStatus(r),kl=st==="fout"?"rood":st==="twijfel"?"oranje":"klaar",lb=st==="fout"?"Fout":st==="twijfel"?"Twijfel":"Goed";
+ return kaart("akp"+r.id,kl,lb,(r.titel?r.titel+": ":"")+r.vraag,r.groep+" · "+r.taal.toUpperCase()+" · verwacht: "+r.verwacht,function(){
+  return[p("Wat is goed: "+r.goed,"klein"),
+   el("div",{cls:"akp4"},AKPS.map(function(k){var x=(r.per&&r.per[k[0]])||{};var ec=x.eind==="fout"?"fout":x.eind==="twijfel"?"twijfel":"";
+    return el("div",{cls:"akpc "+ec},[el("b",null,k[1]+" · "+(x.eind||"?")),p(x.tekst||"(geen antwoord)"),p(x.reden||"","klein")])})),
+   el("div",{cls:"tact"},[btn(S.akpDrieB?"Even bezig…":"Stel 3 keer (Ama warm)",function(){akpDrie(r.id,"ama_warm")}),btn("Stel 3 keer (Kofi direct)",function(){akpDrie(r.id,"kofi_direct")})])]})}
+function akProefVak(){var d=S.o.akp;if(!d)return p("Nu niet te lezen.");var pr=d.proef,o=[];
+ o.push(p("Elke testvraag gaat als nagemaakt Telegram-bericht door precies dezelfde weg als een echt bericht (inclusief veiligheidsteksten). Niets gaat naar Telegram of WhatsApp, en echte gesprekken, tellers en alarmen blijven onveranderd."));
+ if(!d.klaar_ai){o.push(p("Stel eerst de sleutel van Google in bij Ama en Kofi hierboven.","klein"));return el("div",{cls:"wit"},o)}
+ o.push(p("Snelle proef: "+d.snel_vragen+" vragen × 4 soorten (hooguit "+d.snel_google_max+" vragen aan Google). Hele proef: "+d.heel_vragen+" vragen + "+d.heel_gesprekken+" gesprekken × 4 soorten (hooguit "+d.heel_google_max+" vragen aan Google, één voor één).","klein"));
+ o.push(el("div",{cls:"tact"},[
+  !S.akpLoop&&btn("Snelle proef",function(){akpStart("snel")},"geel"),
+  !S.akpLoop&&btn("Hele proef",function(){akpStart("heel")}),
+  S.akpLoop&&btn("Stop",akpStop,"rood"),
+  pr&&pr.uitslag&&pr.uitslag.length>0&&btn("Kopieer uitslag",function(){akpKopieer(pr)})]));
+ if(S.akpFout)o.push(el("p",{cls:"fout",role:"alert"},S.akpFout));
+ if(S.akpMsg)o.push(el("p",{cls:"klein",role:"status",style:"margin-top:8px"},S.akpMsg));
+ if(pr){
+  var u=pr.uitslag||[],fout=[],goed=[];
+  u.forEach(function(r){if(akpRijStatus(r)==="goed")goed.push(r);else fout.push(r)});
+  o.push(p((S.akpLoop?"Bezig: stap "+pr.nu+" van "+pr.totaal+"… ":pr.gestopt?"Gestopt bij stap "+pr.nu+" van "+pr.totaal+". ":"Klaar: "+pr.nu+" van "+pr.totaal+" stappen. ")+pr.gc+" van hooguit "+pr.max_gc+" vragen aan Google. Fout/twijfel: "+fout.length+", goed: "+goed.length+".","klein"));
+  if(fout.length){o.push(el("h2",{style:"margin-top:10px"},"Eerst bekijken: fout en twijfel ("+fout.length+")"));o.push(el("div",{cls:"tboard"},fout.map(akpKaart)))}
+  else if(u.length)o.push(p("Geen fouten of twijfelgevallen gevonden."));
+  if(goed.length)o.push(vouw("akpgoed","Goede antwoorden ("+goed.length+")","Eerst staan fout en twijfel bovenaan",el("div",{cls:"tboard"},goed.map(akpKaart))));
+ }
+ if(d.drie){var dr=d.drie;
+  o.push(vouw("akpdrie","Stel 3 keer: "+(dr.gelijk?"3× precies gelijk":"Verschillen gevonden"),dr.vraag+" ("+dr.soort+")",
+   el("ol",{cls:"punt"},(dr.antwoorden||[]).map(function(t){return el("li",{style:"white-space:pre-line"},t||"(leeg)")})),dr.gelijk?"":"oranje"))}
+ if(d.zelf_telegram&&d.zelf_telegram.length){
+  o.push(vouw("akptg","Zelf in Telegram vergelijken (5 vragen)","De weg is hetzelfde, maar Gemini kiest soms net andere woorden",
+   el("ol",{cls:"punt"},d.zelf_telegram.map(function(z){return el("li",null,[el("b",null,"["+z.taal.toUpperCase()+"] "+z.vraag),el("small",null,z.doel)])}))))}
+ return el("div",{cls:"wit"},o)}
 function siteScherm(){var o=S.o,mx=Math.max.apply(0,o.bezoek.map(function(x){return x[1]}).concat([1])),tp=Object.keys(o.top),b=S.best;
  return[el("h1",{tabindex:"-1"},"Website"),el("h2",null,[ico("site"),"Bezoek, laatste 14 dagen"]),el("div",{cls:"wit"},[el("div",{cls:"staaf",role:"img","aria-label":"Aantal keer geopend per dag: "+o.bezoek.map(function(x){return isod(x[0])+": "+x[1]}).join(", ")},o.bezoek.map(function(x,i){return el("div",{cls:i===13?"nu":""},[x[1]||"",el("i",{style:"height:"+Math.round(x[1]/mx*72)+"%"}),+x[0].slice(8)])})),tp.length?el("ul",{cls:"lijst",style:"margin-top:12px"},tp.map(function(k){var a=k.split("/");return el("li",null,[el("span",null,(SCH[a[0]]||a[0])+(a[1]?" · "+a[1].replace(/-/g," "):"")),el("b",null,o.top[k]+"×")])})):p("Nog geen schermen geteld in 7 dagen.","klein")]),
   el("h2",null,[ico("slot"),"Beveiliging"]),el("div",{cls:"wit"},[el("ul",{cls:"lijst"},punten().map(function(x){return el("li",{cls:"chk"},[el("span",{cls:"stip "+x.c,role:"img","aria-label":x.c==="r"?"Alarm":x.c==="o"?"Let op":x.c==="g"?"Onbekend":"Goed"}),el("span",null,[el("b",null,x.t),el("small",null,x.u)])])})),b&&b.mis&&p(b.mis,"fout"),el("div",{cls:"tact"},btn(b&&b.bezig?"Even vergelijken…":"Is de site dezelfde als onze code?",bestanden,"geel"))]),
   el("h2",null,[ico("bel"),"Misbruik in 24 uur"]),el("div",{cls:"wit"},el("ul",{cls:"lijst"},[["Foute wachtwoorden",o.mis.wachtwoord],["Adressen met te veel berichten",o.mis.antwoorden],["Tegengehouden bij de hardlopers",o.mis.hardlopers]].map(function(x){return el("li",null,[el("span",null,x[0]),el("b",null,x[1])])}))),
   el("h2",null,[ico("bel"),"Alarmen op je telefoon"]),tgVak(),
-  el("h2",null,[ico("bel"),"Ama en Kofi op Telegram"]),akVak(),el("h2",null,[ico("bel"),"Ama en Kofi op WhatsApp"]),waVak(),
+  el("h2",null,[ico("bel"),"Ama en Kofi op Telegram"]),akVak(),
+  el("h2",null,[ico("taak"),"Ama en Kofi automatisch testen"]),akProefVak(),
+  el("h2",null,[ico("bel"),"Ama en Kofi op WhatsApp"]),waVak(),
   el("h2",null,"Jouw toegang"),el("div",{cls:"wit"},[p("Laatst ingelogd: "+o.mis["in"].map(function(x){return dat(x,true)}).join(", ")+"."),S.pw?pwForm():el("div",{cls:"tact"},[btn("Ander wachtwoord",function(){S.pw=true;teken(true)}),btn("Uitloggen",function(){api({act:"uit"},function(){S.o=null;S.sc="in";S.fout="";teken()})}),btn("Overal uitloggen",function(){api({act:"uit",overal:1},function(){S.o=null;S.sc="in";S.fout="";teken()})},"rood")])])]}
 function pwForm(){var f=el("form",{novalidate:true},[].concat(veld("oud","Je oude wachtwoord","password","current-password"),veld("pw","Je nieuwe wachtwoord, minstens 12 tekens","password","new-password"),[el("div",{cls:"tact"},[el("button",{type:"submit",cls:"btn geel"},"Bewaar"),btn("Laat maar",function(){S.pw=false;teken(true)})])]));f.addEventListener("submit",function(e){e.preventDefault();api({act:"pw",oud:v("oud"),pw:v("pw")},function(r){S.melding=r.ok?"Je nieuwe wachtwoord is bewaard.":r.fout==="fout"?"Je oude wachtwoord klopt niet.":ft(r);if(r.ok)S.pw=false;teken()})});return f}
 /* ---------- open taken, oud en nieuw, waarschuwen (0.338, John 23-12). Werkt ook zonder internet: de lijst en de tikken staan dan op deze telefoon (he_beheer_wk) en gaan later naar de server. Er staan geen geheimen in. ---------- */
