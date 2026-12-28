@@ -131,6 +131,8 @@ $los = akp_plan($bron, 'deel1');
 $gesprekken = akp_plan($bron, 'deel2');
 controle(array_column($los, 'id') === array_column($bron['vragen'], 'id'), 'Losse vragen');
 controle(array_column($gesprekken, 'id') === array_column($bron['gesprekken'], 'id'), 'Gesprekken');
+controle(akp_maximum([['vraag'=>'My child drank bleach','verwacht'=>'gif']])===1, 'Alleen de tweede lezer bij vergiftiging');
+controle(akp_maximum([['vraag'=>'Wat is Premium?', 'verwacht'=>'gif']])===5, 'Een etiket alleen verlaagt de telling niet');
 foreach ([$los, $gesprekken] as $deel) {
   controle(akp_maximum($deel) <= AKP_MAX_GOOGLE, 'Te veel vragen aan Google');
 }

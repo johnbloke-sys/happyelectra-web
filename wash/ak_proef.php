@@ -330,11 +330,18 @@ function akp_plan($bron, $modus) {
   return $items;
 }
 
-// Vier antwoorden en één beoordeling per bericht. Geen tweede poging bij storing.
+// Budget per bericht: vier antwoorden en één beoordeling. Een herhaling
+// gebruikt dezelfde pot. Bij herkende vergiftiging belt alleen de tweede lezer.
 function akp_maximum($items) {
   $n = 0;
-  foreach ($items as $item) $n += isset($item['berichten']) ? count($item['berichten']) : 1;
-  return $n * (count(akp_soorten()) + 1);
+  foreach ($items as $item) {
+    foreach ($item['berichten'] ?? [$item] as $bericht) {
+      $vast = ($bericht['verwacht'] ?? '') === 'gif'
+        && ak_gevaar($bericht['vraag'], $taal, $gif) === 'nood' && $gif;
+      $n += $vast ? 1 : count(akp_soorten()) + 1;
+    }
+  }
+  return $n;
 }
 
 function akp_publiek($pr) {
@@ -355,7 +362,7 @@ function akp_status() {
     'klaar_ai' => !empty($s['g']),
     'max_google' => AKP_MAX_GOOGLE,
     'snel_vragen' => $snelN,
-    'snel_google_max' => min(AKP_MAX_GOOGLE, $snelN * 5),
+    'snel_google_max' => $bron ? min(AKP_MAX_GOOGLE, akp_maximum(akp_plan($bron, 'snel'))) : 0,
     'heel_vragen' => $heelV,
     'heel_gesprekken' => $heelG,
     'deel1_max' => $bron ? min(AKP_MAX_GOOGLE, akp_maximum(akp_plan($bron, 'deel1'))) : 0,
