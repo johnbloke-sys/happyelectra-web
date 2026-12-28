@@ -7,11 +7,14 @@
   if (window.__HE_POSTS_INIT) return;
   window.__HE_POSTS_INIT = true;
 
-  /* Schakelaar voor hartje en reacties: staat uit tot Codex de serverkant aansluit. */
+  /* Schakelaars voor hartje en reacties: standaard uit tot Codex de beveiliging heeft nagekeken en Claude ze aanzet. */
   window.HE_POSTS_CFG = window.HE_POSTS_CFG || { likes: false, reacties: false };
 
   var PAGE_SIZE = 10;
   var SEEN_KEY = 'he_posts_seen_v1';
+  var DEV_KEY = 'he_post_dev_v1';
+  var LIKED_KEY = 'he_post_likes_v1';
+  var POSTS_API = 'wash/posts.php';
 
   var UI = {
     nl: {
@@ -30,10 +33,20 @@
       plaatjeOk: 'Plaatje klaar',
       startFilm: 'Start de film',
       reacties: 'Reacties',
-      keuring: 'Reacties zijn zichtbaar na keuring.',
+      keuring: 'Reacties zijn pas zichtbaar na keuring.',
       hartje: 'Vind ik leuk',
       opende: 'Gedeelde post',
-      datum: 'Stand'
+      datum: 'Stand',
+      naam: 'Voornaam (hoeft niet)',
+      schrijf: 'Schrijf een korte reactie (max 300 tekens)',
+      stuur: 'Verstuur',
+      verzonden: 'Bedankt! Je reactie wordt eerst nagekeken.',
+      teLang: 'Maximaal 300 tekens.',
+      teSnel: 'Even rustig aan: maximaal 5 reacties per uur.',
+      fout: 'Versturen lukte nu niet. Probeer het later nog eens.',
+      laden: 'Even laden…',
+      geenReacties: 'Nog geen reacties.',
+      anoniem: 'Bezoeker'
     },
     en: {
       kop: 'Explore more',
@@ -51,10 +64,20 @@
       plaatjeOk: 'Image ready',
       startFilm: 'Start film',
       reacties: 'Comments',
-      keuring: 'Comments appear after review.',
+      keuring: 'Comments only appear after review.',
       hartje: 'Like',
       opende: 'Shared post',
-      datum: 'Date'
+      datum: 'Date',
+      naam: 'First name (optional)',
+      schrijf: 'Write a short comment (max 300 characters)',
+      stuur: 'Send',
+      verzonden: 'Thank you! Your comment will be reviewed first.',
+      teLang: 'Maximum 300 characters.',
+      teSnel: 'Please wait: maximum 5 comments per hour.',
+      fout: 'Could not send right now. Please try again later.',
+      laden: 'Loading…',
+      geenReacties: 'No comments yet.',
+      anoniem: 'Visitor'
     },
     fr: {
       kop: 'Découvrir plus',
@@ -75,7 +98,17 @@
       keuring: 'Les commentaires apparaissent après vérification.',
       hartje: 'J’aime',
       opende: 'Message partagé',
-      datum: 'Date'
+      datum: 'Date',
+      naam: 'Prénom (facultatif)',
+      schrijf: 'Écrivez un court commentaire (max 300 caractères)',
+      stuur: 'Envoyer',
+      verzonden: 'Merci ! Votre commentaire sera vérifié avant affichage.',
+      teLang: 'Maximum 300 caractères.',
+      teSnel: 'Patientez : 5 commentaires maximum par heure.',
+      fout: 'Envoi impossible pour le moment. Réessayez plus tard.',
+      laden: 'Chargement…',
+      geenReacties: 'Pas encore de commentaires.',
+      anoniem: 'Visiteur'
     },
     es: {
       kop: 'Descubre más',
@@ -96,7 +129,17 @@
       keuring: 'Los comentarios aparecen tras revisión.',
       hartje: 'Me gusta',
       opende: 'Publicación compartida',
-      datum: 'Fecha'
+      datum: 'Fecha',
+      naam: 'Nombre (opcional)',
+      schrijf: 'Escribe un comentario breve (máx. 300 caracteres)',
+      stuur: 'Enviar',
+      verzonden: '¡Gracias! Tu comentario se revisará primero.',
+      teLang: 'Máximo 300 caracteres.',
+      teSnel: 'Espera un poco: máximo 5 comentarios por hora.',
+      fout: 'No se pudo enviar ahora. Inténtalo más tarde.',
+      laden: 'Cargando…',
+      geenReacties: 'Aún no hay comentarios.',
+      anoniem: 'Visitante'
     },
     sw: {
       kop: 'Gundua zaidi',
@@ -117,7 +160,17 @@
       keuring: 'Maoni huonekana baada ya ukaguzi.',
       hartje: 'Penda',
       opende: 'Chapisho lililoshirikiwa',
-      datum: 'Tarehe'
+      datum: 'Tarehe',
+      naam: 'Jina la kwanza (si lazima)',
+      schrijf: 'Andika maoni mafupi (herufi 300 au chini)',
+      stuur: 'Tuma',
+      verzonden: 'Asante! Maoni yako yatakaguliwa kwanza.',
+      teLang: 'Herufi 300 pekee.',
+      teSnel: 'Subiri kidogo: maoni 5 pekee kwa saa.',
+      fout: 'Imeshindwa kutuma sasa. Jaribu tena baadaye.',
+      laden: 'Inapakia…',
+      geenReacties: 'Hakuna maoni bado.',
+      anoniem: 'Mgeni'
     }
   };
 
@@ -482,6 +535,88 @@
           + '<circle cx="144" cy="144" r="24" fill="#1e8a4a" stroke="#ffffff" stroke-width="4"/>'
           + '</svg>';
 
+      case 'gezinnen':
+        return '<svg viewBox="0 0 480 260" role="img" aria-label="Five families starting one by one">'
+          + bgWarm
+          + '<rect x="0" y="196" width="480" height="64" fill="#8a5a3a"/>'
+          + [0, 1, 2, 3, 4].map(function (i) {
+              var x = 44 + i * 86;
+              var aan = i === 0;
+              return '<g transform="translate(' + x + ' 120)">'
+                + '<rect x="0" y="20" width="60" height="58" rx="4" fill="' + (aan ? '#ffd34d' : '#fffdf7') + '" stroke="#1b2350" stroke-width="4"/>'
+                + '<path d="M-6 22l36-26 36 26z" fill="' + (aan ? '#1e8a4a' : '#23406b') + '" stroke="#1b2350" stroke-width="4" stroke-linejoin="round"/>'
+                + '<text x="30" y="56" text-anchor="middle" fill="#1b2350" font-family="system-ui,sans-serif" font-weight="900" font-size="22">' + (i + 1) + '</text>'
+                + '</g>';
+            }).join('')
+          + '<path d="M88 86h284" stroke="#1b2350" stroke-width="4" stroke-dasharray="8 6"/>'
+          + '<path d="M362 76l16 10-16 10" fill="none" stroke="#1b2350" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+          + '</svg>';
+
+      case 'elektra':
+        return '<svg viewBox="0 0 480 260" role="img" aria-label="Electrician checking socket and RCD">'
+          + '<rect width="480" height="260" fill="#eef3fc"/>'
+          + '<rect x="82" y="42" width="136" height="176" rx="18" fill="#e0a019" stroke="#1b2350" stroke-width="5"/>'
+          + '<rect x="104" y="64" width="92" height="52" rx="8" fill="#1b2350"/>'
+          + '<text x="150" y="98" text-anchor="middle" fill="#ffd34d" font-family="system-ui,sans-serif" font-weight="800" font-size="24">OK</text>'
+          + '<circle cx="150" cy="162" r="28" fill="#ffffff" stroke="#1b2350" stroke-width="4"/>'
+          + '<line x1="150" y1="162" x2="164" y2="146" stroke="#1b2350" stroke-width="4" stroke-linecap="round"/>'
+          + '<path d="M218 160h74" fill="none" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>'
+          + '<rect x="292" y="66" width="108" height="128" rx="16" fill="#ffffff" stroke="#1b2350" stroke-width="5"/>'
+          + '<circle cx="346" cy="114" r="26" fill="#f6f3ec" stroke="#1b2350" stroke-width="4"/>'
+          + '<circle cx="336" cy="114" r="5" fill="#1b2350"/><circle cx="356" cy="114" r="5" fill="#1b2350"/>'
+          + '<path d="M326 164l12 12 24-24" fill="none" stroke="#1e8a4a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'
+          + '</svg>';
+
+      case 'zon12':
+        return '<svg viewBox="0 0 480 260" role="img" aria-label="Strong sun at 12 noon">'
+          + bgBlauw
+          + '<circle cx="240" cy="76" r="42" fill="#ffd34d" stroke="#ffffff" stroke-width="4"/>'
+          + '<text x="240" y="84" text-anchor="middle" fill="#1b2350" font-family="system-ui,sans-serif" font-weight="900" font-size="24">12:00</text>'
+          + '<path d="M240 124v34" stroke="#ffd34d" stroke-width="6" stroke-linecap="round"/>'
+          + '<path d="M226 146l14 14 14-14" fill="none" stroke="#ffd34d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+          + '<rect x="128" y="168" width="224" height="58" rx="8" fill="#1b2350" stroke="#ffffff" stroke-width="4"/>'
+          + '<path d="M184 168v58M240 168v58M296 168v58M128 197h224" stroke="#8fa3d9" stroke-width="2.5"/>'
+          + '</svg>';
+
+      case 'pers':
+        return '<svg viewBox="0 0 480 260" role="img" aria-label="Hand press and clothesline">'
+          + bgWarm + sunRays
+          + '<path d="M40 76q200 28 400 0" fill="none" stroke="#1b2350" stroke-width="4"/>'
+          + '<rect x="92" y="84" width="52" height="56" rx="6" fill="#2a78d6" stroke="#1b2350" stroke-width="3"/>'
+          + '<rect x="164" y="88" width="52" height="56" rx="6" fill="#1e8a4a" stroke="#1b2350" stroke-width="3"/>'
+          + '<g transform="translate(318 154)">'
+          + '<rect x="-46" y="14" width="92" height="62" rx="10" fill="#ffffff" stroke="#1b2350" stroke-width="5"/>'
+          + '<line x1="0" y1="-34" x2="0" y2="14" stroke="#1b2350" stroke-width="8" stroke-linecap="round"/>'
+          + '<line x1="-38" y1="-34" x2="38" y2="-34" stroke="#c0392b" stroke-width="8" stroke-linecap="round"/>'
+          + '<path d="M-24 44q12 10 24 0t24 0" fill="none" stroke="#2a78d6" stroke-width="4"/>'
+          + '</g></svg>';
+
+      case 'pan':
+        return '<svg viewBox="0 0 480 260" role="img" aria-label="Stainless steel pot without coating">'
+          + '<rect width="480" height="260" fill="#eef3fc"/>'
+          + '<rect x="0" y="200" width="480" height="60" fill="#d9a86c"/>'
+          + '<g transform="translate(240 144)">'
+          + '<rect x="-92" y="-36" width="184" height="94" rx="16" fill="#cfd8e3" stroke="#1b2350" stroke-width="5"/>'
+          + '<rect x="-118" y="-14" width="26" height="18" rx="6" fill="#1b2350"/>'
+          + '<rect x="92" y="-14" width="26" height="18" rx="6" fill="#1b2350"/>'
+          + '<rect x="-98" y="-50" width="196" height="16" rx="8" fill="#9fb0c4" stroke="#1b2350" stroke-width="4"/>'
+          + '<rect x="-24" y="-68" width="48" height="18" rx="8" fill="#1b2350"/>'
+          + '<line x1="-62" y1="-16" x2="-62" y2="38" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.7"/>'
+          + '</g></svg>';
+
+      case 'maan':
+        return '<svg viewBox="0 0 480 260" role="img" aria-label="Running with the new moon">'
+          + bgNavy
+          + '<circle cx="360" cy="68" r="34" fill="#ffd34d"/>'
+          + '<circle cx="376" cy="60" r="30" fill="#1b2350"/>'
+          + '<circle cx="110" cy="54" r="4" fill="#ffffff"/><circle cx="176" cy="40" r="3" fill="#ffffff"/><circle cx="268" cy="72" r="3" fill="#ffffff"/>'
+          + '<path d="M0 198h480v62H0z" fill="#17633e"/>'
+          + '<path d="M0 220h480" stroke="#ffd34d" stroke-width="4" stroke-dasharray="18 12"/>'
+          + '<g transform="translate(186 122)" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none">'
+          + '<circle cx="12" cy="-38" r="14" fill="#ffffff" stroke="none"/>'
+          + '<path d="M6 -20l-6 40 30 20 8 30M0 20l-26 20-16 24M6 -8l30 8 16-12M6 -8l-24 10-14 18"/>'
+          + '</g></svg>';
+
       default:
         return '<svg viewBox="0 0 480 200" role="img" aria-label="Hi Happy Electra">'
           + bgWarm + sunRays + '</svg>';
@@ -519,17 +654,70 @@
       + '.hep-deelbtn svg,.hep-ico-btn svg{width:18px;height:18px;flex:none}'
       + '.hep-deelmenu{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-radius:12px;background:rgba(42,120,214,.09);border:1.5px solid rgba(42,120,214,.4)}'
       + '.hep-deelmenu a,.hep-deelmenu button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 12px;border:1.5px solid var(--line,#1b2350);border-radius:10px;background:var(--panel,#fff);color:var(--ink,#1d2433);font:700 14.5px/1.2 inherit;text-decoration:none;cursor:pointer;flex:1 1 120px;box-sizing:border-box}'
-      + '.hep-reacties{padding:10px 12px;border-radius:12px;border:1.5px dashed var(--line,#9aa7b8);font-size:14.5px}'
+      + '.hep-ico-btn.hep-liked{border-color:#c0392b;color:#c0392b}'
+      + '.hep-ico-btn.hep-liked svg path{fill:currentColor}'
+      + '.hep-reacties{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:12px;border:1.5px solid var(--line,#9aa7b8);background:rgba(27,35,80,.03);font-size:15px}'
+      + '.hep-rlist{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}'
+      + '.hep-ritem{padding:8px 10px;border-radius:10px;background:var(--panel,#fff);border:1px solid rgba(27,35,80,.14)}'
+      + '.hep-rmeta{font-size:13px;font-weight:700;color:var(--muted,#5a5f6e);margin:0 0 4px}'
+      + '.hep-rtekst{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}'
+      + '.hep-rform{display:flex;flex-direction:column;gap:8px}'
+      + '.hep-rform input,.hep-rform textarea{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1.5px solid var(--line,#9aa7b8);border-radius:10px;background:var(--panel,#fff);color:var(--ink,#1d2433);font:15px/1.4 inherit}'
+      + '.hep-rform textarea{min-height:80px;resize:vertical}'
+      + '.hep-rfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}'
+      + '.hep-rcnt{font-size:13px;color:var(--muted,#5a5f6e)}'
+      + '.hep-rbtn{min-height:44px;padding:8px 16px;border:2px solid #1b2350;border-radius:10px;background:#1b2350;color:#fff;font:700 15px/1.2 inherit;cursor:pointer}'
+      + '.hep-rstatus{margin:0;font-size:14px;font-weight:700}'
       + '.hep-meerbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:16px 0 0;padding:12px 18px;border:2px solid var(--line,#1b2350);border-radius:14px;background:var(--panel,#fff);color:var(--ink,#1d2433);font:800 17px/1.2 inherit;cursor:pointer;box-sizing:border-box}'
-      + '#heposts button:focus-visible,#heposts a:focus-visible{outline:3px solid #2a78d6;outline-offset:2px}'
+      + '#heposts button:focus-visible,#heposts a:focus-visible,#heposts input:focus-visible,#heposts textarea:focus-visible{outline:3px solid #2a78d6;outline-offset:2px}'
       + ':root[data-theme="dark"] .hep-kaart{background:#1b2238;border-color:#4e5f87;color:#f1efe8}'
       + ':root[data-theme="dark"] .hep-kaart.hep-groot{background:#2d2614;border-color:#e0a019;color:#f1efe8}'
       + ':root[data-theme="dark"] .hep-ververs,:root[data-theme="dark"] .hep-deelbtn,:root[data-theme="dark"] .hep-ico-btn,:root[data-theme="dark"] .hep-meerbtn,:root[data-theme="dark"] .hep-deelmenu a,:root[data-theme="dark"] .hep-deelmenu button{background:#232c47;border-color:#8fa3c7;color:#f1efe8}'
-      + ':root[data-theme="dark"] .hep-kop p{color:#c3c8d6}'
-      + '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hep-kaart{background:#1b2238;border-color:#4e5f87;color:#f1efe8}:root:not([data-theme="light"]) .hep-kaart.hep-groot{background:#2d2614;border-color:#e0a019;color:#f1efe8}:root:not([data-theme="light"]) .hep-ververs,:root:not([data-theme="light"]) .hep-deelbtn,:root:not([data-theme="light"]) .hep-ico-btn,:root:not([data-theme="light"]) .hep-meerbtn,:root:not([data-theme="light"]) .hep-deelmenu a,:root:not([data-theme="light"]) .hep-deelmenu button{background:#232c47;border-color:#8fa3c7;color:#f1efe8}:root:not([data-theme="light"]) .hep-kop p{color:#c3c8d6}}'
+      + ':root[data-theme="dark"] .hep-ico-btn.hep-liked{border-color:#ff795d;color:#ff795d}'
+      + ':root[data-theme="dark"] .hep-reacties{background:rgba(255,255,255,.04);border-color:#4e5f87}'
+      + ':root[data-theme="dark"] .hep-ritem,:root[data-theme="dark"] .hep-rform input,:root[data-theme="dark"] .hep-rform textarea{background:#232c47;border-color:#64789e;color:#f1efe8}'
+      + ':root[data-theme="dark"] .hep-rbtn{background:#e0a019;border-color:#e0a019;color:#1d2433}'
+      + ':root[data-theme="dark"] .hep-kop p,:root[data-theme="dark"] .hep-rmeta,:root[data-theme="dark"] .hep-rcnt{color:#c3c8d6}'
+      + '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hep-kaart{background:#1b2238;border-color:#4e5f87;color:#f1efe8}:root:not([data-theme="light"]) .hep-kaart.hep-groot{background:#2d2614;border-color:#e0a019;color:#f1efe8}:root:not([data-theme="light"]) .hep-ververs,:root:not([data-theme="light"]) .hep-deelbtn,:root:not([data-theme="light"]) .hep-ico-btn,:root:not([data-theme="light"]) .hep-meerbtn,:root:not([data-theme="light"]) .hep-deelmenu a,:root:not([data-theme="light"]) .hep-deelmenu button{background:#232c47;border-color:#8fa3c7;color:#f1efe8}:root:not([data-theme="light"]) .hep-ico-btn.hep-liked{border-color:#ff795d;color:#ff795d}:root:not([data-theme="light"]) .hep-reacties{background:rgba(255,255,255,.04);border-color:#4e5f87}:root:not([data-theme="light"]) .hep-ritem,:root:not([data-theme="light"]) .hep-rform input,:root:not([data-theme="light"]) .hep-rform textarea{background:#232c47;border-color:#64789e;color:#f1efe8}:root:not([data-theme="light"]) .hep-rbtn{background:#e0a019;border-color:#e0a019;color:#1d2433}:root:not([data-theme="light"]) .hep-kop p,:root:not([data-theme="light"]) .hep-rmeta,:root:not([data-theme="light"]) .hep-rcnt{color:#c3c8d6}}'
       + '@media (prefers-reduced-motion:reduce){#heposts,#heposts *{transition:none!important;animation:none!important}}'
       + '@media (max-width:350px){.hep-kaart{padding:12px}.hep-cta{flex:1 1 0;min-width:0;padding:8px 10px}.hep-deelbtn{flex:none;padding:8px 10px}}';
     document.head.appendChild(s);
+  }
+
+  function getDeviceId() {
+    try {
+      var cur = localStorage.getItem(DEV_KEY);
+      if (cur && /^[0-9a-f]{32}$/.test(cur)) return cur;
+      var hex = '';
+      if (window.crypto && crypto.getRandomValues) {
+        var b = new Uint8Array(16);
+        crypto.getRandomValues(b);
+        for (var i = 0; i < b.length; i++) hex += b[i].toString(16).padStart(2, '0');
+      } else {
+        for (var j = 0; j < 32; j++) hex += Math.floor(Math.random() * 16).toString(16);
+      }
+      localStorage.setItem(DEV_KEY, hex);
+      return hex;
+    } catch (e) {
+      return '00000000000000000000000000000000';
+    }
+  }
+
+  function loadLiked() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(LIKED_KEY) || '[]');
+      return Array.isArray(raw) ? raw : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function setLikedLocal(postId, on) {
+    var list = loadLiked();
+    var idx = list.indexOf(postId);
+    if (on && idx < 0) list.push(postId);
+    if (!on && idx >= 0) list.splice(idx, 1);
+    try { localStorage.setItem(LIKED_KEY, JSON.stringify(list)); } catch (e) {}
   }
 
   function loadSeen() {
@@ -562,10 +750,12 @@
   }
 
   function postShareUrl(id, l) {
+    var path = (location.pathname || '/').replace(/index\.html$/i, '');
+    if (path.charAt(path.length - 1) !== '/') path += '/';
     var base = location.origin && location.origin !== 'null'
-      ? (location.origin + location.pathname)
+      ? (location.origin + path)
       : 'https://happyelectra.africa/';
-    return base + '?lang=' + encodeURIComponent(l) + '&post=' + encodeURIComponent(id);
+    return base + 'posts/p/' + encodeURIComponent(id) + '.html?lang=' + encodeURIComponent(l);
   }
 
   function wrapLines(str, maxChars, maxLines) {
@@ -692,8 +882,45 @@
     order: [],
     shown: PAGE_SIZE,
     lang: '',
-    seenObs: null
+    seenObs: null,
+    likes: {},
+    rcounts: {},
+    statsLoaded: false
   };
+
+  function updateCountBadges() {
+    var root = document.getElementById('heposts');
+    if (!root) return;
+    root.querySelectorAll('.hep-kaart').forEach(function (card) {
+      var id = card.dataset.postId;
+      if (!id) return;
+      var lcnt = card.querySelector('.hep-lcnt');
+      if (lcnt) {
+        var n = Number(state.likes[id] || 0);
+        lcnt.textContent = n >= 1 ? String(n) : '';
+      }
+      var rcnt = card.querySelector('.hep-rcnt-badge');
+      if (rcnt) {
+        var rn = Number(state.rcounts[id] || 0);
+        rcnt.textContent = rn >= 1 ? ' (' + rn + ')' : '';
+      }
+    });
+  }
+
+  function loadServerStats() {
+    var cfg = window.HE_POSTS_CFG || { likes: false, reacties: false };
+    if ((!cfg.likes && !cfg.reacties) || state.statsLoaded) return;
+    state.statsLoaded = true;
+    fetch(POSTS_API, { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || !j.ok) return;
+        state.likes = j.likes && typeof j.likes === 'object' ? j.likes : {};
+        state.rcounts = j.reacties && typeof j.reacties === 'object' ? j.reacties : {};
+        updateCountBadges();
+      })
+      .catch(function () {});
+  }
 
   function initOrder(shuffle) {
     var posts = Array.isArray(window.HE_POSTS) ? window.HE_POSTS.slice() : [];
@@ -780,37 +1007,217 @@
 
     /* Plek voor hartje (achter schakelaar, standaard uit). Toon nooit '0 likes'. */
     if (cfg.likes) {
-      var likeCount = Number(post.likes || 0);
+      var likeCount = Number(state.likes[post.id] || 0);
+      var isLiked = loadLiked().indexOf(post.id) >= 0;
       var lbtn = document.createElement('button');
       lbtn.type = 'button';
-      lbtn.className = 'hep-ico-btn';
+      lbtn.className = 'hep-ico-btn' + (isLiked ? ' hep-liked' : '');
       lbtn.setAttribute('aria-label', t.hartje);
-      lbtn.setAttribute('aria-pressed', 'false');
+      lbtn.setAttribute('aria-pressed', String(isLiked));
       lbtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15 3.5 9a4.6 4.6 0 0 1 8.5-2.4A4.6 4.6 0 0 1 20.5 9c0 6-8.5 11.5-8.5 11.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>';
       var lspan = document.createElement('span');
+      lspan.className = 'hep-lcnt';
       if (likeCount >= 1) lspan.textContent = String(likeCount);
       lbtn.appendChild(lspan);
+      var likeBusy = false;
+      lbtn.onclick = function () {
+        if (likeBusy) return;
+        likeBusy = true;
+        fetch(POSTS_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ act: 'like', post: post.id, toestel: getDeviceId() })
+        })
+          .then(function (r) { return r.json().catch(function () { return null; }); })
+          .then(function (j) {
+            likeBusy = false;
+            if (!j || !j.ok) return;
+            var on = Boolean(j.liked);
+            var n = Number(j.likes || 0);
+            state.likes[post.id] = n;
+            setLikedLocal(post.id, on);
+            lbtn.classList.toggle('hep-liked', on);
+            lbtn.setAttribute('aria-pressed', String(on));
+            lspan.textContent = n >= 1 ? String(n) : '';
+          })
+          .catch(function () { likeBusy = false; });
+      };
       acties.appendChild(lbtn);
     }
 
     /* Plek voor reacties (achter schakelaar, standaard uit). Zichtbaar na keuring. */
     var reactieBox = null;
     if (cfg.reacties) {
+      var rCount = Number(state.rcounts[post.id] || 0);
       var rbtn = document.createElement('button');
       rbtn.type = 'button';
       rbtn.className = 'hep-ico-btn';
       rbtn.setAttribute('aria-expanded', 'false');
-      rbtn.textContent = t.reacties;
+      var rLabel = document.createElement('span');
+      rLabel.textContent = t.reacties;
+      var rBadge = document.createElement('span');
+      rBadge.className = 'hep-rcnt-badge';
+      if (rCount >= 1) rBadge.textContent = ' (' + rCount + ')';
+      rbtn.appendChild(rLabel);
+      rbtn.appendChild(rBadge);
+
       reactieBox = document.createElement('div');
       reactieBox.className = 'hep-reacties';
       reactieBox.hidden = true;
+
+      var rListWrap = document.createElement('div');
+      var rList = document.createElement('ul');
+      rList.className = 'hep-rlist';
+      var rEmpty = document.createElement('p');
+      rEmpty.style.margin = '0';
+      rEmpty.textContent = t.laden;
+      rListWrap.appendChild(rEmpty);
+      rListWrap.appendChild(rList);
+      reactieBox.appendChild(rListWrap);
+
       var rp = document.createElement('p');
       rp.style.margin = '0';
+      rp.className = 'hep-rcnt';
       rp.textContent = t.keuring;
       reactieBox.appendChild(rp);
+
+      var rForm = document.createElement('form');
+      rForm.className = 'hep-rform';
+      var rNaam = document.createElement('input');
+      rNaam.type = 'text';
+      rNaam.maxLength = 40;
+      rNaam.autocomplete = 'given-name';
+      rNaam.placeholder = t.naam;
+      rNaam.setAttribute('aria-label', t.naam);
+
+      var rTekst = document.createElement('textarea');
+      rTekst.maxLength = 300;
+      rTekst.rows = 3;
+      rTekst.placeholder = t.schrijf;
+      rTekst.setAttribute('aria-label', t.schrijf);
+
+      var rFoot = document.createElement('div');
+      rFoot.className = 'hep-rfoot';
+      var rCnt = document.createElement('span');
+      rCnt.className = 'hep-rcnt';
+      rCnt.textContent = '0 / 300';
+      rTekst.oninput = function () {
+        var len = Array.from(rTekst.value).length;
+        rCnt.textContent = len + ' / 300';
+      };
+
+      var rSend = document.createElement('button');
+      rSend.type = 'submit';
+      rSend.className = 'hep-rbtn';
+      rSend.textContent = t.stuur;
+
+      rFoot.appendChild(rCnt);
+      rFoot.appendChild(rSend);
+
+      var rStatus = document.createElement('p');
+      rStatus.className = 'hep-rstatus';
+      rStatus.setAttribute('role', 'status');
+
+      rForm.appendChild(rNaam);
+      rForm.appendChild(rTekst);
+      rForm.appendChild(rFoot);
+      rForm.appendChild(rStatus);
+      reactieBox.appendChild(rForm);
+
+      var rLoaded = false;
+      function loadPostComments() {
+        rLoaded = true;
+        rEmpty.hidden = false;
+        rEmpty.textContent = t.laden;
+        rList.textContent = '';
+        fetch(POSTS_API + '?post=' + encodeURIComponent(post.id), { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (j) {
+            if (!j || !j.ok || !Array.isArray(j.reacties)) {
+              rEmpty.textContent = t.geenReacties;
+              return;
+            }
+            state.rcounts[post.id] = j.reacties.length;
+            rBadge.textContent = j.reacties.length >= 1 ? ' (' + j.reacties.length + ')' : '';
+            if (!j.reacties.length) {
+              rEmpty.hidden = false;
+              rEmpty.textContent = t.geenReacties;
+              return;
+            }
+            rEmpty.hidden = true;
+            j.reacties.forEach(function (item) {
+              var li = document.createElement('li');
+              li.className = 'hep-ritem';
+              var meta = document.createElement('p');
+              meta.className = 'hep-rmeta';
+              meta.textContent = (item.n || t.anoniem) + (item.d ? ' · ' + item.d : '');
+              var txt = document.createElement('p');
+              txt.className = 'hep-rtekst';
+              txt.textContent = String(item.x || '');
+              li.appendChild(meta);
+              li.appendChild(txt);
+              rList.appendChild(li);
+            });
+          })
+          .catch(function () { rEmpty.textContent = t.geenReacties; });
+      }
+
+      var rBusy = false;
+      rForm.onsubmit = function (ev) {
+        ev.preventDefault();
+        if (rBusy) return;
+        var val = rTekst.value.trim();
+        var len = Array.from(val).length;
+        if (len < 2) return;
+        if (len > 300) {
+          rStatus.textContent = t.teLang;
+          return;
+        }
+        rBusy = true;
+        rSend.disabled = true;
+        rStatus.textContent = '';
+        fetch(POSTS_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            act: 'reactie',
+            post: post.id,
+            naam: rNaam.value.trim(),
+            tekst: val,
+            taal: l
+          })
+        })
+          .then(function (r) {
+            return r.json().catch(function () { return null; }).then(function (j) {
+              return { status: r.status, data: j };
+            });
+          })
+          .then(function (res) {
+            rBusy = false;
+            rSend.disabled = false;
+            if (res.data && res.data.ok) {
+              rTekst.value = '';
+              rCnt.textContent = '0 / 300';
+              rStatus.textContent = t.verzonden;
+            } else if (res.status === 429 || (res.data && res.data.fout === 'druk')) {
+              rStatus.textContent = t.teSnel;
+            } else if (res.data && res.data.fout === 'lang') {
+              rStatus.textContent = t.teLang;
+            } else {
+              rStatus.textContent = t.fout;
+            }
+          })
+          .catch(function () {
+            rBusy = false;
+            rSend.disabled = false;
+            rStatus.textContent = t.fout;
+          });
+      };
+
       rbtn.onclick = function () {
         reactieBox.hidden = !reactieBox.hidden;
         rbtn.setAttribute('aria-expanded', String(!reactieBox.hidden));
+        if (!reactieBox.hidden && !rLoaded) loadPostComments();
       };
       acties.appendChild(rbtn);
     }
@@ -972,6 +1379,7 @@
       }, { threshold: 0.5 });
       lijst.querySelectorAll('.hep-kaart').forEach(function (el) { state.seenObs.observe(el); });
     }
+    loadServerStats();
   }
 
   window.__renderPosts = render;
