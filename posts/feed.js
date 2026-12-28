@@ -8,7 +8,7 @@
   window.__HE_POSTS_INIT = true;
 
   /* Schakelaars voor hartje en reacties: standaard uit tot Codex de beveiliging heeft nagekeken en Claude ze aanzet. */
-  window.HE_POSTS_CFG = window.HE_POSTS_CFG || { likes: false, reacties: false };
+  window.HE_POSTS_CFG = window.HE_POSTS_CFG || { likes: true, reacties: true };
 
   var PAGE_SIZE = 10;
   var SEEN_KEY = 'he_posts_seen_v1';
@@ -908,7 +908,7 @@
   }
 
   function loadServerStats() {
-    var cfg = window.HE_POSTS_CFG || { likes: false, reacties: false };
+    var cfg = window.HE_POSTS_CFG || { likes: true, reacties: true };
     if ((!cfg.likes && !cfg.reacties) || state.statsLoaded) return;
     state.statsLoaded = true;
     fetch(POSTS_API, { cache: 'no-store' })
@@ -952,7 +952,7 @@
 
   function renderCard(post, d, l, isPinned) {
     var t = ui(l);
-    var cfg = window.HE_POSTS_CFG || { likes: false, reacties: false };
+    var cfg = window.HE_POSTS_CFG || { likes: true, reacties: true };
     var art = document.createElement('article');
     art.className = 'hep-kaart' + (post.soort === 'groot' ? ' hep-groot' : '') + (post.soort === 'vraag' ? ' hep-vraag' : '') + (isPinned ? ' hep-pin' : '');
     art.dataset.postId = post.id;

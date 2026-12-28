@@ -32,3 +32,7 @@ Lees dit eerst. John beslist. Claude verdeelt het werk, kijkt alles na en zet he
 
 ## Klaar
 Schrijf in de pull request, in het Nederlands: wat is er veranderd, wat is getest, en wat is NIET gelukt of niet getest. Twijfel je over een keuze? Zet er een meerkeuzevraag voor John bij. Schrijf nooit dat John akkoord is.
+
+21. Draai voor elke pull request `python3 tests/alles.py --snel` en zet de uitslag in de pull request, ook als iets fout gaat. Bestaat de test al, vul die dan aan. Schrijf geen tweede test voor hetzelfde.
+22. Voor alle combinaties gebruik je `python3 tests/alles.py`. Met `--fotos /tmp/startschermen` bewaar je de schermfoto's. Gebruik Linux met libseccomp2, PHP CLI, Python 3.12 en Playwright met Chromium. De installatie staat in `.github/workflows/vaste-test.yml`.
+23. Alleen Claude gebruikt `tests/versie.py` voor de versie en datum. Zonder `--schrijf` toont het programma alleen het plan.

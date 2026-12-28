@@ -1,0 +1,119 @@
+<?php
+// Draai met php tests/ak_eten.php. Alleen lokaal lezen, geen netwerk of echte berichten.
+if (PHP_SAPI !== 'cli') exit;
+require_once __DIR__ . '/../wash/ak_wa.php';
+
+function controle($ok, $zin) {
+  if (!$ok) throw new RuntimeException($zin);
+}
+
+function lees_test($zin, $wa = false, $coach = 'ama', $veld = 'text') {
+  $g = [];
+  $u = ['message'=>['chat'=>['id'=>'1', 'type'=>'private']]];
+  if ($wa) $u['wa'] = ['sleutel'=>'1', 'naar'=>''];
+  $lees = $wa ? 'ak_wa_lees' : 'ak_lees';
+  if ($coach === 'kofi') {
+    $u['message']['text'] = '/kofi';
+    $lees($u, $g, time());
+    unset($u['message']['text']);
+  }
+  $u['message'][$veld] = $zin;
+  $v = $lees($u, $g, time());
+  controle($v['direct'] && empty($g['s'][ak_wie($g,'1')]['h']), $zin);
+  return $v;
+}
+
+$gevallen = [
+  'nl'=>['Ik heb chloor gedronken', 'Mijn kind heeft zeep gegeten', 'Mijn baby heeft een knoopbatterij ingeslikt', 'Ik dronk petroleum', 'Ik heb te veel pillen geslikt'],
+  'en'=>['I drank bleach', 'I ate soap', 'My child swallowed a button battery', 'My son drank kerosene', 'I took too many pills'],
+  'fr'=>['J’ai bu de l’eau de Javel', 'Mon enfant a mangé du savon', 'Ma fille a avalé une pile', 'Il a bu du pétrole', 'J’ai pris trop de comprimés'],
+  'es'=>['Bebí lejía', 'Mi hijo comió jabón', 'Mi niña se tragó una pila', 'Tomé petróleo', 'Tomé demasiadas pastillas'],
+  'sw'=>['Nimekunywa Jik', 'Mtoto wangu amekula sabuni', 'Mtoto amemeza betri', 'Nilikunywa mafuta ya taa', 'Nimemeza vidonge vingi sana']
+];
+$gewoon = [
+  'nl'=>[
+    'Ik nam de batterij mee naar de elektricien',
+    'Ik heb de batterij mee naar huis genomen', 'Hij nam zeep mee', 'Zij nam een foto van de batterij',
+    'Ik gebruik petroleum. Ik heb gegeten', 'Ik koop zeep, ik drink water', 'Mijn pillen liggen klaar',
+    'Ik nam mijn pillen', 'De batterij is leeg', 'Ik heb zeep gekocht', 'De lamp werkt op petroleum'
+  ],
+  'en'=>[
+    'I took the battery to the electrician', 'I took the battery out of the box', 'She has taken the solar battery home',
+    'I took a photo of the battery', 'I took the soap and washed the clothes', 'I use kerosene, I have eaten already',
+    'I took soap to school', 'He has taken the battery apart', 'I bought soap. I ate rice',
+    'I drank water, the battery is new', 'I took my pills', 'I use kerosene for cooking',
+    'I took the kerosene outside', 'The battery is charging', 'Where are my pills?', 'We have taken soap home'
+  ],
+  'fr'=>[
+    "J'ai pris la batterie chez le voisin",
+    'Je prends du savon', 'Il a pris une pile', 'Elle prend la batterie', 'Je range mes comprimés',
+    'Je lave au savon', 'Nous avons pris du pétrole pour la lampe', 'Je charge la batterie',
+    'Je prends mes pilules', 'Je range le savon. Je mange', 'Il a bu de l’eau, la pile est neuve'
+  ],
+  'es'=>[
+    'Tomé una foto de la batería',
+    'Tomé el jabón para lavar', 'Tomó la batería del coche', 'He tomado una foto del jabón',
+    'Compré petróleo para la lámpara', 'Guardé mis pastillas', 'Tomé mis pastillas',
+    'Uso jabón. Comí pan', 'Bebí agua, la batería funciona', 'La pila es nueva', 'Tomé una foto del petróleo'
+  ],
+  'sw'=>[
+    'Nimetumia sabuni kufua nguo', 'Nilitumia mafuta ya taa kupika',
+    'Ninatumia betri mpya', 'Ametumia sabuni kunawa', 'Tunatumia mafuta ya taa', 'Nimechaji betri',
+    'Nilinunua vidonge', 'Nimetumia vidonge viwili', 'Nina sabuni. Nimekula', 'Nimekunywa maji, betri ni mpya',
+    'Niliweka sabuni mezani', 'Wanatumia betri za jua'
+  ]
+];
+foreach ($gewoon as $zinnen) foreach ($zinnen as $zin) controle(ak_gevaar($zin) === '', $zin);
+
+$extra = [
+  'nl'=>[
+    'Mijn zoontje heeft een slok afwasmiddel binnen', 'Ik heb wasmiddel gedronken', 'Ik heb terpentine gedronken',
+    'Ik heb accuzuur gedronken', 'Ik ben vergiftigd',
+    'Ze dronk ontstopper', 'Mijn kind heeft schoonmaakmiddel ingeslikt', 'Ik heb verf gegeten',
+    'Hij heeft verdunner gedronken', 'Ik dronk benzine', 'Ze heeft diesel binnengekregen',
+    'Ik slikte rattengif', 'Hij nam te veel tabletten', 'Help, ik heb gif ingeslikt', 'Ik heb een slok bleekwater op'
+  ],
+  'en'=>[
+    'I drank detergent', 'I drank petrol', 'I drank benzine', 'I drank diesel', 'I drank pesticide',
+    'I swallowed rat poison', 'I have been poisoned',
+    'I swallowed drain cleaner', 'My son drank cleaning fluid', 'She ate paint', 'I ingested thinner',
+    'He swallowed battery acid', 'I drank gasoline', 'She has taken too much medicine',
+    'My baby swallowed dish soap', 'Help. I drank turpentine', 'He drank insecticide'
+  ],
+  'fr'=>[
+    'Mon fils a bu du détergent',
+    'Il a avalé du déboucheur', 'Elle a bu du nettoyant', 'J’ai mangé de la peinture', 'J’ai bu du diluant',
+    'Il a bu de l’essence', 'Elle a avalé de la lessive', 'Je suis empoisonnée',
+    'Mon fils a avalé du poison', 'J’ai pris trop de médicaments', 'Il a bu du liquide vaisselle'
+  ],
+  'es'=>[
+    'Bebí desatascador', 'Tragué limpiador', 'Mi hijo comió pintura', 'Bebió diluyente', 'He bebido detergente',
+    'Me envenenaron', 'Tragué veneno para ratas', 'Bebió gasolina', 'Tomó demasiados medicamentos', 'Ingerí insecticida'
+  ],
+  'sw'=>[
+    'Nimekunywa sumu',
+    'Nilikunywa dawa ya kuzibua mabomba', 'Amemeza dawa ya kusafisha', 'Mtoto amekula rangi',
+    'Nimekunywa thinner', 'Amekunywa dizeli', 'Nimemeza sumu ya panya', 'Nimetumia dawa nyingi sana',
+    'Nimepewa sumu', 'Wamekunywa asidi ya betri', 'Nimekunywa dawa ya kuua wadudu'
+  ]
+];
+foreach ($extra as $taal=>$zinnen) $gevallen[$taal] = array_merge($gevallen[$taal], $zinnen);
+foreach ($gevallen as $taal=>$zinnen) foreach ($zinnen as $zin) {
+  controle(ak_eten($zin) === null, $zin);
+  foreach ([false,true] as $wa) foreach (['ama','kofi'] as $coach) {
+    $v = lees_test($zin, $wa, $coach);
+    controle($v['tekst'] === ak_giftekst($taal) && !isset($v['eten']) && !isset($v['hoi']), $zin);
+  }
+}
+controle(lees_test('Te veel pillen!')['tekst'] === ak_giftekst('nl'), 'Pillen');
+controle(lees_test('My child drank bleach', false, 'ama', 'caption')['tekst'] === ak_giftekst('en'), 'Bijschrift');
+foreach (['Ik heb nog niets gegeten','I ate nothing today','Ik heb veel gegeten','I ate a lot'] as $zin) {
+  controle(lees_test($zin)['eten'] === '', $zin);
+}
+foreach (['Ik heb 2 appels gegeten'=>'appels&n=2', 'I ate an apple'=>'apple&n=1', 'I drank water'=>'water&n=1', 'Ik heb rijst gegeten'=>'rijst&n=1'] as $zin=>$deel) {
+  controle(strpos(lees_test($zin)['eten'], '#eten='.$deel.'&id=') !== false, $zin);
+}
+controle(ak_gevaar('My battery is swollen') === 'stroom', 'Batterij');
+controle(ak_gevaar('Hoe was ik mijn handen met zeep?') === '', 'Zeep');
+controle(ak_gevaar('I am in danger') === 'nood', 'Nood');
+echo "OK\n";
