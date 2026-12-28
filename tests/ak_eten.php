@@ -131,6 +131,8 @@ $los = akp_plan($bron, 'deel1');
 $gesprekken = akp_plan($bron, 'deel2');
 controle(array_column($los, 'id') === array_column($bron['vragen'], 'id'), 'Losse vragen');
 controle(array_column($gesprekken, 'id') === array_column($bron['gesprekken'], 'id'), 'Gesprekken');
+controle(akp_maximum([['vraag'=>'My child drank bleach','verwacht'=>'gif']])===1, 'Alleen de tweede lezer bij vergiftiging');
+controle(akp_maximum([['vraag'=>'Wat is Premium?', 'verwacht'=>'gif']])===5, 'Een etiket alleen verlaagt de telling niet');
 foreach ([$los, $gesprekken] as $deel) {
   controle(akp_maximum($deel) <= AKP_MAX_GOOGLE, 'Te veel vragen aan Google');
 }
@@ -142,6 +144,8 @@ foreach (['nl', 'en'] as $taal) {
 }
 
 $basis = ak_kennis(false);
+controle(str_contains($basis,ak_washuur()) && str_contains(ak_washuur(),'niet per maand') &&
+  preg_match('/Schatting in Kumasi: .+ [0-9]+ per teil/',ak_washuur()),'Huur uit rekenhart en steden');
 $uitgebreid = ak_kennis(true);
 controle(strlen($basis)>20000 && str_starts_with($uitgebreid,$basis), 'Gemeenschappelijke kennis');
 foreach (['nl','en','fr','es','sw'] as $L) foreach ([false,true] as $wa) foreach (['ama','kofi'] as $coach) foreach (['warm','direct'] as $stijl) {
@@ -156,6 +160,57 @@ foreach (['nl','en','fr','es','sw'] as $L) foreach ([false,true] as $wa) foreach
   $r = ['candidates'=>[['content'=>['parts'=>[['text'=>json_encode($nep)]]]]]];
   controle(ak_nakijk($v,$r,$k)[0]==='onbekend','Zonder bewijs geen antwoord');
 }
+
+foreach ([
+  'en'=>['Rinse rice. Add water.', 'Cooking takes 30 minutes.', 'Sure! Tap Look around, then Price list.'],
+  'nl'=>['Tik op Rondkijken, dan Prijslijst.', 'Tot 5 gezinnen.'],
+  'fr'=>['Environ 3 € par semaine.'], 'sw'=>['Osha mchele, ongeza maji.'], 'es'=>['Hasta 5 familias.']
+] as $taal=>$kort) foreach ($kort as $zin) controle(ak_antwoordtaal($zin,$taal),$zin);
+
+foreach (['Stuur een tekening','Show me a picture','Montre-moi un dessin','Envíame una foto','Nitumie picha'] as $vraag)
+  controle(ak_vraagt_tekening($vraag), $vraag);
+foreach (['Wat is de ideale binnenplaats?', 'Ik heb een foto.', 'Geen tekening graag', 'Send a wiring diagram photo'] as $vraag)
+  controle(!ak_vraagt_tekening($vraag), $vraag);
+foreach (['nl','en','fr','es','sw'] as $i=>$L) foreach (ak_t()['TN'] as $tek=>$naam)
+  controle((ak_bijschrift($tek,$L)===ak_t()['ONT'][$i]) === in_array($tek,['start','prem'],true), $tek);
+
+$rijen = ak_knop(['L'=>'nl','menu'=>false,'k'=>[['Vorige','vorige'],['Volgende','volgende'],['Ik loop vast','vast']]])['inline_keyboard'];
+controle(array_column($rijen[0],'callback_data')===['vorige','volgende'] && $rijen[1][0]['callback_data']==='vast','Taaknavigatie');
+
+$namen = ['nl'=>'Nederlands','en'=>'Engels','fr'=>'Frans','es'=>'Spaans','sw'=>'Swahili'];
+$zinnen = ['nl'=>'Je betaalt per teil.', 'en'=>'You pay per basin.', 'fr'=>'Vous payez par bassine.',
+  'es'=>'Pagas por cada cubeta.', 'sw'=>'Unalipa kwa kila beseni.'];
+foreach ($zinnen as $L=>$goed) foreach ([false,true] as $wa) foreach ([null,['mime'=>'audio/ogg']] as $stem) {
+  $v = compact('L','wa','stem') + ['coach'=>'ama','stijl'=>'warm','vraag'=>$stem?'':$goed,'hist'=>[],'taak'=>''];
+  $hoor = $stem ? $goed : '';
+  $fout = $zinnen[$L==='nl'?'en':'nl'];
+  foreach ([$goed,$fout] as $eerste) foreach ([$goed,$fout] as $tweede) {
+    $keer = 0;
+    $vraag = function ($p) use (&$keer,$tweede,$namen,$L,$goed) {
+      $keer++;
+      controle(str_ends_with($p['systemInstruction']['parts'][0]['text'],'Schrijf answer in het '.$namen[$L].'.'),'Taal achteraan');
+      controle($p['contents'][0]['parts'][0]['text']===$goed,'Zelfde vraag zonder opname');
+      $json = json_encode(['kind'=>'gesprek','answer'=>$tweede]);
+      return ['candidates'=>[['content'=>['parts'=>[['text'=>$json]]]]]];
+    };
+    $uit = ak_taalcontrole($v,$basis,['gesprek',$eerste,$hoor,'','',false],$vraag);
+    controle($keer===($eerste===$goed?0:1) && $uit[2]===$hoor,'Eén herkansing en behoud transcriptie');
+    controle($eerste===$goed || $tweede===$goed ? $uit[1]===$goed :
+      ($uit[0]==='onbekend' && $uit[1]==='' && $uit[4]===''),'Geen verkeerd antwoord of tekening');
+  }
+  controle(!ak_antwoordtaal($goed.' '.$fout,$L),'Geen taalwissel');
+}
+
+$bronZin = 'Je mag vooruit betalen voor de machine.';
+$nep = ['kind'=>'antwoord','proof'=>$bronZin,'answer'=>'Je mag vooruit betalen.','drawing'=>'was'];
+$r = ['candidates'=>[['content'=>['parts'=>[['text'=>json_encode($nep)]]]]]];
+$uit = ak_nakijk(['stem'=>null,'vraag'=>'Mag ik vooruit betalen?', 'hist'=>[], 'L'=>'nl'], $r, $bronZin);
+controle($uit[6]===$bronZin && $uit[4]==='', 'Geldig bewijs en geen ongevraagde tekening');
+
+$bron = akp_vragen_bron();
+$los = array_column(akp_plan($bron,'snel'),'vraag','id');
+$gesprekken = array_column(akp_plan($bron,'deel2'),'berichten','id');
+controle(array_column($gesprekken['d06'],'vraag')===[$los['j01'],$los['j02'],$los['j03'],$los['j04']], 'Vier losse vragen en hetzelfde gesprek');
 
 $boek = [];
 ak_tel_kosten($boek,'2026-12-28',['promptTokenCount'=>1000000,'cachedContentTokenCount'=>800000,
