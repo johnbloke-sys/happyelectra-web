@@ -2713,7 +2713,23 @@ const KEEP_SLIDER=new Set(["rkBuffer"]);
 function fiveVals(id){ const [nl,en,min,max,step]=K[id]; /* PAUZE 06-11-2026: [10,30,100,300,500] */ if(id==="mijnGift") return [10,30,130,300,500]; const b=refBase()[id]; const rs=v=>Math.min(max,Math.max(min,Math.round(v/step)*step)); const d=Math.max(step,Math.round(b*0.25/step)*step);
   const lo=Math.max(min,Math.min(b-2*d,max-4*d)); let v=[0,1,2,3,4].map(i=>rs(lo+i*d)); if(new Set(v).size<5) v=[0,1,2,3,4].map(i=>rs(min+(max-min)*i/4)); return [...new Set(v.map(x=>+x.toFixed(4)))]; }
 function refreshGasPrice(){ document.querySelectorAll('.knob[data-id="gasBedrag"]').forEach(w=>{ if(!w.parentNode) return; const n=knobEl("gasBedrag",w.dataset.prefix||"r"); w.parentNode.replaceChild(n,w); }); }
+function schattingKumasi(){
+  const l=window.curUILang?window.curUILang():'en';
+  return ({nl:'Schatting, omgerekend uit Kumasi.',fr:'Estimation convertie à partir des prix de Kumasi.',su:'Estimation convertie à partir des prix de Kumasi.',es:'Estimación convertida a partir de los precios de Kumasi.',sw:'Makadirio yaliyobadilishwa kutoka bei za Kumasi.'})[l]||'Estimate converted from Kumasi prices.';
+}
+window.heSchattingKumasi=schattingKumasi;
 function knobEl(id,prefix){
+  const w=maakKnop(id,prefix);
+  if(city!=='kumasi' && ((PRIDS.has(id)&&id!=='stroomPrijs')||['wasKostHand','heetMaand','hkPrijsKeer'].includes(id))){
+    const note=document.createElement('small');
+    note.textContent=schattingKumasi();
+    note.className='notr';
+    note.style.cssText='display:block;grid-column:1/-1;overflow-wrap:anywhere';
+    w.appendChild(note);
+  }
+  return w;
+}
+function maakKnop(id,prefix){
   let [nl,en,min,max,step,kd,opts]=K[id]; if(id==="stroomPrijs"&&city!=="kumasi") opts=cityPowOpts(); const w=document.createElement("div"); w.className="knob"; w.dataset.id=id; const inId=prefix+"-"+id;
   if(kd==="cnt"){
     w.innerHTML='<span class="ql" id="'+inId+'">'+kl(id)+'</span><span class="val" data-v="'+id+'"></span><div class="opts" role="group" aria-labelledby="'+inId+'"></div><div class="chg" hidden></div>';
@@ -5677,6 +5693,7 @@ function dcDashboardExtras(){
  earnBox.innerHTML=(nl
   ?'<div><b>Jouw voortgang tot nu toe (geschatte vergoeding: '+dcN(earnEst)+'):</b><br>Op deze telefoon staan nu <b>'+matCnt+' materiaalprijzen</b>, <b>'+hhCnt+' gesprekken met vrouwen</b> en <b>'+compCnt+' beoordeelde binnenplaatsen</b> opgeslagen. Zodra je taken afrondt groeit dit bedrag automatisch mee (inclusief de data-vergoeding per ticket). Na controle van je inzendingen maakt John je vergoeding direct over via '+dcS().pay+'.</div>'
   :'<div><b>Your progress so far (estimated fee: '+dcN(earnEst)+'):</b><br>Saved on this phone so far: <b>'+matCnt+' material prices</b>, <b>'+hhCnt+' interviews with women</b> and <b>'+compCnt+' checked compounds</b>. As you complete task tickets, this estimate grows automatically (plus the data allowance per ticket). Once John reviews your entries, he sends your fee straight to your '+dcS().pay+'.</div>');
+ if(stad()!=='kumasi') earnBox.appendChild(el('small','notr',window.heSchattingKumasi()));
  box.appendChild(earnBox);
 
  // 1611 (CV proof — only shown when user has recorded data)
