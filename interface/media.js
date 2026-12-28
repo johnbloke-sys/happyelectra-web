@@ -1,8 +1,8 @@
-import {medialijst} from './medialijst.js?v=0.427';
+import {medialijst} from './medialijst.js?v=0.428';
 
 const css = document.createElement('link');
 css.rel = 'stylesheet';
-css.href = new URL('./media.css?v=0.427', import.meta.url);
+css.href = new URL('./media.css?v=0.428', import.meta.url);
 const stijlGeladen = new Promise((ok, fout) => { css.onload = ok; css.onerror = fout; });
 document.head.append(css);
 await stijlGeladen;

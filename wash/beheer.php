@@ -338,7 +338,8 @@ if ($act === 'ak_proef') { // automatische proef voor Ama en Kofi (alleen na inl
   require_once __DIR__ . '/ak_proef.php';
   $wat = isset($in['wat']) && is_string($in['wat']) ? $in['wat'] : '';
   flock($lock, LOCK_UN);
-  @set_time_limit(180);
+  ignore_user_abort(true); // wacht de browser niet meer, dan maken we deze stap toch af
+  @set_time_limit(240);
   if ($wat === 'status') hb_uit(['ok' => true, 'akp' => akp_status()]);
   if ($wat === 'start') {
     $m = $in['modus'] ?? 'snel';

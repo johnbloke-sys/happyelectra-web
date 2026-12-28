@@ -445,8 +445,14 @@ var AKPS=[["ama_warm","Ama warm"],["ama_direct","Ama direct"],["kofi_warm","Kofi
 function akpStart(modus){if(S.akpLoop)return;S.akpLoop=true;S.akpStop=false;S.akpFout="";S.akpMsg="";teken(true);
  api({act:"ak_proef",wat:"start",modus:modus,model:S.proefmodel||S.o.ak.model},function(r){if(!r.ok){S.akpLoop=false;S.akpFout=ft(r);teken(true);return}
   if(!S.o.akp)S.o.akp={};S.o.akp.proef=r.proef;teken(true);akpVolgende(r.proef.id)})}
+/* 0.428: een stap stelt 5 vragen na elkaar aan Google. Duurt dat langer dan de browser wacht, dan werkt de server door. Kijk dan elke 5 seconden of de stap klaar is, hooguit 4 minuten. */
+function akpStap(id,cb){var P=S.o&&S.o.akp&&S.o.akp.proef,oud=P&&P.id===id?P.nu:0,tot=Date.now()+240000;
+ function kijk(){setTimeout(function(){api({act:"ak_proef",wat:"status"},function(r){var q=r.ok&&r.akp&&r.akp.proef;
+  if(q&&q.id!==id)return cb({ok:false,fout:"weg"});if(q&&(q.nu>oud||q.klaar||q.gestopt))return cb({ok:true,proef:q});
+  if(Date.now()>tot)return cb({ok:false,fout:"net"});kijk()})},5000)}
+ api({act:"ak_proef",wat:"stap",id:id},function(r){if(!r.ok&&(r.fout==="net"||r.fout==="storing"))kijk();else cb(r)})}
 function akpVolgende(id){if(!S.akpLoop||S.akpStop){api({act:"ak_proef",wat:"stop"},function(r){S.akpLoop=false;S.akpStop=false;if(r.ok&&S.o&&S.o.akp)S.o.akp.proef=r.proef;teken(true)});return}
- api({act:"ak_proef",wat:"stap",id:id},function(r){if(!r.ok){S.akpLoop=false;S.akpFout=ft(r);teken(true);return}
+ akpStap(id,function(r){if(!r.ok){S.akpLoop=false;S.akpFout=ft(r);teken(true);return}
   if(S.o&&S.o.akp)S.o.akp.proef=r.proef;
   if(r.proef&&!r.proef.klaar&&!S.akpStop){teken(true);setTimeout(function(){akpVolgende(id)},150)}
   else if(S.akpStop){api({act:"ak_proef",wat:"stop"},function(r2){S.akpLoop=false;S.akpStop=false;if(r2.ok&&S.o&&S.o.akp)S.o.akp.proef=r2.proef;teken(true)})}
