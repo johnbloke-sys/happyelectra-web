@@ -4,11 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title></title>
+<script src="../../steden.js"></script>
+<script src="../../rekenhart.js"></script>
 <script>
+  const heRond = (v) => { const a = Math.abs(v), x = a >= 100 ? Math.round(a / 10) * 10 : a >= 20 ? Math.round(a / 5) * 5 : Math.round(a); return v < 0 ? -x : x; };
+  const H = window.HE_REKENHART || {};
+  const S = (window.HE_STEDEN && window.HE_STEDEN.lijst) || {};
+  const koers = (S.kumasi && S.kumasi.koers > 0 ? S.kumasi.koers : ((H.algemeen && H.algemeen.koers && H.algemeen.koers.basis) || H.koers || 13));
+  const B = H.bouwen || {}, E = H.pers || {};
+  const q = (x, d) => (x && x.basis > 0 ? x.basis / koers : d);
   const munt = 1;
-  const groep = 4;
-  const pers = 48;
-  const machine = 1020;
+  const groep = (B.machine && B.machine.basis && B.vergoedingen && B.vergoedingen.basis) ? Math.max(2, Math.floor(B.machine.basis / B.vergoedingen.basis)) : 4;
+  const pers = heRond(q(E.materiaal, 45) + q(E.vergoeding, 3));
+  const machine = heRond(q(B.machine, 1020));
   const teksten = {
   "en": {
     "kop": "What does",

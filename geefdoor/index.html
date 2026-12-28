@@ -33,6 +33,8 @@ a:focus-visible,button:focus-visible{outline:4px solid #2a78d6;outline-offset:3p
 <body>
 <main id="m"></main>
 <footer><a href="#" id="fB"></a><a id="fH" href="../"></a></footer>
+<script src="../steden.js"></script>
+<script src="../rekenhart.js"></script>
 <script>
 (function(){
 "use strict";
@@ -184,6 +186,41 @@ function toon(f){var t=W[L],h=location.hash.slice(1),o=B[h];document.documentEle
  else if(h==="anders"){m.appendChild(n("h1","",t.al)).tabIndex=-1;m.appendChild(n("p","",t.kp));lijst(AL,t)}
  else{var src=o.p+"-"+BL+".jpg?v=0.422",tx=o[BL],naam="Hi-Happy-Electra-"+o.p+"-"+BL+".jpg";kb=null;
   m.appendChild(n("h1","",t.k[h][0])).tabIndex=-1;m.appendChild(n("p","",t.ta+":"));m.appendChild(talen(BL,function(l){BL=l;toon()}));
+  if(h==="gift"){
+   var heRond=function(v){var a=Math.abs(v),x=a>=100?Math.round(a/10)*10:a>=20?Math.round(a/5)*5:Math.round(a);return v<0?-x:x};
+   var H=window.HE_REKENHART||{},S=(window.HE_STEDEN&&window.HE_STEDEN.lijst)||{},koers=(S.kumasi&&S.kumasi.koers>0?S.kumasi.koers:((H.algemeen&&H.algemeen.koers&&H.algemeen.koers.basis)||H.koers||13));
+   var BB=H.bouwen||{},EE=H.pers||{},qv=function(x,d){return x&&x.basis>0?x.basis/koers:d};
+   var pBed=heRond(qv(EE.materiaal,45)+qv(EE.vergoeding,3)),mBed=heRond(qv(BB.machine,1020)),grp=(BB.machine&&BB.machine.basis&&BB.vergoedingen&&BB.vergoedingen.basis)?Math.max(2,Math.floor(BB.machine.basis/BB.vergoedingen.basis)):4;
+   var loc=(BL==="en"||BL==="sw")?"en-GB":"nl-NL",pTxt="€ "+pBed.toLocaleString(loc),mTxt="€ "+mBed.toLocaleString(loc);
+   var now=new Date(),dat=String(now.getDate()).padStart(2,"0")+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+now.getFullYear();
+   var GT={nl:{k1:"Wat doet",k2:"jouw gift?",deel:"Ongeveer 1 van elke "+grp+" euro gaat naar lokale bouwers en helpers.",pn:"een Natte Kleding Pers",w1:"een wasmachine op",w2:"zonnestroom",v:"Je krijgt een gift niet terug"},en:{k1:"What does",k2:"your gift do?",deel:"About 1 of every "+grp+" euros goes to local builders and helpers.",pn:"a Wet Clothes Press",w1:"a washing machine on",w2:"solar power",v:"A gift is not paid back"},fr:{k1:"À quoi sert",k2:"votre don ?",deel:"Environ 1 euro sur "+grp+" va aux artisans et aides locaux.",pn:"une presse à linge",w1:"une machine à laver",w2:"solaire",v:"Un don n’est pas remboursé"},es:{k1:"¿Para qué sirve",k2:"tu donación?",deel:"De cada "+grp+" euros, cerca de 1 va a quienes construyen.",pn:"una prensa de ropa",w1:"una lavadora con",w2:"energía solar",v:"Una donación no se devuelve"},sw:{k1:"Mchango wako",k2:"unasaidiaje?",deel:"Kati ya kila euro "+grp+", karibu 1 huenda kwa mafundi.",pn:"kifaa cha kukamua nguo",w1:"mashine ya kufua kwa",w2:"umeme wa jua",v:"Mchango haurudishwi"}}[BL];
+   var svgStr='<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 360 450" class="po" role="img" aria-label="'+t.h+': '+t.k[h][0]+'">'
+    +'<rect width="360" height="450" fill="#17633e"/>'
+    +'<text x="18" y="48" font-family="system-ui,sans-serif" font-weight="800" font-size="31" fill="#fff">'+GT.k1+'</text>'
+    +'<text x="18" y="84" font-family="system-ui,sans-serif" font-weight="800" font-size="31" fill="#ffd34d">'+GT.k2+'</text>'
+    +[54,138,222,306].map(function(cx,idx){return '<circle cx="'+cx+'" cy="145" r="34" fill="'+(idx===0?'#ffba1c':'#f2e3bf')+'"/><text x="'+cx+'" y="154" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="24" fill="#1b2351">€ 1</text>';}).join("")
+    +'<text x="180" y="204" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="8.9" fill="#fff">'+GT.deel+'</text>'
+    +'<rect x="18" y="223" width="159" height="166" rx="14" fill="#fff6df"/><rect x="18" y="223" width="159" height="82" rx="14" fill="#ff795d"/>'
+    +'<rect x="183" y="223" width="159" height="166" rx="14" fill="#fff6df"/><rect x="183" y="223" width="159" height="82" rx="14" fill="#5cb7e1"/>'
+    +'<g transform="translate(262 254)"><path d="M-13 18L-26 48H26L14 17M-29 48H29" fill="none" stroke="#60616c" stroke-width="4" stroke-linecap="round"/><circle r="26" fill="#36515e"/><circle r="17" fill="#b6c8c0"/><circle r="12" fill="#dce1cf"/></g>'
+    +'<path d="M63 250H132M63 297H132M68 250V297M127 250V297" fill="none" stroke="#716a78" stroke-width="5" stroke-linecap="round"/><path d="M80 230H115M97 230V250M76 270H118" fill="none" stroke="#aaa1a2" stroke-width="5" stroke-linecap="round"/><rect x="76" y="274" width="43" height="7" rx="4" fill="#c95941"/><rect x="76" y="282" width="43" height="7" rx="4" fill="#1c80ae"/><rect x="76" y="290" width="43" height="7" rx="4" fill="#ffba1c"/>'
+    +'<text x="97" y="341" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="29" fill="#1b2351">'+pTxt+'</text>'
+    +'<text x="262" y="341" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="27" fill="#1b2351">'+mTxt+'</text>'
+    +'<text x="97" y="362" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="11.5" fill="#1b2351">'+GT.pn+'</text>'
+    +'<text x="262" y="360" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="11.5" fill="#1b2351">'+GT.w1+'</text>'
+    +'<text x="262" y="374" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="11.5" fill="#1b2351">'+GT.w2+'</text>'
+    +'<rect x="0" y="416" width="360" height="34" fill="#ffd34d"/>'
+    +'<text x="14" y="437" font-family="system-ui,sans-serif" font-weight="800" font-size="9.5" fill="#1b2351">'+GT.v+'</text>'
+    +'<text x="346" y="437" text-anchor="end" font-family="system-ui,sans-serif" font-weight="800" font-size="9.5" fill="#1b2351">happyelectra.africa · '+dat+'</text></svg>';
+   var wrap=n("div","");wrap.innerHTML=svgStr;m.appendChild(wrap.firstChild);
+   var p=n("p","vb",tx);p.lang=BL;m.appendChild(p);
+   var a=n("a","d geel",t.wa);a.href="https://wa.me/?text="+encodeURIComponent(tx);a.target="_blank";a.rel="noopener";m.appendChild(a);
+   var maakPng=function(cb){var b=new Blob([svgStr],{type:"image/svg+xml;charset=utf-8"}),u=URL.createObjectURL(b),im=new Image();im.onload=function(){var cv=document.createElement("canvas");cv.width=1080;cv.height=1350;cv.getContext("2d").drawImage(im,0,0,1080,1350);URL.revokeObjectURL(u);cv.toBlob(cb,"image/png")};im.src=u};
+   var d=n("button","d",t.po);d.type="button";d.hidden=!navigator.canShare;d.onclick=function(){maakPng(function(bl){if(!bl)return;var fl=new File([bl],"Hi-Happy-Electra-gift-"+BL+"-"+dat+".png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[fl]}))navigator.share({files:[fl],text:tx}).catch(function(){})})};m.appendChild(d);
+   var s=n("button","d",t.be);s.type="button";s.onclick=function(){maakPng(function(bl){if(!bl)return;var dl=n("a");dl.href=URL.createObjectURL(bl);dl.download="Hi-Happy-Electra-gift-"+BL+"-"+dat+".png";document.body.appendChild(dl);dl.click();setTimeout(function(){URL.revokeObjectURL(dl.href);dl.remove()},1500)})};m.appendChild(s);
+   var c=n("button","d",t.ko);c.type="button";c.setAttribute("aria-live","polite");c.onclick=function(){var g=function(){c.textContent=t.ok;setTimeout(function(){c.textContent=t.ko},2200)};navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(tx).then(g):g()};m.appendChild(c);
+   m.appendChild(n("p","",t.u));
+  } else {
   var i=n("img","po");i.src=src;i.alt=t.h+": "+t.k[h][0];i.width=1080;i.height=1350;m.appendChild(i);var p=n("p","vb",tx);p.lang=BL;m.appendChild(p);
   var a=n("a","d geel",t.wa);a.href="https://wa.me/?text="+encodeURIComponent(tx);a.target="_blank";a.rel="noopener";m.appendChild(a);
   var d=n("button","d",t.po);d.type="button";d.hidden=true;m.appendChild(d);
@@ -191,7 +228,7 @@ function toon(f){var t=W[L],h=location.hash.slice(1),o=B[h];document.documentEle
   if(navigator.canShare&&window.File)fetch(src).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){var fl=new File([b],naam,{type:"image/jpeg"});if(navigator.canShare({files:[fl]})){d.hidden=false;d.onclick=function(){navigator.share({files:[fl],text:tx}).catch(function(){})}}}).catch(function(){});
   var s=n("a","d",t.be);s.href=src;s.download=naam;m.appendChild(s);
   var c=n("button","d",t.ko);c.type="button";c.setAttribute("aria-live","polite");c.onclick=function(){var g=function(){c.textContent=t.ok;setTimeout(function(){c.textContent=t.ko},2200)},z=function(){var y=document.createRange();y.selectNodeContents(p);var e=getSelection();e.removeAllRanges();e.addRange(y);try{if(document.execCommand("copy"))g()}catch(_){}};navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(tx).then(g,z):z()};m.appendChild(c);
-  m.appendChild(n("p","",t.u))}
+  m.appendChild(n("p","",t.u))}}
  if(f){window.scrollTo(0,0);m.querySelector("h1").focus({preventScroll:true})}}
 window.addEventListener("hashchange",function(){toon(true)});toon(false);
 })();
