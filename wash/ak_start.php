@@ -10,8 +10,11 @@ function ak_start($vraag, &$G, &$S, $chat) {
   $q = (float)($m[4] . (isset($m[5]) && $m[5] !== '' ? '.' . $m[5] : '')); $n = null; // welke stap van de taak past bij de vraag
   if ($m[3] === 'tip' && $q >= 300 && $q <= 308) $n = $q < 301 ? 0 : ($q < 308 ? 1 : 2);
   if ($m[3] === 'bezoek' && $q >= 267 && $q <= 274) $n = $q < 268 ? 0 : ($q < 273 ? 1 : 2);
+  if (!empty($S['tg']) && in_array($m[3],['was','prijs','pan'],true)) $n=0;
   if ($m[3] === 'foto') $n = 0;
-  $hoi = $A->D['T']['hoi'][$m[1]]; if ($n === null) return $A->uit('hoi');
+  if (!empty($S['tg'])) $S['c']=$m[3]==='kofi'?'kofi':'ama';
+  if ($n === null) return $A->uit('hoi');
+  $hoi = $A->uit('hoi')['tekst'];
   $S['tk'] = ['i' => $m[3], 'n' => $n]; $x = $A->inTaak(); if (!$x || !isset($x['s'][$n])) { unset($S['tk']); return $A->uit('hoi'); }
   $r = $A->stap(); $r['tekst'] = $hoi . "\n\n" . $r['tekst']; return $r;
 }

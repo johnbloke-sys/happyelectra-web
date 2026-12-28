@@ -170,6 +170,11 @@ if ($act === 'ak') {
     $r = ak_doe('he_ak', function (&$x) use ($geheim) { $x['s'] = $geheim; $x['aan'] = 1; unset($x['mis']); return true; });
     if ($r) { $q = he_tg($s['t'], 'setWebhook', ['url' => 'https://happyelectra.africa/wash/ak.php', 'secret_token' => $geheim, 'allowed_updates' => ['message', 'callback_query'], 'max_connections' => 5, 'drop_pending_updates' => true]);
       if (!is_array($q) || empty($q['ok'])) { ak_doe('he_ak', function (&$x) { $x['aan'] = 0; }); hb_uit(['ok' => false, 'fout' => 'tgweg'], 502); } }
+    if ($r) foreach (['','en','nl'] as $taal) {
+      $bio=ak_tg('bio',$taal);
+      he_tg($s['t'],'setMyDescription',['language_code'=>$taal,'description'=>$bio]);
+      he_tg($s['t'],'setMyShortDescription',['language_code'=>$taal,'short_description'=>$bio]);
+    }
   } elseif ($wat === 'uit' || $wat === 'wis') {
     $s = ak_stand(); if (!empty($s['t'])) he_tg($s['t'], 'deleteWebhook', ['drop_pending_updates' => true]);
     $r = ak_doe('he_ak', function (&$x) use ($wat) { $x['aan'] = 0; unset($x['s']); if ($wat === 'wis') { unset($x['t'], $x['n']); if (empty($x['wa']['t'])) unset($x['g']); } return true; }); // de sleutel van Google blijft als WhatsApp hem nog gebruikt

@@ -2,6 +2,7 @@
    aan:0 zet alleen die ene module uit; de rest van de site blijft zoals hij is. De versie gaat altijd vooruit, een module kan terug.
    Modules met alleen teksten staan hier ook, met de naam van de wijziging in git (commit 'module <sleutel>'), zodat je precies die ene wijziging kunt terugdraaien. */
 window.HE_MOD={
+ powerteam:{aan:1,naam:'Vraag het Ama en het Power Team',soort:'schakelaar'},
  standen:{aan:1,sinds:'0.393',naam:'Startscherm in drie standen, Meer en één paneel voor de instellingen',soort:'schakelaar'},
  oppad:{aan:1,sinds:'0.393',naam:'Scherm voor op pad en vaste hulp bij de vragen op een binnenplaats',soort:'schakelaar'},
  kraam:{aan:1,sinds:'0.384',naam:'Eten verkopen: de weg naar de rekenpagina voor de eerste eetkraam',soort:'schakelaar'},
