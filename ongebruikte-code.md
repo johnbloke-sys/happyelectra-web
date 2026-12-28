@@ -148,3 +148,17 @@ Geen volledig bestand kon ik met voldoende zekerheid als overbodig aanwijzen. Di
 | `film/` | `vergelijk.html` | 2,532 | Geen inkomende link gevonden. De toelichting op regel 6 vraagt de opnamen ter vergelijking te bewaren. Mogelijk een rechtstreekse link voor intern gebruik. |
 
 Ook de posterbronnen, controlescripts en vertaalbestanden blijven buiten de opruimlijst. De posters worden los geopend om afbeeldingen te maken. Het controlescript voor de leefstijlgegevens is bedoeld voor Node. De site stelt de namen van vertaalbestanden in onder meer de hoofdsite, Workshops en Runners tijdens het gebruik samen.
+
+## Overgeslagen vragen in ronde 1 van 0.422
+
+Deze lijst hoort bij opdracht 48.4. De nummers zijn de vaste vraagnummers in `index.html`. Ook de bijbehorende Engelse teksten en antwoordkeuzes staan er nog. De normale route door `walk()` toont deze vragen niet. Oude antwoorden kunnen nog naar deze nummers verwijzen.
+
+| Vraag | Tekst die in de bron staat | Waarom overgeslagen |
+|---|---|---|
+| 248 | Wat is jouw Data Collector-code? Uitleg over de aanmelding, invoerveld en ‘Ik heb nog geen code’. | De route springt naar 24. |
+| 249 | Wat is de code van de vrouw? (geen naam) | De voorwaarde geeft altijd onwaar terug. |
+| 250 | Wat is de erfcode? (geen naam) | De voorwaarde geeft altijd onwaar terug. |
+| 252 | Op welk deel van de dag vult ze de vragenlijst in? | De route gaat direct naar de volgende vraag. |
+| 258 | Op welk toestel vulde ze in? | De route gaat direct naar de volgende vraag. |
+| 262.8 | Dezelfde vraag over de Data Collector-code als bij 248, nu bij de prijslijst. | De route springt naar de sectiekeuze bij 262.9. |
+| 307.7 | Verkoopt iemand eten bij de poort van deze binnenplaats? Ook de uitleg over binnen koken, buiten verkopen en niets toezeggen. | De route gaat direct naar de volgende vraag. |
