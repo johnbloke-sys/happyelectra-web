@@ -374,6 +374,6 @@ if(DEEL==='site'&&!BINNEN&&navigator.serviceWorker&&!navigator.serviceWorker.con
 /* de andere delen laden pas als de pagina staat */
 function laad(n){ var s=D.createElement('script'); s.src=BASIS+n+(V?'?'+V:''); s.async=false; if(n==='scherm.js') s.onerror=function(){ stuk=true; H.removeAttribute('data-scherm'); }; D.head.appendChild(s); }
 if(DEEL==='site'&&!BINNEN){ var klaar=function(){ /* schakelaars in modules.js: standen en oppad */
-  var mod=function(k){ return !window.heMod||window.heMod(k); }; if(mod('oppad')){ laad('hulp.js'); laad('oppad.js'); } if(!mod('standen')){ stuk=true; H.removeAttribute('data-scherm'); return; } laad('scherm.js'); setTimeout(function(){ if(!window.HE_SCHERM){ stuk=true; H.removeAttribute('data-scherm'); } },8000); }; if(D.readyState==='loading') D.addEventListener('DOMContentLoaded',klaar); else klaar(); }
+  var mod=function(k){ return !window.heMod||window.heMod(k); }; if(mod('veldhulp')) laad('hulp.js'); if(mod('oppad')||mod('veldhulp')) laad('oppad.js'); if(!mod('standen')){ stuk=true; H.removeAttribute('data-scherm'); return; } laad('scherm.js'); setTimeout(function(){ if(!window.HE_SCHERM){ stuk=true; H.removeAttribute('data-scherm'); } },8000); }; if(D.readyState==='loading') D.addEventListener('DOMContentLoaded',klaar); else klaar(); }
 else if(!BINNEN&&/^(meedoen|bedrijven|milieu|pan|kraam|ontwerp|reizen|geefdoor|workshops)$/.test(DEEL)){ if(D.readyState==='loading') D.addEventListener('DOMContentLoaded',function(){ laad('scherm.js'); }); else laad('scherm.js'); }
 })();

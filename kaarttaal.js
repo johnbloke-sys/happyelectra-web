@@ -9,7 +9,7 @@ var K={
 fr:{
  voet:function(c){ return c.pay+" · à pied · données mobiles ("+c.dS+") comprises"; }, markt:function(c){ return c.pay+" · y compris "+c.tr+" de "+c.vv+" aller-retour et "+c.dS+" de données mobiles"; },
  eerst:"Faites d’abord un conseil de cour.", past:"Vos concessions qui conviennent : ",
- "DC-T0":function(c){ return ["Connaissez-vous une concession où des laveuses lavent pour des clients ?",c.pay+" · à pied ou par téléphone · environ 10 minutes · données mobiles comprises",
+ "DC-T0":function(c){ return ["Connaissez-vous une concession où des laveuses lavent pour des clients ?",c.pay+" · à pied ou par téléphone · environ 10 minutes + 10 minutes de marche · données mobiles comprises",
   p(b("Vous répondez à quelques questions courtes sur une seule concession :"))+u([b("Eau :")+" y a-t-il de l’eau ?",b("Laveuses :")+" sont-elles assez nombreuses ?",b("Mama et un proche :")+" sont-ils là ?",b("Propriétaire :")+" à qui appartient la concession ?",b("Cuisine :")+" les femmes cuisinent-elles près les unes des autres ?",b("Terre électrique :")+" c’est bien s’il y en a une, mais ce n’est pas obligatoire"])+p("L’application vous montre "+b("tout de suite")+" si la concession convient.")+p(b("Conseil :")+" commencez par des laveuses qui lavent pour des clients. Demandez où elles lavent et où elles prennent l’eau.")+p("Vous recevez votre indemnité si vous "+b("répondez honnêtement à toutes les questions")+", même si la concession ne convient pas.")]; },
  "DC-T2":function(c){ return ["Visitez une concession qui convenait d’après votre conseil",K.fr.voet(c),
   p(b("Vous mesurez :"))+u([b("l’endroit")+" sous le toit",b("l’eau"),b("le soleil")+" à midi",b("l’évacuation")+" et la corde à linge"])+p("Vous demandez à "+b("la Mama")+" qui est le propriétaire et quel proche a un smartphone. Ensuite, vous demandez à "+b("2 laveuses")+" combien de bassines elles lavent par semaine. Vous prenez "+b("1 photo")+".")]; },
@@ -27,7 +27,7 @@ fr:{
 es:{
  voet:function(c){ return c.pay+" · a pie · datos móviles ("+c.dS+") incluidos"; }, markt:function(c){ return c.pay+" · incluye "+c.tr+" de "+c.vv+" ida y vuelta y "+c.dS+" de datos móviles"; },
  eerst:"Haz primero una sugerencia de patio.", past:"Tus patios que encajan: ",
- "DC-T0":function(c){ return ["¿Conoces un patio donde las lavanderas lavan para clientes?",c.pay+" · a pie o por teléfono · unos 10 minutos · datos móviles incluidos",
+ "DC-T0":function(c){ return ["¿Conoces un patio donde las lavanderas lavan para clientes?",c.pay+" · a pie o por teléfono · unos 10 minutos + 10 minutos a pie · datos móviles incluidos",
   p(b("Respondes unas pocas preguntas cortas sobre un solo patio:"))+u([b("Agua:")+" ¿hay agua?",b("Lavanderas:")+" ¿hay suficientes?",b("Mama y un familiar:")+" ¿están allí?",b("Dueño:")+" ¿de quién es el patio?",b("Cocina:")+" ¿las mujeres cocinan cerca unas de otras?",b("Toma de tierra:")+" está bien si la hay, pero no es obligatoria"])+p("La aplicación te muestra "+b("enseguida")+" si el patio encaja.")+p(b("Consejo:")+" empieza por lavanderas que lavan para clientes. Pregunta dónde lavan y dónde recogen el agua.")+p("Recibes tu compensación si "+b("respondes con sinceridad a todas las preguntas")+", también si el patio no encaja.")]; },
  "DC-T2":function(c){ return ["Visita un patio que encajaba según tu sugerencia",K.es.voet(c),
   p(b("Mides:"))+u([b("el lugar")+" bajo el techo",b("el agua"),b("el sol")+" a las 12 del mediodía",b("el desagüe")+" y el tendedero"])+p("Preguntas a "+b("la Mama")+" por el dueño y por un familiar con teléfono inteligente. Después preguntas a "+b("2 lavanderas")+" cuántos barreños lavan por semana. Haces "+b("1 foto")+".")]; },
@@ -45,7 +45,7 @@ es:{
 sw:{
  voet:function(c){ return c.pay+" · kwa miguu · data ya simu ("+c.dS+") imejumuishwa"; }, markt:function(c){ return c.pay+" · pamoja na "+c.tr+" ya "+c.vv+" kwenda na kurudi na data ya simu "+c.dS; },
  eerst:"Kwanza fanya kidokezo cha boma.", past:"Maboma yako yanayofaa: ",
- "DC-T0":function(c){ return ["Je, unajua boma ambako wafua nguo wanafulia wateja?",c.pay+" · kwa miguu au kwa simu · dakika 10 hivi · pamoja na data ya simu",
+ "DC-T0":function(c){ return ["Je, unajua boma ambako wafua nguo wanafulia wateja?",c.pay+" · kwa miguu au kwa simu · dakika 10 + dakika 10 za kutembea · pamoja na data ya simu",
   p(b("Unajibu maswali machache mafupi kuhusu boma moja:"))+u([b("Maji:")+" je, kuna maji?",b("Wafua nguo:")+" je, wanatosha?",b("Mama na mwanafamilia:")+" je, wapo?",b("Mmiliki:")+" nani ni mmiliki wa boma?",b("Kupika:")+" je, wanawake wanapika karibu karibu?",b("Waya wa ardhi wa umeme:")+" ni vizuri kama upo, lakini si lazima"])+p("Programu inakuonyesha "+b("mara moja")+" kama boma linafaa.")+p(b("Kidokezo:")+" anza na wafua nguo wanaofulia wateja. Uliza wanafulia wapi na wanachota maji wapi.")+p("Unapata malipo yako ukiwa "+b("umejibu maswali yote kwa ukweli")+", hata kama boma halifai.")]; },
  "DC-T2":function(c){ return ["Tembelea boma lililofaa kwenye kidokezo chako",K.sw.voet(c),
   p(b("Unapima:"))+u([b("mahali")+" chini ya paa",b("maji"),b("jua")+" saa sita mchana",b("mfereji wa maji machafu")+" na kamba ya nguo"])+p("Unamuuliza "+b("Mama")+" kuhusu mmiliki na kuhusu mwanafamilia mwenye simu janja. Kisha unawauliza "+b("wafua nguo 2")+" wanafua mabeseni mangapi kwa wiki. Unapiga "+b("picha 1")+".")]; },
