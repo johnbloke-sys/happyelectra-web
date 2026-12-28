@@ -16,7 +16,10 @@ var T={nl:{h:"Vanaf huis",b:"In je buurt",m:"Op de markt",d:"Deels vanaf huis",k
  sw:{h:"Ukiwa nyumbani",b:"Katika mtaa wako",m:"Sokoni",d:"Kwa sehemu nyumbani",k:["Kwa kila mtu","Uzoefu unasaidia","Kazi ya ufundi","Lugha mbili zahitajika","Unajua lugha vizuri"],min:"kama dakika {n}",uur:"huchukua saa {n} hivi",huis:"Nifanye nini nyumbani?",alles:"Onyesha kazi zote",n:"Kazi {n} ukiwa nyumbani",een:"Kazi 1 ukiwa nyumbani"}};
 var alleen=false;
 function t(){ var l=(window.curUILang&&window.curUILang())||"en"; return T[l]||null; }
-function tijd(m,x){ if(!m) return ""; if(m<90) return x.min.replace("{n}",Math.ceil(m/10)*10); var u=Math.ceil(m/30)/2; var r=x.uur.replace("{n}",String(u).replace(".",x===T.nl||x===T.fr||x===T.es?",":".")); return x===T.fr&&u<2?r.replace("heures","heure"):r; }
+/* 0.423 (John 28-12): exacte minuten uit steden.js, dezelfde als in de vergoeding; niet afronden op tientallen of halve uren */
+var UM={nl:["ongeveer {u} uur en {n} minuten","ongeveer {u} uur"],en:["about {u} h {n} min","about {u} h"],fr:["environ {u} h {n} min","environ {u} h"],es:["unas {u} h {n} min","unas {u} h"],sw:["kama saa {u} na dakika {n}","kama saa {u}"]};
+function minuten(id,m){ var st=(window.__DCSTADNU&&window.__DCSTADNU())||"kumasi", e=window.HE_STEDEN&&window.HE_STEDEN.minuten(st,id); return e||m; }
+function tijd(m,x){ if(!m) return ""; if(m<90) return x.min.replace("{n}",m); m=Math.round(m); var l=Object.keys(T).filter(function(k){return T[k]===x})[0], u=Math.floor(m/60), r=m%60; return UM[l][r?0:1].replace("{u}",u).replace("{n}",r); }
 function ververs(bak){
  var ks=[].slice.call(bak.querySelectorAll(".tticket")), n=0; ks.forEach(function(k){ var h=k.dataset.hl==="h"||k.dataset.hl==="d"; if(h) n++; k.hidden=alleen&&!h; });
  /* een kopje zonder zichtbare taak eronder gaat ook weg */
@@ -26,7 +29,7 @@ function ververs(bak){
 window.HE_LABEL={kaart:function(kaart,id,bak){
  if(window.heMod&&!window.heMod("labels")) return; var k=K[id], x=t(); if(!k||!x) return;
  kaart.dataset.hl=k[0]; var r=document.createElement("div"); r.className="hl-rij";
- [[x[k[0]],"p"+k[0]],[x.k[k[1]],"k"],[tijd(k[2],x),"t"]].forEach(function(a){ if(!a[0]) return; var s=document.createElement("span"); s.className="hl hl-"+a[1]; s.textContent=a[0]; r.appendChild(s); });
+ [[x[k[0]],"p"+k[0]],[x.k[k[1]],"k"],[tijd(minuten(id,k[2]),x),"t"]].forEach(function(a){ if(!a[0]) return; var s=document.createElement("span"); s.className="hl hl-"+a[1]; s.textContent=a[0]; r.appendChild(s); });
  var rij=kaart.querySelector(".trow"); if(rij) rij.insertAdjacentElement("afterend",r); else { var ti=kaart.querySelector(".ttitle"); if(ti) ti.insertAdjacentElement("afterend",r); }
  if(!bak.querySelector(".hl-knop")){ var b=document.createElement("button"); b.type="button"; b.className="hl-knop"; b.appendChild(document.createElement("span")); b.appendChild(document.createElement("small")); b.onclick=function(){ alleen=!alleen; ververs(bak); }; bak.appendChild(b); }
  clearTimeout(bak._hl); bak._hl=setTimeout(function(){ ververs(bak); },0);

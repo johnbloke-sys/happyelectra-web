@@ -161,7 +161,7 @@
   }
 
   function fmtEur(v, l, dec) {
-    return '€ ' + fmtNum(v, l, dec || 0);
+    return '€\u00a0' + fmtNum(v, l, dec || 0);
   }
 
   function gekozenStad() {
@@ -194,10 +194,8 @@
 
     var gezinAantal = 5;
     var akBasis = (H.koken && H.koken.bouw_ak_start && H.koken.bouw_ak_start.basis) || 950.04;
-    var ak5Eur = rond((akBasis / koers) * gezinAantal);
-    var plaatsEur = (typeof window.HE_P === 'function')
-      ? window.HE_P('plaats')
-      : rond(((H.bouwen && H.bouwen.extra_erf && H.bouwen.extra_erf.basis) || 15297) / koers);
+    var ak5Eur = rond(((window.heBouwPrijs ? window.heBouwPrijs(akBasis) : akBasis) / koers) * gezinAantal);
+    var plaatsEur = rond(((H.bouwen && H.bouwen.eerste_stap && H.bouwen.eerste_stap.basis) || 19369) / koers);
     var machineEur = (typeof window.HE_P === 'function')
       ? window.HE_P('machine')
       : rond(((H.bouwen && H.bouwen.machine && H.bouwen.machine.basis) || 13261) / koers);
@@ -207,8 +205,10 @@
     var refStad = S[refStadKey] || { munt: 'GH₵', koers: 13 };
     var refTaken = (window.HE_STEDEN && typeof window.HE_STEDEN.taken === 'function')
       ? window.HE_STEDEN.taken(refStadKey)
-      : { fee: { 'DC-T2': 22 } };
-    var bezoekFeeLokaal = (refTaken && refTaken.fee && refTaken.fee['DC-T2']) || 22;
+      : { fee: { 'DC-T0': 6, 'DC-T0b': 6, 'DC-T2': 22 } };
+    var F = refTaken.fee, mn = function (n, r) { return (window.HE_STEDEN && window.HE_STEDEN.minuten) ? window.HE_STEDEN.minuten(refStadKey, n) : r; };
+    /* een halve dag: 5 erf-tips, 1 erf-bezoek en 3 atelier-tips */
+    var bezoekFeeLokaal = 5 * F['DC-T0'] + F['DC-T2'] + 3 * F['DC-T0b'];
     var bezoekFeeEur = bezoekFeeLokaal / (refStad.koers || 13);
 
     return {
@@ -227,8 +227,9 @@
       ak5Eur: ak5Eur,
       plaatsEur: plaatsEur,
       machineEur: machineEur,
-      taakKortMin: 20,
-      taakBezoekMin: 70,
+      taakKortMin: mn('DC-T0', 20),
+      taakBezoekMin: mn('DC-T2', 72),
+      halveDagMin: 5 * mn('DC-T0', 20) + mn('DC-T2', 72) + 3 * mn('DC-T0b', 20),
       eur: fmtEur,
       wasHuurTekst: function (l) {
         if (stadObj && stadObj.munt && stadObj.koers) {
@@ -297,7 +298,7 @@
     switch (name) {
       case 'koker':
         return '<svg viewBox="0 0 480 260" role="img" aria-label="Electric rice cooker">'
-          + bgWarm + sunRays
+          + bgWarm
           + '<rect x="0" y="198" width="480" height="62" fill="#8a5a3a"/>'
           + '<g transform="translate(240 135)">'
           + '<rect x="-78" y="-34" width="156" height="92" rx="18" fill="#ffffff" stroke="#1b2350" stroke-width="5"/>'
@@ -338,7 +339,7 @@
           + '<circle cx="240" cy="126" r="46" fill="#e0a019" stroke="#ffffff" stroke-width="5"/>'
           + '<path d="M228 104l38 22-38 22z" fill="#1b2350"/>'
           + '<rect x="168" y="198" width="144" height="32" rx="16" fill="#1b2350" stroke="#ffd34d" stroke-width="2"/>'
-          + '<text x="240" y="219" text-anchor="middle" fill="#ffd34d" font-family="system-ui,sans-serif" font-weight="800" font-size="15">' + esc(pl === 'nl' ? '1 minuut · met geluid' : '1 minute · with sound') + '</text>'
+          + '<text x="240" y="219" text-anchor="middle" fill="#ffd34d" font-family="system-ui,sans-serif" font-weight="800" font-size="15">' + esc(pl === 'nl' ? '1 minuut' : '1 minute') + '</text>'
           + '</svg>';
 
       case 'naaien':
@@ -513,7 +514,7 @@
       + '.hep-tekst{margin:0;font-size:16.5px;line-height:1.5}'
       + '.hep-kaart.hep-groot .hep-tekst{font-size:clamp(19px,5vw,23px);line-height:1.38;font-weight:700}'
       + '.hep-acties{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:2px}'
-      + '.hep-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:8px 16px;border:2px solid #6b4700;border-radius:12px;background:#e0a019;color:#1d2433!important;font:800 15.5px/1.2 inherit;text-decoration:none;cursor:pointer;flex:1 1 160px;text-align:center;box-sizing:border-box}'
+      + '.hep-cta{line-height:1.3!important;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:8px 16px;border:2px solid #6b4700;border-radius:12px;background:#e0a019;color:#1d2433!important;font:800 15.5px/1.2 inherit;text-decoration:none;cursor:pointer;flex:1 1 160px;text-align:center;box-sizing:border-box}'
       + '.hep-deelbtn,.hep-ico-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;min-width:46px;padding:8px 14px;border:2px solid var(--line,#1b2350);border-radius:12px;background:var(--panel,#fff);color:var(--ink,#1d2433);font:700 15px/1.2 inherit;cursor:pointer;box-sizing:border-box}'
       + '.hep-deelbtn svg,.hep-ico-btn svg{width:18px;height:18px;flex:none}'
       + '.hep-deelmenu{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-radius:12px;background:rgba(42,120,214,.09);border:1.5px solid rgba(42,120,214,.4)}'
@@ -527,7 +528,7 @@
       + ':root[data-theme="dark"] .hep-kop p{color:#c3c8d6}'
       + '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hep-kaart{background:#1b2238;border-color:#4e5f87;color:#f1efe8}:root:not([data-theme="light"]) .hep-kaart.hep-groot{background:#2d2614;border-color:#e0a019;color:#f1efe8}:root:not([data-theme="light"]) .hep-ververs,:root:not([data-theme="light"]) .hep-deelbtn,:root:not([data-theme="light"]) .hep-ico-btn,:root:not([data-theme="light"]) .hep-meerbtn,:root:not([data-theme="light"]) .hep-deelmenu a,:root:not([data-theme="light"]) .hep-deelmenu button{background:#232c47;border-color:#8fa3c7;color:#f1efe8}:root:not([data-theme="light"]) .hep-kop p{color:#c3c8d6}}'
       + '@media (prefers-reduced-motion:reduce){#heposts,#heposts *{transition:none!important;animation:none!important}}'
-      + '@media (max-width:350px){.hep-kaart{padding:12px}.hep-cta,.hep-deelbtn{width:100%;flex:1 1 100%}}';
+      + '@media (max-width:350px){.hep-kaart{padding:12px}.hep-cta{flex:1 1 0;min-width:0;padding:8px 10px}.hep-deelbtn{flex:none;padding:8px 10px}}';
     document.head.appendChild(s);
   }
 

@@ -27,18 +27,21 @@ var S={
   uur:{minimum:0,helper:625,vraag:1220},data:[500,1000],vervoer:1000,rond:100,prijs:{zak:20000,gas:2083,stroom:366},vak:9000,ws:[60,100],fac:60,doos:30500,stuk:380,txt:1000,markt:'Nyabugogo / Gakinjiro',vv:'bus / moto',erven:0}
 };
 /* Minuten per taak, gelijk aan 03.24: [vakwerk, gewoon werk met lopen en reizen, data (0, .1, 1 = klein, 2 = groot), 1 = ook vervoer, 1 = uurbedrag van een monteur] */
-var T={'DC-T0':[0,20,.1],'DC-T0b':[0,20,.1],'DC-T0m':[0,15,0],'DC-T1a':[0,275,1],'DC-T1b':[0,275,1],'DC-T1c':[0,110,1],'DC-T1d':[0,290,1],'DC-T2b':[0,72,1],'DC-T5d':[165,60,1,1,1],'DC-T2':[0,70,1],'DC-T3':[0,50,1],'DC-T4':[0,50,2],
- 'DC-T5a':[62.5,99,1,1],'DC-T5b':[216,60,1,1,1],'DC-T5c':[0,236,1,1],'DC-T6':[0,74,1],'DC-T7':[0,30,1]},
+var T={'DC-T0':[0,20,.1],'DC-T0b':[0,20,.1],'DC-T0m':[0,15,0],'DC-T1a':[0,275,1],'DC-T1b':[0,280,1],'DC-T1c':[0,110,1],'DC-T1d':[0,290,1],'DC-T2b':[0,72,1],'DC-T5d':[165,60,1,1,1],'DC-T2':[0,72,1],'DC-T3':[0,50,1],'DC-T4':[0,50,2],
+ 'DC-T5a':[62.5,99,1,1],'DC-T5b':[217,60,1,1,1],'DC-T5c':[0,236,1,1],'DC-T6':[0,74,1],'DC-T7':[0,30,1]},
 /* Taaltaken: minuten gewoon werk, plus kleine data */
  L={dakar:{'LANG-T1':30,'LANG-T2':60,'LANG-T3':30,'LANG-T4':20},kigali:{'LANG-T5':30,'LANG-T6':40,'LANG-T7':225,'LANG-T8':45}},
  LOS={'DC-T0':1,'DC-T0b':1,'DC-T0m':1};/* tellen niet mee in het totaal */
 function uur(k){var u=S[k].uur,h=Math.max(u.helper,u.minimum),v=Math.max(u.vraag,u.minimum),a=Math.max(2*h,v);return {helper:h,vraag:v,vak:a,motor:u.motor||a}}
-function taken(k){var s=S[k],u=uur(k),fee={},tot=0;
+/* 0.423 (John 28-12): minuten nooit afronden, en elke stad kan eigen minuten krijgen: zet in de stad min:{'DC-T2':[0,80,1]}. Nu nog overal gelijk, want per stad is nog niets gemeten */
+ function taak(k,n){return (S[k]&&S[k].min&&S[k].min[n])||T[n]||(L[k]&&L[k][n]?[0,L[k][n],1]:null)}
+ function minuten(k,n){var t=taak(k,n);return t?t[0]+t[1]:0}
+ function taken(k){var s=S[k],u=uur(k),fee={},tot=0;
  function bedrag(t){var d=t[2]===2?s.data[1]:s.data[0]*t[2];return Math.ceil(((t[0]*(t[4]?u.motor:u.vak)+t[1]*u.vraag)/60+d+(t[3]?s.vervoer:0))/s.rond-1e-9)*s.rond}
- Object.keys(T).forEach(function(n){fee[n]=bedrag(T[n]);if(!LOS[n])tot+=fee[n]});
+ Object.keys(T).forEach(function(n){fee[n]=bedrag(taak(k,n));if(!LOS[n])tot+=fee[n]});
  fee['DC-T5']=fee['DC-T5a']+fee['DC-T5b']+fee['DC-T5c'];
  Object.keys(L[k]||{}).forEach(function(n){fee[n]=bedrag([0,L[k][n],1])});
  return {fee:fee,tot:tot}}
-w.HE_STEDEN={lijst:S,uur:uur,taken:taken,naam:function(k){return (S[k]||S.kumasi).naam},
+w.HE_STEDEN={lijst:S,uur:uur,taken:taken,minuten:minuten,naam:function(k){return (S[k]||S.kumasi).naam},
  map:function(f){var o={};Object.keys(S).forEach(function(k){var x=f(S[k],k);if(x!==undefined)o[k]=x});return o}};
 })(window);

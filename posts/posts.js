@@ -46,8 +46,8 @@ window.HE_POSTS = [
     kop: { nl: 'Betaalde taken in je eigen buurt', en: 'Paid tasks in your own area' },
     tekst: function(d, l) {
       return l === 'nl'
-        ? 'In ' + d.stedenAantal + ' steden zoeken volwassenen vanaf 18 jaar geschikte plekken en vragen prijzen op. Je ziet de vergoeding altijd vooraf.'
-        : 'In ' + d.stedenAantal + ' cities, adults aged 18 and over look for suitable places and check prices. You always see the fee in advance.';
+        ? 'Zoek geschikte plekken of vraag prijzen op, in ' + d.stedenAantal + ' steden. Voor iedereen vanaf 18 jaar, en je ziet de vergoeding vooraf.'
+        : 'Look for suitable places or check prices, in ' + d.stedenAantal + ' cities. For anyone aged 18 and over, and you see the fee in advance.';
     },
     knop: { nl: 'Bekijk de taken', en: 'See the tasks' },
     naar: '#earn'
@@ -57,11 +57,11 @@ window.HE_POSTS = [
     soort: 'film',
     svg: 'film',
     cat: 'john',
-    kop: { nl: 'John vertelt in 1 minuut', en: 'John explains in 1 minute' },
+    kop: { nl: 'Wat doen wij? In 1 minuut', en: 'What do we do? In 1 minute' },
     tekst: function(d, l) {
       return l === 'nl'
-        ? 'John bouwt samen met mensen in ' + d.stedenAantal + ' steden aan machines op zonnestroom. Tik om de korte film te starten.'
-        : 'John works with people in ' + d.stedenAantal + ' cities on solar-powered machines. Tap to start the short film.';
+        ? 'Ik ben John. Ik wil samen met mensen in ' + d.stedenAantal + ' steden machines op zonnestroom bouwen. Kijk je even mee?'
+        : 'I am John. I want to build solar-powered machines together with people in ' + d.stedenAantal + ' cities. Will you have a look?';
     },
     knop: { nl: 'Start de film (~1,2 MB)', en: 'Start the film (~1.2 MB)' },
     naar: '#film'
@@ -90,8 +90,8 @@ window.HE_POSTS = [
     },
     kop: { nl: 'Wassen per teil op zonnestroom', en: 'Washing per tub on solar power' },
     tekst: {
-      nl: 'De zonne-wasmachine is nog een ontwerp en nog niet gebouwd. We schatten de huur per teil, zonder dat iemand een machine hoeft te kopen.',
-      en: 'The solar washing machine is still a design and not built yet. We estimate the rent per tub, without anyone having to buy a machine.'
+      nl: 'De zonne-wasmachine moeten we nog bouwen. We schatten de huur per teil, zonder dat iemand een machine hoeft te kopen.',
+      en: 'We still have to build the solar washing machine. We estimate the rent per tub, without anyone having to buy a machine.'
     },
     knop: { nl: 'Bekijk de wasmachine in 3D', en: 'See the washing machine in 3D' },
     naar: '3d.html#was'
@@ -102,8 +102,8 @@ window.HE_POSTS = [
     cat: 'vraag',
     kop: { nl: 'Vraag aan jou', en: 'Question for you' },
     tekst: {
-      nl: 'Wat moet een wasmachine op zonnestroom volgens jou zeker kunnen? De machine is nog een ontwerp, dus jouw idee helpt nu het meest.',
-      en: 'What should a solar washing machine definitely be able to do? The machine is still a design, so your idea helps most right now.'
+      nl: 'Wat moet een wasmachine op zonnestroom volgens jou zeker kunnen? We moeten hem nog bouwen, dus jouw idee helpt nu het meest.',
+      en: 'What should a solar washing machine definitely be able to do? We still have to build it, so your idea helps most right now.'
     },
     knop: { nl: 'Stuur jouw idee', en: 'Send your idea' },
     naar: '#contact'
@@ -181,8 +181,8 @@ window.HE_POSTS = [
     cat: 'spelen',
     kop: { nl: 'Hardlopen op je eigen tempo', en: 'Running at your own pace' },
     tekst: {
-      nl: 'Met de hardloop-app houd je eenvoudig je eigen rondes bij. Alle gegevens blijven op je telefoon.',
-      en: 'With the running app you easily keep track of your own runs. All data stays on your phone.'
+      nl: 'In de hardloop-app houd je je eigen loopjes bij. Anderen zien op het scorebord alleen je bijnaam, je land of stad en je loopjes.',
+      en: 'In the running app you keep track of your own runs. On the scoreboard others only see your nickname, your country or city and your runs.'
     },
     knop: { nl: 'Open de hardloop-app', en: 'Open the running app' },
     naar: 'runners/'
@@ -194,10 +194,10 @@ window.HE_POSTS = [
     getal: function(d, l) {
       return {
         waarde: d.taakVergoedingTekst(l),
-        sub: l === 'nl' ? 'voorbeeld voor een erf-bezoek' : 'example for a compound visit'
+        sub: l === 'nl' ? 'voorbeeld: 9 taken, samen ' + d.halveDagMin + ' minuten' : 'example: 9 tasks, ' + d.halveDagMin + ' minutes in total'
       };
     },
-    kop: { nl: 'Vaste vergoeding per taak', en: 'Fixed fee per task' },
+    kop: { nl: 'Een halve dag op pad', en: 'Half a day on the road' },
     tekst: {
       nl: 'Meedoen kost je nooit geld en we vragen nooit om je pincode. Je ziet het precieze bedrag voordat je begint.',
       en: 'Taking part never costs you money and we never ask for your PIN. You see the exact amount before you start.'
@@ -212,8 +212,8 @@ window.HE_POSTS = [
     cat: 'ama',
     kop: { nl: 'Heb je een vraag? Vraag het Ama', en: 'Have a question? Ask Ama' },
     tekst: {
-      nl: 'Ama wijst je snel de weg op deze site en legt uit wat al werkt en wat nog een ontwerp is. Je vindt Ama bovenaan het startscherm.',
-      en: 'Ama quickly shows you around this site and explains what works already and what is still a design. You find Ama at the top of the home screen.'
+      nl: 'Ama wijst je snel de weg op deze site en legt uit wat al werkt en wat we nog moeten bouwen. Je vindt Ama bovenaan het startscherm.',
+      en: 'Ama quickly shows you around this site and explains what works already and what we still have to build. You find Ama at the top of the home screen.'
     },
     knop: { nl: 'Vraag het Ama', en: 'Ask Ama' },
     naar: '#ama'
