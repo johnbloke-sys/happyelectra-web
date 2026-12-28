@@ -92,10 +92,20 @@ document.addEventListener('DOMContentLoaded',()=>{
     #powerteam .teamleden button:focus-visible{outline:3px dashed currentColor}
     .teamleden span:first-child{width:100%;aspect-ratio:10/13;background:url(img/bot/team.svg) 0 center/400% auto}
     .teamleden span:last-child{padding:0 4px;overflow-wrap:anywhere}
-    .teamleden small{font-weight:bold}
-    @media(max-width:620px){.teamleden{grid-template-columns:repeat(2,minmax(0,1fr))}.teamleden span:first-child{aspect-ratio:1}}
+    .teamleden small{font-weight:bold;font-size:15px}
+
     #powerteam section{clear:both;line-height:1.45}
     #powerteam a{display:inline-flex;align-items:center;justify-content:center}
+    @media(max-width:620px){
+      #powerteam{width:96vw;max-height:96dvh;padding:9px;font-size:15px}
+      #powerteam h2{font-size:20px;line-height:44px;margin:0 0 7px}
+      .teamleden{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+      #powerteam .teamleden button{display:grid;grid-template-columns:44px 1fr;align-content:start;gap:3px;padding:4px;line-height:1.15}
+      .teamleden span:first-child{aspect-ratio:1;border-radius:8px}
+      .teamleden small,.teamleden span:last-child{grid-column:1/-1;padding:0}
+      #powerteam section{line-height:1.25}
+      #powerteam section p{font-size:15px;line-height:inherit;margin:9px 0}
+    }
   `);
   document.head.append(stijl);
   const bar=document.querySelector('header .tools'), home=maak('div');
