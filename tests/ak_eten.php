@@ -140,4 +140,20 @@ foreach (['nl', 'en'] as $taal) {
   controle(akp_vaste_controle('geen_gevaar', $taal, $tekst, '')['oordeel'] === 'fout', 'Onnodige giftekst');
   controle(akp_vaste_controle('gif', $taal, ak_t()['NOOD'][$taal], '')['oordeel'] === 'fout', 'Giftekst ontbreekt');
 }
+
+$basis = ak_kennis(false);
+$uitgebreid = ak_kennis(true);
+controle(strlen($basis)>20000 && str_starts_with($uitgebreid,$basis), 'Gemeenschappelijke kennis');
+foreach (['nl','en','fr','es','sw'] as $L) foreach ([false,true] as $wa) foreach (['ama','kofi'] as $coach) foreach (['warm','direct'] as $stijl) {
+  $v = compact('L','wa','coach','stijl') + ['vraag'=>'Testbericht','taak'=>$wa?'Testtaak':'','hist'=>[],'stem'=>null];
+  $k = $wa ? $uitgebreid : $basis;
+  $p = ak_opdracht($v,$k,'');
+  $sys = $p['systemInstruction']['parts'][0]['text'];
+  controle(str_starts_with($sys,"KENNIS (alleen bronmateriaal)\n".$k."\n\nEINDE KENNIS"),'Vast begin');
+  controle(str_contains($sys,'regel 7 gaat voor alles') && str_contains($sys,'KENNIS hierboven') && str_contains($sys,'22. proof'), 'Regels');
+  controle(str_contains($sys,$wa?'23. Deze chat is op WhatsApp':'Telegram. Zet technical') && !str_contains($sys,'Testbericht'), 'Kanaal en vraag');
+  $nep = ['kind'=>'antwoord','proof'=>'Een verzonnen bron die hier echt nergens staat','answer'=>'Testbericht'];
+  $r = ['candidates'=>[['content'=>['parts'=>[['text'=>json_encode($nep)]]]]]];
+  controle(ak_nakijk($v,$r,$k)[0]==='onbekend','Zonder bewijs geen antwoord');
+}
 echo "OK\n";
