@@ -157,6 +157,30 @@ foreach (['nl','en','fr','es','sw'] as $L) foreach ([false,true] as $wa) foreach
   controle(ak_nakijk($v,$r,$k)[0]==='onbekend','Zonder bewijs geen antwoord');
 }
 
+$namen = ['nl'=>'Nederlands','en'=>'Engels','fr'=>'Frans','es'=>'Spaans','sw'=>'Swahili'];
+$zinnen = ['nl'=>'Je betaalt per teil.', 'en'=>'You pay per basin.', 'fr'=>'Vous payez par bassine.',
+  'es'=>'Pagas por cada cubeta.', 'sw'=>'Unalipa kwa kila beseni.'];
+foreach ($zinnen as $L=>$goed) foreach ([false,true] as $wa) foreach ([null,['mime'=>'audio/ogg']] as $stem) {
+  $v = compact('L','wa','stem') + ['coach'=>'ama','stijl'=>'warm','vraag'=>$stem?'':$goed,'hist'=>[],'taak'=>''];
+  $hoor = $stem ? $goed : '';
+  $fout = $zinnen[$L==='nl'?'en':'nl'];
+  foreach ([$goed,$fout] as $eerste) foreach ([$goed,$fout] as $tweede) {
+    $keer = 0;
+    $vraag = function ($p) use (&$keer,$tweede,$namen,$L,$goed) {
+      $keer++;
+      controle(str_ends_with($p['systemInstruction']['parts'][0]['text'],'Schrijf answer in het '.$namen[$L].'.'),'Taal achteraan');
+      controle($p['contents'][0]['parts'][0]['text']===$goed,'Zelfde vraag zonder opname');
+      $json = json_encode(['kind'=>'gesprek','answer'=>$tweede]);
+      return ['candidates'=>[['content'=>['parts'=>[['text'=>$json]]]]]];
+    };
+    $uit = ak_taalcontrole($v,$basis,['gesprek',$eerste,$hoor,'','',false],$vraag);
+    controle($keer===($eerste===$goed?0:1) && $uit[2]===$hoor,'Eén herkansing en behoud transcriptie');
+    controle($eerste===$goed || $tweede===$goed ? $uit[1]===$goed :
+      ($uit[0]==='onbekend' && $uit[1]==='' && $uit[4]===''),'Geen verkeerd antwoord of tekening');
+  }
+  controle(!ak_antwoordtaal($goed.' '.$fout,$L),'Geen taalwissel');
+}
+
 $boek = [];
 ak_tel_kosten($boek,'2026-12-28',['promptTokenCount'=>1000000,'cachedContentTokenCount'=>800000,
   'candidatesTokenCount'=>900,'thoughtsTokenCount'=>100,'vraag'=>'privé'],AK_MODELLEN[0]);
