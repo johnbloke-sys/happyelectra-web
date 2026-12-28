@@ -14,17 +14,9 @@ require_once __DIR__ . '/alarm.php';
 /* ---------- opslag ---------- */
 require_once __DIR__ . '/ak_start.php';
 require_once __DIR__ . '/ak_veilig.php';
-function ak_map() { $d = he_al_map('he_beheer'); if (!is_dir($d)) @mkdir($d, 0700, true); return $d; }
 function ak_doe($naam, $doe) { // lezen, veranderen en bewaren onder een slot; een kapot bestand overschrijven we nooit
   if (!empty($GLOBALS['AK_PROEF'])) { if ($naam !== 'he_ak_s') return false; return $doe($GLOBALS['AK_PROEF']['s']); }
   return ak_bestand($naam, $doe);
-}
-function ak_bestand($naam, $doe) {
-  $p = ak_map() . '/' . $naam . '.json'; $l = @fopen(ak_map() . '/' . $naam . '.lock', 'c'); if (!$l || !flock($l, LOCK_EX)) return null;
-  $x = is_file($p) ? json_decode((string)@file_get_contents($p), true) : []; if (!is_array($x)) { flock($l, LOCK_UN); return null; }
-  $oud = json_encode($x); $r = $doe($x); $js = json_encode($x, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
-  if ($js !== $oud) { $t = $p . '.nieuw'; if (@file_put_contents($t, $js) !== strlen($js) || !@chmod($t, 0600) || !@rename($t, $p)) { @unlink($t); $r = null; } }
-  flock($l, LOCK_UN); fclose($l); return $r;
 }
 function ak_stand() { $x = json_decode((string)@file_get_contents(ak_map() . '/he_ak.json'), true); return is_array($x) ? $x : []; }
 function ak_t() { static $D = null; if ($D === null) $D = json_decode((string)file_get_contents(__DIR__ . '/ak_tekst.json'), true); return $D; }
@@ -319,18 +311,16 @@ function ak_web($url, $kop, $lichaam, $tijd, $max = 6000000) { // geeft [code, t
   $r = @file_get_contents($url, false, stream_context_create($o), 0, $max); $n = isset($http_response_header[0]) && preg_match('/\s(\d{3})\s/', $http_response_header[0] . ' ', $m) ? (int)$m[1] : 0; return $r === false ? [0, ''] : [$n, $r];
 }
 function ak_test($n) { $b = (string)getenv($n); return strpos($b, 'http://127.0.0.1:') === 0 ? $b : ''; } // alleen op onze eigen computer
-function ak_gemini($sleutel, $p, $proef = false) { if (!empty($GLOBALS['AK_PROEF'])) $GLOBALS['AK_PROEF']['gc'] = (int)($GLOBALS['AK_PROEF']['gc'] ?? 0) + 1; $b = ak_test('HE_AK_TEST') ?: 'https://generativelanguage.googleapis.com'; $js = json_encode($p, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
-  for ($i = 0; $i < 2; $i++) { $r = ak_web($b . '/v1beta/models/gemini-3.5-flash-lite:generateContent', ['Content-Type: application/json', 'x-goog-api-key: ' . $sleutel], $js, 45); if ($proef || !empty($GLOBALS['AK_PROEF']) || $r[0] === 200 || ($r[0] !== 429 && $r[0] < 500 && $r[0] !== 0)) break; if ($i === 0) usleep(1500000); }
+function ak_gemini($sleutel, $p, $proef = false, $model = null) {
+  $model = $model ?? $GLOBALS['AK_PROEF']['model'] ?? ak_model();
+  if (!in_array($model, AK_MODELLEN, true)) return ['code'=>400];
+  if (!empty($GLOBALS['AK_PROEF'])) $GLOBALS['AK_PROEF']['gc'] = (int)($GLOBALS['AK_PROEF']['gc'] ?? 0) + 1; $b = ak_test('HE_AK_TEST') ?: 'https://generativelanguage.googleapis.com'; $js = json_encode($p, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+  for ($i = 0; $i < 2; $i++) { $r = ak_web($b . '/v1beta/models/' . $model . ':generateContent', ['Content-Type: application/json', 'x-goog-api-key: ' . $sleutel], $js, 45); if ($proef || !empty($GLOBALS['AK_PROEF']) || $r[0] === 200 || ($r[0] !== 429 && $r[0] < 500 && $r[0] !== 0)) break; if ($i === 0) usleep(1500000); }
   $j = $r[0] === 200 ? json_decode($r[1], true) : null;
-  // Ook een proef kost geld. Alleen dagtotalen, nooit het gesprek of het antwoord.
-  if (is_array($j['usageMetadata'] ?? null) && !ak_test('HE_AK_TEST')) {
-    $u = $j['usageMetadata'];
-    $kosten = ak_bestand('he_ak_kosten', function (&$boek) use ($u) {
-      $dag = ak_vandaag();
-      ak_tel_kosten($boek, $dag, $u);
-      return ak_maand($boek, substr($dag,0,7));
-    });
-    if (!$proef && empty($GLOBALS['AK_PROEF'])) ak_kosten_alarm($kosten);
+  if (is_array($j) && !ak_test('HE_AK_TEST')) {
+    $bron = $proef ? 'lezer' : (!empty($GLOBALS['AK_PROEF']) ? 'proef' : 'gesprek');
+    $meting = ak_boek_antwoord($j, $bron);
+    if ($bron === 'proef') $GLOBALS['AK_PROEF']['meting'] = $meting;
   }
   return is_array($j) ? $j : ['code' => $r[0]]; }
 function ak_tg_uit($tok, $m, $p) { if (!empty($GLOBALS['AK_PROEF'])) { if ($m === 'sendPhoto') $GLOBALS['AK_PROEF']['uit'][] = ['soort' => 'foto', 'tekst' => (string)($p['caption'] ?? '')]; return ['ok' => true]; } return he_tg($tok, $m, $p); }

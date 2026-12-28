@@ -159,14 +159,18 @@ foreach (['nl','en','fr','es','sw'] as $L) foreach ([false,true] as $wa) foreach
 
 $boek = [];
 ak_tel_kosten($boek,'2026-12-28',['promptTokenCount'=>1000000,'cachedContentTokenCount'=>800000,
-  'candidatesTokenCount'=>900,'thoughtsTokenCount'=>100,'vraag'=>'privé']);
-ak_tel_kosten($boek,'2026-12-28',['promptTokenCount'=>1000000]);
-ak_tel_kosten($boek,'2027-01-01',['promptTokenCount'=>1000000,'cachedContentTokenCount'=>2000000]);
+  'candidatesTokenCount'=>900,'thoughtsTokenCount'=>100,'vraag'=>'privé'],AK_MODELLEN[0]);
+ak_tel_kosten($boek,'2026-12-28',['promptTokenCount'=>1000000],AK_MODELLEN[1],'reactie');
+ak_tel_kosten($boek,'2027-01-01',['promptTokenCount'=>1000000,'cachedContentTokenCount'=>2000000],AK_MODELLEN[1]);
 $dec = ak_maand($boek,'2026-12');
-controle($dec['vragen']===2 && $dec['grens']===15 && abs($dec['cent']-28.935)<0.00001,'Maandkosten');
+controle($dec['vragen']===2 && $dec['grens']===15 && abs($dec['cent']-37.6425)<0.00001,'Maandkosten');
 controle(!str_contains(json_encode($boek),'vraag') && count($boek['dagen'])===2,'Alleen dagtotalen');
+controle($dec['laatste']===AK_MODELLEN[0] && $dec['korting']===800000 && $dec['in']===2000000,'Keuring telt apart mee');
+controle(ak_prijs('2026-12-31','onbekend')['in']===0.75 && ak_prijs('2027-01-01','onbekend')['uit']===7.50,'Hoogste prijs');
+controle(ak_prijs('2027-01-01',AK_MODELLEN[0])['uit']===2.50,'Licht model blijft gelijk');
+controle(!akp_start('snel','ander')['ok'],'Alleen vaste modellen');
 $boek['grens']=10;
 $jan = ak_maand($boek,'2027-01');
-controle($jan['grens']===10 && abs($jan['euro']-0.045)<0.00001,'Nieuwe maand');
+controle($jan['grens']===10 && abs($jan['euro']-0.135)<0.00001,'Nieuwe maand');
 controle(ak_maand($boek,'2027-02')['cent']===null,'Geen metingen');
 echo "OK\n";
