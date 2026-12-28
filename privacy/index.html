@@ -26,7 +26,7 @@ h2:first-child{margin-top:0}
 p,ul{margin:0 0 10px}
 ul{padding-left:20px}
 li{margin:4px 0}
-a{color:var(--blauw);font-weight:600}
+a{color:var(--blauw);font-weight:600;overflow-wrap:anywhere}
 .knop{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:2px solid var(--blauw);border-radius:12px;background:var(--panel);color:var(--ink);text-decoration:none;font-weight:700;margin:6px 8px 0 0}
 .klein{font-size:14px;color:var(--muted)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--blauw);outline-offset:2px}
@@ -99,7 +99,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blauw);outline-offs
       + '<h2>Delete everything or ask for removal</h2>'
       + '<p>On your own phone, you can erase everything in <b>My workspace</b> using <i>Erase my data on this phone</i>. Items you already sent stay on our server. Want us to remove everything from the server too? Send John a message with your visitor code.</p>'
       + klachtBlok
-      + '<p><a class="knop" href="../?lang=en#my-workspace">Open My workspace</a><a class="knop" href="../?lang=en">Back to the site</a></p>'
+      + '<p><a class="knop" href="../?lang=' + encodeURIComponent(/^(nl|en|fr|es|sw|tw|su)$/.test(lg) ? lg : 'en') + '#my-workspace">Open My workspace</a><a class="knop" href="../?lang=' + encodeURIComponent(/^(nl|en|fr|es|sw|tw|su)$/.test(lg) ? lg : 'en') + '">Back to the site</a></p>'
       + '</div>'
     );
     document.getElementById('inhoud').innerHTML = html;
