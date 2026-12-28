@@ -2,6 +2,7 @@
    aan:0 zet alleen die ene module uit; de rest van de site blijft zoals hij is. De versie gaat altijd vooruit, een module kan terug.
    Modules met alleen teksten staan hier ook, met de naam van de wijziging in git (commit 'module <sleutel>'), zodat je precies die ene wijziging kunt terugdraaien. */
 window.HE_MOD={
+ elektickets:{aan:0,naam:"Taken voor de elektricien",soort:"schakelaar"},
  opscherm:{aan:1,naam:"Op telefoonscherm",soort:"schakelaar"},
  aardlek:{aan:1,naam:'Eigen aardlekstekker',soort:'schakelaar'},
  powerteam:{aan:1,naam:'Vraag het Ama en het Power Team',soort:'schakelaar'},
@@ -96,3 +97,10 @@ window.heMelding=function(soort,taal){
   parent.appendChild(box);
  };
 })();
+
+// Standaard niet laden. Ook bij vrijgave blijft dit een interne lijst zonder startknoppen.
+if(window.heMod('elektickets') && document.querySelector('link[href="manifest.json"]')){
+ const script=document.createElement('script');
+ script.src='interface/elektickets.js';
+ document.head.appendChild(script);
+}
