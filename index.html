@@ -5495,7 +5495,7 @@ function dcTicketBoard(){
  var stN=(HE_STEDEN.naam(stad())), slot=dcErfSlot(), naaiTot=MAT155.filter(function(m){return dcLocType(m)==='NAAI'}).length;
  var tickets=[
   {num:'DC-T0',kort:nl?'Erf-tip: past deze binnenplaats?':'Compound tip: does it fit?',hdr:'DC-T0 | Data Collector Ticket 0',cls:'',amt:dcFee('DC-T0')+(nl?' per tip':' per tip'),
-   meta:nl?dcS().pay+' · lopend of bellen · ca. 10 minuten · incl. telefoondata':dcS().pay+' · on foot or by phone · about 10 minutes · incl. phone data',
+   meta:nl?dcS().pay+' · lopend of bellen · ca. 10 minuten + 10 minuten lopen · incl. telefoondata':dcS().pay+' · on foot or by phone · about 10 minutes + 10 minutes walking · incl. phone data',
    title:nl?"Ken jij een binnenplaats waar wasvrouwen voor klanten wassen?":"Do you know a compound where washerwomen wash for customers?",
    desc:nl?"<p><b>Je beantwoordt een paar korte vragen over één binnenplaats:</b></p><ul><li><b>Water:</b> is er water?</li><li><b>Wasvrouwen:</b> zijn er genoeg?</li><li><b>Mama en familielid:</b> zijn ze er?</li><li><b>Eigenaar:</b> wie is de eigenaar van de binnenplaats?</li><li><b>Koken:</b> koken de vrouwen dicht bij elkaar?</li><li><b>Aarde:</b> fijn als die er al is, maar het hoeft niet</li></ul><p>De app laat <b>meteen</b> zien of de binnenplaats past.</p><p><b>Tip:</b> begin bij wasvrouwen die voor klanten wassen. Vraag waar zij wassen en water halen.</p><p>Je krijgt je vergoeding als je <b>alle vragen eerlijk invult</b>. Past de binnenplaats? Dan kun je er ook op bezoek gaan, voor een hogere vergoeding.</p>":"<p><b>You answer a few short questions about one compound:</b></p><ul><li><b>Water:</b> is there water?</li><li><b>Washerwomen:</b> are there enough?</li><li><b>Mama and helper:</b> are they there?</li><li><b>Owner:</b> who owns the compound?</li><li><b>Cooking:</b> do the women cook close together?</li><li><b>Earth for electricity:</b> nice if it is there, but not required</li></ul><p>The app shows you <b>right away</b> whether the compound fits.</p><p><b>Tip:</b> start with washerwomen who wash for customers. Ask where they wash and fetch water.</p><p>You are paid <b>even if the compound does not fit</b>.</p>",
    cur:Math.min(tipsAll.length,10),max:10,unit:nl?'erf-tips':'compound tips',openTip:true},
@@ -6488,6 +6488,14 @@ function render(){
    var uit=eo.nee.length?('<b>'+(nlx?'Dit ontbreekt:':'This is missing:')+'</b> '+eo.nee.map(function(x){return erfNaam(x,nlx)}).join(', ')+'. '):'';
    if(eo.twijfel.length) uit+=(uit?'<br>':'')+'<b>'+(nlx?'Dit moet je nog navragen:':'Still to ask:')+'</b> '+eo.twijfel.map(function(x){return erfNaam(x,nlx)}).join(', ')+'. ';
    var verder=st.fromDC==='DC-T0'?(eo.oordeel==='past niet'?(nlx?'Dank je! Je vergoeding voor deze tip blijft gelden. Zoek gerust een volgende binnenplaats.':'Thank you! Your fee for this tip still counts. Feel free to look for another compound.'):(nlx?'Goed gevonden! Stuur je code naar John, dan plant hij het bezoek.':'Well found! Send your code to John so he can plan the visit.')):(nlx?'Je meting is bewaard. Ga door met het volgende deel van Ticket 2.':'Your measurement is saved. Continue with the next part of Ticket 2.');
+   if(st.fromDC==='DC-T0' && eo.oordeel==='past niet'){
+     var afwijzing={
+       fr:['Cette cour ne convient pas.','Merci. Vous gardez votre rémunération pour ce signalement. Cherchez une autre cour.'],
+       es:['Este patio no cumple los requisitos.','Gracias. Conservas el pago por esta pista. Busca otro patio.'],
+       sw:['Ua huu haufai.','Asante. Bado utalipwa kwa taarifa hii. Tafuta ua mwingine.']
+     }, taal=window.curUILang(), bericht=afwijzing[taal==='su'?'fr':taal];
+     if(bericht){ kop=bericht[0]; verder=bericht[1]; }
+   }
    var ep=el('p'); ep.innerHTML='<b>'+kop+'</b>'+(uit?'<br>'+uit:'')+'<br>'+verder; kBox.appendChild(ep);
   }
   if(st.fromDC==='DC-T2'){
