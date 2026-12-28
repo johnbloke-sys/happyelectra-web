@@ -157,6 +157,12 @@ foreach (['nl','en','fr','es','sw'] as $L) foreach ([false,true] as $wa) foreach
   controle(ak_nakijk($v,$r,$k)[0]==='onbekend','Zonder bewijs geen antwoord');
 }
 
+foreach ([
+  'en'=>['Rinse rice. Add water.', 'Cooking takes 30 minutes.', 'Sure! Tap Look around, then Price list.'],
+  'nl'=>['Tik op Rondkijken, dan Prijslijst.', 'Tot 5 gezinnen.'],
+  'fr'=>['Environ 3 € par semaine.'], 'sw'=>['Osha mchele, ongeza maji.'], 'es'=>['Hasta 5 familias.']
+] as $taal=>$kort) foreach ($kort as $zin) controle(ak_antwoordtaal($zin,$taal),$zin);
+
 $namen = ['nl'=>'Nederlands','en'=>'Engels','fr'=>'Frans','es'=>'Spaans','sw'=>'Swahili'];
 $zinnen = ['nl'=>'Je betaalt per teil.', 'en'=>'You pay per basin.', 'fr'=>'Vous payez par bassine.',
   'es'=>'Pagas por cada cubeta.', 'sw'=>'Unalipa kwa kila beseni.'];

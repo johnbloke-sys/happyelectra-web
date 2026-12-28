@@ -279,10 +279,9 @@ function ak_opdracht($v, $k, $geluid, $opnieuw = false) {
   $systeem .= $geluid !== '' ? "\nSchrijf answer in de taal van heard. Bij twijfel in het $taal." : "\nSchrijf answer in het $taal.";
   return ['systemInstruction' => ['parts' => [['text' => $systeem]]], 'contents' => $c, 'generationConfig' => ['temperature' => 0, 'maxOutputTokens' => 4000, 'responseMimeType' => 'application/json', 'responseSchema' => ['type' => 'OBJECT', 'properties' => $p, 'required' => array_keys($p)]]];
 }
-// Bij twijfel geen modeltekst doorlaten. Controleer ook een taalwissel tussen zinnen.
+// Alleen een duidelijk andere taal per zin is reden voor een herkansing.
 function ak_antwoordtaal($tekst, $L) {
   $tekst = preg_replace('~https?://\S+~u', '', $tekst);
-  if (ak_tg_taal($tekst, '', true) !== $L) return false;
   foreach (preg_split('/[.!?\n]+/u', $tekst) as $zin) {
     if (ak_tg_taal($zin, $L, true) !== $L) return false;
   }
