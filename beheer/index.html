@@ -389,13 +389,27 @@ function tgVak(){var g=S.o.tg,o=[];
 /* ---------- Ama en Kofi: sleutels, aan en uit, proefvraag en vragen zonder antwoord (0.366) ---------- */
 function akDoe(b,na){return function(){if(S.akb)return;S.akb=true;S.akw=!!b.wa||b.wat.indexOf("wa")===0;S.akf="";S.akg="";teken(true);b.act="ak";api(b,function(r){S.akb=false;if(r.ok){if(r.ak)S.o.ak=r.ak;if(na)na(r)}else S.akf=ft(r);S.zeker="";teken(true)})}}
 function akVeld(id,l,pw,groot){var i=el(groot?"textarea":"input",{id:id,type:groot?null:pw?"password":"text",autocomplete:"off",autocapitalize:pw?"off":null,spellcheck:"false",rows:groot?4:null});i.value=S[id]||"";i.addEventListener("input",function(){S[id]=i.value});return[el("label",{"for":id},l),i]}
+function akKosten(k){
+ if(!k)return p("De kosten zijn nu niet te lezen.")
+ function bedrag(x){return x.toFixed(2).replace(".",",")}
+ var invoer=el("input",{id:"akgrens",type:"number",min:"0.01",max:"10000",step:"0.01",required:true,inputmode:"decimal",value:k.grens,style:"min-height:44px;width:100%;max-width:12em"})
+ var bewaar=btn("Bewaar grens",function(){
+  if(invoer.reportValidity())akDoe({wat:"kostengrens",m:invoer.valueAsNumber},function(){S.akg="De grens is bewaard."})()
+ })
+ bewaar.style.minHeight="44px"
+ return el("div",null,[el("h3",null,"Kosten van Ama en Kofi"),
+  p(k.vragen?"Schatting deze maand vanaf de eerste meting: € "+bedrag(k.euro)+" voor "+k.vragen+" vragen aan Google. Gemiddeld "+bedrag(k.cent)+" cent per vraag.":"Deze maand zijn nog geen kosten gemeten."),
+  p("Proefvragen tellen mee. De schatting gebruikt het tarief van "+k.datum+" voor Gemini 3 Flash en een vaste wisselkoers.","klein"),
+  p("Je krijgt één keer per maand een bericht via Telegram zodra de schatting boven € "+bedrag(k.grens)+" komt. Dit is alleen een waarschuwing."),
+  el("label",{"for":"akgrens"},"Waarschuw boven dit bedrag in euro’s"),invoer,el("div",{cls:"tact"},bewaar)])
+}
 function akVak(){var g=S.o.ak,o=[],zet=function(id,wat){return function(){var t=(S[id]||"").trim();S[id]="";akDoe({wat:wat,t:t})()}};if(!g)return p("Nu niet te lezen.");
  var T=Object.keys(g.tel||{}),a=0,b=0;T.forEach(function(k){a+=g.tel[k][0];b+=g.tel[k][1]});
  if(!g.bot)o=[p("Stap 1 van 3. De bot in Telegram."),el("ol",null,[el("li",null,"Loopt de oude bot nog in n8n? Zet hem daar eerst uit."),el("li",null,"Tik op Open BotFather. Stuur /revoke en kies de bot van Ama en Kofi. Je krijgt dan een nieuwe sleutel en de oude werkt niet meer. Heb je nog geen bot? Stuur dan /newbot."),el("li",null,"Plak de sleutel hieronder. Stuur hem naar niemand, ook niet naar Claude.")]),el("div",{cls:"tact"},el("a",{cls:"btn",style:"text-decoration:none",target:"_blank",rel:"noopener noreferrer",href:"https://t.me/BotFather"},"Open BotFather"))].concat(akVeld("akt","Sleutel van de bot",true),[el("div",{cls:"tact"},btn("Verder",zet("akt","bot"),"geel"))]);
  else if(!g.ai)o=[p("Stap 2 van 3. De bot @"+g.naam+" is gevonden. Nu de AI van Google."),el("ol",null,[el("li",null,"Tik op Open Google AI Studio en maak een nieuwe sleutel. Google noemt dat een API key."),el("li",null,"Kies een project met betaling aan. Bij het gratis pakket mag Google de vragen gebruiken om zijn AI te verbeteren."),el("li",null,"Plak de sleutel hieronder. Stuur hem naar niemand, ook niet naar Claude.")]),el("div",{cls:"tact"},el("a",{cls:"btn",style:"text-decoration:none",target:"_blank",rel:"noopener noreferrer",href:"https://aistudio.google.com/apikey"},"Open Google AI Studio"))].concat(akVeld("akg2","Sleutel van Google",true),[el("div",{cls:"tact"},[btn("Verder",zet("akg2","ai"),"geel"),btn("Begin opnieuw",akDoe({wat:"wis"}),"rood")])]);
  else{o=[p(g.aan?"Ama en Kofi staan aan, als @"+g.naam+".":"Stap 3 van 3. Stel eerst hieronder een proefvraag. Klopt het antwoord? Zet Ama en Kofi dan aan."),g.aan&&T.length>0&&p("Laatste 7 dagen: "+a+(a===1?" antwoord":" antwoorden")+", en "+b+" keer: dat weet ik niet.","klein"),g.mis&&p("Laatste storing, "+dat(g.mis[0],true)+": "+g.mis[1],"klein"),
    el("div",{cls:"tact"},[g.aan?btn("Zet uit",akDoe({wat:"uit"}),"rood"):btn("Zet aan",akDoe({wat:"aan"}),"geel"),S.zeker==="akwis"?btn("Ja, wis de sleutels",akDoe({wat:"wis"}),"rood"):btn("Wis de sleutels",function(){S.zeker="akwis";teken(true)})])].concat(akVeld("akp","Proefvraag, alleen voor jou"),[el("div",{cls:"tact"},[["ama","Vraag het Ama"],["kofi","Vraag het Kofi"]].map(function(x){return btn(x[1],function(){var q=(S.akp||"").trim();if(q)akDoe({wat:"proef",v:q,c:x[0]},function(r){S.akg=r.tekst})()})}))])}
- if(g.ai)o.push(akLeer());if(S.akb&&!S.akw)o.push(p("Even bezig…"));if(S.akf&&!S.akw)o.push(el("p",{cls:"fout",role:"alert"},S.akf));if(S.akg)o.push(el("p",{role:"status",style:"margin-top:10px;white-space:pre-wrap"},S.akg));return el("div",{cls:"wit"},o)}
+ o.unshift(akKosten(g.kosten));if(g.ai)o.push(akLeer());if(S.akb&&!S.akw)o.push(p("Even bezig…"));if(S.akf&&!S.akw)o.push(el("p",{cls:"fout",role:"alert"},S.akf));if(S.akg)o.push(el("p",{role:"status",style:"margin-top:10px;white-space:pre-wrap"},S.akg));return el("div",{cls:"wit"},o)}
 /* ---------- Ama en Kofi op WhatsApp (John 27-12-2026): vier gegevens van Meta, aan en uit, en een grens per maand ---------- */
 function waVak(){var g=S.o.ak,w=g&&g.wa,o;if(!w)return p("Nu niet te lezen.");
  if(!g.ai)o=[p("Stap 1 van 3. Eerst de AI van Google. Die gebruiken Telegram en WhatsApp samen."),el("div",{cls:"tact"},el("a",{cls:"btn",style:"text-decoration:none",target:"_blank",rel:"noopener noreferrer",href:"https://aistudio.google.com/apikey"},"Open Google AI Studio"))].concat(akVeld("wag","Sleutel van Google, uit een project met betaling aan",true),[el("div",{cls:"tact"},btn("Verder",function(){var t=(S.wag||"").trim();S.wag="";akDoe({wat:"ai",t:t,wa:1})()},"geel"))]);
@@ -440,7 +454,7 @@ function akpKaart(r){var st=akpRijStatus(r),kl=st==="fout"?"rood":st==="twijfel"
     return el("div",{cls:"akpc "+ec},[el("b",null,k[1]+" · "+(x.eind||"?")),p(x.tekst||"(geen antwoord)"),p(x.reden||"","klein")])})),
    el("div",{cls:"tact"},[btn(S.akpDrieB?"Even bezig…":"Stel 3 keer (Ama warm)",function(){akpDrie(r.id,"ama_warm")}),btn("Stel 3 keer (Kofi direct)",function(){akpDrie(r.id,"kofi_direct")})])]})}
 function akProefVak(){var d=S.o.akp;if(!d)return p("Nu niet te lezen.");var pr=d.proef,o=[];
- o.push(p("Elke testvraag gaat als nagemaakt Telegram-bericht door precies dezelfde weg als een echt bericht (inclusief veiligheidsteksten). Niets gaat naar Telegram of WhatsApp, en echte gesprekken, tellers en alarmen blijven onveranderd."));
+ o.push(p("Elke testvraag gaat als nagemaakt Telegram-bericht door precies dezelfde weg als een echt bericht (inclusief veiligheidsteksten). Niets gaat naar Telegram of WhatsApp, en echte gesprekken en alarmen blijven onveranderd. De kosten tellen wel mee."));
  if(!d.klaar_ai){o.push(p("Stel eerst de sleutel van Google in bij Ama en Kofi hierboven.","klein"));return el("div",{cls:"wit"},o)}
  o.push(p("Snelle proef met "+d.snel_vragen+" vragen (maximaal "+d.snel_google_max+" vragen aan Google). De hele proef gaat in twee delen. Deel 1 bevat "+d.heel_vragen+" losse vragen (maximaal "+d.deel1_max+"). Deel 2 bevat "+d.heel_gesprekken+" gesprekken (maximaal "+d.deel2_max+"). Kopieer de uitslag voor je een nieuw deel start. Bij een nieuwe proef verdwijnt de vorige uitslag.","klein"));
  o.push(el("div",{cls:"tact"},[

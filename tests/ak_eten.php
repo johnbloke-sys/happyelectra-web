@@ -156,4 +156,17 @@ foreach (['nl','en','fr','es','sw'] as $L) foreach ([false,true] as $wa) foreach
   $r = ['candidates'=>[['content'=>['parts'=>[['text'=>json_encode($nep)]]]]]];
   controle(ak_nakijk($v,$r,$k)[0]==='onbekend','Zonder bewijs geen antwoord');
 }
+
+$boek = [];
+ak_tel_kosten($boek,'2026-12-28',['promptTokenCount'=>1000000,'cachedContentTokenCount'=>800000,
+  'candidatesTokenCount'=>900,'thoughtsTokenCount'=>100,'vraag'=>'privé']);
+ak_tel_kosten($boek,'2026-12-28',['promptTokenCount'=>1000000]);
+ak_tel_kosten($boek,'2027-01-01',['promptTokenCount'=>1000000,'cachedContentTokenCount'=>2000000]);
+$dec = ak_maand($boek,'2026-12');
+controle($dec['vragen']===2 && $dec['grens']===15 && abs($dec['cent']-28.935)<0.00001,'Maandkosten');
+controle(!str_contains(json_encode($boek),'vraag') && count($boek['dagen'])===2,'Alleen dagtotalen');
+$boek['grens']=10;
+$jan = ak_maand($boek,'2027-01');
+controle($jan['grens']===10 && abs($jan['euro']-0.045)<0.00001,'Nieuwe maand');
+controle(ak_maand($boek,'2027-02')['cent']===null,'Geen metingen');
 echo "OK\n";

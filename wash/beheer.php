@@ -148,7 +148,7 @@ if ($act === 'tg') {
 
 /* ---------- Ama en Kofi op Telegram (wash/ak.php): John plakt zelf de sleutels; die gaan nooit terug naar het scherm ---------- */
 function hb_ak() { require_once __DIR__ . '/ak.php'; $s = ak_stand(); $q = json_decode((string)@file_get_contents(ak_map() . '/he_ak_v.json'), true); $v = is_array($q) && isset($q['v']) ? $q['v'] : [];
-  return ['aan' => !empty($s['aan']), 'naam' => isset($s['n']) ? $s['n'] : '', 'bot' => !empty($s['t']), 'ai' => !empty($s['g']), 'mis' => isset($s['mis']) ? $s['mis'] : null, 'tel' => isset($s['tel']) ? array_slice($s['tel'], -7, null, true) : new stdClass, 'v' => array_slice(array_reverse($v), 0, 200),
+  return ['kosten'=>ak_kosten(), 'aan' => !empty($s['aan']), 'naam' => isset($s['n']) ? $s['n'] : '', 'bot' => !empty($s['t']), 'ai' => !empty($s['g']), 'mis' => isset($s['mis']) ? $s['mis'] : null, 'tel' => isset($s['tel']) ? array_slice($s['tel'], -7, null, true) : new stdClass, 'v' => array_slice(array_reverse($v), 0, 200),
     'wa' => ['klaar' => !empty($s['wa']['t']), 'aan' => !empty($s['wa']['aan']), 'naam' => isset($s['wa']['n']) ? $s['wa']['n'] : '', 'nr' => isset($s['wa']['nr']) ? $s['wa']['nr'] : '', 'n' => ak_wa_teller(), 'max' => ak_wa_max($s), 'v' => isset($s['wa']['v']) ? $s['wa']['v'] : '']]; }
 if ($act === 'ak') {
   require_once __DIR__ . '/ak.php'; $wat = isset($in['wat']) && is_string($in['wat']) ? $in['wat'] : ''; $fout = '';
@@ -187,6 +187,13 @@ if ($act === 'ak') {
   } elseif ($wat === 'wauit' || $wat === 'wawis') { // eerst zelf stoppen, dan pas afmelden bij Meta
     $s = ak_stand(); $r = ak_doe('he_ak', function (&$x) use ($wat) { if ($wat === 'wawis') unset($x['wa']); elseif (isset($x['wa'])) $x['wa']['aan'] = 0; return true; });
     if (!empty($s['wa']['t'])) ak_wa_vraag($s['wa']['t'], $s['wa']['b'] . '/subscribed_apps?method=delete', new stdClass, 10);
+  } elseif ($wat === 'kostengrens') {
+    $m = $in['m'] ?? null;
+    if (!is_numeric($m) || $m < 0.01 || $m > 10000 || round((float)$m,2) != $m) hb_uit(['ok'=>false],400);
+    $r = ak_doe('he_ak_kosten', function (&$boek) use ($m) {
+      $boek['grens'] = (float)$m;
+      return true;
+    });
   } elseif ($wat === 'wamax') { $m = isset($in['m']) ? $in['m'] : 0; if (!in_array($m, [500, 1000, 2000, 5000], true)) hb_uit(['ok' => false], 400); $r = ak_doe('he_ak', function (&$x) use ($m) { if (isset($x['wa'])) $x['wa']['m'] = $m; return true; });
   } elseif ($wat === 'proef') { // John stelt hier zelf een vraag; niets gaat naar Telegram en niets wordt bewaard
     $s = ak_stand(); $vr = hb_tekst(isset($in['v']) ? $in['v'] : '', 600); if (empty($s['g']) || $vr === '') hb_uit(['ok' => false, 'fout' => 'weg'], 404); flock($lock, LOCK_UN); @set_time_limit(120);
