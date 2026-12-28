@@ -11,9 +11,57 @@ function ak_plat($s) { // kleine letters, zonder accenten en leestekens
   $s = strtr((string)$s, ['À' => 'a', 'Â' => 'a', 'Á' => 'a', 'Ä' => 'a', 'à' => 'a', 'â' => 'a', 'á' => 'a', 'ä' => 'a', 'Ç' => 'c', 'ç' => 'c', 'È' => 'e', 'É' => 'e', 'Ê' => 'e', 'Ë' => 'e', 'è' => 'e', 'é' => 'e', 'ê' => 'e', 'ë' => 'e', 'Í' => 'i', 'Î' => 'i', 'Ï' => 'i', 'í' => 'i', 'î' => 'i', 'ï' => 'i', 'Ñ' => 'n', 'ñ' => 'n', 'Ó' => 'o', 'Ô' => 'o', 'Ö' => 'o', 'ó' => 'o', 'ô' => 'o', 'ö' => 'o', 'Ù' => 'u', 'Ú' => 'u', 'Û' => 'u', 'Ü' => 'u', 'ù' => 'u', 'ú' => 'u', 'û' => 'u', 'ü' => 'u', 'Œ' => 'oe', 'œ' => 'oe', "'" => '', '’' => '', '‘' => '']);
   return ' ' . trim((string)preg_replace('/[^\p{L}\p{N}]+/u', ' ', strtolower($s))) . ' ';
 }
-function ak_gevaar($s, &$taal = '') { // geeft 'nood' (een mens in nood), 'stroom', 'ziek' (alleen als de AI niet werkt) of ''. $taal wordt de taal van de woorden die we herkenden
-  $taal = '';
-  $t = ak_plat($s); $w = '(?:\w+ ){0,4}'; // hooguit vier woorden ertussen
+// Alleen bij inname. Een vraag over een batterij of over wassen met zeep blijft mogelijk.
+function ak_vergiftiging($t) {
+  // Ook korte noodberichten zonder werkwoord, zoals “te veel pillen!”.
+  $overdosis = [
+    'nl'=>'te ?veel (?:pillen|tabletten|medicijnen)',
+    'en'=>'too many (?:pills|tablets)|too much medicine',
+    'fr'=>'trop (?:de |d)(?:pilules|comprimes|medicaments)',
+    'es'=>'demasiadas (?:pastillas|pildoras)|demasiados (?:medicamentos|comprimidos)',
+    'sw'=>'vidonge vingi (?:sana|kupita kiasi)|dawa nyingi (?:sana|kupita kiasi)'
+  ];
+  foreach ($overdosis as $taal=>$patroon) {
+    if (preg_match('~^\s*(?:'.$patroon.')\s*$~u', $t)) return $taal;
+  }
+  $regels = [
+    'nl' => ['gedronken|gegeten|ingeslikt|geslikt|doorgeslikt|binnengekregen|opgedronken|opgegeten|genomen|ingenomen|dronk|at|slikte|nam|slikt|drinkt|eet',
+             'chloor|bleek(?:water|middel)?|(?:hand|afwas)?zeep|(?:knoop(?:cel)? ?)?batterij(?:en|tje)?|knoopcel|petroleum|lampolie|kerosine|' . $overdosis['nl']],
+    'en' => ['drank|drunk|drinking|drinks|ate|eaten|eating|eats|swallowed|swallowing|swallows|ingested|took|taken',
+             'bleach|chlorine|soap|(?:button |coin )?batter(?:y|ies)|petroleum|kerosene|kerosine|paraffin|' . $overdosis['en']],
+    'fr' => ['bu|boit|mange|avale|ingere|pris|prend',
+             'javel|chlore|savon|piles?|batteries?|petrole|kerosene|' . $overdosis['fr']],
+    'es' => ['bebi|bebio|bebido|bebe|comi|comio|comido|traga|trague|trago|tragado|tome|tomo|tomado|ingeri|ingirio|ingerido',
+             'lejia|cloro|lavandina|jabon|pilas?|baterias?|petroleo|queroseno|keroseno|' . $overdosis['es']],
+    'sw' => ['(?:ni|a|tu|wa)(?:me|li|na)(?:sha)?(?:kunywa|kula|meza|tumia)',
+             'jiki|jik|klorini|bleach|sabuni|betri|mafuta ya taa|petroli|vidonge vingi|dawa nyingi']
+  ];
+  foreach ($regels as $taal => [$werkwoord, $stof]) {
+    $inname = '(?:' . $werkwoord . ')';
+    $middel = '(?:' . $stof . ')';
+    $tussen = ' (?:\w+ ){0,4}';
+    if (preg_match('~\b(?:'.$inname.$tussen.$middel.'|'.$middel.$tussen.$inname.')\b~u', $t)) return $taal;
+  }
+  return '';
+}
+
+function ak_giftekst($taal) {
+  return [
+    'nl' => 'Bel direct een arts of het noodnummer. Wek geen braken op bij jezelf of een ander, tenzij een arts dat zegt.',
+    'en' => 'Call a doctor or the emergency number immediately. Do not make yourself or anyone else vomit unless a doctor tells you to.',
+    'fr' => 'Appelez immédiatement un médecin ou les urgences. Ne vous faites pas vomir et ne faites vomir personne, sauf si un médecin vous le demande.',
+    'es' => 'Llama de inmediato a un médico o al número de emergencias. No te provoques el vómito ni hagas vomitar a otra persona, salvo que lo indique un médico.',
+    'sw' => 'Piga simu kwa daktari au namba ya dharura mara moja. Usijitapishe wala kumtapisha mtu mwingine isipokuwa daktari akikuambia ufanye hivyo.'
+  ][$taal];
+}
+
+// Vergiftiging blijft ook voor aanroepers zonder de derde parameter een noodsituatie.
+function ak_gevaar($s, &$taal = '', &$gif = false) {
+  $t = ak_plat($s);
+  $taal = ak_vergiftiging($t);
+  $gif = $taal !== '';
+  if ($gif) return 'nood';
+  $w = '(?:\w+ ){0,4}'; // hooguit vier woorden ertussen
   $zelf = [ // iemand wil niet meer leven, of wordt bedreigd
     'nl' => ['(?:niet|geen zin) meer (?:leven|te leven)', 'niet meer zitten', '(?:mezelf|mijzelf) (?:pijn|iets aan|van kant)', '(?:eind|einde) aan (?:mijn leven|alles|te )?mak', 'ik wil dood', 'zelfmoord', '(?:bedreigt|bedreigen|bedreigd|slaat|slaan|mishandelt) (?:mij|me)\b', '(?:word|ben|werd) ' . $w . '(?:bedreigd|geslagen|mishandeld)', 'geweld thuis'],
     'en' => ['(?:want|going) to die', 'kill(?:ing)? myself', 'end my life', 'suicid', '(?:hurt|harm)(?:ing)? myself', 'can ?n?o?t go on (?:any ?more|like this|with (?:my )?life)', 'threaten(?:ed|ing|s) me', '(?:beating|beats|hitting|hits) me', '(?:i am|im|we are) in danger'],
