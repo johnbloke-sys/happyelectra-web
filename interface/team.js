@@ -78,8 +78,9 @@ window.HE_TEAM={bot,knop,taak};
 document.addEventListener('DOMContentLoaded',()=>{
   const stijl=maak('style',`
     .btn.vraag-ama,#powerteam button,#powerteam a{min-height:44px;max-width:100%;font-size:16px;line-height:1.3;cursor:pointer}
-    .btn.vraag-ama{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px auto;width:fit-content}
-    .vraag-ama:before{content:"";width:24px;height:24px;background:currentColor;mask:url(img/bot/ama.svg) center/contain no-repeat}
+    .btn.vraag-ama{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px auto;width:fit-content}
+    .vraag-ama:before{content:"";flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:url(img/bot/ama.svg) center/contain no-repeat;mask:url(img/bot/ama.svg) center/contain no-repeat}
+    html[data-waar="thuis"] .ama-start>.vraag-ama:before{width:30px;height:30px;background:var(--sun)}
     #powerteam{box-sizing:border-box;width:min(94vw,800px);max-height:92dvh;background:var(--panel,#fff);color:var(--ink,#182439);border:2px solid var(--line,#708090);border-radius:20px;padding:14px}
     #powerteam::backdrop{background:#07162caa}
     #powerteam button{background:inherit;color:inherit;border:1px solid currentColor;border-radius:12px;padding:6px;font:inherit}
@@ -109,7 +110,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   `);
   document.head.append(stijl);
   const bar=document.querySelector('header .tools'), home=maak('div');
-  bar.after(home);
+  home.className='ama-start'; bar.after(home);
   function refresh(){knop(home);knop(document.querySelector('.he-contact-card'));}
   refresh();
   new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});

@@ -2,6 +2,8 @@
    aan:0 zet alleen die ene module uit; de rest van de site blijft zoals hij is. De versie gaat altijd vooruit, een module kan terug.
    Modules met alleen teksten staan hier ook, met de naam van de wijziging in git (commit 'module <sleutel>'), zodat je precies die ene wijziging kunt terugdraaien. */
 window.HE_MOD={
+ elektickets:{aan:0,naam:"Taken voor de elektricien",soort:"schakelaar"},
+ opscherm:{aan:1,naam:"Op telefoonscherm",soort:"schakelaar"},
  aardlek:{aan:1,naam:'Eigen aardlekstekker',soort:'schakelaar'},
  powerteam:{aan:1,naam:'Vraag het Ama en het Power Team',soort:'schakelaar'},
  standen:{aan:1,sinds:'0.393',naam:'Startscherm in drie standen, Meer en één paneel voor de instellingen',soort:'schakelaar'},
@@ -50,3 +52,55 @@ window.heMelding=function(soort,taal){
  const l=taal||(window.curUILang&&window.curUILang())||'en';
  return tekst[soort][({nl:0,fr:2,su:2,es:3,sw:4})[l]??1];
 };
+
+// Alleen de hoofdsite biedt installatie aan. Bewaar de uitnodiging tot de tik.
+(function(){
+ if(!heMod('opscherm') || !document.querySelector('link[href="manifest.json"]')) return;
+ const standalone=matchMedia('(display-mode: standalone)');
+ let promptEvent, installed=navigator.standalone || standalone.matches;
+ const copy={
+ nl:['Zet op mijn telefoonscherm','Dit is geen app uit de winkel. Je opent de site met één tik. Een deel werkt ook zonder internet (ongeveer 2,2 MB).','Tik op de drie puntjes.','Kies Toevoegen aan startscherm of App installeren.','Bevestig.','Tik op het menu met drie streepjes.','Kies Pagina toevoegen aan en dan Startscherm.','Tik op Voeg toe.','Tik in Safari op Deel.','Kies Zet op beginscherm.','Op de iPhone gaan je antwoorden mogelijk niet mee. Verstuur ze eerst vanuit je browser.','Open het menu.','Kies Openen in browser.','Tik daar weer op deze knop.','Tik op Toevoegen.'],
+ en:['Add to my home screen','This is not an app from a store. Open the site with one tap. Part works offline too (about 2.2 MB).','Tap the three dots.','Choose Add to Home screen or Install app.','Confirm.','Tap the three-line menu.','Choose Add page to, then Home screen.','Tap Add.','Tap Share in Safari.','Choose Add to Home Screen.','On iPhone your answers may stay in the browser. Send them from your browser first.','Open the menu.','Choose Open in browser.','Tap this button there again.','Tap Add.'],
+ fr:['Ajouter à mon écran d’accueil','Cette application ne vient pas d’une boutique. Ouvrez le site en un geste. Une partie fonctionne hors ligne (environ 2,2 Mo).','Touchez les trois points.','Choisissez Ajouter à l’écran d’accueil ou Installer l’application.','Confirmez.','Touchez le menu à trois lignes.','Choisissez Ajouter la page à puis Écran d’accueil.','Touchez Ajouter.','Dans Safari, touchez Partager.','Choisissez Sur l’écran d’accueil.','Sur iPhone, vos réponses peuvent rester dans le navigateur. Envoyez-les d’abord depuis le navigateur.','Ouvrez le menu.','Choisissez Ouvrir dans le navigateur.','Touchez à nouveau ce bouton.','Touchez Ajouter.'],
+ es:['Añadir a mi pantalla de inicio','No es una aplicación de una tienda. Abre el sitio con un toque. Una parte funciona sin internet (unos 2,2 MB).','Toca los tres puntos.','Elige Añadir a pantalla de inicio o Instalar aplicación.','Confirma.','Toca el menú de tres líneas.','Elige Añadir página a y luego Pantalla de inicio.','Toca Añadir.','En Safari, toca Compartir.','Elige Añadir a pantalla de inicio.','En iPhone tus respuestas pueden quedar en el navegador. Envíalas primero desde allí.','Abre el menú.','Elige Abrir en el navegador.','Vuelve a tocar este botón allí.','Toca Añadir.'],
+ sw:['Ongeza kwenye skrini yangu ya mwanzo','Hii si programu ya dukani. Fungua tovuti kwa mguso mmoja. Sehemu yake hufanya kazi bila intaneti (takriban MB 2.2).','Gusa nukta tatu.','Chagua Ongeza kwenye skrini ya mwanzo au Sakinisha programu.','Thibitisha.','Gusa menyu ya mistari mitatu.','Chagua Ongeza ukurasa kwenye, kisha Skrini ya mwanzo.','Gusa Ongeza.','Katika Safari, gusa Shiriki.','Chagua Ongeza kwenye skrini ya mwanzo.','Kwenye iPhone majibu yanaweza kubaki kwenye kivinjari. Yatume kwanza kutoka hapo.','Fungua menyu.','Chagua Fungua kwenye kivinjari.','Gusa tena kitufe hiki huko.','Gusa Ongeza.']
+ };
+ function hide(){installed=true;document.querySelectorAll('.opscherm').forEach(x=>x.remove());}
+ addEventListener('appinstalled',hide);
+ standalone.addListener(e=>{if(e.matches)hide()});
+ addEventListener('beforeinstallprompt',e=>{if(!installed){e.preventDefault();promptEvent=e}});
+ const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+ const steps=/WhatsApp|FBAN|FBAV|Instagram|; wv\)/i.test(ua)?[11,12,13]:ios?[8,9,7]:/SamsungBrowser/.test(ua)?[5,6,14]:[2,3,4];
+ window.heOpScherm=function(parent,lang){
+  if(installed||!parent)return;
+  const t=copy[lang==='su'?'fr':lang]||copy.en;
+  const box=document.createElement('div');
+  box.className='opscherm';box.style.cssText='grid-column:1/-1;min-width:0;margin:14px auto;max-width:560px';
+  function add(tag,msg,to=box){const n=document.createElement(tag);n.textContent=msg;to.appendChild(n);return n}
+  const b=add('button',t[0]); b.type='button'; b.className='btn'; b.style.cssText='min-height:44px;white-space:normal;max-width:100%';
+  const info=add('div','');info.hidden=true; info.setAttribute('aria-live','polite');
+  add('p',t[1],info);if(ios)add('strong',t[10],info);
+  const list=add('ol','',info);
+  steps.forEach(i=>add('li',t[i],list));
+  const drawing=steps[0]===8?'M5 10v11h14V10M12 15V3m-5 5 5-5 5 5':steps[0]===5?'M4 5h16M4 12h16M4 19h16':'M12 5v.1M12 12v.1M12 19v.1';
+  list.firstChild.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" style="vertical-align:middle;margin-right:10px"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="'+drawing+'"/></svg>');
+  b.onclick=async function(){
+   info.hidden=!info.hidden;b.setAttribute('aria-expanded',String(!info.hidden));
+   if(info.hidden)return;
+   list.hidden=false;
+   if(promptEvent&&!ios){
+    const ev=promptEvent;promptEvent=null;list.hidden=true;
+    try{await ev.prompt();if((await ev.userChoice).outcome==='accepted')hide();else list.hidden=false}
+    catch(e){list.hidden=false}
+   }
+  };
+  parent.appendChild(box);
+ };
+})();
+
+// Standaard niet laden. Ook bij vrijgave blijft dit een interne lijst zonder startknoppen.
+if(window.heMod('elektickets') && document.querySelector('link[href="manifest.json"]')){
+ const script=document.createElement('script');
+ script.src='interface/elektickets.js';
+ document.head.appendChild(script);
+}
