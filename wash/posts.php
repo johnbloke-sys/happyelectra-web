@@ -141,7 +141,7 @@ function hp_gemini_keur($tekst) {
   if ($payload === false) return ['ai' => 'onbekend', 'ar' => 'Kon bericht niet voorbereiden.'];
 
   $base = hp_test_url() ?: 'https://generativelanguage.googleapis.com';
-  $url = $base . '/v1beta/models/gemini-flash-latest:generateContent';
+  $url = $base . '/v1beta/models/gemini-3.5-flash-lite:generateContent';
   $code = 0; $body = '';
   if (function_exists('curl_init')) {
     $ch = curl_init($url);

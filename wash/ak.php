@@ -320,7 +320,7 @@ function ak_web($url, $kop, $lichaam, $tijd, $max = 6000000) { // geeft [code, t
 }
 function ak_test($n) { $b = (string)getenv($n); return strpos($b, 'http://127.0.0.1:') === 0 ? $b : ''; } // alleen op onze eigen computer
 function ak_gemini($sleutel, $p, $proef = false) { if (!empty($GLOBALS['AK_PROEF'])) $GLOBALS['AK_PROEF']['gc'] = (int)($GLOBALS['AK_PROEF']['gc'] ?? 0) + 1; $b = ak_test('HE_AK_TEST') ?: 'https://generativelanguage.googleapis.com'; $js = json_encode($p, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
-  for ($i = 0; $i < 2; $i++) { $r = ak_web($b . '/v1beta/models/gemini-flash-latest:generateContent', ['Content-Type: application/json', 'x-goog-api-key: ' . $sleutel], $js, 45); if ($proef || !empty($GLOBALS['AK_PROEF']) || $r[0] === 200 || ($r[0] !== 429 && $r[0] < 500 && $r[0] !== 0)) break; if ($i === 0) usleep(1500000); }
+  for ($i = 0; $i < 2; $i++) { $r = ak_web($b . '/v1beta/models/gemini-3.5-flash-lite:generateContent', ['Content-Type: application/json', 'x-goog-api-key: ' . $sleutel], $js, 45); if ($proef || !empty($GLOBALS['AK_PROEF']) || $r[0] === 200 || ($r[0] !== 429 && $r[0] < 500 && $r[0] !== 0)) break; if ($i === 0) usleep(1500000); }
   $j = $r[0] === 200 ? json_decode($r[1], true) : null;
   // Ook een proef kost geld. Alleen dagtotalen, nooit het gesprek of het antwoord.
   if (is_array($j['usageMetadata'] ?? null) && !ak_test('HE_AK_TEST')) {
