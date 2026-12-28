@@ -53,6 +53,9 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .nav button .ico{width:20px;height:20px;color:var(--zacht)}
 .nav button[aria-current="page"]{border-color:var(--groen);background:rgba(27,143,106,.14)}
 .nav button[aria-current="page"] .ico{color:var(--groent)}
+.ama-eten{color:var(--tekst);background:var(--wit);border:2px solid var(--lijn);border-radius:14px;width:min(92vw,420px);overflow-wrap:anywhere}
+.ama-eten::backdrop{background:#10182b88}
+.ama-eten button,.ama-eten input{width:100%;min-height:44px;margin:4px 0}
 .dayrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .dayrow button{min-width:48px;min-height:44px;border:2px solid var(--lijn);border-radius:12px;background:var(--wit);font-weight:700}
 .dayrow button:disabled{opacity:.35}
@@ -586,7 +589,7 @@ function mergeST(b,m,t){
 function save(){DIRTY=false;try{
   var raw=localStorage.getItem(KEY)||"";
   if(raw&&LAST_RAW&&raw!==LAST_RAW){var n=mergeST(JSON.parse(LAST_RAW),JSON.parse(JSON.stringify(ST)),JSON.parse(raw));Object.keys(ST).forEach(function(k){delete ST[k];});Object.assign(ST,n);if(typeof TCACHE==="object"&&TCACHE)TCACHE={sig:"",ids:null};}
-  LAST_RAW=JSON.stringify(ST);localStorage.setItem(KEY,LAST_RAW);}catch(e){}}
+  var nieuw=JSON.stringify(ST);localStorage.setItem(KEY,nieuw);LAST_RAW=nieuw;return true;}catch(e){return false;}}
 /* half getypte tekst blijft staan als een ander venster iets opslaat */
 function typed(){var a=document.activeElement,o={f:a&&a.id||"",v:{}};if(a&&a.id)try{o.s=a.selectionStart;}catch(e){}document.querySelectorAll("input[id],textarea[id]").forEach(function(x){if(!/^(file|checkbox|radio)$/.test(x.type)&&x.value!==x.defaultValue)o.v[x.id]=x.value;});return o;}
 function retype(o){Object.keys(o.v).forEach(function(id){var x=document.getElementById(id);if(x&&x.value!==o.v[id])x.value=o.v[id];});if(o.v.q&&document.getElementById("q")&&typeof fillSearch==="function")fillSearch();if(o.f){var f=document.getElementById(o.f);if(f&&f!==document.activeElement){f.focus({preventScroll:true});try{f.setSelectionRange(o.s,o.s);}catch(e){}}}}
@@ -2127,16 +2130,22 @@ function zoekScore(q){
   (ST.zoek||[]).forEach(function(z){var zelfde=q&&z.q&&(z.q.indexOf(q)===0||q.indexOf(z.q)===0);s[z.f]=(s[z.f]||0)+w(z.d)*(zelfde?3:0.5);});
   return s;
 }
-function addEntry(id,g){
+function addEntry(id,g,link){
   if(OPRUIM)return;
   var first=!ST.celebrated,e={f:id,g:g},stk=STK(),have=stk[id]||0;
   if(DAY===today()){var nw=new Date();e.t=nw.getHours()*60+nw.getMinutes();}   /* 0.279: tijdstip, alleen als je het op het moment zelf invult */
   if(have>0){var sub=Math.min(have,g);e.s=r1(sub);stk[id]=r1(have-sub);if(stk[id]<=0)delete stk[id];}   /* voorraad: gegeten portie gaat eraf */
-  (ST.days[DAY]=ST.days[DAY]||[]).push(e);pilErbij(e);zoekOnthoud(id);
+  (ST.days[DAY]=ST.days[DAY]||[]).push(e);
+  if(link){if(!obj(ST.amaLinks))ST.amaLinks={};ST.amaLinks[link]=true;}
+  else zoekOnthoud(id);
   if(first){ST.celebrated=true;}
   mpAuto(id);
-  save();if(navigator.vibrate)try{navigator.vibrate(12);}catch(e){}
+  var gelukt=save();
+  if(link&&!gelukt)return false;
+  pilErbij(e);
+  if(navigator.vibrate)try{navigator.vibrate(12);}catch(e){}
   if(first){toast(T("LS_T_701"));}
+  return gelukt;
 }
 var LP=null,LPT=null,LPDONE=false;
 var EYET={"Groente en fruit":"Vegetables and fruit","Vette vis":"Oily fish","Peulvruchten":"Legumes","Noten, zaden en pitten":"Nuts, seeds and kernels","Eieren":"Eggs","Olijfolie":"Olive oil","Zuivel":"Dairy","Wit vlees / gevogelte":"White meat and poultry","Rood en bewerkt vlees":"Red and processed meat","Zout en suiker":"Salt and sugar","Alcohol":"Alcohol"};
@@ -2403,6 +2412,80 @@ PF=JSON.parse(JSON.stringify(ST.profile||{}));
 applyKader();   /* pas nu staan alle lijsten klaar */
 setFavicon();
 render();
+/* Een Telegram-link blijft tot de keuze bruikbaar via 'Openen in browser'.
+   Alleen het willekeurige linknummer gaat bij de dagboekinvoer in de lokale opslag. */
+function amaEten(){
+  var hash=location.hash;
+  if(!hash.startsWith("#eten="))return;
+  function wisLink(){if(location.hash===hash)history.replaceState(history.state,"",location.pathname+location.search);}
+  var args=new URLSearchParams(hash.slice(1));
+  var naam=args.get("eten")||"",id=args.get("id")||"",n=Number(args.get("n"));
+  if(!/^[a-f0-9]{24}$/.test(id)||!/^\p{L}[\p{L} -]{0,122}$/u.test(naam)||!(n>0&&n<1000)){wisLink();return;}
+  var nl=L==="nl",dubbel=nl?"Al toegevoegd in dit dagboek.":"Already added to this log.";
+  function bekend(){return ST.amaLinks && ST.amaLinks[id]===true;}
+  if(bekend()){wisLink();toast(dubbel);return;}
+
+  var woord=naam.toLowerCase().replace(/^(?:glas|glazen|kop|kopje|kopjes|koppen|glass(?:es)? of|cups? of) /,"");
+  var namen=new Map([["water","tap water"],["appel","appel met schil"],["appels","appel met schil"],
+    ["apple","apple with skin"],["apples","apple with skin"],["bananen","banaan"],["eieren","ei"],["peren","peer"],["tomaten","tomaat"]]);
+  var zoek=namen.get(woord)||woord;
+  var f=D.f.find(function(x){return !x.arch&&[x.nl,x.en].some(function(t){return t&&t.toLowerCase()===zoek;});});
+  if(!f)f=D.f.find(function(x){return !x.arch&&x.en&&x.en.toLowerCase()+"s"===zoek;});
+  if(!f){
+    QMODE=false;OPRUIM=false;SCHUIF=false;go("counter",false);
+    var q=document.getElementById("q");
+    if(q){q.value=naam;q.focus();SOPEN=true;fillSearch();}
+    wisLink();return;
+  }
+
+  var gram=defPortion(f)[2];
+  var d=document.createElement("dialog");d.className="ama-eten";
+  function maak(tag,t){var e=document.createElement(tag);e.textContent=t;d.appendChild(e);return e;}
+  function knop(t,actie){var b=maak("button",t);b.type="button";b.className="btn";b.onclick=actie;return b;}
+  var kop=maak("h2",""),maat=maak("p","");
+  d.setAttribute("aria-labelledby","ama-vraag");kop.id="ama-vraag";
+  maak("p",nl?"In Telegram zie je misschien een ander dagboek. Open deze link eerst in je gewone browser.":"Telegram may show a different log. Open this link in your usual browser first.");
+  var aantal=maak("input","");aantal.inputMode="decimal";aantal.hidden=true;
+  aantal.setAttribute("aria-label",nl?"Aantal":"Amount");
+  function toon(){
+    n=Number(aantal.value.trim().replace(",","."));
+    ja.disabled=!(n>0&&n<1000&&r1(n*gram)>0);
+    var product=naam;
+    if(f.id==="LS_F_N001")product=nl?(n===1?"appel":"appels"):(n===1?"apple":"apples");
+    var wat=(ja.disabled?"":fmtN(n)+" ")+product;
+    kop.textContent=nl?wat+" toevoegen aan vandaag?":"Add "+wat+" to today?";
+    var g=r1(n*gram);
+    maat.textContent=ja.disabled?"":fname(f)+" · "+(f.g===5?drinkMl([{f:f.id,g:g}])+" ml":fmtN(g)+" g");
+  }
+  function bevestig(){
+    if(!d.open)return;
+    flushSave();syncFromStorage();
+    if(bekend()){d.close();toast(dubbel);return;}
+    DAY=today();OPRUIM=false;
+    var voor=JSON.stringify(ST);
+    if(!addEntry(f.id,r1(n*gram),id)){
+      ST=JSON.parse(voor);ja.disabled=false;
+      maat.textContent=nl?"Opslaan lukt niet in deze browser.":"This browser could not save your entry.";
+      return;
+    }
+    d.close();render();toast(nl?"Toegevoegd aan vandaag.":"Added to today.");
+  }
+  var ja=knop(nl?"Ja":"Yes",function(){
+    ja.disabled=true;
+    if(navigator.locks)navigator.locks.request("he_ls_ama",bevestig);else bevestig();
+  });
+  knop(nl?"Ander aantal":"Change amount",function(){aantal.hidden=false;aantal.focus();aantal.select();});
+  knop(nl?"Nee":"No",function(){d.close();});
+  aantal.value=String(n).replace(".",nl?",":".");aantal.oninput=toon;toon();
+  d.onclose=function(){wisLink();d.remove();};
+  document.body.appendChild(d);d.showModal();
+}
+window.addEventListener("hashchange",function(){
+  var oud=document.querySelector("dialog.ama-eten");if(oud)oud.remove();
+  amaEten();
+});
+amaEten();
+
 if(LDOEL)taalLaad(LDOEL,render);   /* 0.328 */
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){try{navigator.serviceWorker.register("sw.js",{scope:"./"});}catch(e){}}
 </script>

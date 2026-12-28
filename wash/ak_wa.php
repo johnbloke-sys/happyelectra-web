@@ -105,7 +105,7 @@ function ak_wa_lees($u, &$G, $nu) {
       elseif (preg_match('/^(rekenhulp|calculator|calculer|calcular|hesabu)$/D', $x)) $u['message']['text'] = '/reken';
       elseif (preg_match('/^(oefenen|practise|practice|practicar|fanya mazoezi|s.{1,3}exercer)$/uD', $x)) $u['message']['text'] = '/oefen'; }
     $v = ak_lees($u, $G, $nu); }
-  if (!$v) return null; $v['wa'] = $u['wa']; $v['cb'] = ''; if ($nieuw && $cb === '') { $D = ak_t(); $v['hoi'] = $D['T']['hoi'][$v['L']]; } // eerst zeggen wie wij zijn, dan pas het antwoord
+  if (!$v) return null; $v['wa'] = $u['wa']; $v['cb'] = ''; if ($nieuw && $cb === '' && empty($v['spoed'])) { $D = ak_t(); $v['hoi'] = $D['T']['hoi'][$v['L']]; } // eerst zeggen wie wij zijn, dan pas het antwoord
   return $v;
 }
 

@@ -129,6 +129,38 @@ function ak_schoon($t) { // lange nummers en e-mailadressen gaan niet naar Googl
   return (string)preg_replace_callback('/\+?\d[\d\s().-]{7,}\d/', function ($x) { return strlen(preg_replace('/\D/', '', $x[0])) >= 9 ? '[nummer weg]' : $x[0]; }, $t);
 }
 function ak_taal_van($t, $L) { $g = ak_wa_taal($t, ''); return $g[1] >= 2 ? $g[0] : $L; } // in welke taal is dit geschreven? Bij twijfel de taal van de chat
+// Eigen schakelaar voor Ama op Telegram. Geen eetbericht in de gespreksgeschiedenis.
+const AK_ETEN = true;
+function ak_eten($zin) {
+  $zin = trim(preg_replace('/\s+/u', ' ', $zin));
+  $nl = preg_match('/^(?:ik heb |heb )?(?:net |juist |zojuist )?(.+?) (?:gegeten|gedronken)[.!]*$/iuD', $zin, $m);
+  if (!$nl && !preg_match("/^(?:i(?: have|['’]ve)? )?(?:just )?(?:ate|eaten|drank|drunk) (.+?)[.!]*$/iuD", $zin, $m)) return null;
+
+  if (ak_vergiftiging($zin) !== '') return null;
+  $opnieuw = ['eten'=>'', 'tekst'=>$nl ? 'Noem één product en het aantal, bijvoorbeeld “Ik heb 2 appels gegeten”.' : 'Give one item and the amount, for example “I ate 2 apples”.'];
+  $getallen = ['een'=>1,'één'=>1,'a'=>1,'an'=>1,'one'=>1,'twee'=>2,'two'=>2,'drie'=>3,'three'=>3,'vier'=>4,'four'=>4,'vijf'=>5,'five'=>5];
+  $deel = explode(' ', strtolower($m[1]), 2);
+  $n = $getallen[$deel[0]] ?? str_replace(',', '.', $deel[0]);
+  if (is_numeric($n)) {
+    $naam = $deel[1] ?? '';
+  } else {
+    $naam = strtolower($m[1]);
+    $n = 1;
+  }
+  if (!preg_match('/^\d{1,3}(?:\.\d{1,2})?$/D', (string)$n) || $n <= 0 ||
+      !preg_match('/^[\pL-]{1,30}(?: [\pL-]{1,30}){0,3}$/uD', $naam) ||
+      preg_match('/\b(en|and|met|with|geen|not|no|niet|niets|niks|nothing|anything|veel|weinig|ik|hij|zij|we|hebben)\b/u', $naam)) return $opnieuw;
+
+  if (preg_match('/^(?:lot|too much|so much|much|little|plenty)(?: today)?$/D', $naam)) return $opnieuw;
+
+  // Een willekeurig nummer per bericht onderscheidt twee gelijke porties. Geen chat- of gebruikerscode.
+  return [
+    'tekst'=>$nl ? 'Open de link in je gewone browser. Telegram kan een apart dagboek openen.' : 'Open the link in your usual browser. Telegram may open a separate food log.',
+    'etiket'=>$nl ? 'Zet in mijn voedingsapp' : 'Add to my food app',
+    'eten'=>'https://happyelectra.africa/lifestyle/#eten='.rawurlencode($naam).'&n='.$n.'&id='.bin2hex(random_bytes(12))
+  ];
+}
+
 function ak_lees($u, &$G, $nu) {
   $cb = isset($u['callback_query']) && is_array($u['callback_query']) ? $u['callback_query'] : null; $m = $cb ? (isset($cb['message']) ? $cb['message'] : null) : (isset($u['message']) ? $u['message'] : null);
   if (!is_array($m) || !isset($m['chat']['id'], $m['chat']['type']) || $m['chat']['type'] !== 'private') return null;
@@ -189,9 +221,18 @@ function ak_lees($u, &$G, $nu) {
   $vraag = ak_kort(trim((string)preg_replace('/[\x00-\x08\x0b-\x1f]/', ' ', $ruw)), 600);
   $vraag = ak_schoon($vraag);
   if (($r = ak_start($vraag, $G, $S, $chat)) !== null) return $r; // startcode van de site
-  $gevaar = ak_gevaar($vraag, $gt); $GL = isset($u['wa']) ? ak_taal_van($vraag,$gt?:$L) : ak_tg_taal($vraag,$gt?:$L); // eerst de veiligheid, zonder AI en ook als de dag vol is
-  if ($gevaar === 'nood') { unset($S['rk'], $S['oe']); return $A->stuur($A->D['NOOD'][$GL], $A->gewoon()); } // dit gaat niet naar Google en we bewaren het niet
+  $gevaar = ak_gevaar($vraag, $gt, $gif);
+  $GL = isset($u['wa']) ? ak_taal_van($vraag,$gt?:$L) : ak_tg_taal($vraag,$gt?:$L); // eerst de veiligheid, zonder AI en ook als de dag vol is
+  if ($gevaar === 'nood') {
+    unset($S['rk'], $S['oe']);
+    if ($gif) return ['spoed'=>true] + $A->stuur(ak_giftekst($gt));
+    return $A->stuur($A->D['NOOD'][$GL], $A->gewoon());
+  }
   if (!empty($S['tg']) && $gevaar==='stroom') { unset($S['rk'],$S['oe']); return $A->stuur($A->D['GEVAAR'][$GL]); }
+  if (AK_ETEN && !isset($u['wa']) && $S['c']==='ama' && !$gevaar && substr($vraag,0,1)!=='/') {
+    $eten = ak_eten($vraag);
+    if ($eten !== null) return $eten + $A->stuur($eten['tekst']);
+  }
   if (preg_match('~^/start~', $vraag)) { if (!empty($S['tg'])) { $S['c']='ama'; unset($S['rk'],$S['oe'],$S['door']); } $S['h'] = []; unset($S['tk']); return $A->uit('hoi'); }
   if (preg_match('~^/(wis|clear|stop)~', $vraag)) { $r = $A->uit('weg'); unset($G['s'][$wie]); return $r; }
   if (preg_match('~^/(ama|kofi)~', $vraag, $q)) { $S['c'] = $q[1]; $S['h'] = []; return $A->uit($S['c']); }
@@ -275,6 +316,7 @@ function ak_gemini($sleutel, $p) { $b = ak_test('HE_AK_TEST') ?: 'https://genera
   for ($i = 0; $i < 2; $i++) { $r = ak_web($b . '/v1beta/models/gemini-flash-latest:generateContent', ['Content-Type: application/json', 'x-goog-api-key: ' . $sleutel], $js, 45); if ($r[0] === 200 || ($r[0] !== 429 && $r[0] < 500 && $r[0] !== 0)) break; if ($i === 0) usleep(1500000); }
   $j = $r[0] === 200 ? json_decode($r[1], true) : null; return is_array($j) ? $j : ['code' => $r[0]]; }
 function ak_knop($v) {
+  if (isset($v['eten'])) return ['inline_keyboard'=>$v['eten']==='' ? [] : [[['text'=>$v['etiket'], 'url'=>$v['eten']]]]];
   $L=$v['L']; $meer=[ak_tg('meer',$L),'meer']; $john=['Ask John','john'];
   $k=$v['k'];
   if ($v['menu']) $k=$v['m'];
@@ -288,7 +330,7 @@ function ak_knop($v) {
   foreach ($k as [$label,$code]) $rows[][]=['text'=>$label]+($code==='john'?['url'=>'https://t.me/JohnHappyElectraAfrica']:['callback_data'=>$code]);
   return ['inline_keyboard'=>$rows];
 }
-function ak_bericht($s, $v, $tekst) { if (!empty($v['wa'])) return ak_wa_bericht($s, $v, $tekst); if (!$v['menu'] && ($v['k'][2][1]??'')==='vast' && empty($v['vraagjohn']) && empty($v['aanbod']) && !in_array($tekst, array_merge(ak_t()['GEVAAR'],ak_t()['NOOD']),true)) $tekst.="\n\n/".($v['L']==='nl'?'meer':'more'); return he_tg($s['t'], 'sendMessage', ['chat_id' => $v['chat'], 'text' => $tekst, 'link_preview_options' => ['is_disabled' => true], 'reply_markup' => ak_knop($v)]); }
+function ak_bericht($s, $v, $tekst) { if (!empty($v['wa'])) return ak_wa_bericht($s, $v, $tekst); if (empty($v['spoed']) && !$v['menu'] && ($v['k'][2][1]??'')==='vast' && empty($v['vraagjohn']) && empty($v['aanbod']) && !in_array($tekst, array_merge(ak_t()['GEVAAR'],ak_t()['NOOD']),true)) $tekst.="\n\n/".($v['L']==='nl'?'meer':'more'); return he_tg($s['t'], 'sendMessage', ['chat_id' => $v['chat'], 'text' => $tekst, 'link_preview_options' => ['is_disabled' => true], 'reply_markup' => ak_knop($v)]); }
 
 function ak_werk($s, $u) {
   $wa = isset($u['wa']); $v = ak_doe('he_ak_s', function (&$G) use ($u, $wa) { $id = !isset($u['update_id']) ? 0 : ($wa ? (string)$u['update_id'] : (int)$u['update_id']); if (!isset($G['u'])) $G['u'] = []; if ($id && in_array($id, $G['u'], true)) return null; $G['u'][] = $id; $G['u'] = array_slice($G['u'], -200); return $wa ? ak_wa_lees($u, $G, time()) : ak_lees($u, $G, time()); });
@@ -312,6 +354,10 @@ function ak_werk($s, $u) {
     if (preg_match('~^[A-Za-z0-9_./-]{1,200}$~D', $pad) && strpos($pad, '..') === false) { $b = ak_web((ak_test('HE_TG_TEST') ?: 'https://api.telegram.org') . '/file/bot' . $s['t'] . '/' . $pad, [], null, 20, 4000000); if ($b[0] === 200 && strlen($b[1]) > 100) $geluid = base64_encode($b[1]); } if ($geluid === '') $wat = 'Een opname kon niet worden opgehaald.'; }
   $u2 = ['stuk', '', '', '', '']; if ($wat === '') { $r = ak_gemini($s['g'], ak_opdracht($v, $k, $geluid)); $u2 = ak_nakijk($v, $r, $k); if ($u2[0] === 'stuk') $wat = 'De AI van Google gaf geen goed antwoord' . (isset($r['code']) ? ' (melding ' . (int)$r['code'] . ')' : '') . '.'; }
   list($soort, $a, $hoor, $gat, $tek) = $u2;
+  if ($v['stem'] && $hoor!=='') {
+    $risico = ak_gevaar($hoor, $gt, $gif);
+    if ($gif) { ak_bericht($s, ['spoed'=>true] + $v, ak_giftekst($gt)); return; }
+  }
   if (!$wa && $v['stem'] && $hoor!=='') {
     $L=$v['L']=ak_tg_taal($hoor,$L);
     $v=ak_doe('he_ak_s',function (&$G) use ($v,$L,$hoor) {
@@ -321,7 +367,6 @@ function ak_werk($s, $u) {
       $A=new AkGesprek($G,$S,$L,$v['chat'],'');
       return ['k'=>$A->knoppen()]+$v;
     }) ?: $v;
-    $risico=ak_gevaar($hoor,$gt);
     if ($risico==='nood'||$risico==='stroom') {
       ak_bericht($s,$v,$D[$risico==='nood'?'NOOD':'GEVAAR'][ak_tg_taal($hoor,$gt?:$L)]); return;
     }
@@ -329,10 +374,18 @@ function ak_werk($s, $u) {
   if (!$wa && $soort==='gevaar') {
     ak_bericht($s,$v,$D[!empty($u2[5])?'GEVAAR':'NOOD'][$L]); return;
   }
+  // Gebruik bij spraak de bestaande transcriptie, na beide veiligheidscontroles.
+  if (AK_ETEN && !$wa && $v['coach']==='ama' && $v['stem'] && $hoor!=='' && !$risico) {
+    $eten = ak_eten($hoor);
+    if ($eten !== null) {
+      ak_bericht($s, $eten + ['menu'=>true] + $v, $eten['tekst']);
+      return;
+    }
+  }
   if (!$wa && $v['nieuw'] && $gev!=='ziek') ak_bericht($s,$v,ak_tg('hoi',$L));
   if ($soort === 'stil') { ak_bericht($s, $v, $D['STIL'][$L]); return; }
   if ($soort === 'stuk') { if ($gev !== 'stroom') ak_bericht($s, ['vraagjohn' => true] + $v, $D[$gev === 'ziek' ? 'NOOD' : 'NEE'][$gev === 'ziek' ? $v['GL'] : $L]); ak_doe('he_ak', function (&$x) use ($wat) { $x['mis'] = [time(), $wat]; }); he_alarm('akstuk', 'Ama en Kofi hebben een storing. ' . $wat); return; }
-  if ($wa && $v['stem'] && ($q = ak_gevaar($hoor, $gt)) !== '' && $q !== 'ziek') { $q2 = ak_taal_van($hoor, $gt ?: $L); // een gesproken bericht horen we pas nu
+  if ($wa && $v['stem'] && ($q = $risico ?? '') !== '' && $q !== 'ziek') { $q2 = ak_taal_van($hoor, $gt ?: $L); // een gesproken bericht horen we pas nu
     if ($q === 'nood') { ak_bericht($s, $v, $D['NOOD'][$q2]); return; }
     if ($soort !== 'gevaar') { $a = $D['GEVAAR'][$q2] . ($soort === 'antwoord' ? "\n\n" . $a : ''); if ($soort === 'onbekend') $soort = 'gevaar'; } }
   if ($gev === 'stroom' && $soort !== 'antwoord') { ak_doe('he_ak_s', function (&$G) use ($v) { if (isset($G['s'][$v['wie']])) { $G['s'][$v['wie']]['h'][] = ['v' => $v['vraag'], 'a' => ak_t()['GEVAAR'][$v['GL']]]; $G['s'][$v['wie']]['h'] = array_slice($G['s'][$v['wie']]['h'], -4); } }); return; } // de vaste tekst is al verstuurd
