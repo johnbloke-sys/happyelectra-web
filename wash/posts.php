@@ -9,7 +9,53 @@
  */
 require_once __DIR__ . '/alarm.php';
 
+define('HP_BEWAAR_DAGEN', 180);
+
 function hp_map() { return he_al_map('he_posts'); }
+
+function hp_geldige_posts() { // leest echte post-ids rechtstreeks uit posts/posts.js
+  static $cache = null;
+  if ($cache !== null) return $cache;
+  $f = dirname(__DIR__) . '/posts/posts.js';
+  $s = @file_get_contents($f);
+  if (!is_string($s) || $s === '') return [];
+  $ids = [];
+  if (preg_match_all('/^\s*id\s*:\s*[\'"]([a-z0-9][a-z0-9-]{1,40})[\'"]\s*(?:,|$)/m', $s, $m)) {
+    foreach ($m[1] as $id) $ids[$id] = true;
+  }
+  if ($ids) $cache = $ids;
+  return $ids;
+}
+
+function hp_post_bestaat($post) {
+  if (!is_string($post) || !preg_match('/^[a-z0-9][a-z0-9-]{1,40}$/D', $post)) return false;
+  $ids = hp_geldige_posts();
+  return isset($ids[$post]);
+}
+
+function hp_schoon_oud(&$d, $nu = null) { // verwijdert reacties ouder dan 6 maanden (180 dagen)
+  if (!isset($d['c']) || !is_array($d['c'])) return false;
+  if ($nu === null) $nu = time();
+  $grens = $nu - HP_BEWAAR_DAGEN * 86400;
+  $voor = count($d['c']);
+  $d['c'] = array_values(array_filter($d['c'], function ($x) use ($grens) {
+    return isset($x['t']) && (int)$x['t'] > $grens;
+  }));
+  return count($d['c']) !== $voor;
+}
+
+function hp_ruim_op($d, $nu = null) { // verwijdert verlopen reacties ook van schijf als er geen nieuwe reactie binnenkomt
+  if ($d === null) return null;
+  if ($nu === null) $nu = time();
+  if (!hp_schoon_oud($d, $nu)) return $d;
+  $l = hp_slot();
+  if (!$l) return $d;
+  $db = hp_lees();
+  if ($db !== null && hp_schoon_oud($db, $nu)) hp_schrijf($db);
+  flock($l, LOCK_UN);
+  fclose($l);
+  return $db !== null ? $db : $d;
+}
 
 function hp_lees() { // null = kapot bestand, nooit overschrijven
   $f = hp_map() . '/he_posts.json';
@@ -89,7 +135,7 @@ function hp_gemini_keur($tekst, $naam) {
   $payload = json_encode([
     'systemInstruction' => ['parts' => [['text' => $sys]]],
     'contents' => [['role' => 'user', 'parts' => [['text' => $invoer]]]],
-    'generationConfig' => ['temperature' => 0, 'maxOutputTokens' => 120, 'responseMimeType' => 'application/json']
+    'generationConfig' => ['temperature' => 0, 'maxOutputTokens' => 4000, 'responseMimeType' => 'application/json']
   ], JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
   if ($payload === false) return ['ai' => 'onbekend', 'ar' => 'Kon bericht niet voorbereiden.'];
 
@@ -139,13 +185,15 @@ function hp_gemini_keur($tekst, $naam) {
 }
 
 function hp_stand($d) { // klein overzicht voor alle posts tegelijk
+  $geldig = hp_geldige_posts();
+  $grens = time() - HP_BEWAAR_DAGEN * 86400;
   $likes = [];
   foreach ($d['l'] as $p => $arr) {
-    if (is_array($arr) && count($arr) > 0) $likes[$p] = count($arr);
+    if (isset($geldig[$p]) && is_array($arr) && count($arr) > 0) $likes[$p] = count($arr);
   }
   $rc = [];
   foreach ($d['c'] as $c) {
-    if (isset($c['s'], $c['p']) && $c['s'] === 'goed') {
+    if (isset($c['s'], $c['p'], $c['t']) && $c['s'] === 'goed' && isset($geldig[$c['p']]) && (int)$c['t'] > $grens) {
       $rc[$c['p']] = (isset($rc[$c['p']]) ? $rc[$c['p']] : 0) + 1;
     }
   }
@@ -156,9 +204,11 @@ function hp_stand($d) { // klein overzicht voor alle posts tegelijk
 }
 
 function hp_post_reacties($d, $post) { // alleen goedgekeurde reacties voor één post
+  if (!hp_post_bestaat($post)) return [];
+  $grens = time() - HP_BEWAAR_DAGEN * 86400;
   $out = [];
   foreach ($d['c'] as $c) {
-    if (isset($c['p'], $c['s']) && $c['p'] === $post && $c['s'] === 'goed') {
+    if (isset($c['p'], $c['s'], $c['t']) && $c['p'] === $post && $c['s'] === 'goed' && (int)$c['t'] > $grens) {
       $out[] = [
         'i' => $c['i'],
         'n' => isset($c['n']) ? (string)$c['n'] : '',
@@ -171,6 +221,7 @@ function hp_post_reacties($d, $post) { // alleen goedgekeurde reacties voor éé
 }
 
 function hp_beheer($d) { // voor de werkplaats (wash/beheer.php)
+  $d = hp_ruim_op($d);
   $totLikes = 0;
   foreach ($d['l'] as $arr) if (is_array($arr)) $totLikes += count($arr);
   $lijst = array_slice(array_reverse($d['c']), 0, 300);
@@ -190,6 +241,7 @@ function hp_bdoe($id, $wat) { // werkplaats: goedkeuren of weghalen (ook zichtba
   if (!$l) return false;
   $d = hp_lees();
   if ($d === null) { flock($l, LOCK_UN); fclose($l); return false; }
+  $opgeruimd = hp_schoon_oud($d, time());
   $r = [];
   $gevonden = false;
   foreach ($d['c'] as $x) {
@@ -206,7 +258,12 @@ function hp_bdoe($id, $wat) { // werkplaats: goedkeuren of weghalen (ook zichtba
     }
     $r[] = $x;
   }
-  if (!$gevonden) { flock($l, LOCK_UN); fclose($l); return false; }
+  if (!$gevonden) {
+    if ($opgeruimd) hp_schrijf($d);
+    flock($l, LOCK_UN);
+    fclose($l);
+    return false;
+  }
   $d['c'] = $r;
   $ok = hp_schrijf($d);
   flock($l, LOCK_UN);
@@ -224,6 +281,7 @@ function hp_uit($a, $c = 200) { http_response_code($c); echo json_encode($a, JSO
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
   $d = hp_lees();
+  if ($d !== null) $d = hp_ruim_op($d);
   if (isset($_GET['controle'])) {
     $m = hp_map();
     if (!is_dir($m)) @mkdir($m, 0700, true);
@@ -233,6 +291,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
   if (isset($_GET['post'])) {
     $post = is_string($_GET['post']) ? $_GET['post'] : '';
     if (!preg_match('/^[a-z0-9][a-z0-9-]{1,40}$/D', $post)) hp_uit(['ok' => false], 400);
+    if (!hp_post_bestaat($post)) hp_uit(['ok' => false, 'fout' => 'post'], 404);
     hp_uit(['ok' => true, 'post' => $post, 'reacties' => hp_post_reacties($d, $post)]);
   }
   $st = hp_stand($d);
@@ -251,6 +310,7 @@ $k = function ($n, $re) use ($in) { return isset($in[$n]) && is_string($in[$n]) 
 $act = $k('act', '/^(like|reactie)$/D');
 $post = $k('post', '/^[a-z0-9][a-z0-9-]{1,40}$/D');
 if ($act === null || $post === null) hp_uit(['ok' => false], 400);
+if (!hp_post_bestaat($post)) hp_uit(['ok' => false, 'fout' => 'post'], 404);
 
 $ip = isset($_SERVER['REMOTE_ADDR']) ? (string)$_SERVER['REMOTE_ADDR'] : '';
 if (preg_match('/^(10\.|127\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|::1$|f[cd])/i', $ip) && !empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
@@ -264,6 +324,7 @@ if ($act === 'like') {
   if ($toe === null) hp_uit(['ok' => false], 400);
   $l = hp_slot(); if (!$l) hp_uit(['ok' => false], 503);
   $db = hp_lees(); if ($db === null) { flock($l, LOCK_UN); fclose($l); hp_uit(['ok' => false], 503); }
+  hp_schoon_oud($db, $nu);
   $h = hash('sha256', $db['z'] . 'ip|' . $ip);
   $dev = substr(hash('sha256', $db['z'] . 'dev|' . $toe), 0, 32);
   $db['rl'] = array_values(array_filter($db['rl'], function ($x) use ($nu) { return $x[0] > $nu - 3600; }));
@@ -311,7 +372,7 @@ $db['r'] = array_values(array_filter($db['r'], function ($x) use ($nu) { return 
 $van = 0; foreach ($db['r'] as $x) if ($x[1] === $h) $van++;
 if ($van >= 5) { flock($l, LOCK_UN); fclose($l); hp_uit(['ok' => false, 'fout' => 'druk'], 429); }
 
-$db['c'] = array_values(array_filter($db['c'], function ($x) use ($nu) { return $x['t'] > $nu - 365 * 86400; }));
+hp_schoon_oud($db, $nu);
 if (count($db['c']) >= 2000) { flock($l, LOCK_UN); fclose($l); hp_uit(['ok' => false, 'fout' => 'druk'], 429); }
 
 $id = bin2hex(random_bytes(8));
