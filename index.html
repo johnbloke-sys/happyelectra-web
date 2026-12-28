@@ -1733,7 +1733,7 @@ let BASE = {
   doel:30000, opgehaald:(window.HE_KAS?window.HE_KAS.ontvangen:6425), dagen:180, vragenlijsten:0, wasMachinesDoel:3, wasMachinesGebruik:0, tijdUren:4, /* PAUZE 06-11-2026 (v72): rkHuur:5 */ rkHuur:3.74, rkBuffer:15,
   jPlaats:4, jUitleg:1.5, jBijhoud:4, jGesprek:1, jGesprekken:20,
   bouwUnits:1, bouwUren:4, vrijwilligers:5, workshops:3,
-  wasLading:8, wasDagen:6, wasPrijs:25, wasNu:35, wasNuLading:2, wasHuur:60, wasKostTon:8, wasKostHand:8, wasKlanten:0, wasWrangel:1, wasWater:0, wasWaterKost:0, wasZeep:1,
+  wasLading:8, wasDagen:6, wasPrijs:25, wasNu:RKB("wassen","klant",35), wasNuLading:2, wasHuur:60, wasKostTon:8, wasKostHand:8, wasKlanten:0, wasWrangel:1, wasWater:0, wasWaterKost:0, wasZeep:RKB("wassen","zeep",1),
   /* PAUZE 06-11-2026 (v72): rkRegelaar:56.5 */ rkRegelaar:100, rkKoker:31, heeftRK:-1, kBesch:-1, combiKorting:0, /* 30-10-2026 John: geen korting op alles-in-abonnement (was 15) */ /* PAUZE 06-11-2026 (v72): premiumExtra:2, stroomPrijs:1.8 */ premiumExtra:0.94, stroomPrijs:HE_STEDEN.lijst.kumasi.prijs.stroom, rkKwh:20, rkDeel:70,
   levB0:6, bench:7, beslis:7, levB1:3, bouw:7, cycli:200, cycliDag:3, reserveDagen:3, streef:"2027-04-20", b0datum:"2026-10-26"
 };
@@ -3957,7 +3957,7 @@ document.getElementById("sendmail").addEventListener("click",ev=>{ const nl=lang
   msg.textContent=nl?"Je e-mailapp opent. Druk daar op Verzenden. Opent hij niet? Plak de tekst (is gekopieerd) in WhatsApp of een e-mail.":"Your e-mail app opens. Press Send there. Does it not open? Paste the text (it has been copied) into WhatsApp or an e-mail."; });
 document.getElementById("copy").onclick=()=>{ const ta=document.getElementById("copytxt"), msg=document.getElementById("savemsg"); ta.hidden=false; const fb=()=>{ta.focus();ta.select();msg.textContent=t("copyFail");};
   try{ navigator.clipboard.writeText("Aan/To: happyelectra.africa@gmail.com\n\n"+ta.value).then(()=>{msg.textContent=t("copied");},fb); }catch(e){ fb(); } };
-try{ const _vlg=["en","es","fr","nl","su","sw","tw"]; const _sl=localStorage.getItem("he_lang"); const _sp=new URLSearchParams(location.search); const _ql=(_sp.get("lang")||"").toLowerCase(); if(_sl&&_vlg.includes(_sl)){ uiLang=_sl; lang=(_sl==="es"||_sl==="fr"||_sl==="su"||_sl==="sw")?"en":_sl; } else if(_ql&&_vlg.includes(_ql)){ uiLang=_ql; lang=(_ql==="es"||_ql==="fr"||_ql==="su"||_ql==="sw")?"en":_ql; try{ localStorage.setItem("he_lang",_ql); }catch(_){} } else { /* 0.331 (John 23-12: de site past zich aan de bezoeker aan): eerste bezoek = de taal van de telefoon; niet opslaan, de bezoeker kan altijd zelf kiezen */ const _nl=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]).map(x=>String(x).toLowerCase().slice(0,2)).map(x=>x==="ak"?"tw":x).find(x=>_vlg.includes(x)); if(_nl){ uiLang=_nl; lang=(_nl==="es"||_nl==="fr"||_nl==="su"||_nl==="sw")?"en":_nl; } } if(_sp.has("lang")){ _sp.delete("lang"); const _qs=_sp.toString(); try{ history.replaceState(history.state,"",location.pathname+(_qs?"?"+_qs:"")+location.hash); }catch(_){} } }catch(e){}
+try{ const _vlg=["en","es","fr","nl","su","sw","tw"]; let _sl; try{ _sl=localStorage.getItem("he_lang"); }catch(e){} const _sp=new URLSearchParams(location.search); const _ql=(_sp.get("lang")||"").toLowerCase(); if(_sl&&_vlg.includes(_sl)){ uiLang=_sl; lang=(_sl==="es"||_sl==="fr"||_sl==="su"||_sl==="sw")?"en":_sl; } else if(_ql&&_vlg.includes(_ql)){ uiLang=_ql; lang=(_ql==="es"||_ql==="fr"||_ql==="su"||_ql==="sw")?"en":_ql; try{ localStorage.setItem("he_lang",_ql); }catch(_){} } else { /* 0.331 (John 23-12: de site past zich aan de bezoeker aan): eerste bezoek = de taal van de telefoon; niet opslaan, de bezoeker kan altijd zelf kiezen */ const _nl=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]).map(x=>String(x).toLowerCase().slice(0,2)).map(x=>x==="ak"?"tw":x).find(x=>_vlg.includes(x)); if(_nl){ uiLang=_nl; lang=(_nl==="es"||_nl==="fr"||_nl==="su"||_nl==="sw")?"en":_nl; } } if(_sp.has("lang")){ _sp.delete("lang"); const _qs=_sp.toString(); try{ history.replaceState(history.state,"",location.pathname+(_qs?"?"+_qs:"")+location.hash); }catch(_){} } }catch(e){}
 applyAll();
 { const lc=document.getElementById("lang-cur"), lb=document.getElementById("lang-"+uiLang); if(lc&&lb) lc.textContent=lb.textContent; }
 
@@ -9679,7 +9679,11 @@ setTimeout(draw,400);
   var AF_ROLES={wash:'#washbtn',sewing:'#naaibtn','data-collector':'#rolegroups .role[data-r="aanmeld"]',cooking:'#rolegroups .role[data-r="hh_charcoal"]',enterprise:'#rolegroups .role[data-r="ondernemer"]',give:'#rolegroups .role[data-r="giver_gh"]','i-am-data-collector':'#rolegroups .role[data-r="scout"]',build:'#rolegroups .role[data-r="jong_gh"]'};
   var NL_ROLES={'give-nl':'#rolegroups .role[data-r="giver"]','african-nl':'#rolegroups .role[data-r="gh_nl"]','build-nl':'#rolegroups .role[data-r="jong_nl"]'};
   function openRole(region,city,sel){
-    closeAll('roledia');
+    // Dezelfde vragenlijst herladen: close() wist de rol, waardoor activate() opnieuw zou beginnen.
+    var huidig=window.__wash&&window.__wash.state(), doel=document.querySelector(sel);
+    var rol=sel==='#washbtn'?'was0':sel==='#naaibtn'?'naai0':doel&&doel.dataset.r;
+    var hervat=huidig&&huidig.role&&huidig.role===rol&&(!city||city===huidig.stad)&&!huidig.saved;
+    closeAll(hervat?'wash':'roledia');
     var go=function(n){
       var rb=document.querySelectorAll('#regio2step .r2btn');
       if(rb.length>=2){
@@ -9698,7 +9702,7 @@ setTimeout(draw,400);
             var pr3=routing; routing=true;
             try{
               var t=document.querySelector(sel);
-              if(t&&!t.disabled){ t.click(); }
+              if(t&&!t.disabled){ if(hervat&&huidig.role===rol) window.__wash.verder(); else t.click(); }
               setTimeout(function(){
                 var rd=document.getElementById('roledia');
                 if((!rd||rd.hidden)&&window.__roleIntro) window.__roleIntro();

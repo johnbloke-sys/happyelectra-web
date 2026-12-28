@@ -19,6 +19,7 @@ button{position:absolute;cursor:pointer;touch-action:manipulation;padding:0;disp
 #dicht{right:10px;top:calc(10px + env(safe-area-inset-top));width:48px;height:48px;border-radius:14px;border:2px solid #fff;background:rgba(18,24,58,.75)}
 button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 </style>
+<script src="afspelen.js"></script>
 </head>
 <body>
 <div id="app"><div id="doos"><canvas id="c" role="img"></canvas>
@@ -170,8 +171,9 @@ var TX={nl:["Film zonder woorden: zo bekijk je een binnenplaats. Vraag eerst of 
 document.documentElement.lang=TA;cv.setAttribute("aria-label",TX[0]);
 var kn=document.getElementById("speel"),mu=new Audio("muziek-binnenplaats.mp3?v=0334");mu.preload="auto";var bez=0;
 function maat(){var d=document.getElementById("doos"),q=min(2,window.devicePixelRatio||1);cv.width=max(1,Math.round(d.clientWidth*q));cv.height=max(1,Math.round(d.clientHeight*q));teken(mu.currentTime||0.001)}
-function kader(){if(!mu.paused){teken(mu.currentTime);bez=requestAnimationFrame(kader)}}
-function knop(){kn.hidden=!mu.paused;kn.setAttribute("aria-label",TX[1])}
+var toonFilmbeeld=heFilmSpeler(mu,kn,TA,teken,DUUR);
+function kader(){if(!mu.paused){toonFilmbeeld();bez=requestAnimationFrame(kader)}}
+function knop(){kn.hidden=!mu.paused;if(!mu.ended)kn.setAttribute("aria-label",TX[1])}
 function wissel(){if(mu.ended)mu.currentTime=0;if(mu.paused){var p=mu.play();if(p&&p.catch)p.catch(knop)}else mu.pause()}
 mu.onplay=function(){knop();cancelAnimationFrame(bez);kader()};mu.onpause=knop;mu.onended=function(){knop();if(window.HE_MENING)HE_MENING(TA,"binnenplaats",wissel)};
 kn.onclick=function(e){e.stopPropagation();wissel()};cv.onclick=wissel;document.addEventListener("keydown",function(e){if(e.key===" "&&e.target!==kn&&e.target.id!=="dicht"){e.preventDefault();wissel()}});

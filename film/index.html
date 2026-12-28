@@ -239,7 +239,14 @@ function stop(){ br.forEach(function(s){try{s.stop()}catch(e){}}); br=[]; aan=fa
 function speel(van,zelf){ stop(); pos=van; try{ if(!ac){ var K=window.AudioContext||window.webkitAudioContext, oud=null; try{ oud=inSite&&parent.__filmAC; }catch(e){} ac=oud&&oud.state!=="closed"?oud:new K(); mst=ac.createGain(); mst.connect(ac.destination); } ac.resume(); mst.gain.value=stil?0:1; }catch(e){ ac=null; }
   var ga=function(){ modus='film'; if(ac){ br=geluid(ac,mst,buf,van); T1=ac.currentTime+.08-van; } klok=performance.now()/1000-van; aan=true; ui(); stap(); };
   if(ac&&!buf){ $("speel").disabled=true; $("speel").textContent=T("Even laden …","Loading …"); Promise.race([laden(),new Promise(function(r){setTimeout(r,15000)})]).then(function(){ $("speel").disabled=false; if(!buf){volTekst=true;uiT()} if(ac.state==="running"){ $("begin").hidden=true; ga(); return; } if(!zelf){ $("begin").hidden=true; var n2=0, w2=setInterval(function(){ if(aan){ clearInterval(w2); return; } if(ac.state==="running"||++n2>15){ clearInterval(w2); ga(); } },100); return; } var n=0, wa=setInterval(function(){ if(aan){ clearInterval(wa); return; } if(ac.state==="running"){ clearInterval(wa); $("begin").hidden=true; ga(); } else if(++n>9) clearInterval(wa); },80); $("begin").hidden=false; $("speel").innerHTML=spT; modus="begin"; ui(); teken(0); }); } else { $("begin").hidden=true; ga(); } }
-function stap(){ if(!aan) return; pos=Math.max(0,nu()); hulp(); if(pos>=DUUR){ einde(); return; } teken(pos); $("voort").firstChild.style.transform="scaleX("+(pos/DUUR)+")"; raf=requestAnimationFrame(stap); }
+var minderBeweging=matchMedia('(prefers-reduced-motion: reduce)'), laatsteZin=null;
+function stap(){ if(!aan) return; pos=Math.max(0,nu()); hulp(); if(pos>=DUUR){ einde(); return; }
+  if(minderBeweging.matches){
+    // Houd het beeld en de ondertiteling per gesproken zin stil.
+    var zin=LN.find(function(l){return pos>=l.s&&pos<l.e;});
+    if(zin&&zin!==laatsteZin){ teken((zin.s+zin.e)/2); laatsteZin=zin; }
+  } else { laatsteZin=null; teken(pos); }
+  $("voort").firstChild.style.transform="scaleX("+(pos/DUUR)+")"; raf=requestAnimationFrame(stap); }
 /* 0.330 (John 23-12): zeg meteen dat er geluid is, en laat een grote knop zien als het geluid uit staat */
 function hulp(){ var g=ac&&ac.state==="running"&&!stil&&buf, tp=pos<LN[0].s-.1&&g?T("Met geluid. Hoor je niets? Zet je telefoon harder.","With sound. Hear nothing? Turn up your phone."):""; if($("tip").textContent!==tp) $("tip").textContent=tp; var u=!!buf&&!!ac&&ac.state!=="running"; if($("bAan").hidden===u) $("bAan").hidden=!u; }
 function nog(){ var n=-1; LN.forEach(function(l,i){ if(pos>=l.s-.05) n=i; }); if(n>0&&pos-LN[n].s<1.1) n--; speel(n<0?0:Math.max(0,LN[n].s-.25)); }

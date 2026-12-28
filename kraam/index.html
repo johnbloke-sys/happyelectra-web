@@ -119,7 +119,7 @@ function vraag(n){var Q=vragen(),v=Q[n-1],a=A[v[0]],open=a&&a.i===4,num=v[4]==="
  if(open)$("tx").value=a.t0||a.t;
  M.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if(i===4){$("eigen").hidden=false;b.setAttribute("aria-expanded","true");$("tx").focus();return}A[v[0]]={i:i,t:v[2][i][0],n:v[2][i][1]};bewaar();verder(n)}});
  $("eigen").onsubmit=function(e){e.preventDefault();var t=$("tx").value.trim();if(!t){$("tx").focus();return}
-  if(num){var g=parseInt(t.replace(/\D/g,""),10);if(!(g>=1&&g<=v[5])){$("fout").textContent="Vul een heel getal in, bijvoorbeeld "+(v[2][1][1]).toLocaleString("nl-NL")+".";$("tx").focus();return}A[v[0]]={i:4,t:v[0]==="porties"?String(g):toonGeld(g),t0:String(g),n:g}}
+  if(num){var g=/^\d+$/.test(t)?Number(t):NaN;if(!(g>=1&&g<=v[5])){$("fout").textContent="Vul een heel getal in, bijvoorbeeld "+(v[2][1][1]).toLocaleString("nl-NL")+".";$("tx").focus();return}A[v[0]]={i:4,t:v[0]==="porties"?String(g):toonGeld(g),t0:String(g),n:g}}
   else A[v[0]]={i:4,t:t};bewaar();verder(n)}}
 function verder(n){location.hash=n===1&&A.eten.i===3?"bakken":n<N?"v"+(n+1):"som"}
 
