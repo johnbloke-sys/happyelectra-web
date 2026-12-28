@@ -9184,7 +9184,7 @@ setTimeout(draw,400);
     return a.join(' ') + (z.length ? ' ' + askLead() + ' ' + z.join(' ') : '');
   }
   function injectKeuze(){
-    [['.book > header [data-t="subtitle"]', 'after', () => keuzeTekst('.book > header h1,.book > header [data-t="subtitle"],#regio2step > div:first-child', '#start3 button,#regio2step button,#figbtn'), () => !document.body.classList.contains('hf')],
+    [['.book > header .tools', 'after', () => keuzeTekst('.book > header h1,.book > header [data-t="subtitle"],#regio2step > div:first-child', '#start3 button,#regio2step button,#figbtn'), () => !document.body.classList.contains('hf')],
      ['#earncity .ecbox h3', 'before', () => keuzeTekst('#earncity .ecbox h3,#earncity .ecbox p', '#earncity .afmap-btns button,#earncity .ecopts button')],
      ['#sitekaart .rbox .skintro', 'after', () => keuzeTekst('#sitekaart h3,#sitekaart .skintro', '#sitekaart .sksec > ul > li > button,#sitekaart .sksec > ul > li > details > summary')],
      ['#hftitel', 'after', () => keuzeTekst('#hftitel', '#tourbtn,#story7btn,#tryoutbtn,#bbar .bitem button'), () => document.body.classList.contains('hf-meer')],
@@ -9198,6 +9198,12 @@ setTimeout(draw,400);
       const mag = (!q[3] || q[3]()) && (e.offsetHeight > 0);
       if (w && (!w.isConnected || (q[1] === 'in' && w.parentNode !== e))) w = null;
       if (!w){ if (!mag) return; w = makeBtn(q[2], {small: true}); w.classList.add('tts-keuze'); w.dataset.voor = id; if (q[1] === 'after') e.insertAdjacentElement('afterend', w); else if (q[1] === 'before') e.insertAdjacentElement('beforebegin', w); else e.insertBefore(w, e.firstChild); }
+      if (id === '.book > header .tools'){
+        const rij = document.querySelector('header .ama-start');
+        w.classList.add('tts-start');
+        w.querySelector('.tts-btn').classList.add('btn');
+        if (rij && w.parentNode !== rij) rij.appendChild(w);
+      }
       if (w.hidden === mag) w.hidden = !mag;
     });
   }
@@ -11618,6 +11624,13 @@ html body #roledia,html body #tour,html body #story7,html body #earncity .ecbox{
 })();
 </script>
 <style>
+/* Luisteren en Ama vormen samen één rij als er ruimte is. */
+.book>header .ama-start{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.book>header .ama-start>.vraag-ama{margin:0;order:-1}
+.book>header .tts-start{margin:0;flex-wrap:wrap;justify-content:center}
+html .book>header .tts-wrap.tts-keuze.tts-start .tts-btn.btn{min-height:52px!important;border:1px solid var(--line)!important;border-radius:28px!important;background:var(--panel)!important;color:var(--ink)!important}
+html.lees-icoon .book>header .tts-start:not(.active) .tts-btn.btn:not([data-all]){width:52px!important}
+html .book>header .tts-wrap.tts-keuze.tts-start .tts-btn.btn .hico-geluid{color:var(--sun)!important;background-color:currentColor!important;width:30px!important;height:30px!important;margin:0}
 /* 0.308: luisterknoppen overal */
 .tts-keuze{display:flex;margin:8px 0 10px}.book>header .tts-keuze{justify-content:center}.tts-wrap[hidden]{display:none!important}body:not(.tts-on) .tts-wrap{display:none!important}
 #d3ov.film .tts-wrap{display:none!important}#ls-overlay.zoekt>:not(iframe){display:none!important}.tts-mini{margin:0!important;flex:none}.tts-mini .tts-spd,.tts-mini .tts-stop{display:none!important}.tts-mini .tts-btn{width:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;font-size:0!important;gap:0!important;display:inline-flex!important;align-items:center;justify-content:center;border-radius:12px!important}.tts-mini .tts-btn .hico{margin:0!important;width:22px;height:22px}.tts-mini.active .tts-btn{outline:3px solid #e0a019;outline-offset:1px}
