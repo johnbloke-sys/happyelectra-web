@@ -1413,7 +1413,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
    if(!on)return;
    if(k==='doel'){ var dl=ul()+(nl()?1:0); if(pn.dataset.l!==dl||!pn.firstChild){ pn.dataset.l=dl; pn.innerHTML=(window.__doelHtml?window.__doelHtml():'')+(window.__figR?window.__figR('doel'):''); var dg=pn.querySelector('#fase1go'); if(dg) dg.onclick=function(){ if(window.__earnDC) window.__earnDC(); }; var da=pn.querySelector('#fase1ate'); if(da) da.onclick=function(){ if(window.__earnDC) window.__earnDC(); }; } return; }
    if(k==='faq'){ if(window.__renderFAQInto) window.__renderFAQInto(pn); return; }
-   var x=''; if(k==='spel'){ var _sc=(document.querySelector('#cityseg button[aria-pressed="true"]')&&document.querySelector('#cityseg button[aria-pressed="true"]').dataset.c)||window.__workCity||'kumasi'; var _cp=((window.__DCSTAD&&window.__DCSTAD[_sc])||{pay:'MoMo'}).pay; x+='<section class="rbox rb2" style="margin-top:6px"><p><b>'+(nl()?'We zijn nog volop aan het onderzoeken en voorbereiden. Alles op deze pagina is bedoeld om met jou mee te denken — wij kunnen nog niets beloven.':'We are still busy researching and preparing. Everything on this page is meant to think along with you — nothing has been promised.')+'</b></p></section><section class="rbox"><h3>'+window.__dcRulesKop(nl())+'</h3><ol style="margin:6px 0 0 18px;padding:0">'+window.__dcRulesLi(nl(),_cp)+'</ol></section>'; }
+   var x=window.heRelatief(k); if(k==='spel'){ var _sc=(document.querySelector('#cityseg button[aria-pressed="true"]')&&document.querySelector('#cityseg button[aria-pressed="true"]').dataset.c)||window.__workCity||'kumasi'; var _cp=((window.__DCSTAD&&window.__DCSTAD[_sc])||{pay:'MoMo'}).pay; x+='<section class="rbox rb2" style="margin-top:6px"><p><b>'+(nl()?'We zijn nog volop aan het onderzoeken en voorbereiden. Alles op deze pagina is bedoeld om met jou mee te denken — wij kunnen nog niets beloven.':'We are still busy researching and preparing. Everything on this page is meant to think along with you — nothing has been promised.')+'</b></p></section><section class="rbox"><h3>'+window.__dcRulesKop(nl())+'</h3><ol style="margin:6px 0 0 18px;padding:0">'+window.__dcRulesLi(nl(),_cp)+'</ol></section>'; }
    if(k==='part') x+=partnerHTML(nl());
    if(k==='prijs'){ var N2=nl(); /* 0.261 (John 18-12): uitleg hoe de prijslijst is gemaakt */
     x+='<section class="rbox kblauw" style="margin-top:6px"><h3><span class="hico hico-boek" aria-hidden="true"></span>'+(N2?'Hoe is deze prijslijst gemaakt?':'How was this price list made?')+'</h3>'
@@ -7247,7 +7247,7 @@ window.__johnJump=function(mode){
       var nl=isNL(), ov=document.getElementById('earncity'); if(ov) ov.remove();
       ov=document.createElement('div'); ov.id='earncity';
       ov.innerHTML='<div class="focusbar"><span></span><button type="button" class="btn" id="earncityback">'+(nl?'◀ Terug naar startscherm':'◀ Back to home screen')+'</button></div>'
-        +'<div class="ecbox"><h3>'+(nl?'Betaalde taken':'Paid tasks')+'</h3><p>'+(nl?'In welke stad woon je?':'Which city do you live in?')+'</p>'
+        +'<div class="ecbox"><h3>'+(nl?'Betaalde taken':'Paid tasks')+'</h3>'+window.heRelatief('werk')+'<p>'+(nl?'In welke stad woon je?':'Which city do you live in?')+'</p>'
         +'<div class="ecopts">'
         +'</div></div>'; /* 0.91 (verzoek John): zelfde lichte, bekaderde stijl als de andere schermen */
       if(taskEnded){
@@ -8317,6 +8317,7 @@ function html(){ const R=calc(ST);
     fig("was",adT("De wasmachine: een draaiende ton in een stalen frame, met een zonnepaneel op een eigen frame erboven","The solar washing machine: a rotating drum in a steel frame, with a solar panel on its own frame above"))+
     '<p class="adtxt">'+adT("Alle kosten van de wasmachine, eerst het werk van de mensen per persoon, staan in het diagram in hoofdstuk 6.","All costs of the washing machine, starting with people's work per person, are in the chart in chapter 6.")+'</p>'+
     knob("prijs",adT("Prijzen in Kumasi: laag, basis of hoog","Prices in Kumasi: low, base or high"),0,2,1,EX.prijs,v=>[adT("laag","low"),adT("basis","base"),adT("hoog","high")][v])+
+    window.heRelatief('details')+
     '<div id="ad2res" aria-live="polite"></div>'+zo(2)+
     ul([
       adT("Keuren en begeleiden zitten al in de vergoedingen (groep 1). De marge van de onderdelen zie je met de knop hierboven.","Inspection and guidance are already included in the fees (group 1). You can see the range of the parts with the slider above."),
@@ -8570,6 +8571,14 @@ function update(){ const R=calc(ST);
     set("adv-persw","GH₵ "+EX.persw); set("adv-persn",EX.persn);
     set("ad1res",'<p>'+adT("De wasvrouwen brengen samen "+eur(perW,2)+" per week op. Daarmee is de Natte Kleding Pers van "+eur(PERS_EUR)+" terugverdiend na ongeveer "+wk+" weken"+(wk>52?" (ruim een jaar; de bijdrage is bewust laag, we willen vooral leren)":"")+". Daarna gaat de bijdrage naar onderhoud.","Together the washerwomen bring in "+eur(perW,2)+" per week. That pays back the "+eur(PERS_EUR)+" Wet Clothes Press in about "+wk+" weeks"+(wk>52?" (over a year; the contribution is kept low on purpose, we mainly want to learn)":"")+". After that the contribution goes to maintenance.")+'</p>'); }
   { const pr=[(bwL('machine')!=null?bwL('machine'):bw('machine'))/K,MACH_EUR,(bwH('machine')!=null?bwH('machine'):bw('machine'))/K][EX.prijs]; set("adv-prijs",[adT("laag","low"),adT("basis","base"),adT("hoog","high")][EX.prijs]);
+    if(document.getElementById("he-teilkosten") && R.jaar.T>0 && B.LOOPTIJD>0){
+      const taal=window.curUILang()==='nl'?'nl-NL':'en-GB';
+      const som=(label,aantal)=>label+' · '+eur(pr)+' ÷ '+aantal.toLocaleString(taal,{maximumFractionDigits:1})+
+        ' = € '+(pr/aantal).toLocaleString(taal,{minimumFractionDigits:2,maximumFractionDigits:2});
+      set("he-teilkosten",'<b>'+adT("Bouwkosten per teil (schatting)","Build cost per tub (estimate)")+'</b><br>'+
+        som(adT("Eén jaar","One year"),R.jaar.T)+'<br>'+
+        som(B.LOOPTIJD+adT(" jaar"," years"),R.jaar.T*B.LOOPTIJD));
+    }
     set("ad2res",'<p>'+adT("Bouwen kost dan ","Building then costs ")+wasWordt(MACH_EUR,pr,v=>eur(v))+'. '+adT("Dit is een schatting van december 2026.","This is an estimate of December 2026.")+' '+adT("De eerste stap ("+NPAK+" pakketten met pers en de eerste wasmachine) wordt "+eur(NPAK*PAK_EUR+pr)+". Er zit geen reis in: we werken op afstand.","The first step ("+NPAK+" packages with press and the first washing machine) becomes "+eur(NPAK*PAK_EUR+pr)+". There is no travel in it: we work remotely.")+'</p>'); }
   { const tw=ST.tpw/2, uur=Math.max(0,(EX.hand-EX.mmin)*tw/60); set("adv-hand",EX.hand+" min"); set("adv-mmin",EX.mmin+" min");
     set("ad4res",'<p>'+adT("Als het zo uitkomt, wint een wasvrouw ongeveer "+n1(uur)+" uur per week (bij "+n1(tw)+" teilen per week per wasvrouw). Dit is een eerste schatting; we meten het in week 0 tot en met 8.","If it works out this way, a washerwoman saves about "+n1(uur)+" hours per week (at "+n1(tw)+" tubs per week per washerwoman). This is a first estimate; we measure it in weeks 0 to 8.")+'</p>'); }
@@ -8804,7 +8813,7 @@ function roleDia(){ css(); if(window.__skipRoleDia){ const d0=document.getElemen
  const nl=isNL(), hasSt=stadGekozen(), _cb=hasSt?document.querySelector('#cityseg button[aria-pressed="true"]'):null, _C=hasSt?((window.__DCSTAD&&window.__DCSTAD[(_cb&&_cb.dataset.c)||'kumasi'])||{sym:'GH₵',pay:'MoMo'}):{sym:'€',pay:nl?'mobiel geld':'mobile money'}, _sy=(nl||!hasSt||(window.__cur&&window.__cur()==='eur'))?'€':_C.sym, x=RD[r][nl?"nl":((window.curUILang&&RD[r][window.curUILang()])?window.curUILang():"en")].map(function(t){return String(t).replace(/GH₵/g,_sy).replace(/MoMo/g,_C.pay)}), L=nl?[/^(was0|giver|giver_gh)$/.test(r)?"Wat betekent dit voor u?":"Wat betekent dit voor jou?","Wie?","Wat?","Waarom?","Wanneer?","Verder naar de vragen"]:["What does this mean for you?","Who?","What?","Why?","When?","On to the questions"];
  d.hidden=false; document.body.classList.add("rdon"); CUR=r;
  const key=r+"|"+(r==="naai0"?(hasSt?stad():"geen"):"")+"|"+hasSt+"|"+nl+"|"+(window.curUILang?window.curUILang():"")+"|"+_C.sym;
- if(d.dataset.k!==key){ d.dataset.k=key; d.innerHTML=('<div class="focusbar"><span></span><button type="button" class="btn" id="rdback">'+(nl?'◀ Terug naar startscherm':'◀ Back to home screen')+'</button></div>')+'<h3>'+L[0]+'</h3><p><b>'+x[0]+'</b></p>'+(window.__figR?window.__figR(r):'')+rdMd(x[1])+(r==="naai0"&&hasSt?naaiExtra(nl):"")+('<button type="button" class="btn primary" id="rdgo">'+L[5]+'</button>'); }
+ if(d.dataset.k!==key){ d.dataset.k=key; d.innerHTML=('<div class="focusbar"><span></span><button type="button" class="btn" id="rdback">'+(nl?'◀ Terug naar startscherm':'◀ Back to home screen')+'</button></div>')+'<h3>'+L[0]+'</h3><p><b>'+x[0]+'</b></p>'+(window.__figR?window.__figR(r):'')+window.heRelatief(r)+rdMd(x[1])+(r==="naai0"&&hasSt?naaiExtra(nl):"")+('<button type="button" class="btn primary" id="rdgo">'+L[5]+'</button>'); }
 }
 window.__roleIntro=function(){ if(CUR){ delete SEEN[CUR]; document.body.classList.remove("kfocus"); roleDia(); window.scrollTo(0,0); } }; /* 0.112: Vorige vraag bij doneren gaat terug naar het introscherm */
 function openNaarVragen(){ SEEN[CUR]=1; if(document.body.classList.contains("washon")) document.body.classList.add("focuson"); else if(document.querySelector('#rolegroups [data-r][aria-pressed="true"]')) document.body.classList.add("kfocus"); roleDia(); const w=document.getElementById("washwrap"), k=document.getElementById("knobswrap"), tgt=(w&&!w.hidden&&w.offsetHeight)?w:k; if(tgt) tgt.scrollIntoView({block:"start"}); else window.scrollTo(0,0); }

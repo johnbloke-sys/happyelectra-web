@@ -2,6 +2,7 @@
    aan:0 zet alleen die ene module uit; de rest van de site blijft zoals hij is. De versie gaat altijd vooruit, een module kan terug.
    Modules met alleen teksten staan hier ook, met de naam van de wijziging in git (commit 'module <sleutel>'), zodat je precies die ene wijziging kunt terugdraaien. */
 window.HE_MOD={
+ relatief:{aan:1,naam:"Een groot bedrag, in kleine stappen",soort:"schakelaar"},
  elektickets:{aan:0,naam:"Taken voor de elektricien",soort:"schakelaar"},
  opscherm:{aan:1,naam:"Op telefoonscherm",soort:"schakelaar"},
  aardlek:{aan:1,naam:'Eigen aardlekstekker',soort:'schakelaar'},
@@ -104,3 +105,51 @@ if(window.heMod('elektickets') && document.querySelector('link[href="manifest.js
  script.src='interface/elektickets.js';
  document.head.appendChild(script);
 }
+
+// Eén uitleg per plek. De huur is een voorbeeld voor Kumasi, geen lokale offerte.
+window.heRelatief=function(plek){
+ const taal=window.curUILang?.()||'en';
+ const groepen={
+  prijs:[1,2,5],was0:[1,2],naai0:[1,2],hh_charcoal:[1,2],
+  details:[3,4,5],part:[3,4,5],ondernemer:[3,4,5],
+  giver:[3,4,7],giver_gh:[3,4,7],werk:[4,6],jong_gh:[4,6],jong_nl:[4,6]
+ };
+ const ids=groepen[plek];
+ if(!heMod('relatief')||!ids||!['nl','en','tw'].includes(taal)) return '';
+ const nl=taal==='nl', t=(n,e)=>nl?n:e;
+ const tekst=[
+  t('Een groot bedrag, in kleine stappen','A large amount, in small steps'),
+  t('Jij betaalt dit niet in één keer. Je huurt, zonder borg. Wat je per week of per teil betaalt, staat erbij.',
+    'You don’t pay this all at once. You rent without a deposit. You can see what you pay per week or per tub.'),
+  t('We beginnen klein. Een Alles-Koker heeft geen zonnepaneel nodig, en ook geen wasmachine. Aarde komt later.',
+    'We start small. An All-Cooker needs neither a solar panel nor a washing machine. Earthing comes later.'),
+  t('We bouwen één binnenplaats tegelijk. Pas als die werkt, komt de volgende.',
+    'We set up one courtyard at a time. We start the next one only when the first one works.'),
+  t('Een deel van het geld gaat naar mensen in de stad: bouwers, elektriciens en Data Collectors.',
+    'Some of the money goes to people in the city, including builders, electricians and Data Collectors.'),
+  t('Een machine wordt jaren gebruikt, door meer mensen. Hoe lang precies, moeten we nog meten.',
+    'Several people use a machine for years. We still need to measure exactly how long it lasts.'),
+  t('Veel soorten werk? Je kiest één taak. Niemand hoeft alles te kunnen.',
+    'Many kinds of work? You choose one task. Nobody needs to know how to do everything.')
+ ];
+ const euro=v=>'€ '+v.toLocaleString(nl?'nl-NL':'en-GB',{maximumFractionDigits:2});
+ const huur=[];
+ const tarief=(naam,v)=>{ if(Number.isFinite(v)) huur.push(naam+' · '+euro(v)); };
+ if(plek==='prijs'||plek==='was0') tarief(t('Wassen per teil','Washing per tub'),RKB('wassen','huur')/RKK());
+ if(plek==='prijs'||plek==='naai0') tarief(t('Naaien per week','Sewing per week'),RKB('naaien','bijdrage_week_eur'));
+ if(plek==='prijs'||plek==='hh_charcoal') tarief(t('Alles-Koker Start per week','All-Cooker Start per week'),RKB('koken','huur_alleskoker')/RKK()*12/52);
+ const schat=t('Schatting','Estimate');
+ const deel=RKB('bouwen','begrenzer');
+ if(deel>0) tekst[7]=t('Ook een klein bedrag betaalt een heel onderdeel.','Even a small gift can pay for a whole part.')+
+  '<br>'+t('Laadstroombegrenzer','Charge current limiter')+' · '+euro(HE_ROND(deel/RKK()))+' ('+schat.toLowerCase()+')';
+ const regels=ids.map(i=>tekst[i]).filter(Boolean);
+ const tonen=ids[0]===3?2:1;
+ const alinea=s=>'<p>'+s+'</p>';
+ const bedragen=huur.length?
+  '<p><b>Kumasi · '+schat.toLowerCase()+'</b><br>'+huur.join('<br>')+'</p>':'';
+ return '<section class="rbox kblauw he-relatief"><h3>'+tekst[0]+'</h3>'+bedragen+
+  regels.slice(0,tonen).map(alinea).join('')+
+  (regels.length>tonen?'<details><summary style="min-height:44px;cursor:pointer">'+t('Lees meer','Read more')+'</summary>'+
+    regels.slice(tonen).map(alinea).join('')+'</details>':'')+
+  (plek==='details'?'<div id="he-teilkosten"></div>':'')+'</section>';
+};
