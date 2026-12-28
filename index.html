@@ -1509,35 +1509,51 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
   var wp=w.querySelector('#wcitypick'); if(wp) wp.appendChild(window.__afKies('data-wcity',wCity,function(c){ window.__workCity=c; shortcuts(); }));
 
   var tb=document.getElementById('wticketboard'); if(!tb) return;
-  /* Geen vaste duur invullen. De vergoeding volgt de minuten die per stap zijn afgesproken. */
+  const stapMinuten=[20,35,35,45,35,30,40];
   const metaalTekst={
-    nl:['Metaalbewerker gezocht','Controleer de bouten en boorgaten van het frame op de tekening. Het ontwerp is nog niet gebouwd of gemeten.','Twee metaalbewerkers uit verschillende steden werken onafhankelijk van elkaar. Je mag een ander ontwerp voorstellen met een schets.','Spreek eerst de stappen en minuten af met John. Hij keurt elke stap apart goed. Elke goedgekeurde stap wordt direct betaald.','Vakwerk per uur','Minuten per stap','Vergoeding','Bekijk het ontwerp','Neem contact op met John'],
-    en:['Metalworker wanted','Check the bolts and drill holes in the frame drawing. The design has not been built or measured yet.','Two metalworkers from different cities work independently. You can suggest another design with a sketch.','Agree on the steps and minutes with John first. He approves each step separately. Each approved step is paid immediately.','Skilled work per hour','Minutes per step','Fee','View the design','Contact John'],
-    fr:['Travail du métal','Vérifiez les boulons et les trous sur le plan du cadre. Ce modèle n’a pas encore été construit ni mesuré.','Deux spécialistes de villes différentes travaillent séparément. Vous pouvez proposer un autre modèle avec un croquis.','Convenez des étapes et des minutes avec John avant de commencer. Il valide chaque étape séparément. Chaque étape validée est payée immédiatement.','Travail qualifié par heure','Minutes par étape','Indemnité','Voir le plan','Contacter John'],
-    es:['Se busca especialista en metal','Revisa los pernos y los orificios en el plano del marco. El diseño aún no se ha construido ni medido.','Dos especialistas de ciudades distintas trabajan por separado. Puedes proponer otro diseño con un boceto.','Primero acuerda los pasos y los minutos con John. Él aprueba cada paso por separado. Cada paso aprobado se paga de inmediato.','Trabajo especializado por hora','Minutos por paso','Pago','Ver el diseño','Contactar con John'],
-    sw:['Fundi wa chuma anahitajika','Kagua bolti na matundu kwenye mchoro wa fremu. Bado hatujajenga wala kupima muundo huu.','Mafundi wawili kutoka miji tofauti wanafanya kazi kila mmoja kivyake. Unaweza kupendekeza muundo mwingine kwa kuchora.','Kubaliana na John kuhusu hatua na dakika kabla ya kuanza. Anaidhinisha kila hatua peke yake. Kila hatua iliyoidhinishwa inalipwa mara moja.','Kazi ya ufundi kwa saa','Dakika kwa hatua','Malipo','Angalia mchoro','Wasiliana na John']
+    nl:{titel:"Metaalbewerker gezocht", uur:"Vakwerk per uur", totaal:"Totaal", ontwerp:"Bekijk het ontwerp", contact:"Neem contact op met John",
+      uitleg:["Het ontwerp is nog niet gebouwd of gemeten.", "Twee metaalbewerkers uit verschillende steden werken onafhankelijk van elkaar. Je mag een ander ontwerp voorstellen met een schets.", "John keurt elke stap apart goed. Elke goedgekeurde stap wordt direct betaald.", "De tijden zijn een aanname."],
+      stappen:["Bekijk het hele ontwerp.", "Controleer het materiaal en de dikte.", "Controleer de gaten en bouten.", "Controleer de motoren en veren.", "Wat is te zwaar of te slap?", "Wat kan goedkoper?", "Waar zie je gevaar?"]},
+    en:{titel:"Metalworker wanted", uur:"Skilled work per hour", totaal:"Total", ontwerp:"View the design", contact:"Contact John",
+      uitleg:["The design has not been built or measured yet.", "Two metalworkers from different cities work independently. You can suggest another design with a sketch.", "John approves each step separately. Each approved step is paid immediately.", "The times are estimates."],
+      stappen:["Review the whole design.", "Check the material and its thickness.", "Check the holes and bolts.", "Check the motors and springs.", "What is too heavy or too flexible?", "What could cost less?", "Where do you see danger?"]},
+    fr:{titel:"Travail du métal", uur:"Travail qualifié par heure", totaal:"Total", ontwerp:"Voir le plan", contact:"Contacter John",
+      uitleg:["Ce modèle n’a pas encore été construit ni mesuré.", "Deux spécialistes de villes différentes travaillent séparément. Vous pouvez proposer un autre modèle avec un croquis.", "John valide chaque étape séparément. Chaque étape validée est payée immédiatement.", "Les durées sont des estimations."],
+      stappen:["Examinez le plan complet.", "Vérifiez le matériau et son épaisseur.", "Vérifiez les trous et les boulons.", "Vérifiez les moteurs et les ressorts.", "Qu’est-ce qui est trop lourd ou trop souple ?", "Que pourrait-on faire à moindre coût ?", "Où voyez-vous un danger ?"]},
+    es:{titel:"Se busca especialista en metal", uur:"Trabajo especializado por hora", totaal:"Total", ontwerp:"Ver el diseño", contact:"Contactar con John",
+      uitleg:["El diseño aún no se ha construido ni medido.", "Dos especialistas de ciudades distintas trabajan por separado. Puedes proponer otro diseño con un boceto.", "John aprueba cada paso por separado. Cada paso aprobado se paga de inmediato.", "Los tiempos son estimaciones."],
+      stappen:["Revisa todo el diseño.", "Revisa el material y su grosor.", "Revisa los orificios y los pernos.", "Revisa los motores y los resortes.", "¿Qué es demasiado pesado o demasiado flexible?", "¿Qué podría costar menos?", "¿Dónde ves peligro?"]},
+    sw:{titel:"Fundi wa chuma anahitajika", uur:"Kazi ya ufundi kwa saa", totaal:"Jumla", ontwerp:"Angalia mchoro", contact:"Wasiliana na John",
+      uitleg:["Bado hatujajenga wala kupima muundo huu.", "Mafundi wawili kutoka miji tofauti wanafanya kazi kila mmoja kivyake. Unaweza kupendekeza muundo mwingine kwa kuchora.", "John anaidhinisha kila hatua peke yake. Kila hatua iliyoidhinishwa inalipwa mara moja.", "Muda wa kila hatua ni makadirio."],
+      stappen:["Kagua muundo wote.", "Kagua aina na unene wa nyenzo.", "Kagua matundu na bolti.", "Kagua mota na springi.", "Ni sehemu gani nzito sana au dhaifu sana?", "Ni nini kinaweza kugharimu kidogo zaidi?", "Unaona hatari wapi?"]},
   };
   const taalMetaal=_lg, mt=metaalTekst[taalMetaal==='su'?'fr':taalMetaal]||metaalTekst.en;
-  const vakBedrag=v=>C.sym+' '+v.toLocaleString(locFmt,{maximumFractionDigits:6});
+  const vakBedrag=v=>C.sym+' '+v.toLocaleString(locFmt,{maximumFractionDigits:2});
   const vak=HE_STEDEN.uur(wCity).vak, metaal=document.createElement('details');
   metaal.className="tticket"; metaal.style.cssText="display:block;padding:10px"; metaal.translate=false; metaal.id='metaaltaak';
   function voegMetaal(tag,zin){
     const e=document.createElement(tag); e.textContent=zin; metaal.appendChild(e); return e;
   }
-  voegMetaal('summary',mt[0]+' · '+mt[4]+' · '+vakBedrag(vak)).style.cssText='min-height:44px;padding:12px;cursor:pointer;font-weight:bold';
-  mt.slice(1,4).forEach(zin=>voegMetaal('p',zin));
-  const minLabel=voegMetaal('label',mt[5]+' '), minuten=document.createElement('input');
-  minuten.type='number'; minuten.min='0'; minuten.step='any'; minuten.style.cssText='width:7em;max-width:100%;min-height:44px;font:inherit';
-  minLabel.appendChild(minuten);
-  const vergoeding=voegMetaal('output','');
-  vergoeding.style.display='block';
-  minuten.oninput=()=>{
-    const m=minuten.valueAsNumber;
-    vergoeding.textContent=m>0&&Number.isFinite(m*vak)?mt[6]+' · '+m+' × '+vakBedrag(vak)+' ÷ 60 = '+vakBedrag(m*vak/60):'';
-  };
-  const ontwerpLink=voegMetaal('a',mt[7]);
+  // Alleen voor de weergave decimalen beperken. Bereken het totaal uit de volledige duur.
+  const duur=stapMinuten.reduce((som,m)=>som+m,0);
+  const vergoeding=m=>vakBedrag(m*vak/60);
+  voegMetaal('summary',mt.titel+' · '+vergoeding(duur)).style.cssText='min-height:44px;padding:12px;cursor:pointer;font-weight:bold';
+  mt.uitleg.forEach(zin=>voegMetaal('p',zin));
+  voegMetaal('strong',mt.uur+' · '+vakBedrag(vak));
+  const stappen=voegMetaal('ol','');
+  stappen.style.paddingInlineStart='1.5em';
+  stapMinuten.forEach((m,i)=>{
+    const stap=document.createElement('li'), bedrag=document.createElement('strong');
+    stap.style.marginBlock='0.6em';
+    stap.textContent=mt.stappen[i];
+    bedrag.textContent=m+' min · '+vergoeding(m);
+    stap.append(document.createElement('br'),bedrag);
+    stappen.append(stap);
+  });
+  voegMetaal('strong',mt.totaal+' · '+duur+' min · '+vergoeding(duur));
+  const ontwerpLink=voegMetaal('a',mt.ontwerp);
   ontwerpLink.href='3d.html?lang='+encodeURIComponent(taalMetaal)+'#was';
-  const naarJohn=voegMetaal('a',mt[8]);
+  const naarJohn=voegMetaal('a',mt.contact);
   naarJohn.href='https://t.me/JohnHappyElectraAfrica';
   for(const a of [ontwerpLink,naarJohn]){
     a.className='btn'; a.style.cssText='display:flex;align-items:center;min-height:44px;margin:8px 0';
