@@ -167,7 +167,7 @@ function ak_getallen_ok($t, $kennis, $L = 'nl', $eigen = '') { // elk getal in h
 }
 
 /* Alleen Telegram. Twee verschillende aanwijzingen, bij gelijke scores geen wissel. */
-function ak_tg_taal($tekst, $oud) {
+function ak_tg_taal($tekst, $oud, $antwoord = false) {
   $woorden = explode(' ', trim(ak_plat($tekst)));
   $lijsten = [
     'nl'=>'hoi hallo wie ben jij je wat kost dit dat het de ik wil hoe kan werken werkt waar is mijn geld verdienen mag een taak taken jullie helpen help mij met wassen voor hoeveel krijg betaal huren stroom machine doet niet dank dankje wel goed morgen graag korter kort antwoord geef beginnen moet heb nodig zijn er zeep',
@@ -176,6 +176,13 @@ function ak_tg_taal($tekst, $oud) {
     'es'=>'hola quien eres que como funciona donde esta mi el la los yo quiero puedo dinero ganar una un tarea trabajo trabajar ayuda me lavar para cuanto cuesta alquilar muchas gracias buenos dias mas corto respuesta maquina jabon necesito empezar hacer tienes hay',
     'sw'=>'habari yako hujambo mambo wewe ni nani nini mimi jinsi gani hii inafanya kazi wapi pesa naweza ninaweza kupata nataka msaada nisaidie kufua kwa bei ya kiasi gani kukodi asante sana nzuri zaidi fupi jibu mashine sabuni nahitaji kuanza umeme nina iko kuna ngapi salama za leo tena tafadhali maji'
   ];
+  if ($antwoord) {
+    $lijsten['nl'] .= ' ja nee wij we onze ons deze die wordt nog bouwen per teil betaalt huurt huren kunt geen van op en bij naar te in plaats schatting prijs kost wasmachine maand weet graag gedaan';
+    $lijsten['en'] .= ' yes no we our your these those will be still build basin paid per tub rental costs washer monthly month estimate each and or at in on from with by its dont know welcome';
+    $lijsten['fr'] .= ' oui non nous notre votre cette il faut encore construire bassine payez par location prix mois estimation et dans sur avec pas ne sais cest nest estimer';
+    $lijsten['es'] .= ' si no nosotros nuestra su esta hay construir todavia paga pagas por cubeta alquiler precio mes estimacion y en con sin se puede es del los las';
+    $lijsten['sw'] .= ' ndiyo hapana sisi tunahitaji kujenga bado kila beseni unalipa kulipa kodi mwezi makadirio na kwa hii yako letu hatujajenga sijui hilo karibu';
+  }
   foreach ($lijsten as $l=>$lijst) $punten[$l] = count(array_unique(array_intersect($woorden, explode(' ', $lijst))));
   $win = array_keys($punten, max($punten));
   return max($punten) >= 2 && count($win) === 1 ? $win[0] : $oud;
