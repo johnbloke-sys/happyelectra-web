@@ -27,7 +27,7 @@ var BUITEN=/^DC-T(0|0b|1a|1b|1c|1d|2|2b|3|5a|5b|5c|5d|7)$/;
 window.HE_VEILIG={
  kaart:function(num){ if(!aan("veilig")||!BUITEN.test(num)) return ""; var t=l();
   return '<div class="notr heveilig" style="'+KADER+';font-size:14.5px;line-height:1.45"><p style="margin:0 0 6px"><b>'+t.h+'</b></p><ul style="margin:0;padding-left:18px;font-size:inherit">'+t.r.map(function(x){ return '<li style="font-size:inherit;margin:3px 0"><b>'+x[0]+'</b> '+x[1]+'</li>'; }).join("")+'</ul></div>'; },
- geld:function(){ if(!aan("veilig")) return ""; var t=l();
+ geld:function(){ if(!aan("taakkosten")) return ""; var t=l();
   return '<div class="notr hegeld" style="'+KADER+'"><p style="margin:0 0 6px"><b>'+t.g+'</b> '+t.gu+'</p><p style="margin:0">'+t.gj+'</p></div>'; },
  /* true = nog geen antwoord, dus blijven staan en het vriendelijk zeggen */
  wacht:function(rij,antwoord,plek){ if(!aan("leeftijd")||(rij!==21&&rij!==140)||antwoord!==undefined) return false;

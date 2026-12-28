@@ -16,7 +16,7 @@ function aan(){ return !window.heMod||window.heMod("ontwerp"); }
 function link(t){ var x=t||taal(); return "ontwerp/?lang="+encodeURIComponent(L[x]?x:x==="su"?"fr":"en"); }
 var KL="display:inline-block;margin:2px 0;padding:2px 9px;border-radius:99px;font-size:13px;font-weight:700;line-height:1.45;border:1.5px solid ";
 function label(k){ if(!aan()||!(k in KLAAR)) return ""; var t=l(), j=KLAAR[k];
- return '<span class="notr hestand" style="'+KL+(j?"#1e8a4a;background:rgba(30,138,74,.13)":"#b8790a;background:rgba(224,160,25,.17)")+'">'+(j===2?t.g:j?t.k:t.o)+'</span>'; }
+ return '<span class="notr hestand" style="'+KL+(j?"#1e8a4a;background:rgba(30,138,74,.13)":"#b8790a;background:rgba(224,160,25,.17)")+'">'+(j===2?t.g:j?t.k:t.o)+'</span><small class="notr" style="display:block">'+heMelding('apparaat',taal())+'</small>'; }
 function blok(zin){ if(!aan()) return ""; var t=l();
  return '<div class="notr hestandb" style="margin:8px 0 12px;padding:10px 12px;border-left:6px solid #e0a019;border-radius:0 12px 12px 0;background:rgba(224,160,25,.13)"><p style="margin:0">'+(t[zin]||t.een)+'</p><p style="margin:2px 0 0"><a href="'+link()+'" style="display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:inherit">'+t.meer+'</a></p></div>'; }
 window.HE_STAND={klaar:KLAAR,label:label,blok:blok,link:link,

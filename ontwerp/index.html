@@ -55,7 +55,7 @@ try{ var th=G("electraTheme"); if(th==="dark"||(!th&&matchMedia("(prefers-color-
 document.documentElement.lang=LG; document.title=T.t+" — Hi Happy Electra"; $("taal").value=LG;
 function stem(){ var v=q.get("stem"); if(STEM.indexOf(v)>=0) return v; try{ v=(JSON.parse(G("he_stem"))||{}).v; }catch(e){ v=""; } return STEM.indexOf(v)>=0?v:""; }
 function P(a){ return a.map(function(x){ return "<p>"+x+"</p>"; }).join(""); }
-function machines(j){ return '<ul class="ma">'+VOLG.filter(function(k){ return !!KL[k]===j; }).map(function(k){ return '<li><a href="../3d.html?lang='+LG+'#'+k+'"><img src="../img/3d/'+k+'.webp?v=374" alt="" width="240" height="180" loading="lazy" decoding="async"><b>'+N[k]+'</b>'+((j&&KL[k]!==2)||!T.w[k]?'':'<br>'+T.w[k])+'</a></li>'; }).join("")+'</ul>'; }
+function machines(j){ return '<ul class="ma">'+VOLG.filter(function(k){ return !!KL[k]===j; }).map(function(k){ return '<li><a href="../3d.html?lang='+LG+'#'+k+'"><img src="../img/3d/'+k+'.webp?v=374" alt="" width="240" height="180" loading="lazy" decoding="async"><b>'+N[k]+'</b>'+((j&&KL[k]!==2)||!T.w[k]?'':'<br>'+T.w[k])+'</a><small>'+heMelding('apparaat',LG)+'</small></li>'; }).join("")+'</ul>'; }
 function pl(alt,binnen){ return '<svg class="pl" viewBox="0 0 360 190" role="img" aria-label="'+alt+'"><defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dfb6"/><stop offset="1" stop-color="#d9a86c"/></linearGradient></defs><rect width="360" height="190" fill="url(#a)"/>'+binnen+'</svg>'; }
 var PIJL='<path d="M0 0h20M13 -7l8 7-8 7" fill="none" stroke="#1b2350" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
 /* idee, tekening, machine */
