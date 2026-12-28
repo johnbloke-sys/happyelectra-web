@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Kaartjes printen — Werkplek van John</title>
+<link rel="icon" href="../icon-192.png">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #eef2f6;
+    color: #0f172a;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+
+  /* Bediening bovenaan: alleen op het scherm */
+  .balk {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #ffffff;
+    border-bottom: 2px solid #cbd5e1;
+    padding: 12px 16px;
+  }
+  .balk-in {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .balk-rij {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .balk h1 {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.25;
+  }
+  .balk p {
+    margin: 0;
+    font-size: 14px;
+    color: #334155;
+  }
+  .knop {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 2px solid #1e293b;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #0f172a;
+    font: 700 15px/1.2 inherit;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .knop:hover { background: #f1f5f9; }
+  .knop:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+  .knop.primair { background: #facc15; color: #0f172a; }
+  .knop.primair:hover { background: #eab308; }
+  .knop[aria-pressed="true"] {
+    background: #0f172a;
+    color: #ffffff;
+  }
+
+  /* Voorbeeldweergave op scherm */
+  .vellen {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .vel-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .vel-label {
+    margin: 0 0 6px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #334155;
+  }
+
+  /* A4-vel: 210 x 297 mm, 10 kaartjes van 85 x 55 mm (2 x 5) */
+  .vel {
+    width: 210mm;
+    height: 297mm;
+    padding: 11mm 20mm;
+    background: #ffffff;
+    color: #000000;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.14);
+    overflow: hidden;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 85mm);
+    grid-template-rows: repeat(5, 55mm);
+    width: 170mm;
+    height: 275mm;
+    border-top: 0.25mm dashed #666666;
+    border-left: 0.25mm dashed #666666;
+  }
+  .kaart {
+    width: 85mm;
+    height: 55mm;
+    padding: 3.6mm 4.4mm 3.4mm;
+    border-right: 0.25mm dashed #666666;
+    border-bottom: 0.25mm dashed #666666;
+    background: #ffffff;
+    color: #000000;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+  .kop {
+    display: flex;
+    align-items: center;
+    gap: 2.6mm;
+  }
+  .icoon {
+    width: 7.5mm;
+    height: 7.5mm;
+    flex: none;
+    object-fit: contain;
+    filter: grayscale(100%) contrast(1.2);
+  }
+  .titel {
+    margin: 0;
+    font-size: 12pt;
+    font-weight: 800;
+    line-height: 1.15;
+    color: #000000;
+  }
+  .tekst {
+    margin: 0;
+    font-size: 8.6pt;
+    line-height: 1.28;
+    color: #111111;
+  }
+  .adres {
+    margin: 0;
+    font-size: 20pt;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #000000;
+    white-space: nowrap;
+  }
+  .voet {
+    margin: 0;
+    font-size: 8.4pt;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #111111;
+    border-top: 0.25mm solid #000000;
+    padding-top: 1.5mm;
+  }
+
+  .verborgen { display: none !important; }
+
+  @media (prefers-color-scheme: dark) {
+    html, body { background: #0f172a; color: #f8fafc; }
+    .balk { background: #1e293b; border-bottom-color: #334155; }
+    .balk p, .vel-label { color: #cbd5e1; }
+    .knop { background: #0f172a; color: #f8fafc; border-color: #94a3b8; }
+    .knop:hover { background: #334155; }
+    .knop.primair { background: #facc15; color: #0f172a; border-color: #facc15; }
+    .knop[aria-pressed="true"] { background: #f8fafc; color: #0f172a; border-color: #f8fafc; }
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  @media print {
+    html, body {
+      background: #ffffff !important;
+      color: #000000 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .no-print { display: none !important; }
+    .vellen {
+      display: block !important;
+      padding: 0 !important;
+      gap: 0 !important;
+    }
+    .vel-wrap {
+      overflow: visible !important;
+      page-break-after: always;
+      break-after: page;
+    }
+    .vel-wrap:last-child,
+    .vel-wrap.laatste {
+      page-break-after: auto;
+      break-after: auto;
+    }
+    .vel {
+      box-shadow: none !important;
+      margin: 0 !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="balk no-print">
+  <div class="balk-in">
+    <div class="balk-rij">
+      <a class="knop" href="index.html">&#9664; Werkplek van John</a>
+      <h1>Kaartjes printen (zonder QR-code)</h1>
+    </div>
+    <p>4 vellen A4, 10 kaartjes per vel (85 &times; 55 mm), zwart op wit met snijlijnen. Print op 100% schaal (ware grootte).</p>
+    <div class="balk-rij">
+      <button type="button" class="knop primair" id="printBtn">Printen op papier</button>
+      <a class="knop" href="kaartjes.pdf" target="_blank" rel="noopener">PDF openen</a>
+    </div>
+    <div class="balk-rij" role="group" aria-label="Kies welke kaartjes je wilt printen">
+      <button type="button" class="knop keus" data-soort="alle" aria-pressed="true">Alle vier (4 vellen)</button>
+      <button type="button" class="knop keus" data-soort="A" aria-pressed="false">A. Loop jij ook? (NL)</button>
+      <button type="button" class="knop keus" data-soort="B" aria-pressed="false">B. Bouw je mee? (NL)</button>
+      <button type="button" class="knop keus" data-soort="C" aria-pressed="false">C. Do you run too? (EN)</button>
+      <button type="button" class="knop keus" data-soort="D" aria-pressed="false">D. Want to build with us? (EN)</button>
+    </div>
+  </div>
+</header>
+
+<main class="vellen" id="vellen"></main>
+
+<script>
+(function () {
+  "use strict";
+  var SOORTEN = [
+    {
+      id: "A",
+      label: "Vel 1 van 4 — A. Loop jij ook? (Nederlands)",
+      titel: "Loop jij ook?",
+      tekst: "Zet je kilometers op ons scorebord, met lopers uit Nederland en Afrika. Rustig tempo telt ook. Gratis.",
+      adres: "happyelectra.africa",
+      voet: "Kies Fit & Fun, dan Hardlopers."
+    },
+    {
+      id: "B",
+      label: "Vel 2 van 4 — B. Bouw je mee? (Nederlands)",
+      titel: "Bouw je mee?",
+      tekst: "Koken, wassen en naaien op stroom, samen met mensen in 8 Afrikaanse steden. De Alles-Kokers worden al gebruikt. De rest bouwen we nog.",
+      adres: "happyelectra.africa",
+      voet: "Vragen? John antwoordt zelf."
+    },
+    {
+      id: "C",
+      label: "Vel 3 van 4 — C. Do you run too? (Engels)",
+      titel: "Do you run too?",
+      tekst: "Put your kilometres on our scoreboard, with runners from the Netherlands and Africa. A slow pace counts too. Free.",
+      adres: "happyelectra.africa",
+      voet: "Choose Fit & Fun, then Runners."
+    },
+    {
+      id: "D",
+      label: "Vel 4 van 4 — D. Want to build with us? (Engels)",
+      titel: "Want to build with us?",
+      tekst: "Electric cooking, washing and sewing, with people in 8 African cities. The cookers are in use. The rest we still have to build.",
+      adres: "happyelectra.africa",
+      voet: "Questions? John replies himself."
+    }
+  ];
+
+  var vellenEl = document.getElementById("vellen");
+
+  SOORTEN.forEach(function (s) {
+    var wrap = document.createElement("section");
+    wrap.className = "vel-wrap";
+    wrap.dataset.soort = s.id;
+
+    var lbl = document.createElement("p");
+    lbl.className = "vel-label no-print";
+    lbl.textContent = s.label;
+    wrap.appendChild(lbl);
+
+    var vel = document.createElement("div");
+    vel.className = "vel";
+    var grid = document.createElement("div");
+    grid.className = "grid";
+
+    for (var i = 0; i < 10; i++) {
+      var kaart = document.createElement("article");
+      kaart.className = "kaart";
+
+      var kop = document.createElement("div");
+      kop.className = "kop";
+      var img = document.createElement("img");
+      img.className = "icoon";
+      img.src = "../icon-192.png";
+      img.alt = "";
+      kop.appendChild(img);
+
+      var h2 = document.createElement("h2");
+      h2.className = "titel";
+      h2.textContent = s.titel;
+      kop.appendChild(h2);
+
+      var pTekst = document.createElement("p");
+      pTekst.className = "tekst";
+      pTekst.textContent = s.tekst;
+
+      var pAdres = document.createElement("p");
+      pAdres.className = "adres";
+      pAdres.textContent = s.adres;
+
+      var pVoet = document.createElement("p");
+      pVoet.className = "voet";
+      pVoet.textContent = s.voet;
+
+      kaart.appendChild(kop);
+      kaart.appendChild(pTekst);
+      kaart.appendChild(pAdres);
+      kaart.appendChild(pVoet);
+      grid.appendChild(kaart);
+    }
+
+    vel.appendChild(grid);
+    wrap.appendChild(vel);
+    vellenEl.appendChild(wrap);
+  });
+
+  function kies(soort) {
+    var knoppen = document.querySelectorAll(".keus");
+    knoppen.forEach(function (k) {
+      k.setAttribute("aria-pressed", String(k.dataset.soort === soort));
+    });
+    var zichtbaar = [];
+    document.querySelectorAll(".vel-wrap").forEach(function (w) {
+      var toon = soort === "alle" || w.dataset.soort === soort;
+      w.classList.toggle("verborgen", !toon);
+      w.classList.remove("laatste");
+      if (toon) zichtbaar.push(w);
+    });
+    if (zichtbaar.length) {
+      zichtbaar[zichtbaar.length - 1].classList.add("laatste");
+    }
+  }
+
+  document.querySelectorAll(".keus").forEach(function (k) {
+    k.addEventListener("click", function () { kies(k.dataset.soort); });
+  });
+  document.getElementById("printBtn").addEventListener("click", function () {
+    window.print();
+  });
+  kies("alle");
+})();
+</script>
+</body>
+</html>
