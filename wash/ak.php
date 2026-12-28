@@ -39,6 +39,7 @@ function ak_gt($x, $L) {
 /* ak_getal, het nakijken van getallen en het herkennen van gevaar staan in ak_veilig.php */
 
 /* ---------- een bericht lezen: knoppen, taken, rekenhulp en oefenen gaan zonder AI ---------- */
+function ak_tg_kort($tekst) { return preg_match('/\b(korter|kort graag|kort antwoord|korte antwoorden|antwoord kort|houd het kort|kort en bondig|hou het kort|shorter|keep it short|short answers?|briefly|keep it brief|be brief|plus court|más corto|jibu fupi)\b/iu',$tekst); }
 function ak_tg($k, $L) { return ak_t()['TG'][$k][$L === 'nl' ? 0 : 1]; }
 class AkGesprek {
   public $S, $G, $L, $li, $ri, $D, $Z, $chat, $cb;
@@ -48,7 +49,7 @@ class AkGesprek {
   }
   function toon() { if (!empty($this->S['tg'])) return !empty($this->S['kort']) ? 'direct' : 'warm'; return isset($this->S['w'][$this->S['c']]) ? $this->S['w'][$this->S['c']] : ($this->S['c'] === 'kofi' ? 'direct' : 'warm'); }
   function gewoon() { return [['Ama', 'ama'], ['Kofi', 'kofi'], [$this->Z['hulp'], 'taak']]; }
-  function voet() { $t = isset($this->S['tk']); return ['coach'=>$this->S['c'], 'reken' => $this->D[$t ? 'O' : 'R']['knop'][$this->ri], 'rcb' => $t ? 'oefen' : 'reken', 'toon' => $this->D['TK2'][$this->toon()][$this->L]]; }
+  function voet() { $t = isset($this->S['tk']); return (!empty($this->S['tg'])?['coach'=>$this->S['c']]:[]) + ['reken' => $this->D[$t ? 'O' : 'R']['knop'][$this->ri], 'rcb' => $t ? 'oefen' : 'reken', 'toon' => $this->D['TK2'][$this->toon()][$this->L]]; }
   function stuur($tekst, $k = null, $menu = false) {
     $m = []; if ($menu) foreach ($this->D['TK'] as $x) $m[] = [$x['n'][$this->li], 't:' . $x['i']];
     return ['chat' => $this->chat, 'cb' => $this->cb, 'direct' => true, 'menu' => $menu, 'tekst' => $tekst, 'L' => $this->L, 'k' => $k ?: $this->gewoon(), 'm' => $m] + $this->voet();
@@ -139,7 +140,7 @@ function ak_lees($u, &$G, $nu) {
     $tekst = $m['text'] ?? $m['caption'] ?? '';
     if (!$cb && is_string($tekst) && substr($tekst,0,1) !== '/') {
       $L = ak_tg_taal($tekst,$L);
-      if (preg_match('/\b(korter|kort graag|kort antwoord|hou het kort|shorter|keep it short|short answers?|be brief|plus court|más corto|jibu fupi)\b/iu',$tekst)) $S['kort'] = true;
+      if (ak_tg_kort($tekst)) $S['kort'] = true;
     }
     $S['taal'] = $L;
   }
@@ -149,6 +150,12 @@ function ak_lees($u, &$G, $nu) {
       $tik = ($m['message_id'] ?? '') . ':' . $d;
       if (($S['tik'] ?? '') === $tik && $nu - $S['tijd'] < 4) return ['dubbel'=>true,'cb'=>$A->cb];
       $S['tik']=$tik; $S['tijd']=$nu;
+      if (in_array($d,['wie','mens','viviana'],true)) {
+        $v=$A->stuur(ak_tg(['wie'=>'team','mens'=>'john','viviana'=>'viviana'][$d],$L),null,true);
+        $v['foto']=$d==='wie';
+        $v['m']=$v['foto'] ? [['Ama','ama'],['Kofi','kofi'],['John','mens'],['Viviana','viviana']] : [['John',$d==='mens'?'john':'mens']];
+        return $v;
+      }
       if ($d === 'meer' || $d === 'taal') {
         $v=$A->stuur(ak_tg($d,$L),null,true);
         $v['m'] = [['Nederlands','l:nl'],['English','l:en'],['Français','l:fr'],['Español','l:es'],['Kiswahili','l:sw']];
@@ -174,7 +181,7 @@ function ak_lees($u, &$G, $nu) {
     if (preg_match('/^(oefen|oe:(terug|taak|verder|nu|[0-4]:[0-3]))$/D', $d)) return $A->oTik($d);
     if (preg_match('/^(reken|r:(stroom|verkoop)|rk:(stop|terug|weet|anders|[sv]\d:\d{1,4}))$/D', $d)) return $A->rTik($d);
     if ($d === 'toon') { $S['w'][$S['c']] = $A->toon() === 'warm' ? 'direct' : 'warm'; return $A->stuur(($S['c'] === 'kofi' ? 'Kofi: ' : 'Ama: ') . $A->D['TZ'][$A->toon()][$L], $A->knoppen()); }
-    if ($d === 'kofi' || $d === 'ama') { $S['c'] = $d; unset($S['tk'], $S['oe']); return $A->uit($d); }
+    if ($d === 'kofi' || $d === 'ama') { if (!empty($S['tg'])) unset($S['rk'],$S['door']); $S['c'] = $d; unset($S['tk'], $S['oe']); return $A->uit($d); }
     if (preg_match('/^(taak|volgende|vorige|vast|klaar|t:[a-z]{2,10})$/D', $d)) return $A->tik($d);
     return null;
   }
@@ -182,13 +189,14 @@ function ak_lees($u, &$G, $nu) {
   $vraag = ak_kort(trim((string)preg_replace('/[\x00-\x08\x0b-\x1f]/', ' ', $ruw)), 600);
   $vraag = ak_schoon($vraag);
   if (($r = ak_start($vraag, $G, $S, $chat)) !== null) return $r; // startcode van de site
-  $gevaar = ak_gevaar($vraag, $gt); $GL = ak_taal_van($vraag, $gt ?: $L); // eerst de veiligheid, zonder AI en ook als de dag vol is
+  $gevaar = ak_gevaar($vraag, $gt); $GL = isset($u['wa']) ? ak_taal_van($vraag,$gt?:$L) : ak_tg_taal($vraag,$gt?:$L); // eerst de veiligheid, zonder AI en ook als de dag vol is
   if ($gevaar === 'nood') { unset($S['rk'], $S['oe']); return $A->stuur($A->D['NOOD'][$GL], $A->gewoon()); } // dit gaat niet naar Google en we bewaren het niet
   if (!empty($S['tg']) && $gevaar==='stroom') { unset($S['rk'],$S['oe']); return $A->stuur($A->D['GEVAAR'][$GL]); }
-  if (preg_match('~^/start~', $vraag)) { if (!empty($S['tg'])) $S['c']='ama'; $S['h'] = []; unset($S['tk']); return $A->uit('hoi'); }
+  if (preg_match('~^/start~', $vraag)) { if (!empty($S['tg'])) { $S['c']='ama'; unset($S['rk'],$S['oe'],$S['door']); } $S['h'] = []; unset($S['tk']); return $A->uit('hoi'); }
   if (preg_match('~^/(wis|clear|stop)~', $vraag)) { $r = $A->uit('weg'); unset($G['s'][$wie]); return $r; }
   if (preg_match('~^/(ama|kofi)~', $vraag, $q)) { $S['c'] = $q[1]; $S['h'] = []; return $A->uit($S['c']); }
-  if (!empty($S['tg']) && $vraag==='/meer') return ak_lees(['callback_query'=>['data'=>'meer','message'=>$m]],$G,$nu);
+  if (!empty($S['tg']) && preg_match('/^(hoi|hallo|hey|hello|hi|bonjour|salut|hola|habari|hujambo)[ !.?]*$/iu',$vraag)) return $A->uit($S['c']==='ama'?'hoi':'kofi');
+  if (!empty($S['tg']) && in_array($vraag,['/meer','/more'],true)) return ak_lees(['callback_query'=>['data'=>'meer','message'=>$m]],$G,$nu);
   if (preg_match('~^/(taak|task|tache|tarea|kazi)~', $vraag)) return $A->tik('taak');
   if (preg_match('~^/(reken|calc|hesabu)~', $vraag)) return $A->rKies();
   if (preg_match('~^/(oefen|practi|exerc|mazoezi)~', $vraag)) return $A->oTik('oefen');
@@ -197,6 +205,7 @@ function ak_lees($u, &$G, $nu) {
   $st = $spraak ? ['id' => $spraak['file_id'], 'mime' => isset($spraak['mime_type']) && preg_match('~^audio/[a-z0-9.+-]+$~D', (string)$spraak['mime_type']) ? $spraak['mime_type'] : 'audio/ogg'] : null;
   if ($st && ((isset($spraak['duration']) ? $spraak['duration'] : 0) > (isset($u['wa'])?65:60) || (isset($spraak['file_size']) ? $spraak['file_size'] : 0) > 3e6)) return $A->stuur($A->D['T']['lang'][$L], $A->knoppen());
   if ($vraag === '' && !$st) return $A->stuur($A->D['T']['typ'][$L], $A->knoppen());
+  if (!empty($S['tg']) && ($G['tl'][$wie]['n'] >= 30 || $G['dag']['n'] >= 400)) return ['vraagjohn'=>true]+$A->uit('vol');
   if ($G['tl'][$wie]['n'] >= 30 || $G['dag']['n'] >= 400) return $gevaar === 'stroom' ? $A->stuur($A->D['GEVAAR'][$GL], $A->knoppen()) : $A->uit('vol');
   $G['tl'][$wie]['n']++; $G['dag']['n']++; $x = $A->inTaak();
   return ['chat' => $chat, 'wie' => $wie, 'cb' => '', 'direct' => false, 'nieuw'=>$nieuw, 'nee'=>!empty($S['nee']), 'vraag' => $vraag, 'stem' => $st, 'coach' => $S['c'], 'stijl' => $A->toon(), 'L' => $L, 'hist' => $S['h'], 'k' => $A->knoppen(), 'm' => [], 'menu' => false, 'gevaar' => $gevaar, 'GL' => $GL,
@@ -223,7 +232,7 @@ function ak_opdracht($v, $k, $geluid) {
   if (empty($v['wa'])) {
     $p['technical']=['type'=>'BOOLEAN'];
     $r=str_replace('en wijs op de knop onder het bericht','zonder een toonknop te noemen',$r);
-    $r="Telegram. Zet technical op true voor technische vragen over machines of stroom. Rekenhulp en Oefenen staan achter Meer. Bij twijfel is de taal ".$v['L'].". ".($v['stijl']==='direct'?'Antwoord zo kort mogelijk.':'')."\n".$r;
+    $r="Telegram. Zet technical op true voor technische vragen over machines of stroom. Bij kind gevaar is technical true voor stroomgevaar, false voor persoonlijke nood. Rekenhulp en Oefenen staan achter Meer. Bij twijfel is de taal ".$v['L'].". ".($v['stijl']==='direct'?'Antwoord zo kort mogelijk.':'')."\n".$r;
   }
   return ['systemInstruction' => ['parts' => [['text' => $r . $k]]], 'contents' => $c, 'generationConfig' => ['temperature' => 0, 'maxOutputTokens' => 4000, 'responseMimeType' => 'application/json', 'responseSchema' => ['type' => 'OBJECT', 'properties' => $p, 'required' => array_keys($p)]]];
 }
@@ -247,6 +256,7 @@ function ak_nakijk($v, $r, $k) { // geeft [soort, tekst, gehoord, vraag voor Joh
   if ($s === 'antwoord' && !ak_bewijs($f('proof'), $k)) $s = 'onbekend';
   if ($s === 'gesprek' && ak_len($a) > 450) $s = 'onbekend';
   if (($s === 'antwoord' || $s === 'gesprek') && !ak_getallen_ok($a, $k, ak_taal_van($a, $v['L']), $zelf)) $s = 'onbekend';
+  if (empty($v['wa']) && $s==='gevaar') return [$s,'',$hoor,'','',($j['technical']??false)===true];
   if (!in_array($s, ['antwoord', 'gesprek', 'gevaar'], true) || $a === '') $s = 'onbekend';
   // de vraag voor John: nooit wie het vroeg, geen adressen of lange nummers
   $gat = $f('unknown') !== '' ? $f('unknown') : ($s === 'onbekend' ? $eigen : ''); $gat = (string)preg_replace(['/\S*@\S+/u', '~https?:\S+~', '/\+?\d[\d\s().-]{5,}\d/', '/\s+/u'], ['', '', '', ' '], $gat);
@@ -278,17 +288,21 @@ function ak_knop($v) {
   foreach ($k as [$label,$code]) $rows[][]=['text'=>$label]+($code==='john'?['url'=>'https://t.me/JohnHappyElectraAfrica']:['callback_data'=>$code]);
   return ['inline_keyboard'=>$rows];
 }
-function ak_bericht($s, $v, $tekst) { if (!empty($v['wa'])) return ak_wa_bericht($s, $v, $tekst); if (!$v['menu'] && ($v['k'][2][1]??'')==='vast' && empty($v['vraagjohn'])) $tekst.="\n\n/meer"; return he_tg($s['t'], 'sendMessage', ['chat_id' => $v['chat'], 'text' => $tekst, 'link_preview_options' => ['is_disabled' => true], 'reply_markup' => ak_knop($v)]); }
+function ak_bericht($s, $v, $tekst) { if (!empty($v['wa'])) return ak_wa_bericht($s, $v, $tekst); if (!$v['menu'] && ($v['k'][2][1]??'')==='vast' && empty($v['vraagjohn']) && empty($v['aanbod']) && !in_array($tekst, array_merge(ak_t()['GEVAAR'],ak_t()['NOOD']),true)) $tekst.="\n\n/".($v['L']==='nl'?'meer':'more'); return he_tg($s['t'], 'sendMessage', ['chat_id' => $v['chat'], 'text' => $tekst, 'link_preview_options' => ['is_disabled' => true], 'reply_markup' => ak_knop($v)]); }
 
 function ak_werk($s, $u) {
   $wa = isset($u['wa']); $v = ak_doe('he_ak_s', function (&$G) use ($u, $wa) { $id = !isset($u['update_id']) ? 0 : ($wa ? (string)$u['update_id'] : (int)$u['update_id']); if (!isset($G['u'])) $G['u'] = []; if ($id && in_array($id, $G['u'], true)) return null; $G['u'][] = $id; $G['u'] = array_slice($G['u'], -200); return $wa ? ak_wa_lees($u, $G, time()) : ak_lees($u, $G, time()); });
   if (!$v) return;
   if (!empty($v['dubbel'])) { he_tg($s['t'],'answerCallbackQuery',['callback_query_id'=>$v['cb']]); return; }
-  if (!$wa && !empty($v['intro'])) ak_bericht($s,$v,ak_tg('intro',$v['L']));
-  if (!$wa && !$v['direct'] && !$v['stem'] && empty($v['hist']) && empty($v['intro']) && !empty($v['nieuw'])) $v['hoi']=ak_tg('hoi',$v['L']); if ($wa && ak_wa_teller() >= ak_wa_max($s)) { he_alarm('akwavol', 'Ama en Kofi hebben op WhatsApp de grens van deze maand bereikt. Ze antwoorden daar nu niet meer.', 86400); return; }
+  if (!$wa && !empty($v['intro']) && !$v['direct']) ak_bericht($s,$v,ak_tg('intro',$v['L']));
+  if ($wa && ak_wa_teller() >= ak_wa_max($s)) { he_alarm('akwavol', 'Ama en Kofi hebben op WhatsApp de grens van deze maand bereikt. Ze antwoorden daar nu niet meer.', 86400); return; }
   if (!empty($v['hoi'])) { if ($v['direct'] && $v['tekst'] === $v['hoi']) unset($v['hoi']); else ak_bericht($s, ['taak' => ''] + $v, $v['hoi']); }
   if ($v['cb'] !== '') he_tg($s['t'], 'answerCallbackQuery', ['callback_query_id' => $v['cb']]);
 
+  if (!$wa && !empty($v['foto'])) {
+    $foto=he_tg($s['t'],'sendPhoto',['chat_id'=>$v['chat'],'photo'=>'https://happyelectra.africa/img/bot/team.jpg','caption'=>$v['tekst'],'reply_markup'=>ak_knop($v)]);
+    if (!empty($foto['ok'])) return;
+  }
   if ($v['direct']) { ak_bericht($s, $v, $v['tekst']); return; }
   $gev = isset($v['gevaar']) ? $v['gevaar'] : ''; if ($gev === 'stroom') ak_bericht($s, ['menu' => false] + $v, ak_t()['GEVAAR'][$v['GL']]); // meteen de vaste tekst, wij wachten niet op Google
   if ($wa) ak_wa_bezig($s, $v); else he_tg($s['t'], 'sendChatAction', ['chat_id' => $v['chat'], 'action' => 'typing']);
@@ -298,17 +312,27 @@ function ak_werk($s, $u) {
     if (preg_match('~^[A-Za-z0-9_./-]{1,200}$~D', $pad) && strpos($pad, '..') === false) { $b = ak_web((ak_test('HE_TG_TEST') ?: 'https://api.telegram.org') . '/file/bot' . $s['t'] . '/' . $pad, [], null, 20, 4000000); if ($b[0] === 200 && strlen($b[1]) > 100) $geluid = base64_encode($b[1]); } if ($geluid === '') $wat = 'Een opname kon niet worden opgehaald.'; }
   $u2 = ['stuk', '', '', '', '']; if ($wat === '') { $r = ak_gemini($s['g'], ak_opdracht($v, $k, $geluid)); $u2 = ak_nakijk($v, $r, $k); if ($u2[0] === 'stuk') $wat = 'De AI van Google gaf geen goed antwoord' . (isset($r['code']) ? ' (melding ' . (int)$r['code'] . ')' : '') . '.'; }
   list($soort, $a, $hoor, $gat, $tek) = $u2;
+  if (!$wa && $v['stem'] && $hoor!=='') {
+    $L=$v['L']=ak_tg_taal($hoor,$L);
+    $v=ak_doe('he_ak_s',function (&$G) use ($v,$L,$hoor) {
+      if (!isset($G['s'][$v['wie']])) return $v;
+      $S=&$G['s'][$v['wie']]; $S['taal']=$L;
+      if (ak_tg_kort($hoor)) $S['kort']=true;
+      $A=new AkGesprek($G,$S,$L,$v['chat'],'');
+      return ['k'=>$A->knoppen()]+$v;
+    }) ?: $v;
+    $risico=ak_gevaar($hoor,$gt);
+    if ($risico==='nood'||$risico==='stroom') {
+      ak_bericht($s,$v,$D[$risico==='nood'?'NOOD':'GEVAAR'][ak_tg_taal($hoor,$gt?:$L)]); return;
+    }
+  }
+  if (!$wa && $soort==='gevaar') {
+    ak_bericht($s,$v,$D[!empty($u2[5])?'GEVAAR':'NOOD'][$L]); return;
+  }
+  if (!$wa && $v['nieuw'] && $gev!=='ziek') ak_bericht($s,$v,ak_tg('hoi',$L));
   if ($soort === 'stil') { ak_bericht($s, $v, $D['STIL'][$L]); return; }
   if ($soort === 'stuk') { if ($gev !== 'stroom') ak_bericht($s, ['vraagjohn' => true] + $v, $D[$gev === 'ziek' ? 'NOOD' : 'NEE'][$gev === 'ziek' ? $v['GL'] : $L]); ak_doe('he_ak', function (&$x) use ($wat) { $x['mis'] = [time(), $wat]; }); he_alarm('akstuk', 'Ama en Kofi hebben een storing. ' . $wat); return; }
-  if (!$wa && $v['stem']) {
-    $L=$v['L']=ak_tg_taal($hoor,$L);
-    ak_doe('he_ak_s',function (&$G) use ($v,$L) { if (isset($G['s'][$v['wie']])) $G['s'][$v['wie']]['taal']=$L; });
-    if (in_array(ak_gevaar($hoor,$gt),['nood','stroom'],true)) {
-      ak_bericht($s,$v,$D[ak_gevaar($hoor)==='nood'?'NOOD':'GEVAAR'][ak_tg_taal($hoor,$gt?:$L)]); return;
-    }
-    if ($v['nieuw']) ak_bericht($s,$v,ak_tg('hoi',$L));
-  }
-  if ($v['stem'] && ($q = ak_gevaar($hoor, $gt)) !== '' && $q !== 'ziek') { $q2 = ak_taal_van($hoor, $gt ?: $L); // een gesproken bericht horen we pas nu
+  if ($wa && $v['stem'] && ($q = ak_gevaar($hoor, $gt)) !== '' && $q !== 'ziek') { $q2 = ak_taal_van($hoor, $gt ?: $L); // een gesproken bericht horen we pas nu
     if ($q === 'nood') { ak_bericht($s, $v, $D['NOOD'][$q2]); return; }
     if ($soort !== 'gevaar') { $a = $D['GEVAAR'][$q2] . ($soort === 'antwoord' ? "\n\n" . $a : ''); if ($soort === 'onbekend') $soort = 'gevaar'; } }
   if ($gev === 'stroom' && $soort !== 'antwoord') { ak_doe('he_ak_s', function (&$G) use ($v) { if (isset($G['s'][$v['wie']])) { $G['s'][$v['wie']]['h'][] = ['v' => $v['vraag'], 'a' => ak_t()['GEVAAR'][$v['GL']]]; $G['s'][$v['wie']]['h'] = array_slice($G['s'][$v['wie']]['h'], -4); } }); return; } // de vaste tekst is al verstuurd

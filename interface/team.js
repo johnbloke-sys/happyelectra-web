@@ -22,8 +22,11 @@ function knop(plek,code){
   plek.append(b);
 }
 function taak(plek,id){
-  const n={'DC-T0':300,'DC-T2':267,'DC-T3':274}[id];
-  knop(plek,()=>n&&window.HE_OPPAD?HE_OPPAD.code(n):'1-'+taal()+'-geen-start-0');
+  const stap={'DC-T0':'tip-300','DC-T2':'bezoek-267','DC-T1a':'was-0','DC-T3':'prijs-0','DC-T4':'prijs-0'}[id];
+  knop(plek,()=>{
+    const stad=document.querySelector('#cityseg button[aria-pressed="true"]')?.dataset.c;
+    return '1-'+taal()+'-'+(window.HE_STEDEN.lijst[stad]?stad:'geen')+'-'+(stap||'start-0');
+  });
 }
 function openTeam(l,code){
   const nl=l==='nl', d=maak('dialog'), sluit=maak('button',nl?'Sluiten':'Close');
@@ -35,19 +38,46 @@ function openTeam(l,code){
   info.setAttribute('aria-live','polite');
   function toon(naam){
     info.replaceChildren();
+    if(naam==='Viviana'){
+      const naar=maak('button',nl?'Naar John':'Go to John');
+      naar.onclick=()=>toon('John');
+      info.append(maak('p',nl?'Viviana antwoordt als John er niet is. Je bereikt haar via John.':'Viviana replies when John is away. You can reach her through John.'),naar);
+      return;
+    }
+    if(naam==='John'){
+      info.append(maak('p',nl?'Je gaat naar John zelf. Hij ziet je naam. Hij antwoordt als hij tijd heeft.':'You’re going to John directly. He sees your name. He replies when he has time.'));
+      document.querySelectorAll('.he-contact-card a.heci').forEach(a=>info.append(a.cloneNode(true)));
+      return;
+    }
     info.append(maak('p',naam+(nl?' is een computer, geen mens. Typen of inspreken mag. Het is gratis, je gebruikt alleen je internet. Je naam bewaren wij niet. Je hebt Telegram nodig.':' is a computer, not a person. Type or record your question. It’s free apart from internet use. We don’t keep your name. You need Telegram.')));
-    const link=maak('a',nl?'Open '+naam+' in Telegram':'Open '+naam+' in Telegram');
-    link.href='https://t.me/'+bot+'?start='+code;
+    const link=maak('a','Open '+naam+' in Telegram');
+    link.href='https://t.me/'+bot+'?start='+(naam==='Kofi'?'1-'+l+'-geen-kofi-0':code);
     link.target='_blank'; link.rel='noopener'; link.className='btn primary';
     info.append(link);
   }
-  d.append(info); toon('Ama');
+  const groep=maak('div');
+  groep.className='teamleden';
+  const rollen=nl?['Geld verdienen, wassen, naaien en koken','Machines en stroom','De oprichter, leest en antwoordt zelf','Antwoordt als John er niet is']:['Earning money, washing, sewing and cooking','Machines and electricity','The founder, reads and replies himself','Replies when John is away'];
+  ['Ama','Kofi','John','Viviana'].forEach((naam,i)=>{
+    const b=maak('button'), portret=maak('span');
+    portret.style.backgroundPosition=(i*100/3)+'% center';
+    const rol=i<2?(nl?'Assistent (computer)':'Assistant (computer)'):(nl?'Mens':'Human');
+    b.append(portret,maak('b',naam),maak('small',rol),maak('span',rollen[i]));
+    b.setAttribute('aria-pressed',String(i===0));
+    b.onclick=()=>{
+      for(const lid of groep.children) lid.setAttribute('aria-pressed',String(lid===b));
+      toon(naam);
+      info.scrollIntoView({block:'nearest'});
+    };
+    groep.append(b);
+  });
+  d.append(groep,info); toon('Ama');
   document.body.append(d); d.showModal();
 }
 window.HE_TEAM={bot,knop,taak};
 document.addEventListener('DOMContentLoaded',()=>{
   const stijl=maak('style',`
-    .btn.vraag-ama,#powerteam button,#powerteam a{min-height:44px;max-width:100%;font:600 16px/1.3 inherit;cursor:pointer}
+    .btn.vraag-ama,#powerteam button,#powerteam a{min-height:44px;max-width:100%;font-size:16px;line-height:1.3;cursor:pointer}
     .btn.vraag-ama{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px auto;width:fit-content}
     .vraag-ama:before{content:"";width:24px;height:24px;background:currentColor;mask:url(img/bot/ama.svg) center/contain no-repeat}
     #powerteam{box-sizing:border-box;width:min(94vw,800px);max-height:92dvh;background:var(--panel,#fff);color:var(--ink,#182439);border:2px solid var(--line,#708090);border-radius:20px;padding:14px}
@@ -55,6 +85,15 @@ document.addEventListener('DOMContentLoaded',()=>{
     #powerteam button{background:inherit;color:inherit;border:1px solid currentColor;border-radius:12px;padding:6px;font:inherit}
     #powerteam>button{float:right}
     #powerteam h2{margin:6px 0 16px}
+    .teamleden{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;clear:both}
+    #powerteam .teamleden button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 0 8px;overflow:hidden;font-size:15px;line-height:1.25}
+    #powerteam .teamleden button:nth-child(-n+2){border:4px double currentColor}
+    #powerteam .teamleden button[aria-pressed=true]{outline:3px solid #e29b12}
+    #powerteam .teamleden button:focus-visible{outline:3px dashed currentColor}
+    .teamleden span:first-child{width:100%;aspect-ratio:10/13;background:url(img/bot/team.svg) 0 center/400% auto}
+    .teamleden span:last-child{padding:0 4px;overflow-wrap:anywhere}
+    .teamleden small{font-weight:bold}
+    @media(max-width:620px){.teamleden{grid-template-columns:repeat(2,minmax(0,1fr))}.teamleden span:first-child{aspect-ratio:1}}
     #powerteam section{clear:both;line-height:1.45}
     #powerteam a{display:inline-flex;align-items:center;justify-content:center}
   `);
