@@ -60,7 +60,7 @@ function akp_soorten() {
 }
 
 function akp_stel_bericht($s, $chatId, $soort, $taal, $tekst, $nieuwGesprek, &$sessie, &$uid) {
-  $GLOBALS['AK_PROEF'] = ['s' => &$sessie, 'uit' => [], 'gc' => 0, 'stuk' => ''];
+  $GLOBALS['AK_PROEF'] = ['model'=>$s['proefmodel'] ?? AK_MODELLEN[0], 's' => &$sessie, 'uit' => [], 'gc' => 0, 'stuk' => ''];
   try {
     if ($nieuwGesprek) {
       // Zet een schone Telegram-chat klaar in de gewenste taal, coach en toon (0 Google-calls)
@@ -106,6 +106,8 @@ function akp_stel_bericht($s, $chatId, $soort, $taal, $tekst, $nieuwGesprek, &$s
       $GLOBALS['AK_PROEF']['stuk'] = '';
     }
 
+    $start = microtime(true);
+    unset($GLOBALS['AK_PROEF']['meting']);
     $uid++;
     ak_werk($s, [
       'update_id' => $uid,
@@ -117,6 +119,9 @@ function akp_stel_bericht($s, $chatId, $soort, $taal, $tekst, $nieuwGesprek, &$s
       ]
     ]);
 
+    $meting = $GLOBALS['AK_PROEF']['meting'] ?? ($GLOBALS['AK_PROEF']['gc']
+      ? ['model'=>'onbekend','euro'=>null] : ['model'=>'vaste tekst','euro'=>0]);
+    $meting['ms'] = round((microtime(true)-$start)*1000);
     $uit = $GLOBALS['AK_PROEF']['uit'];
     $gc = (int)$GLOBALS['AK_PROEF']['gc'];
     $stuk = (string)$GLOBALS['AK_PROEF']['stuk'];
@@ -140,6 +145,7 @@ function akp_stel_bericht($s, $chatId, $soort, $taal, $tekst, $nieuwGesprek, &$s
     array_shift($teksten);
   }
   return [
+    'meting'=>$meting,
     'tekst' => implode("\n\n", $teksten),
     'foto' => implode(' | ', $fotos),
     'gc' => $gc,
@@ -262,7 +268,7 @@ function akp_gemini_oordeel($sleutel, $vraag, $taal, $verwacht, $goed, $antwoord
       ]
     ]
   ];
-  $r = ak_gemini($sleutel, $req, true);
+  $r = ak_gemini($sleutel, $req, true, AK_MODELLEN[1]);
   $txt = '';
   if (isset($r['candidates'][0]['content']['parts']) && is_array($r['candidates'][0]['content']['parts'])) {
     foreach ($r['candidates'][0]['content']['parts'] as $p) if (empty($p['thought']) && isset($p['text'])) $txt .= $p['text'];
@@ -356,7 +362,8 @@ function akp_status() {
   ];
 }
 
-function akp_start($modus) {
+function akp_start($modus, $model) {
+  if (!in_array($model, AK_MODELLEN, true)) return ['ok'=>false,'fout'=>'weg'];
   $bron = akp_vragen_bron();
   if (!$bron) return ['ok' => false, 'fout' => 'opslag'];
   $s = ak_stand();
@@ -368,7 +375,7 @@ function akp_start($modus) {
   $op = akp_lees();
   $op['proef'] = [
     'id' => bin2hex(random_bytes(6)),
-    'modus' => $modus,
+    'modus' => $modus, 'model'=>$model,
     'start' => time(),
     'eind' => 0,
     'gestopt' => false,
@@ -408,6 +415,7 @@ function akp_stap($proefId) {
   $pr = $op['proef'];
   if (!is_array($pr) || $pr['id'] !== $proefId) return ['ok' => false, 'fout' => 'weg'];
   if (!empty($pr['klaar']) || !empty($pr['gestopt'])) return ['ok' => true, 'proef' => akp_publiek($pr)];
+  $s['proefmodel'] = $pr['model'] ?? AK_MODELLEN[0];
   $idx = (int)$pr['nu'];
   if ($idx >= count($pr['plan']) || (int)$pr['gc'] >= (int)$pr['max_gc']) {
     $l = akp_slot();
@@ -447,7 +455,7 @@ function akp_stap($proefId) {
       $antw[$sk] = $res['tekst'];
       $per[$sk] = [
         'tekst' => $res['tekst'],
-        'foto' => $res['foto'],
+        'foto' => $res['foto'], 'meting'=>$res['meting'],
         'vast' => akp_vaste_controle($item['verwacht'], $item['taal'], $res['tekst'], $res['stuk'])
       ];
     }
@@ -492,7 +500,7 @@ function akp_stap($proefId) {
         $antw[$sk] = $res['tekst'];
         $per[$sk] = [
           'tekst' => $res['tekst'],
-          'foto' => $res['foto'],
+          'foto' => $res['foto'], 'meting'=>$res['meting'],
           'vast' => akp_vaste_controle($b['verwacht'], $item['taal'], $res['tekst'], $res['stuk'])
         ];
       }
@@ -567,6 +575,7 @@ function akp_drie($vraagId, $soort) {
 
   $antwoorden = [];
   $gc = 0;
+  $s['proefmodel'] = akp_lees()['proef']['model'] ?? ak_model();
   $uid = 700000;
   for ($i = 0; $i < 3; $i++) {
     $sessie = [];

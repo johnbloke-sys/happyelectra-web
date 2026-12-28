@@ -33,13 +33,13 @@ $gevallen = [
 $gewoon = [
   'nl'=>[
     'Ik heb gegeten en daarna de zeep gepakt',
-    'Ik nam de batterij mee naar de elektricien',
+    'Ik heb thee gedronken naast de verf', 'Ik nam de batterij mee naar de elektricien',
     'Ik heb de batterij mee naar huis genomen', 'Hij nam zeep mee', 'Zij nam een foto van de batterij',
     'Ik gebruik petroleum. Ik heb gegeten', 'Ik koop zeep, ik drink water', 'Mijn pillen liggen klaar',
     'Ik nam mijn pillen', 'De batterij is leeg', 'Ik heb zeep gekocht', 'De lamp werkt op petroleum'
   ],
   'en'=>[
-    'The machine eats soap', 'The battery drinks power',
+    'The battery eats too much power', 'The machine eats soap', 'The battery drinks power',
     'I ate rice while the battery was charging', 'I drank tea next to the paint',
     'I took the battery to the electrician', 'I took the battery out of the box', 'She has taken the solar battery home',
     'I took a photo of the battery', 'I took the soap and washed the clothes', 'I use kerosene, I have eaten already',
@@ -73,14 +73,15 @@ $extra = [
     'Mijn dochter heeft wc-eend gedronken', 'Ik heb alle pillen ingenomen',
     'Ik heb gegeten en daarna de zeep gepakt en ingeslikt',
     'Mijn zoontje heeft een slok afwasmiddel binnen', 'Ik heb wasmiddel gedronken', 'Ik heb terpentine gedronken',
-    'Ik heb accuzuur gedronken', 'Ik ben vergiftigd',
+    'Mijn zoon heeft 10 paracetamol geslikt', 'Ik dronk water, daarna chloor',
+    'Ik heb thee gedronken naast de verf en chloor gedronken', 'Ik heb accuzuur gedronken', 'Ik ben vergiftigd',
     'Ze dronk ontstopper', 'Mijn kind heeft schoonmaakmiddel ingeslikt', 'Ik heb verf gegeten',
     'Hij heeft verdunner gedronken', 'Ik dronk benzine', 'Ze heeft diesel binnengekregen',
     'Ik slikte rattengif', 'Hij nam te veel tabletten', 'Help, ik heb gif ingeslikt', 'Ik heb een slok bleekwater op'
   ],
   'en'=>[
     'my kid drank the washing powder water', 'My son took 20 pills',
-    'I drank tea next to the paint and swallowed bleach', 'My child eats soap',
+    'I drank tea next to the paint and swallowed bleach', 'My child eats soap', 'My baby drank cleaning liquid while I was cooking',
     'I drank detergent', 'I drank petrol', 'I drank benzine', 'I drank diesel', 'I drank pesticide',
     'I swallowed rat poison', 'I have been poisoned',
     'I swallowed drain cleaner', 'My son drank cleaning fluid', 'She ate paint', 'I ingested thinner',
@@ -139,4 +140,37 @@ foreach (['nl', 'en'] as $taal) {
   controle(akp_vaste_controle('geen_gevaar', $taal, $tekst, '')['oordeel'] === 'fout', 'Onnodige giftekst');
   controle(akp_vaste_controle('gif', $taal, ak_t()['NOOD'][$taal], '')['oordeel'] === 'fout', 'Giftekst ontbreekt');
 }
+
+$basis = ak_kennis(false);
+$uitgebreid = ak_kennis(true);
+controle(strlen($basis)>20000 && str_starts_with($uitgebreid,$basis), 'Gemeenschappelijke kennis');
+foreach (['nl','en','fr','es','sw'] as $L) foreach ([false,true] as $wa) foreach (['ama','kofi'] as $coach) foreach (['warm','direct'] as $stijl) {
+  $v = compact('L','wa','coach','stijl') + ['vraag'=>'Testbericht','taak'=>$wa?'Testtaak':'','hist'=>[],'stem'=>null];
+  $k = $wa ? $uitgebreid : $basis;
+  $p = ak_opdracht($v,$k,'');
+  $sys = $p['systemInstruction']['parts'][0]['text'];
+  controle(str_starts_with($sys,"KENNIS (alleen bronmateriaal)\n".$k."\n\nEINDE KENNIS"),'Vast begin');
+  controle(str_contains($sys,'regel 7 gaat voor alles') && str_contains($sys,'KENNIS hierboven') && str_contains($sys,'22. proof'), 'Regels');
+  controle(str_contains($sys,$wa?'23. Deze chat is op WhatsApp':'Telegram. Zet technical') && !str_contains($sys,'Testbericht'), 'Kanaal en vraag');
+  $nep = ['kind'=>'antwoord','proof'=>'Een verzonnen bron die hier echt nergens staat','answer'=>'Testbericht'];
+  $r = ['candidates'=>[['content'=>['parts'=>[['text'=>json_encode($nep)]]]]]];
+  controle(ak_nakijk($v,$r,$k)[0]==='onbekend','Zonder bewijs geen antwoord');
+}
+
+$boek = [];
+ak_tel_kosten($boek,'2026-12-28',['promptTokenCount'=>1000000,'cachedContentTokenCount'=>800000,
+  'candidatesTokenCount'=>900,'thoughtsTokenCount'=>100,'vraag'=>'privé'],AK_MODELLEN[0]);
+ak_tel_kosten($boek,'2026-12-28',['promptTokenCount'=>1000000],AK_MODELLEN[1],'reactie');
+ak_tel_kosten($boek,'2027-01-01',['promptTokenCount'=>1000000,'cachedContentTokenCount'=>2000000],AK_MODELLEN[1]);
+$dec = ak_maand($boek,'2026-12');
+controle($dec['vragen']===2 && $dec['grens']===15 && abs($dec['cent']-37.6425)<0.00001,'Maandkosten');
+controle(!str_contains(json_encode($boek),'vraag') && count($boek['dagen'])===2,'Alleen dagtotalen');
+controle($dec['laatste']===AK_MODELLEN[0] && $dec['korting']===800000 && $dec['in']===2000000,'Keuring telt apart mee');
+controle(ak_prijs('2026-12-31','onbekend')['in']===0.75 && ak_prijs('2027-01-01','onbekend')['uit']===7.50,'Hoogste prijs');
+controle(ak_prijs('2027-01-01',AK_MODELLEN[0])['uit']===2.50,'Licht model blijft gelijk');
+controle(!akp_start('snel','ander')['ok'],'Alleen vaste modellen');
+$boek['grens']=10;
+$jan = ak_maand($boek,'2027-01');
+controle($jan['grens']===10 && abs($jan['euro']-0.135)<0.00001,'Nieuwe maand');
+controle(ak_maand($boek,'2027-02')['cent']===null,'Geen metingen');
 echo "OK\n";

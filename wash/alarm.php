@@ -46,9 +46,11 @@ function he_alarm($soort, $tekst, $wacht = 21600) {
   return $ok;
 }
 /* Rondje langs de rest, hooguit één keer per uur. Loopt mee als iemand de site opent. */
+require_once __DIR__ . '/ak_kosten.php';
 function he_alarm_ronde() {
   if (!he_al_bot()) return;
   if (!he_al_stand(function (&$s) { if (isset($s['ronde']) && time() - $s['ronde'] < 3600) return false; $s['ronde'] = time(); return true; })) return;
+  ak_kosten_alarm(ak_kosten()); // Ook na betaalde proeven, buiten de proef zelf.
   $d = he_al_map('he_beheer'); $vrij = @disk_free_space($d); $heel = @disk_total_space($d);
   if ($vrij && $heel && $vrij / $heel < 0.1) he_alarm('schijf', 'De schijf van de server is bijna vol.', 86400);
   $te = json_decode((string)@file_get_contents(he_al_map('he_teller') . '/he_teller.json'), true); $n = [];

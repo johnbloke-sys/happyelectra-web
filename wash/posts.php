@@ -141,7 +141,7 @@ function hp_gemini_keur($tekst) {
   if ($payload === false) return ['ai' => 'onbekend', 'ar' => 'Kon bericht niet voorbereiden.'];
 
   $base = hp_test_url() ?: 'https://generativelanguage.googleapis.com';
-  $url = $base . '/v1beta/models/gemini-3.5-flash-lite:generateContent';
+  $url = $base . '/v1beta/models/' . AK_MODELLEN[0] . ':generateContent';
   $code = 0; $body = '';
   if (function_exists('curl_init')) {
     $ch = curl_init($url);
@@ -172,6 +172,7 @@ function hp_gemini_keur($tekst) {
 
   if ($code !== 200 || $body === '') return ['ai' => 'onbekend', 'ar' => 'Gemini antwoordde niet; wacht op keuring.'];
   $j = json_decode($body, true);
+  if (is_array($j) && !hp_test_url()) ak_boek_antwoord($j, 'reactie');
   $txt = isset($j['candidates'][0]['content']['parts'][0]['text']) && is_string($j['candidates'][0]['content']['parts'][0]['text'])
     ? trim($j['candidates'][0]['content']['parts'][0]['text']) : '';
   if ($txt === '') return ['ai' => 'onbekend', 'ar' => 'Leeg antwoord van Gemini; wacht op keuring.'];
