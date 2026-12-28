@@ -78,7 +78,8 @@ window.heMelding=function(soort,taal){
   const box=document.createElement('div');
   box.className='opscherm';box.style.cssText='grid-column:1/-1;min-width:0;margin:14px auto;max-width:560px';
   function add(tag,msg,to=box){const n=document.createElement(tag);n.textContent=msg;to.appendChild(n);return n}
-  const b=add('button',t[0]); b.type='button'; b.className='btn'; b.style.cssText='min-height:44px;white-space:normal;max-width:100%';
+  const b=add('button',t[0]); b.type='button'; b.className='btn'; b.style.cssText='display:flex;align-items:center;justify-content:center;gap:10px;margin-inline:auto;min-height:44px;white-space:normal;text-align:center;max-width:100%';
+  b.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="flex:none" fill="none" stroke="var(--sun,#e69b00)" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M9 10h6m-3-3v6m-1 5h2"/></svg>');
   const info=add('div','');info.hidden=true; info.setAttribute('aria-live','polite');
   add('p',t[1],info);if(ios)add('strong',t[10],info);
   const list=add('ol','',info);

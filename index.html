@@ -6450,6 +6450,7 @@ function render(){
  var fbar=el('div','focusbar');
  var fbT=el('span',''); if(st.fromDC){ var nmT=DC_NAAM[st.fromDC]; fbT.innerHTML=(nmT?(NL()?nmT[0]:nmT[1]):window.uiT('task_lbl'))+' <small class="tcode">· '+st.fromDC+'</small>'; } else fbT.textContent=''; fbar.appendChild(fbT);
  if(st.fromDC){
+  fbar.classList.add('taakbalk');
   var bBackDC=el('button','btn primary',window.uiT('back_tasks'));
   bBackDC.type='button';
   bBackDC.onclick=function(){ st.role='scout'; st.blok='scout'; st.fromDC=undefined; st.startRij=undefined; st.dcDeel=undefined; st.tTicket=undefined; st.a={}; st.skip={}; st.saved=null; st.editRij=undefined; st.mLock=undefined; persist(); render(); };
@@ -11059,6 +11060,9 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
   '.sr-only-kr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}'+
   '.focusbar,#kfocusbar,.ov-top{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;padding:6px 10px!important}'+
   '.focusbar>span:not(.flangw):not(.tts-wrap),#kfocusbar>span:not(.flangw){display:none!important}'+
+  '#washwrap .focusbar.taakbalk{display:grid!important;grid-template-columns:auto minmax(0,1fr);justify-items:center}'+
+  '#washwrap .taakbalk>.flangw{grid-row:1/3}'+
+  '#washwrap .taakbalk.focusbar>button.btn{grid-column:2;width:100%;max-width:28rem;min-height:44px!important;height:auto;overflow-wrap:anywhere;box-sizing:border-box}'+
   '#washwrap .focusbar .btn{flex:0 1 auto!important;min-width:0!important;white-space:normal!important}'+
   '@media(max-width:480px){#washwrap .focusbar .btn{padding:6px 9px!important;font-size:13px!important}}'+
   '.focusbar .flangw,#kfocusbar .flangw,.ov-top .flangw{display:inline-flex!important;align-items:center!important;gap:4px!important;order:-1!important;margin:0!important;flex:0 0 auto!important}'+
