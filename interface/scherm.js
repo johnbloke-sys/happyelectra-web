@@ -51,7 +51,7 @@ var M=[];
 function maakMeer(id,na,in_){ var a=D.querySelector(na); if(!a||D.getElementById(id)) return; var b=knop('hep-meer','',function(){ var open=H.hasAttribute('data-meer'); if(open) H.removeAttribute('data-meer'); else H.setAttribute('data-meer','1'); merk(); }); b.id=id; b.appendChild(el('span')); b.insertAdjacentHTML('beforeend',PIJL); if(in_) a.appendChild(b); else a.parentNode.insertBefore(b,a.nextSibling); M.push(b); }
 function merk(){ var o=H.hasAttribute('data-meer'); M.forEach(function(b){ var s=t(o?'minder':'meer'); if(b.firstChild.textContent!==s) b.firstChild.textContent=s; b.setAttribute('aria-expanded',String(o));
  var prev=b.nextElementSibling, l=taal();
- var show=window.heOpScherm && (o||P.nu().h==='vol') && b.id===(P.plek()==='thuis'?'hep-meer1':P.plek()==='rond'?'hep-meer2':'');
+ var show=window.heOpScherm && (o||P.nu().h==='vol'||!H.hasAttribute('data-scherm')) && b.id===(P.plek()==='thuis'?'hep-meer1':P.plek()==='rond'?'hep-meer2':'');
  if(prev && prev.classList.contains('opscherm')){
   if(show && prev.lang===l) return;
   prev.remove();
