@@ -89,9 +89,9 @@ module.exports = function bedragen(html, steden, taal, tekst) {
   zet("elkaar opgeteld\n#", "added together\n#", machine);
   zet("Werk, gereedschap en vervoer # # #", "Work, tools and transport # # #", ...bouw("vergoedingen gereedschap vervoer"));
   zet("Zon en stroom # # #", "Sun and power # # #", ...bouw("paneel accus laadregelaar veiligheid thermostaten voedingskast tellers begrenzer"));
-  zet("Ton, frame en aandrijving # # #", "Drum, frame and drive # # #", ...bouw("frame ton motoren aandrijving").slice(0,2),null);
+  zet("Ton, frame en aandrijving # # #", "Drum, frame and drive # # #", ...bouw("frame ton motoren aandrijving"));
   zet("Water en afvalwater # # #", "Water and wastewater # # #", ...bouw("waterleiding afvoerput"));
-  zet("Samen # # #", "Together # # #", ...bouw("machine").slice(0,2),null);
+  zet("Samen # # #", "Together # # #", ...bouw("machine"));
   zet("Vergoedingen in Kumasi # (# tot #)", "Fees in Kumasi # (# to #)", ...onderdeel("vergoedingen"));
   zet("Huur gereedschap en opslag # (# tot #)", "Tool rental and storage # (# to #)", ...onderdeel("gereedschap"));
   zet("Vervoer # (# tot #)", "Transport # (# to #)", ...onderdeel("vervoer"));
@@ -140,7 +140,7 @@ module.exports = function bedragen(html, steden, taal, tekst) {
   zet("binnenplaatsen\n#", "for 3 compounds\n#", pakketten);
   zet("Pakket met pers\n3 × # = #", "Package with press\n3 × # = #", pakket,pakketten);
   zet("Eerste stap samen\n#", "step together\n#", kosten("eerste_stap"));
-  zet("Eerste stap # # #", "First step # # #", ...bouw("eerste_stap").slice(0,2),null);
+  zet("Eerste stap # # #", "First step # # #", ...bouw("eerste_stap"));
   zet("Een gift van: #", "A gift of: #", erf);
   zet("Met # krijgt 1 binnenplaats een pers en een wasmachine:", "With # 1 compound gets a press and a washing machine:", erf);
   zet("binnenplaats kost\n# + # = #", "compound costs\n# + # = #", pakket,machine,erf);
