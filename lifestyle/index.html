@@ -244,7 +244,7 @@ input[type=text],select{width:100%;min-height:48px;padding:8px 12px;border:2px s
 @media (prefers-color-scheme:dark){:root[data-big="1"]:not([data-theme="light"]){--lijn:#9aa4b5;--zacht:#d5dbe6;--tekst:#fff;--bg:#000;--wit:#10151d}:root[data-big="1"]:not([data-theme="light"]) .rbox{border:2px solid var(--k)}}
 
 /* 0.314: naam op een tegel nooit onder een knopje; min-knop groot genoeg */
-.infr{display:flex;justify-content:flex-end;margin:0 0 6px}.infr .ibtn{min-height:44px;padding:4px 16px}
+.infr{display:flex;justify-content:flex-end;margin:0 0 6px}.infr .ibtn{--ruimte:0px;padding:4px 16px}
 .vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .tile{padding:30px 4px 8px!important}.minus{top:0!important;left:0!important;width:40px!important;height:32px!important}
 .choice.tweek{display:grid;grid-template-columns:1fr 1fr}.choice.tweek button{min-width:0}
@@ -346,7 +346,7 @@ details.blk .btn+.rbox{margin-top:12px}
 .coach{border:2px solid var(--groen);border-radius:12px;padding:10px 12px;margin:10px 0;background:rgba(27,143,106,.06)}
 .coach p{margin:4px 0}
 .coach .cn{font-size:18px;font-weight:800}
-.ibtn{margin-left:auto;min-height:32px;padding:2px 10px;border:1.5px solid var(--lijn);border-radius:999px;background:var(--wit);color:var(--tekst);font-size:13px;font-weight:700;cursor:pointer;flex:none}
+.ibtn{--ruimte:6px;isolation:isolate;margin-block:calc(-1 * var(--ruimte));margin-left:auto;min-height:44px;padding:2px 10px;border:1.5px solid transparent;background:transparent;color:var(--tekst);font-size:13px;font-weight:700;cursor:pointer;flex:none}
 .h2i{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .burng{display:grid;gap:6px;margin-top:8px}
 .burnr{display:grid;grid-template-columns:56px 1fr auto;gap:6px;align-items:center}
@@ -368,13 +368,14 @@ details.blk .btn+.rbox{margin-top:12px}
 .moodrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:2px 0 8px}
 .moodc{width:30px;height:30px;border-radius:15px;border:2px solid var(--lijn);background:var(--wit);color:var(--tekst);font-size:13px;font-weight:700;padding:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .moodc[aria-pressed="true"]{background:var(--groen);border-color:var(--groen);color:#fff}
-.ibtn.sm{min-height:24px;padding:1px 7px;font-size:11.5px;margin-left:6px;vertical-align:middle}
+.ibtn::before{content:"";position:absolute;inset:calc(var(--ruimte) - 1.5px) -1.5px;border:1.5px solid var(--lijn);border-radius:999px;background:var(--wit);z-index:-1}
+.ibtn.sm{--ruimte:10px;padding:1px 7px;font-size:11.5px;margin-left:6px;vertical-align:middle}
 /* 0.332: kleine knopjes blijven klein, maar het vlak waar je op kunt tikken is 44 hoog */
 .ibtn,.tedit{position:relative}.ibtn::after,.tedit::after,.mvmore::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:44px;transform:translate(-50%,-50%)}
 .catchips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
 .catchip{min-height:44px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--gc,var(--lijn));background:var(--wit);color:var(--tekst);font-size:12px;font-weight:700;cursor:pointer}
 .catchip[aria-pressed="true"]{background:var(--gc,var(--groen));color:#fff}
-.grid .tile:not(.sv){padding-bottom:24px!important}.tile .dots{position:absolute;right:0;bottom:0;width:44px;height:28px;border:0;background:transparent;color:var(--tekst);font-size:20px;font-weight:800;line-height:1;z-index:1}
+.grid .tile:not(.sv){padding-bottom:24px!important}.tile .dots{position:absolute;right:0;bottom:0;width:44px;height:44px;padding:16px 0 0;border:0;background:transparent;color:var(--tekst);font-size:20px;font-weight:800;line-height:1;z-index:1}
 .actbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .actbar .btn{width:auto!important;flex:1 1 auto;margin:0!important;padding:8px 10px!important;min-height:44px!important;font-size:13.5px!important}
 .chkrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}

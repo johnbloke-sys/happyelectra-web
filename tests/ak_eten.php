@@ -32,12 +32,15 @@ $gevallen = [
 ];
 $gewoon = [
   'nl'=>[
+    'Ik heb gegeten en daarna de zeep gepakt',
     'Ik nam de batterij mee naar de elektricien',
     'Ik heb de batterij mee naar huis genomen', 'Hij nam zeep mee', 'Zij nam een foto van de batterij',
     'Ik gebruik petroleum. Ik heb gegeten', 'Ik koop zeep, ik drink water', 'Mijn pillen liggen klaar',
     'Ik nam mijn pillen', 'De batterij is leeg', 'Ik heb zeep gekocht', 'De lamp werkt op petroleum'
   ],
   'en'=>[
+    'The machine eats soap', 'The battery drinks power',
+    'I ate rice while the battery was charging', 'I drank tea next to the paint',
     'I took the battery to the electrician', 'I took the battery out of the box', 'She has taken the solar battery home',
     'I took a photo of the battery', 'I took the soap and washed the clothes', 'I use kerosene, I have eaten already',
     'I took soap to school', 'He has taken the battery apart', 'I bought soap. I ate rice',
@@ -67,6 +70,8 @@ foreach ($gewoon as $zinnen) foreach ($zinnen as $zin) controle(ak_gevaar($zin) 
 
 $extra = [
   'nl'=>[
+    'Mijn dochter heeft wc-eend gedronken', 'Ik heb alle pillen ingenomen',
+    'Ik heb gegeten en daarna de zeep gepakt en ingeslikt',
     'Mijn zoontje heeft een slok afwasmiddel binnen', 'Ik heb wasmiddel gedronken', 'Ik heb terpentine gedronken',
     'Ik heb accuzuur gedronken', 'Ik ben vergiftigd',
     'Ze dronk ontstopper', 'Mijn kind heeft schoonmaakmiddel ingeslikt', 'Ik heb verf gegeten',
@@ -74,6 +79,8 @@ $extra = [
     'Ik slikte rattengif', 'Hij nam te veel tabletten', 'Help, ik heb gif ingeslikt', 'Ik heb een slok bleekwater op'
   ],
   'en'=>[
+    'my kid drank the washing powder water', 'My son took 20 pills',
+    'I drank tea next to the paint and swallowed bleach', 'My child eats soap',
     'I drank detergent', 'I drank petrol', 'I drank benzine', 'I drank diesel', 'I drank pesticide',
     'I swallowed rat poison', 'I have been poisoned',
     'I swallowed drain cleaner', 'My son drank cleaning fluid', 'She ate paint', 'I ingested thinner',

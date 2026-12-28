@@ -46,13 +46,24 @@ function ak_gif_zinsdeel($t) {
     if (preg_match('~\b(?:'.$signalen[$taal].')\b~u', $t)) return $taal;
     if (preg_match('~^\s*(?:'.$patroon.')\s*$~u', $t)) return $taal;
   }
+  // Alle pillen of een aantal met meerdere cijfers bij een innamewerkwoord.
+  if (preg_match('~\b(?:took|taken|swallowed|ingested) (?:all (?:the |my )?|[1-9][0-9]+ )(?:pills|tablets)\b~u', $t)) return 'en';
+  if (preg_match('~\b(?:alle|[1-9][0-9]+) (?:pillen|tabletten) (?:ingenomen|geslikt|ingeslikt)\b~u', $t)) return 'nl';
+
+  // Alleen een volledig onschuldig zinsdeel overslaan. Bij extra woorden blijft de controle actief.
+  $maaltijd = '(?:ate (?:rice|bread|lunch|dinner)|drank (?:tea|water|coffee|milk))';
+  $omgeving = '(?:while the battery (?:was|is) charging|(?:next to|near) the (?:paint|soap|battery))';
+  if (preg_match('~^(?:(?:the|my|our) (?:machine|battery) (?:eats|drinks) (?:soap|power)'
+      .'|(?:i|he|she|we|they) '.$maaltijd.' '.$omgeving
+      .'|(?:ik heb|hij heeft|zij heeft) (?:gegeten|gedronken) en (?:daarna |toen )?de zeep gepakt)$~u', trim($t))) return '';
+
   // In het Spaans kan "tomé petróleo" ook direct drinken betekenen.
   if (preg_match('~\b(?:tome|tomo|tomado) (?:petroleo|queroseno|keroseno)\s*$~u', $t)) return 'es';
   $regels = [
     'nl'=>['gedronken|gegeten|ingeslikt|geslikt|doorgeslikt|binnengekregen|opgedronken|opgegeten|ingenomen|dronk|at|slikte|slikt|drinkt|eet|slok(?:je)?',
-           'chloor|bleek(?:water|middel)?|(?:hand|afwas)?zeep|(?:knoop(?:cel)? ?)?batterij(?:en|tje)?|knoopcel|petroleum|lampolie|kerosine|(?:afwas|vaatwas|was|schoonmaak|reinigings)middel|waspoeder|terpentine|terpentijn|benzine|diesel|pesticide|insecticide|(?:ratten|muizen|ver)?gif|accuzuur|(?:gootsteen)?ontstopper|verf|(?:verf)?verdunner|thinner'],
+           'wc ?eend|chloor|bleek(?:water|middel)?|(?:hand|afwas)?zeep|(?:knoop(?:cel)? ?)?batterij(?:en|tje)?|knoopcel|petroleum|lampolie|kerosine|(?:afwas|vaatwas|was|schoonmaak|reinigings)middel|waspoeder|terpentine|terpentijn|benzine|diesel|pesticide|insecticide|(?:ratten|muizen|ver)?gif|accuzuur|(?:gootsteen)?ontstopper|verf|(?:verf)?verdunner|thinner'],
     'en'=>['drank|drunk|drinking|drinks|ate|eaten|eating|eats|swallowed|swallowing|swallows|ingested|sipped|sip of',
-           'bleach|chlorine|soap|(?:button |coin )?batter(?:y|ies)|petroleum|kerosene|kerosine|paraffin|detergent|washing up liquid|petrol|gasoline|benzine|diesel|pesticides?|insecticide|poison|battery acid|drain opener|cleaner|cleaning (?:fluid|product|solution)|paint|thinner|turpentine'],
+           'bleach|chlorine|soap|(?:button |coin )?batter(?:y|ies)|petroleum|kerosene|kerosine|paraffin|detergent|washing powder|washing up liquid|petrol|gasoline|benzine|diesel|pesticides?|insecticide|poison|battery acid|drain opener|cleaner|cleaning (?:fluid|product|solution)|paint|thinner|turpentine'],
     'fr'=>['bu|boit|mange|avale|ingere|gorgee',
            'javel|chlore|savon|piles?|batteries?|petrole|kerosene|detergent|lessive|liquide vaisselle|deboucheur|nettoyant|produit (?:menager|de nettoyage)|peinture|diluant|essence|gazole|diesel|poison|pesticide|insecticide|acide|terebenthine'],
     'es'=>['bebi|bebio|bebido|bebe|comi|comio|comido|traga|trague|trago|tragado|ingeri|ingirio|ingerido',
