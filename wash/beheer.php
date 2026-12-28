@@ -314,9 +314,15 @@ if ($act === 'verhaal') { // zin van een bezoeker goedkeuren, gelezen, terugzett
   if (!hv_bdoe($id, $wat)) hb_uit(['ok' => false, 'fout' => 'opslag'], 503); $act = 'overzicht';
 }
 
+if ($act === 'post_reactie') { // reactie bij een post goedkeuren of weghalen (ook zichtbare reacties kunnen later weg)
+  require_once __DIR__ . '/posts.php'; $id = isset($in['i']) && is_string($in['i']) ? $in['i'] : ''; $wat = isset($in['wat']) && is_string($in['wat']) ? $in['wat'] : '';
+  if (!preg_match('/^[0-9a-f]{16}$/D', $id) || !in_array($wat, ['goed', 'weg'], true)) hb_uit(['ok' => false, 'fout' => 'weg'], 404);
+  if (!hp_bdoe($id, $wat)) hb_uit(['ok' => false, 'fout' => 'opslag'], 503); $act = 'overzicht';
+}
+
 /* ---------- controle: zijn de bestanden op de server dezelfde als in onze code? ---------- */
 if ($act === 'bestanden') { $r = dirname(__DIR__); $uit = [];
-  foreach (['index.html', '3d.html', 'sw.js', 'rekenhart.js', 'teller.js', 'lifestyle/index.html', 'runners/index.html', 'beheer/index.html', 'wash/ontvang.php', 'wash/foto.php', 'wash/scores.php', 'wash/teller.php', 'wash/runners.php', 'wash/beheer.php', 'wash/alarm.php', 'wash/feedback.php', 'wash/ak.php', 'wash/ak_wa.php', 'wash/ak_start.php', 'wash/ak_tekst.json', 'wash/producten.php', 'wash/woorden.php', 'wash/stem.php', 'wash/werklijst.php', 'wash/verhaal.php', 'verhaal.js', 'wash/maan.php', 'feedback.js'] as $f) $uit[$f] = is_file($r . '/' . $f) ? hash_file('sha256', $r . '/' . $f) : '';
+  foreach (['index.html', '3d.html', 'sw.js', 'rekenhart.js', 'teller.js', 'lifestyle/index.html', 'runners/index.html', 'beheer/index.html', 'wash/ontvang.php', 'wash/foto.php', 'wash/scores.php', 'wash/teller.php', 'wash/runners.php', 'wash/beheer.php', 'wash/alarm.php', 'wash/feedback.php', 'wash/ak.php', 'wash/ak_wa.php', 'wash/ak_start.php', 'wash/ak_tekst.json', 'wash/producten.php', 'wash/woorden.php', 'wash/stem.php', 'wash/werklijst.php', 'wash/verhaal.php', 'wash/posts.php', 'verhaal.js', 'wash/maan.php', 'feedback.js'] as $f) $uit[$f] = is_file($r . '/' . $f) ? hash_file('sha256', $r . '/' . $f) : '';
   $extra = []; foreach (array_merge((array)glob($r . '/*.php'), (array)glob($r . '/wash/*'), (array)glob($r . '/img/*.php'), (array)glob($r . '/runners/*.php'), (array)glob($r . '/beheer/*.php')) as $f) { $n = substr($f, strlen($r) + 1); if (!isset($uit[$n])) $extra[] = $n; }
   hb_uit(['ok' => true, 'som' => $uit, 'extra' => array_slice($extra, 0, 20)]); }
 
@@ -379,6 +385,7 @@ require_once __DIR__ . '/maan.php'; $hm = is_array($h) && isset($h['p']) ? $h : 
 // cijfers voor verbeteringen (wash/stem.php)
 require_once __DIR__ . '/stem.php'; $sm = hs_lees(); $uit['stem'] = $sm === null ? null : hs_stand($sm);
 require_once __DIR__ . '/verhaal.php'; $hv = hv_lees(); $uit['verhaal'] = $hv === null ? null : hv_beheer($hv);
+require_once __DIR__ . '/posts.php'; $hp = hp_lees(); $uit['posts'] = $hp === null ? null : hp_beheer($hp);
 // misbruik in 24 uur
 $dag = $nu - 86400; $fw = 0; foreach ($db['fout'] as $x) if ($x[0] > $dag) $fw++;
 $mb = 0; foreach (hb_staart(hb_map('he_runners') . '/he_misbruik.txt', 200000) as $l) if ((int)$l > $dag) $mb++;
