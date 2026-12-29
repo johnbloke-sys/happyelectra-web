@@ -215,6 +215,163 @@ if ($act === 'ak') {
   if ($r === null) hb_uit(['ok' => false, 'fout' => 'opslag'], 503); hb_uit(['ok' => true, 'ak' => hb_ak()]);
 }
 
+/* ---------- Zuri (opdracht 68): werkbot zonder AI, standaard uit, sleutel nooit terug in beeld ---------- */
+function hb_zuri() {
+  require_once __DIR__ . '/zuri.php';
+  $s = zuri_stand();
+  $m = bot_mensen_stand();
+  $stedenData = bot_steden()['steden'];
+  $meta = zuri_taken_meta();
+  $steden = [];
+  $openTaken = [];
+  foreach ($stedenData as $k => $st) {
+    $steden[] = ['key' => $k, 'naam' => $st['naam']];
+    $openTaken[$k] = [];
+    foreach (bot_open_taken($k) as $tk) {
+      $info = bot_taak_info($k, $tk);
+      $openTaken[$k][] = [
+        'code' => $tk,
+        'titel' => isset($meta[$tk]['titel']['nl']) ? $meta[$tk]['titel']['nl'] : $tk,
+        'minuten' => $info ? $info['minuten_tekst'] : '',
+        'bedrag' => $info ? $info['bedrag_tekst'] : ''
+      ];
+    }
+  }
+  $mensen = [];
+  if (is_array($m) && !empty($m['mensen'])) {
+    foreach ($m['mensen'] as $chat => $p) {
+      if (!is_array($p)) continue;
+      $tk = (string)($p['taak'] ?? '');
+      $tot = $tk !== '' && isset($meta[$tk]['stappen']['nl']) ? count($meta[$tk]['stappen']['nl']) : 0;
+      $mensen[] = [
+        'chat' => (string)$chat,
+        'naam' => (string)($p['naam'] ?? ''),
+        'stad' => (string)($p['stad'] ?? ''),
+        'taal' => (string)($p['taal'] ?? 'en'),
+        'rol' => (string)($p['rol'] ?? ''),
+        'kofi_rol' => (string)($p['kofi_rol'] ?? 'junior'),
+        'pauze' => !empty($p['pauze']),
+        'gepauzeerd_door' => (string)($p['gepauzeerd_door'] ?? ''),
+        'datum' => (int)($p['datum'] ?? 0),
+        'contact' => (int)($p['contact'] ?? 0),
+        'taak' => $tk,
+        'gedaan' => isset($p['stappen']) && is_array($p['stappen']) ? count($p['stappen']) : 0,
+        'totaal' => $tot,
+        'herinneringen' => (int)($p['herinnering']['aantal'] ?? 0)
+      ];
+    }
+  }
+  $uitnodigingen = [];
+  $nu = time();
+  if (is_array($m) && !empty($m['uitnodigingen'])) {
+    foreach ($m['uitnodigingen'] as $code => $u) {
+      if (!is_array($u) || (int)($u['vervalt'] ?? 0) < $nu) continue;
+      $uitnodigingen[] = [
+        'code' => (string)$code,
+        'naam' => (string)($u['naam'] ?? ''),
+        'stad' => (string)($u['stad'] ?? ''),
+        'taal' => (string)($u['taal'] ?? 'en'),
+        'rol' => (string)($u['rol'] ?? ''),
+        'vervalt' => (int)($u['vervalt'] ?? 0),
+        'link' => !empty($s['n']) ? 'https://t.me/' . $s['n'] . '?start=' . $code : ''
+      ];
+    }
+  }
+  return [
+    'aan' => !empty($s['aan']),
+    'bot' => !empty($s['t']),
+    'naam' => isset($s['n']) ? (string)$s['n'] : '',
+    'mensen' => $mensen,
+    'uitnodigingen' => $uitnodigingen,
+    'steden' => $steden,
+    'open_taken' => $openTaken,
+    'rollen' => BOT_ZURI_ROLLEN
+  ];
+}
+
+if ($act === 'zuri') {
+  require_once __DIR__ . '/zuri.php';
+  if (!hb_rem('zuri', 60, 900)) hb_uit(['ok' => false, 'fout' => 'wacht'], 429);
+  $wat = isset($in['wat']) && is_string($in['wat']) ? $in['wat'] : '';
+  $r = true;
+  if ($wat === 'bot') {
+    if (!hb_vast()) hb_uit(['ok' => false, 'fout' => 'plek'], 503);
+    $t = isset($in['t']) && is_string($in['t']) ? trim($in['t']) : '';
+    $q = he_tg($t, 'getMe', new stdClass);
+    if (!is_array($q)) hb_uit(['ok' => false, 'fout' => preg_match('/^\d{5,12}:[A-Za-z0-9_-]{30,60}$/D', $t) ? 'tgweg' : 'tgsleutel'], 422);
+    if (empty($q['ok']) || empty($q['result']['username'])) hb_uit(['ok' => false, 'fout' => 'tgsleutel'], 422);
+    $ak = bot_lees('he_ak');
+    if ((isset($db['tg']['t']) && strtok($db['tg']['t'], ':') === strtok($t, ':')) || (is_array($ak) && !empty($ak['t']) && strtok($ak['t'], ':') === strtok($t, ':'))) {
+      hb_uit(['ok' => false, 'fout' => 'akzelfde'], 422);
+    }
+    $r = bot_bestand(ZURI_CONFIG, function (&$x) use ($t, $q) {
+      $x['t'] = $t;
+      $x['n'] = preg_replace('/[^A-Za-z0-9_]/', '', (string)$q['result']['username']);
+      $x['aan'] = 0; // standaard UIT
+      return true;
+    });
+  } elseif ($wat === 'aan') {
+    $s = zuri_stand();
+    if (empty($s['t'])) hb_uit(['ok' => false, 'fout' => 'weg'], 404);
+    $geheim = bin2hex(random_bytes(24));
+    $r = bot_bestand(ZURI_CONFIG, function (&$x) use ($geheim) { $x['s'] = $geheim; $x['aan'] = 1; return true; });
+    if ($r) {
+      $q = he_tg($s['t'], 'setWebhook', ['url' => 'https://happyelectra.africa/wash/zuri.php', 'secret_token' => $geheim, 'allowed_updates' => ['message', 'callback_query'], 'max_connections' => 5, 'drop_pending_updates' => true]);
+      if (!is_array($q) || empty($q['ok'])) {
+        bot_bestand(ZURI_CONFIG, function (&$x) { $x['aan'] = 0; });
+        hb_uit(['ok' => false, 'fout' => 'tgweg'], 502);
+      }
+    }
+  } elseif ($wat === 'uit' || $wat === 'wis_bot') {
+    $s = zuri_stand();
+    if (!empty($s['t'])) he_tg($s['t'], 'deleteWebhook', ['drop_pending_updates' => true]);
+    $r = bot_bestand(ZURI_CONFIG, function (&$x) use ($wat) {
+      $x['aan'] = 0;
+      unset($x['s']);
+      if ($wat === 'wis_bot') unset($x['t'], $x['n']);
+      return true;
+    });
+  } elseif ($wat === 'nodig') {
+    $naam = hb_tekst(isset($in['naam']) ? $in['naam'] : '', 40);
+    $stad = isset($in['stad']) && is_string($in['stad']) ? $in['stad'] : '';
+    $taal = isset($in['taal']) && is_string($in['taal']) ? $in['taal'] : 'en';
+    $rol = isset($in['rol']) && is_string($in['rol']) ? $in['rol'] : 'data_collector';
+    $item = bot_mensen_uitnodiging_maak($naam, $stad, $taal, $rol);
+    if ($item === false) hb_uit(['ok' => false, 'fout' => 'leeg'], 422);
+    if ($item === null) hb_uit(['ok' => false, 'fout' => 'opslag'], 503);
+    $s = zuri_stand();
+    $link = !empty($s['n']) ? 'https://t.me/' . $s['n'] . '?start=' . $item['code'] : '';
+    hb_uit(['ok' => true, 'link' => $link, 'code' => $item['code'], 'zuri' => hb_zuri()]);
+  } elseif ($wat === 'trek_in') {
+    $code = isset($in['code']) && is_string($in['code']) ? $in['code'] : '';
+    $r = bot_mensen_uitnodiging_trek_in($code);
+    if ($r === false) hb_uit(['ok' => false, 'fout' => 'weg'], 404);
+  } elseif ($wat === 'rol') {
+    $chat = isset($in['chat']) && is_scalar($in['chat']) ? (string)$in['chat'] : '';
+    $rol = isset($in['rol']) && is_string($in['rol']) ? $in['rol'] : '';
+    $r = bot_mensen_zet_rol($chat, $rol);
+    if ($r === false) hb_uit(['ok' => false, 'fout' => 'weg'], 404);
+  } elseif ($wat === 'pauze') {
+    $chat = isset($in['chat']) && is_scalar($in['chat']) ? (string)$in['chat'] : '';
+    $pauze = !empty($in['pauze']);
+    $r = bot_mensen_zet_pauze($chat, $pauze, 'john');
+    if ($r === false) hb_uit(['ok' => false, 'fout' => 'weg'], 404);
+  } elseif ($wat === 'taak') {
+    $chat = isset($in['chat']) && is_scalar($in['chat']) ? (string)$in['chat'] : '';
+    $taak = isset($in['taak']) && is_string($in['taak']) ? $in['taak'] : '';
+    $r = bot_mensen_zet_taak($chat, $taak);
+    if ($r === false) hb_uit(['ok' => false, 'fout' => 'weg'], 404);
+  } elseif ($wat === 'wis_mens') {
+    $chat = isset($in['chat']) && is_scalar($in['chat']) ? (string)$in['chat'] : '';
+    $r = bot_mensen_wis($chat);
+    if ($r === false) hb_uit(['ok' => false, 'fout' => 'weg'], 404);
+  } else {
+    hb_uit(['ok' => false], 400);
+  }
+  if ($r === null) hb_uit(['ok' => false, 'fout' => 'opslag'], 503);
+  hb_uit(['ok' => true, 'zuri' => hb_zuri()]);
+}
+
 /* ---------- taken ---------- */
 function hb_taak($x, $oud = null) {
   $t = hb_tekst(isset($x['t']) ? $x['t'] : '', 140); if ($t === '') return null;
@@ -430,6 +587,7 @@ require_once __DIR__ . '/stem.php'; $sm = hs_lees(); $uit['stem'] = $sm === null
 require_once __DIR__ . '/verhaal.php'; $hv = hv_lees(); $uit['verhaal'] = $hv === null ? null : hv_beheer($hv);
 require_once __DIR__ . '/posts.php'; $hp = hp_lees(); $uit['posts'] = $hp === null ? null : hp_beheer($hp);
 require_once __DIR__ . '/ak_proef.php'; $uit['akp'] = akp_status();
+$uit['zuri'] = hb_zuri();
 // misbruik in 24 uur
 $dag = $nu - 86400; $fw = 0; foreach ($db['fout'] as $x) if ($x[0] > $dag) $fw++;
 $mb = 0; foreach (hb_staart(hb_map('he_runners') . '/he_misbruik.txt', 200000) as $l) if ((int)$l > $dag) $mb++;

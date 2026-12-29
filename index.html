@@ -5208,7 +5208,7 @@ function fase1Html(){ var nl=NL(); /* in Leer John kennen alleen nog 1 zin met e
  return '<div class="rbox fase1"><p><b>'+(nl?'Nu zoeken wij goede binnenplaatsen en naai-ateliers':'Right now we are looking for good compounds and sewing workshops')+'</b> '+(nl?'waar vrouwen kleren wassen voor klanten of kleermakers werken.':'where women wash clothes for customers or tailors work.')+'</p><p>'+(nl?"Viviana, de dochter van John, kan alles overnemen als John er niet is.":"Viviana, John's daughter, can take over everything when John is not there.")+'</p><button type="button" class="btn primary" id="naardoel">'+(nl?'Ons doel nu ▶':'Our goal now ▶')+'</button></div>';
 }
 setTimeout(function(){ window.__DC_NAAM=DC_NAAM; },0);
-var dcFeesOpen=false, dcMoreOpen=false, dcOpenTk='';
+var dcFeesOpen=false, dcMoreOpen=false, dcOpenTk=(function(){try{var q=new URLSearchParams(location.search).get('taak')||'';return /^(DC-T[0-9a-z]+|LANG-T[1-8])$/.test(q)?q:'';}catch(e){return '';}})();
 window.__openTextTicket=function(){
  st.role='scout'; st.blok='scout'; st.saved=null; st.stop=''; st.editRij=undefined;
  st.a={244:99}; st.skip={}; st.open=st.open||{}; st.tijd={}; st.t0=Date.now(); st.code=bezoekersCode();
