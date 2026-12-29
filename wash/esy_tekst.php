@@ -38,7 +38,8 @@ function esy_teksten() {
   return [
     'nl' => [
       'welkom' => "Ik ben Esy, een computer. Ik help je met de hardloop-app en de voedingsapp.\nSchrijf hier geen eetlijst of privégegevens.",
-      'onbekend' => 'Dat weet ik niet. Kies een knop hieronder of vraag het aan Ama.',
+      'onbekend' => "Gaat het niet goed met je, of maak je je zorgen over je lichaam of je eten? Praat met een arts of iemand die je vertrouwt. Bij spoed: bel het noodnummer.\n\nDat weet ik niet. Kies een knop hieronder of vraag het aan Ama.",
+      'nood' => "Stop meteen met sporten en blijf niet alleen. Bel bij ernstige klachten zoals pijn op de borst, flauwvallen of benauwdheid direct het noodnummer. Gaat het niet goed met je of maak je je zorgen over je lichaam of je eten? Praat vandaag met een arts of iemand die je vertrouwt.",
       'grens' => 'Je hebt het maximum aantal berichten voor vandaag bereikt. Probeer het morgen opnieuw of open de app zelf.',
       'hardlopen_kop' => 'Hardloop-app — kies een vraag of open de app:',
       'voeding_kop' => 'Voedingsapp — kies een vraag of open de app:',
@@ -48,6 +49,7 @@ function esy_teksten() {
         'voeding' => 'Voeding',
         'faq' => 'Veelgestelde vragen',
         'ama' => 'Vraag het Ama',
+        'niet_goed' => 'Ik voel me niet goed',
         'open_run' => 'Open hardloop-app',
         'open_food' => 'Open voedingsapp',
         'terug' => 'Terug',
@@ -56,7 +58,8 @@ function esy_teksten() {
     ],
     'en' => [
       'welkom' => "I am Esy, a computer. I help you with the running app and the food app.\nDo not write a food list or personal details here.",
-      'onbekend' => 'I do not know that. Choose a button below or ask Ama.',
+      'onbekend' => "Are you not feeling well, or are you worried about your body or your eating? Talk to a doctor or someone you trust. In an emergency: call your local emergency number.\n\nI do not know that. Choose a button below or ask Ama.",
+      'nood' => "Stop exercising right away and do not stay alone. For serious symptoms such as chest pain, fainting, or trouble breathing, call your local emergency number right away. Are you not feeling well or worried about your body or your eating? Talk to a doctor or someone you trust today.",
       'grens' => 'You have reached the maximum number of messages for today. Try again tomorrow or open the app yourself.',
       'hardlopen_kop' => 'Running app — choose a question or open the app:',
       'voeding_kop' => 'Food app — choose a question or open the app:',
@@ -66,6 +69,7 @@ function esy_teksten() {
         'voeding' => 'Food',
         'faq' => 'Frequently asked questions',
         'ama' => 'Ask Ama',
+        'niet_goed' => 'I do not feel well',
         'open_run' => 'Open running app',
         'open_food' => 'Open food app',
         'terug' => 'Back',

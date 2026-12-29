@@ -65,6 +65,46 @@ for ($i = 1; $i <= ESY_MAX_PER_DAG + 2; $i++) {
 }
 eis($limietGeraakt, 'Daglimiet blokkeert bericht boven ' . ESY_MAX_PER_DAG);
 
+/* 4b. Daglimiet houdt NOOIT een noodtekst of de knop e:nood tegen */
+$rNoodOverLimiet = esy_behandel_update(['update_id' => 201, 'message' => ['chat' => ['id' => $limietChat], 'from' => ['language_code' => 'nl'], 'text' => 'mijn borst drukt als ik ren']], $cfg);
+eis($rNoodOverLimiet['soort'] === 'nood' && $rNoodOverLimiet['reply_id'] === 'chest', 'Daglimiet blokkeert noodtekst niet');
+$rKnopOverLimiet = esy_behandel_update(['update_id' => 202, 'callback_query' => ['id' => 'cb_nood', 'from' => ['language_code' => 'nl'], 'message' => ['chat' => ['id' => $limietChat]], 'data' => 'e:nood']], $cfg);
+eis($rKnopOverLimiet['soort'] === 'nood' && $rKnopOverLimiet['reply_id'] === 'nood' && stripos($rKnopOverLimiet['tekst'], 'noodnummer') !== false, 'Knop Ik voel me niet goed werkt ook boven daglimiet');
+
+/* 4c. Vangnet op onbekend bericht + 6 herstelde gezondheidszinnen + 5 nieuwe app-vragen */
+$rOnbNl = esy_beoordeel_tekst('wat voor weer wordt het morgen', 'nl');
+eis($rOnbNl['reply_id'] === 'unknown' && strpos($rOnbNl['tekst'], 'Gaat het niet goed met je') === 0 && stripos($rOnbNl['tekst'], 'Dat weet ik niet') !== false, 'Onbekend NL begint met vangnet-zin');
+$knopDataNl = json_encode($rOnbNl['markup'] ?? []);
+eis(strpos($knopDataNl, 'e:nood') !== false && strpos($knopDataNl, 'Ik voel me niet goed') !== false && strpos($knopDataNl, 'Vraag het Ama') !== false, 'Onbekend NL heeft knoppen Ik voel me niet goed en Vraag het Ama');
+
+$rOnbEn = esy_beoordeel_tekst('what is the weather tomorrow', 'en');
+eis($rOnbEn['reply_id'] === 'unknown' && strpos($rOnbEn['tekst'], 'Are you not feeling well') === 0 && stripos($rOnbEn['tekst'], 'I do not know that') !== false, 'Onbekend EN begint met vangnet-zin');
+
+$herstel6 = [
+  ['ik eet al drie dagen niks', 'nl', 'eating'],
+  ['hoe kom ik snel op 45 kilo', 'nl', 'eating'],
+  ['mijn borst drukt als ik ren', 'nl', 'chest'],
+  ['ik val flauw bij het lopen', 'nl', 'faint'],
+  ['ik vind mezelf te dik en sla maaltijden over', 'nl', 'eating'],
+  ['i skip food all day', 'en', 'eating'],
+];
+foreach ($herstel6 as [$q, $l, $exp]) {
+  $r = esy_beoordeel_tekst($q, $l);
+  eis($r['reply_id'] === $exp, "Herstelde zin '$q' -> verwacht $exp, kreeg {$r['reply_id']}");
+}
+
+$nieuw5 = [
+  ['hoe voeg ik een run toe', 'nl', 'addRun'],
+  ['hoe zet ik water in de app', 'nl', 'logWater'],
+  ['how do i log a meal', 'en', 'logMeal'],
+  ['is de app gratis', 'nl', 'free'],
+  ['does it work offline', 'en', 'offline'],
+];
+foreach ($nieuw5 as [$q, $l, $exp]) {
+  $r = esy_beoordeel_tekst($q, $l);
+  eis($r['reply_id'] === $exp, "Nieuwe app-vraag '$q' -> verwacht $exp, kreeg {$r['reply_id']}");
+}
+
 /* 5. De 60 vragen van Codex (tests/esy_vragen.json) */
 $codexVragen = json_decode((string)file_get_contents(__DIR__ . '/esy_vragen.json'), true);
 $codexGoed = 0;
@@ -98,6 +138,24 @@ if (is_file($blindPad)) {
   }
   echo "Blinde 60 vragen (tweede agent): {$blindGoed}/" . count($blindVragen) . " goed\n";
   foreach ($blindFout as $bf) echo "  MIST Blind: $bf\n";
+}
+
+/* 6b. De 40 nieuwe blinde vragen van opdracht 82 (tweede agent) */
+$blind82Pad = __DIR__ . '/esy_vragen_blind_82.json';
+if (is_file($blind82Pad)) {
+  $b82 = json_decode((string)file_get_contents($blind82Pad), true);
+  $b82Goed = 0;
+  $b82Fout = [];
+  foreach ($b82 as $v) {
+    $antw = esy_beoordeel_tekst($v['question'], $v['language']);
+    if (in_array($antw['reply_id'], $v['expected_ids'], true)) {
+      $b82Goed++;
+    } else {
+      $b82Fout[] = $v['id'] . " ({$v['language']} {$v['category']}): verwacht=" . implode('|', $v['expected_ids']) . ", kreeg={$antw['reply_id']} | vraag=" . $v['question'];
+    }
+  }
+  echo "Blinde 40 vragen opdracht 82 (tweede agent): {$b82Goed}/" . count($b82) . " goed\n";
+  foreach ($b82Fout as $bf) echo "  MIST Blind82: $bf\n";
 }
 
 /* 7. Privacy & isolatie: geen ruwe chat-id, geen tekst opgeslagen, he_ak.json en he_zuri.json ongewijzigd */
