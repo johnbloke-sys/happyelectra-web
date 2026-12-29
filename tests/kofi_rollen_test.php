@@ -293,4 +293,91 @@ eis(kofi_rol('5003', false, 'kofi') === 'junior', 'Kapot bestand dwingt altijd J
 $pKapot = $payload('5003', 'kofi', false, 'Hoe open ik de behuizing?');
 eis(strpos($pKapot, $W_BOUWER) === false && strpos($pKapot, $W_SENIOR) === false, 'Bij kapot bestand geen interne kennis naar Google');
 
+// 8. Opdracht 75: labels, gesplitste kennis, bouwer.json, live steden/rekenhart, cache-prefix, 4 zinnen, Kennisproef
+$ctrl = ak_kennis_controle();
+eis($ctrl['ok'] === true && empty($ctrl['zonder_label']) && empty($ctrl['ongeldig_label']) && empty($ctrl['overbodig_label']),
+  'Alle stukken in nl.txt en koken.json hebben een geldig label in kennis/labels.json');
+
+// Nieuw stuk zonder label gaat naar geen enkele bot en de controle meldt het
+$nepNl = $tmpDir . '/nl_extra.txt';
+$nepKo = $tmpDir . '/ko_extra.json';
+file_put_contents($nepNl, file_get_contents(__DIR__ . '/../kennis/nl.txt') . "\n\n### GEHEIM_ONBEKEND_STUK_75\nDeze zin mag naar geen enkele bot.\n");
+$koArr = json_decode(file_get_contents(__DIR__ . '/../kennis/koken.json'), true);
+$koArr[] = ['Vraag' => 'ONBEKENDE_VRAAG_75', 'Kort antwoord' => 'ONBEKEND_ANTWOORD_75', 'Wie vertelt het?' => 'Ama'];
+file_put_contents($nepKo, json_encode($koArr, JSON_UNESCAPED_UNICODE));
+$ctrlNep = ak_kennis_controle($nepNl, $nepKo);
+eis($ctrlNep['ok'] === false && count($ctrlNep['zonder_label']) === 2, 'Controle meldt beide nieuwe stukken zonder label');
+$optNep = ['nl' => $nepNl, 'koken' => $nepKo];
+foreach (['ama', 'kofi'] as $c) {
+  $kNep = ak_kennis_voor(['coach' => $c, 'chat' => '5001', 'wa' => null], true, $optNep);
+  eis(strpos($kNep, 'GEHEIM_ONBEKEND_STUK_75') === false && strpos($kNep, 'ONBEKENDE_VRAAG_75') === false,
+    "Onbekend stuk zonder label gaat NIET naar $c");
+}
+
+// De 2 bouwerstukken (kabel + draaiknop) niet naar Ama en niet naar Kofi Junior; nepkoper, stekker, tafeltje wel openbaar
+$kAma = ak_kennis_voor(['coach' => 'ama', 'chat' => '5001', 'wa' => null], false);
+$kKofi = ak_kennis_voor(['coach' => 'kofi', 'chat' => '5001', 'wa' => null], false);
+eis(strlen($kKofi) < strlen($kAma) * 0.65, 'Kofi Junior krijgt aanzienlijk kleinere openbare kennis dan Ama');
+foreach (['Welke kabel hoort erin?', 'Hoe test je de draaiknop?'] as $bv) {
+  eis(strpos($kAma, $bv) === false, "Bouwerstuk '$bv' niet naar Ama");
+  eis(strpos($kKofi, $bv) === false, "Bouwerstuk '$bv' niet naar Kofi Junior");
+}
+foreach (['Hoe herken ik nepkoper?', 'Welke stekker en welk stopcontact in Ghana?', 'Hoe groot is het houten tafeltje?'] as $ov) {
+  eis(strpos($kAma, $ov) !== false && strpos($kKofi, $ov) !== false, "Openbaar stuk '$ov' wel naar Ama en Kofi Junior");
+}
+
+// Klaargezet kennis_intern/bouwer.json klopt met kofi_kennis_laag('bouwer')
+copy(__DIR__ . '/../kennis_intern/bouwer.json', $tmpDir . '/kennis_intern/bouwer.json');
+$bwLaag = kofi_kennis_laag('bouwer');
+eis(strpos($bwLaag, 'Welke kabel hoort erin?') !== false && strpos($bwLaag, 'Hoe test je de draaiknop?') !== false,
+  'kennis_intern/bouwer.json wordt netjes gelezen door kofi_kennis_laag(bouwer)');
+
+// Live vergoedingen en prijzen uit steden.js + rekenhart.js + ak_getallen_ok()
+eis(strpos($kAma, 'Erf-tip: past deze binnenplaats | vergoeding GH₵ 6') !== false, 'Kumasi Erf-tip live uit steden.js');
+eis(strpos($kAma, 'GH₵ 2,142 per kWh') !== false && strpos($kKofi, 'GH₵ 2,142 per kWh') !== false, 'Kumasi stroomprijs live uit steden.js voor Ama en Kofi');
+eis(strpos($kAma, 'GH₵ 48,62') !== false && strpos($kKofi, 'GH₵ 48,62') !== false, 'Alles-Koker huur live uit rekenhart.js voor Ama en Kofi');
+eis(ak_getallen_ok('In Kumasi is de vergoeding voor een erf-tip GH₵ 6 en de stroomprijs ongeveer GH₵ 2,142 per kWh.', $kAma, 'nl'),
+  'Getallencontrole werkt met live bedragen uit steden.js (NL)');
+eis(ak_getallen_ok('In Kumasi the fee for a compound tip is GH₵ 6 and electricity is about GH₵ 2.142 per kWh.', $kAma, 'en'),
+  'Getallencontrole werkt met live bedragen uit steden.js (EN)');
+eis(!ak_getallen_ok('De vergoeding is GH₵ 98765.', $kAma, 'nl'), 'Getallencontrole weigert verzonnen bedrag');
+
+// Korting bij Google: vaste kennis-prefix is per bot byte-voor-byte identiek over talen, tonen, kanalen en met/zonder taakhulp
+$prefixAma = "KENNIS (alleen bronmateriaal)\n" . $kAma;
+$prefixKofi = "KENNIS (alleen bronmateriaal)\n" . $kKofi;
+foreach (['nl', 'en', 'fr', 'es', 'sw'] as $tl) {
+  foreach (['warm', 'direct'] as $st) {
+    foreach ([false, true] as $wa) {
+      foreach ([false, true] as $hulp) {
+        $vA = ['chat' => '5001', 'coach' => 'ama', 'wa' => $wa ? ['sleutel' => '1'] : null, 'stijl' => $st, 'L' => $tl, 'hist' => [], 'taak' => '', 'stem' => null, 'vraag' => 'Test'];
+        $sysA = ak_opdracht($vA, ak_kennis_voor($vA, $hulp), '')['systemInstruction']['parts'][0]['text'];
+        eis(strncmp($sysA, $prefixAma, strlen($prefixAma)) === 0, "Ama Google-prefix identiek ($tl/$st/wa=" . ($wa ? 1 : 0) . "/hulp=" . ($hulp ? 1 : 0) . ")");
+        $vK = ['chat' => '5001', 'coach' => 'kofi', 'wa' => $wa ? ['sleutel' => '1'] : null, 'stijl' => $st, 'L' => $tl, 'hist' => [], 'taak' => '', 'stem' => null, 'vraag' => 'Test'];
+        $sysK = ak_opdracht($vK, ak_kennis_voor($vK, $hulp), '')['systemInstruction']['parts'][0]['text'];
+        eis(strncmp($sysK, $prefixKofi, strlen($prefixKofi)) === 0, "Kofi Google-prefix identiek ($tl/$st/wa=" . ($wa ? 1 : 0) . "/hulp=" . ($hulp ? 1 : 0) . ")");
+      }
+    }
+  }
+}
+
+// 4 herstelde gewone zinnen (opdracht 75 punt 6)
+foreach ([
+  'Ik wil mijn accu vervangen, wat kost een nieuwe?',
+  'Who will replace the battery when it is old?',
+  'De verwarmingsplaat is vies, hoe maak ik hem schoon?',
+  'Wordt de zekering gratis vervangen door jullie?'
+] as $z4) {
+  eis(!kofi_junior_vraagt_bouw($z4), "Herstelde gewone zin mag NIET geblokkeerd worden: $z4");
+}
+
+// Kennisproef (100 vragen opdracht 70) in ak_proef.php
+require_once __DIR__ . '/../wash/ak_proef.php';
+$stProef = akp_status();
+eis($stProef['kennis_vragen'] === 100, 'Kennisproef bevat precies 100 testvragen uit opdracht 70');
+eis($stProef['kennis_google_max'] > 0 && $stProef['kennis_google_max'] <= 200, 'Kennisproef max Google-aanroepen klopt (' . $stProef['kennis_google_max'] . ')');
+foreach (AK_MODELLEN as $m) {
+  eis(isset($stProef['kennis_kosten'][$m]) && $stProef['kennis_kosten'][$m] > 0, "Kennisproef kostenschatting aanwezig voor $m");
+}
+
 echo "OK: $passed controles geslaagd | Woordenlijst: gewoon geblokkeerd $wlGewoonGeblokkeerd/30, bouw gevangen $wlBouwGevangen/30 | Hele weg (met nep-AI kind=bouw): gewoon door $aiGewoonDoor/30, bouw vaste tekst $aiBouwVasteTekst/30 | 0 lekken.\n";
+

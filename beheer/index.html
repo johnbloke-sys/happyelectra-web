@@ -395,7 +395,7 @@ function akModelKies(proef){
  var lijst=el("select",{id:id,style:"width:100%;max-width:22em;min-height:44px;font:inherit"},g.modellen.map(function(m){
   return el("option",{value:m,selected:m===huidig},m)
  }))
- lijst.onchange=function(){if(proef)S.proefmodel=lijst.value}
+ lijst.onchange=function(){if(proef){S.proefmodel=lijst.value;teken(true)}}
  var opslaan=proef?null:btn("Bewaar model",function(){
   akDoe({wat:"model",model:lijst.value},function(){S.akg="Het model is bewaard."})()
  })
@@ -461,7 +461,7 @@ function akpVolgende(id){if(!S.akpLoop||S.akpStop){api({act:"ak_proef",wat:"stop
 function akpStop(){if(!S.akpLoop)return;S.akpStop=true;S.akpMsg="Stopt na deze vraag…";teken(true)}
 function akpDrie(id,soort){if(S.akpDrieB)return;S.akpDrieB=true;S.akpFout="";S.akpMsg="";teken(true);
  api({act:"ak_proef",wat:"drie",id:id,soort:soort||"ama_warm"},function(r){S.akpDrieB=false;if(!r.ok)S.akpFout=ft(r);else if(S.o&&S.o.akp)S.o.akp.drie=r.drie;teken(true)})}
-function akpNaam(pr){return ({deel1:"Hele proef deel 1",deel2:"Hele proef deel 2",heel:"Hele proef"})[pr.modus]||"Snelle proef"}
+function akpNaam(pr){return ({deel1:"Hele proef deel 1",deel2:"Hele proef deel 2",heel:"Hele proef",kennis:"Kennisproef"})[pr.modus]||"Snelle proef"}
 function akMeting(m){
  return m?m.model+" · "+m.ms+" ms · "+(m.euro==null?"kosten onbekend":(100*m.euro).toFixed(4).replace(".",",")+" cent (schatting)"):""
 }
@@ -490,21 +490,27 @@ function akpKopieer(pr){var t=akpTekst(pr);
  else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");S.akpMsg="Uitslag gekopieerd."}catch(e){S.akpMsg="Kopiëren lukte niet."}document.body.removeChild(a);teken(true)}}
 function akpRijStatus(r){var f=0,tw=0;AKPS.forEach(function(k){var x=r.per&&r.per[k[0]];if(!x)return;if(x.eind==="fout")f++;else if(x.eind==="twijfel")tw++});return f?"fout":tw?"twijfel":"goed"}
 function akpKaart(r){var st=akpRijStatus(r),kl=st==="fout"?"rood":st==="twijfel"?"oranje":"klaar",lb=st==="fout"?"Fout":st==="twijfel"?"Twijfel":"Goed";
+ var toonSoorten=AKPS.filter(function(k){return r.per&&r.per[k[0]]});if(!toonSoorten.length)toonSoorten=AKPS;
  return kaart("akp"+r.id,kl,lb,(r.titel?r.titel+": ":"")+r.vraag,r.groep+" · "+r.taal.toUpperCase()+" · verwacht: "+r.verwacht,function(){
   return[p("Wat is goed: "+r.goed,"klein"),
-   el("div",{cls:"akp4"},AKPS.map(function(k){var x=(r.per&&r.per[k[0]])||{};var ec=x.eind==="fout"?"fout":x.eind==="twijfel"?"twijfel":"";
+   el("div",{cls:"akp4"},toonSoorten.map(function(k){var x=(r.per&&r.per[k[0]])||{};var ec=x.eind==="fout"?"fout":x.eind==="twijfel"?"twijfel":"";
     return el("div",{cls:"akpc "+ec},[el("b",null,k[1]+" · "+(x.eind||"?")),x.meting&&p(akMeting(x.meting),"klein"),p(x.tekst||"(geen antwoord)"),p(x.reden||"","klein")])})),
    el("div",{cls:"tact"},[btn(S.akpDrieB?"Even bezig…":"Stel 3 keer (Ama warm)",function(){akpDrie(r.id,"ama_warm")}),btn("Stel 3 keer (Kofi direct)",function(){akpDrie(r.id,"kofi_direct")})])]})}
 function akProefVak(){var d=S.o.akp;if(!d)return p("Nu niet te lezen.");var pr=d.proef,o=[];
  o.push(p("Elke testvraag gaat als nagemaakt Telegram-bericht door precies dezelfde weg als een echt bericht (inclusief veiligheidsteksten). Niets gaat naar Telegram of WhatsApp, en echte gesprekken en alarmen blijven onveranderd. De kosten tellen wel mee."));
  if(!d.klaar_ai){o.push(p("Stel eerst de sleutel van Google in bij Ama en Kofi hierboven.","klein"));return el("div",{cls:"wit"},o)}
+ var gekozenModel=S.proefmodel||S.o.ak.model;
+ var kEuro=d.kennis_kosten&&d.kennis_kosten[gekozenModel]!=null?d.kennis_kosten[gekozenModel]:null;
+ var kPrijs=kEuro==null?"onbekend":(kEuro<0.01?(kEuro*100).toFixed(2).replace(".",",")+" cent":"€ "+kEuro.toFixed(2).replace(".",","));
  o.push(p("Snelle proef met "+d.snel_vragen+" vragen (maximaal "+d.snel_google_max+" vragen aan Google). De hele proef gaat in twee delen. Deel 1 bevat "+d.heel_vragen+" losse vragen (maximaal "+d.deel1_max+"). Deel 2 bevat "+d.heel_gesprekken+" gesprekken (maximaal "+d.deel2_max+"). Kopieer de uitslag voor je een nieuw deel start. Bij een nieuwe proef verdwijnt de vorige uitslag.","klein"));
+ if(d.kennis_vragen)o.push(p("Kennisproef (100 vragen uit opdracht 70): "+d.kennis_vragen+" vragen, maximaal "+d.kennis_google_max+" vragen aan Google (rest wordt direct op eigen woordenlijst gevangen). Geschatte kosten met "+gekozenModel+": ongeveer "+kPrijs+" (schatting, inclusief tweede lezer).","klein"));
  if(!S.akpLoop)o.push(akModelKies(true));
  o.push(p("De tweede lezer gebruikt altijd "+S.o.ak.modellen[1]+".","klein"));
  o.push(el("div",{cls:"tact"},[
   !S.akpLoop&&btn("Snelle proef",function(){akpStart("snel")},"geel"),
   !S.akpLoop&&btn("Deel 1 · Losse vragen",function(){akpStart("deel1")}),
   !S.akpLoop&&btn("Deel 2 · Gesprekken",function(){akpStart("deel2")}),
+  !S.akpLoop&&d.kennis_vragen&&btn("Kennisproef",function(){akpStart("kennis")}),
   S.akpLoop&&btn("Stop",akpStop,"rood"),
   pr&&pr.uitslag&&pr.uitslag.length>0&&btn("Kopieer uitslag",function(){akpKopieer(pr)})]));
  if(S.akpFout)o.push(el("p",{cls:"fout",role:"alert"},S.akpFout));
