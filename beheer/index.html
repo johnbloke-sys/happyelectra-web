@@ -535,6 +535,7 @@ function akProefVak(){var d=S.o.akp;if(!d)return p("Nu niet te lezen.");var pr=d
 function esyDoe(b,na){return function(){if(S.esyb)return;S.esyb=true;S.esyf="";teken(true);api(Object.assign({act:"esy"},b),function(r){S.esyb=false;if(r.ok){S.o.esy=r.esy;S.zeker="";if(na)na(r)}else S.esyf=ft(r);teken(true)})}}
 function esyVak(){var e=S.o&&S.o.esy;if(!e)return el("div",{cls:"wit"},p("Esy-gegevens konden niet geladen worden.","klein"));
  var o=[];
+ if(!e.aan)o.push(p("Esy geeft geen antwoord tot je op Esy aan tikt. Berichten van daarvoor komen niet meer aan."));
  if(!e.bot){
   o.push(p("Esy staat standaard uit. Plak hieronder de sleutel van een eigen Telegram-bot voor Esy. De sleutel komt nooit terug in beeld en nooit in GitHub."));
   o=o.concat(akVeld("esyt","Sleutel van de Esy-bot",true),[el("div",{cls:"tact"},btn("Bewaar sleutel",function(){var t=(S.esyt||"").trim();if(t)esyDoe({wat:"bot",t:t},function(){S.esyt=""})()},"geel"))]);
@@ -559,6 +560,7 @@ function esyVak(){var e=S.o&&S.o.esy;if(!e)return el("div",{cls:"wit"},p("Esy-ge
 function zuriDoe(b,na){return function(){if(S.zurib)return;S.zurib=true;S.zurif="";teken(true);api(Object.assign({act:"zuri"},b),function(r){S.zurib=false;if(r.ok){S.o.zuri=r.zuri;S.zeker="";if(na)na(r)}else S.zurif=ft(r);teken(true)})}}
 function zuriVak(){var z=S.o&&S.o.zuri;if(!z)return el("div",{cls:"wit"},p("Zuri-gegevens konden niet geladen worden.","klein"));
  var o=[],ROLN={kandidaat:"Kandidaat",data_collector:"Data Collector",hub_operator:"Hub Operator","":"Geen rol"};
+ if(!z.aan)o.push(p("Zuri geeft geen antwoord tot je op Zuri aan tikt. Berichten van daarvoor komen niet meer aan."));
  if(!z.bot){
   o.push(p("Zuri staat standaard uit. Plak hieronder de sleutel van een eigen Telegram-bot voor Zuri. De sleutel komt nooit terug in beeld en nooit in GitHub."));
   o=o.concat(akVeld("zurit","Sleutel van de Zuri-bot",true),[el("div",{cls:"tact"},btn("Bewaar sleutel",function(){var t=(S.zurit||"").trim();if(t)zuriDoe({wat:"bot",t:t},function(){S.zurit=""})()},"geel"))]);
