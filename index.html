@@ -1,5 +1,11 @@
 <!doctype html><html><head>
 <script>/* 0.261: deel-adres ?scherm=... opent het juiste scherm */(function(){try{var q=new URLSearchParams(location.search),k=q.get('scherm');if(k&&!location.hash){q.delete('scherm');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+'#'+k.replace(/[^a-z0-9\/_-]/gi,''));}}catch(_){}})();</script><meta charset=utf8>
+<script>
+function contactTaal(en,fr,es,sw){
+ const l=window.curUILang?.();
+ return ({fr,es,sw,su:fr})[l]||en;
+}
+</script>
 <script src="interface/profiel.js?v=0.428"></script><meta name="google" content="notranslate"><meta name=viewport content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* 17-11-2026 19:10: wasrollen zitten in de wasknop; wasknop en Data Collector-aanmelding even opvallend */
 #rolegroups .role[data-r="mama_was"],#rolegroups .role[data-r="helper"],#rolegroups .role[data-r="wiewast"],#rolegroups .role[data-r="wasvrouw"],#rolegroups .role[data-r="mama"]{display:none!important}
@@ -1237,8 +1243,8 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
    +'<p>'+(N?'Zoek je een concreet, lokaal verankerd pilotproject in een van onze 8 steden — bijvoorbeeld voor een binnenplaats, vrouwenorganisatie, schoolkeuken of resultaatgerichte medefinanciering? Ook <b>Nederlandse scholen en jongerengroepen</b> kunnen direct meebouwen (3D-tekenen, meten en techniek). Neem gerust contact op met John.':'Looking for a concrete, locally anchored pilot in one of our 8 cities — for example for a compound, women’s organisation, school kitchen or results-based co-financing? <b>Dutch schools and youth groups</b> can also build along right away (3D drawing, measuring and engineering). Feel free to contact John.')+'</p>'
    +'<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">'
    +'<a class="btn" href="https://t.me/JohnHappyElectraAfrica" target="_blank" rel="noopener" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none"><span class="hico hico-ballon" aria-hidden="true"></span>Telegram</a>'
-   +'<a class="btn primary" href="https://wa.me/31623164839?text='+encodeURIComponent(N?'Hoi John, ik wil graag kennismaken over een mogelijke samenwerking (gemeente, school, organisatie of fonds) met Hi Happy Electra.':'Hi John, I would like to connect about a possible partnership (municipality, school, organisation or fund) with Hi Happy Electra.')+'" target="_blank" rel="noopener" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none"><span class="hico hico-ballon" aria-hidden="true"></span>WhatsApp</a>'
-   +'<a class="btn" href="mailto:happyelectra.africa@gmail.com?subject='+encodeURIComponent(N?'Samenwerking Hi Happy Electra (organisatie / fonds)':'Partnership Hi Happy Electra (organisation / fund)')+'" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none">'+'<span class="hico hico-envelop" aria-hidden="true"></span>'+(N?'E-mail':'Email')+'</a>'
+   +'<a class="btn primary" href="https://wa.me/31623164839?text='+encodeURIComponent(N?'Hoi John, ik wil graag kennismaken over een mogelijke samenwerking (gemeente, school, organisatie of fonds) met Hi Happy Electra.':contactTaal('Hi John, I would like to connect about a possible partnership (municipality, school, organisation or fund) with Hi Happy Electra.','Bonjour, je souhaite discuter d’un partenariat avec Hi Happy Electra (commune, école, organisation ou fonds).','Hola, quisiera hablar de una colaboración con Hi Happy Electra (municipio, escuela, organización o fondo).','Habari, ningependa kuzungumzia ushirikiano na Hi Happy Electra (manispaa, shule, shirika au mfuko).'))+'" target="_blank" rel="noopener" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none"><span class="hico hico-ballon" aria-hidden="true"></span>WhatsApp</a>'
+   +'<a class="btn" href="mailto:happyelectra.africa@gmail.com?subject='+encodeURIComponent(N?'Samenwerking Hi Happy Electra (organisatie / fonds)':contactTaal('Partnership Hi Happy Electra (organisation / fund)','Partenariat avec Hi Happy Electra','Colaboración con Hi Happy Electra','Ushirikiano na Hi Happy Electra'))+'" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none">'+'<span class="hico hico-envelop" aria-hidden="true"></span>'+(N?'E-mail':'Email')+'</a>'
    +'</div></section>';
   return h;
  }
@@ -1281,7 +1287,8 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
 
   var isEur=false; try{ isEur=N||(window.__cur&&window.__cur()==='eur'); }catch(e){} if(!N&&wCity==='kumasi'&&!(window.__cur&&window.__cur()==='eur')) isEur=false;
   function wGhs(v){ var koers=window.RKK(); return isEur ? ('€ '+(Math.round((v/koers)*100)/100).toLocaleString(N?'nl-NL':'en-GB',{minimumFractionDigits:v%koers?2:0,maximumFractionDigits:2})) : ('GH₵ '+v.toLocaleString(N?'nl-NL':'en-GB')); }
-  var wCity=window.__workCity||'';
+  var metaalStad=new URLSearchParams(location.search).get('metaal');
+  var wCity=window.__workCity||(Object.hasOwn(HE_STEDEN.lijst,metaalStad)?metaalStad:'');
   if(!wCity){ try{ var cb=document.querySelector('#cityseg button[aria-pressed="true"]'); if(cb&&cb.dataset.c) wCity=cb.dataset.c; }catch(e){} }
   var _lg=ul();
   function T4(nl,en,fr,es){ if(_lg==='nl')return nl; if(_lg==='fr')return fr; if(_lg==='es')return es; if(_lg!=='en'&&window.__TRL&&window.__TRL[_lg]&&typeof window.TRX==='function'){ var x=window.TRX(en,_lg); if(x){ var a=(String(en).match(/^\s*/)||[''])[0], z=(String(en).match(/\s*$/)||[''])[0]; return a+x+z; } } return en; }
@@ -1401,7 +1408,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
       stappen:["Kagua muundo wote.", "Kagua aina na unene wa nyenzo.", "Kagua matundu na bolti.", "Kagua mota na springi.", "Ni sehemu gani nzito sana au dhaifu sana?", "Ni nini kinaweza kugharimu kidogo zaidi?", "Unaona hatari wapi?"]},
   };
   const taalMetaal=_lg, mt=metaalTekst[taalMetaal==='su'?'fr':taalMetaal]||metaalTekst.en;
-  const vakBedrag=v=>C.sym+' '+v.toLocaleString(locFmt,{maximumFractionDigits:2});
+  const vakBedrag=v=>C.sym+' '+( ['GNF','FCFA','USh','RWF'].includes(C.sym) ? Math.ceil(v) : Math.ceil(v*100)/100 ).toLocaleString(locFmt,{maximumFractionDigits:2});
   const vak=HE_STEDEN.uur(wCity).vak, metaal=document.createElement('details');
   metaal.className="tticket"; metaal.style.cssText="display:block;padding:10px"; metaal.translate=false; metaal.id='metaaltaak';
   function voegMetaal(tag,zin){
@@ -1433,6 +1440,10 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
     a.target='_blank'; a.rel='noopener';
   }
   tb.appendChild(metaal);
+  if(metaalStad===wCity && location.hash==='#work-with-us'){
+    metaal.open=true;
+    requestAnimationFrame(()=>metaal.scrollIntoView({block:'start'}));
+  }
   var cards=[
    {id:'aanmeld',num:'',cls:'',amt:T4('Tot ','Up to ','Jusqu’à ','Hasta ')+wL(C.tot),meta:C.pay+T4(' · elk ticket incl. telefoondata ('+wL(C.dS)+'–'+wL(C.dL)+')',' · every ticket incl. phone data ('+wL(C.dS)+'–'+wL(C.dL)+')',' · chaque tâche inclut les données mobiles ('+wL(C.dS)+'–'+wL(C.dL)+')',' · cada tarea incluye datos móviles ('+wL(C.dS)+'–'+wL(C.dL)+')'),
     t:T4('Data Collector in ','Data Collector in ','Enquêteur / Enquêtrice à ','Data Collector en ')+cKort+' <small class="tcode">· DC-T0 – DC-T7</small>',
@@ -1588,7 +1599,8 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
  var b3=document.getElementById('bb-3d'); 
  /* 21-11-2026: 3D-pagina opent in een scherm boven de pagina (claude.ai blokkeert 3d.html als eigen tabblad) */
  var D3=null; var D3_SL={pers:'press',was:'washer',naai:'sewing-hub',besch:'all-protector',start:'all-cooker-start',prem:'all-cooker-premium',kist:'sun-cooker',tap:'suntap'}; function open3d(h,force){ if(window.__heRouter&&!window.__heRouter.busy()) window.__heRouter.push(h&&D3_SL[h]?('3d/'+D3_SL[h]):'3d'); var mkOv=function(){ var old0=document.getElementById('d3ov'); if(old0) old0.remove(); var o=document.createElement('div'); o.id='d3ov'; o.dataset.m=h||''; o.style.cssText='position:fixed;inset:0;z-index:100000;background:#fff;display:flex;flex-direction:column'; var bar=document.createElement('div'); bar.style.cssText='flex:none;padding:8px 10px;background:#eef2ff;border-bottom:1px solid #9aa7b8;display:flex;justify-content:flex-start'; var x=document.createElement('button'); x.type='button'; x.textContent=(nl()?'◀ Terug':'◀ Back'); x.style.cssText='font:inherit;font-weight:700;min-height:44px;padding:0 16px;border:2px solid #1e293b;border-radius:12px;background:#fff;color:#1e293b'; var cl=function(){ if(window.__heRouter&&!window.__heRouter.busy()&&/^3d(\/|$)/.test(window.__heRouter.cur())){ window.__heRouter.back(); return; } if(o.parentNode)o.parentNode.removeChild(o); document.body.style.overflow=''; }; x.onclick=cl; bar.appendChild(x); o.appendChild(bar); document.body.appendChild(o); document.body.style.overflow='hidden'; return o; }; var tx=function(s){ var o=mkOv(); var f=document.createElement('iframe'); f.style.cssText='flex:1;border:0;width:100%'; f.setAttribute('title','3D'); var _lg=lg(); s=s.replace(/location\.hash\.slice\(1\)/g,'(window.__H||"")').replace('history.replaceState(null,"","#"+b.dataset.m);','try{history.replaceState(null,"","#"+b.dataset.m)}catch(_){}').replace('<head>','<head><script>window.__H='+JSON.stringify(h||'')+';window.__LANG='+JSON.stringify(_lg)+';<\/script>'); f.srcdoc=s; o.appendChild(f); }; if(!force&&!D3&&window.HE_PROFIEL&&window.HE_PROFIEL.weinig&&window.HE_PROFIEL.weinig()){ var o=mkOv(), g=document.createElement('div'); g.className='he-ld-gate'; var _l=lg(); var gm={nl:'Weinig data staat aan. 3D laden kost ongeveer 1,6 MB.',en:'Low data is on. Loading 3D uses about 1.6 MB.',fr:'Peu de données est activé. Charger la 3D utilise environ 1,6 Mo.',es:'Pocos datos está activado. Cargar 3D usa unos 1,6 MB.',sw:'Data kidogo imewashwa. Kupakia 3D kunatumia takriban MB 1.6.'}; var gb={nl:'Laad 3D (~1,6 MB)',en:'Load 3D (~1.6 MB)',fr:'Charger la 3D (~1,6 Mo)',es:'Cargar 3D (~1,6 MB)',sw:'Pakia 3D (~1.6 MB)'}; var p=document.createElement('p'); p.textContent=gm[_l]||gm.en; var bt=document.createElement('button'); bt.type='button'; bt.textContent=gb[_l]||gb.en; bt.onclick=function(){ open3d(h,true); }; g.appendChild(p); g.appendChild(bt); o.appendChild(g); return; } if(D3){ tx(D3); } else { fetch('3d.html?v=0.428').then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(s){ D3=s; tx(s); }).catch(function(){ var m={nl:'Dit werkt nog niet zonder internet. Probeer het opnieuw als je weer internet hebt.',en:'This does not work without internet yet. Try again when you are back online.',fr:'Ceci ne fonctionne pas encore sans internet. Réessayez quand vous aurez de nouveau internet.',es:'Esto todavía no funciona sin internet. Inténtalo de nuevo cuando tengas internet.',sw:'Hii bado haifanyi kazi bila intaneti. Jaribu tena ukipata intaneti.',tw:'Intanɛt nni hɔ a, eyi nnya nyɛ adwuma. San sɔ hwɛ berɛ a wowɔ intanɛt.',su:'Yi mu walima fɔlɔ xa ɛntɛrɛnɛti mu na. A matɔ sɔnɔn xa ɛntɛrɛnɛti na.'}; tx('<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;padding:32px 20px;font:700 17px/1.5 system-ui,sans-serif;text-align:center;color:#1d2433"><p role="status">'+(m[lg()]||m.en)+'</p></body></html>'); }); } }
- function openWorkshops(){ if(window.__heRouter&&!window.__heRouter.busy()) window.__heRouter.push('workshops'); var old0=document.getElementById('wsov'); if(old0) old0.remove(); var o=document.createElement('div'); o.id='wsov'; o.style.cssText='position:fixed;inset:0;z-index:100000;background:#fbf7ef;display:flex;flex-direction:column'; var bar=document.createElement('div'); bar.style.cssText='flex:none;padding:8px 10px;background:#fff6df;border-bottom:3px solid #1b1433;display:flex;justify-content:flex-start;align-items:center;gap:10px'; var x=document.createElement('button'); x.type='button'; x.textContent=(nl()?'◀ Terug':'◀ Back'); x.style.cssText='font:inherit;font-weight:700;min-height:44px;padding:0 16px;border:2px solid #1b2030;border-radius:12px;background:#fff;color:#1b2030;cursor:pointer'; var cl=function(){ if(window.__heRouter&&!window.__heRouter.busy()&&window.__heRouter.cur()==='workshops'){ window.__heRouter.back(); return; } if(o.parentNode)o.parentNode.removeChild(o); document.body.style.overflow=''; }; x.onclick=cl; bar.appendChild(x); var f=document.createElement('iframe'); f.style.cssText='flex:1;border:0;width:100%'; f.setAttribute('title','Happy Electra Workshops'); f.src='workshops/index.html?lang='+encodeURIComponent(lg()); o.appendChild(bar); o.appendChild(f); document.body.appendChild(o); document.body.style.overflow='hidden'; }
+ function openWorkshops(){ if(window.__heRouter&&!window.__heRouter.busy()) window.__heRouter.push('workshops'); var old0=document.getElementById('wsov'); if(old0) old0.remove(); var o=document.createElement('div'); o.id='wsov'; o.style.cssText='position:fixed;inset:0;z-index:100000;background:#fbf7ef;display:flex;flex-direction:column'; var bar=document.createElement('div'); bar.style.cssText='flex:none;padding:8px 10px;background:#fff6df;border-bottom:3px solid #1b1433;display:flex;justify-content:flex-start;align-items:center;gap:10px'; var x=document.createElement('button'); x.type='button'; x.textContent=(nl()?'◀ Terug':'◀ Back'); x.style.cssText='font:inherit;font-weight:700;min-height:44px;padding:0 16px;border:2px solid #1b2030;border-radius:12px;background:#fff;color:#1b2030;cursor:pointer'; var cl=function(){ if(window.__heRouter&&!window.__heRouter.busy()&&window.__heRouter.cur()==='workshops'){ window.__heRouter.back(); return; } if(o.parentNode)o.parentNode.removeChild(o); document.body.style.overflow=''; }; x.onclick=cl; bar.appendChild(x); var f=document.createElement('iframe'); f.style.cssText='flex:1;border:0;width:100%'; f.setAttribute('title','Happy Electra Workshops'); const keuze=document.querySelector('#cityseg button[aria-pressed="true"]');
+ f.src='workshops/index.html?lang='+encodeURIComponent(lg())+(keuze?'&stad='+encodeURIComponent(keuze.dataset.c):''); o.appendChild(bar); o.appendChild(f); document.body.appendChild(o); document.body.style.overflow='hidden'; }
  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href^="3d.html"]'); if(a){ e.preventDefault(); open3d((a.getAttribute('href').split('#')[1])||''); } },true);
  window.__open3d=open3d; if(b3) b3.onclick=function(e){ if(e&&e.preventDefault)e.preventDefault(); open3d(''); };
  window.__openMilieu=function(){ var r='';try{r=sessionStorage.getItem('he_regio2')||''}catch(e){} location.href='milieu/?lang='+encodeURIComponent(lg())+(r?'&voor='+r:''); };
@@ -2639,7 +2651,7 @@ function maakKnop(id,prefix){
     w.innerHTML='<span class="ql" id="'+inId+'" hidden>'+kl(id)+'</span><span class="val" data-v="'+id+'"></span><div class="opts" role="group" aria-labelledby="'+inId+'"></div><div class="chg" hidden></div><p class="gnote">'+Xl("<b>Zo werkt het:</b> de wasvrouw betaalt per teil een bedrag voor de wasmachine. Het idee is dat daarvan stap voor stap geld opzij gaat voor koken op stroom. Wij kunnen nog niets beloven: eerst bewijzen we dat het werkt.","<b>How it works:</b> the washerwoman pays an amount per tub for the washing machine. The idea is that part of it is slowly put aside for cooking on electricity. Nothing has been promised: first we prove that it works.")+'</p>';
     const _gp=[10,window.HE_P("pers"),window.HE_P("machine"),window.HE_P("plaats")], g=w.querySelector(".opts"), gh=CUR==="ghs", sym=gh?SYM():"€", std=gh?(city==="kumasi"?_gp.map(e=>Math.ceil(e*S.koers)):_gp.map(e=>lrnd(e*LR()))):_gp, toS=v=>gh?v/LR():v; let inp;
     const paint=()=>{ g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(Math.abs(toS(Number(x.dataset.val))-S[id])<1e-6))); };
-    std.forEach((v,gi)=>{ const b=document.createElement("button"); b.type="button"; b.innerHTML='<span class="gamt">'+sym+" "+nf(v,0)+'</span><span class="gdesc">'+GACT[gi][lang==="nl"?"nl":(lang==="tw"?"tw":"en")]+(gi?" ("+(NL()?"schatting van december 2026":TRX2("estimate of December 2026"))+")":"")+'</span>'; b.dataset.k=id; b.dataset.val=v; b.setAttribute("aria-pressed",String(Math.abs(toS(v)-S[id])<1e-6));
+    std.forEach((v,gi)=>{ const b=document.createElement("button"); b.type="button"; b.innerHTML='<span class="gamt" style="display:block;font-weight:bold;margin-bottom:4px">'+sym+" "+nf(v,0)+'</span><span class="gdesc">'+GACT[gi][lang==="nl"?"nl":(lang==="tw"?"tw":"en")]+(gi?" ("+(NL()?"schatting van december 2026":TRX2("estimate of December 2026"))+")":"")+'</span>'; b.style.cssText="display:block;border-radius:16px!important;white-space:normal;overflow-wrap:anywhere;min-width:0;max-width:100%;height:auto;min-height:44px"; b.dataset.k=id; b.dataset.val=v; b.setAttribute("aria-pressed",String(Math.abs(toS(v)-S[id])<1e-6));
       b.onclick=()=>{ S[id]=toS(v); if(inp) inp.value=""; track("knop",id,S[id]); paint(); update(); }; g.appendChild(b); });
     const inStd=std.some(v=>Math.abs(toS(v)-S[id])<1e-6), shown=inStd?"":(gh?Math.round(S[id]*LR()):S[id]);
     const lab=document.createElement("label"); lab.className="chip"; lab.style.cssText="display:inline-flex;align-items:center;gap:6px;cursor:text";
@@ -2711,7 +2723,6 @@ const ACTN={taal:["de Twi-teksten","the Twi texts"],zontap:["ZonTap","SunTap"],z
 function actSum(){ const A=ACT().filter(a=>jact.includes(a[0])); const bouw=A.reduce((x,a)=>x+a[4],0);
   return {A,bouw,maand:0,tot:bouw}; }
 function actUnit(a){ return Xl("per "+ACTN[a[1]][0],"per "+ACTN[a[1]][1],"per "+ACTN[a[1]][1]); }
-function actEur(x){ const r=Math.round(x*100)/100; return CUR==='ghs'?money(x):'€ '+nf(r,r%1?2:0); }
 function actAmt(a){ if(a[1]==="taal") return Xl("vergoeding in overleg met John","fee to be agreed with John","akatua a yɛbɛka ho nkɔmmɔ ne John"); return a[4]>0?'<b>'+jRg(a[4])+'</b> '+actUnit(a)+" "+Xl("(voor jouw werk)","(for your work)","(for your work)"):Xl("inbegrepen bij de andere taken","included in the other tasks","inbegrepen bij de andere taken"); }
 function renderActSum(){ const el=document.getElementById("actsum"); if(!el) return; const nl=NL(), A=actSum();
   if(!A.A.length){ el.innerHTML=Xl("Kies hierboven wat je wilt doen. Dan laten we zien wat je daarmee verdient.","Choose above what you want to do. Then we show what you earn with it.","Paw nea wopɛ sɛ woyɛ wɔ atifi hɔ. Afei yɛbɛkyerɛ nea wobɛnya."); return; }
@@ -2770,7 +2781,7 @@ function buildRoles(){
   { /* 0.405 (John 27-12): eigen knop voor vakmensen, opent de pagina voor bedrijven. Twi: Engels en Susu: Frans, tot iemand het nakijkt */
     const vt={nl:"Ik ben elektricien, monteur of bouwer",en:"I am an electrician, mechanic or builder",fr:"Je suis électricien, monteur ou constructeur",es:"Soy electricista, técnico o constructor",sw:"Mimi ni fundi umeme, fundi mitambo au mjenzi"};
     const vl=uiLang==="tw"?"en":(uiLang==="su"?"fr":uiLang), g=box.querySelector(".rolegroup.gh .roles"), na=g&&g.querySelector('[data-r="ondernemer"]');
-    if(g){ const v=document.createElement("button"); v.type="button"; v.className="role"; v.id="vakmanbtn"; v.dataset.r="vakman"; v.innerHTML='<span class="ic" aria-hidden="true">'+HIC.sleutel+'</span><span></span>'; v.lastChild.textContent=vt[vl]||vt.en; v.disabled=!cityPicked; v.onclick=()=>{ location.href="bedrijven/?lang="+encodeURIComponent(vl); }; if(na) na.after(v); else g.appendChild(v); } }
+    if(g){ const v=document.createElement("button"); v.type="button"; v.className="role"; v.id="vakmanbtn"; v.dataset.r="vakman"; v.innerHTML='<span class="ic" aria-hidden="true">'+HIC.sleutel+'</span><span></span>'; v.lastChild.textContent=vt[vl]||vt.en; v.disabled=!cityPicked; v.onclick=()=>{ location.href="bedrijven/?lang="+encodeURIComponent(vl)+"&stad="+encodeURIComponent(city); }; if(na) na.after(v); else g.appendChild(v); } }
   mk(t("nlL"),ROLES.nl,"","nlg");
  /* 28-10-2026: Nederlandse rollen ook in het Twi, zodat bedragen in euro kunnen */
   { const don=box.querySelector('.role[data-r="giver_gh"]')||null, don2=box.querySelector('.role[data-r="giver"]'); const txt=Xl("Geen geld? Met je tijd help je net zo goed. Er is al <b>"+nf(Math.round(S.dagen+pledged),0)+" dagen</b> in tijd gedoneerd.","No money? Your time helps just as much. <b>"+nf(Math.round(S.dagen+pledged),0)+" days</b> of time have already been donated.","Sika nni hɔ? Wo bere nso boa pii. Wɔde <b>"+nf(Math.round(S.dagen+pledged),0)+" nna</b> ama dedaw."); /* PAUZE 30-10-2026: notitie 'Geen geld? Met je tijd…' naast de doneerknop verwijderd (staat nog in het doelpaneel) */ }
@@ -2922,33 +2933,6 @@ function buildPrices(){ const box=document.getElementById("prices"); if(!box) re
   document.getElementById("pkprev").onclick=()=>pkShow(pkIdx-1); document.getElementById("pknext").onclick=()=>{ pkShow(pkIdx+1); track("knop","pakket",pkIdx+1); };
   const ch=nav.querySelector(".chips"); [1,2,3,4,5,6].forEach((j,k)=>{ const b=document.createElement("button"); b.type="button"; b.className="chip"; b.id="pkchip"+j; b.textContent=String(j); b.onclick=()=>{ pkShow(k); track("knop","pakket",j); }; ch.appendChild(b); });
   pkShow(pkIdx); }
-function updatePrices(R){ /* PKR wordt hieronder gevuld voor het verhaal */ const nl=NL(), s=R.s, k=s.koers, z=1-s.rkDeel/100, min=s.winMin/100, P=packages(R);
-  const hot=hotSave(s,R.flesChar), p3=s.rkHuur+R.rkStroom+R.nu*z, p6=2*s.rkHuur+2*R.rkStroom+R.nu*z*z;
-  const tot={1:R.heet,2:R.met,3:p3,4:s.rkHuur+R.heet+R.rkStroom+Math.max(0,R.nu*z-hot),5:P[4].p+R.rkStroom+R.blijft,6:p6};
-  const base={1:hot,2:R.nu,3:R.nu,4:R.nu,5:R.nu,6:R.nu};
-  const bwoOk=R.abonTot*s.betaalgraad/100>=R.lopend+R.f.afl;
-  let best=null; P.forEach(x=>{ const v=verdict(base[x.id],tot[x.id],min); x.v=v; });
-  const vp={}; P.forEach(x=>{ vp[x.id]=base[x.id]>0?(base[x.id]-tot[x.id])/base[x.id]:0; });
-  const sav={}; P.forEach(x=>{ sav[x.id]=base[x.id]-tot[x.id]; });
-  const qual=P.filter(x=>Math.round(vp[x.id]*100)>=1), stars={}; P.forEach(x=>{ stars[x.id]=Math.round(vp[x.id]*100)>=1?qual.filter(y=>sav[y.id]<=sav[x.id]+1e-9).length:0; });
-  PKR={P,tot,base,sav,vp}; const maxSt=Math.max(0,...Object.values(stars)), ST=n=>'<span class="hico hico-ster" aria-hidden="true"></span>'.repeat(n);
-  P.forEach(x=>{ const i=x.id, el=id=>document.getElementById("pk"+i+id); if(!el("n")) return;
-    el("n").innerHTML=i+". "+(nl?x.nl:(lang==="tw"?x.tw:x.en))+(stars[i]>0?" "+ST(stars[i])+(stars[i]===maxSt?Xl(" beste keuze"," best choice"," nea ɛdi mu"):""):"");
-    el("p").innerHTML=money(x.p*12/52)+'<small><b>'+Xl(" per week"," a week"," dapɛn biara")+'</b></small>';
-    el("i").textContent=x.in+(i===1&&R.flesHH>0?" "+Xl("Per thermosfles: ","Per thermos flask: ","Thermos biara: ")+money(R.heet/R.flesHH)+".":"");
-    el("v").className="vs "+(x.v[0]?"ok":"no"); el("v").textContent=Xl("Goedkoper dan nu? ","Cheaper than now? ","Ɛyɛ ɛboɔ so sene seesei? ")+x.v[1]+(i===1?Xl(" dan water warm maken met je huidige houtskool en gas."," than heating water with your current charcoal and gas."," sene sɛ wobɛhyew nsuo wɔ charcoal ne gas so."):".");
-    let fx=""; if(i===1) fx="";
-    if(i===2) fx=bwoOk?Xl("Voor de organisatie: genoeg voor de mama, het onderhoud en het potje (ja).","For the organisation: enough for the mama, maintenance and the pot (yes).","Ma the organisation: ɛso ma mama no, nsiesie ne potje no (aane)."):Xl("Voor de organisatie: nee, nog ca. "+money(R.lopend+R.f.afl-R.abonTot*s.betaalgraad/100)+" per gezin per maand te weinig.","For the organisation: no, still about "+money(R.lopend+R.f.afl-R.abonTot*s.betaalgraad/100)+" per family a month short.","Ma kuo no: daabi, da so ka bɛyɛ "+money(R.lopend+R.f.afl-R.abonTot*s.betaalgraad/100)+" wɔ abusua biara ho bosome biara.");
-    if(i===3||i===4||i===6) fx=Xl("De technicus houdt ","The technician keeps ","Technician no sie ")+money((i===6?2*s.rkHuur:s.rkHuur)*(1-s.rkBuffer/100))+Xl(" per maand; naar het potje "," a month; to the pot "," bosome biara; kɔ potje mu ")+money((i===6?2*s.rkHuur:s.rkHuur)*s.rkBuffer/100)+".";
-    if(i>=4) fx+=" "+Xl("Alleen met netstroom.","Only with grid power.","Wowɔ ahoɔden (light) a ɛno nko ara.");
-    { const sb=document.getElementById("pk"+i+"star"); if(sb){ const on=interest.includes(i); sb.setAttribute("aria-pressed",String(on)); sb.innerHTML=(on?'<span class="hico hico-ster" aria-hidden="true"></span>':'<span class="hico hico-sterleeg" aria-hidden="true"></span>')+Xl("Dit abonnement interesseert me","I am interested in this subscription","Mepɛ saa nkyekyɛmu yi"); } }
-    el("f").textContent=fx; document.getElementById("pk"+i).classList.toggle("best",stars[i]>0&&stars[i]===maxSt);
-    const chip=document.getElementById("pkchip"+i); if(chip) chip.innerHTML=stars[i]>0?(i+" "+ST(stars[i])):String(i); }); }
-function printSheet(){ const R=calc(S), saveCur=CUR, saveLang=lang; CUR="ghs"; lang="en"; const P0=packages(R), P=[P0[0],{id:7,en:"Sun-Cooker",p:R.s.abon,in:"Cooking in the Sun-Cooker, maintenance, repairs and the help of the Mama of the compound."},{id:3,en:"Rent All-Cooker Start",p:P0[2].p,in:"One rice cooker with a smart, economical controller."},{id:6,en:"Rent All-Cooker Premium",p:P0[5].p,in:"Two rice cookers at once, each with its own knob and timer."}], ic={1:"",7:"",3:"",6:""};
-  const h='<h1>Cooking on the sun: prices per month</h1><p class="sm">Pay by phone to the organisation. Questions? Ask the mama of the compound. Prices of '+fmtDate(new Date())+'; they can change after we have measured.</p>'+
-    P.map(x=>'<div class="pk"><span class="ic">'+ic[x.id]+'</span><span><b>'+x.en+'</b><br><span class="sm">'+x.in+([3,6].includes(x.id)?" Only with grid power.":"")+'</span></span><span class="pp">'+money(x.p)+'<br><span class="sm">about '+money(x.p*12/52)+' a week</span></span></div>').join("");
-  CUR=saveCur; lang=saveLang; document.getElementById("printsheet").innerHTML=h;
-  try{ window.print(); }catch(e){ document.getElementById("printmsg").textContent=t("printFail"); } }
 function partnerHTML(R){ const nl=NL(), s=R.s, e=v=>money(v,"eur"), cm=v=>nl?money(v,"eur"):money(v,"ghs"), P=packages(R), HUB=nl?"ZonTap":"SunTap", KOOK=nl?"ZonKist":"Sun-Cooker", AK=nl?"Alles-Koker":"All-Cooker";
   const bg=s.betaalgraad/100, ink=R.abonTot*bg;
   const tr=(a,b)=>"<tr><td>"+a+"</td><td>"+b+"</td></tr>";
@@ -3257,23 +3241,6 @@ function tilesHTML(R){
 
 
 
-function dotsHTML(R){ let prev=0; return R.yrs.map((y,i)=>{ let d=""; for(let j=0;j<Math.min(y.tot,120);j++) d+='<i class="'+(j>=prev?"new":"")+'"></i>'; for(let j=0;j<Math.min(Math.max(0,y.heetHH-y.tot),60);j++) d+='<i class="water"></i>'; prev=y.tot;
-  return '<div class="dotrow"><span class="lbl">'+t("y"+(i+1))+'</span><span class="hh">'+d+'</span></div>'; }).join("")+'<p class="note">'+(NL()?"Gele stip: gezin met ZonKist. Rode stip: nieuw dit jaar. Open stip: alleen heet water. Zonder het doel van "+pm(S.doel)+", alleen met de giften per jaar.":"Yellow dot: family with Sun-Cooker. Red dot: new this year. Open dot: hot water only. Without the "+pm(S.doel)+" goal, only with yearly gifts.")+'</p>'; }
-function progHTML(R){ const nl=NL(), y=R.yrs, e=v=>money(v,"eur");
-  const rows=[[nl?"Nieuwe gezinnen met ZonKist":"New families with Sun-Cooker",y.map(a=>nf(a.nieuw,0))],[nl?"Gezinnen met ZonKist":"Families with Sun-Cooker",y.map(a=>nf(a.tot,0))],[nl?"Gezinnen met heet water":"Families with hot water",y.map(a=>nf(a.heetHH,0))],
-   [nl?"ZonTaps":"SunTaps",y.map(a=>nf(a.hubs,0))],[nl?"Maandbedragen ontvangen":"Monthly fees received",y.map(a=>e(a.ink))],[nl?"Lopende kosten":"Running costs",y.map(a=>e(a.kost))],[nl?"Terugbetaald":"Repaid",y.map(a=>e(a.afl))],
-   [nl?"In het potje":"In the pot",y.map(a=>e(a.fonds))],[nl?"Houtskool minder, totaal":"Less charcoal, total",y.map(a=>nKg(a.kgCum)+" kg")]];
-  return '<thead><tr><th></th><th>'+t("y1")+'</th><th>'+t("y2")+'</th><th>'+t("y3")+'</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+r[0]+'</td>'+r[1].map(v=>'<td>'+v+'</td>').join("")+'</tr>').join("")+'</tbody>'; }
-function missionsHTML(R){ const nl=NL(), gasR=calc(Object.assign({},S,PRESET.hh_gas));
-  const L=[[R.over>=0,nl?"Het budget blijft groen, zonder op veiligheid te bezuinigen.":"The budget stays green, without cutting safety."],[R.donU>=2,nl?"Giften tijdens het bezoek leveren minstens 2 extra ZonKisten op.":"Gifts during the visit add at least 2 Sun-Cookers."],
-   [R.vPct>=0.2&&R.f.kleur==="g",nl?"Het gezin is minstens 20% goedkoper uit en de financiering blijft groen.":"The family saves at least 20% and the financing stays green."],[R.yrs[2].tot>=20,nl?"Na drie jaar koken minstens 20 gezinnen op de zon.":"After three years at least 20 families cook on the sun."],
-   [R.s.cycli>=200,nl?"De duurtest draait lang genoeg, zonder hem in te korten.":"The endurance test runs long enough, without shortening it."],[gasR.voordeel>0||gasR.rkNetto>0,nl?"Ook een gezin dat vooral op gas kookt, gaat erop vooruit.":"A family that mostly cooks on gas is also better off."]];
-  return L.map(([ok,x])=>'<li><span class="check '+(ok?"ok":"no")+'">'+(ok?"✓":"○")+'</span><span>'+x+'</span></li>').join(""); }
-function decisionsHTML(R){ const nl=NL(), B=BASEC, e=v=>money(v,"eur"), out=[];
-  out.push([R.l5000,(nl?"Begroting ":"Budget ")+e(R.totaal)+" ("+(nl?"basis ":"base ")+e(B.totaal)+")."]);
-  out.push([R.lhh,(nl?"Het gezin ":"The family ")+nf(Math.round(R.vPct*100),0)+"% ("+(nl?"basis ":"base ")+nf(Math.round(B.vPct*100),0)+"%)."]); out.push([R.f.kleur,t("fin"+R.s.vorm)+": "+(R.f.genoeg?(nl?"maandbedrag dekt kosten en terugbetaling.":"fee covers costs and repayment."):(nl?"maandbedrag te laag.":"fee too low."))]);
-  out.push([R.yrs[2].tot>=B.yrs[2].tot?"g":"o",(nl?"Na drie jaar ":"After three years ")+nf(R.yrs[2].tot,0)+(nl?" gezinnen (basis ":" families (base ")+nf(B.yrs[2].tot,0)+")."]);
-  return out.map(([c,x])=>'<li><span class="dot '+c+'"></span><span>'+x+'</span></li>').join(""); }
 function refBase(){ const b=Object.assign({},BASE); roles.forEach(r=>{ if(PRESET[r]) Object.assign(b,PRESET[r]); }); return withCity(b); }
 function scenario(R){ FORCE_C=true; try{ return scenario0(R); } finally{ FORCE_C=false; } }
 function scenario0(R){
@@ -3428,7 +3395,7 @@ function entAdviceHTML(){ const gate=ENT_Q.filter(q=>q.grp==="gate"), miss=[];
     line("g",Xl("Vast en niet te kiezen: veiligheid (een zekering in elk apparaat, keuring door een elektricien), bij wassen betaalt de wasvrouw per teil aan de Mama en haar familielid (mobiel of contant) en zij betalen het deel voor de organisatie, bij koken betaalt een gezin aan de organisatie, en daken, zon en thermossen zijn eerst per binnenplaats bevestigd.","Fixed and not a choice: safety (a fuse in every device, checked by an electrician), for washing the washerwoman pays per tub to the Mama and her family member (mobile or cash) and they pay the organisation's share, for cooking a family pays the organisation, and roofs, sun and thermos flasks are confirmed per compound first."))+'</div>';
   const w1=entCore({prijs:c.P+1}), w2=entCore({pay:Math.min(100,c.pay*100+5)});
   const dpb=(a,b)=>(isFinite(a)&&isFinite(b))?Xl((a>=b?"− ":"+ ")+Math.abs(Math.round(a-b))+" maanden terugverdientijd",(a>=b?"− ":"+ ")+Math.abs(Math.round(a-b))+" months payback time"):Xl("terugverdientijd verandert","payback time changes");
-  h+='<div class="entc"><h4>G. '+Xl("Wat als…","What if…")+'</h4><p>'+Xl("+ € 1 maandbedrag: "+dpb(c.payback,w1.payback)+"; het gezin bespaart "+nf(Math.abs(c.famPct-w1.famPct)*100,0)+" procentpunt minder.","+ € 1 monthly amount: "+dpb(c.payback,w1.payback)+"; the family saves "+nf(Math.abs(c.famPct-w1.famPct)*100,0)+" percentage points less.")+'</p><p>'+Xl("5 procentpunt meer betalers: "+dpb(c.payback,w2.payback)+"; netto per huishouden "+entE(w2.net)+".","5 percentage points more payers: "+dpb(c.payback,w2.payback)+"; net per household "+entE(w2.net)+".")+'</p></div>';
+  h+='<div class="entc"><h4>F. '+Xl("Wat als…","What if…")+'</h4><p>'+Xl("+ € 1 maandbedrag: "+dpb(c.payback,w1.payback)+"; het gezin bespaart "+nf(Math.abs(c.famPct-w1.famPct)*100,0)+" procentpunt minder.","+ € 1 monthly amount: "+dpb(c.payback,w1.payback)+"; the family saves "+nf(Math.abs(c.famPct-w1.famPct)*100,0)+" percentage points less.")+'</p><p>'+Xl("5 procentpunt meer betalers: "+dpb(c.payback,w2.payback)+"; netto per huishouden "+entE(w2.net)+".","5 percentage points more payers: "+dpb(c.payback,w2.payback)+"; net per household "+entE(w2.net)+".")+'</p></div>';
   h+='<p class="entnote">'+Xl("Dit is een eerste, indicatieve berekening met de cijfers uit ons model. De rekenkern wordt nog bijgewerkt; de uitkomsten kunnen dus nog veranderen.","This is a first, indicative calculation with the figures from our model. The calculation core is still being updated, so the results may still change.")+'</p>';
   return h; }
 function entQHTML(q){ const a=ENT.a[q.id], lab=Xl(q.nl,q.en); let h='<div class="entq"><div class="ql">'+lab+'</div><div class="opts" role="group" aria-label="'+entEsc(lab)+'">';
@@ -3481,7 +3448,6 @@ const entSP=()=>entDevId()==="sunspin";
 function entUnits(){ return entSP()?entVal("wv"):entVal("hh"); }
 function entMaxOwn(){ const d=ENT_DEV[entDevId()]; return Math.max(0,Math.round(entUnits()*(entK(entDevId())-d.lab))); }
 const entR5=x=>Math.round(x/5)*5;
-function entEigenVals(){ const m=entMaxOwn(); if(m<=0) return [0]; const a=[0,0.25,0.5,0.75,1].map(p=>p===1?m:entR5(m*p)); return a.filter((x,i)=>a.indexOf(x)===i); }
 /* 06-11-2026 v73 (Nr 414): maandbedrag per apparaat. Bron: Klantpropositie rij 80 (huur per dag incl. RVS binnenpan; ZonTap gedeeld door 5 huishoudens) x 365/12. Alles-Koker: knoppen 3,7 / 4,4 / 6,1 (Nr 374). Andere apparaten: midden = EaaS-huur, laag en hoog -15% en +15% (aanname Claude, John past aan). */
 const HUURDAG={suntap:0.5384615384615384/5,suncooker:0.4,allcooker:0.13846153846153847,sunspin:0.26153846153846155};
 function entPrijsVals(){ const d=entDevId(); if(d==="allcooker") return [3.7,4.4,6.1]; const mid=(HUURDAG[d]||0.14)*365/12, r=x=>Math.round(x*10)/10; return [r(mid*0.85),r(mid),r(mid*1.15)]; }
@@ -3507,7 +3473,7 @@ const ENT_Q=[
  {id:"bouwer",grp:"main",nl:"Wie bouwt het apparaat: ik zelf of iemand anders? En wie?",en:"Who builds the device: me or someone else? And who?",ot:"txt",o:[["zelf","Ik zelf","Myself"],["jongere","Een jongere uit mijn wijk","A young person from my area"],["tech","Een technicus","A technician"],["org","De organisatie","The organisation"]],
   hint:()=>Xl("Bij \"Anders, namelijk …\" kun je invullen wie.","With \"Other, namely …\" you can fill in who.")},
  {id:"uren",grp:"main",ot:"num",nl:"Hoeveel uur ga ik eraan werken (per apparaat)?",en:"How many hours will I work on it (per device)?",vals:()=>[4,12,16,20,24],lf:v=>entN(v)+" "+Xl("uur","hours")+(ENT_HRS[v]?" ("+Xl(ENT_HRS[v][0],ENT_HRS[v][1])+")":""),
-  hint:()=>Xl("Uit de taken voor één wasmachine: ongeveer 93 uur werk van bouwer 1 en bouwer 2 (meten en prijzen vragen, zagen en boren, monteren, testen, overdragen), plus de keuring door de Auto-Monteur en de elektricien.","From the tasks for one washing machine: about 93 hours of work by builder 1 and builder 2 (measuring and asking prices, sawing and drilling, assembling, testing, handing over), plus the inspection by the Auto-Monteur and the electrician.")},
+  hint:()=>Xl("Uit de taken voor één wasmachine: ongeveer 93 uur werk van bouwer 1 en bouwer 2 (meten en prijzen vragen, zagen en boren, monteren, testen, overdragen), plus de keuring door de Auto-Monteur en de elektricien.","From the tasks for one washing machine: about 93 hours of work by builder 1 and builder 2 (measuring and asking prices, sawing and drilling, assembling, testing, handing over), plus the inspection by the mechanic and the electrician.")},
  {id:"prijs",grp:"main",ot:"num",cur:1,/* PAUZE 06-11-2026: vals:()=>entSP()?[13.5,20,26.5,33.5,40]:[8.5,9,10,10.5,11] */ vals:()=>entPrijsVals(),lf:v=>entE(v)},
  {id:"pm",grp:"main",nl:"Hoe betalen de gezinnen of wasvrouwen hun maandbedrag?",en:"How do the families or washerwomen pay their monthly amount?",ot:"txt",o:[["mobiel","Met mobiel geld","With mobile money"],["groep","Via een spaargroep: de groep betaalt samen per maand","Through a savings group: the group pays together each month"]],
   hint:()=>Xl("Bij wassen betaalt de wasvrouw per teil aan de Mama en haar familielid (mobiel of contant) en zij betalen het deel voor de organisatie. Bij koken betaalt een gezin aan de organisatie.","For washing, the washerwoman pays per tub to the Mama and her family member (mobile or cash) and they pay the organisation's share. For cooking, a family pays the organisation.")},
@@ -3562,6 +3528,17 @@ function entAdviceHTML(){ const miss=ENT_Q.filter(q=>q.grp==="gate"&&!entAnswere
   h+='<div class="entc"><h4>A. '+Xl("Mijn wijkplan","My area plan")+'</h4><p>'+Xl("Ik ga in "+cn+" voor <b>"+entN(c.n)+" "+uNL+"</b>. Apparaat: "+D.nl+". Totale investering ongeveer <b>"+entE(tot)+"</b>; daarvan leg ik zelf <b>"+entE(own)+"</b> in en <b>"+entE(Math.max(0,tot-own))+"</b> komt uit gift of lening."+(who?" Het bouwen doet: <b>"+who+"</b>.":""),"In "+cn+" I go for <b>"+entN(c.n)+" "+uEN+"</b>. Device: "+D.en+". Total investment about <b>"+entE(tot)+"</b>; of that I put in <b>"+entE(own)+"</b> myself and <b>"+entE(Math.max(0,tot-own))+"</b> comes from gifts or a loan."+(who?" The building is done by: <b>"+who+"</b>.":""))+'</p>'+(devNote?'<p class="entnote">'+devNote+'</p>':'')+
     ((mk==="zelf"||mk==="hulp")?'<p class="entnote">'+Xl("Microkrediet: de rente betaal jij zelf uit je inkomen. Rente doorberekenen aan de gezinnen mag nooit."+(mk==="hulp"?" Je hebt hulp nodig bij de aanvraag: wij kijken daarna met je mee.":""),"Micro credit: you pay the interest from your own income. Passing interest on to the families is never allowed."+(mk==="hulp"?" You need help with the application: we will look at it with you afterwards.":""))+'</p>':'')+'</div>';
   h+='<div class="entc"><h4>B. '+Xl("Per "+pNL,"Per "+pEN)+'</h4><p>'+Xl("Kostprijs per "+pNL+" <b>"+entE(c.K)+"</b>. Maandbedrag <b>"+entE(c.P)+"</b> (ca. "+wk(c.P)+" per week). Na lopende kosten van "+entE(c.run)+" en niet-betalers houdt <b>"+entE(c.net)+"</b> per maand over. Na mijn deel blijft <b>"+entE(c.F)+"</b> over voor terugbetaling en nieuwe apparaten. Terugverdientijd van het deel dat terugbetaald moet worden ("+entE(c.C)+"): <b>"+pbTxt+"</b>. Na 5 jaar zit er <b>"+nf(c.x5,1)+" keer</b> dat bedrag in kas.","Cost price per "+pEN+" <b>"+entE(c.K)+"</b>. Monthly amount <b>"+entE(c.P)+"</b> (about "+wk(c.P)+" a week). After running costs of "+entE(c.run)+" and non-payers, <b>"+entE(c.net)+"</b> a month is left. After my share, <b>"+entE(c.F)+"</b> remains for repayment and new devices. Payback time of the part that must be repaid ("+entE(c.C)+"): <b>"+pbTxt+"</b>. After 5 years there is <b>"+nf(c.x5,1)+" times</b> that amount in the fund.")+(c.net<0?" "+Xl("Let op: met deze beginwaarden zijn de lopende kosten hoger dan het maandbedrag, dus je begint met een tekort. Verhoog het maandbedrag of verlaag de kosten om in de plus te komen.","Note: with these starting values, running costs are higher than the monthly amount, so you start with a deficit. Raise the monthly amount or lower the costs to reach a surplus."):"")+'</p><p class="entnote">'+Xl("Bedragen in lokale munt worden per post afgerond; daardoor kan een totaal iets afwijken van de som van de losse posten.","Amounts in local currency are rounded per item; the total can therefore differ slightly from the sum of the separate items.")+'</p></div>';
+  if(c.net<0){
+    const uitleg={
+      nl:'De verwachte betalingen dekken de lopende kosten nog niet. Er blijft dus geen inkomen over.',
+      en:'Expected payments do not yet cover running costs, so there is no income left.',
+      fr:'Les paiements prévus ne couvrent pas encore les frais courants. Il ne reste donc aucun revenu.',
+      es:'Los pagos previstos aún no cubren los gastos corrientes. No quedan ingresos.',
+      sw:'Malipo yanayotarajiwa bado hayatoshi kulipia gharama za uendeshaji. Hakuna mapato yanayobaki.'
+    };
+    const taal=window.curUILang();
+    h+='<p translate="no">'+(uitleg[taal==='su'?'fr':taal]||uitleg.en)+'</p>';
+  }
   const tm=c.n*c.entH;
   h+='<div class="entc"><h4>C. '+Xl("Mijn inkomen","My income")+'</h4><p>'+Xl("Mijn verdienmodel: <b>"+entE(c.fixed)+"</b> vast per "+pNL+" plus <b>"+nf(c.ep*100,0)+"%</b> van het netto na de groeikas. Dat is ongeveer <b>"+entE(tm)+" per maand</b> (ca. "+wk(tm)+" per week) bij "+entN(c.n)+" "+uNL+", en <b>"+entE(c.entH)+"</b> per "+pNL+". Dat is eerlijk weinig bij een klein begin; het groeit met je aantal.","My earnings model: <b>"+entE(c.fixed)+"</b> fixed per "+pEN+" plus <b>"+nf(c.ep*100,0)+"%</b> of the net after the growth fund. That is about <b>"+entE(tm)+" a month</b> (about "+wk(tm)+" a week) with "+entN(c.n)+" "+uEN+", and <b>"+entE(c.entH)+"</b> per "+pEN+". Honestly that is little at a small start; it grows with your number.")+'</p></div>';
   h+='<div class="entc"><h4>D. '+Xl("Groei zonder nieuwe gift","Growth without a new gift")+'</h4><p>'+Xl("Uit de eigen kas groeit het aantal naar <b>"+entN(c.gro[0])+"</b> na 1 jaar, <b>"+entN(c.gro[1])+"</b> na 2 jaar en <b>"+entN(c.gro[2])+"</b> na 3 jaar.","From the own fund the number grows to <b>"+entN(c.gro[0])+"</b> after 1 year, <b>"+entN(c.gro[1])+"</b> after 2 years and <b>"+entN(c.gro[2])+"</b> after 3 years.")+(c.gro[2]<=c.n?" "+Xl("Er is dus nog geen groei zonder nieuwe gift: daarvoor is meer overschot nodig (hoger maandbedrag of meer betalers).","So there is no growth yet without a new gift: that needs more surplus (a higher monthly amount or more payers)."):"")+'</p></div>';
@@ -3576,7 +3553,7 @@ function entAdviceHTML(){ const miss=ENT_Q.filter(q=>q.grp==="gate"&&!entAnswere
     line("g",Xl("Vast en niet te kiezen: veiligheid (een zekering in elk apparaat, keuring door een elektricien), bij wassen betaalt de wasvrouw per teil aan de Mama en haar familielid (mobiel of contant) en zij betalen het deel voor de organisatie, bij koken betaalt een gezin aan de organisatie, en daken, zon en thermossen zijn eerst per binnenplaats bevestigd.","Fixed and not a choice: safety (a fuse in every device, checked by an electrician), for washing the washerwoman pays per tub to the Mama and her family member (mobile or cash) and they pay the organisation's share, for cooking a family pays the organisation, and roofs, sun and thermos flasks are confirmed per compound first."))+'</div>';
   const w1=entCore({prijs:c.P+1}), w2=entCore({pay:Math.min(100,c.pay*100+5)});
   const dpb=(a,b)=>(isFinite(a)&&isFinite(b))?Xl((a>=b?"− ":"+ ")+Math.abs(Math.round(a-b))+" maanden terugverdientijd",(a>=b?"− ":"+ ")+Math.abs(Math.round(a-b))+" months payback time"):Xl("terugverdientijd verandert","payback time changes");
-  h+='<div class="entc"><h4>G. '+Xl("Wat als…","What if…")+'</h4><p>'+Xl("+ € 1 maandbedrag: "+dpb(c.payback,w1.payback)+(sp?"":"; het gezin bespaart "+nf(Math.abs(c.famPct-w1.famPct)*100,0)+" procentpunt minder")+".","+ € 1 monthly amount: "+dpb(c.payback,w1.payback)+(sp?"":"; the family saves "+nf(Math.abs(c.famPct-w1.famPct)*100,0)+" percentage points less")+".")+'</p><p>'+Xl("5 procentpunt meer betalers: "+dpb(c.payback,w2.payback)+"; netto per "+pNL+" "+entE(w2.net)+".","5 percentage points more payers: "+dpb(c.payback,w2.payback)+"; net per "+pEN+" "+entE(w2.net)+".")+'</p></div>';
+  h+='<div class="entc"><h4>F. '+Xl("Wat als…","What if…")+'</h4><p>'+Xl("+ € 1 maandbedrag: "+dpb(c.payback,w1.payback)+(sp?"":"; het gezin bespaart "+nf(Math.abs(c.famPct-w1.famPct)*100,0)+" procentpunt minder")+".","+ € 1 monthly amount: "+dpb(c.payback,w1.payback)+(sp?"":"; the family saves "+nf(Math.abs(c.famPct-w1.famPct)*100,0)+" percentage points less")+".")+'</p><p>'+Xl("5 procentpunt meer betalers: "+dpb(c.payback,w2.payback)+"; netto per "+pNL+" "+entE(w2.net)+".","5 percentage points more payers: "+dpb(c.payback,w2.payback)+"; net per "+pEN+" "+entE(w2.net)+".")+'</p></div>';
   h+='<p class="entnote">'+Xl("Dit is een eerste, indicatieve berekening met de cijfers uit ons model. De rekenkern wordt nog bijgewerkt; de uitkomsten kunnen dus nog veranderen.","This is a first, indicative calculation with the figures from our model. The calculation core is still being updated, so the results may still change.")+'</p>';
   return h; }
 /* regel voor het bericht aan ons (alleen als de ondernemer-rol aan staat) */
@@ -3886,16 +3863,6 @@ function setTheme(m){ document.documentElement.setAttribute("data-theme",m); try
 try{ const th=localStorage.getItem("electraTheme"); if(th==="light"||th==="dark") document.documentElement.setAttribute("data-theme",th); }catch(e){}
 window.__themaVerf=paintTheme; document.getElementById("th-light").onclick=()=>setTheme("light"); document.getElementById("th-dark").onclick=()=>setTheme("dark");
 function askTxt(h){ const d=document.createElement("div"); d.innerHTML=h; return (d.textContent||"").replace(/\s+/g," ").trim(); }
-function askContext(){
-  const keepR=roles.slice(), keepP=page, keepL=lang, parts=[]; lang="nl";
-  try{ const R=calc(S);
-    parts.push("TARIEVEN EN AFSPRAKEN:\n"+askTxt(rulesHTML()));
-    const seen=new Set();
-    ["john"].concat(ROLES.ghana,ROLES.nl).forEach(r=>{ roles=[r]; try{ pages(R).forEach(pg=>{ const x=askTxt(pg.txt); if(x&&!seen.has(x)){ seen.add(x); parts.push("["+rn(r)+"] "+x); } }); }catch(e){} });
-    roles=keepR.slice(); const kn=[]; Object.keys(K).forEach(id=>{ try{ kn.push("- "+K[id][0]+": "+fmtK(id,S[id])); }catch(e){} }); parts.push("KNOPPEN EN HUIDIGE WAARDEN:\n"+kn.join("\n"));
-  }catch(e){} roles=keepR; page=keepP; lang=keepL;
-  return parts.join("\n\n").slice(0,90000);
-}
 const FAQ_GROUPS = () => NL() ? [
   {t:"Algemeen", qs:[
     ["Wat is Hi Happy Electra?", "Een kleinschalig initiatief voor wassen op zonnestroom op binnenplaatsen in Afrika. We werken aan wassen, naaien en koken op zonnestroom. Geen standaard machine uit het buitenland die we opleggen: de wijk denkt mee over ontwerp, prijs, regels en wat er met de opbrengst gebeurt."],
@@ -4014,9 +3981,9 @@ function renderFAQBox(target, force){
   const cols=['kblauw','kgroen','kblauw','kgroen','kgroen','kpaars'];
   let h='<section class="rbox kblauw" style="margin-top:6px">';
   h+='<div class="faq-toprow"><p style="margin:0">'+(nl?'Kies jouw groep om vragen uit te klappen, of open alles in één keer om rustig te scannen.':'Pick your group to open questions, or expand everything at once to scan calmly.')+'</p>'
-    +'<button type="button" class="btn faq-toggle-all" style="min-height:44px;font-weight:700">'+(faqAllOpen?(nl?'Alles dichtklappen':'Collapse all'):(nl?'Alles openklappen':'Expand all'))+'</button></div></section>';
+    +'<button type="button" class="btn faq-toggle-all" style="min-height:44px;font-weight:700">'+(faqAllOpen?(nl?'Alles dichtklappen':contactTaal('Collapse all','Tout replier','Cerrar todo','Funga yote')):(nl?'Alles openklappen':contactTaal('Expand all','Tout déplier','Abrir todo','Fungua yote')))+'</button></div></section>';
   groups.forEach((g,gi)=>{
-    h+='<details class="rbox '+cols[gi%cols.length]+' faq-grp"'+(faqAllOpen?' open':'')+'><summary><span>'+g.t+'</span><small style="font-weight:600;opacity:.78">'+(nl?'5 vragen ▾':'5 questions ▾')+'</small></summary>';
+    h+='<details class="rbox '+cols[gi%cols.length]+' faq-grp"'+(faqAllOpen?' open':'')+'><summary><span>'+g.t+'</span><small style="font-weight:600;opacity:.78">'+g.qs.length+' '+(nl?'vragen':contactTaal('questions','questions','preguntas','maswali'))+' ▾'+'</small></summary>';
     g.qs.forEach(q=>{
       h+='<details class="faq-q"'+(faqAllOpen?' open':'')+'><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>';
     });
@@ -4026,10 +3993,13 @@ function renderFAQBox(target, force){
     +'<p style="margin:0 0 10px">'+(nl?'Stuur gerust een bericht via WhatsApp, Telegram of e-mail.':'Feel free to send a message via WhatsApp, Telegram or email.')+'</p>'
     +'<div class="eindact">'
     +'<a class="btn" href="https://t.me/JohnHappyElectraAfrica" target="_blank" rel="noopener" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none"><span class="hico hico-ballon" aria-hidden="true"></span>Telegram</a>'
-    +'<a class="btn primary" href="https://wa.me/31623164839?text='+encodeURIComponent(nl?'Hoi John, ik heb een vraag over Hi Happy Electra: ':'Hi John, I have a question about Hi Happy Electra: ')+'" target="_blank" rel="noopener" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none"><span class="hico hico-ballon" aria-hidden="true"></span>WhatsApp</a>'
-    +'<a class="btn" href="mailto:happyelectra.africa@gmail.com?subject='+encodeURIComponent(nl?'Vraag over Hi Happy Electra':'Question about Hi Happy Electra')+'" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none"><span class="hico hico-envelop" aria-hidden="true"></span>'+(nl?'E-mail':'Email')+'</a>'
+    +'<a class="btn primary" href="https://wa.me/31623164839?text='+encodeURIComponent(nl?'Hoi John, ik heb een vraag over Hi Happy Electra: ':contactTaal('Hi John, I have a question about Hi Happy Electra: ','Bonjour, ma question sur Hi Happy Electra : ','Hola, tengo una pregunta sobre Hi Happy Electra: ','Habari, nina swali kuhusu Hi Happy Electra: '))+'" target="_blank" rel="noopener" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none"><span class="hico hico-ballon" aria-hidden="true"></span>WhatsApp</a>'
+    +'<a class="btn" href="mailto:happyelectra.africa@gmail.com?subject='+encodeURIComponent(nl?'Vraag over Hi Happy Electra':contactTaal('Question about Hi Happy Electra','Question sur Hi Happy Electra','Pregunta sobre Hi Happy Electra','Swali kuhusu Hi Happy Electra'))+'" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none"><span class="hico hico-envelop" aria-hidden="true"></span>'+(nl?'E-mail':'Email')+'</a>'
     +'</div></section>';
   target.innerHTML=h;
+  for(const a of target.querySelectorAll('a[href^="milieu/"]')){
+    a.href='milieu/?lang='+encodeURIComponent(window.curUILang?.()||(nl?'nl':'en'));
+  }
   const tall=target.querySelector('.faq-toggle-all');
   if(tall) tall.onclick=()=>{ faqAllOpen=!faqAllOpen; renderFAQBox(target, true); try{track("knop","faq_all");}catch(e){} };
   target.querySelectorAll('[data-open-prijs]').forEach(btn=>{
@@ -4563,8 +4533,6 @@ Q=Q.filter(function(q){return q[0]!==244}).concat([NUL244]).concat(NULRIJEN);
 /* --- Stap 2 (17-11-2026): aanmelding "Ik wil Data Collector zijn", tab rij 14 t/m 23. Elke uitleg eindigt met de vraag of de scout het goed vindt; Nee stopt zonder opslaan. --- */
 var JA1=[L('Ja, dit wil ik doen','Yes, I want to do this'),L('Ja, maar ik heb nog een vraag','Yes, but I have a question'),L('Ik weet het nog niet','I do not know yet'),L('Nee, dit past niet bij mij','No, this does not suit me'),AN];
 var JA2=[L('Ja, dit vind ik goed','Yes, I agree'),JA1[1],JA1[2],JA1[3],AN];
-function stopBij(n){return {go:function(i){return i===n?-1:undefined}}}
-function aanGo(n,volgende){return {go:function(i){return i===n?-1:volgende}}}
 var WA_NUMMER='31623164839';
 function waUrl(c){return 'https://wa.me/'+WA_NUMMER+'?text='+encodeURIComponent((NL()?'Mijn Data Collector-code: ':'My Data Collector code: ')+c+(st.blok==='aanmeld'&&st.a[14]===2?(NL()?'. Ik heb eerst een vraag: ':'. I have a question first: '):''))}
 var AANMELD=[
@@ -4862,7 +4830,6 @@ var MAT_EN_BYNAME={}; MAT155.forEach(function(x){ if(MAT_EN[x[1]]) MAT_EN_BYNAME
 function dcNumA(a){ var v=parseFloat(String(a).replace(',','.')); return isFinite(v)?v:1; }
 function dcU(e,nl,n){ var u=MAT_U[e]; if(!u) return e; var pl=(n!==1); return nl?(pl?u[1]:u[0]):(pl?u[3]:u[2]); }
 function dcUnit(e,nl){ return dcU(e,nl,1); } /* enkelvoud, bijv. 'Prijs voor 1 staaf van 6 m' */
-function dcQty(a,e,nl){ var v=dcNumA(a); return (nl?String(a):String(a).replace(',','.'))+' '+dcU(e,nl,v); } /* bijv. '9 staven van 6 m' / '9 bars of 6 m' */
 
 var DC_SECS=[["s1", "Staal & profielen", "Steel & profiles", 23, 1443, ["ZT26.3.5", "ZT26.3.6.1", "ZT10.8.10", "ZT10.8.4.1", "ZT10.8.7", "ZT10.8.9", "ZT01.10", "ZT01.11", "ZT01.12", "ZT04.4.3", "ZT07.8", "ZT09.14", "ZT09.15", "ZT09.16", "ZT09.17.1", "ZT09.17.2", "ZT09.19", "ZT09.20", "ZT09.21", "ZT09.23.2", "ZT09.25.2", "ZT17.9"]], ["s2a", "Bouten & moeren — deel 1", "Bolts & nuts — part 1", 14, 1477, ["ZT09.23.1", "ZT09.23.3", "ZT09.23.4", "ZT09.25.1", "ZT09.26.1", "ZT09.26.2", "ZT09.26.3", "ZT09.28.1", "ZT09.28.2", "ZT17.6", "ZT31.4.1", "ZT31.4.2", "ZT31.4.3", "ZT31.5.1", "ZT31.5.2", "ZT31.5.3"]], ["s2b", "Bouten & moeren — deel 2", "Bolts & nuts — part 2", 14, 1437, ["ZT26.3.4.1", "ZT26.3.4.2", "ZT26.3.6.2", "ZT26.3.6.3", "ZT10.4", "ZT10.5", "ZT10.6", "ZT10.8.3.1", "ZT10.8.3.2", "ZT10.8.3.3", "ZT10.8.3.4", "ZT10.8.3.5", "ZT10.8.3.6", "ZT01.5.2", "ZT01.5.3", "ZT07.7.1", "ZT07.7.2", "ZT07.9.1", "ZT07.9.2", "ZT07.9.3"]], ["s3", "Elektra, zonnepaneel & motor", "Electrical, solar panel & motor", 53, 1497, ["ZT03.3", "ZT03.4", "ZT03.5", "ZT03.6", "ZT03.7", "ZT05.1", "ZT05.2", "ZT05.3", "ZT06.1", "ZT06.3", "ZT06.4", "ZT03.2", "ZT04.1", "ZT04.2.1", "ZT04.4.1", "ZT06.2", "ZT01.1", "ZT01.5.1", "ZT01.6", "ZT01.7", "ZT02.1", "ZT03.1", "ZT24"]], ["s4", "Kunststof, rubber, vaten & touw", "Plastics, rubber, drums & rope", 45, 1445, ["ZT26.1", "ZT27", "ZT10.8.4.3", "ZT10.1", "ZT10.8.5", "ZT10.8.4.2", "ZT01.5.4", "ZT04.3", "ZT04.4.2", "ZT07.4", "ZT08.1", "ZT08.2.1", "ZT08.4", "ZT08.5", "ZT09.25.3", "ZT31.3.1", "ZT07.1", "ZT18.2", "KB4"]], ["s5", "Bouwmateriaal, verf, PVC & hout", "Building material, paint, PVC & wood", 30, 1441, ["ZT26.3.7.1", "ZT26.3.7.2", "ZT26.3.3", "ZT10.8.8.1", "ZT10.8.8.2", "ZT10.8.8.3", "ZT01.13.2", "ZT18.3", "ZT07.2", "ZT07.6", "ZT30.1", "ZT30.2.1", "ZT30.2.2", "ZT30.2.3", "ZT30.3", "ZT09.18.1", "ZT09.18.2", "ZT17.8", "ZT01.13.3"]], ["s6", "Sloten, lagers, gaas, gereedschap & drukwerk", "Locks, bearings, mesh, tools & print", 27, 1457, ["ZT09.12", "ZT25.2", "ZT06.5", "ZT17.7", "ZT18.1", "ZT09.13", "ZT09.30", "ZT09.31", "ZT18.13", "ZT06.6", "ZT06.7", "ZT17.4", "ZT17.5", "ZT08.3", "ZT09.24", "ZT09.27", "ZT25.1", "ZT29.1", "ZT29.2"]], ["s7", "Gratis herbruikbaar materiaal in de buurt", "Free reusable materials nearby", 30, 1583, ["ZT10.3", "ZT10.8.6", "ZT18.5.1", "ZT18.6", "ZT18.7", "ZT18.9", "ZT18.10.1", "ZT18.4", "ZT18.8.1"]], ["s8", "Netstroom 230 V (stopcontact)", "230 V mains power (wall socket)", 9, 1572, ["ZT23.1", "ZT23.2", "ZT23.3", "ZT23.4", "ZT23.5", "ZT23.6", "ZT23.7", "ZT23.8", "ZT23.9"]]];
 DC_SECS.push(["s10","Onderdelen voor naaien","Sewing parts",0,0,[]]); /* 0.300 */
@@ -5671,7 +5638,11 @@ function dcDashboardExtras(){
 function dcMapPanel(){
  var nl=NL();
  var kw=el('div','kmapwrap'); kw.style.marginBottom='12px';
- if(stad()!=='kumasi'){ var cn={kitale:'Kitale',conakry:'Conakry',dakar:'Dakar',lagos:'Lagos',nairobi:'Nairobi',kampala:'Kampala',kigali:'Kigali'}[stad()]||stad(); var n0=el('div','note',''); n0.innerHTML=nl?'<b>Stap 1 — Typ hieronder jouw wijk in '+cn+'.</b> (De kaart met wijken komt later; nu is typen genoeg.)':'<b>Step 1 — Type your area in '+cn+' below.</b> (The map of areas comes later; typing is enough for now.)'; kw.appendChild(n0); return kw; } /* 0.86: kaart alleen voor Kumasi */
+ if(stad()!=='kumasi'){ var cn={kitale:'Kitale',conakry:'Conakry',dakar:'Dakar',lagos:'Lagos',nairobi:'Nairobi',kampala:'Kampala',kigali:'Kigali'}[stad()]||stad(); var n0=el('div','note',''); n0.textContent=nl?'Stap 1 — Typ je wijk in '+cn+'. Er is nog geen kaart.':contactTaal(
+ 'Step 1 — Enter your area in '+cn+'. There is no map yet.',
+ 'Étape 1 — Indiquez votre quartier à '+cn+'. Il n’y a pas encore de carte.',
+ 'Paso 1 — Escribe tu barrio en '+cn+'. Aún no hay mapa.',
+ 'Hatua ya 1 — Andika eneo lako katika '+cn+'. Bado hakuna ramani.'); kw.appendChild(n0); return kw; } /* 0.86: kaart alleen voor Kumasi */
  kw.appendChild(el('div','note',nl?'<b>Stap 1 — Kies jouw wijk in Kumasi:</b> tik op jouw wijk op de kaart, of typ hieronder een andere wijk.':'<b>Step 1 — Pick your area in Kumasi:</b> tap your area on the map, or type another area below.'));
  kw.firstChild.innerHTML=kw.firstChild.textContent;
  var areas=[
@@ -5810,7 +5781,6 @@ function dcLocType(m){
  return 'WIJK';
 }
 function dcMarktPart(m){ if(dcLocType(m)!=='MARKT') return ''; var sid=m[6], n=String(m[2]||'').toLowerCase(); if(sid==='s1'||sid==='s2a'||sid==='s2b'||n.indexOf('maakwerk')>=0) return 'MARKT_A'; if(sid==='s3'||sid==='s8') return 'MARKT_B'; return 'MARKT_C'; }
-function dcIsLocalItem(m){ return dcLocType(m)==='WIJK'; }
 function stekkerVorm(k){
  if(['kumasi','kitale','nairobi','lagos','kampala'].includes(k))return 'G';
  if(['conakry','dakar'].includes(k))return 'E / F';
@@ -6775,10 +6745,6 @@ function render(){
  }
 }
 function mdInto(n,t){ /* 0.97: **vet** zonder HTML-injectie */ String(t).split(/(\*\*[^*]+\*\*)/).forEach(function(x){ if(!x) return; if(/^\*\*[^*]+\*\*$/.test(x)){ var b=document.createElement('b'); b.textContent=x.slice(2,-2); n.appendChild(b); } else n.appendChild(document.createTextNode(x)); }); }
-function qlRich(t){ /* 0.91 (verzoek John): niet alles vet; korte melding blijft vet, bij langere alleen de eerste zin */
- t=String(t||''); var p=document.createElement('p'); if(t.length<70){ p.className='ql'; p.textContent=t; return p; }
- p.className='ql qlmsg'; var m=t.match(/^(.+?[.!?])(\s+)([\s\S]*)$/); if(!m){ p.textContent=t; return p; }
- var b=document.createElement('b'); b.textContent=m[1]; p.appendChild(b); p.appendChild(document.createTextNode(' '+m[3])); return p; }
 /* 0.317 (besluit John 22-12): rekenvoorbeeld voor de wasvrouw, per teil, per dag of per week.
    De getallen komen uit het Rekenhart (01.01) via wassom.js: 3 wasdagen per week en 6 teilen per dag, zoals in het festival. */
 var WVB='dag';
@@ -6930,8 +6896,6 @@ function adviesOnd(){var H=window.__koken;if(!H||!H.ond)return;var ar=ondArr(),d
  var pick=function(id,r,vals,money){var a=st.a[r];if(a===undefined)return;if(a<vals.length)sp[id]={v:vals[a]};else if(a===4){var x=num(r);if(x!==undefined)sp[id]={v:money?x/rate(r):x}}};
  pick('hh',213,[1,3,5,6],0);pick('wv',214,[1,2,3,5],0);pick('eigen',212,[30,60,150],1);pick('uren',218,[4,12,16,24],0);pick('prijs',219,[3.7,4.4,6.1],1);
  H.ond(dv,sp);document.body.classList.add('washent');var e=document.getElementById('entout')||document.getElementById('entwrap');try{if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}catch(x){}}
-function adviesJong(){var H=window.__koken;if(!H)return;
- H.jong('',[]);document.body.classList.add('washstory');var box=document.getElementById('storywrap');H.story();try{if(box)box.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}
 function adviesMama(){var H=window.__koken;if(!H)return;var v={};
  var g=A(98);v.hhPerHub=g===undefined?5:(g<4?[2,4,5,7][g]:Math.max(1,Math.min(10,Math.round(parseFloat(String((st.open&&st.open[98])||'').replace(',','.'))||5))));
  [[99,'mamaDak'],[100,'mamaZon'],[101,'mamaFles']].forEach(function(p){var a=A(p[0]);if(p[0]===101){v[p[1]]=a===undefined?2:(a===3?0:(a===0?1:2))}else v[p[1]]=a===undefined?2:(a===0?0:(a===1?1:2))});
@@ -8615,8 +8579,8 @@ function naaiExtra(nl){ const _cs=document.querySelector('#cityseg button[aria-p
 const RD={ /* 20-11-2026: vloeiende tekst (besluit John) */
  naai0:{nl:["Naaien met zonnestroom","Dit is voor kleermakers en naaisters met een eigen gietijzeren naaimachine, zoals Butterfly of Singer.\n\n**Ons idee:** 4 kleermakers delen één zonnepaneel en één accu. Dat noemen we een Solar Naai-Hub.\n\n• **Lichter werk:** een kleine motor draait de machine, jij hoeft niet te trappen.\n• **Ook zonder netstroom:** je kunt doorwerken als de stroom uitvalt.\n• **Licht en telefoon:** in het ontwerp zitten ook een werklamp en een plek om je telefoon op te laden.\n• **Je machine blijft van jou:** paneel, accu en motor blijven van het project. Je hebt geen schuld.\n• **Wie bewaart de speciale sleutel?** De motor zit vast met een moer tegen diefstal. De kleermaker en de beheerder beslissen samen wie de sleutel bewaart. Heeft de kleermaker hem, dan wissel je sneller. Heeft de beheerder hem, dan ligt hij op één vaste plek.\n\n**Dit is een ontwerp. Er is niets toegezegd.** Eerst willen we weten hoe jij nu naait."],
         en:["Sewing with solar power","This is for tailors and seamstresses with their own cast-iron sewing machine, such as Butterfly or Singer.\n\n**Our idea:** 4 tailors share one solar panel and one battery. We call this a Solar Sewing Hub.\n\n• **Lighter work:** a small motor turns the machine, you do not have to pedal.\n• **Also without grid power:** you can keep working when the power goes off.\n• **Light and phone:** the design also has a work lamp and a place to charge your phone.\n• **Your machine stays yours:** panel, battery and motor stay with the project. You have no debt.\n• **Who keeps the special key?** The motor is fixed with an anti-theft nut. The tailor and the caretaker decide together who keeps the key. If the tailor has it, you change motors faster. If the caretaker has it, it stays in one fixed place.\n\n**This is a design. Nothing has been promised.** First we want to know how you sew now."]},
- was0:{nl:["Wassen met zonnestroom","Dit is voor iedereen die op jullie binnenplaats wast, helpt of meebeslist. Bespreek het gerust eerst thuis.\n\n**U weet het best hoe een wasdag gaat.** Daarom maken we de machine samen met u. We beginnen klein, met een Natte Kleding Pers. Daarna volgt een wasmachine op zonnestroom. Allebei moeten we nog bouwen. Bouw je mee?\n\n• **Als een van de eersten:** wat u en uw dochter merken, maakt de machine beter voor de vrouwen na u.\n• **Geen schuld:** u betaalt niets vooraf. Later betaalt een wasvrouw achteraf per teil, aan de Mama en iemand uit de familie. De apparaten blijven van het project.\n• **Eenvoudig en eerlijk bijhouden:** een teller laat elke dag zien hoeveel teilen er zijn gewassen. De Mama en iemand uit de familie beheren samen de onderhoudspot, altijd met twee handtekeningen.\n• **Wie beslist:** wie wat doet, waar iets komt te staan en in welke volgorde u werkt: daarin volgt John uw advies. John beslist over geld. John kiest ook de volgende binnenplaats, na overleg met jullie.\n\n**Wij kunnen nog niets beloven.** Eerst willen we weten hoe u nu wast."],
-       en:["Washing with solar power","This is for everyone on your compound who washes, helps or helps decide. Feel free to talk about it at home first.\n\n**You know best how a washing day goes.** That is why we make the machine together with you. We start small, with a Wet Clothes Press. A washing machine on solar power comes after that. We still have to build both. Will you help?\n\n• **As one of the first:** what you and your daughter notice makes the machine better for the women after you.\n• **No debt:** you pay nothing in advance. Later, a washerwoman pays afterwards per tub, to the Mama and a family member. The devices stay with the project.\n• **Simple, clear numbers:** a counter shows every day how many tubs were washed. The Mama and a family member look after the maintenance reserve together, always with two signatures.\n• **Who decides:** who does what, where things go and the order in which you work: there John follows your advice. John decides about money. John also chooses the next compound, after talking with you.\n\n**We cannot promise anything yet.** First we want to know how you wash now."]},
+ was0:{nl:["Wassen met zonnestroom","Dit is voor iedereen die op jullie binnenplaats wast, helpt of meebeslist. Bespreek het gerust eerst thuis.\n\n**U weet het best hoe een wasdag gaat.** Daarom maken we de machine samen met u. We beginnen klein, met een Natte Kleding Pers. Daarna volgt een wasmachine op zonnestroom. Allebei moeten we nog bouwen. Bouw je mee?\n\n• **Als een van de eersten:** wat u en uw familielid merken, maakt de machine beter voor de vrouwen na u.\n• **Geen schuld:** u betaalt niets vooraf. Later betaalt een wasvrouw achteraf per teil, aan de Mama en iemand uit de familie. De apparaten blijven van het project.\n• **Eenvoudig en eerlijk bijhouden:** een teller laat elke dag zien hoeveel teilen er zijn gewassen. De Mama en iemand uit de familie beheren samen de onderhoudspot, altijd met twee handtekeningen.\n• **Wie beslist:** wie wat doet, waar iets komt te staan en in welke volgorde u werkt: daarin volgt John uw advies. John beslist over geld. John kiest ook de volgende binnenplaats, na overleg met jullie.\n\n**Wij kunnen nog niets beloven.** Eerst willen we weten hoe u nu wast."],
+       en:["Washing with solar power","This is for everyone on your compound who washes, helps or helps decide. Feel free to talk about it at home first.\n\n**You know best how a washing day goes.** That is why we make the machine together with you. We start small, with a Wet Clothes Press. A washing machine on solar power comes after that. We still have to build both. Will you help?\n\n• **As one of the first:** what you and your family member notice makes the machine better for the women after you.\n• **No debt:** you pay nothing in advance. Later, a washerwoman pays afterwards per tub, to the Mama and a family member. The devices stay with the project.\n• **Simple, clear numbers:** a counter shows every day how many tubs were washed. The Mama and a family member look after the maintenance reserve together, always with two signatures.\n• **Who decides:** who does what, where things go and the order in which you work: there John follows your advice. John decides about money. John also chooses the next compound, after talking with you.\n\n**We cannot promise anything yet.** First we want to know how you wash now."]},
  aanmeld:{nl:["Data Collector","**Jij kent je eigen buurt beter dan wij.**\n\n**Als Data Collector doe je dit:**\n• **Zoeken:** eerst zoeken we samen minstens 3 goede binnenplaatsen (wassen) en goede naai-ateliers (naaien) in jouw stad.\n• **Gesprekken:** daarna praat je kort met vrouwen en kleermakers in je wijk.\n• **Prijzen:** je vraagt prijzen in winkels en werkplaatsen, bij 1 of 2 winkels per onderdeel.\n\nVoor elke taak krijg je een **vaste vergoeding** in GH₵.\n\n**Waarom?** Zo help je een start-up in jouw wijk voor te bereiden. Het doel is dat jongvolwassenen daar later zelf machines verhuren. Dat kan nu nog niet.\n\nEerst stellen we je een paar korte vragen, zodat we weten wie je bent."],
           en:["Data Collector","**You know your own area better than we do.**\n\n**As a Data Collector you do this:**\n• **Looking:** first we look together for at least 3 good compounds (washing) and good sewing workshops (sewing) in your city.\n• **Talks:** after that you have short talks with women and tailors in your area.\n• **Prices:** you ask for prices in shops and workshops, at 1 or 2 shops per item.\n\nFor every task you get a **fixed fee** in GH₵.\n\n**Why?** You help to prepare a start-up in your neighbourhood. The goal is that young adults will rent out machines there themselves one day. That is not possible yet.\n\nFirst we ask you a few short questions, so we know who you are."]},
  hh_charcoal:{nl:["Koken op stroom","Kook je nu op houtskool of gas? Je kunt ook koken op stroom, zonder rook in de keuken. Of het goedkoper is, meten we nog.\n\n• **Geen schuld, reparatie geregeld:** je betaalt een abonnement. Dat houden we zo laag mogelijk, maar we kunnen het niet beloven; de apparaten blijven van het project.\n• **Dit werkt al:** enkele gezinnen koken al op de Alles-Koker Start en Premium. Koken op een zonnepaneel moeten we nog bouwen. Bouw je mee?\n\nMet een paar vragen rekenen we uit wat jij zou kunnen besparen."],
@@ -8640,8 +8604,12 @@ const RD={ /* 20-11-2026: vloeiende tekst (besluit John) */
         tw:["Si ka yɛn ho", "Wopɛ sɛ wo ne yɛn dwene na yɛsi bom?\n\nYɛnsi mfiridwuma a ne bo yɛ den, na mmom **nneɛma a ɛyɛ mmerɛw na ɛyɛ den** a wobetumi ayɛ na wɔasiesie wɔ ha ara.\n\nWode wo bere ne w’adwene boa: mfonini, kɔmputa nhyehyɛe anaa nsakrae pa bi. Ɛno betumi ayɛ seesei ara, bere a yɛresiesie yɛn ho yi.\n\nDi kan no, yɛbɛbisa wo nsɛmmisa tiaa kakra fa wo bere ne wo talɛnt ho."],
         su:["Ti won xɔn", "I waxi miride nun tide won xɔn ba?\n\nMuxu mu tɛknoloji xɔrɔxɔ sare gbo tima, koni **sɛɛ dɔnxɔɛ sɛnbɛmae** naxee nɔma rafalade nun yailande be.\n\nI malima i xa waxati nun i xa miriyae ra: sawuranyie, lɔgisiyɛli xa na mu yailanyi fanyi nde. Na nɔma rabade iki, yailanyi waxatini ito.\n\nA fɔlɔ, muxu maxɔrinyi dɔnxɔɛ ndee tima i ma i xa waxati nun i xa fe kolonyi xa fe ma."]}};
 RD.giver_gh=RD.giver; RD.jong_gh=RD.jong_nl;
-RD.scout={nl:["Data Collector: aan de slag","**Welkom terug!**\n\nKies hieronder je wijk en open meteen een taak.\n\n• **Vaste vergoeding** via MoMo voor elke taak\n• **Korte afspraken** die je altijd kunt teruglezen\n• **Alles blijft bewaard** op je telefoon, ook zonder internet op straat"],
-          en:["Data Collector: let\u2019s get started","**Welcome back!**\n\nPick your area below and open a task straight away.\n\n• **Fixed fee** via MoMo for every task\n• **Short agreements** you can always read again\n• **Everything is saved** on your phone, also without internet on the street"]};
+RD.scout={nl:["Data Collector: aan de slag","**Welkom terug!**\n\nGa verder om je wijk op te geven en een taak te openen.\n\n• **Vaste vergoeding** via MoMo voor elke taak\n• **Korte afspraken** die je altijd kunt teruglezen\n• **Alles blijft bewaard** op je telefoon, ook zonder internet op straat"],
+          en:["Data Collector: let\u2019s get started","**Welcome back!**\n\nContinue to enter your area and open a task.\n\n• **Fixed fee** via MoMo for every task\n• **Short agreements** you can always read again\n• **Everything is saved** on your phone, also without internet on the street"]};
+RD.scout.fr=["Enquête de terrain","**Bon retour !**\n\nContinuez pour indiquer votre quartier et ouvrir une mission.\n\n• **Indemnité fixe** par mission via MoMo\n• **Accords courts** à relire à tout moment\n• **Tout reste sur votre téléphone**, même hors ligne"];
+RD.scout.es=["Recogida de datos","**¡Te damos la bienvenida de nuevo!**\n\nContinúa para indicar tu barrio y abrir una tarea.\n\n• **Pago fijo** por tarea mediante MoMo\n• **Acuerdos breves** que puedes volver a leer\n• **Todo se guarda en tu teléfono**, incluso sin internet"];
+RD.scout.sw=["Mkusanyaji wa data","**Karibu tena!**\n\nEndelea ili uandike eneo lako na ufungue kazi.\n\n• **Malipo maalumu** kwa kila kazi kupitia MoMo\n• **Makubaliano mafupi** unayoweza kusoma tena\n• **Kila kitu kinahifadhiwa kwenye simu yako**, hata bila intaneti"];
+RD.scout.su=RD.scout.fr;
 const SEEN={}; let CUR="";
 let LASTR="";
 function curRole(){ if(!LASTR) return ""; const b=LASTR==="was0"?document.getElementById("washbtn"):LASTR==="naai0"?document.getElementById("naaibtn"):document.querySelector('#rolegroups [data-r="'+LASTR+'"][aria-pressed="true"]'); return b&&b.getAttribute("aria-pressed")==="true"?LASTR:""; }
@@ -8701,7 +8669,31 @@ function roleDia(){ css(); if(window.__skipRoleDia){ const d0=document.getElemen
  const nl=isNL(), hasSt=stadGekozen(), _cb=hasSt?document.querySelector('#cityseg button[aria-pressed="true"]'):null, _C=hasSt?((window.__DCSTAD&&window.__DCSTAD[(_cb&&_cb.dataset.c)||'kumasi'])||{sym:'GH₵',pay:'MoMo'}):{sym:'€',pay:nl?'mobiel geld':'mobile money'}, _sy=(nl||!hasSt||(window.__cur&&window.__cur()==='eur'))?'€':_C.sym, x=RD[r][nl?"nl":((window.curUILang&&RD[r][window.curUILang()])?window.curUILang():"en")].map(function(t){return String(t).replace(/GH₵/g,_sy).replace(/MoMo/g,_C.pay)}), L=nl?[/^(was0|giver|giver_gh)$/.test(r)?"Wat betekent dit voor u?":"Wat betekent dit voor jou?","Wie?","Wat?","Waarom?","Wanneer?","Verder naar de vragen"]:["What does this mean for you?","Who?","What?","Why?","When?","On to the questions"];
  d.hidden=false; document.body.classList.add("rdon"); CUR=r;
  const key=r+"|"+(r==="naai0"?(hasSt?stad():"geen"):"")+"|"+hasSt+"|"+nl+"|"+(window.curUILang?window.curUILang():"")+"|"+_C.sym+"|"+(window.HE_KAS?window.HE_KAS.ontvangen+":"+window.HE_KAS.uitgegeven:"");
- if(d.dataset.k!==key){ d.dataset.k=key; d.innerHTML=('<div class="focusbar"><span></span><button type="button" class="btn" id="rdback">'+(nl?'◀ Terug naar startscherm':'◀ Back to home screen')+'</button></div>')+'<h3>'+L[0]+'</h3><p><b>'+x[0]+'</b></p>'+(window.__figR?window.__figR(r):'')+window.heRelatief(r)+((r==="giver"||r==="giver_gh")?donerenKasHtml():"")+rdMd(x[1])+(r==="naai0"&&hasSt?naaiExtra(nl):"")+('<button type="button" class="btn primary" id="rdgo">'+L[5]+'</button>'); }
+ if(d.dataset.k!==key){ d.dataset.k=key; d.innerHTML=('<div class="focusbar"><span></span><button type="button" class="btn" id="rdback">'+(nl?'◀ Terug naar startscherm':'◀ Back to home screen')+'</button></div>')+'<h3>'+L[0]+'</h3>'+(r==="giver"?keuzeHulp():"")+'<p><b>'+x[0]+'</b></p>'+(window.__figR?window.__figR(r):'')+window.heRelatief(r)+((r==="giver"||r==="giver_gh")?donerenKasHtml():"")+rdMd(x[1])+rolInfo(r,_C,nl)+(r==="naai0"&&hasSt?naaiExtra(nl):"")+('<button type="button" class="btn primary" id="rdgo">'+L[5]+'</button>'); }
+}
+document.addEventListener('click',e=>{
+ if(e.target.closest('#giftkeuze')) document.getElementById('rdgo').click();
+});
+function rolInfo(r,c,nl){
+ if(r==='was0') return '<p class="notr">'+heMelding('apparaat')+'</p>';
+ if(r!=='aanmeld'&&r!=='scout') return '';
+ let tekst='<p class="notr">'+heMelding('taak')+'</p>';
+ if(c.fee){
+   const bedrag=k=>c.sym+' '+c.fee[k].toLocaleString();
+   const bezoek=nl?'Bezoek aan een geschikte binnenplaats':contactTaal('Visit to a suitable compound','Visite d’une concession adaptée','Visita a un patio adecuado','Ziara katika boma linalofaa');
+   const prijzen=nl?'Winkelprijzen opvragen':contactTaal('Check shop prices','Relever les prix en magasin','Consultar precios en tiendas','Uliza bei madukani');
+   tekst+='<ul class="notr"><li>'+bezoek+' · '+bedrag('DC-T2')+'</li><li>'+prijzen+' · '+bedrag('DC-T3')+'</li></ul>';
+ }
+ return tekst;
+}
+function keuzeHulp(){
+ const l=window.curUILang(), labels={
+ nl:['Helpen met tijd of kennis','Een gift kiezen'],en:['Give time or share skills','Choose a gift'],
+ fr:['Donner du temps ou partager ses compétences','Choisir un don'],
+ es:['Aportar tiempo o conocimientos','Elegir una donación'],
+ sw:['Toa muda au ujuzi','Chagua mchango']};
+ const t=labels[l==='su'?'fr':l]||labels.en;
+ return '<div id="keuzes" translate="no" style="display:grid;gap:10px"><a class="btn" href="meedoen/?van=geven">'+t[0]+'</a><button type="button" class="btn primary" id="giftkeuze">'+t[1]+'</button></div>';
 }
 window.__roleIntro=function(){ if(CUR){ delete SEEN[CUR]; document.body.classList.remove("kfocus"); roleDia(); window.scrollTo(0,0); } }; /* 0.112: Vorige vraag bij doneren gaat terug naar het introscherm */
 function openNaarVragen(){ SEEN[CUR]=1; if(document.body.classList.contains("washon")) document.body.classList.add("focuson"); else if(document.querySelector('#rolegroups [data-r][aria-pressed="true"]')) document.body.classList.add("kfocus"); roleDia(); const w=document.getElementById("washwrap"), k=document.getElementById("knobswrap"), tgt=(w&&!w.hidden&&w.offsetHeight)?w:k; if(tgt) tgt.scrollIntoView({block:"start"}); else window.scrollTo(0,0); }
@@ -9846,6 +9838,9 @@ setTimeout(draw,400);
             if(region==='af'&&city){
               var cb=document.querySelector('#cityseg button[data-c="'+city+'"]');
               if(cb&&cb.getAttribute('aria-pressed')!=='true') cb.click();
+              if(cb&&cb.getAttribute('aria-pressed')==='true'){
+                try{ sessionStorage.setItem('he_stad_gekozen','1'); }catch(e){}
+              }
             }
           } finally { routing=pr2; }
           setTimeout(function(){
@@ -11482,7 +11477,26 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
  /* het mijlpaal-vinkje (#bbar > .bitem) blijft werken: tegels staan in #mtegels, daarom ook die selector */
 })();
 </script>
-<script src="wordfix.js?v=0.428"></script>
+<script>
+(function(){
+  function laadCorrecties(){
+    const script=document.createElement('script');
+    script.src='wordfix.js?v=0.428';
+    document.head.appendChild(script);
+  }
+  // Eerder opgeslagen verbeteringen meteen toepassen.
+  try{
+    if(Object.keys(localStorage).some(k=>k.startsWith('he_word_fixes_'))){
+      laadCorrecties();
+      return;
+    }
+  }catch(e){}
+  window.addEventListener('load',()=>{
+    if(window.requestIdleCallback) requestIdleCallback(laadCorrecties,{timeout:1000});
+    else setTimeout(laadCorrecties,0);
+  },{once:true});
+})();
+</script>
 <script>(function(){try{
   var ref=Date.UTC(2000,0,6,18,14),syn=29.530588853,age=(((Date.now()-ref)/864e5)%syn+syn)%syn;
   var mc=Math.cos(2*Math.PI*age/syn),mr=Math.min(9.6,Math.abs(mc)*10).toFixed(2),p={d:'M12 2A10 10 0 0 1 12 22A'+mr+' 10 0 0 '+(mc<0?1:0)+' 12 2Z',f:age>syn/2}; /* echte stand van de maan */

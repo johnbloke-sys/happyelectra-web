@@ -924,7 +924,6 @@ function choiceCount(k){
 function dayT(k){var t=totals(entries(k)),q=quickOf(k);if(q&&q.g)q.g.forEach(function(g){g=gvouw(g);if(GH().indexOf(g)>=0)t.groups[g]=1;});t.nGroups=Object.keys(t.groups).length;return t;}
 /* rollend weekoverzicht: de 7 dagen tot en met dag k */
 function weekWin(k){var days=[],d=0,w=0,fl=0,i;for(i=6;i>=0;i--){var x=shift(k,-i),c=choiceCount(x),f=filled(x);days.push({k:x,d:c.d,w:c.w,f:f});d+=c.d;w+=c.w;if(f)fl++;}return {days:days,d:d,w:w,fl:fl};}
-function weekText(w){return w<=3?T("LS_T_1013",{n:fmtC(w)}):T("LS_T_1014",{n:fmtC(w)});}
 function wdShort(k){try{return noon(k).toLocaleDateString(LOC[L],{weekday:"short"});}catch(e){return k.slice(8);}}
 var BSLAB={d:"LS_T_1019",w:"LS_T_1020",n:"LS_T_1021"};
 function choiceLine(k){if(afr())return "";var c=choiceCount(k),W=weekWin(k);if(!(c.d>0||W.w>0))return "";return '<p class="small">'+esc(T("LS_T_1032",{d:fmtC(c.d),w:fmtC(W.w)}))+"</p>";}
@@ -1031,12 +1030,6 @@ function eatT(k){
 }
 function nightFast(k){var t=eatT(k),p=eatT(shift(k,-1));if(!t||!p)return null;return (1440-p.b+t.a)/60;}
 function fh(x){return fmt(Math.round(x*10)/10,1);}
-function fastBox(k){
-  var t=eatT(k);if(!t)return "";
-  var h=(t.b>t.a?'<p class="small">'+esc(T("LS_T_1261",{a:hhmm(t.a),b:hhmm(t.b),h:fh((t.b-t.a)/60)}))+"</p>":""),nf=nightFast(k),p=eatT(shift(k,-1));
-  if(nf!==null)h+='<p class="small">'+esc(T("LS_T_1262",{h:fh(nf),a:hhmm(p.b),b:hhmm(t.a)}))+"</p>";
-  return h;
-}
 var TEDIT=null;
 function timesBox(){
   var h='<section class="rbox kgroen"><h2>'+ico("doel")+esc(T("LS_T_1260"))+"</h2>",rows="",nW=0,sW=0,nF=0,sF=0,i;
@@ -1266,9 +1259,6 @@ function fold(id,html,def){
   var inf="";m[2]=m[2].replace(/<button class="ibtn"[\s\S]*?<\/button>/,function(b){inf='<div class="infr">'+b+"</div>";return "";});   /* 0.314: geen knop in een knop */
   return '<section class="rbox '+m[1].replace(/^rbox\s*/,"")+'"><details class="blk" data-blk="'+id+'"'+(isOpen(id,def)?" open":"")+"><summary>"+m[2]+"</summary>"+inf+m[3]+"</details></section>";
 }
-function foldRaw(id,icon,titleKey,inner,def){
-  return '<details class="blk top" data-blk="'+id+'"'+(isOpen(id,def)?" open":"")+"><summary>"+ico(icon)+esc(T(titleKey))+"</summary>"+inner+"</details>";
-}
 document.addEventListener("toggle",function(e){var d=e.target;if(d&&d.id==="nutd")window.__nutd=d.open;if(d&&d.dataset&&d.dataset.blk)BLK[d.dataset.blk]=d.open;},true);
 function moonPhaseAt(k){var ref=Date.UTC(2000,0,6,18,14),syn=29.530588853;var age=(((noon(k).getTime()-ref)/864e5)%syn+syn)%syn;return age<7.383?1:age<14.765?2:age<22.148?3:4;}
 function moonDaysLeftAt(k){var ph=moonPhaseAt(k),d=1,t=noon(k).getTime();while(d<10){var nx=new Date(t+d*864e5);var nk=nx.getUTCFullYear()+"-"+String(nx.getUTCMonth()+1).padStart(2,"0")+"-"+String(nx.getUTCDate()).padStart(2,"0");if(moonPhaseAt(nk)!==ph)break;d++;}return d;}
@@ -1490,22 +1480,8 @@ function adviceRows(t){
   h+="</div>";
   return h;
 }
-function weekAdviceBox(){
-  if(afr())return "";
-  var W=weekWin(DAY),all=[];W.days.forEach(function(d){entries(d.k).forEach(function(e){all.push(e);});});
-  var h='<section class="rbox kgroen"><h2>'+ico("doel")+esc(T("LS_T_1214"))+'</h2><p class="small">'+esc(T("LS_T_1210"))+"</p>";
-  h+=arow(GCOL[2],T("LS_T_1203"),catG(all,"pe"),advV("pe"),"g")+arow(GCOL[2],T("LS_T_1204"),catG(all,"vi"),advV("vi"),"g")+arow(GCOL[2],T("LS_T_1205"),catG(all,"vl"),advV("vl"),"g")+arow(GCOL[2],T("LS_T_1206"),eggN(all),advV("ei"),T("LS_T_1209"));
-  return h+"</section>";
-}
 function groupBars(t){
   return '<div class="groups">'+GH().map(function(g){return '<div class="'+(t.groups[g]?"on":"")+'"'+(afr()?' style="--gc:'+GCOL[g-1]+";--gb:"+GCOL[g-1]+'33"':"")+"><i></i>"+esc(GN(g))+"</div>";}).join("")+"</div>";
-}
-function topCard(t){
-  var ph=moonPhase(),ks=["210","220","230","240"];
-  var h='<section class="rbox kgroen"><button class="topcard" data-go="moon" aria-label="'+esc(T("LS_T_833"))+'">'+moonIcon(ph).replace("</svg>",'</svg><span class="mbadge">'+ph+"</span>")+"<span>"+esc(T("LS_T_204",{n:ph}))+"<small>"+esc(phTitle(ph))+"</small></span></button>";
-  h+="<h2>"+ico("doel")+esc(T("LS_T_848"))+"</h2>"+groupBars(t);
-  h+='<p class="small">'+esc(DAY===today()?T("LS_T_402",{n:t.nGroups}):T("LS_T_837",{n:t.nGroups}))+"</p>"+choiceLine(DAY)+"</section>";
-  return h;
 }
 function moodBar(){
   var M=(ST.mood&&ST.mood[DAY])||{},slots=[["m",T("LS_T_1444")],["a",T("LS_T_1445")],["e",T("LS_T_1446")]];

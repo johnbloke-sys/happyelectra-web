@@ -38,7 +38,7 @@ a:focus-visible,button:focus-visible{outline:4px solid #2a78d6;outline-offset:3p
 <script>
 (function(){
 "use strict";
-var q=new URLSearchParams(location.search).get("lang"),L="";try{L=(q||localStorage.getItem("he_lang")||navigator.language||"en").slice(0,2)}catch(e){L=(q||"en").slice(0,2)}if(["nl","en","fr","es","sw"].indexOf(L)<0)L="en";
+var q=new URLSearchParams(location.search).get("lang"),L="";try{L=(q||localStorage.getItem("he_lang")||navigator.language||"en").slice(0,2)}catch(e){L=(q||"en").slice(0,2)}if(L==="su")L="fr";if(["nl","en","fr","es","sw"].indexOf(L)<0)L="en";
 var W={
 nl:{veh:"Dit doen we met jouw gegevens",ve:["Geen reclame, geen cookies, geen volgprogramma’s.", "We tellen alleen hoe vaak een scherm of knop per dag wordt gebruikt, nooit door wie.", "Je antwoord komt niet op deze site. Je stuurt het zelf, via WhatsApp of e-mail.","John leest je bericht en antwoordt zelf. AI helpt hem soms met schrijven.","We delen je naam, je nummer en je prijzen met niemand zonder het eerst te vragen."],t:["Zonnestroom om te huren.","Doe je mee?"],p:"Zonnepanelen, accu’s en motoren bestaan al. Nieuw is ons plan: mensen huren ze straks per week, dicht bij huis. Voor wassen, naaien en koken.",v:"Wat voor bedrijf heb je?",wat:"Wat heb jij eraan?",wij:"Wat vragen wij?",ver:"Hoe ver zijn we?",verT:"We beginnen klein: eerst één machine op één binnenplaats. De wasmachine en de naaiplek zijn een ontwerp. Er is nog geen bestelling.",wa:"Antwoord via WhatsApp",ml:"Liever per e-mail",b:"◀ Kies opnieuw",s:"Hele website",on:"Samenwerken met Hi Happy Electra",
  r:{zon:["Zonnewinkel of installateur",["Nieuwe klanten: elke machine heeft een paneel en een accu nodig. Die zoeken we in jouw stad.","Later ook werk: aansluiten, nakijken en onderhoud.","Een korte film zonder woorden voor jouw winkel, als ruil voor jouw kennis."],["Wat kost een paneel van 200 watt met een accu bij jou?","Welke vraag stellen klanten je elke dag?"]],
@@ -80,6 +80,12 @@ function toon(f){var t=W[L],h=location.hash.slice(1),o=t.r[h],k=document.getElem
  var tl=n(k,"div","tl");tl.setAttribute("role","group");tl.setAttribute("aria-label","Taal / Language / Langue");[["nl","Nederlands"],["en","English"],["fr","Français"],["es","Español"],["sw","Kiswahili"]].forEach(function(l){var b=n(tl,"button","",l[1]);b.type="button";b.lang=l[0];b.setAttribute("aria-pressed",L===l[0]);b.onclick=function(){L=l[0];toon()}});
  var h1=n(k,"h1");h1.tabIndex=-1;if(o)h1.textContent=o[0];else{h1.textContent=t.t[0]+" ";n(h1,"em","",t.t[1])}if(!o)n(k,"p","",t.p);
  var fb=document.getElementById("fB"),fh=document.getElementById("fH");fb.textContent=t.b;fb.style.display=o?"":"none";fh.textContent=t.s;fh.href="../?lang="+L;
+ if(!o||h==="elek"){
+  const stad=new URLSearchParams(location.search).get("stad");
+  const tekst={nl:"Betaalde taak voor metaalbewerkers",en:"Paid task for metalworkers",fr:"Mission rémunérée en métallurgie",es:"Tarea remunerada de metalurgia",sw:"Kazi ya malipo kwa mafundi wa chuma"};
+  const taak=n(m,"a","d geel",tekst[L]);
+  taak.href="../?lang="+L+(stad?"&metaal="+encodeURIComponent(stad):"")+"#work-with-us";
+ }
  if(!o){n(m,"h2","",t.v).style.marginTop="0";Object.keys(t.r).forEach(function(i){var c=n(m,"a","k",t.r[i][0]);c.href="#"+i;c.id="bd-"+i})}
  else{n(m,"h2","",t.wat).style.marginTop="0";var u=n(m,"ul");o[1].forEach(function(z){n(u,"li","",z)});n(m,"h2","",t.wij);u=n(m,"ul");o[2].forEach(function(z){n(u,"li","",z)});
   n(m,"h2","",t.ver);n(m,"p","let",t.verT);if(o[3]){var tk=n(m,"a","d geel",L==="nl"?"Bekijk de betaalde taak":L==="fr"?"Voir la tâche rémunérée":L==="es"?"Ver la tarea remunerada":L==="sw"?"Angalia kazi yenye malipo":"View the paid task");tk.href=o[3];tk.id="bd-taak"}var x=t.on+" ("+o[0].replace(/ …$/,"")+")\n\n"+o[2].map(function(z,i){return (i+1)+". "+z+"\n"}).join("\n");
