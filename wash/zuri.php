@@ -114,12 +114,39 @@ function zuri_taak_weergave($mens) {
   return ['tekst' => $tekst, 'markup' => zuri_hoofdknoppen($mens)];
 }
 
-function zuri_vreemde_antwoord($taal, $sleutel = 'vreemde') {
+function zuri_gevaar_antwoord($taal) {
   $L = bot_mensen_taal_ok($taal);
   $K = zuri_teksten()[$L]['knop'];
+  $D = zuri_ak_noodteksten();
+  $tekst = isset($D['GEVAAR'][$L]) ? $D['GEVAAR'][$L] : ($D['GEVAAR']['en'] ?? '');
   return [
-    'tekst' => zuri_t($L, $sleutel),
-    'markup' => ['inline_keyboard' => [[['text' => $K['ama'], 'url' => zuri_ama_url()]]]]
+    'tekst' => $tekst,
+    'markup' => ['inline_keyboard' => [
+      [['text' => $K['gif'], 'callback_data' => 'z:gif']]
+    ]],
+    'spoed' => true
+  ];
+}
+
+function zuri_gif_antwoord($taal) {
+  $L = bot_mensen_taal_ok($taal);
+  return [
+    'tekst' => ak_giftekst($L),
+    'markup' => null,
+    'spoed' => true
+  ];
+}
+
+function zuri_vreemde_antwoord($taal, $sleutel = 'vreemde', $metVangnet = false) {
+  $L = bot_mensen_taal_ok($taal);
+  $K = zuri_teksten()[$L]['knop'];
+  $tekst = $metVangnet ? (zuri_t($L, 'vangnet') . "\n\n" . zuri_t($L, $sleutel)) : zuri_t($L, $sleutel);
+  return [
+    'tekst' => $tekst,
+    'markup' => ['inline_keyboard' => [
+      [['text' => $K['ama'], 'url' => zuri_ama_url()], ['text' => $K['john'], 'url' => ZURI_JOHN_URL]],
+      [['text' => $K['gevaar'], 'callback_data' => 'z:gevaar']]
+    ]]
   ];
 }
 
@@ -129,7 +156,8 @@ function zuri_onbekend_antwoord($taal) {
   return [
     'tekst' => zuri_t($L, 'onbekend'),
     'markup' => ['inline_keyboard' => [
-      [['text' => $K['ama'], 'url' => zuri_ama_url()], ['text' => $K['john'], 'url' => ZURI_JOHN_URL]]
+      [['text' => $K['ama'], 'url' => zuri_ama_url()], ['text' => $K['john'], 'url' => ZURI_JOHN_URL]],
+      [['text' => $K['gevaar'], 'callback_data' => 'z:gevaar']]
     ]]
   ];
 }
@@ -166,6 +194,17 @@ function zuri_verwerk($u, $geheim = '', $nu = null) {
   $tgTaal = isset($van['from']['language_code']) && is_string($van['from']['language_code']) ? substr($van['from']['language_code'], 0, 2) : 'en';
   $L = bot_mensen_taal_ok($tgTaal);
 
+  // Noodknoppen werken altijd meteen, ook voor iemand zonder uitnodiging
+  if ($cb) {
+    $dNood = isset($cb['data']) && is_string($cb['data']) ? $cb['data'] : '';
+    if ($dNood === 'z:gevaar' || $dNood === 'z:gif') {
+      $bekend = bot_mensen_vind($chat);
+      $NL = is_array($bekend) && !empty($bekend['taal']) ? bot_mensen_taal_ok($bekend['taal']) : $L;
+      $noodAntw = $dNood === 'z:gevaar' ? zuri_gevaar_antwoord($NL) : zuri_gif_antwoord($NL);
+      return ['chat' => $chat, 'cb' => $cbId] + $noodAntw;
+    }
+  }
+
   // Eenmalige uitnodiging via /start <code>
   if (!$cb) {
     $ruw = isset($m['text']) && is_string($m['text']) ? trim($m['text']) : (isset($m['caption']) && is_string($m['caption']) ? trim($m['caption']) : '');
@@ -181,7 +220,7 @@ function zuri_verwerk($u, $geheim = '', $nu = null) {
           'markup' => zuri_hoofdknoppen($mens)
         ];
       }
-      $v = zuri_vreemde_antwoord($L, 'code_verlopen');
+      $v = zuri_vreemde_antwoord($L, 'code_verlopen', false);
       return ['chat' => $chat, 'cb' => ''] + $v;
     }
   }
@@ -213,7 +252,9 @@ function zuri_verwerk($u, $geheim = '', $nu = null) {
   $rol = bot_mensen_zuri_rol($chat);
   $mens = $rol !== '' ? bot_mensen_vind($chat) : null;
   if ($rol === '' || $mens === null) {
-    $v = zuri_vreemde_antwoord($L, 'vreemde');
+    $ruwV = !$cb && isset($m['text']) && is_string($m['text']) ? trim($m['text']) : '';
+    $metVangnet = !$cb && !preg_match('/^\/start\b/', $ruwV);
+    $v = zuri_vreemde_antwoord($L, 'vreemde', $metVangnet);
     return ['chat' => $chat, 'cb' => $cbId] + $v;
   }
 
@@ -250,6 +291,7 @@ function zuri_verwerk($u, $geheim = '', $nu = null) {
         'tekst' => zuri_t($ML, 'hulp'),
         'markup' => ['inline_keyboard' => [
           [['text' => $K['ama'], 'url' => zuri_ama_url()], ['text' => $K['john'], 'url' => ZURI_JOHN_URL]],
+          [['text' => $K['gevaar'], 'callback_data' => 'z:gevaar']],
           [['text' => $K['wis'], 'callback_data' => 'z:wis'], ['text' => $K['terug'], 'callback_data' => 'z:taak']]
         ]]
       ];
