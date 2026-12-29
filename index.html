@@ -1281,7 +1281,8 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
 
   var isEur=false; try{ isEur=N||(window.__cur&&window.__cur()==='eur'); }catch(e){} if(!N&&wCity==='kumasi'&&!(window.__cur&&window.__cur()==='eur')) isEur=false;
   function wGhs(v){ var koers=window.RKK(); return isEur ? ('€ '+(Math.round((v/koers)*100)/100).toLocaleString(N?'nl-NL':'en-GB',{minimumFractionDigits:v%koers?2:0,maximumFractionDigits:2})) : ('GH₵ '+v.toLocaleString(N?'nl-NL':'en-GB')); }
-  var wCity=window.__workCity||'';
+  var metaalStad=new URLSearchParams(location.search).get('metaal');
+  var wCity=window.__workCity||(Object.hasOwn(HE_STEDEN.lijst,metaalStad)?metaalStad:'');
   if(!wCity){ try{ var cb=document.querySelector('#cityseg button[aria-pressed="true"]'); if(cb&&cb.dataset.c) wCity=cb.dataset.c; }catch(e){} }
   var _lg=ul();
   function T4(nl,en,fr,es){ if(_lg==='nl')return nl; if(_lg==='fr')return fr; if(_lg==='es')return es; if(_lg!=='en'&&window.__TRL&&window.__TRL[_lg]&&typeof window.TRX==='function'){ var x=window.TRX(en,_lg); if(x){ var a=(String(en).match(/^\s*/)||[''])[0], z=(String(en).match(/\s*$/)||[''])[0]; return a+x+z; } } return en; }
@@ -1401,7 +1402,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
       stappen:["Kagua muundo wote.", "Kagua aina na unene wa nyenzo.", "Kagua matundu na bolti.", "Kagua mota na springi.", "Ni sehemu gani nzito sana au dhaifu sana?", "Ni nini kinaweza kugharimu kidogo zaidi?", "Unaona hatari wapi?"]},
   };
   const taalMetaal=_lg, mt=metaalTekst[taalMetaal==='su'?'fr':taalMetaal]||metaalTekst.en;
-  const vakBedrag=v=>C.sym+' '+v.toLocaleString(locFmt,{maximumFractionDigits:2});
+  const vakBedrag=v=>C.sym+' '+( ['GNF','FCFA','USh','RWF'].includes(C.sym) ? Math.ceil(v) : Math.ceil(v*100)/100 ).toLocaleString(locFmt,{maximumFractionDigits:2});
   const vak=HE_STEDEN.uur(wCity).vak, metaal=document.createElement('details');
   metaal.className="tticket"; metaal.style.cssText="display:block;padding:10px"; metaal.translate=false; metaal.id='metaaltaak';
   function voegMetaal(tag,zin){
@@ -1433,6 +1434,10 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
     a.target='_blank'; a.rel='noopener';
   }
   tb.appendChild(metaal);
+  if(metaalStad===wCity && location.hash==='#work-with-us'){
+    metaal.open=true;
+    requestAnimationFrame(()=>metaal.scrollIntoView({block:'start'}));
+  }
   var cards=[
    {id:'aanmeld',num:'',cls:'',amt:T4('Tot ','Up to ','Jusqu’à ','Hasta ')+wL(C.tot),meta:C.pay+T4(' · elk ticket incl. telefoondata ('+wL(C.dS)+'–'+wL(C.dL)+')',' · every ticket incl. phone data ('+wL(C.dS)+'–'+wL(C.dL)+')',' · chaque tâche inclut les données mobiles ('+wL(C.dS)+'–'+wL(C.dL)+')',' · cada tarea incluye datos móviles ('+wL(C.dS)+'–'+wL(C.dL)+')'),
     t:T4('Data Collector in ','Data Collector in ','Enquêteur / Enquêtrice à ','Data Collector en ')+cKort+' <small class="tcode">· DC-T0 – DC-T7</small>',
@@ -2770,7 +2775,7 @@ function buildRoles(){
   { /* 0.405 (John 27-12): eigen knop voor vakmensen, opent de pagina voor bedrijven. Twi: Engels en Susu: Frans, tot iemand het nakijkt */
     const vt={nl:"Ik ben elektricien, monteur of bouwer",en:"I am an electrician, mechanic or builder",fr:"Je suis électricien, monteur ou constructeur",es:"Soy electricista, técnico o constructor",sw:"Mimi ni fundi umeme, fundi mitambo au mjenzi"};
     const vl=uiLang==="tw"?"en":(uiLang==="su"?"fr":uiLang), g=box.querySelector(".rolegroup.gh .roles"), na=g&&g.querySelector('[data-r="ondernemer"]');
-    if(g){ const v=document.createElement("button"); v.type="button"; v.className="role"; v.id="vakmanbtn"; v.dataset.r="vakman"; v.innerHTML='<span class="ic" aria-hidden="true">'+HIC.sleutel+'</span><span></span>'; v.lastChild.textContent=vt[vl]||vt.en; v.disabled=!cityPicked; v.onclick=()=>{ location.href="bedrijven/?lang="+encodeURIComponent(vl); }; if(na) na.after(v); else g.appendChild(v); } }
+    if(g){ const v=document.createElement("button"); v.type="button"; v.className="role"; v.id="vakmanbtn"; v.dataset.r="vakman"; v.innerHTML='<span class="ic" aria-hidden="true">'+HIC.sleutel+'</span><span></span>'; v.lastChild.textContent=vt[vl]||vt.en; v.disabled=!cityPicked; v.onclick=()=>{ location.href="bedrijven/?lang="+encodeURIComponent(vl)+"&stad="+encodeURIComponent(city); }; if(na) na.after(v); else g.appendChild(v); } }
   mk(t("nlL"),ROLES.nl,"","nlg");
  /* 28-10-2026: Nederlandse rollen ook in het Twi, zodat bedragen in euro kunnen */
   { const don=box.querySelector('.role[data-r="giver_gh"]')||null, don2=box.querySelector('.role[data-r="giver"]'); const txt=Xl("Geen geld? Met je tijd help je net zo goed. Er is al <b>"+nf(Math.round(S.dagen+pledged),0)+" dagen</b> in tijd gedoneerd.","No money? Your time helps just as much. <b>"+nf(Math.round(S.dagen+pledged),0)+" days</b> of time have already been donated.","Sika nni hɔ? Wo bere nso boa pii. Wɔde <b>"+nf(Math.round(S.dagen+pledged),0)+" nna</b> ama dedaw."); /* PAUZE 30-10-2026: notitie 'Geen geld? Met je tijd…' naast de doneerknop verwijderd (staat nog in het doelpaneel) */ }
