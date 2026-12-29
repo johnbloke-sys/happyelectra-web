@@ -102,6 +102,63 @@ function ak_kennis_rekenhart() {
   return $cache = is_array($j) ? $j : [];
 }
 
+/* Zelfde afronding als index.html: rnd() voor euro, ghsRound() voor cedi/KSh, lrnd() voor andere munten. */
+function ak_kennis_rond_eur($v) {
+  $x = (float)$v;
+  $a = abs($x);
+  if ($a >= 100) {
+    $r = round($x / 10) * 10;
+    $d = 0;
+  } elseif ($a >= 20) {
+    $r = round($x / 5) * 5;
+    $d = 0;
+  } elseif ($a >= 5) {
+    $r = round($x * 2) / 2;
+    $d = abs($r - round($r)) < 1e-6 ? 0 : 2;
+  } else {
+    $r = round($x * 100) / 100;
+    $d = 2;
+  }
+  return '€ ' . number_format($r, $d, ',', '.');
+}
+
+function ak_kennis_rond_ghs($v) {
+  $x = (float)$v;
+  $s = $x < 0 ? -1 : 1;
+  $a = abs($x) - 1e-9;
+  if ($a >= 1000) $r = ceil($a / 10) * 10;
+  elseif ($a >= 100) $r = ceil($a / 5) * 5;
+  else $r = ceil($a);
+  return $s * max(0, (int)$r);
+}
+
+function ak_kennis_rond_stad($v, $stad) {
+  $x = (float)$v;
+  $s = $x < 0 ? -1 : 1;
+  $a = abs($x) - 1e-9;
+  $up = function ($val, $st) use ($s) {
+    return $s * max(0, (int)(ceil($val / $st) * $st));
+  };
+  if ($stad === 'dakar') {
+    return $a >= 10000 ? $up($a, 500) : ($a >= 1000 ? $up($a, 50) : $up($a, 25));
+  }
+  if ($stad === 'lagos' || $stad === 'kigali') {
+    return $a >= 10000 ? $up($a, 500) : ($a >= 1000 ? $up($a, 100) : $up($a, 50));
+  }
+  if ($stad === 'kampala') {
+    return $a >= 10000 ? $up($a, 1000) : ($a >= 1000 ? $up($a, 500) : $up($a, 100));
+  }
+  if ($stad === 'conakry') {
+    return $a >= 100000 ? $up($a, 1000) : ($a >= 10000 ? $up($a, 500) : ($a >= 1000 ? $up($a, 100) : $up($a, 10)));
+  }
+  return ak_kennis_rond_ghs($x);
+}
+
+function ak_kennis_munt_bedrag($v, $stad, $munt) {
+  $r = ak_kennis_rond_stad($v, $stad);
+  return $munt . ' ' . number_format($r, 0, ',', '.');
+}
+
 function ak_kennis_nl_getal($x, $maxDec = 2) {
   $x = (float)$x;
   if (abs($x - round($x)) < 1e-6) {
@@ -109,6 +166,58 @@ function ak_kennis_nl_getal($x, $maxDec = 2) {
   }
   $s = number_format($x, $maxDec, ',', '.');
   return rtrim(rtrim($s, '0'), ',');
+}
+
+/* Korte vaste lijst met onderwerpen die alleen Ama kent (zonder antwoorden), in vaste volgorde. */
+function ak_kennis_ama_titels($opt = []) {
+  $map = dirname(__DIR__) . '/kennis';
+  $web = (string)@file_get_contents($opt['nl'] ?? ($map . '/nl.txt'));
+  $ko = json_decode((string)@file_get_contents($opt['koken'] ?? ($map . '/koken.json')), true);
+  $lbl = ak_kennis_labels($opt['labels'] ?? null);
+  if (!$lbl || !is_array($ko)) return [];
+  $geldig = $lbl['geldig'];
+  $titels = [];
+  foreach (ak_kennis_split_nl($web) as $s) {
+    $k = $s['sleutel'];
+    if ($k === '__kop__' || !isset($lbl['nl'][$k])) continue;
+    $ls = ak_kennis_geldige_labels($lbl['nl'][$k], $geldig);
+    if (in_array('publiek', $ls, true) && !in_array('kofi', $ls, true)) {
+      $titel = trim((string)preg_replace('/^###\s*/', '', $k));
+      if ($titel !== '') $titels[] = $titel;
+    }
+  }
+  $titels[] = 'Vergoedingen en betaalde taken per stad (Data Collector en taaltaken)';
+  foreach ($ko as $r) {
+    $v = isset($r['Vraag']) && is_string($r['Vraag']) ? $r['Vraag'] : '';
+    if ($v === '' || !isset($lbl['koken'][$v])) continue;
+    $ls = ak_kennis_geldige_labels($lbl['koken'][$v], $geldig);
+    if (in_array('publiek', $ls, true) && !in_array('kofi', $ls, true)) {
+      $titels[] = $v;
+    }
+  }
+  return $titels;
+}
+
+function ak_ama_door_tekst($L) {
+  $T = [
+    'nl' => 'Daar weet Ama meer van. Tik op de knop hieronder, dan geef ik je vraag meteen aan haar door.',
+    'en' => 'Ama knows more about that. Tap the button below and I will pass your question straight to her.',
+    'fr' => 'Ama en sait plus à ce sujet. Touchez le bouton ci-dessous pour lui transmettre votre question tout de suite.',
+    'es' => 'Ama sabe más sobre esto. Toca el botón de abajo y le paso tu pregunta enseguida.',
+    'sw' => 'Ama anajua zaidi kuhusu hili. Gusa kitufe hapa chini nimpe swali lako mara moja.'
+  ];
+  return isset($T[$L]) ? $T[$L] : $T['en'];
+}
+
+function ak_ama_door_knop($L) {
+  $K = [
+    'nl' => 'Vraag het Ama',
+    'en' => 'Ask Ama',
+    'fr' => 'Demander à Ama',
+    'es' => 'Preguntar a Ama',
+    'sw' => 'Muulize Ama'
+  ];
+  return isset($K[$L]) ? $K[$L] : $K['en'];
 }
 
 function ak_kennis_taak_namen() {
@@ -156,32 +265,32 @@ function ak_kennis_steden_blok($metTaken = true) {
   // Wasmachine (ZonTon, SunSpin)
   $regels[] = ak_washuur();
 
-  // Alles-Koker en Zonkist
+  // Alles-Koker en Zonkist (zelfde afronding als de site: ghsRound voor GH₵, rnd voor EUR)
   $ak = $rh['koken']['huur_alleskoker'] ?? null;
   if (is_array($ak) && !empty($ak['basis']) && $koers > 0) {
-    $regels[] = 'Alles-Koker huren (schatting Kumasi): ' . $munt . ' ' . ak_kennis_nl_getal($ak['basis'], 2)
-      . ' per maand (laag ' . $munt . ' ' . ak_kennis_nl_getal($ak['laag'], 2) . ', hoog ' . $munt . ' ' . ak_kennis_nl_getal($ak['hoog'], 2)
-      . '; ongeveer € ' . number_format((float)$ak['basis'] / $koers, 2, ',', '') . ' per maand).';
+    $regels[] = 'Alles-Koker huren (schatting Kumasi): ' . ak_kennis_munt_bedrag($ak['basis'], 'kumasi', $munt)
+      . ' per maand (laag ' . ak_kennis_munt_bedrag($ak['laag'], 'kumasi', $munt) . ', hoog ' . ak_kennis_munt_bedrag($ak['hoog'], 'kumasi', $munt)
+      . '; ongeveer ' . ak_kennis_rond_eur((float)$ak['basis'] / $koers) . ' per maand).';
   }
   $zk = $rh['koken']['abon_zonkist'] ?? null;
   if (is_array($zk) && !empty($zk['basis'])) {
-    $regels[] = 'Zonkist koken op zon (schatting Kumasi): ' . $munt . ' ' . ak_kennis_nl_getal($zk['basis'], 2)
-      . ' per maand (laag ' . $munt . ' ' . ak_kennis_nl_getal($zk['laag'], 2) . ', hoog ' . $munt . ' ' . ak_kennis_nl_getal($zk['hoog'], 2) . ').';
+    $regels[] = 'Zonkist koken op zon (schatting Kumasi): ' . ak_kennis_munt_bedrag($zk['basis'], 'kumasi', $munt)
+      . ' per maand (laag ' . ak_kennis_munt_bedrag($zk['laag'], 'kumasi', $munt) . ', hoog ' . ak_kennis_munt_bedrag($zk['hoog'], 'kumasi', $munt) . ').';
   }
   $ps = $rh['pers']['bijdrage_week'] ?? null;
   if (is_array($ps) && !empty($ps['basis'])) {
-    $regels[] = 'Natte Kleding Pers (schatting Kumasi): ' . $munt . ' ' . ak_kennis_nl_getal($ps['basis'], 2)
-      . ' per week (laag ' . $munt . ' ' . ak_kennis_nl_getal($ps['laag'], 2) . ', hoog ' . $munt . ' ' . ak_kennis_nl_getal($ps['hoog'], 2) . ').';
+    $regels[] = 'Natte Kleding Pers (schatting Kumasi): ' . ak_kennis_munt_bedrag($ps['basis'], 'kumasi', $munt)
+      . ' per week (laag ' . ak_kennis_munt_bedrag($ps['laag'], 'kumasi', $munt) . ', hoog ' . ak_kennis_munt_bedrag($ps['hoog'], 'kumasi', $munt) . ').';
   }
   $na = $rh['naaien']['bijdrage_week_eur'] ?? null;
   if (is_array($na) && !empty($na['basis'])) {
-    $regels[] = 'Naaien op zonnestroom (Solar Sewing Hub, ' . (int)($rh['naaien']['plekken'] ?? 4) . ' plekken): schatting € '
-      . ak_kennis_nl_getal($na['basis'], 2) . ' per week (laag € ' . ak_kennis_nl_getal($na['laag'], 2) . ', hoog € ' . ak_kennis_nl_getal($na['hoog'], 2) . ').';
+    $regels[] = 'Naaien op zonnestroom (Solar Sewing Hub, ' . (int)($rh['naaien']['plekken'] ?? 4) . ' plekken): schatting '
+      . ak_kennis_rond_eur($na['basis']) . ' per week (laag ' . ak_kennis_rond_eur($na['laag']) . ', hoog ' . ak_kennis_rond_eur($na['hoog']) . ').';
   }
   $ht = $rh['heet']['heet_maand'] ?? null;
   if (is_array($ht) && !empty($ht['basis'])) {
-    $regels[] = 'ZonTap heet water (schatting Kumasi): ' . $munt . ' ' . ak_kennis_nl_getal($ht['basis'], 2)
-      . ' per maand (laag ' . $munt . ' ' . ak_kennis_nl_getal($ht['laag'], 2) . ', hoog ' . $munt . ' ' . ak_kennis_nl_getal($ht['hoog'], 2) . ').';
+    $regels[] = 'ZonTap heet water (schatting Kumasi): ' . ak_kennis_munt_bedrag($ht['basis'], 'kumasi', $munt)
+      . ' per maand (laag ' . ak_kennis_munt_bedrag($ht['laag'], 'kumasi', $munt) . ', hoog ' . ak_kennis_munt_bedrag($ht['hoog'], 'kumasi', $munt) . ').';
   }
 
   $regels[] = '';
@@ -260,6 +369,13 @@ function ak_kennis_bouw($doelLabel, $hulp = false, $opt = []) {
   $vast = $koTekst
     . "\n" . ak_kennis_steden_blok($metTaken)
     . "\n\nTEKST VAN DE SITE\n" . implode("\n\n", $siteDelen);
+
+  if ($doelLabel === 'kofi') {
+    $amaTitels = ak_kennis_ama_titels($opt);
+    if ($amaTitels) {
+      $vast .= "\n\nONDERWERPEN VAN AMA (alleen titels, geen antwoorden)\n- " . implode("\n- ", $amaTitels);
+    }
+  }
 
   // Eventuele dynamische antwoorden van John komen NA het vaste blok.
   $J = json_decode((string)@file_get_contents(ak_map() . '/he_ak_v.json'), true);

@@ -40,7 +40,7 @@ function kofi_sessie_sync(&$S, $chat, $wa = false) {
   $oudRol = isset($S['kofi_rol']) && is_string($S['kofi_rol']) ? $S['kofi_rol'] : null;
   if ($oudRol !== null && $oudRol !== $nuRol) {
     $S['h'] = [];
-    unset($S['door'], $S['tk'], $S['oe'], $S['rk'], $S['tik']);
+    unset($S['door'], $S['door_ama'], $S['tk'], $S['oe'], $S['rk'], $S['tik']);
   }
   $S['kofi_rol'] = $nuRol;
   return $nuRol;

@@ -141,7 +141,7 @@ function bot_steden() {
     }
   }
 
-  if (preg_match('/\bL\s*=\s*\{(.*?)\}\s*,/s', $src, $ml)) {
+  if (preg_match('/\bL\s*=\s*\{((?:[^{}]|\{[^}]*\})*)\}/s', $src, $ml)) {
     if (preg_match_all('/([a-z]+)\s*:\s*\{([^}]+)\}/', $ml[1], $all, PREG_SET_ORDER)) {
       foreach ($all as $row) {
         $stad = $row[1];
