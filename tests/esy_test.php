@@ -50,7 +50,7 @@ $rFaq = esy_behandel_update(['update_id' => 6, 'callback_query' => ['id' => 'cb3
 eis($rFaq['reply_id'] === 'menu_faq', 'Knop Veelgestelde vragen werkt');
 
 $rQ = esy_behandel_update(['update_id' => 7, 'callback_query' => ['id' => 'cb4', 'from' => ['language_code' => 'nl'], 'message' => ['chat' => ['id' => 9002]], 'data' => 'e:q:age']], $cfg);
-eis($rQ['reply_id'] === 'age' && stripos($rQ['tekst'], '15') !== false, 'Knop vraag age geeft antwoord uit esy_nl.json');
+eis($rQ['reply_id'] === 'age' && stripos($rQ['tekst'], '18') !== false, 'Knop vraag age geeft antwoord uit esy_nl.json');
 
 /* 4. Daglimiet (30 berichten per persoon per dag) */
 $limietChat = 99999;

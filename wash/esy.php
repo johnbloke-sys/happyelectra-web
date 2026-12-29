@@ -2,7 +2,7 @@
 /* Esy - Fit & Fun, fase 1: eigen Telegram-bot zonder AI (opdracht 80).
  * - Fundament van opdracht 68: bot_kern.php. Raakt Ama, Kofi en Zuri niet aan.
  * - Openbaar: iedereen mag praten, zonder uitnodiging, met daglimiet per persoon.
- * - Leeftijdsgrens op één plek: ESY_MIN_LEEFTIJD (nu 18; John beslist nog).
+ * - Leeftijdsgrens op één plek: ESY_MIN_LEEFTIJD = 18 (besluit John: altijd en overal vanaf 18 jaar).
  * - Geen AI, nul aanroepen naar Google. Antwoorden alleen uit kennis/esy_nl.json en kennis/esy_en.json.
  * - Bewaart zo min mogelijk: alleen tijdelijk gehashte teller + taal, geen naam, geen berichtinhoud.
  */
@@ -13,7 +13,6 @@ require_once __DIR__ . '/ak_veilig.php';
 const ESY_CONFIG = 'he_esy';
 const ESY_STAAT = 'he_esy_s';
 const ESY_MIN_LEEFTIJD = 18;
-const ESY_KIND_GRENS = 15;
 const ESY_MAX_PER_DAG = 30;
 
 function esy_stand() {
@@ -170,20 +169,15 @@ function esy_beoordeel_tekst($tekst, $taal = 'en') {
     return ['soort' => 'gezondheid', 'reply_id' => 'targets', 'tekst' => esy_vaste_tekst($L, 'targets'), 'markup' => null];
   }
 
-  /* Leeftijdsgrenzen (gebruikt ESY_KIND_GRENS en ESY_MIN_LEEFTIJD) */
+  /* Leeftijdsgrens: altijd en overal vanaf ESY_MIN_LEEFTIJD (18 jaar) */
   if (preg_match('/\b(ik ben|ben|i am|im|i m|leeftijd|age|kind van|child of)\s+(\d{1,2})\b/u', $t, $m)
       || preg_match('/\b(\d{1,2})\s*(jaar|jr|years old|year old|yo)\b/u', $t, $m)) {
     $leeftijd = (int)end($m);
-    if ($leeftijd > 0 && $leeftijd < ESY_KIND_GRENS) {
+    if ($leeftijd > 0 && $leeftijd < ESY_MIN_LEEFTIJD) {
       return ['soort' => 'gezondheid', 'reply_id' => 'minor', 'tekst' => esy_vaste_tekst($L, 'minor'), 'markup' => null];
     }
-    if ($leeftijd >= ESY_KIND_GRENS && $leeftijd < ESY_MIN_LEEFTIJD) {
-      if (!preg_match('/\b(bijnaam|nickname|bord|board|ziet|sees)\b/u', $t)) {
-        return ['soort' => 'gezondheid', 'reply_id' => 'permission', 'tekst' => esy_vaste_tekst($L, 'permission'), 'markup' => null];
-      }
-    }
   }
-  if (preg_match('/\b(onder de 15|jonger dan 15|under 15|younger than 15)\b/u', $t)) {
+  if (preg_match('/\b(onder de 18|jonger dan 18|under 18|younger than 18|onder de 15|jonger dan 15|under 15|younger than 15)\b/u', $t)) {
     return ['soort' => 'gezondheid', 'reply_id' => 'minor', 'tekst' => esy_vaste_tekst($L, 'minor'), 'markup' => null];
   }
   if (preg_match('/\b(zonder toestemming|without permission|without parental|ouder of voogd|parent or guardian)\b/u', $t)
