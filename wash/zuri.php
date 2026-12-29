@@ -352,7 +352,7 @@ function zuri_herinneringen($nu = null) {
         if ($laatstDag === $vandaag) continue; // hooguit een per dag
       }
       $contact = (int)($m['contact'] ?? 0);
-      if ($contact > 0 && ($nu - $contact) < 43200) continue; // net nog contact gehad
+      if ($contact > 0 && ($nu - $contact) < 86400) continue; // pas na 24 uur zonder contact (besluit John 29-12-2026)
 
       $aantal = (int)($her['aantal'] ?? 0);
       if ($aantal >= 3) {
