@@ -15,7 +15,7 @@
  *   Besloten groep: alleen wie de link heeft, ziet het bord. Open groep: staat ook in de lijst op het scorebord.
  * - Opslag buiten de webmap, in een eigen bestand: he_runners.json. Los van scores.php.
  * - Geen sleutels of geheimen in dit bestand. Werkt zonder mbstring.
- * - Vanaf 18 jaar (lf 2). Oude profielen met lf 1 blijven apart, zonder nieuwe runs of bordvermelding.
+ * - Vanaf 18 jaar (lf 2). Geen geboortedatum of ouderlijke toestemming nodig.
  * - Overnemen (0.316): een loper zonder telefoon wordt alleen overgenomen met een eenmalige code van de trainer. Alleen de hash staat hier.
  * Controle in de browser: /wash/runners.php?controle=1
  */
@@ -188,8 +188,7 @@ function hr_teamweg(&$db, $tid) {
   foreach ($db['p'] as $k => $u) if (isset($u['gt']) && $u['gt'] === $tid) { if (!empty($u['los'])) { hr_losuit($db, $k); unset($db['p'][$k]); } else { unset($db['p'][$k]['gt']); hr_plaats($db, $k); } }
   unset($db['t'][$tid]);
 }
-function hr_jong($u) { return isset($u['lf']) ? $u['lf'] === 1 : !(isset($u['a']) && $u['a'] > 0); } // onbekend telt als jong
-function hr_pauze($u) { return ($u['lf'] ?? null) === 1; } // bestaande groep van 15 t/m 17 jaar
+function hr_jong($u) { return ($u['lf'] ?? null) !== 2; } // Alleen bevestigde volwassenen doen mee.
 function hr_klein($s) { return strtolower(trim((string)$s)); }
 function hr_verborgen($db, $tid, $n) { // naam die John in deze groep verborgen heeft
   foreach (isset($db['t'][$tid]['nb']) ? $db['t'][$tid]['nb'] : [] as $x) if (hr_klein($x) === hr_klein($n)) return true;
@@ -211,7 +210,7 @@ function hr_tzie($db, $tid, $vandaag) { // wat de trainer ziet
     foreach ($u['r'] as $r) { if ($r['d'] >= $ma) { $nu += $r['k']; $n++; } elseif ($r['d'] >= $ma - 7) $vor += $r['k']; if ($lst === null || $r['d'] > $lst) $lst = $r['d'];
       if ($r['d'] >= $ma - 7) $rs[] = [$r['i'], hr_datum($r['d']), $r['k'], $r['m'], $r['t'], $r['x'], empty($r['tr']) ? 0 : 1]; }
     usort($rs, function ($a, $b) { return strcmp($b[1], $a[1]); });
-    $l[] = ['pauze' => hr_jong($u), 'id' => hr_pub($k), 'n' => $u['n'], 'los' => empty($u['los']) ? 0 : 1, 'nu' => round($nu, 1), 'vor' => round($vor, 1), 'x' => $n, 'lst' => $lst === null ? '' : hr_datum($lst), 'r' => $rs]
+    $l[] = ['id' => hr_pub($k), 'n' => $u['n'], 'los' => empty($u['los']) ? 0 : 1, 'nu' => round($nu, 1), 'vor' => round($vor, 1), 'x' => $n, 'lst' => $lst === null ? '' : hr_datum($lst), 'r' => $rs]
       + (empty($u['los']) ? [] : ['lf' => isset($u['lf']) ? $u['lf'] : 0, 'cd' => hr_codeaan($u) ? gmdate('Y-m-d', $u['cd']['t'] + HR_CODEDAGEN * 86400) : ''])
       + (isset($u['ov']) && empty($u['los']) ? ['ov' => hr_datum($u['ov']), 'tg' => isset($t['ov'][$k]) ? 1 : 0] : []); }
   usort($l, function ($a, $b) { return strcasecmp($a['n'], $b['n']); });
@@ -329,7 +328,7 @@ if ($act === 'maan') { // €10 per nieuwe maan
 if ($act === 'team') {
   $uit = null; $tid = '';
   if ($wat === 'maak') {
-    if (($in['lf'] ?? null) !== 2 || hr_pauze($db['p'][$key] ?? [])) hr_uit(['ok' => false, 'fout' => 'leeftijd'], 422);
+    if (($in['lf'] ?? null) !== 2) hr_uit(['ok' => false, 'fout' => 'leeftijd'], 422);
     if (!hr_rem('t|' . $key, 5, 86400) || !hr_rem('ti|' . hr_ip(), 20, 86400)) hr_uit(['ok' => false, 'fout' => 'druk'], 429);
     $tk = isset($in['tk']) && is_string($in['tk']) && preg_match('/^[a-z0-9]{32}$/D', $in['tk']) ? $in['tk'] : ''; if ($tk === '') hr_uit(['ok' => false], 400);
     $tid = hr_team($db, 'tk', $tk);
@@ -390,7 +389,7 @@ if ($act === 'team') {
     } elseif ($wat === 'lidnaam') { $n = hr_tekst(isset($in['n']) ? $in['n'] : '', 20, $BLOCK); if ($lid === '' || empty($db['p'][$lid]['los'])) hr_uit(['ok' => false, 'fout' => 'weg'], 404); if ($n === '' || hr_verborgen($db, $tid, $n)) hr_uit(['ok' => false, 'fout' => 'naam'], 422); $db['p'][$lid]['n'] = $n; }
     elseif ($wat === 'lidlft') { // leeftijd van een loper zonder telefoon
       $lf = isset($in['lf']) ? $in['lf'] : 0; if ($lid === '' || empty($db['p'][$lid]['los'])) hr_uit(['ok' => false, 'fout' => 'weg'], 404);
-      if ($lf !== 2 || hr_pauze($db['p'][$lid])) hr_uit(['ok' => false, 'fout' => 'leeftijd'], 422);
+      if ($lf !== 2) hr_uit(['ok' => false, 'fout' => 'leeftijd'], 422);
       $db['p'][$lid]['lf'] = 2;
     } elseif ($wat === 'code') { // eenmalige overnamecode; de cijfers gaan één keer naar de trainer
       if ($lid === '' || empty($db['p'][$lid]['los'])) hr_uit(['ok' => false, 'fout' => 'weg'], 404);
@@ -435,9 +434,6 @@ if ($act === 'opslaan') {
   if ($nm === '') hr_uit(['ok' => false, 'fout' => 'naam'], 422);
   $c = isset($in['c']) && is_string($in['c']) ? $in['c'] : '';
   if (!in_array($c, $LANDEN, true)) hr_uit(['ok' => false, 'fout' => 'land'], 422);
-  // Een opgeslagen pauze kan niet via profielwijziging worden opgeheven.
-  $oa = $db['p'][$key] ?? [];
-  if (hr_pauze($oa)) hr_uit(['ok' => false, 'fout' => 'jong'], 422);
   if (($in['lf'] ?? null) !== 2) hr_uit(['ok' => false, 'fout' => 'leeftijd'], 422);
   if (!isset($db['p'][$key])) {
     if (count($db['p']) >= HR_MAXLOPERS) hr_uit(['ok' => false, 'fout' => 'vol'], 507);
@@ -496,7 +492,7 @@ $alle = array_values(array_unique(array_values($gr))); sort($alle);
 $kies = isset($in['groep']) && is_int($in['groep']) && in_array($in['groep'], $alle, true) ? $in['groep'] : ($eigen ?: ($alle ? $alle[0] : 1));
 $openb = []; $deel = []; $tot = 0; $aantal = 0; $landen = []; $steden = [[], []];
 foreach ($db['p'] as $k => $u) {
-  if (hr_pauze($u)) continue; // ook buiten de totalen, open groepen en deelplaatjes
+  if (hr_jong($u)) continue; // ook buiten de totalen, open groepen en deelplaatjes
   if (!$mnd && isset($u['uit']) && $u['uit'] === $ma) continue;
   $ugt = isset($u['gt'], $db['t'][$u['gt']]) ? $u['gt'] : '';
   if ($ugt !== $bt) { if ($bt === '' && $ugt !== '' && $db['t'][$ugt]['open']) { $kk = 0; foreach ($u['r'] as $r) if ($r['d'] >= $ma && $r['d'] <= $tm) $kk += $r['k']; if ($kk) $openb[$ugt] = [(isset($openb[$ugt]) ? $openb[$ugt][0] : 0) + 1, (isset($openb[$ugt]) ? $openb[$ugt][1] : 0) + $kk]; } continue; }

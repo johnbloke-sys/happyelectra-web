@@ -435,7 +435,7 @@ function teken(stil){document.documentElement.lang=L;document.title=t("titel")+"
  var y=window.pageYOffset,k=[kopbalk()];
  var desk=isDesk()&&(V.tab==="bord"||V.tab==="erbij"||V.tab==="mijn");
  if(V.voorbeeld&&(!V.form||desk)&&!V.tf&&!V.b)k.push(el("section",{cls:"box oranje vb"},[el("div",{cls:"vbt"},[ico("let"),p(t("voorbu"))]),!LOS&&knop(t("stopv"),function(){var tr=V.tab==="trainer"||V.dtr;V.voorbeeld=false;V.dtr=false;DEMO=null;V.bord=null;V.tz=null;V.vorige=false;V.open=null;ga(tr?"trainer":"bord")})]));
- if(!V.voorbeeld&&ST.prof&&!ST.prof.lf&&!V.form&&!V.tf&&!V.b&&V.tab!=="mee")k.push(lfVak());
+ if(!V.voorbeeld&&ST.prof&&!ST.prof.lf&&!V.form&&!V.tf&&!V.b&&V.tab==="mijn")k.push(lfVak());
  if(V.melding)k.push(el("section",{cls:"box oranje",role:"status"},[p(V.melding)]));
  /* 0.408: staat rechts een open vraag, dan ververst alleen het bord links; wat je typt blijft staan */
  var houd=stil&&desk&&V.deskR==="erbij"&&V.form&&!V.form.klaar?app.querySelector(".desk2>.dcol:nth-child(2)"):null,fo=houd&&houd.contains(document.activeElement)?document.activeElement:null;
@@ -598,7 +598,7 @@ function mijnScherm(){if(V.sc==="prof")return profScherm();var s=S(),o=[];
  if(!s.prof)return[el("section",{cls:"box paars"},[el("h2",null,[ico("schoen"),t("meedoen")]),p(t("meedoent")),knop(t("erbij"),function(){ga("erbij")},"vol","erbij")])];
  var ma=maandag(vandaag()),R=s.runs.filter(function(r){return nr(r.d)>=ma-7}).sort(function(a,b){return a.d<b.d?1:-1}),B=V.bord,w=openRuns().length;
  var wkm=R.filter(function(x){return x.t==="w"&&nr(x.d)>=ma}).reduce(function(a,x){return a+x.k},0);
- if(w&&!V.voorbeeld)o.push(el("section",{cls:"box oranje",role:"status"},[p(t("wachten")(w))]));
+ if(w&&s.prof.lf===2&&!V.voorbeeld)o.push(el("section",{cls:"box oranje",role:"status"},[p(t("wachten")(w))]));
  if(B&&B.mijn&&!V.vorige)o.push(el("section",{cls:"box groen"},[el("div",null,t("jouwplek")),el("p",{cls:"big"},t("punten")(B.mijn.t)),p(t("plek")(B.mijn.r,B.n)),delen(B.mijn,B)]));
  if(wkm>0)o.push(el("section",{cls:"vlak"},[el("b",null,t("wandk")+": "+getal(wkm)+" km"),el("p",{cls:"klein",style:"margin:4px 0 0"},t("wandu"))]));
  R=R.concat(((B&&B.trr)||[]).filter(function(x){return s.del.indexOf(x[0])<0}).map(function(x){return{i:x[0],d:x[1],k:x[2],m:x[3],t:x[4],x:x[5],s:1,trn:1}})).sort(function(a,b){return a.d<b.d?1:-1});
@@ -705,7 +705,7 @@ function lidScherm(){var l=null;V.tz.leden.forEach(function(x){if(x.id===V.lid)l
 /* ---------- één training voor de hele groep ---------- */
 function startTraining(){if(!V.tz)V.tz=ST.tz||null;if(!V.tz)return;V.lid=null;V.ts="";V.b={i:0,v:{t:"o",m:0,x:0},aan:{},b:willek(12),km:null};teken();stand()}
 function alHeeft(l,d){var k=0;l.r.forEach(function(x){if(x[1]===iso(d))k+=x[2]});return k}
-function trainingScherm(){var F=V.b,v=F.v,L2=V.tz.leden.filter(function(l){return !l.pauze&&l.lf!==1}),st=F.i>1&&F.i<5?null:t("stap")({0:1,1:2,5:3,6:4}[F.i]||4,4),zt=function(k,w){if(k==="k"&&v.k!==undefined)Object.keys(F.aan).forEach(function(q){if(F.aan[q]===v.k)F.aan[q]=w});v[k]=w;F.i=F.na&&F.i<2?6:F.i===1?5:F.i===4?6:F.i+1;F.na=0;F.eigen=false;V.tfo="";teken()};
+function trainingScherm(){var F=V.b,v=F.v,L2=V.tz.leden.filter(function(l){return !l.los||l.lf===2}),st=F.i>1&&F.i<5?null:t("stap")({0:1,1:2,5:3,6:4}[F.i]||4,4),zt=function(k,w){if(k==="k"&&v.k!==undefined)Object.keys(F.aan).forEach(function(q){if(F.aan[q]===v.k)F.aan[q]=w});v[k]=w;F.i=F.na&&F.i<2?6:F.i===1?5:F.i===4?6:F.i+1;F.na=0;F.eigen=false;V.tfo="";teken()};
  if(F.klaar)return[el("section",{cls:"box groen",role:"status"},[kop("schoen",F.ok?t("tgelukt"):F.ok===false?t("twacht"):t("laden")),F.nee&&F.nee.length?p(t("tnee")+" "+F.nee.join(", ")+".","fout"):null,F.ok?knop(t("tdeel"),function(){V.b=null;deelGroep(V.tz.groep.j)},"vol","deel"):null,knop(t("naarbord"),function(){V.alg=0;V.gid="";V.kijk=V.voorbeeld?"":V.tz.groep.j;V.vorige=false;V.mnd=0;V.bord=null;ga("bord")},"","bord")]),knop(t("tmijn"),function(){V.b=null;teken();tzie()},"","fluit")];
  if(F.i===0){var nu=vandaag(),ds=[],j;for(j=0;j<8;j++)ds.push([nu-j,j===0?t("vandaag"):j===1?t("gisteren"):DAG[L][(nu-j+3)%7].replace(/^./,function(c){return c.toUpperCase()}),dagtekst(nu-j).split(" ").slice(1).join(" ")]);
   return tkader("blauw",[kop("mijn",t("twd")),F.eigen?keuzes(ds.slice(4),v.d,function(d){zt("d",d)},true):keuzes(ds.slice(0,4).concat([["x",t("andered"),null,true]]),v.d,function(d){if(d==="x"){F.eigen=true;teken()}else zt("d",d)},true)],st)}

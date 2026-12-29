@@ -43,19 +43,8 @@ def controle(mapnaam):
     assert not team('lidlft', id=lid, lf=1, oud=True)['ok']
     assert team('training', b='training1', d=dag, r=[[lid, 3]])['leden'][0]['nu'] == 3
 
-    # Boots twee bestaande profielen na, met en zonder telefoon.
-    db = json.loads(bestand.read_text())
-    for loper in db['p'].values():
-        loper.update(lf=1, jo=loper['s'])
-    bestand.write_text(json.dumps(db))
-    assert vraag('opslaan', **profiel, lf=2)['fout'] == 'jong'
-    for opties in [{}, dict(maand=True), dict(plaatje=True)]:
-        bord = vraag('bord', **opties)
-        assert bord['n'] == 0 and not bord['rows'] and not bord.get('mijn')
-    assert not team('lidlft', id=lid, lf=2)['ok']
-    assert not team('code', id=lid)['ok']
-    assert team('training', b='training2', d=dag, r=[[lid, 5]])['nee']
-    assert json.loads(bestand.read_text())['p'] == db['p']
+    assert vraag('bord')['n'] == 1
+    assert len(json.loads(bestand.read_text())['p']) == 2
 
 
 if __name__ == '__main__':
