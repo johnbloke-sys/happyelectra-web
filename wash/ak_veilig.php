@@ -150,14 +150,14 @@ function ak_stroom_contact($zin) {
     'nl'=>[
       '(?:koelkast|vriezer|ventilator|lamp|televisie|machine|regelaar|omvormer|lader|telefoonlader|meter|pomp|stekker|kabel|wasmachine|droger|oven|magnetron|accu|batterij|zonnepaneel|stopcontact|strijkijzer|snoer|apparaat|verlengsnoer|tv)(?:s|en)?|koelkasten|apparaten|draden|batterijen|zonnepanelen|draad|groepenkast|zekeringkast|meterkast|stopkontact(?:en)?|kachels?',
       '(?:ge)?tintel\w*|prik(?:t|te|ken|je)?|tik(?:je)?|klap|opdonder|schok\w*|(?:niet|geen kant meer) (?:meer )?(?:los\w*|laten gaan)|zit vast aan|vastzat aan',
-      'vlam\w*|st(?:ink|onk)\w*|smelt(?:en|te)?|smolten?|gesmolten|(?:te|erg|heel|gloeiend) heet|gloeit|oververhit\w*|rook(?:t|te)?|smeul\w*|brandt?|brandde|loeiheet|knal\w*|gesis|sist|damp|ontplof\w*',
+      'vlam\w*|st(?:ink|onk)\w*|smelt(?:en|te)?|smolten?|gesmolten|(?:te|erg|heel|gloeiend) heet|gloeit|oververhit\w*|rook(?:t|te)?|smeul\w*|brandt?|brandde|loeiheet|knetter\w*|knal\w*|gesis|sist|damp|ontplof\w*',
       'water (?:tot aan|bij|bereik\w*|komt|kwam|liep|loopt|staat|stroom\w*)|doorweekt\w*|nat geworden',
       'accu ?zuur|batterijzuur|bijtende stof|zwavelzuur','huid|hand\w*|oog|ogen|gezicht|vinger\w*|arm\w*'],
     'en'=>[
-      '(?:fridge|refrigerator|freezer|fan|lamp|light bulb|tv|television|iron|charger|phone|machine|washer|dryer|oven|microwave|pump|meter|inverter|controller|regulator|solar panel|switch|switches|appliance|plug|wire|socket|cable|cord|adapter|generator|blender|power bank)s?|batter(?:y|ies)|fuse box|extension box|electrical panel|connectors?|mains|wiring',
+      '(?:fridge|refrigerator|freezer|fan|lamp|light bulb|light fitting|light fixture|lamp holder|tv|television|iron|charger|phone|machine|washer|dryer|oven|microwave|pump|meter|inverter|controller|regulator|solar panel|switch|switches|appliance|plug|wire|socket|cable|cord|adapter|generator|blender|power bank)s?|batter(?:y|ies)|fuse box|extension box|electrical panel|connectors?|mains|wiring',
       'tingl\w*|prick\w*|zap\w*|shock(?:s|ing|ed)?(?! (?:at|about|by the price))|collapsed|(?:can ?not|can t|cant|couldn t|couldnt|no fit|unable to) (?:let go|release|leave|drop)|stuck (?:on|to)|dey (?:hold|bite) me',
       '(?:very|too|really|red|so|dey|extremely) hot|overheat\w*|st(?:ink|ank|unk)\w*|smell(?:s|ed|ing)? (?:bad|funny|strange|burn\w*)|melt\w*|smok(?:ing|ed|es|e(?! (?:alarms?|detectors?)))|arcs?(?! fault)|arcing|burst|explod\w*|smouldering|fell on|fallen on|burn(?:s|ing|t|ed)?|dey spark|catch fire',
-      '(?:water|flood\w*|rain) (?:\w+ ){0,2}(?:reach\w*|enter\w*|touch\w*|cover\w*|hit|got into)|soaked|got wet',
+      '(?:water|flood\w*|rain) (?:\w+ ){0,2}(?:reach\w*|enter\w*|touch\w*|cover\w*|hit|got into|through)|soaked|got wet',
       'battery fluid|battery acid|acid|caustic soda|corrosive liquid','skin|hands?|eyes?|face|fingers?|arms?|feet|leg[s]?'],
     'fr'=>[
       '(?:frigo|refrigerateur|ventilateur|lampe|tele|tv|fer a repasser|chargeur|telephone|machine|four|pompe|compteur|onduleur|regulateur|batterie|prise|multiprise|rallonge|appareil|interrupteur)s?|panneaux?|congelateurs?|tableaux?|disjoncteurs?|clotures?',
@@ -174,7 +174,7 @@ function ak_stroom_contact($zin) {
     'sw'=>[
       'friji|feni|taa|tv|runinga|pasi|chaja|simu|jiko|mashine|pampu|mita|inverta|kidhibiti|vidhibiti|betri|paneli|swichi|vifaa|kebo|nyaya',
       '\w*(?:chomachoma|tingisha|stua|nasa)|\w*shikwa na umeme|\w*wezi ku(?:achia|acha)|\w*piga shoti',
-      '\w*(?:yeyuka|ungua|waka moto|nuka|toa moshi|toa cheche|chemka)|moto sana|harufu mbaya|miali ya moto',
+      '\w*(?:yeyuka|(?<!f)ungua|waka moto|nuka|toa moshi|toa cheche|chemka)|moto sana|harufu mbaya|miali ya moto',
       'maji \w*(?:fika|ingia|gusa|funika)|\w*low(?:a|ana)',
       'asidi|tindikali|soda kaustiki','ngozi|mkononi|mikono|mkono|jicho|macho|machoni|usoni|vidole']
   ];
@@ -205,7 +205,8 @@ function ak_stroom_contact($zin) {
       if ($taal === 'fr' && !preg_match('~\bprix (?:du|des|de la)\b~', $t)) {
         $hitte .= '|explos\w*';
       }
-      foreach ([[$elektrisch,$gevoel],[$elektrisch,$hitte],[$elektrisch,$bereikt],
+      if (ak_dichtbij($t, $elektrisch, $hitte, 6)) return $taal;
+      foreach ([[$elektrisch,$gevoel],[$elektrisch,$bereikt],
                 [$waterApparaat,$water],[$metaal,$schok],[$draad,$schade],[$draad,$vloer],[$aanraken,$voelen]] as [$a,$b]) {
         if (ak_dichtbij($t, $a, $b)) return $taal;
       }

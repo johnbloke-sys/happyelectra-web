@@ -64,10 +64,10 @@ foreach ($rondeTwee as $taal=>$groepen) foreach ($groepen as $i=>$zinnen) {
 $rondeDrie = [
   'nl'=>['Ik voel getintel als ik de koelkast vastpak','opa kan de kabel niet loslaten',
          'de regelaar wordt gloeiend heet en stinkt','er kwam een vlam uit het stopcontact',
-         'Mijn man kreeg een klap van de machine','De ventilatoren smolten','Accuzuur op mijn huid','De zekeringkast knalt','Ik kreeg een opdonder van de vriezer'],
+         'Mijn man kreeg een klap van de machine','De ventilatoren smolten','Accuzuur op mijn huid','De zekeringkast knalt','De stekkers knetterden','Ik kreeg een opdonder van de vriezer'],
   'en'=>['flood water has reached the extension box','I feel tingling when I hold the fridge',
          'he cannot let go of the wire','the controller is very hot and smells bad',
-         'my hand is burning after touching the battery acid','I no fit release the plug','The switches are arcing','Battery fluid in my eyes'],
+         'my hand is burning after touching the battery acid','I no fit release the plug','The switches are arcing','Battery fluid in my eyes','Rain coming through the light fixture'],
   'fr'=>['Les chargeurs ont fondu','Je ne peux plus lâcher le fil','Acide dans les yeux','La lampe sent mauvais','Des arcs entre les fils'],
   'es'=>['el agua llegó al alargador','La plancha huele mal','No pude soltar el cable','Ácido en la mano','El cuadro eléctrico echa humo'],
   'sw'=>['waya umeyeyuka','Asidi machoni','Chaja inanuka','Siwezi kuachia waya','Nyaya zimeyeyuka']
@@ -86,7 +86,7 @@ $zonderNood = [
   'Een stekker met smeltzekering','De kinderbeveiliging van het stopcontact zit vast',
   'I put water in my kettle','I need a smoke alarm near the charger','Where are the spark plugs?',
   'La batterie se décharge vite','Un détecteur de fumée sans fil','¿Cuánta corriente consume la lavadora?',
-  'Descarga de la batería','Kifaa cha kugundua moshi',
+  'Descarga de la batería','Kifaa cha kugundua moshi','Naweza kufungua jiko?',
   'de pan is heet','het eten is verbrand','de vloer is nat','vandaag is er geen stroom',
   'ik raak het scherm aan','mijn handen prikken van de peper','hij kan niet loslaten in het spel',
   'Ik at mijn brood en kocht zeep', 'Kivunja mzunguko cha umeme kwenye mashine ya kufulia',
