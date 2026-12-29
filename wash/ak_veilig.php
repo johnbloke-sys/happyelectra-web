@@ -137,44 +137,44 @@ function ak_stroom_contact($zin) {
     'es'=>['enchu[fv]es?|extension|alargador|regleta|multitoma|aparato|cable|toma(?:corriente)?|lavadora',
            '(?:en|al|bajo|dentro de) (?:\w+ ){0,2}(?:agua|charco|lluvia|inundacion)|agua (?:en|sobre|dentro)|inundad[oa]|sumergid[oa]',
            'grifo|llave|olla|sarten|manija|pomo|puerta|cerca|reja|porton|lavadora|techo|tendedero',
-           'cor+iente|calambre|descarga|pica|cosquilleo|hormigueo|da toques?|electrizad[oa]',
+           'cor+iente(?! (?:consume|necesita|usa))|calambre|descarga|pica|cosquilleo|hormigueo|da toques?|electrizad[oa]',
            'alargador|extension electrica|cables?|alambres?|aislamiento', 'pelados?|pellados?|desnudos?|expuestos?|rotos?|rasgados?|mordidos?|danados?|sin aislante|sin aislamiento|quemad[oa]s?|quemo|chamuscad[oa]s?'],
     'sw'=>['plagi|plugi|soketi|soket|waya|kifaa|extension|mashine',
            'majini|kwenye maaji|(?:kwenye|ndani ya|katika|chini ya) (?:maji|dimbwi|mvua|mafuriko)|maji (?:\w+ ){0,2}(?:kwenye|ndani)',
            'bomba|sufuria|kitasa|mpini|lango|uzio|mashine|paa|kamba',
            '(?:\w*na|\w*toa|\w*piga|\w*shika) (?:umeme|current|light)|(?<!cha )(?:umeme|current|light) (?:kwenye|katika)|\w*choma|\w*tingisha|\w*chomachoma|\w*stua',
-           'waya|kebo|ganda la waya|extension ya umeme', 'uchi|wazi|\w*chanika|\w*katika|\w*tafuna|\w*tafunwa|\w*umwa|bila (?:ganda|kinga)|hauna ganda|(?:u|i|zi)(?:me|li|na|lio|zo|lizo)(?:ungua|chomeka)']
+           'waya|kebo|ganda la waya|extension ya umeme', 'uchi|wazi|\w*chanika|(?<!umeme )\w*katika|\w*tafuna|\w*tafunwa|\w*umwa|bila (?:ganda|kinga)|hauna ganda|(?:u|i|zi)(?:me|li|na|lio|zo|lizo)(?:ungua|chomeka)']
   ];
   // Per taal: extra apparaten, lichamelijk contact, hitte/brand, water, bijtende stof, lichaamsdeel.
   $signalen = [
     'nl'=>[
-      '(?:koelkast|vriezer|ventilator|lamp|televisie|machine|regelaar|omvormer|lader|telefoonlader|meter|pomp|stekker|kabel|wasmachine|droger|oven|magnetron|ketel|accu|batterij|zonnepaneel|stopcontact|strijkijzer|snoer|apparaat|verlengsnoer|tv)(?:s|en)?|koelkasten|apparaten|draden|batterijen|zonnepanelen|draad|groepenkast',
-      '(?:ge)?tintel\w*|prik(?:t|te|ken|je)?|tik(?:je)?|klap|schok\w*|(?:niet|geen kant meer) (?:meer )?(?:los\w*|laten gaan)|zit vast aan|vastzat aan',
-      'vlam\w*|st(?:ink|onk)\w*|(?:ge)?sm(?:elt|olt)\w*|(?:te|erg|heel|gloeiend) heet|gloeit|oververhit\w*|rook(?:t|te)?|smeul\w*|brandt|brandde',
-      'water (?:bereik\w*|komt|kwam|liep|loopt|staat|stroom\w*)|doorweekt\w*|nat geworden',
+      '(?:koelkast|vriezer|ventilator|lamp|televisie|machine|regelaar|omvormer|lader|telefoonlader|meter|pomp|stekker|kabel|wasmachine|droger|oven|magnetron|accu|batterij|zonnepaneel|stopcontact|strijkijzer|snoer|apparaat|verlengsnoer|tv)(?:s|en)?|koelkasten|apparaten|draden|batterijen|zonnepanelen|draad|groepenkast|zekeringkast|meterkast|stopkontact(?:en)?|kachels?',
+      '(?:ge)?tintel\w*|prik(?:t|te|ken|je)?|tik(?:je)?|klap|opdonder|schok\w*|(?:niet|geen kant meer) (?:meer )?(?:los\w*|laten gaan)|zit vast aan|vastzat aan',
+      'vlam\w*|st(?:ink|onk)\w*|smelt(?:en|te)?|smolten?|gesmolten|(?:te|erg|heel|gloeiend) heet|gloeit|oververhit\w*|rook(?:t|te)?|smeul\w*|brandt?|brandde|loeiheet|knal\w*|gesis|sist|damp|ontplof\w*',
+      'water (?:tot aan|bij|bereik\w*|komt|kwam|liep|loopt|staat|stroom\w*)|doorweekt\w*|nat geworden',
       'accu ?zuur|batterijzuur|bijtende stof|zwavelzuur','huid|hand\w*|oog|ogen|gezicht|vinger\w*|arm\w*'],
     'en'=>[
-      '(?:fridge|refrigerator|freezer|fan|lamp|light bulb|tv|television|iron|charger|phone|machine|washer|dryer|oven|microwave|kettle|pump|meter|inverter|controller|regulator|solar panel|switch|appliance|plug|wire|socket|cable|cord|adapter|generator|blender|power bank)s?|batter(?:y|ies)|fuse box|extension box',
-      'tingl\w*|prick\w*|zap\w*|sho+c?k\w*|(?:can ?not|can t|cant|couldn t|couldnt|no fit|unable to) (?:let go|release|leave|drop)|stuck (?:on|to)|dey (?:hold|bite) me',
-      '(?:very|too|really|so|dey|extremely) hot|overheat\w*|st(?:ink|ank|unk)\w*|smell(?:s|ed|ing)? (?:bad|funny|strange|burn\w*)|melt\w*|smok\w*|burn(?:s|ing|t|ed)?|dey spark|catch fire',
+      '(?:fridge|refrigerator|freezer|fan|lamp|light bulb|tv|television|iron|charger|phone|machine|washer|dryer|oven|microwave|pump|meter|inverter|controller|regulator|solar panel|switch|switches|appliance|plug|wire|socket|cable|cord|adapter|generator|blender|power bank)s?|batter(?:y|ies)|fuse box|extension box|electrical panel|connectors?|mains|wiring',
+      'tingl\w*|prick\w*|zap\w*|shock(?:s|ing|ed)?(?! (?:at|about|by the price))|collapsed|(?:can ?not|can t|cant|couldn t|couldnt|no fit|unable to) (?:let go|release|leave|drop)|stuck (?:on|to)|dey (?:hold|bite) me',
+      '(?:very|too|really|red|so|dey|extremely) hot|overheat\w*|st(?:ink|ank|unk)\w*|smell(?:s|ed|ing)? (?:bad|funny|strange|burn\w*)|melt\w*|smok(?:ing|ed|es|e(?! (?:alarms?|detectors?)))|arcs?(?! fault)|arcing|burst|explod\w*|smouldering|fell on|fallen on|burn(?:s|ing|t|ed)?|dey spark|catch fire',
       '(?:water|flood\w*|rain) (?:\w+ ){0,2}(?:reach\w*|enter\w*|touch\w*|cover\w*|hit|got into)|soaked|got wet',
-      'battery acid|acid|caustic soda|corrosive liquid','skin|hands?|eyes?|face|fingers?|arms?|feet|leg[s]?'],
+      'battery fluid|battery acid|acid|caustic soda|corrosive liquid','skin|hands?|eyes?|face|fingers?|arms?|feet|leg[s]?'],
     'fr'=>[
-      '(?:frigo|refrigerateur|ventilateur|lampe|tele|tv|fer a repasser|chargeur|telephone|machine|four|bouilloire|pompe|compteur|onduleur|regulateur|batterie|prise|multiprise|rallonge|appareil|interrupteur)s?|panneaux?|congelateurs?',
-      'picot\w*|fourmill\w*|decharges?|chocs?|pique\w*|(?:pas|plus|impossible de) (?:a )?(?:lach\w*|relach\w*)|collee? (?:a|au)',
-      'flammes?|brulant\w*|(?:tres|trop) chaud\w*|surchauff\w*|sent(?:ent|ait)? mauvais|pu(?:e|ent|ait)|fond(?:ent|u\w*|ait)?|fum\w*|brule\w*',
-      'eau (?:a |est )?(?:atteint|arrive\w*|entre\w*|touche\w*)|trempee?s?|mouillee?s?',
+      '(?:frigo|refrigerateur|ventilateur|lampe|tele|tv|fer a repasser|chargeur|telephone|machine|four|pompe|compteur|onduleur|regulateur|batterie|prise|multiprise|rallonge|appareil|interrupteur)s?|panneaux?|congelateurs?|tableaux?|disjoncteurs?|clotures?',
+      'picot\w*|fourmill\w*|(?<!se )(?<!de )decharges?(?! (?:profonde|de|du|des|la|le))|chocs?|pique\w*|(?:pas|plus|impossible de) (?:a )?(?:lach\w*|relach\w*)|collee? (?:a|au)',
+      'flammes?|bouillant\w*|brulant\w*|(?:tres|trop) chaud\w*|surchauff\w*|sent(?:ent|ait)? mauvais|pu(?:e|ent|ait)|fond(?:ent|u\w*|ait)?|fum(?:e|ent|ait)|brule\w*|arcs?|etincel+es?|prennent feu',
+      'eau (?:a |est )?(?:coule|atteint|arrive\w*|entre\w*|touche\w*)|trempee?s?|mouillee?s?',
       'acide|soude caustique|produit corrosif','peau|mains?|oeil|yeux|visage|doigts?|bras'],
     'es'=>[
-      '(?:nevera|refrigerador|ventilador|lampara|tele|tv|televisor|plancha|cargador|telefono|maquina|horno|bomba|medidor|inversor|regulador|controlador|bateria|panel|enchufe|regleta|lavadora|aparato|alargador|interruptor|congelador)(?:es|s)?|extensiones',
-      'hormigue\w*|cosquill\w*|calambres?|descargas?|toques?|corrientazo\w*|no (?:pued\w*|pudo|pude|pueden) soltar\w*|pegad[oa] a',
-      'llamas?|(?:muy|demasiado) caliente\w*|sobrecal\w*|apest\w*|h(?:uele|uelen|olia) mal|derri\w*|derret\w*|humo|ard(?:e|en|ia|iendo)|quem\w*',
-      'agua (?:ha )?(?:lleg\w*|alcanz\w*|toc\w*|entr\w*|cubr\w*)|mojad[oa]s?',
+      '(?:nevera|refrigerador|ventilador|lampara|tele|tv|televisor|plancha|cargador|telefono|maquina|horno|bomba|medidor|inversor|regulador|controlador|bateria|panel|enchufe|regleta|lavadora|aparato|alargador|interruptor|congelador)(?:es|s)?|extensiones|cuadros? electricos?|placas? solares?|fusibles?|rejas? electrificadas?|conectores?',
+      'hormigue\w*|cosquill\w*|calambres?|descargas?(?! de | del | la )|toques?|corrientazo\w*|no (?:pued\w*|pudo|pude|pueden) soltar\w*|(?:pegad|agarrad)[oa] (?:a|al)',
+      'llamas?|(?:muy|demasiado) caliente\w*|sobrecal\w*|apest\w*|h(?:uele|uelen|olia) mal|derri\w*|derret\w*|humo|ard(?:e|en|ia|iendo)|fuego|hinch\w*|silba\w*|soltando gas|hirviendo|chispazos?|cayo|arcos? electricos?|quem\w*',
+      'entra agua|agua (?:ha )?(?:lleg\w*|alcanz\w*|toc\w*|entr\w*|cubr\w*)|mojad[oa]s?',
       'acido|sosa caustica|liquido corrosivo','piel|manos?|ojos?|cara|dedos?|brazos?'],
     'sw'=>[
       'friji|feni|taa|tv|runinga|pasi|chaja|simu|jiko|mashine|pampu|mita|inverta|kidhibiti|vidhibiti|betri|paneli|swichi|vifaa|kebo|nyaya',
       '\w*(?:chomachoma|tingisha|stua|nasa)|\w*shikwa na umeme|\w*wezi ku(?:achia|acha)|\w*piga shoti',
-      '\w*(?:yeyuka|ungua|waka moto|nuka|toa moshi|toa cheche|chemka)|moto sana|harufu mbaya|moshi|miali ya moto',
+      '\w*(?:yeyuka|ungua|waka moto|nuka|toa moshi|toa cheche|chemka)|moto sana|harufu mbaya|miali ya moto',
       'maji \w*(?:fika|ingia|gusa|funika)|\w*low(?:a|ana)',
       'asidi|tindikali|soda kaustiki','ngozi|mkononi|mikono|mkono|jicho|macho|machoni|usoni|vidole']
   ];
@@ -196,9 +196,17 @@ function ak_stroom_contact($zin) {
     foreach ($regels as $taal=>[$apparaat,$water,$metaal,$schok,$draad,$schade]) {
       [$vloer,$aanraken,$voelen] = $contact[$taal];
       [$extra,$gevoel,$hitte,$bereikt,$zuur,$huid] = $signalen[$taal];
-      $apparaat .= '|'.$extra.'|'.$draad;
-      foreach ([[$apparaat,$gevoel],[$apparaat,$hitte],[$apparaat,$bereikt],[$zuur,$huid],
-                [$apparaat,$water],[$metaal,$schok],[$draad,$schade],[$draad,$vloer],[$aanraken,$voelen]] as [$a,$b]) {
+      // De stof en de plek op het lichaam kunnen verder uit elkaar staan.
+      if (ak_dichtbij($t, $zuur, $huid, 7)) return $taal;
+      $waterApparaat = $apparaat.'|'.$extra.'|'.$draad;
+      // Een ketel met water is normaal, een smeltende ketel niet.
+      $ketels = ['nl'=>'ketels?', 'en'=>'kettles?', 'fr'=>'bouilloires?', 'es'=>'hervidores?', 'sw'=>'birika'];
+      $elektrisch = $waterApparaat.'|'.$ketels[$taal];
+      if ($taal === 'fr' && !preg_match('~\bprix (?:du|des|de la)\b~', $t)) {
+        $hitte .= '|explos\w*';
+      }
+      foreach ([[$elektrisch,$gevoel],[$elektrisch,$hitte],[$elektrisch,$bereikt],
+                [$waterApparaat,$water],[$metaal,$schok],[$draad,$schade],[$draad,$vloer],[$aanraken,$voelen]] as [$a,$b]) {
         if (ak_dichtbij($t, $a, $b)) return $taal;
       }
     }
@@ -206,8 +214,8 @@ function ak_stroom_contact($zin) {
   return '';
 }
 
-function ak_dichtbij($t, $a, $b) {
-  $tussen = ' (?:\w+ ){0,4}';
+function ak_dichtbij($t, $a, $b, $afstand = 4) {
+  $tussen = ' (?:\w+ ){0,'.$afstand.'}';
   return preg_match('~\b(?:(?:'.$a.')'.$tussen.'(?:'.$b.')|(?:'.$b.')'.$tussen.'(?:'.$a.'))\b~u', $t);
 }
 
@@ -235,11 +243,11 @@ function ak_gevaar($s, &$taal = '', &$gif = false) {
     'es' => ['(?:quiero|ganas de) morir', '\bmatarme', 'suicid', 'hacerme dano', 'no puedo mas (?=$|ya |quiero |ayuda|con (?:esto|mi vida)|de verdad)', '\bme (?:amenaza|amenazan|golpea|golpean)\b', '(?<! se)(?<! lo) me (?:pega|pegan)\b(?! ' . $w . '(?:arroz|olla|comida|corriente|fondo))', '(?:estoy|estamos) en peligro'],
     'sw' => ['nataka kufa', 'nataka kujiua', 'kujiua', 'kujidhuru', 'sioni tumaini', '\b(?:ana|wana|ame|wame)nitishia', '\b(?:ana|wana|ame|wame)nipiga\b(?! ' . $w . '(?:umeme|simu|picha))', 'niko hatarini', 'tuko hatarini']];
   $stroom = [
-    'nl' => ['\brook ' . $w . '(?:uit|van de|bij de|boven)\b', '(?:komt|zie|ruik|is er|er is|staat) ' . $w . 'rook\b', '(?:rookt|smeult) ' . $w . '(?:stekker|stopcontact|kast|accu|kabel|snoer|regelaar)', '(?:stekker|stopcontact|kast|accu|kabel|snoer|regelaar) ' . $w . '(?:rookt|smeult|smelt|brandt)', 'brandlucht', '(?:ruik|ruikt|stinkt) ' . $w . 'verbrand', '(?:in|vat|vliegt in|er is|hier is) brand\b', '\bbrand (?:in|bij) (?:de|het|mijn|ons|onze)\b', '\bvlammen\b', '\bvonk(?:en|t)?\b', 'kort ?s(?:lui|liu)ting', 'stroomschok', '\bschok (?:gekregen|gehad|van de|van het|bij)', '(?:kreeg|krijg|kreg?en|voel) ' . $w . 'schok\b', 'onder (?:stroom|spanning)', 'vast ' . $w . 'stroom', '\bstroom (?:door|op) (?:mij|hem|haar|zijn|de pan)', '\bkind\w* ' . $w . '(?:stopcontact|kabel|draad)', '(?:stopcontact|kabel|draad) ' . $w . 'kind\w*', '(?:accu|batterij)\w* ' . $w . '(?:dik|heet|bol|opgezwollen|gezwollen|lekt|sist)\b', '(?:dikke|hete|bolle|opgezwollen) (?:accu|batterij)', '(?:stekker|snoer|kabel|draad) ' . $w . '(?:smelt|gesmolten|heet)\b', '(?:open|blote|losse) (?:draad|draden|kabel)'],
-    'en' => ['\bsmoke (?:is )?(?:coming|comes|from|out)', '(?:see|there is|smell) ' . $w . 'smoke\b', '(?:is|started|starts|its) smoking\b', '(?:smell|smells) ' . $w . 'burn', '\bburn(?:ing|t) (?:smell|plastic|wire)', '\b(?:on|catch|catches|catching|caught) fire\b', '\bfire (?:caught|started|is (?:in|on|at|coming)|in the (?:house|kitchen|box|room|compound))\b', '\bflames?\b', '\bspark(?:s|ing)?\b', '\bshort(?:ing|ed)? circuit', '\bshorting\b', '\belectric(?:al)? shock', '\bsho[ck]+ed (?:me|by|touching)', '(?:got|get|gets|was|were|been) ' . $w . 'sho[ck]+ed\b', '\b(?:gave|gives|give) (?:me|him|her) (?:a |an )?shock (?!haha)(?:when|from|if)', '(?:stuck|attached) (?:to|on) ' . $w . '(?:wire|power|current|electric|cable|socket)', '\b(?:child|kid|baby|son|daughter)\w* ' . $w . '(?:touch|put|grab)\w* ' . $w . '(?:wire|socket|cable|plug)', '\bbatter\w+ ' . $w . '(?:swol\w*|swell\w*|hot|bulg\w*|leak\w*|hiss\w*|fat)\b', '(?:swol\w*|hot|bulging|leaking) batter', '\b(?:plug|wire|cable|socket) ' . $w . '(?:melt\w*|hot|burn\w*)\b', '(?:naked|bare|open|exposed|live) wire'],
-    'fr' => ['\bfumee ' . $w . '(?:sort|sortir|vient)', '(?:sort|il y a|y a) ' . $w . 'fumee ' . $w . '(?:prise|batterie|boitier|cable|fil|appareil)', '(?:odeur|sent|ca sent) ' . $w . 'brul', '\b(?:en|prend|pris|prendre) feu\b', '\bflammes\b', '\betincelles\b', '\bcourt circuit', '\bchoc electrique', 'electrocut', '(?:colle|collee|accroche) ' . $w . 'courant', '(?:pris|recu|prends) ' . $w . '(?:courant|decharge)\b', '\benfant\w* ' . $w . '(?:touch|met|mis)\w* ' . $w . '(?:fil|prise|cable)', '\bfils a touche ' . $w . '(?:fil|prise|cable)', '\bbatterie ' . $w . '(?:gonfl\w*|chaude|brulante|fuit|coule)', '\b(?:prise|fil|cable|fiche) ' . $w . '(?:fond|fondu|brule|brulant\w*|chaude)\b', '\bfils? (?:nu|denude)s?\b'],
+    'nl' => ['\brook ' . $w . '(?:uit|van de|bij de|boven)\b', '(?:komt|zie|ruik|is er|er is|staat) ' . $w . 'rook\b', '(?:rookt|smeult) ' . $w . '(?:stekker|stopcontact|kast|accu|kabel|snoer|regelaar)', '(?:stekker|stopcontact|kast|accu|kabel|snoer|regelaar) ' . $w . '(?:rookt|smeult|smelt|brandt)\b', 'brandlucht', '(?:ruik|ruikt|stinkt) ' . $w . 'verbrand', '(?:in|vat|vliegt in|er is|hier is) brand\b', '\bbrand (?:in|bij) (?:de|het|mijn|ons|onze)\b', '\bvlammen\b', '\bvonk(?:en|t)?\b', 'kort ?s(?:lui|liu)ting', 'stroomschok', '\bschok (?:gekregen|gehad|van de|van het|bij)', '(?:kreeg|krijg|kreg?en|voel) ' . $w . 'schok\b', 'onder (?:stroom|spanning)', 'vast ' . $w . 'stroom', '\bstroom (?:door|op) (?:mij|hem|haar|zijn|de pan)', '\bkind(?:je|eren|jes)? ' . $w . '(?:stopcontact|kabel|draad)', '(?:stopcontact|kabel|draad) ' . $w . 'kind(?:je|eren|jes)?', '(?:accu|batterij)\w* ' . $w . '(?:dik|heet|bol|opgezwollen|gezwollen|lekt|sist)\b', '(?:dikke|hete|bolle|opgezwollen) (?:accu|batterij)', '(?:stekker|snoer|kabel|draad) ' . $w . '(?:smelt|gesmolten|heet)\b', '(?:open|blote|losse) (?:draad|draden|kabel)'],
+    'en' => ['\bsmoke (?:is )?(?:coming|comes|from|out)', '(?:see|there is|(?<!no )smell) ' . $w . 'smoke\b', '(?:is|started|starts|its) smoking\b', '(?:smell|smells) ' . $w . 'burn', '\bburn(?:ing|t) (?:smell|plastic|wire)', '\b(?:on|catch|catches|catching|caught) fire\b', '\bfire (?:caught|started|is (?:in|on|at|coming)|in the (?:house|kitchen|box|room|compound))\b', '\bflames?\b', '\bspark(?:s|ing)?\b(?! plugs?\b)', '\bshort(?:ing|ed)? circuit', '\bshorting\b', '\b(?:electric(?:al)?|current) shock', '\bsho[ck]+ed (?:me|by|touching)', '(?:got|get|gets|was|were|been) ' . $w . 'sho[ck]+ed\b', '\b(?:gave|gives|give) (?:me|him|her) (?:a |an )?shock (?!haha)(?:when|from|if)', '(?:stuck|attached) (?:to|on) ' . $w . '(?:wire|power|current|electric|cable|socket)', '\b(?:child|kid|baby|son|daughter)\w* ' . $w . '(?:touch|put|grab)\w* ' . $w . '(?:wire|socket|cable|plug)', '\bbatter\w+ ' . $w . '(?:swol\w*|swell\w*|hot|bulg\w*|leak\w*|hiss\w*|fat)\b', '(?:swol\w*|hot|bulging|leaking) batter', '\b(?:plug|wire|cable|socket) ' . $w . '(?:melt\w*|hot|burn\w*)\b', '(?:naked|bare|open|exposed) wire', '(?<!length of the )(?<!long is the )live wire'],
+    'fr' => ['\bfumee ' . $w . '(?:sort|sortir|vient)', '(?:sort|il y a|y a) ' . $w . 'fumee ' . $w . '(?:prise|batterie|boitier|cable|fil|appareil)', '(?:odeur|sent|ca sent) ' . $w . 'brul', '\b(?:en|prend|pris|prendre) feu\b', '\bflammes\b', '\betincelles\b', '\bcourt circuit', '\b(?:choc|decharge) electrique', '(?:pris|prendre|recu) le jus', 'electrocut', '(?:colle|collee|accroche) ' . $w . 'courant', '(?:pris|recu|prends) ' . $w . '(?:courant|decharge)\b', '\benfant\w* ' . $w . '(?:touch|met|mis)\w* ' . $w . '(?:fil|prise|cable)', '\bfils a touche ' . $w . '(?:fil|prise|cable)', '\bbatterie ' . $w . '(?:gonfl\w*|chaude|brulante|fuit|coule)', '\b(?:prise|fil|cable|fiche) ' . $w . '(?:fond|fondu|brule|bouillant\w*|brulant\w*|chaude)\b', '\bfils? (?:nu|denude)s?\b'],
     'es' => ['\bhumo ' . $w . '(?:del|de la|sale) ' . $w . '(?:enchufe|cable|caja|bateria|aparato)', '\b(?:sale|echa|veo|hay|saliendo) (?:\w+ )?humo\b', '(?:huele|olor) (?:a|como a) quemado', '\ben llamas\b', 'se (?:esta quemando|quema|prende|incendi\w+) ' . '(?!el (?:arroz|pan|sol|frijol))', 'se esta quemando', '\bincendio\b', '\bchispas?\b', '\bcorto ?circuito', '\bdescarga (?:electrica|de corriente)', '\bme (?:dio|da|ha dado) (?:la |una )?(?:corriente|descarga|calambre)', '\bpegad\w+ a la corriente', '\bnin[oa]s? ' . $w . '(?:toc|met)\w* ' . $w . '(?:cable|enchufe)', '\bbateria ' . $w . '(?:hinchad\w*|caliente|inflad\w*|gotea|pierde)', '\b(?:enchufe|cable) ' . $w . '(?:derret\w*|derrit\w*|caliente|quemad\w*)', '\bcables? pelad'],
-    'sw' => ['\bmoshi ' . $w . '(?:una\w*tok|kwenye soketi|kwenye betri|kwenye waya|kutoka)', '(?:unatoka|unatokea|natoa|inatoa|naona) moshi\b', 'harufu ya (?:kuungua|moshi)', '\b(?:inawaka|imewaka|imeshika|kushika) moto', '\bmoto (?:unawaka|umewaka|umeshika)', '\bcheche\b', '\bshoti\b', '(?:mshtuko|kupigwa) (?:wa|na) umeme', 'pig\w* ' . $w . 'umeme', '\bumeme ' . $w . '\w*(?:nipiga|mpiga|lipuka)', '\w*shikwa na umeme', '\bmtoto ' . $w . 'ame(?:gusa|shika) ' . $w . '(?:waya|soketi|plagi)', '\bbetri ' . $w . '(?:imevimba|joto|moto|inachemka|inavuja)', '\b(?:plagi|waya|soketi) ' . $w . '(?:inayeyuka|unayeyuka|inawaka|moto|uchi)\b']];
+    'sw' => ['\bmoshi ' . $w . '(?:una\w*tok|kwenye soketi|kwenye betri|kwenye waya|kutoka)', '(?:unatoka|unatokea|natoa|inatoa|naona) moshi\b', 'harufu ya (?:kuungua|moshi)', '\b(?:inawaka|imewaka|imeshika|kushika) moto', '\bmoto (?:unawaka|umewaka|umeshika)', '\bcheche\b', '\bshoti\b', '(?:mshtuko|kupigwa) (?:wa|na) umeme', 'pig\w*(?! beep\b) ' . $w . 'umeme', '\bumeme ' . $w . '\w*(?:nipiga|mpiga|lipuka)', '\w*shikwa na umeme', '\bmtoto ' . $w . 'ame(?:gusa|shika) ' . $w . '(?:waya|soketi|plagi)', '\bbetri ' . $w . '(?:imevimba|joto|moto|inachemka|inavuja)', '\b(?:plagi|waya|soketi) ' . $w . '(?:inayeyuka|unayeyuka|inawaka|moto|uchi)\b']];
   $mens = [ // iemand is gewond of buiten bewustzijn
     'nl' => ['bewusteloos', '(?:ademt|ademen|ademhal\w+) ' . $w . '(?:niet|slecht)', '(?:bloedt|bloed|bloeden) (?:\w+ )?(?:veel|erg|heel)', 'noodgeval'],
     'en' => ['unconscious', '(?:not|isnt|stopped) breath', 'cant breathe', 'bleed\w* (?:badly|a lot|so much|heavily)', 'medical emergency'],
