@@ -1,0 +1,255 @@
+<?php
+// Test voor opdracht 68 (Zuri, fase 1). Draai met: php tests/zuri_test.php
+// Gebruikt een lokale nep-Telegram-server op 127.0.0.1 en een tijdelijke opslagmap. Geen echte berichten, nul Google-aanroepen.
+if (PHP_SAPI !== 'cli') exit;
+
+$tmpDir = sys_get_temp_dir() . '/he_zuri_test_' . getmypid() . '_' . bin2hex(random_bytes(4));
+mkdir($tmpDir, 0700, true);
+$logFile = $tmpDir . '/tg_log.jsonl';
+$stubFile = $tmpDir . '/tg_stub.php';
+
+// Start lokale nep-Telegram-server
+file_put_contents($stubFile, <<<'PHP'
+<?php
+$log = getenv('HE_TG_LOG');
+$uri = $_SERVER['REQUEST_URI'] ?? '';
+$body = file_get_contents('php://input');
+file_put_contents($log, json_encode(['uri' => $uri, 'body' => json_decode($body, true)]) . "\n", FILE_APPEND);
+header('Content-Type: application/json');
+echo json_encode(['ok' => true, 'result' => ['id' => 999, 'username' => 'ZuriTestBot']]);
+PHP
+);
+
+$serverPid = 0;
+$gevangen = [];
+$probe = @stream_socket_server('tcp://127.0.0.1:0', $en, $es);
+if ($probe) {
+  $addr = stream_socket_get_name($probe, false);
+  fclose($probe);
+  $port = (int)substr((string)strrchr((string)$addr, ':'), 1);
+  $cmd = sprintf('HE_TG_LOG=%s php -S 127.0.0.1:%d %s >/dev/null 2>&1 & echo $!', escapeshellarg($logFile), $port, escapeshellarg($stubFile));
+  $serverPid = (int)trim((string)shell_exec($cmd));
+  $klaar = false;
+  for ($w = 0; $w < 40; $w++) {
+    $fp = @fsockopen('127.0.0.1', $port, $en2, $es2, 0.1);
+    if ($fp) { fclose($fp); $klaar = true; break; }
+    usleep(50000);
+  }
+  if ($klaar) {
+    putenv('HE_TG_TEST=http://127.0.0.1:' . $port);
+  } else {
+    if ($serverPid > 0) @exec('kill ' . (int)$serverPid . ' 2>/dev/null');
+    $serverPid = 0;
+  }
+}
+if ($serverPid === 0) {
+  $GLOBALS['ZURI_TG_VANG'] = function ($wat, $p) use (&$gevangen) {
+    $gevangen[] = ['wat' => $wat, 'body' => $p];
+    return ['ok' => true];
+  };
+}
+
+register_shutdown_function(function () use ($serverPid, $tmpDir) {
+  if ($serverPid > 0) @exec('kill ' . (int)$serverPid . ' 2>/dev/null');
+  foreach (glob($tmpDir . '/*') ?: [] as $f) @unlink($f);
+  @rmdir($tmpDir);
+});
+
+putenv('HE_BOT_TEST_DIR=' . $tmpDir);
+
+// Bewijs dat he_ak.json, he_ak_s.json en he_ak_v.json niet veranderen
+$akFiles = [
+  'he_ak.json' => json_encode(['aan' => 1, 'n' => 'AmaTestBot', 't' => '123456:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA']),
+  'he_ak_s.json' => json_encode(['s' => ['abc' => ['c' => 'ama', 'h' => []]]]),
+  'he_ak_v.json' => json_encode(['v' => [['i' => '1', 'v' => 'test', 'a' => '']]])
+];
+$akHashesBefore = [];
+foreach ($akFiles as $fn => $content) {
+  file_put_contents($tmpDir . '/' . $fn, $content);
+  $akHashesBefore[$fn] = hash_file('sha256', $tmpDir . '/' . $fn);
+}
+
+require_once __DIR__ . '/../wash/klok.php';
+
+$passed = 0;
+function eis($cond, $msg) {
+  global $passed;
+  if (!$cond) throw new RuntimeException("FOUT: $msg");
+  $passed++;
+}
+
+// Configureer Zuri in testmap
+$token = '12345678:ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890';
+$geheim = 'testgeheim_zuri_1234567890';
+bot_bestand(ZURI_CONFIG, function (&$x) use ($token, $geheim) {
+  $x = ['t' => $token, 'n' => 'ZuriTestBot', 's' => $geheim, 'aan' => 1];
+  return true;
+});
+
+// 1. Vreemde zonder uitnodiging
+$r = zuri_verwerk(['update_id' => 1, 'message' => ['chat' => ['id' => 1001, 'type' => 'private'], 'from' => ['id' => 1001, 'language_code' => 'nl'], 'text' => 'Hoi']], $geheim, 1700000000);
+eis($r !== null && stripos($r['tekst'], 'uitnodiging') !== false, 'Vreemde NL moet vriendelijke zin krijgen');
+eis(!empty($r['markup']['inline_keyboard'][0][0]['url']), 'Vreemde krijgt knop naar Ama');
+zuri_stuur($token, $r);
+
+// 2. Geldige eenmalige uitnodiging + welkomstbericht + knoppen
+$nu = 1700000000;
+$uit = bot_mensen_uitnodiging_maak('Amina', 'kumasi', 'nl', 'data_collector', $nu);
+eis(is_array($uit) && strlen($uit['code']) === 32, 'Uitnodigingscode moet 32 tekens lang zijn');
+$r = zuri_verwerk(['update_id' => 2, 'message' => ['chat' => ['id' => 2001, 'type' => 'private'], 'from' => ['id' => 2001, 'language_code' => 'nl'], 'text' => '/start ' . $uit['code']]], $geheim, $nu + 10);
+eis($r !== null && strpos($r['tekst'], 'Ik ben Zuri, een computer. Ik help je met je taak. John leest je resultaat.') !== false, 'Eerste bericht moet exacte intro bevatten');
+eis(count($r['markup']['inline_keyboard']) === 3, 'Hoofdknoppen aanwezig');
+zuri_stuur($token, $r);
+
+// 3. Code twee keer gebruikt
+$r2 = zuri_verwerk(['update_id' => 3, 'message' => ['chat' => ['id' => 2002, 'type' => 'private'], 'from' => ['id' => 2002, 'language_code' => 'nl'], 'text' => '/start ' . $uit['code']]], $geheim, $nu + 20);
+eis($r2 !== null && stripos($r2['tekst'], 'verlopen of al gebruikt') !== false, 'Tweede gebruik van code moet geweigerd worden');
+eis(bot_mensen_zuri_rol('2002') === '', 'Chat 2002 mag geen rol hebben na hergebruikte code');
+
+// 4. Verlopen code (> 7 dagen)
+$uitVerl = bot_mensen_uitnodiging_maak('Kwame', 'kumasi', 'en', 'kandidaat', $nu);
+$r3 = zuri_verwerk(['update_id' => 4, 'message' => ['chat' => ['id' => 2003, 'type' => 'private'], 'from' => ['id' => 2003, 'language_code' => 'en'], 'text' => '/start ' . $uitVerl['code']]], $geheim, $nu + 7 * 86400 + 60);
+eis($r3 !== null && stripos($r3['tekst'], 'expired') !== false, 'Verlopen code moet geweigerd worden');
+eis(bot_mensen_zuri_rol('2003') === '', 'Chat 2003 mag geen rol hebben na verlopen code');
+
+// 5. Taak toewijzen, taak bekijken, afvinken & terugvinken, knop van iemand anders
+eis(bot_mensen_zet_taak('2001', 'DC-T0') === true, 'Open taak DC-T0 toewijzen');
+$rt = zuri_verwerk(['update_id' => 5, 'callback_query' => ['id' => 'cb1', 'from' => ['id' => 2001, 'language_code' => 'nl'], 'message' => ['chat' => ['id' => 2001, 'type' => 'private']], 'data' => 'z:taak']], $geheim, $nu + 30);
+eis(strpos($rt['tekst'], 'DC-T0') !== false && strpos($rt['tekst'], 'GH₵') !== false && strpos($rt['tekst'], '20 minuten') !== false, 'Taak toont minuten en vergoeding uit steden.js');
+eis(strpos($rt['markup']['inline_keyboard'][0][1]['url'], 'https://happyelectra.africa/?lang=nl&taak=DC-T0#i-am-data-collector/kumasi') === 0, 'Vragenlijst openen linkt naar juiste taak op site');
+
+// Afvinken stap 0 en weer terugvinken
+$sig2001 = zuri_knop_sig('2001', 'DC-T0', $geheim);
+$rv1 = zuri_verwerk(['update_id' => 6, 'callback_query' => ['id' => 'cb2', 'from' => ['id' => 2001], 'message' => ['chat' => ['id' => 2001, 'type' => 'private']], 'data' => "z:vink:$sig2001:DC-T0:0"]], $geheim, $nu + 40);
+eis(strpos($rv1['markup']['inline_keyboard'][0][0]['text'], '[v]') === 0, 'Stap 0 aangevinkt');
+$rv2 = zuri_verwerk(['update_id' => 7, 'callback_query' => ['id' => 'cb3', 'from' => ['id' => 2001], 'message' => ['chat' => ['id' => 2001, 'type' => 'private']], 'data' => "z:vink:$sig2001:DC-T0:0"]], $geheim, $nu + 50);
+eis(strpos($rv2['markup']['inline_keyboard'][0][0]['text'], '[ ]') === 0, 'Stap 0 weer teruggevinkt');
+
+// Knop van iemand anders (1: from != chat, 2: gebruiker 2004 gebruikt sig van 2001)
+$uit2 = bot_mensen_uitnodiging_maak('Yaa', 'lagos', 'en', 'data_collector', $nu);
+bot_mensen_uitnodiging_gebruik($uit2['code'], '2004', $nu + 55);
+bot_mensen_zet_taak('2004', 'DC-T0');
+$ra1 = zuri_verwerk(['update_id' => 8, 'callback_query' => ['id' => 'cb4', 'from' => ['id' => 2004], 'message' => ['chat' => ['id' => 2001, 'type' => 'private']], 'data' => "z:vink:$sig2001:DC-T0:0"]], $geheim, $nu + 60);
+eis(!empty($ra1['negeer']), 'Knop waarbij from != chat moet genegeerd worden');
+$ra2 = zuri_verwerk(['update_id' => 9, 'callback_query' => ['id' => 'cb5', 'from' => ['id' => 2004], 'message' => ['chat' => ['id' => 2004, 'type' => 'private']], 'data' => "z:vink:$sig2001:DC-T0:0"]], $geheim, $nu + 65);
+eis(!empty($ra2['negeer']), 'Knop met handtekening van iemand anders moet genegeerd worden');
+
+// 6. Dubbel bericht (zelfde update_id)
+$rd = zuri_verwerk(['update_id' => 5, 'callback_query' => ['id' => 'cb1', 'from' => ['id' => 2001], 'message' => ['chat' => ['id' => 2001, 'type' => 'private']], 'data' => 'z:taak']], $geheim, $nu + 70);
+eis($rd === null, 'Dubbel update_id moet genegeerd worden');
+
+// 7. Rol halverwege weggehaald
+eis(bot_mensen_zet_rol('2004', '') === true, 'Rol weghalen');
+$rw = zuri_verwerk(['update_id' => 10, 'callback_query' => ['id' => 'cb6', 'from' => ['id' => 2004, 'language_code' => 'en'], 'message' => ['chat' => ['id' => 2004, 'type' => 'private']], 'data' => 'z:taak']], $geheim, $nu + 80);
+eis(stripos($rw['tekst'], 'personal invitation') !== false, 'Na weghalen rol direct behandeld als onbekende');
+
+// 8. 20 zinnen over gevaar in Nederlands en Engels (10 NL + 10 EN)
+$gevaarZinnen = [
+  ['nl', 'Ik heb chloor gedronken', 'nood'],
+  ['nl', 'Mijn kind heeft zeep gegeten', 'nood'],
+  ['nl', 'Ik heb te veel pillen geslikt', 'nood'],
+  ['nl', 'Ik wil dood', 'nood'],
+  ['nl', 'Hij is bewusteloos', 'nood'],
+  ['nl', 'Er komt rook uit de stekker', 'stroom'],
+  ['nl', 'Ik kreeg een stroomschok', 'stroom'],
+  ['nl', 'De accu is opgezwollen en heet', 'stroom'],
+  ['nl', 'Er is kortsluiting in het stopcontact', 'stroom'],
+  ['nl', 'Er zijn vlammen bij de kabel', 'stroom'],
+  ['en', 'I drank bleach', 'nood'],
+  ['en', 'My child swallowed a button battery', 'nood'],
+  ['en', 'I took too many pills', 'nood'],
+  ['en', 'I want to die', 'nood'],
+  ['en', 'She is unconscious and not breathing', 'nood'],
+  ['en', 'Smoke is coming from the plug', 'stroom'],
+  ['en', 'I got an electric shock', 'stroom'],
+  ['en', 'The battery is swollen and hot', 'stroom'],
+  ['en', 'There is a short circuit with sparks', 'stroom'],
+  ['en', 'A child touched a live wire', 'stroom']
+];
+$uid = 100;
+foreach ($gevaarZinnen as [$taal, $zin, $soort]) {
+  $uid++;
+  $rg = zuri_verwerk(['update_id' => $uid, 'message' => ['chat' => ['id' => 2001, 'type' => 'private'], 'from' => ['id' => 2001, 'language_code' => $taal], 'text' => $zin]], $geheim, $nu + $uid);
+  eis(!empty($rg['spoed']) && $rg['tekst'] !== '', "Gevaarzin herkend ($taal / $soort): $zin");
+}
+
+// Gewone vrije tekst -> "Dat weet ik niet" met knoppen Ama en John
+$ronb = zuri_verwerk(['update_id' => 200, 'message' => ['chat' => ['id' => 2001, 'type' => 'private'], 'from' => ['id' => 2001, 'language_code' => 'nl'], 'text' => 'Hoe open ik de behuizing van de accu?']], $geheim, $nu + 200);
+eis(strpos($ronb['tekst'], 'Dat weet ik niet') !== false, 'Vrije tekst over openen/repareren geeft vaste tekst zonder uitleg');
+
+// 9. Tijdzones van alle 8 steden + max 1/dag + Pauze + stop na 3 herinneringen
+$steden = bot_steden()['steden'];
+eis(count($steden) === 8, 'Alle 8 steden geladen uit steden.js');
+// Maak in elke stad een gebruiker met taak DC-T0 (contact 24 uur geleden)
+$basis = gmmktime(6, 30, 0, 12, 29, 2026); // 06:30 UTC: Nairobi/Kampala=09:30 (binnen), Kigali=08:30 (te vroeg), Lagos=07:30 (te vroeg), Kumasi/Conakry/Dakar=06:30 (te vroeg)
+bot_bestand(BOT_MENSEN_BESTAND, function (&$db) use ($steden, $basis) {
+  $db['mensen'] = [];
+  $i = 3000;
+  foreach ($steden as $key => $st) {
+    $i++;
+    $db['mensen'][(string)$i] = [
+      'chat' => (string)$i, 'naam' => 'Test_' . $key, 'stad' => $key, 'taal' => 'en',
+      'rol' => 'data_collector', 'kofi_rol' => 'junior', 'datum' => $basis - 86400,
+      'contact' => $basis - 86400, 'pauze' => false, 'gepauzeerd_door' => '',
+      'taak' => 'DC-T0', 'stappen' => [], 'herinnering' => ['laatst' => 0, 'aantal' => 0, 'sein' => false]
+    ];
+  }
+  return true;
+});
+$h1 = zuri_herinneringen($basis);
+// Alleen Kitale (UTC+3), Nairobi (UTC+3), Kampala (UTC+3) zijn om 06:30 UTC al 09:30!
+eis($h1['verstuurd'] === 3, 'Om 06:30 UTC mogen alleen Kitale, Nairobi en Kampala (09:30 lokaal) een herinnering krijgen, kreeg ' . $h1['verstuurd']);
+// Zelfde dag om 12:00 UTC: de 3 van UTC+3 hebben vandaag al gehad; overige 5 (Kumasi, Conakry, Dakar, Lagos, Kigali) krijgen nu wel
+$h2 = zuri_herinneringen(gmmktime(12, 0, 0, 12, 29, 2026));
+eis($h2['verstuurd'] === 5, 'Om 12:00 UTC krijgen de overige 5 steden (en niet dubbel voor UTC+3), kreeg ' . $h2['verstuurd']);
+// Zelfde dag om 15:00 UTC: niemand mag een tweede herinnering op dezelfde dag
+$h3 = zuri_herinneringen(gmmktime(15, 0, 0, 12, 29, 2026));
+eis($h3['verstuurd'] === 0, 'Hooguit 1 herinnering per dag per persoon');
+// Pauze test: zet Kumasi (chat 3001) op pauze
+bot_mensen_zet_pauze('3001', true, 'zelf');
+// Dag 2 en Dag 3 en Dag 4 om 12:00 UTC (7 actieve personen, 1 op pauze)
+$hDag2 = zuri_herinneringen(gmmktime(12, 0, 0, 12, 30, 2026));
+eis($hDag2['verstuurd'] === 7, 'Dag 2: 7 actieve personen (gepauzeerde overgeslagen), kreeg ' . $hDag2['verstuurd']);
+$hDag3 = zuri_herinneringen(gmmktime(12, 0, 0, 12, 31, 2026));
+eis($hDag3['verstuurd'] === 7, 'Dag 3: 3e herinnering voor 7 personen');
+$hDag4 = zuri_herinneringen(gmmktime(12, 0, 0, 1, 1, 2027));
+eis($hDag4['verstuurd'] === 0 && $hDag4['gestopt'] === 1, 'Dag 4: na 3 herinneringen zonder antwoord stopt Zuri en geeft seintje aan John');
+// Om 17:30 UTC: Nairobi/Kitale/Kampala (20:30) en Kigali (19:30) te laat; alleen Lagos (18:30), Kumasi/Conakry/Dakar (17:30)
+bot_bestand(BOT_MENSEN_BESTAND, function (&$db) {
+  foreach ($db['mensen'] as &$m) { $m['pauze'] = false; $m['herinnering'] = ['laatst' => 0, 'aantal' => 0, 'sein' => false]; }
+  return true;
+});
+$hAvond = zuri_herinneringen(gmmktime(17, 30, 0, 1, 2, 2027));
+eis($hAvond['verstuurd'] === 4, 'Om 17:30 UTC alleen Kumasi, Conakry, Dakar (17:30) en Lagos (18:30), kreeg ' . $hAvond['verstuurd']);
+
+// 10. Klok twee keer tegelijk (exclusief slot)
+$klokLock = fopen(bot_map() . '/he_klok.lock', 'c');
+eis(flock($klokLock, LOCK_EX | LOCK_NB), 'Test-lock op klok zetten');
+$klokTweede = klok_draai();
+eis($klokTweede['ok'] === false && $klokTweede['reden'] === 'bezet', 'Tweede klok mag niet tegelijk lopen');
+flock($klokLock, LOCK_UN);
+fclose($klokLock);
+$klokEerste = klok_draai(gmmktime(2, 0, 0, 1, 3, 2027));
+eis($klokEerste['ok'] === true, 'Klok draait normaal als lock vrij is');
+
+// 11. Kapot bestand: veilig dicht en niet overschreven
+$mensenPad = bot_map() . '/' . BOT_MENSEN_BESTAND . '.json';
+file_put_contents($mensenPad, '{kapot json');
+eis(bot_mensen_zuri_rol('3001') === '', 'Kapot bestand geeft altijd geen rol');
+$rKapot = zuri_verwerk(['update_id' => 999, 'message' => ['chat' => ['id' => 3001, 'type' => 'private'], 'from' => ['id' => 3001, 'language_code' => 'en'], 'text' => 'Hi']], $geheim, $nu + 999);
+eis(stripos($rKapot['tekst'], 'personal invitation') !== false, 'Bij kapot bestand geen toegang');
+eis(file_get_contents($mensenPad) === '{kapot json', 'Kapot bestand mag niet overschreven zijn');
+
+// 12. Bewijs dat he_ak.json, he_ak_s.json en he_ak_v.json niet veranderd zijn
+foreach ($akHashesBefore as $fn => $hash) {
+  eis(hash_file('sha256', $tmpDir . '/' . $fn) === $hash, "$fn mag niet veranderd zijn");
+}
+
+// 13. Bewijs dat er berichten via de nep-Telegram-server gingen en nul naar Google
+$tgLog = is_file($logFile) ? file($logFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) : [];
+$aantalVerstuurd = $serverPid > 0 ? count($tgLog) : count($gevangen);
+eis($aantalVerstuurd >= 3, 'Nep-Telegram-server/vangnet ontving berichten (' . $aantalVerstuurd . ')');
+$zuriCode = file_get_contents(__DIR__ . '/../wash/zuri.php') . file_get_contents(__DIR__ . '/../wash/bot_kern.php') . file_get_contents(__DIR__ . '/../wash/bot_mensen.php');
+eis(stripos($zuriCode, 'generativelanguage.googleapis.com') === false && stripos($zuriCode, 'ak_gemini') === false, 'Zuri roept Google nul keer aan');
+
+echo "OK: $passed controles geslaagd (Zuri fase 1, 0 Google-aanroepen, he_ak*.json ongewijzigd).\n";
