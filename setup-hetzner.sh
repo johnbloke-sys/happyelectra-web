@@ -15,7 +15,7 @@ REPO_DIR="/opt/happyelectra-web"
 WEB_DIR="/var/www/html"
 
 kopieer_schoon() {
-  # Kopieer alleen bestanden voor de website; sla interne mappen en .py-bestanden over.
+  # Kopieer alleen bestanden voor de website; sla interne mappen en bekende .py-bestanden over.
   # kennis/nl.txt, kennis/en.txt, kennis/koken.json en kennis/bedragen.js blijven meegekopieerd.
   for item in "$REPO_DIR"/*; do
     naam=$(basename "$item")
@@ -26,8 +26,8 @@ kopieer_schoon() {
     esac
     cp -af "$item" "$WEB_DIR/"
   done
-  # Verwijder .py-bestanden die in submappen (zoals kennis/) meegekopieerd zouden zijn
-  find "$WEB_DIR" -maxdepth 2 -type f -name '*.py' -delete 2>/dev/null || true
+  # Vaste lijst van bekende .py-bestanden uit submappen in git (nooit find ... -delete op $WEB_DIR!)
+  rm -f "$WEB_DIR/kennis/meet_kaders.py"
 }
 
 OLD=$(git -C "$REPO_DIR" rev-parse HEAD)
@@ -70,7 +70,7 @@ for item in "$REPO_DIR"/*; do
   esac
   cp -af "$item" "$WEB_DIR/"
 done
-find "$WEB_DIR" -maxdepth 2 -type f -name '*.py' -delete 2>/dev/null || true
+rm -f "$WEB_DIR/kennis/meet_kaders.py"
 
 printf '* * * * * root /usr/local/bin/sync-happyelectra.sh >/dev/null 2>&1\n' > /etc/cron.d/happyelectra-sync
 chmod 644 /etc/cron.d/happyelectra-sync
