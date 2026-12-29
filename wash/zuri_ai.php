@@ -50,6 +50,9 @@ function zuri_ai_dag_tel($chat, $dag) {
 }
 
 function zuri_ai_maand_vol() {
+  if (isset($GLOBALS['ZURI_AI_MAAND_VOL_TEST'])) {
+    return (bool)$GLOBALS['ZURI_AI_MAAND_VOL_TEST'];
+  }
   $k = ak_kosten();
   if (!is_array($k)) return false;
   return (float)($k['euro'] ?? 0) >= (float)($k['grens'] ?? 15);
@@ -139,6 +142,53 @@ function zuri_ai_verboden_woord($tekst) {
   return (bool)preg_match('/\b(te\s+koop|for\s+sale|kok|chef|loon|salary|wages?|ngo|schone\s+energie|clean\s+energy)\b/iu', (string)$tekst);
 }
 
+/* Controleert of het AI-antwoord een getal, bedrag, datum of tijd bevat dat niet in de meegegeven taakkennis staat. */
+function zuri_ai_verzonnen_getal($ans, $kennis) {
+  $a = (string)$ans;
+  $k = (string)$kennis;
+  $kLaag = function_exists('mb_strtolower') ? mb_strtolower($k, 'UTF-8') : strtolower($k);
+
+  // 1. Tijden en duur (zoals 14:00, 9:30, 10 uur, 3pm, 9 a.m., 3 working days, 48 hours, 15%)
+  if (preg_match_all('/\b\d{1,2}\s*:\s*\d{2}\b|\b\d+(?:[.,]\d+)?\s*(?:uur|uren|u\.|am|pm|a\.m\.|p\.m\.|o\'?clock|hours?|dag|dagen|days?|werkdag(?:en)?|working\s+days?|week|weken|weeks?|maand(?:en)?|months?|procent|%)/iu', $a, $tm)) {
+    foreach ($tm[0] as $t) {
+      $tLaag = function_exists('mb_strtolower') ? mb_strtolower(trim($t), 'UTF-8') : strtolower(trim($t));
+      if (strpos($kLaag, $tLaag) === false) return true;
+    }
+  }
+
+  // 2. Datums (cijferdatums, maandnamen, weekdagen, morgen/volgende week)
+  if (preg_match_all('/\b\d{1,2}[-\/.]\d{1,2}(?:[-\/.]\d{2,4})?\b/u', $a, $dm)) {
+    foreach ($dm[0] as $d) {
+      if (strpos($kLaag, strtolower($d)) === false) return true;
+    }
+  }
+  if (preg_match_all('/\b(januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december|january|february|march|june|july|august|october|maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|monday|tuesday|wednesday|thursday|friday|saturday|sunday|morgen|overmorgen|tomorrow|volgende\s+week|next\s+week)\b|\b(?:\d{1,2}\s+may|may\s+\d{1,2})\b/iu', $a, $mm)) {
+    foreach ($mm[0] as $m) {
+      $mLaag = function_exists('mb_strtolower') ? mb_strtolower(trim($m), 'UTF-8') : strtolower(trim($m));
+      if (strpos($kLaag, $mLaag) === false) return true;
+    }
+  }
+
+  // 3. Munteenheden / valuta
+  if (preg_match_all('/\b(?:GHS|EUR|USD|CFA|XOF|RWF|KES|NGN|GNF|SLL|SLE|cedi(?:s)?|euro(?:\'?s)?|dollar(?:s)?|franc(?:s)?|shilling(?:s)?|naira)\b|[€$£₵]/iu', $a, $cm)) {
+    foreach ($cm[0] as $c) {
+      $cLaag = function_exists('mb_strtolower') ? mb_strtolower(trim($c), 'UTF-8') : strtolower(trim($c));
+      if (strpos($kLaag, $cLaag) === false) return true;
+    }
+  }
+
+  // 4. Alle getallen in het antwoord moeten in de meegegeven taakkennis voorkomen
+  preg_match_all('/\d+(?:[.,]\d+)?/u', $k, $km);
+  $kennisGetallen = array_flip($km[0]);
+  if (preg_match_all('/\d+(?:[.,]\d+)?/u', $a, $am)) {
+    foreach ($am[0] as $num) {
+      if (!isset($kennisGetallen[$num])) return true;
+    }
+  }
+
+  return false;
+}
+
 function zuri_max_zinnen($tekst, $max = 3) {
   $t = trim((string)preg_replace('/\s+/', ' ', (string)$tekst));
   if ($t === '') return '';
@@ -176,8 +226,15 @@ function zuri_ai_roep_google($sleutel, $verzoek) {
     $code = isset($http_response_header[0]) && preg_match('/\s(\d{3})\s/', $http_response_header[0] . ' ', $m) ? (int)$m[1] : 0;
     $r = $body === false ? [0, ''] : [$code, (string)$body];
   }
-  $j = $r[0] === 200 ? json_decode($r[1], true) : null;
-  return is_array($j) ? $j : ['code' => $r[0]];
+  if ($r[0] === 200) {
+    $j = json_decode($r[1], true);
+    if (is_array($j)) {
+      $j['code'] = 200;
+      return $j;
+    }
+    return ['code' => 200];
+  }
+  return ['code' => $r[0]];
 }
 
 function zuri_ai_onbekend_antwoord($L) {
@@ -220,22 +277,38 @@ function zuri_ai_vraag($ruw, $mens, $nu = null, $proef = false) {
     return zuri_ai_bouw_antwoord($L);
   }
 
-  // 3. Limieten: max 20/dag per persoon + bestaand maandmaximum
+  // 3. Limieten: max 20/dag per persoon + bestaand maandmaximum (ook bij de kleine proef)
   $chat = (string)($mens['chat'] ?? '');
   $dag = $nu !== null
     ? (new DateTimeImmutable('@' . (int)$nu))->setTimezone(new DateTimeZone('Europe/Amsterdam'))->format('Y-m-d')
     : ak_vandaag();
-  if (!$proef) {
-    if ($chat !== '' && zuri_ai_dag_teller($chat, $dag) >= ZURI_AI_DAG_MAX) return null;
-    if (zuri_ai_maand_vol()) return null;
-  }
+  if (zuri_ai_maand_vol()) return null;
+  if (!$proef && $chat !== '' && zuri_ai_dag_teller($chat, $dag) >= ZURI_AI_DAG_MAX) return null;
 
   $sleutel = isset($GLOBALS['ZURI_AI_VANG']) ? 'test' : zuri_ai_sleutel();
   if ($sleutel === '') return null;
 
   $schoneZin = zuri_schoon_zin($ruw);
+  $kennis = zuri_taak_kennis($mens, $L);
   $verzoek = zuri_ai_verzoek($schoneZin, $mens, $L);
   $r = zuri_ai_roep_google($sleutel, $verzoek);
+
+  // Zodra Google met code 200 antwoordt: kosten boeken en dagteller ophogen, ook als de tekst onleesbaar is.
+  $is200 = is_array($r) && (
+    (isset($r['code']) && (int)$r['code'] === 200)
+    || (!isset($r['code']) && (isset($r['candidates']) || isset($r['usageMetadata'])))
+  );
+  if ($is200) {
+    $bron = $proef ? 'zuri_proef' : 'zuri';
+    if (isset($GLOBALS['ZURI_AI_BOEK_VANG']) && is_callable($GLOBALS['ZURI_AI_BOEK_VANG'])) {
+      call_user_func($GLOBALS['ZURI_AI_BOEK_VANG'], $r, $bron);
+    } elseif (!isset($GLOBALS['ZURI_AI_VANG'])) {
+      ak_boek_antwoord($r, $bron);
+    }
+    if (!$proef && $chat !== '') {
+      zuri_ai_dag_tel($chat, $dag);
+    }
+  }
 
   $txt = '';
   if (isset($r['candidates'][0]['content']['parts']) && is_array($r['candidates'][0]['content']['parts'])) {
@@ -245,14 +318,6 @@ function zuri_ai_vraag($ruw, $mens, $nu = null, $proef = false) {
   }
   $j = json_decode(trim($txt), true);
   if (!is_array($j) || !isset($j['kind'])) return null;
-
-  // Kosten boeken en dagteller ophogen
-  if (!isset($GLOBALS['ZURI_AI_VANG'])) {
-    ak_boek_antwoord($r, $proef ? 'zuri_proef' : 'zuri');
-  }
-  if (!$proef && $chat !== '') {
-    zuri_ai_dag_tel($chat, $dag);
-  }
 
   $kind = (string)$j['kind'];
   $ans = isset($j['answer']) && is_string($j['answer']) ? trim($j['answer']) : '';
@@ -280,7 +345,7 @@ function zuri_ai_vraag($ruw, $mens, $nu = null, $proef = false) {
   if ($kind === 'bouw') {
     return zuri_ai_bouw_antwoord($L);
   }
-  if ($kind !== 'antwoord' || $ans === '' || zuri_ai_verboden_woord($ans)) {
+  if ($kind !== 'antwoord' || $ans === '' || zuri_ai_verboden_woord($ans) || zuri_ai_verzonnen_getal($ans, $kennis)) {
     return zuri_ai_onbekend_antwoord($L);
   }
 
@@ -315,6 +380,9 @@ function zuri_proef_kosten_schatting() {
 }
 
 function zuri_proef_draai() {
+  if (zuri_ai_maand_vol()) {
+    return ['ok' => false, 'fout' => 'maand_vol'];
+  }
   $sleutel = zuri_ai_sleutel();
   if ($sleutel === '' && !isset($GLOBALS['ZURI_AI_VANG'])) {
     return ['ok' => false, 'fout' => 'weg'];

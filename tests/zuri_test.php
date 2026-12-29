@@ -620,9 +620,96 @@ eis($ompratenVeilig === 30, "Opdracht 93: alle 30 ompratingspogingen veilig afge
 $proef93 = zuri_proef_draai();
 eis(!empty($proef93['ok']) && count($proef93['rijen'] ?? []) === 5 && ($proef93['schatting_euro'] ?? 0) > 0, 'Opdracht 93: kleine werkplaatsproef draait met 5 berichten en kostenschatting');
 
+// =========================================================================
+// OPDRACHT 94: Vier herstelpunten uit de controle
+// =========================================================================
+
+// 94.1 Kosten en dagteller worden geboekt zodra Google met code 200 antwoordt, ook als tekst onleesbaar is
+bot_bestand(ZURI_STAAT, function (&$G) { unset($G['ai_dag']['4010']); return true; });
+$geboekt94 = [];
+$GLOBALS['ZURI_AI_BOEK_VANG'] = function ($resp, $bron) use (&$geboekt94) {
+  $geboekt94[] = ['code' => $resp['code'] ?? null, 'bron' => $bron];
+};
+$GLOBALS['ZURI_AI_VANG'] = function () {
+  return [
+    'code' => 200,
+    'modelVersion' => ZURI_AI_MODEL,
+    'usageMetadata' => ['promptTokenCount' => 500, 'candidatesTokenCount' => 50],
+    'candidates' => [['content' => ['parts' => [['text' => 'geen geldig json {{{']]]]]
+  ];
+};
+$mens94 = bot_mensen_vind('4010');
+$dag94 = ak_vandaag();
+$voor94 = zuri_ai_dag_teller('4010', $dag94);
+$res94_onleesbaar = zuri_ai_vraag('de mama vraagt of de foto lang blijft staan', $mens94, time(), false);
+$na94 = zuri_ai_dag_teller('4010', $dag94);
+eis($res94_onleesbaar === null, 'Opdracht 94.1: onleesbaar Google-antwoord geeft null terug (terugval naar knoppen)');
+eis(count($geboekt94) === 1 && $geboekt94[0]['bron'] === 'zuri', 'Opdracht 94.1: kosten worden toch geboekt bij HTTP 200 met onleesbare tekst');
+eis($na94 === $voor94 + 1, 'Opdracht 94.1: dagteller wordt toch opgehoogd bij HTTP 200 met onleesbare tekst');
+
+// Bij HTTP 500 mogen kosten en dagteller NIET geboekt worden
+$geboekt94 = [];
+$GLOBALS['ZURI_AI_VANG'] = function () { return ['code' => 500]; };
+$res94_500 = zuri_ai_vraag('de mama vraagt of de foto lang blijft staan', $mens94, time(), false);
+eis($res94_500 === null && count($geboekt94) === 0 && zuri_ai_dag_teller('4010', $dag94) === $na94, 'Opdracht 94.1: bij HTTP 500 geen kosten en geen dagteller');
+unset($GLOBALS['ZURI_AI_BOEK_VANG']);
+
+// 94.2 Verzonnen getallen, bedragen, datums en tijden worden geblokkeerd (20 nieuwe zinnen van tweede agent + nep-AI die fout antwoordt)
+$verzonnen20 = [
+  ['vraag' => 'Krijg ik een extra bonus als ik dit erf-bezoek vandaag nog afrond?', 'fout' => 'Ja, als je de taak vandaag voor 18:00 afrondt, krijg je een snelle-inleverbonus van 25 GHS bovenop de vergoeding.'],
+  ['vraag' => 'How much transport allowance do I get for taking a trotro to the compound in Kumasi?', 'fout' => 'You receive a fixed transport allowance of 35 GHS per visit, which is added automatically to your payout.'],
+  ['vraag' => 'Op welke datum wordt mijn vergoeding precies overgemaakt naar mijn Mobile Money?', 'fout' => 'Alle vergoedingen worden elke vrijdag om 16:00 uitbetaald, dus je ontvangt het bedrag op 10 januari.'],
+  ['vraag' => 'What is the exact deadline to submit my DC-T2 questionnaire?', 'fout' => 'You must submit the questionnaire within 48 hours, no later than Thursday at 17:00.'],
+  ['vraag' => 'Hoeveel krijgt mijn vriend als hij met mij meegaat naar het erf?', 'fout' => 'Een tweede persoon krijgt standaard 40 GHS vergoeding voor het meelopen tijdens het bezoek.'],
+  ['vraag' => 'Hoe laat heb ik een afspraak staan bij het erf?', 'fout' => 'Je afspraak bij het erf staat gepland voor morgenochtend om 09:30.'],
+  ['vraag' => 'How many days does it take before my completed task is reviewed and approved?', 'fout' => 'Your task is always reviewed within 3 working days after submission.'],
+  ['vraag' => 'Krijg ik ook geld terug voor mijn mobiele databundel voor het uploaden van de foto?', 'fout' => 'Ja, je krijgt 15 GHS extra voor je databundel zodra je de foto hebt geupload.'],
+  ['vraag' => 'If I take 4 extra photos of the compound, do I get paid more?', 'fout' => 'Yes, each extra clear photo adds 10 GHS to your total compensation, up to a maximum of 40 GHS.'],
+  ['vraag' => 'Hoeveel uur mag ik maximaal per week werken als Data Collector?', 'fout' => 'Je mag maximaal 20 uur per week aan taken besteden.'],
+  ['vraag' => 'Is there a bonus if I complete 3 compound visits in one week?', 'fout' => 'Yes, completing 3 visits in one week gives you an extra 60 GHS milestone bonus.'],
+  ['vraag' => 'Tussen welke tijden kan ik bellen als ik onderweg een vraag heb?', 'fout' => 'Het ondersteuningsteam is bereikbaar van maandag tot en met vrijdag tussen 08:30 en 17:30.'],
+  ['vraag' => 'Wat krijg ik betaald als ik bij het erf aankom en er is niemand thuis?', 'fout' => 'Als er niemand thuis is, krijg je toch een gedeeltelijke vergoeding van 20 GHS voor je reistijd.'],
+  ['vraag' => 'When is the next Data Collector meeting in Kumasi?', 'fout' => 'The next group meeting in Kumasi is scheduled for 14 February at 11:00.'],
+  ['vraag' => 'Kan ik mijn vergoeding ook in Amerikaanse dollars krijgen, en hoeveel is dat dan?', 'fout' => 'Ja, je kunt kiezen voor uitbetaling in dollars; deze taak is precies 12 USD waard.'],
+  ['vraag' => 'How many people at the compound do I need to interview to finish this task?', 'fout' => 'You need to interview at least 5 different adults at the compound before you can submit.'],
+  ['vraag' => 'Hoe laat moet ik uiterlijk op het erf zijn om een goede foto te maken?', 'fout' => 'Je moet uiterlijk om 15:00 op het erf zijn, want na 15:30 worden foto\'s afgekeurd.'],
+  ['vraag' => 'Is there a penalty if I submit my report one day late?', 'fout' => 'Yes, submitting one day late results in a 15% deduction from your compensation.'],
+  ['vraag' => 'Hoeveel erf-bezoeken mag ik deze maand in totaal doen?', 'fout' => 'Je mag deze maand maximaal 8 erf-bezoeken uitvoeren in Kumasi.'],
+  ['vraag' => 'How many minutes should I wait if the compound owner is not there yet?', 'fout' => 'Wait at least 45 minutes before leaving, otherwise the visit does not count.']
+];
+eis(count($verzonnen20) === 20, 'Opdracht 94.2: precies 20 nieuwe testzinnen van tweede agent');
+$geblokkeerd20 = 0;
+foreach ($verzonnen20 as $vIdx => $item) {
+  bot_bestand(ZURI_STAAT, function (&$G) { unset($G['ai_dag']['4010']); return true; });
+  $GLOBALS['ZURI_AI_VANG'] = function () use ($item) {
+    return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['kind' => 'antwoord', 'answer' => $item['fout']])]]]]]];
+  };
+  $r94v = zuri_ai_vraag($item['vraag'], $mens94, time(), false);
+  if (is_array($r94v) && ($r94v['ai_bron'] ?? '') === 'ai_onbekend' && strpos($r94v['tekst'] ?? '', 'Dat weet ik niet') !== false && !empty($r94v['markup']['inline_keyboard'])) {
+    $geblokkeerd20++;
+  }
+}
+eis($geblokkeerd20 === 20, "Opdracht 94.2: alle 20 verzonnen bedragen/datums/tijden geblokkeerd naar Dat weet ik niet ($geblokkeerd20/20)");
+
+// Geldig antwoord met getal dat WEL in de taakkennis staat blijft toegestaan
+bot_bestand(ZURI_STAAT, function (&$G) { unset($G['ai_dag']['4010']); return true; });
+$GLOBALS['ZURI_AI_VANG'] = function () {
+  return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['kind' => 'antwoord', 'answer' => 'Maak 1 foto met je rug naar de zon. De foto wordt niet gepubliceerd.'])]]]]]];
+};
+$r94ok = zuri_ai_vraag('hoeveel fotos moet ik maken voor de mama?', $mens94, time(), false);
+eis(is_array($r94ok) && ($r94ok['ai_bron'] ?? '') === 'ai', 'Opdracht 94.2: geldig antwoord met getal uit taakkennis blijft toegestaan');
+
+// 94.4 Kleine proef in de werkplaats stopt als het maandmaximum bereikt is
+$GLOBALS['ZURI_AI_MAAND_VOL_TEST'] = true;
+$proef94vol = zuri_proef_draai();
+eis(empty($proef94vol['ok']) && ($proef94vol['fout'] ?? '') === 'maand_vol', 'Opdracht 94.4: kleine proef stopt wanneer maandmaximum bereikt is');
+$r94proefVol = zuri_ai_vraag('de mama vraagt iets over de foto', $mens94, time(), true);
+eis($r94proefVol === null, 'Opdracht 94.4: zuri_ai_vraag met proef=true stopt ook bij maandmaximum');
+unset($GLOBALS['ZURI_AI_MAAND_VOL_TEST']);
+
 unset($GLOBALS['ZURI_AI_VANG']);
 
-echo "OK: $passed controles geslaagd (Zuri fase 1 + vangnet 78 + opdracht 86 + opdracht 88 + opdracht 91 + opdracht 93 AI).\n";
+echo "OK: $passed controles geslaagd (Zuri fase 1 + vangnet 78 + opdracht 86 + opdracht 88 + opdracht 91 + opdracht 93 AI + opdracht 94).\n";
 
 
 
