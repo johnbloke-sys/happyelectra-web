@@ -15,6 +15,7 @@ require_once __DIR__ . '/alarm.php';
 require_once __DIR__ . '/ak_start.php';
 require_once __DIR__ . '/ak_veilig.php';
 require_once __DIR__ . '/kofi_rollen.php';
+require_once __DIR__ . '/ak_kennis.php';
 function ak_doe($naam, $doe) { // lezen, veranderen en bewaren onder een slot; een kapot bestand overschrijven we nooit
   if (!empty($GLOBALS['AK_PROEF'])) { if ($naam !== 'he_ak_s') return false; return $doe($GLOBALS['AK_PROEF']['s']); }
   return ak_bestand($naam, $doe);
@@ -270,15 +271,8 @@ function ak_washuur() {
     number_format($huur / $stad[2], 2, ',', '') . ' per teil).';
 }
 
-function ak_kennis($hulp) {
-  $web = (string)preg_replace('/^\x{feff}/u', '', (string)@file_get_contents(dirname(__DIR__) . '/kennis/nl.txt')); if (strncmp($web, 'Openbare teksten van happyelectra.africa', 40) !== 0) return '';
-  $d = explode('### Vragenlijsten op de site', $web, 2); $ko = json_decode((string)@file_get_contents(dirname(__DIR__) . '/kennis/koken.json'), true); if (strlen($d[0]) < 20000 || !is_array($ko) || count($ko) < 5) return '';
-  $J = json_decode((string)@file_get_contents(ak_map() . '/he_ak_v.json'), true); $t = "ANTWOORDEN VAN JOHN\n";
-  foreach (is_array($J) && isset($J['v']) ? $J['v'] : [] as $x) if (!empty($x['a'])) $t .= 'VRAAG: ' . $x['v'] . "\nANTWOORD: " . $x['a'] . "\n\n";
-  $john = $t;
-  $t = "KOKEN MET DE ALLES-KOKER\n";
-  foreach ($ko as $r) $t .= 'VRAAG: ' . $r['Vraag'] . "\nKORT: " . $r['Kort antwoord'] . (isset($r['Alle details']) ? "\nDETAILS: " . $r['Alle details'] : '') . (isset($r['Let op']) ? "\nLET OP: " . $r['Let op'] : '') . (isset($r['Hoe zeker?']) && $r['Hoe zeker?'] === 'Eerst meten' ? "\nNOG NIET GEMETEN" : '') . "\nWIE: " . (isset($r['Wie vertelt het?']) ? $r['Wie vertelt het?'] : '') . "\n\n";
-  return $t . "\nWASMACHINE PER MAAND\n" . ak_washuur() . "\nTEKST VAN DE SITE\n" . trim($d[0]) . "\n\n" . $john . ($hulp && isset($d[1]) ? "\n\nVRAGENLIJSTEN\n" . trim($d[1]) : '');
+function ak_kennis($hulp, $doel = 'publiek') {
+  return ak_kennis_bouw($doel, $hulp);
 }
 function ak_opdracht($v, $k, $geluid, $opnieuw = false) {
   $D = ak_t(); $hulp = ak_hulp($v); $toon = $D['TONEN'][$v['coach']][$v['stijl'] === 'direct' ? 'direct' : 'warm'];
@@ -436,7 +430,7 @@ function ak_werk($s, $u) {
   $gev = isset($v['gevaar']) ? $v['gevaar'] : ''; if ($gev === 'stroom') ak_bericht($s, ['menu' => false] + $v, ak_t()['GEVAAR'][$v['GL']]); // meteen de vaste tekst, wij wachten niet op Google
   if ($wa) ak_wa_bezig($s, $v); else ak_tg_uit($s['t'], 'sendChatAction', ['chat_id' => $v['chat'], 'action' => 'typing']);
   if (!$v['stem']) $v['L'] = ak_tg_taal($v['vraag'], $v['L']);
-  $D = ak_t(); $L = $v['L']; $k = kofi_kennis($v, ak_kennis(ak_hulp($v))); $geluid = ''; $r = null; $wat = $k === '' ? 'De tekst van de site kon niet worden gelezen.' : '';
+  $D = ak_t(); $L = $v['L']; $k = ak_kennis_voor($v, ak_hulp($v)); $geluid = ''; $r = null; $wat = $k === '' ? 'De tekst van de site kon niet worden gelezen.' : '';
   if ($wat === '' && $v['stem'] && $wa) { $q = ak_wa_geluid($s, $v['stem']['id']); if ($q[1]) { ak_bericht($s, $v, $D['T']['lang'][$L]); return; } $geluid = $q[0]; if ($geluid === '') $wat = 'Een opname kon niet worden opgehaald.'; }
   elseif ($wat === '' && $v['stem']) { $q = he_tg($s['t'], 'getFile', ['file_id' => $v['stem']['id']]); $pad = isset($q['result']['file_path']) ? (string)$q['result']['file_path'] : '';
     if (preg_match('~^[A-Za-z0-9_./-]{1,200}$~D', $pad) && strpos($pad, '..') === false) { $b = ak_web((ak_test('HE_TG_TEST') ?: 'https://api.telegram.org') . '/file/bot' . $s['t'] . '/' . $pad, [], null, 20, 4000000); if ($b[0] === 200 && strlen($b[1]) > 100) $geluid = base64_encode($b[1]); } if ($geluid === '') $wat = 'Een opname kon niet worden opgehaald.'; }

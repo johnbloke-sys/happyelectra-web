@@ -112,12 +112,17 @@ function bot_steden() {
       if (preg_match('/data\s*:\s*\[\s*([0-9.]+)\s*,\s*([0-9.]+)\s*\]/', $c, $md)) {
         $data = [(float)$md[1], (float)$md[2]];
       }
+      $land = preg_match("/\bland\s*:\s*\{[^}]*\bnl\s*:\s*'([^']*)'/", $c, $mln) ? $mln[1] : '';
+      $stroom = preg_match('/\bprijs\s*:\s*\{[^}]*\bstroom\s*:\s*([0-9.]+)/', $c, $mst) ? (float)$mst[1] : 0.0;
       $steden[$k] = [
         'key' => $k,
         'naam' => $str('naam') ?: ucfirst($k),
+        'land' => $land,
         'munt' => $str('munt'),
+        'koers' => $num('koers'),
         'geld' => $str('geld'),
         'tz' => $str('tz') ?: 'UTC',
+        'stroom' => $stroom,
         'uur' => $uur,
         'data' => $data,
         'vervoer' => $num('vervoer'),
