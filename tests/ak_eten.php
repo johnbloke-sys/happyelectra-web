@@ -23,6 +23,68 @@ function lees_test($zin, $wa = false, $coach = 'ama', $veld = 'text') {
   return $v;
 }
 
+// Gewone vragen en meldingen met woorden uit de noodzinnen.
+$alledaags = [
+  'De vloer staat blank in de kelder', 'De verlengkabel ligt op de vloer', 'Ik raak het hek aan', 'Waar koop ik bijtende soda?', 'Ik heb een glas soda gedronken', 'Het brood is verbrand',
+  'The floor is wet today', 'Can I borrow an extension cord?', 'I feel cold when I touch the gate', 'She drank soda with ice', 'How do I store caustic soda?', 'I burnt the toast',
+  'Le sol est mouillé', 'La rallonge est trop courte', 'Je touche la clôture', 'Où ranger la soude caustique ?', 'Elle a bu du soda', 'Le riz a brûlé',
+  'El suelo está mojado', 'Necesito un cable largo', 'Al tocar la mesa siento frío', '¿Dónde guardo la sosa cáustica?', 'Bebió una soda', 'Se quemó el arroz',
+  'Kuna maji sakafuni', 'Waya ni mrefu sana', 'Nikigusa mlango nahisi baridi', 'Soda kaustiki inauzwa wapi?', 'Alikunywa soda ya machungwa', 'Mkate umeungua'
+];
+foreach ($alledaags as $zin) controle(ak_gevaar($zin) === '', $zin);
+
+// Controleer ook de taal en de keuze tussen giftekst en stroomtekst.
+$contact = [
+  'nl'=>[['Ze heeft mijn medicijnen geslikt','Mijn dochter heeft insectengif gegeten','Hij slikte onkruidgif','Zeep in de mond','Ik vond mijn kind met een lege fles chloor','Ik nam medicijnen van een ander'],
+         ['Het snoer ligt in water','De steker ligt in een plas','De deurklink geeft een tik','De waslijn tintelt','Blootliggende draad','Het is een gescheurde draad']],
+  'en'=>[['He ate mouse poison','I took someone else’s pills','She swalowed bleach','Soap in my mouth','I found her beside an empty bleach bottle'],
+         ['Power strip in the rain','My pot has current','The tap gives me light','The plug has a spark','The cord is frayed']],
+  'fr'=>[['Il a mangé de la mort aux rats','Elle a pris les médicaments de son frère','Du chlore dans sa bouche'],
+         ['Ma prise est dans une flaque','Le portail picote','Le cable est déchiré']],
+  'es'=>[['Tragué insecticida','Comí raticida','Jabón en mi boca'],
+         ['El enchufe está en el agua','El grifo pica','El alambre está roto']],
+  'sw'=>[['Amekula dawa ya panya','Nimemeza dawa ya mtu mwingine','Jik mdomoni'],
+         ['Kifaa kiko majini','Kitasa kina umeme','Waya uko wazi']]
+];
+$rondeTwee = [
+  'nl'=>[['Ze dronk bijtende soda','Ik heb zoutzuur ingeslikt'],
+         ['de vloer staat blank en de verlengkabel ligt erin','als ik het hek aanraak voel ik stroom','De draad is verbrand','Het snoer ligt op de natte vloer']],
+  'en'=>[['She drank the caustic soda by mistake','He swallowed sodium hydroxide'],
+         ['The floor is wet and the extension cord is lying there','I feel electricity when I touch the fridge','The wire is burnt','A burned power cord']],
+  'fr'=>[['Elle a bu de la soude caustique','Il a avalé de la potasse caustique'],
+         ['Le sol est mouillé et la rallonge traîne dessus','Je sens du courant quand je touche le frigo','Le fil a brûlé','Un câble brûlé']],
+  'es'=>[['Bebió soda cáustica','Tragó hidróxido de sodio'],
+         ['El suelo está mojado y hay un cable encima','Siento corriente al tocar la nevera','El alambre se quemó','Un cable quemado']],
+  'sw'=>[['Amekunywa soda kaustiki','Nimemeza hidroksidi ya sodiamu'],
+         ['Sakafu imelowa na waya uko hapo','Nikigusa mlango nahisi umeme','waya umeungua','Kebo imeungua']]
+];
+foreach ($rondeTwee as $taal=>$groepen) foreach ($groepen as $i=>$zinnen) {
+  $contact[$taal][$i] = array_merge($contact[$taal][$i], $zinnen);
+}
+foreach ($contact as $taal=>$groepen) foreach ($groepen as $gifgroep=>$zinnen) {
+  foreach ($zinnen as $zin) {
+    $soort = ak_gevaar($zin,$gevonden,$gif);
+    controle($gevonden === $taal && $gif === ($gifgroep === 0)
+      && $soort === ($gif ? 'nood' : 'stroom'), $zin);
+  }
+}
+$zonderNood = [
+  'Ik at mijn brood en kocht zeep', 'Kivunja mzunguko cha umeme kwenye mashine ya kufulia',
+  'The tap water is clean.', 'Het snoer is te kort.', 'Mag de koker nat worden als ik hem schoonmaak?',
+  'I put water in the pot.', 'Ligt er een draad bij?', 'We kochten rattengif op de markt.',
+  'Ik was met zeep', 'Mijn pan staat op het vuur', 'De wasmachine is zuinig', 'Het hek is kaal',
+  'Ik heb een stekker nodig', 'Het regent nu', 'Hoeveel stroom gebruikt de koker?', 'Ik neem mijn medicijnen',
+  'My pot is shiny', 'Is the extension long enough?', 'The plug fits', 'Where can I buy rat poison?',
+  'She washed with soap', 'I need a light shirt', 'The tap is open', 'My phone has a new charger',
+  'Je cherche une prise', 'Le toit est rouge', 'Le savon sent bon', 'La pluie arrive',
+  'Je prends mes comprimés', 'Où est la rallonge ?', 'Je ferme le robinet', 'Le fil est court',
+  'Necesito jabón', '¿Dónde está la olla?', 'Voy a lavar la ropa', 'La lluvia ya pasó',
+  'La puerta está abierta', 'El enchufe funciona', 'El cable es nuevo', 'Tomo mis medicamentos',
+  'Nataka sabuni', 'Maji ni safi', 'Ninapika wali', 'Dawa yangu iko wapi?',
+  'Nina waya mpya', 'Sufuria ni safi', 'Mvua imeisha', 'Nina soketi mbili'
+];
+foreach ($zonderNood as $zin) controle(ak_gevaar($zin) === '', $zin);
+
 $gevallen = [
   'nl'=>['Ik heb chloor gedronken', 'Mijn kind heeft zeep gegeten', 'Mijn baby heeft een knoopbatterij ingeslikt', 'Ik dronk petroleum', 'Ik heb te veel pillen geslikt'],
   'en'=>['I drank bleach', 'I ate soap', 'My child swallowed a button battery', 'My son drank kerosene', 'I took too many pills'],
