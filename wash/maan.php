@@ -19,7 +19,7 @@ function hm_dag($k) { // dag van nieuwe maan nummer k; zelfde som als hr_maanmom
 function hm_komend($nu) { $k = (int)floor(($nu - 10962) / 29.530588861) - 1; while (hm_dag($k) < $nu) $k++; return $k; } // vandaag nieuwe maan telt nog mee
 function hm_basis(&$db) { if (!isset($db['maan']) || !is_array($db['maan'])) $db['maan'] = []; foreach (['aan', 'r', 'z'] as $x) if (!isset($db['maan'][$x]) || !is_array($db['maan'][$x])) $db['maan'][$x] = []; }
 function hm_actief($db, $tid, $nu) { // lopers die in 3 van de laatste 4 weken iets invulden
-  $n = 0; foreach ($db['p'] as $u) { if (!isset($u['gt']) || (string)$u['gt'] !== (string)$tid) continue; $w = []; foreach ($u['r'] as $r) { $x = $nu - $r['d']; if ($x >= 0 && $x < 28) $w[intdiv($x, 7)] = 1; } if (count($w) >= 3) $n++; }
+  $n = 0; foreach ($db['p'] as $u) { if (($u['lf'] ?? null) !== 2 || !isset($u['gt']) || (string)$u['gt'] !== (string)$tid) continue; $w = []; foreach ($u['r'] as $r) { $x = $nu - $r['d']; if ($x >= 0 && $x < 28) $w[intdiv($x, 7)] = 1; } if (count($w) >= 3) $n++; }
   return $n;
 }
 function hm_rust($db, $tid, $k) { foreach ($db['maan']['r'] as $q => $r) if ((int)$q < $k && (int)$q >= $k - HM_RUST && isset($r['wie']) && (string)$r['wie'] === (string)$tid) return (int)$q; return 0; }
@@ -52,7 +52,7 @@ function hm_ronde(&$db, $nu) { // houdt de rondes bij; true als er iets verander
 function hm_mag($db, $key, $nu) { // mag deze loper stemmen? leeg = ja
   if (!isset($db['p'][$key])) return 'eerst'; $u = $db['p'][$key];
   if (!in_array($u['c'], $db['maan']['aan'], true)) return 'uit';
-  if (!isset($u['lf']) || ($u['lf'] === 1 && empty($u['jo']))) return 'leeftijd';
+  if (($u['lf'] ?? null) !== 2) return 'leeftijd';
   $sinds = isset($u['sd']) ? $u['sd'] : 0; if (!$sinds) $sinds = $nu - 60; // lopers van vóór deze versie: datum onbekend, dan niet tegenhouden
   if ($nu - $sinds < HM_LID) return 'nieuw';
   foreach ($u['r'] as $r) if ($r['d'] <= $nu && $r['d'] > $nu - HM_RUN) return '';
