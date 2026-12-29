@@ -18,17 +18,26 @@ $KNOP = json_decode(<<<'J'
 J, true);
 $STAD = ['kumasi' => 'Kumasi', 'kitale' => 'Kitale', 'conakry' => 'Conakry', 'dakar' => 'Dakar', 'lagos' => 'Lagos', 'nairobi' => 'Nairobi', 'kampala' => 'Kampala', 'kigali' => 'Kigali'];
 $TAAL = ['nl' => 'Nederlands', 'en' => 'Engels', 'fr' => 'Frans', 'es' => 'Spaans', 'sw' => 'Swahili', 'tw' => 'Twi', 'su' => 'Susu'];
-$SOORT = ['b' => 'Bezoek', 's' => 'Scherm', 'k' => 'Knop', 't' => 'Taal', 'p' => 'Stad', 'd' => 'Was dit duidelijk?'];
+$SOORT = ['b' => 'Bezoek', 's' => 'Scherm', 'k' => 'Knop', 't' => 'Taal', 'p' => 'Stad', 'd' => 'Was dit duidelijk?', 'f' => 'Taakstap'];
 $BEZOEK = ['site' => 'Site geopend', 'teaser' => 'Teaser los geopend', 'trailer' => 'Trailer los geopend', 'film-startscherm' => 'Film los geopend', '3d-pagina' => '3D-pagina los geopend', 'breekt-de-muur' => 'Breek de muur los geopend', 'zonne-runner' => 'Zonne-Runner los geopend', 'zonne-flipper' => 'Zonne-Flipper los geopend', 'filehelden' => 'Filehelden los geopend', 'bedrijven' => 'Pagina voor bedrijven geopend', 'kraam' => 'Eten verkopen geopend'];
+$TAAKSTAP = ['open' => 'Taak geopend', 'aanmeld' => 'Aanmelding begonnen', 'start' => 'Vragenlijst begonnen', 'af' => 'Vragenlijst af', 'verstuurd' => 'Verstuurd'];
+$TAAKCODE = ['aanmeld', 'DC-T0', 'DC-T0b', 'DC-T0m', 'DC-T1a', 'DC-T1b', 'DC-T1c', 'DC-T1d', 'DC-T2', 'DC-T2b', 'DC-T3', 'DC-T4', 'DC-T5a', 'DC-T5b', 'DC-T5c', 'DC-T5d', 'DC-T6', 'DC-T7', 'LANG-T1', 'LANG-T2', 'LANG-T3', 'LANG-T4', 'LANG-T5', 'LANG-T6', 'LANG-T7', 'LANG-T8'];
 
 /* geeft de leesbare naam, of '' als we de naam niet kennen (dan tellen we niet) */
 function he_naam($s, $k) {
-  global $SCHERM, $KNOP, $STAD, $TAAL, $BEZOEK;
+  global $SCHERM, $KNOP, $STAD, $TAAL, $BEZOEK, $TAAKSTAP, $TAAKCODE;
   if ($s === 'b') return $BEZOEK[$k] ?? '';
   if ($s === 'k') return $KNOP[$k] ?? '';
   if ($s === 't') return $TAAL[$k] ?? '';
   if ($s === 'p') return $STAD[$k] ?? '';
   if ($s === 'd') return preg_match('#^h([1-9]|1[0-2])/(ja|nee)/(nl|en|fr|es|sw|tw|su)$#D', $k, $m) ? 'Alle details!, hoofdstuk ' . $m[1] . ', ' . $m[2] . ', ' . $TAAL[$m[3]] : ''; // 0.331: alleen een telling, geen tekst
+  if ($s === 'f') {
+    if (!preg_match('#^(open|aanmeld|start|af|verstuurd)/([A-Za-z0-9-]{2,12})/([a-z]{4,10})$#D', $k, $m)) return '';
+    if (!in_array($m[2], $TAAKCODE, true)) return '';
+    $st = $m[3] === 'onbekend' ? 'Onbekend' : ($STAD[$m[3]] ?? '');
+    if ($st === '') return '';
+    return $TAAKSTAP[$m[1]] . ' – ' . $m[2] . ' – ' . $st;
+  }
   if ($s !== 's') return '';
   if (isset($SCHERM[$k])) return $SCHERM[$k];
   if (!preg_match('#^([a-z0-9-]{1,30})/([a-z0-9-]{1,30})$#', $k, $m)) return '';
@@ -49,8 +58,9 @@ function he_map() {
   return $d;
 }
 $file = he_map() . '/he_teller.json';
+if (!isset($_SERVER['SCRIPT_FILENAME']) || realpath($_SERVER['SCRIPT_FILENAME']) !== __FILE__) return;
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
   $raw = file_get_contents('php://input', false, null, 0, 8001);
   $in = ($raw !== false && strlen($raw) <= 8000) ? json_decode($raw, true) : null;
   if (!is_array($in) || !isset($in['t']) || !is_array($in['t'])) { http_response_code(400); exit; }

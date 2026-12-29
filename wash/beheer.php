@@ -564,6 +564,22 @@ $te = json_decode((string)@file_get_contents(hb_map('he_teller') . '/he_teller.j
 for ($i = 13; $i >= 0; $i--) { $d = date('Y-m-d', strtotime("-$i day", strtotime('today 12:00'))); $s = 0; foreach (isset($dg[$d]) ? $dg[$d] : [] as $k => $n) { if (strncmp($k, 'b:', 2) === 0) $s += (int)$n; if ($i < 7 && strncmp($k, 's:', 2) === 0) $top[substr($k, 2)] = (isset($top[substr($k, 2)]) ? $top[substr($k, 2)] : 0) + (int)$n; } $bz[] = [$d, $s]; }
 arsort($top); $uit['bezoek'] = $bz; $uit['nk'] = $db['nk'] ?: new stdClass; $uit['kring'] = $db['kring'];
 $du = []; for ($i = 27; $i >= 0; $i--) foreach (isset($dg[$d = date('Y-m-d', strtotime("-$i day", strtotime('today 12:00')))]) ? $dg[$d] : [] as $k => $n) if (preg_match('#^d:h(\d+)/(ja|nee)/([a-z]{2})$#D', $k, $m)) { if (!isset($du[$m[1]])) $du[$m[1]] = ['ja' => 0, 'nee' => 0, 'l' => []]; $du[$m[1]][$m[2]] += (int)$n; if ($m[2] === 'nee') $du[$m[1]]['l'][$m[3]] = (isset($du[$m[1]]['l'][$m[3]]) ? $du[$m[1]]['l'][$m[3]] : 0) + (int)$n; } $uit['duid'] = $du ?: new stdClass; $uit['top'] = array_slice($top, 0, 8, true) ?: new stdClass;
+// taakstappen laatste 30 dagen (alleen dagtotalen per taak en per stad, geen personen/cookies/kijktijd)
+$trLeeg = function () { return ['open' => 0, 'aanmeld' => 0, 'start' => 0, 'af' => 0, 'verstuurd' => 0]; };
+$trTot = $trLeeg(); $trTaak = []; $trStad = [];
+for ($i = 29; $i >= 0; $i--) {
+  $dd = date('Y-m-d', strtotime("-$i day", strtotime('today 12:00')));
+  foreach (isset($dg[$dd]) && is_array($dg[$dd]) ? $dg[$dd] : [] as $k => $n) {
+    if (!preg_match('#^f:(open|aanmeld|start|af|verstuurd)/([A-Za-z0-9-]{2,12})/([a-z]{4,10})$#D', (string)$k, $m)) continue;
+    $v = (int)$n;
+    $trTot[$m[1]] += $v;
+    if (!isset($trTaak[$m[2]])) $trTaak[$m[2]] = $trLeeg();
+    $trTaak[$m[2]][$m[1]] += $v;
+    if (!isset($trStad[$m[3]])) $trStad[$m[3]] = $trLeeg();
+    $trStad[$m[3]][$m[1]] += $v;
+  }
+}
+$uit['trechter'] = ['totaal' => $trTot, 'taak' => $trTaak ?: new stdClass, 'stad' => $trStad ?: new stdClass];
 // antwoorden
 $a = array_reverse(array_values(hb_antw())); $w7 = 0; $niet = 0; $lijst = []; $gz = array_flip($db['gezien']);
 foreach ($a as $x) { if ($x['t'] > $nu - 7 * 86400) { $w7++; if (!$x['sheet']) $niet++; }

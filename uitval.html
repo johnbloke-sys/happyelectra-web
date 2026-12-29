@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Hi Happy Electra</title>
+<style>
+:root{--bg:#fdfcf8;--card:#ffffff;--ink:#0f172a;--muted:#475569;--line:#cbd5e1;--accent:#e0a019;--btn-ink:#0f172a}
+@media (prefers-color-scheme:dark){:root{--bg:#0f172a;--card:#1e293b;--ink:#f8fafc;--muted:#cbd5e1;--line:#334155;--accent:#f5b82e;--btn-ink:#0f172a}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5}
+main{width:100%;max-width:520px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:22px 20px}
+h1{margin:0 0 12px;font-size:22px;line-height:1.25}
+p{margin:0 0 14px;font-size:16px}
+.zacht{color:var(--muted);font-size:15px}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 16px}
+button{min-height:44px;padding:10px 16px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+button.hoofd{background:var(--accent);color:var(--btn-ink);border-color:var(--ink)}
+.talen{display:flex;flex-wrap:wrap;gap:8px;padding-top:14px;border-top:1px solid var(--line)}
+.talen button{min-height:44px;padding:8px 12px;font-size:14px;font-weight:600;border-color:var(--line)}
+.talen button[aria-pressed="true"]{border-color:var(--ink);background:var(--accent);color:var(--btn-ink)}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="kop">De site doet het even niet</h1>
+  <p id="tekst">De website of de server ligt heel even stil. Je ingevulde antwoorden staan nog veilig op je eigen telefoon. Probeer het over een paar minuten nog een keer.</p>
+  <p class="zacht" id="sub">Hi Happy Electra · happyelectra.africa</p>
+  <div class="act">
+    <button type="button" class="hoofd" id="opnieuw">Probeer opnieuw</button>
+  </div>
+  <nav class="talen" aria-label="Taal kiezen">
+    <button type="button" data-l="nl">Nederlands</button>
+    <button type="button" data-l="en">English</button>
+    <button type="button" data-l="fr">Français</button>
+    <button type="button" data-l="es">Español</button>
+    <button type="button" data-l="sw">Kiswahili</button>
+  </nav>
+</main>
+<script>
+(function(){
+  "use strict";
+  var T={
+    nl:{kop:"De site doet het even niet",tekst:"De website of de server ligt heel even stil. Je ingevulde antwoorden staan nog veilig op je eigen telefoon. Probeer het over een paar minuten nog een keer.",knop:"Probeer opnieuw"},
+    en:{kop:"The site is down for a moment",tekst:"The website or server is temporarily unavailable. Any answers you filled in are still safely saved on your own phone. Please try again in a few minutes.",knop:"Try again"},
+    fr:{kop:"Le site ne fonctionne pas en ce moment",tekst:"Le site web ou le serveur est temporairement arrêté. Les réponses que vous avez remplies restent enregistrées sur votre téléphone. Réessayez dans quelques minutes.",knop:"Réessayer"},
+    es:{kop:"El sitio no funciona en este momento",tekst:"El sitio web o el servidor está detenido temporalmente. Las respuestas que completaste siguen guardadas en tu propio teléfono. Inténtalo de nuevo en unos minutos.",knop:"Intentar de nuevo"},
+    sw:{kop:"Tovuti haifanyi kazi kwa sasa",tekst:"Tovuti au seva imesimama kwa muda mfupi. Majibu uliyojaza bado yamehifadhiwa salama kwenye simu yako mwenyewe. Tafadhali jaribu tena baada ya dakika chache.",knop:"Jaribu tena"}
+  };
+  function kiesTaal(){
+    var q="";
+    try{q=(new URLSearchParams(location.search).get("lang")||"").toLowerCase().slice(0,2)}catch(e){}
+    if(T[q])return q;
+    try{var s=(localStorage.getItem("he_lang")||"").toLowerCase().slice(0,2);if(T[s])return s;if(s==="su")return "fr";if(s==="tw")return "en"}catch(e){}
+    var n=(navigator.language||"en").toLowerCase().slice(0,2);
+    return T[n]?n:"en";
+  }
+  function toon(l){
+    var d=T[l]||T.en;
+    document.documentElement.lang=l;
+    document.getElementById("kop").textContent=d.kop;
+    document.getElementById("tekst").textContent=d.tekst;
+    document.getElementById("opnieuw").textContent=d.knop;
+    var bs=document.querySelectorAll(".talen button");
+    for(var i=0;i<bs.length;i++)bs[i].setAttribute("aria-pressed",bs[i].getAttribute("data-l")===l?"true":"false");
+  }
+  document.getElementById("opnieuw").addEventListener("click",function(){location.reload()});
+  var bs=document.querySelectorAll(".talen button");
+  for(var i=0;i<bs.length;i++){
+    bs[i].addEventListener("click",function(){toon(this.getAttribute("data-l"))});
+  }
+  toon(kiesTaal());
+})();
+</script>
+</body>
+</html>
