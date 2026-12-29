@@ -1,0 +1,423 @@
+<?php
+/* Zuri, fase 1: werkbot voor Data Collectors op Telegram, zonder AI (opdracht 68, John 29-12-2026).
+ * - Geen AI, nul aanroepen naar Google. Raakt he_ak.json, he_ak_s.json en he_ak_v.json niet aan.
+ * - Toegang alleen met eenmalige uitnodiging van John. Onbekend krijgt één vriendelijke zin + knop naar Ama.
+ * - Rol wordt in de code gecontroleerd bij elk bericht en elke knop.
+ * - Vrije tekst gaat eerst langs ak_veilig.php (gevaar en vergiftiging), met dezelfde noodtekst als Ama.
+ */
+require_once __DIR__ . '/bot_mensen.php';
+require_once __DIR__ . '/zuri_tekst.php';
+require_once __DIR__ . '/ak_veilig.php';
+
+const ZURI_CONFIG = 'he_zuri';
+const ZURI_STAAT = 'he_zuri_s';
+const ZURI_JOHN_URL = 'https://t.me/JohnHappyElectraAfrica';
+
+function zuri_stand() {
+  $x = bot_lees(ZURI_CONFIG);
+  return is_array($x) ? $x : [];
+}
+
+function zuri_ama_url() {
+  $ak = bot_lees('he_ak');
+  if (is_array($ak) && !empty($ak['n']) && preg_match('/^[A-Za-z0-9_]{3,40}$/D', (string)$ak['n'])) {
+    return 'https://t.me/' . $ak['n'];
+  }
+  return 'https://happyelectra.africa/';
+}
+
+function zuri_ak_noodteksten() {
+  static $D = null;
+  if ($D === null) {
+    $raw = @file_get_contents(__DIR__ . '/ak_tekst.json');
+    $j = json_decode((string)$raw, true);
+    $D = is_array($j) ? $j : [];
+  }
+  return $D;
+}
+
+function zuri_knop_sig($chat, $taak, $geheim = '') {
+  $sleutel = $geheim !== '' ? $geheim : (string)(zuri_stand()['s'] ?? 'zuri-lokaal');
+  return substr(hash_hmac('sha256', (string)$chat . '|' . (string)$taak, $sleutel), 0, 10);
+}
+
+function zuri_taak_url($taal, $stad, $taak) {
+  $L = bot_mensen_taal_ok($taal);
+  $s = bot_stad_ok($stad) ? $stad : 'kumasi';
+  $q = '?lang=' . rawurlencode($L);
+  if ($taak !== '') $q .= '&taak=' . rawurlencode($taak);
+  return 'https://happyelectra.africa/' . $q . '#i-am-data-collector/' . rawurlencode($s);
+}
+
+function zuri_hoofdknoppen($mens) {
+  $L = bot_mensen_taal_ok($mens['taal'] ?? 'en');
+  $K = zuri_teksten()[$L]['knop'];
+  $taak = (string)($mens['taak'] ?? '');
+  $openKnop = $taak !== ''
+    ? ['text' => $K['open'], 'url' => zuri_taak_url($L, (string)($mens['stad'] ?? 'kumasi'), $taak)]
+    : ['text' => $K['open'], 'callback_data' => 'z:taak'];
+  $pauzeKnop = !empty($mens['pauze'])
+    ? ['text' => $K['hervat'], 'callback_data' => 'z:hervat']
+    : ['text' => $K['pauze'], 'callback_data' => 'z:pauze'];
+  return ['inline_keyboard' => [
+    [['text' => $K['taak'], 'callback_data' => 'z:taak'], $openKnop],
+    [['text' => $K['vink'], 'callback_data' => 'z:vink'], ['text' => $K['hulp'], 'callback_data' => 'z:hulp']],
+    [$pauzeKnop]
+  ]];
+}
+
+function zuri_vink_weergave($mens, $geheim) {
+  $L = bot_mensen_taal_ok($mens['taal'] ?? 'en');
+  $K = zuri_teksten()[$L]['knop'];
+  $taak = (string)($mens['taak'] ?? '');
+  $meta = zuri_taken_meta();
+  if ($taak === '' || !isset($meta[$taak])) {
+    return ['tekst' => zuri_t($L, 'geen_taak'), 'markup' => zuri_hoofdknoppen($mens)];
+  }
+  $stappen = $meta[$taak]['stappen'][$L];
+  $gedaan = isset($mens['stappen']) && is_array($mens['stappen']) ? array_map('intval', $mens['stappen']) : [];
+  $sig = zuri_knop_sig($mens['chat'], $taak, $geheim);
+  $rijen = [];
+  foreach ($stappen as $i => $label) {
+    $aan = in_array($i, $gedaan, true);
+    $rijen[] = [['text' => ($aan ? '[v] ' : '[ ] ') . $label, 'callback_data' => 'z:vink:' . $sig . ':' . $taak . ':' . $i]];
+  }
+  $rijen[] = [['text' => $K['terug'], 'callback_data' => 'z:taak']];
+  $klaar = count($gedaan) >= count($stappen);
+  $tekst = zuri_t($L, 'vink_kop', ['{titel}' => $meta[$taak]['titel'][$L], '{code}' => $taak]);
+  if ($klaar) $tekst .= "\n\n" . zuri_t($L, 'vink_klaar');
+  return ['tekst' => $tekst, 'markup' => ['inline_keyboard' => $rijen]];
+}
+
+function zuri_taak_weergave($mens) {
+  $L = bot_mensen_taal_ok($mens['taal'] ?? 'en');
+  $taak = (string)($mens['taak'] ?? '');
+  $meta = zuri_taken_meta();
+  if ($taak === '' || !isset($meta[$taak])) {
+    return ['tekst' => zuri_t($L, 'geen_taak'), 'markup' => zuri_hoofdknoppen($mens)];
+  }
+  $stad = (string)($mens['stad'] ?? 'kumasi');
+  $info = bot_taak_info($stad, $taak);
+  $steden = bot_steden()['steden'];
+  $stadNaam = isset($steden[$stad]) ? $steden[$stad]['naam'] : ucfirst($stad);
+  $stappen = $meta[$taak]['stappen'][$L];
+  $gedaan = isset($mens['stappen']) && is_array($mens['stappen']) ? count($mens['stappen']) : 0;
+  $tekst = zuri_t($L, 'taak_kop', [
+    '{titel}' => $meta[$taak]['titel'][$L],
+    '{code}' => $taak,
+    '{stad}' => $stadNaam,
+    '{minuten}' => $info ? $info['minuten_tekst'] : '-',
+    '{bedrag}' => $info ? $info['bedrag_tekst'] : '-',
+    '{gedaan}' => (string)$gedaan,
+    '{totaal}' => (string)count($stappen)
+  ]);
+  return ['tekst' => $tekst, 'markup' => zuri_hoofdknoppen($mens)];
+}
+
+function zuri_vreemde_antwoord($taal, $sleutel = 'vreemde') {
+  $L = bot_mensen_taal_ok($taal);
+  $K = zuri_teksten()[$L]['knop'];
+  return [
+    'tekst' => zuri_t($L, $sleutel),
+    'markup' => ['inline_keyboard' => [[['text' => $K['ama'], 'url' => zuri_ama_url()]]]]
+  ];
+}
+
+function zuri_onbekend_antwoord($taal) {
+  $L = bot_mensen_taal_ok($taal);
+  $K = zuri_teksten()[$L]['knop'];
+  return [
+    'tekst' => zuri_t($L, 'onbekend'),
+    'markup' => ['inline_keyboard' => [
+      [['text' => $K['ama'], 'url' => zuri_ama_url()], ['text' => $K['john'], 'url' => ZURI_JOHN_URL]]
+    ]]
+  ];
+}
+
+/* Verwerkt een Telegram-update (puur zonder AI). Geeft array met antwoord(en) of null bij dubbel/ongeldig. */
+function zuri_verwerk($u, $geheim = '', $nu = null) {
+  $nu = $nu === null ? time() : (int)$nu;
+  if (!is_array($u)) return null;
+
+  // Deduplicatie op update_id
+  if (isset($u['update_id'])) {
+    $dup = bot_bestand(ZURI_STAAT, function (&$G) use ($u) {
+      return bot_dubbel($G, $u['update_id']);
+    });
+    if ($dup === true) return null;
+  }
+
+  $cb = isset($u['callback_query']) && is_array($u['callback_query']) ? $u['callback_query'] : null;
+  $m = $cb ? (isset($cb['message']) && is_array($cb['message']) ? $cb['message'] : null) : (isset($u['message']) && is_array($u['message']) ? $u['message'] : null);
+  if (!is_array($m) || !isset($m['chat']['id'], $m['chat']['type']) || $m['chat']['type'] !== 'private') return null;
+
+  $msgChat = (string)$m['chat']['id'];
+  $cbId = $cb && isset($cb['id']) ? (string)$cb['id'] : '';
+
+  // Bij een knop: controleer dat de tikker ook echt de eigenaar van de chat is
+  if ($cb) {
+    $fromId = isset($cb['from']['id']) ? (string)$cb['from']['id'] : '';
+    if ($fromId === '' || $fromId !== $msgChat) {
+      return ['chat' => '', 'cb' => $cbId, 'tekst' => '', 'markup' => null, 'negeer' => true];
+    }
+  }
+  $chat = $msgChat;
+  $van = $cb ? $cb : $m;
+  $tgTaal = isset($van['from']['language_code']) && is_string($van['from']['language_code']) ? substr($van['from']['language_code'], 0, 2) : 'en';
+  $L = bot_mensen_taal_ok($tgTaal);
+
+  // Eenmalige uitnodiging via /start <code>
+  if (!$cb) {
+    $ruw = isset($m['text']) && is_string($m['text']) ? trim($m['text']) : (isset($m['caption']) && is_string($m['caption']) ? trim($m['caption']) : '');
+    if (preg_match('/^\/start\s+([a-f0-9]{16,64})$/D', $ruw, $mc)) {
+      $res = bot_mensen_uitnodiging_gebruik($mc[1], $chat, $nu);
+      if (!empty($res['ok']) && !empty($res['mens'])) {
+        $mens = $res['mens'];
+        $ML = bot_mensen_taal_ok($mens['taal'] ?? $L);
+        return [
+          'chat' => $chat,
+          'cb' => '',
+          'tekst' => zuri_t($ML, 'welkom', ['{naam}' => $mens['naam']]),
+          'markup' => zuri_hoofdknoppen($mens)
+        ];
+      }
+      $v = zuri_vreemde_antwoord($L, 'code_verlopen');
+      return ['chat' => $chat, 'cb' => ''] + $v;
+    }
+  }
+
+  // Eerst altijd gevaar/vergiftiging op vrije tekst (ook voor iemand zonder rol)
+  if (!$cb) {
+    $ruw = isset($m['text']) && is_string($m['text']) ? trim($m['text']) : (isset($m['caption']) && is_string($m['caption']) ? trim($m['caption']) : '');
+    if ($ruw !== '' && substr($ruw, 0, 1) !== '/') {
+      $gt = '';
+      $gif = false;
+      $gevaar = ak_gevaar($ruw, $gt, $gif);
+      if ($gif) {
+        return ['chat' => $chat, 'cb' => '', 'tekst' => ak_giftekst($gt ?: $L), 'markup' => null, 'spoed' => true];
+      }
+      if ($gevaar === 'nood' || $gevaar === 'stroom') {
+        $D = zuri_ak_noodteksten();
+        $GL = $gt ?: ak_tg_taal($ruw, $L);
+        if (!in_array($GL, ['nl', 'en', 'fr', 'es', 'sw'], true)) $GL = $L;
+        $sleutel = $gevaar === 'nood' ? 'NOOD' : 'GEVAAR';
+        $noodTekst = isset($D[$sleutel][$GL]) ? $D[$sleutel][$GL] : ($D[$sleutel]['en'] ?? '');
+        if ($noodTekst !== '') {
+          return ['chat' => $chat, 'cb' => '', 'tekst' => $noodTekst, 'markup' => null, 'spoed' => true];
+        }
+      }
+    }
+  }
+
+  // Harde rolcontrole in de code bij elk bericht en elke knop
+  $rol = bot_mensen_zuri_rol($chat);
+  $mens = $rol !== '' ? bot_mensen_vind($chat) : null;
+  if ($rol === '' || $mens === null) {
+    $v = zuri_vreemde_antwoord($L, 'vreemde');
+    return ['chat' => $chat, 'cb' => $cbId] + $v;
+  }
+
+  $ML = bot_mensen_taal_ok($mens['taal'] ?? $L);
+  $K = zuri_teksten()[$ML]['knop'];
+  bot_mensen_contact($chat, $nu);
+
+  // Knoppen
+  if ($cb) {
+    $d = isset($cb['data']) && is_string($cb['data']) ? $cb['data'] : '';
+    if ($d === 'z:taak') {
+      return ['chat' => $chat, 'cb' => $cbId] + zuri_taak_weergave($mens);
+    }
+    if ($d === 'z:vink') {
+      return ['chat' => $chat, 'cb' => $cbId] + zuri_vink_weergave($mens, $geheim);
+    }
+    if (preg_match('/^z:vink:([a-f0-9]{10}):([A-Za-z0-9-]+):(\d{1,2})$/D', $d, $mv)) {
+      $verwacht = zuri_knop_sig($chat, $mv[2], $geheim);
+      if (!hash_equals($verwacht, $mv[1]) || ($mens['taak'] ?? '') !== $mv[2]) {
+        return ['chat' => $chat, 'cb' => $cbId, 'tekst' => '', 'markup' => null, 'negeer' => true];
+      }
+      $meta = zuri_taken_meta();
+      $max = isset($meta[$mv[2]]['stappen'][$ML]) ? count($meta[$mv[2]]['stappen'][$ML]) : 0;
+      $nieuwMens = bot_mensen_vink_stap($chat, $mv[2], (int)$mv[3], $max, $nu);
+      if ($nieuwMens === null) {
+        return ['chat' => $chat, 'cb' => $cbId, 'tekst' => '', 'markup' => null, 'negeer' => true];
+      }
+      return ['chat' => $chat, 'cb' => $cbId] + zuri_vink_weergave($nieuwMens, $geheim);
+    }
+    if ($d === 'z:hulp') {
+      return [
+        'chat' => $chat,
+        'cb' => $cbId,
+        'tekst' => zuri_t($ML, 'hulp'),
+        'markup' => ['inline_keyboard' => [
+          [['text' => $K['ama'], 'url' => zuri_ama_url()], ['text' => $K['john'], 'url' => ZURI_JOHN_URL]],
+          [['text' => $K['wis'], 'callback_data' => 'z:wis'], ['text' => $K['terug'], 'callback_data' => 'z:taak']]
+        ]]
+      ];
+    }
+    if ($d === 'z:pauze') {
+      bot_mensen_zet_pauze($chat, true, 'zelf');
+      $mens['pauze'] = true;
+      $mens['gepauzeerd_door'] = 'zelf';
+      return ['chat' => $chat, 'cb' => $cbId, 'tekst' => zuri_t($ML, 'pauze_aan'), 'markup' => zuri_hoofdknoppen($mens)];
+    }
+    if ($d === 'z:hervat') {
+      bot_mensen_zet_pauze($chat, false, 'zelf');
+      $mens['pauze'] = false;
+      $mens['gepauzeerd_door'] = '';
+      return ['chat' => $chat, 'cb' => $cbId, 'tekst' => zuri_t($ML, 'pauze_uit'), 'markup' => zuri_hoofdknoppen($mens)];
+    }
+    if ($d === 'z:wis') {
+      return [
+        'chat' => $chat,
+        'cb' => $cbId,
+        'tekst' => zuri_t($ML, 'wis_vraag'),
+        'markup' => ['inline_keyboard' => [
+          [['text' => $K['wis_ja'], 'callback_data' => 'z:wis_ja'], ['text' => $K['terug'], 'callback_data' => 'z:taak']]
+        ]]
+      ];
+    }
+    if ($d === 'z:wis_ja') {
+      bot_mensen_wis($chat);
+      return ['chat' => $chat, 'cb' => $cbId, 'tekst' => zuri_t($ML, 'wis_gedaan'), 'markup' => null];
+    }
+    return ['chat' => $chat, 'cb' => $cbId, 'tekst' => '', 'markup' => null, 'negeer' => true];
+  }
+
+  // Tekstcommando's of vrije tekst van een bekende deelnemer
+  $ruw = isset($m['text']) && is_string($m['text']) ? trim($m['text']) : '';
+  if (preg_match('/^\/start\b/', $ruw)) {
+    return [
+      'chat' => $chat,
+      'cb' => '',
+      'tekst' => zuri_t($ML, 'welkom', ['{naam}' => $mens['naam']]),
+      'markup' => zuri_hoofdknoppen($mens)
+    ];
+  }
+  return ['chat' => $chat, 'cb' => ''] + zuri_onbekend_antwoord($ML);
+}
+
+function zuri_stuur($token, $antwoord) {
+  if (!is_array($antwoord)) return;
+  $zend = isset($GLOBALS['ZURI_TG_VANG']) && is_callable($GLOBALS['ZURI_TG_VANG'])
+    ? $GLOBALS['ZURI_TG_VANG']
+    : function ($wat, $p) use ($token) { return he_tg($token, $wat, $p); };
+  if (!empty($antwoord['cb'])) {
+    $zend('answerCallbackQuery', ['callback_query_id' => $antwoord['cb']]);
+  }
+  if (!empty($antwoord['negeer']) || empty($antwoord['chat']) || ($antwoord['tekst'] ?? '') === '') return;
+  $p = [
+    'chat_id' => $antwoord['chat'],
+    'text' => $antwoord['tekst'],
+    'link_preview_options' => ['is_disabled' => true]
+  ];
+  if (!empty($antwoord['markup'])) $p['reply_markup'] = $antwoord['markup'];
+  $zend('sendMessage', $p);
+}
+
+/* Herinneringen vanuit klok.php: hooguit 1/dag, tussen 09:00 en 19:00 lokale tijd in de stad, nooit na Pauze, max 3 keer. */
+function zuri_herinneringen($nu = null) {
+  $nu = $nu === null ? time() : (int)$nu;
+  $s = zuri_stand();
+  if (empty($s['aan']) || empty($s['t'])) return ['verstuurd' => 0, 'gestopt' => 0];
+  $steden = bot_steden()['steden'];
+  $meta = zuri_taken_meta();
+  $teSturen = [];
+  $seintjeNodig = false;
+
+  bot_bestand(BOT_MENSEN_BESTAND, function (&$db) use ($nu, $steden, $meta, &$teSturen, &$seintjeNodig) {
+    if (empty($db['mensen']) || !is_array($db['mensen'])) return true;
+    foreach ($db['mensen'] as $chat => &$m) {
+      if (!is_array($m)) continue;
+      if (!in_array($m['rol'] ?? '', BOT_ZURI_ROLLEN, true)) continue;
+      if (!empty($m['pauze'])) continue;
+      $taak = (string)($m['taak'] ?? '');
+      if ($taak === '' || !isset($meta[$taak])) continue;
+      $L = bot_mensen_taal_ok($m['taal'] ?? 'en');
+      $totaalStappen = count($meta[$taak]['stappen'][$L]);
+      $gedaan = isset($m['stappen']) && is_array($m['stappen']) ? count($m['stappen']) : 0;
+      if ($gedaan >= $totaalStappen) continue;
+
+      $stad = (string)($m['stad'] ?? 'kumasi');
+      $tzName = isset($steden[$stad]['tz']) ? $steden[$stad]['tz'] : 'UTC';
+      $tz = new DateTimeZone($tzName);
+      $lokaal = (new DateTimeImmutable('@' . $nu))->setTimezone($tz);
+      $uur = (int)$lokaal->format('G');
+      if ($uur < 9 || $uur >= 19) continue; // alleen tussen 09:00 en 19:00 in de stad
+
+      $vandaag = $lokaal->format('Y-m-d');
+      $her = isset($m['herinnering']) && is_array($m['herinnering']) ? $m['herinnering'] : ['laatst' => 0, 'aantal' => 0, 'sein' => false];
+      $laatst = (int)($her['laatst'] ?? 0);
+      if ($laatst > 0) {
+        $laatstDag = (new DateTimeImmutable('@' . $laatst))->setTimezone($tz)->format('Y-m-d');
+        if ($laatstDag === $vandaag) continue; // hooguit een per dag
+      }
+      $contact = (int)($m['contact'] ?? 0);
+      if ($contact > 0 && ($nu - $contact) < 43200) continue; // net nog contact gehad
+
+      $aantal = (int)($her['aantal'] ?? 0);
+      if ($aantal >= 3) {
+        if (empty($her['sein'])) {
+          $m['herinnering']['sein'] = true;
+          $seintjeNodig = true;
+        }
+        continue;
+      }
+
+      $m['herinnering'] = ['laatst' => $nu, 'aantal' => $aantal + 1, 'sein' => !empty($her['sein'])];
+      $K = zuri_teksten()[$L]['knop'];
+      $teSturen[] = [
+        'chat' => (string)$chat,
+        'tekst' => zuri_t($L, 'herinnering', [
+          '{naam}' => (string)($m['naam'] ?? ''),
+          '{titel}' => $meta[$taak]['titel'][$L],
+          '{code}' => $taak
+        ]),
+        'markup' => ['inline_keyboard' => [
+          [['text' => $K['taak'], 'callback_data' => 'z:taak'], ['text' => $K['open'], 'url' => zuri_taak_url($L, $stad, $taak)]],
+          [['text' => $K['pauze'], 'callback_data' => 'z:pauze']]
+        ]]
+      ];
+    }
+    unset($m);
+    return true;
+  });
+
+  foreach ($teSturen as $item) {
+    zuri_stuur($s['t'], $item);
+  }
+  if ($seintjeNodig) {
+    he_alarm('zuri_stil', 'Een deelnemer bij Zuri heeft na 3 herinneringen nog niet geantwoord. Zuri is gestopt met herinneren.', 21600);
+  }
+  return ['verstuurd' => count($teSturen), 'gestopt' => $seintjeNodig ? 1 : 0];
+}
+
+/* ---------- webhook-ingang voor Telegram ---------- */
+if (isset($_SERVER['SCRIPT_FILENAME']) && realpath($_SERVER['SCRIPT_FILENAME']) === __FILE__) {
+  header('Content-Type: application/json; charset=utf-8');
+  header('Cache-Control: no-store');
+  header('X-Content-Type-Options: nosniff');
+  header('X-Robots-Tag: noindex, nofollow');
+  $s = zuri_stand();
+  if (empty($s['aan']) || empty($s['t']) || !bot_webhook_ok((string)($s['s'] ?? ''))) {
+    http_response_code(404);
+    echo '{"ok":false}';
+    exit;
+  }
+  $raw = (string)file_get_contents('php://input', false, null, 0, 200001);
+  $u = strlen($raw) <= 200000 ? json_decode($raw, true) : null;
+  ignore_user_abort(true);
+  @set_time_limit(60);
+  echo '{"ok":true}';
+  if (function_exists('fastcgi_finish_request')) {
+    fastcgi_finish_request();
+  } else {
+    header('Content-Length: 11');
+    header('Connection: close');
+    while (ob_get_level()) ob_end_flush();
+    flush();
+  }
+  if (is_array($u)) {
+    $antw = zuri_verwerk($u, (string)$s['s']);
+    if ($antw !== null) zuri_stuur($s['t'], $antw);
+  }
+}

@@ -524,6 +524,60 @@ function akProefVak(){var d=S.o.akp;if(!d)return p("Nu niet te lezen.");var pr=d
   o.push(vouw("akptg","Zelf in Telegram vergelijken (5 vragen)","De weg is hetzelfde, maar Gemini kiest soms net andere woorden",
    el("ol",{cls:"punt"},d.zelf_telegram.map(function(z){return el("li",null,[el("b",null,"["+z.taal.toUpperCase()+"] "+z.vraag),el("small",null,z.doel)])}))))}
  return el("div",{cls:"wit"},o)}
+/* ---------- Zuri: werkbot zonder AI (opdracht 68), standaard uit, sleutel nooit terug in beeld ---------- */
+function zuriDoe(b,na){return function(){if(S.zurib)return;S.zurib=true;S.zurif="";teken(true);api(Object.assign({act:"zuri"},b),function(r){S.zurib=false;if(r.ok){S.o.zuri=r.zuri;S.zeker="";if(na)na(r)}else S.zurif=ft(r);teken(true)})}}
+function zuriVak(){var z=S.o&&S.o.zuri;if(!z)return el("div",{cls:"wit"},p("Zuri-gegevens konden niet geladen worden.","klein"));
+ var o=[],ROLN={kandidaat:"Kandidaat",data_collector:"Data Collector",hub_operator:"Hub Operator","":"Geen rol"};
+ if(!z.bot){
+  o.push(p("Zuri staat standaard uit. Plak hieronder de sleutel van een eigen Telegram-bot voor Zuri. De sleutel komt nooit terug in beeld en nooit in GitHub."));
+  o=o.concat(akVeld("zurit","Sleutel van de Zuri-bot",true),[el("div",{cls:"tact"},btn("Bewaar sleutel",function(){var t=(S.zurit||"").trim();if(t)zuriDoe({wat:"bot",t:t},function(){S.zurit=""})()},"geel"))]);
+ }else{
+  o.push(p(z.aan?"Zuri staat aan, als @"+z.naam+".":"Zuri staat uit (@"+z.naam+"). Zet Zuri pas aan als alles klopt."));
+  o.push(el("div",{cls:"tact"},[
+   z.aan?btn("Zuri uit",zuriDoe({wat:"uit"}),"rood"):btn("Zuri aan",zuriDoe({wat:"aan"}),"geel"),
+   S.zeker==="zuriwis"?btn("Ja, wis de sleutel",zuriDoe({wat:"wis_bot"}),"rood"):btn("Wis de sleutel",function(){S.zeker="zuriwis";teken(true)})
+  ]));
+ }
+ if(z.bot){
+  var stSel=el("select",{id:"zn_stad"});(z.steden||[]).forEach(function(st){var op=el("option",{value:st.key},st.naam);if((S.zn_stad||"kumasi")===st.key)op.selected=true;stSel.appendChild(op)});
+  stSel.addEventListener("change",function(){S.zn_stad=stSel.value});
+  var tlSel=el("select",{id:"zn_taal"});[["en","Engels"],["nl","Nederlands"]].forEach(function(x){var op=el("option",{value:x[0]},x[1]);if((S.zn_taal||"en")===x[0])op.selected=true;tlSel.appendChild(op)});
+  tlSel.addEventListener("change",function(){S.zn_taal=tlSel.value});
+  var rlSel=el("select",{id:"zn_rol"});(z.rollen||[]).forEach(function(rl){var op=el("option",{value:rl},ROLN[rl]||rl);if((S.zn_rol||"data_collector")===rl)op.selected=true;rlSel.appendChild(op)});
+  rlSel.addEventListener("change",function(){S.zn_rol=rlSel.value});
+  o.push(el("h3",{style:"margin-top:14px"},"Uitnodigen (eenmalige link, 7 dagen geldig)"));
+  o=o.concat(akVeld("zn_naam","Voornaam"),[el("label",{"for":"zn_stad"},"Stad"),stSel,el("label",{"for":"zn_taal"},"Taal"),tlSel,el("label",{"for":"zn_rol"},"Rol voor Zuri"),rlSel,
+   el("div",{cls:"tact"},btn("Maak uitnodigingslink",function(){var nm=(S.zn_naam||"").trim();if(!nm){S.zurif="Vul een voornaam in.";teken(true);return}zuriDoe({wat:"nodig",naam:nm,stad:S.zn_stad||"kumasi",taal:S.zn_taal||"en",rol:S.zn_rol||"data_collector"},function(r){S.zn_naam="";S.zuriLink=r.link||""})()},"geel"))]);
+  if(S.zuriLink){var kb=el("button",{type:"button",cls:"btn geel",on:function(){kopieer(S.zuriLink,kb)}},"Kopieer link");o.push(el("div",{cls:"tact"},[el("code",{style:"word-break:break-all"},S.zuriLink),kb]))}
+  if(z.uitnodigingen&&z.uitnodigingen.length){
+   o.push(el("h3",{style:"margin-top:12px"},"Open uitnodigingen ("+z.uitnodigingen.length+")"));
+   o.push(el("ul",{cls:"lijst"},z.uitnodigingen.map(function(u){var kbu=u.link?el("button",{type:"button",cls:"btn",on:function(){kopieer(u.link,kbu)}},"Kopieer"):null;
+    return el("li",null,[el("span",null,[el("b",null,u.naam+" · "+(ROLN[u.rol]||u.rol)),el("small",null,u.stad+" · "+u.taal+" · geldig tot "+dat(u.vervalt,true))]),el("div",{cls:"tact"},[kbu,btn("Trek in",zuriDoe({wat:"trek_in",code:u.code}),"rood")])])})));
+  }
+  o.push(el("h3",{style:"margin-top:14px"},"Mensen bij Zuri ("+(z.mensen?z.mensen.length:0)+")"));
+  if(!z.mensen||!z.mensen.length)o.push(p("Nog niemand aangemeld bij Zuri.","klein"));
+  else o.push(el("div",{cls:"tboard"},z.mensen.map(function(m){
+   var rSel=el("select",{"aria-label":"Zuri-rol voor "+m.naam});["","kandidaat","data_collector","hub_operator"].forEach(function(rl){var op=el("option",{value:rl},"Zuri: "+(ROLN[rl]||rl));if(m.rol===rl)op.selected=true;rSel.appendChild(op)});
+   rSel.addEventListener("change",function(){zuriDoe({wat:"rol",chat:m.chat,rol:rSel.value})()});
+   var kSel=el("select",{"aria-label":"Kofi-rol voor "+m.naam});[["junior","Kofi: Junior"],["bouwer","Kofi: Bouwer"],["senior","Kofi: Senior"]].forEach(function(kr){var op=el("option",{value:kr[0]},kr[1]);if((m.kofi_rol||"junior")===kr[0])op.selected=true;kSel.appendChild(op)});
+   kSel.addEventListener("change",function(){zuriDoe({wat:"kofi_rol",chat:m.chat,kofi_rol:kSel.value})()});
+   var tSel=el("select",{"aria-label":"Taak voor "+m.naam});var leegOp=el("option",{value:""},"Geen taak");if(!m.taak)leegOp.selected=true;tSel.appendChild(leegOp);
+   ((z.open_taken&&z.open_taken[m.stad])||[]).forEach(function(tk){var op=el("option",{value:tk.code},tk.code+" · "+tk.titel+(tk.bedrag?" ("+tk.bedrag+")":""));if(m.taak===tk.code)op.selected=true;tSel.appendChild(op)});
+   tSel.addEventListener("change",function(){zuriDoe({wat:"taak",chat:m.chat,taak:tSel.value})()});
+   var wk="zw_"+m.chat;
+   return el("div",{cls:"wit",style:"margin:6px 0"},[
+    p(m.naam+" · "+m.stad+" · "+m.taal+(m.pauze?" · gepauzeerd ("+(m.gepauzeerd_door||"zelf")+")":"")),
+    p("Taak: "+(m.taak?m.taak+" · voortgang "+m.gedaan+" van "+m.totaal+" stappen":"geen")+" · herinneringen: "+m.herinneringen,"klein"),
+    el("div",{cls:"tact"},[rSel,kSel,tSel]),
+    el("div",{cls:"tact"},[
+     btn(m.pauze?"Hervat":"Pauzeer",zuriDoe({wat:"pauze",chat:m.chat,pauze:!m.pauze})),
+     S.zeker===wk?btn("Ja, wis meteen",zuriDoe({wat:"wis_mens",chat:m.chat}),"rood"):btn("Wis persoon",function(){S.zeker=wk;teken(true)},"rood")
+    ])
+   ]);
+  })));
+ }
+ if(S.zurif)o.push(el("p",{cls:"fout",role:"alert"},S.zurif));
+ return el("div",{cls:"wit"},o)}
 function siteScherm(){var o=S.o,mx=Math.max.apply(0,o.bezoek.map(function(x){return x[1]}).concat([1])),tp=Object.keys(o.top),b=S.best;
  return[el("h1",{tabindex:"-1"},"Website"),el("h2",null,[ico("site"),"Bezoek, laatste 14 dagen"]),el("div",{cls:"wit"},[el("div",{cls:"staaf",role:"img","aria-label":"Aantal keer geopend per dag: "+o.bezoek.map(function(x){return isod(x[0])+": "+x[1]}).join(", ")},o.bezoek.map(function(x,i){return el("div",{cls:i===13?"nu":""},[x[1]||"",el("i",{style:"height:"+Math.round(x[1]/mx*72)+"%"}),+x[0].slice(8)])})),tp.length?el("ul",{cls:"lijst",style:"margin-top:12px"},tp.map(function(k){var a=k.split("/");return el("li",null,[el("span",null,(SCH[a[0]]||a[0])+(a[1]?" · "+a[1].replace(/-/g," "):"")),el("b",null,o.top[k]+"×")])})):p("Nog geen schermen geteld in 7 dagen.","klein")]),
   el("h2",null,[ico("slot"),"Beveiliging"]),el("div",{cls:"wit"},[el("ul",{cls:"lijst"},punten().map(function(x){return el("li",{cls:"chk"},[el("span",{cls:"stip "+x.c,role:"img","aria-label":x.c==="r"?"Alarm":x.c==="o"?"Let op":x.c==="g"?"Onbekend":"Goed"}),el("span",null,[el("b",null,x.t),el("small",null,x.u)])])})),b&&b.mis&&p(b.mis,"fout"),el("div",{cls:"tact"},btn(b&&b.bezig?"Even vergelijken…":"Is de site dezelfde als onze code?",bestanden,"geel"))]),
@@ -532,6 +586,7 @@ function siteScherm(){var o=S.o,mx=Math.max.apply(0,o.bezoek.map(function(x){ret
   el("h2",null,[ico("bel"),"Ama en Kofi op Telegram"]),akVak(),
   el("h2",null,[ico("taak"),"Ama en Kofi automatisch testen"]),akProefVak(),
   el("h2",null,[ico("bel"),"Ama en Kofi op WhatsApp"]),waVak(),
+  el("h2",null,[ico("taak"),"Zuri (werkbot Data Collectors)"]),zuriVak(),
   el("h2",null,"Jouw toegang"),el("div",{cls:"wit"},[p("Laatst ingelogd: "+o.mis["in"].map(function(x){return dat(x,true)}).join(", ")+"."),S.pw?pwForm():el("div",{cls:"tact"},[btn("Ander wachtwoord",function(){S.pw=true;teken(true)}),btn("Uitloggen",function(){api({act:"uit"},function(){S.o=null;S.sc="in";S.fout="";teken()})}),btn("Overal uitloggen",function(){api({act:"uit",overal:1},function(){S.o=null;S.sc="in";S.fout="";teken()})},"rood")])])]}
 function pwForm(){var f=el("form",{novalidate:true},[].concat(veld("oud","Je oude wachtwoord","password","current-password"),veld("pw","Je nieuwe wachtwoord, minstens 12 tekens","password","new-password"),[el("div",{cls:"tact"},[el("button",{type:"submit",cls:"btn geel"},"Bewaar"),btn("Laat maar",function(){S.pw=false;teken(true)})])]));f.addEventListener("submit",function(e){e.preventDefault();api({act:"pw",oud:v("oud"),pw:v("pw")},function(r){S.melding=r.ok?"Je nieuwe wachtwoord is bewaard.":r.fout==="fout"?"Je oude wachtwoord klopt niet.":ft(r);if(r.ok)S.pw=false;teken()})});return f}
 /* ---------- open taken, oud en nieuw, waarschuwen (0.338, John 23-12). Werkt ook zonder internet: de lijst en de tikken staan dan op deze telefoon (he_beheer_wk) en gaan later naar de server. Er staan geen geheimen in. ---------- */
