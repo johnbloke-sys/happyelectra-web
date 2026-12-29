@@ -40,6 +40,7 @@ function ak_wa_stuur($s, $v, $p) { // telt elk bericht; boven de grens gaat er n
 function ak_wa_knip($t, $n) { $t = trim((string)$t); return ak_len($t) > $n ? rtrim(ak_kort($t, $n - 1)) . '…' : $t; }
 function ak_wa_knoppen($v) { // geeft [lijst?, [[tekst, code], ..]]
   $L = $v['L']; $meer = [ak_wa_tekst('meer', $L), 'meer']; $john = ['Ask John', 'john'];
+  if (!empty($v['naar_ama'])) return [false, [[ak_ama_door_knop($L), $v['naar_ama']], $meer]];
   if (!empty($v['menu'])) { $r = $v['m']; if (count($r) < 10 && empty($v['geenjohn'])) $r[] = $john; return [true, array_slice($r, 0, 10)]; }
   $k = $v['k']; $c = $k[0][1];
   if ($c === 'ama') return [false, !empty($v['vraagjohn']) ? [$john, isset($v['coach']) && $v['coach'] === 'kofi' ? $k[0] : $k[1], $meer] : [$k[0], $k[1], $meer]];
@@ -49,7 +50,7 @@ function ak_wa_knoppen($v) { // geeft [lijst?, [[tekst, code], ..]]
 function ak_wa_bericht($s, $v, $tekst) {
   $tekst = str_replace('Vraag het John', 'Ask John', $tekst); if (ak_len($tekst) > 4000) $tekst = ak_kort($tekst, 4000);
   if (!empty($v['naarjohn'])) return ak_wa_stuur($s, $v, ['type' => 'interactive', 'interactive' => ['type' => 'cta_url', 'body' => ['text' => $tekst], 'action' => ['name' => 'cta_url', 'parameters' => ['display_text' => 'Ask John', 'url' => 'https://wa.me/31623164839']]]]);
-  list($lijst, $k) = ak_wa_knoppen($v); if (!$lijst && $k[2][1] === 'meer') { $h = ak_t()['Z'][$v['L']]['hulp']; $tekst = str_replace($h, ak_wa_tekst('meer', $v['L']) . ' → ' . $h, $tekst); } // die knop staat hier achter Meer
+  list($lijst, $k) = ak_wa_knoppen($v); if (!$lijst && isset($k[2][1]) && $k[2][1] === 'meer') { $h = ak_t()['Z'][$v['L']]['hulp']; $tekst = str_replace($h, ak_wa_tekst('meer', $v['L']) . ' → ' . $h, $tekst); } // die knop staat hier achter Meer
   $al = []; foreach ($k as $x) { if (ak_len($x[0]) > 20) $lijst = true; $al[$x[0]] = 1; } if (count($al) < count($k) || ak_len($tekst) > 1024) $lijst = true;
   if (!$lijst) { $b = []; foreach ($k as $x) $b[] = ['type' => 'reply', 'reply' => ['id' => $x[1], 'title' => $x[0]]];
     return ak_wa_stuur($s, $v, ['type' => 'interactive', 'interactive' => ['type' => 'button', 'body' => ['text' => $tekst], 'action' => ['buttons' => $b]]]); }
