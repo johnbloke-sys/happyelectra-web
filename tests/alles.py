@@ -48,7 +48,7 @@ def regel9():
     bestand = ROOT / 'tests' / 'regel9.txt'
     bekend = Counter(bestand.read_text().splitlines())
     patroon = re.compile(r'(?:innerHTML|outerHTML|srcdoc)\s*\+?=(?!=)|insertAdjacentHTML\s*\(|document\.writeln?\s*\(|createContextualFragment\s*\(')
-    paden = [ROOT / 'index.html']
+    paden = [ROOT / 'index.html', ROOT / 'interface/lezen.js']
     for mapnaam in ('runners', 'lifestyle', 'posts', 'games', 'beheer'):
         paden.extend(p for p in (ROOT / mapnaam).rglob('*') if p.suffix in ('.html', '.js', '.mjs'))
     for pad in sorted(paden):
