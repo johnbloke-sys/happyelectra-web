@@ -11543,7 +11543,26 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
  /* het mijlpaal-vinkje (#bbar > .bitem) blijft werken: tegels staan in #mtegels, daarom ook die selector */
 })();
 </script>
-<script src="wordfix.js?v=0.428"></script>
+<script>
+(function(){
+  function laadCorrecties(){
+    const script=document.createElement('script');
+    script.src='wordfix.js?v=0.428';
+    document.head.appendChild(script);
+  }
+  // Eerder opgeslagen verbeteringen meteen toepassen.
+  try{
+    if(Object.keys(localStorage).some(k=>k.startsWith('he_word_fixes_'))){
+      laadCorrecties();
+      return;
+    }
+  }catch(e){}
+  window.addEventListener('load',()=>{
+    if(window.requestIdleCallback) requestIdleCallback(laadCorrecties,{timeout:1000});
+    else setTimeout(laadCorrecties,0);
+  },{once:true});
+})();
+</script>
 <script>(function(){try{
   var ref=Date.UTC(2000,0,6,18,14),syn=29.530588853,age=(((Date.now()-ref)/864e5)%syn+syn)%syn;
   var mc=Math.cos(2*Math.PI*age/syn),mr=Math.min(9.6,Math.abs(mc)*10).toFixed(2),p={d:'M12 2A10 10 0 0 1 12 22A'+mr+' 10 0 0 '+(mc<0?1:0)+' 12 2Z',f:age>syn/2}; /* echte stand van de maan */
