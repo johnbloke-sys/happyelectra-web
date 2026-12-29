@@ -52,6 +52,14 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blauw);outline-offs
     if(code === 'su') return 'fr';
     return 'en';
   }
+  var zuriAan = false;
+  var zuri = {
+    nl:'Zuri bewaart je Telegram-nummer, voornaam, stad, taal en voortgang tot maximaal 6 maanden na je laatste contact. Je kunt zelf alle gegevens laten wissen.',
+    en:'Zuri stores your Telegram number, first name, city, language and progress for up to 6 months after your last contact. You can ask to have everything deleted.',
+    fr:'Zuri conserve votre numéro Telegram, votre prénom, votre ville, votre langue et votre progression pendant 6 mois au maximum après votre dernier contact. Vous pouvez demander la suppression de toutes vos données.',
+    es:'Zuri guarda tu número de Telegram, nombre de pila, ciudad, idioma y progreso hasta 6 meses después de tu último contacto. Puedes pedir que se borren todos tus datos.',
+    sw:'Zuri huhifadhi namba yako ya Telegram, jina lako la kwanza, jiji, lugha na maendeleo yako kwa muda usiozidi miezi 6 baada ya mawasiliano yako ya mwisho. Unaweza kuomba taarifa zako zote zifutwe.'
+  };
   var lg = mapTaal(rawLg);
 
   try{
@@ -241,6 +249,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blauw);outline-offs
       + '<p>' + t.pLang + '</p>'
       + '<h2>' + t.hWis + '</h2>'
       + '<p>' + t.pWis1 + '<b>' + t.pWisMp + '</b>' + t.pWis2 + '<i>' + t.pWisBtn + '</i>' + t.pWis3 + '</p>'
+      + (zuriAan ? '<h2>Zuri</h2><p>' + zuri[lg] + '</p>' : '')
       + klachtBlok
       + '<p><a class="knop" href="../?lang=' + encLg + '#my-workspace">' + t.kMp + '</a><a class="knop" href="../?lang=' + encLg + '">' + t.kTerug + '</a></p>'
       + '</div>';
