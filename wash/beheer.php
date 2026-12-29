@@ -215,6 +215,78 @@ if ($act === 'ak') {
   if ($r === null) hb_uit(['ok' => false, 'fout' => 'opslag'], 503); hb_uit(['ok' => true, 'ak' => hb_ak()]);
 }
 
+/* ---------- Esy - Fit & Fun (opdracht 80): zonder AI, standaard uit, alleen totalen ---------- */
+function hb_esy() {
+  require_once __DIR__ . '/esy.php';
+  $s = esy_stand();
+  $st = bot_lees(ESY_STAAT);
+  $t = (is_array($st) && isset($st['tellers']) && is_array($st['tellers'])) ? $st['tellers'] : [];
+  $vandaag = (is_array($st) && ($st['dag'] ?? '') === gmdate('Y-m-d')) ? (int)($t['vandaag'] ?? 0) : 0;
+  return [
+    'bot' => !empty($s['t']),
+    'naam' => (string)($s['n'] ?? ''),
+    'aan' => !empty($s['aan']),
+    'tellers' => [
+      'totaal' => (int)($t['totaal'] ?? 0),
+      'vandaag' => $vandaag,
+      'nood' => (int)($t['nood'] ?? 0),
+      'gezondheid' => (int)($t['gezondheid'] ?? 0)
+    ]
+  ];
+}
+
+if ($act === 'esy') {
+  require_once __DIR__ . '/esy.php';
+  if (!hb_rem('esy', 60, 900)) hb_uit(['ok' => false, 'fout' => 'wacht'], 429);
+  $wat = isset($in['wat']) && is_string($in['wat']) ? $in['wat'] : '';
+  $r = true;
+  if ($wat === 'bot') {
+    if (!hb_vast()) hb_uit(['ok' => false, 'fout' => 'plek'], 503);
+    $t = isset($in['t']) && is_string($in['t']) ? trim($in['t']) : '';
+    $q = he_tg($t, 'getMe', new stdClass);
+    if (!is_array($q)) hb_uit(['ok' => false, 'fout' => preg_match('/^\d{5,12}:[A-Za-z0-9_-]{30,60}$/D', $t) ? 'tgweg' : 'tgsleutel'], 422);
+    if (empty($q['ok']) || empty($q['result']['username'])) hb_uit(['ok' => false, 'fout' => 'tgsleutel'], 422);
+    $ak = bot_lees('he_ak');
+    $zu = bot_lees('he_zuri');
+    if ((isset($db['tg']['t']) && strtok($db['tg']['t'], ':') === strtok($t, ':'))
+        || (is_array($ak) && !empty($ak['t']) && strtok($ak['t'], ':') === strtok($t, ':'))
+        || (is_array($zu) && !empty($zu['t']) && strtok($zu['t'], ':') === strtok($t, ':'))) {
+      hb_uit(['ok' => false, 'fout' => 'akzelfde'], 422);
+    }
+    $r = bot_bestand(ESY_CONFIG, function (&$x) use ($t, $q) {
+      $x['t'] = $t;
+      $x['n'] = preg_replace('/[^A-Za-z0-9_]/', '', (string)$q['result']['username']);
+      $x['aan'] = 0; // standaard UIT
+      return true;
+    });
+  } elseif ($wat === 'aan') {
+    $s = esy_stand();
+    if (empty($s['t'])) hb_uit(['ok' => false, 'fout' => 'weg'], 404);
+    $geheim = bin2hex(random_bytes(24));
+    $r = bot_bestand(ESY_CONFIG, function (&$x) use ($geheim) { $x['s'] = $geheim; $x['aan'] = 1; return true; });
+    if ($r) {
+      $q = he_tg($s['t'], 'setWebhook', ['url' => 'https://happyelectra.africa/wash/esy.php', 'secret_token' => $geheim, 'allowed_updates' => ['message', 'callback_query'], 'max_connections' => 5, 'drop_pending_updates' => true]);
+      if (!is_array($q) || empty($q['ok'])) {
+        bot_bestand(ESY_CONFIG, function (&$x) { $x['aan'] = 0; });
+        hb_uit(['ok' => false, 'fout' => 'tgweg'], 502);
+      }
+    }
+  } elseif ($wat === 'uit' || $wat === 'wis_bot') {
+    $s = esy_stand();
+    if (!empty($s['t'])) he_tg($s['t'], 'deleteWebhook', ['drop_pending_updates' => true]);
+    $r = bot_bestand(ESY_CONFIG, function (&$x) use ($wat) {
+      $x['aan'] = 0;
+      unset($x['s']);
+      if ($wat === 'wis_bot') unset($x['t'], $x['n']);
+      return true;
+    });
+  } else {
+    hb_uit(['ok' => false, 'fout' => 'wat'], 400);
+  }
+  if ($r === null) hb_uit(['ok' => false, 'fout' => 'vol'], 503);
+  hb_uit(['ok' => true, 'esy' => hb_esy()]);
+}
+
 /* ---------- Zuri (opdracht 68): werkbot zonder AI, standaard uit, sleutel nooit terug in beeld ---------- */
 function hb_zuri() {
   require_once __DIR__ . '/zuri.php';
@@ -610,6 +682,7 @@ require_once __DIR__ . '/verhaal.php'; $hv = hv_lees(); $uit['verhaal'] = $hv ==
 require_once __DIR__ . '/posts.php'; $hp = hp_lees(); $uit['posts'] = $hp === null ? null : hp_beheer($hp);
 require_once __DIR__ . '/ak_proef.php'; $uit['akp'] = akp_status();
 $uit['zuri'] = hb_zuri();
+$uit['esy'] = hb_esy();
 // misbruik in 24 uur
 $dag = $nu - 86400; $fw = 0; foreach ($db['fout'] as $x) if ($x[0] > $dag) $fw++;
 $mb = 0; foreach (hb_staart(hb_map('he_runners') . '/he_misbruik.txt', 200000) as $l) if ((int)$l > $dag) $mb++;

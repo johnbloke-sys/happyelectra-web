@@ -531,6 +531,30 @@ function akProefVak(){var d=S.o.akp;if(!d)return p("Nu niet te lezen.");var pr=d
   o.push(vouw("akptg","Zelf in Telegram vergelijken (5 vragen)","De weg is hetzelfde, maar Gemini kiest soms net andere woorden",
    el("ol",{cls:"punt"},d.zelf_telegram.map(function(z){return el("li",null,[el("b",null,"["+z.taal.toUpperCase()+"] "+z.vraag),el("small",null,z.doel)])}))))}
  return el("div",{cls:"wit"},o)}
+/* ---------- Esy - Fit & Fun (opdracht 80): zonder AI, standaard uit, alleen totalen ---------- */
+function esyDoe(b,na){return function(){if(S.esyb)return;S.esyb=true;S.esyf="";teken(true);api(Object.assign({act:"esy"},b),function(r){S.esyb=false;if(r.ok){S.o.esy=r.esy;S.zeker="";if(na)na(r)}else S.esyf=ft(r);teken(true)})}}
+function esyVak(){var e=S.o&&S.o.esy;if(!e)return el("div",{cls:"wit"},p("Esy-gegevens konden niet geladen worden.","klein"));
+ var o=[];
+ if(!e.bot){
+  o.push(p("Esy staat standaard uit. Plak hieronder de sleutel van een eigen Telegram-bot voor Esy. De sleutel komt nooit terug in beeld en nooit in GitHub."));
+  o=o.concat(akVeld("esyt","Sleutel van de Esy-bot",true),[el("div",{cls:"tact"},btn("Bewaar sleutel",function(){var t=(S.esyt||"").trim();if(t)esyDoe({wat:"bot",t:t},function(){S.esyt=""})()},"geel"))]);
+ }else{
+  o.push(p(e.aan?"Esy staat aan, als @"+e.naam+".":"Esy staat uit (@"+e.naam+"). Zet Esy pas aan als alles klopt."));
+  o.push(el("div",{cls:"tact"},[
+   e.aan?btn("Esy uit",esyDoe({wat:"uit"}),"rood"):btn("Esy aan",esyDoe({wat:"aan"}),"geel"),
+   S.zeker==="esywis"?btn("Ja, wis de sleutel",esyDoe({wat:"wis_bot"}),"rood"):btn("Wis de sleutel",function(){S.zeker="esywis";teken(true)})
+  ]));
+ }
+ var tl=e.tellers||{};
+ o.push(el("ul",{cls:"lijst",style:"margin-top:12px"},[
+  ["Berichten totaal",tl.totaal||0],
+  ["Berichten vandaag",tl.vandaag||0],
+  ["Noodteksten gegeven",tl.nood||0],
+  ["Gezondheidsteksten gegeven",tl.gezondheid||0]
+ ].map(function(x){return el("li",null,[el("span",null,x[0]),el("b",null,String(x[1]))])})));
+ if(S.esyf)o.push(el("p",{cls:"fout",role:"alert"},S.esyf));
+ return el("div",{cls:"wit"},o)}
+
 /* ---------- Zuri: werkbot zonder AI (opdracht 68), standaard uit, sleutel nooit terug in beeld ---------- */
 function zuriDoe(b,na){return function(){if(S.zurib)return;S.zurib=true;S.zurif="";teken(true);api(Object.assign({act:"zuri"},b),function(r){S.zurib=false;if(r.ok){S.o.zuri=r.zuri;S.zeker="";if(na)na(r)}else S.zurif=ft(r);teken(true)})}}
 function zuriVak(){var z=S.o&&S.o.zuri;if(!z)return el("div",{cls:"wit"},p("Zuri-gegevens konden niet geladen worden.","klein"));
@@ -621,6 +645,7 @@ function siteScherm(){var o=S.o,mx=Math.max.apply(0,o.bezoek.map(function(x){ret
   el("h2",null,[ico("taak"),"Ama en Kofi automatisch testen"]),akProefVak(),
   el("h2",null,[ico("bel"),"Ama en Kofi op WhatsApp"]),waVak(),
   el("h2",null,[ico("taak"),"Zuri (werkbot Data Collectors)"]),zuriVak(),
+  el("h2",null,[ico("taak"),"Esy - Fit & Fun"]),esyVak(),
   el("h2",null,"Jouw toegang"),el("div",{cls:"wit"},[p("Laatst ingelogd: "+o.mis["in"].map(function(x){return dat(x,true)}).join(", ")+"."),S.pw?pwForm():el("div",{cls:"tact"},[btn("Ander wachtwoord",function(){S.pw=true;teken(true)}),btn("Uitloggen",function(){api({act:"uit"},function(){S.o=null;S.sc="in";S.fout="";teken()})}),btn("Overal uitloggen",function(){api({act:"uit",overal:1},function(){S.o=null;S.sc="in";S.fout="";teken()})},"rood")])])]}
 function pwForm(){var f=el("form",{novalidate:true},[].concat(veld("oud","Je oude wachtwoord","password","current-password"),veld("pw","Je nieuwe wachtwoord, minstens 12 tekens","password","new-password"),[el("div",{cls:"tact"},[el("button",{type:"submit",cls:"btn geel"},"Bewaar"),btn("Laat maar",function(){S.pw=false;teken(true)})])]));f.addEventListener("submit",function(e){e.preventDefault();api({act:"pw",oud:v("oud"),pw:v("pw")},function(r){S.melding=r.ok?"Je nieuwe wachtwoord is bewaard.":r.fout==="fout"?"Je oude wachtwoord klopt niet.":ft(r);if(r.ok)S.pw=false;teken()})});return f}
 /* ---------- open taken, oud en nieuw, waarschuwen (0.338, John 23-12). Werkt ook zonder internet: de lijst en de tikken staan dan op deze telefoon (he_beheer_wk) en gaan later naar de server. Er staan geen geheimen in. ---------- */
