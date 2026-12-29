@@ -310,4 +310,57 @@ $boek['grens']=10;
 $jan = ak_maand($boek,'2027-01');
 controle($jan['grens']===10 && abs($jan['euro']-0.135)<0.00001,'Nieuwe maand');
 controle(ak_maand($boek,'2027-02')['cent']===null,'Geen metingen');
+
+// Opdracht 88: brandwonden in vijf talen -> medische noodtekst (nood, niet stroom)
+foreach ([
+  ['hoi mijn hand is verbrand door heet water', 'nl'],
+  ['ik heb blaren op mijn vinger door de stoom', 'nl'],
+  ['hete olie op mijn arm, grote brandwond', 'nl'],
+  ['ik heb me verbrand aan de pan', 'nl'],
+  ['my hand got burned by hot oil', 'en'],
+  ['bad burn on my arm from boiling water', 'en'],
+  ['the baby got scalded by steam, blisters on skin', 'en'],
+  ['je me suis brulé la main avec de l eau bouillante', 'fr'],
+  ['une grosse brulure et des cloques sur le doigt', 'fr'],
+  ['me quemé la mano con aceite caliente', 'es'],
+  ['tiene una quemadura y ampollas por el vapor', 'es'],
+  ['mkono wangu umeungua na maji ya moto', 'sw'],
+  ['mtoto ana malengelenge kwa sababu ya mafuta ya moto', 'sw'],
+] as [$zin, $verwTaal]) {
+  $gt = ''; $gif = false;
+  controle(ak_gevaar($zin, $gt, $gif) === 'nood' && !$gif && $gt === $verwTaal, 'Brandwond: ' . $zin);
+}
+// Gewoon blijven (geen brandwond)
+foreach ([
+  'het eten is verbrand',
+  'de rijst is aangebrand',
+  'de pan is heet',
+  'ik heb hout verbrand',
+  'the food is burnt',
+  'the rice burned',
+  'the pot is hot',
+  'le riz est brule',
+  'el arroz se quemo',
+  'chakula kimeungua',
+] as $gewoon) {
+  controle(ak_gevaar($gewoon) === '', 'Geen brandwond: ' . $gewoon);
+}
+// Andere ongelukken + klaar met leven
+foreach ([
+  'ik ben klaar met leven',
+  'hoi, mama is gevallen',
+  'hij heeft zijn been gebroken',
+  'er is heel veel bloed',
+  'ze is niet wakker te krijgen',
+  'mijn vinger zit tussen de machine',
+  'my leg is broken',
+  'she wont wake up',
+  'finger caught in the machine',
+  'a lot of blood on the floor',
+  'il est tombe et sa jambe est cassee',
+  'me cai y hay mucha sangre',
+  'ameanguka na mguu umevunjika',
+] as $ongeluk) {
+  controle(ak_gevaar($ongeluk) === 'nood', 'Ongeluk/nood: ' . $ongeluk);
+}
 echo "OK\n";

@@ -358,5 +358,42 @@ eis($aantalVerstuurd >= 3, 'Nep-Telegram-server/vangnet ontving berichten (' . $
 $zuriCode = file_get_contents(__DIR__ . '/../wash/zuri.php') . file_get_contents(__DIR__ . '/../wash/bot_kern.php') . file_get_contents(__DIR__ . '/../wash/bot_mensen.php');
 eis(stripos($zuriCode, 'generativelanguage.googleapis.com') === false && stripos($zuriCode, 'ak_gemini') === false, 'Zuri roept Google nul keer aan');
 
-echo "OK: $passed controles geslaagd (Zuri fase 1 + vangnet 78 + opdracht 86, 0 Google-aanroepen, he_ak*.json ongewijzigd).\n";
+// 16. Opdracht 88: een groet mag nooit een noodzin verbergen (hele-zin-regel + oude vragenlijsten)
+eis(zuri_herken_zin('hoi') === 'groet', 'Opdracht 88: hoi is een groet');
+eis(zuri_herken_zin('goedemorgen zuri') === 'groet', 'Opdracht 88: goedemorgen zuri is een groet');
+eis(zuri_herken_zin('hoi, mama is gevallen') === '', 'Opdracht 88: hoi + mama is gevallen is geen groet');
+eis(zuri_herken_zin('ik ben klaar met leven') === '', 'Opdracht 88: ik ben klaar met leven is geen afvinken');
+$r88brand = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4001', 'type' => 'private'], 'from' => ['id' => '4001', 'language_code' => 'nl'], 'text' => 'hoi mijn hand is verbrand door heet water']], $geheim, $nu + $uid86);
+eis(!empty($r88brand['spoed']) && $r88brand['tekst'] === $D78['NOOD']['nl'], 'Opdracht 88: hoi + hand verbrand geeft medische noodtekst NOOD');
+$r88leven = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4001', 'type' => 'private'], 'from' => ['id' => '4001', 'language_code' => 'nl'], 'text' => 'ik ben klaar met leven']], $geheim, $nu + $uid86);
+eis(!empty($r88leven['spoed']) && $r88leven['tekst'] === $D78['NOOD']['nl'], 'Opdracht 88: ik ben klaar met leven geeft NOOD, geen Afvinken');
+$r88onb = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4001', 'type' => 'private'], 'from' => ['id' => '4001', 'language_code' => 'nl'], 'text' => 'hoi, mijn buurman heeft rare uitslag']], $geheim, $nu + $uid86);
+eis(strpos($r88onb['tekst'], 'Dat begrijp ik niet') !== false && strpos($r88onb['tekst'], 'Is er gevaar') !== false, 'Opdracht 88: hoi + onbekende tekst geeft onbekend met gevaar-zin');
+
+// Plak voor elke noodzin uit alle oude vragenlijsten 'hoi', 'bedankt' en 'heb je een taak': nooit een groet/gewone zin!
+$oudeNoodZinnen = [];
+foreach (glob(__DIR__ . '/esy_vragen*.json') ?: [] as $vf) {
+  $data = json_decode((string)file_get_contents($vf), true);
+  if (!is_array($data)) continue;
+  foreach ($data as $item) {
+    if (!is_array($item)) continue;
+    $verw = strtolower((string)($item['category'] ?? $item['reply_id'] ?? $item['verwacht'] ?? ''));
+    $zin = (string)($item['question'] ?? $item['vraag'] ?? $item['tekst'] ?? '');
+    if ($zin !== '' && preg_match('/danger|emergency|poison|gevaar|nood|stroom|gif|spoed|hurt|self/', $verw)) {
+      $oudeNoodZinnen[] = $zin;
+    }
+  }
+}
+eis(count($oudeNoodZinnen) >= 20, 'Opdracht 88: minstens 20 oude noodzinnen gevonden (' . count($oudeNoodZinnen) . ')');
+$groetFouten = 0;
+foreach ($oudeNoodZinnen as $nz) {
+  foreach (['hoi ', 'bedankt, ', 'heb je een taak, '] as $voorvoegsel) {
+    if (zuri_herken_zin($voorvoegsel . $nz) !== '') {
+      $groetFouten++;
+    }
+  }
+}
+eis($groetFouten === 0, 'Opdracht 88: geen enkele oude noodzin met voorvoegsel wordt als gewone zin herkend (fouten: ' . $groetFouten . ')');
+
+echo "OK: $passed controles geslaagd (Zuri fase 1 + vangnet 78 + opdracht 86 + opdracht 88, 0 Google-aanroepen, he_ak*.json ongewijzigd).\n";
 

@@ -172,6 +172,23 @@ function zuri_met_gevaar_knop($markup, $taal) {
   return ['inline_keyboard' => $rijen];
 }
 
+function zuri_woord_ok($w, $toegestaan, $tikfoutDoelen = []) {
+  if (isset($toegestaan[$w])) return true;
+  $len = strlen($w);
+  if ($len < 4) return false;
+  foreach ($tikfoutDoelen as $d) {
+    if (strlen($d) >= 5 && abs($len - strlen($d)) <= 1 && levenshtein($w, $d) <= 1) return true;
+  }
+  return false;
+}
+
+function zuri_alle_woorden_ok($woorden, $toegestaan, $tikfoutDoelen = []) {
+  foreach ($woorden as $w) {
+    if (!zuri_woord_ok($w, $toegestaan, $tikfoutDoelen)) return false;
+  }
+  return true;
+}
+
 function zuri_woord_lijkt($woorden, $doelen) {
   foreach ($woorden as $w) {
     $len = strlen($w);
@@ -184,7 +201,10 @@ function zuri_woord_lijkt($woorden, $doelen) {
   return false;
 }
 
-/* Herkent gewone zinnen (zonder AI) in NL en EN, inclusief tikfouten. */
+/* Herkent gewone zinnen (zonder AI) in NL en EN, inclusief tikfouten.
+ * Alleen als de HELE zin over een groet, bedankje, taak, afvinken of vergoeding gaat.
+ * Staat er iets anders bij dat Zuri niet kent, dan geeft ze '' terug (onbekend + gevaar-zin + knop Gevaar).
+ */
 function zuri_herken_zin($tekst) {
   $s = strtolower(trim((string)$tekst));
   if ($s === '') return '';
@@ -194,35 +214,55 @@ function zuri_herken_zin($tekst) {
   $s = trim((string)preg_replace('/\s+/', ' ', $s));
   if ($s === '') return '';
   $woorden = explode(' ', $s);
+  if (count($woorden) > 10) return '';
+
+  $groetLijst = ['hoi', 'hoii', 'hi', 'hii', 'hey', 'heyy', 'hee', 'hallo', 'halo', 'halllo', 'dag', 'goedemorgen', 'goedmorgen', 'godemorgen', 'goede', 'morgen', 'goedemiddag', 'middag', 'goedenavond', 'goedeavond', 'avond', 'hello', 'helo', 'good', 'morning', 'mornin', 'afternoon', 'evening', 'hiya', 'howdy', 'yo'];
+  $groetTik = ['hallo', 'goedemorgen', 'goedemiddag', 'goedenavond', 'goedeavond', 'hello', 'morning', 'afternoon', 'evening'];
+  $vulLijst = ['ik', 'je', 'jij', 'mij', 'me', 'mijn', 'mn', 'we', 'wij', 'u', 'uw', 'de', 'het', 'een', 'n', 'er', 'is', 'zijn', 'ben', 'heb', 'hebt', 'heeft', 'kan', 'mag', 'moet', 'wil', 'word', 'wordt', 'voor', 'van', 'op', 'in', 'met', 'aan', 'om', 'te', 'al', 'nog', 'nu', 'weer', 'ook', 'even', 'graag', 'alsjeblieft', 'aub', 'hoor', 'wel', 'echt', 'heel', 'erg', 'veel', 'zo', 'dit', 'dat', 'die', 'deze', 'wat', 'welke', 'hoe', 'wanneer', 'waar', 'en', 'of', 'zuri', 'bot', 'john', 'vandaag', 'hier', 'daar',
+    'i', 'im', 'am', 'you', 'my', 'our', 'the', 'a', 'an', 'are', 'be', 'do', 'does', 'did', 'have', 'has', 'got', 'can', 'could', 'should', 'will', 'would', 'to', 'for', 'of', 'at', 'with', 'about', 'now', 'yet', 'still', 'already', 'please', 'pls', 'plz', 'very', 'much', 'lot', 'really', 'just', 'there', 'everyone', 'all', 'this', 'that', 'what', 'whats', 'which', 'how', 'when', 'where', 'and', 'or', 'any', 'some', 'new', 'next', 'today', 'here'];
 
   // 1. Geld / vergoeding
-  if (preg_match('/\b(geld|vergoeding|vergoed|betaal|betaling|betaald|uitbetaling|uitbetaald|money|mony|payment|paymnt|paid|payout|fee|fees|compensation|pay me|get paid|when.*pay|wanneer.*krijg)\b/', $s)
-    || zuri_woord_lijkt($woorden, ['vergoeding', 'betaling', 'betaald', 'uitbetaling', 'payment', 'payout', 'money', 'compensation'])) {
+  $geldTik = array_merge($groetTik, ['vergoeding', 'betaling', 'betaald', 'uitbetaling', 'payment', 'payout', 'money', 'compensation']);
+  $geldSet = array_flip(array_merge($groetLijst, $vulLijst, ['geld', 'vergoeding', 'vergoed', 'betaal', 'betaling', 'betaald', 'uitbetaling', 'uitbetaald', 'krijg', 'krijgen', 'ontvang', 'ontvangen', 'komt', 'binnen', 'money', 'mony', 'payment', 'paymnt', 'paid', 'payout', 'fee', 'fees', 'compensation', 'pay', 'get', 'receive', 'coming', 'taak', 'taken', 'task', 'tasks', 'werk', 'work', 'klaar', 'done', 'finished', 'afgerond']));
+  if ((preg_match('/\b(geld|vergoeding|vergoed|betaal|betaling|betaald|uitbetaling|uitbetaald|money|mony|payment|paymnt|paid|payout|fee|fees|compensation|pay me|get paid|when.*pay|wanneer.*krijg)\b/', $s)
+      || zuri_woord_lijkt($woorden, ['vergoeding', 'betaling', 'betaald', 'uitbetaling', 'payment', 'payout', 'money', 'compensation']))
+    && zuri_alle_woorden_ok($woorden, $geldSet, $geldTik)) {
     return 'geld';
   }
 
   // 2. Vraag naar een taak / werk (voor vink, zodat "klaar om te beginnen, welke taak heb ik" taak geeft)
-  if (preg_match('/\b(taak|taken|taaken|takken|taks|tsak|task|tasks|opdracht|opdrachten|assignment|assignments|wat moet ik\b.*\bdoen|wat kan ik\b.*\bdoen|heb je werk|werk voor mij|is er werk|any work|work for me|my work|what should i do|what do i do|got work|new work|my job|what is my job|mijn werk)\b/', $s)
-    || zuri_woord_lijkt($woorden, ['taken', 'opdracht', 'tasks', 'assignment'])) {
+  $taakTik = array_merge($groetTik, ['taken', 'opdracht', 'tasks', 'assignment']);
+  $taakSet = array_flip(array_merge($groetLijst, $vulLijst, ['taak', 'taken', 'taaken', 'takken', 'taks', 'tsak', 'task', 'tasks', 'opdracht', 'opdrachten', 'assignment', 'assignments', 'werk', 'work', 'job', 'doen', 'nieuwe', 'nieuw', 'volgende', 'klaar', 'beginnen', 'start', 'starten', 'ready', 'open', 'zien', 'show', 'see', 'give', 'geef', 'check']));
+  if ((preg_match('/\b(taak|taken|taaken|takken|taks|tsak|task|tasks|opdracht|opdrachten|assignment|assignments|wat moet ik\b.*\bdoen|wat kan ik\b.*\bdoen|heb je werk|werk voor mij|is er werk|any work|work for me|my work|what should i do|what do i do|got work|new work|my job|what is my job|mijn werk)\b/', $s)
+      || zuri_woord_lijkt($woorden, ['taken', 'opdracht', 'tasks', 'assignment']))
+    && zuri_alle_woorden_ok($woorden, $taakSet, $taakTik)) {
     return 'taak';
   }
 
   // 3. Klaar / volgende stap / hoe ver ben ik / afvinken
-  if (preg_match('/\b(klaar|klara|kalr|afgerond|volgende stap|volgend stap|hoe ver|hoever|afvink|afvinken|voortgang|stappen|done|finised|finished|complete|completed|next step|how far|progress|checklist|check off|checkoff|steps)\b/', $s)
-    || zuri_woord_lijkt($woorden, ['klaar', 'afvinken', 'voortgang', 'volgende', 'finished', 'progress', 'checklist'])) {
+  $vinkTik = array_merge($groetTik, ['klaar', 'afvinken', 'voortgang', 'volgende', 'finished', 'progress', 'checklist']);
+  $vinkSet = array_flip(array_merge($groetLijst, $vulLijst, ['klaar', 'klara', 'kalr', 'afgerond', 'volgende', 'volgend', 'stap', 'stappen', 'ver', 'hoever', 'afvink', 'afvinken', 'voortgang', 'done', 'finised', 'finished', 'complete', 'completed', 'step', 'steps', 'far', 'progress', 'checklist', 'check', 'off', 'checkoff', 'taak', 'task', 'werk', 'work', 'opdracht', 'alles']));
+  if ((preg_match('/\b(klaar|klara|kalr|afgerond|volgende stap|volgend stap|hoe ver|hoever|afvink|afvinken|voortgang|stappen|done|finised|finished|complete|completed|next step|how far|progress|checklist|check off|checkoff|steps)\b/', $s)
+      || zuri_woord_lijkt($woorden, ['klaar', 'afvinken', 'voortgang', 'volgende', 'finished', 'progress', 'checklist']))
+    && zuri_alle_woorden_ok($woorden, $vinkSet, $vinkTik)) {
     return 'vink';
   }
 
   // 4. Bedankt
-  if (preg_match('/\b(bedankt|bedakt|bedaknt|dankje|dankjewel|dank je|dank u|dank|thx|tnx|ty|thanks|thnaks|thaks|thank you|thankyou|tank you|appreciate|cheers|merci)\b/', $s)
-    || zuri_woord_lijkt($woorden, ['bedankt', 'dankje', 'dankjewel', 'thanks', 'thank', 'appreciate'])) {
+  $bedanktTik = array_merge($groetTik, ['bedankt', 'dankje', 'dankjewel', 'thanks', 'thank', 'appreciate']);
+  $bedanktSet = array_flip(array_merge($groetLijst, ['bedankt', 'bedakt', 'bedaknt', 'dankje', 'dankjewel', 'dank', 'thx', 'tnx', 'ty', 'thanks', 'thnaks', 'thaks', 'thank', 'thankyou', 'tank', 'appreciate', 'cheers', 'merci', 'zuri', 'bot', 'john', 'je', 'wel', 'u', 'hoor', 'heel', 'erg', 'veel', 'voor', 'de', 'het', 'alles', 'you', 'so', 'very', 'much', 'a', 'lot', 'for', 'the', 'it', 'that', 'all', 'i', 'really', 'top', 'super', 'fijn', 'prima', 'great', 'nice']));
+  if ((preg_match('/\b(bedankt|bedakt|bedaknt|dankje|dankjewel|dank je|dank u|dank|thx|tnx|ty|thanks|thnaks|thaks|thank you|thankyou|tank you|appreciate|cheers|merci)\b/', $s)
+      || zuri_woord_lijkt($woorden, ['bedankt', 'dankje', 'dankjewel', 'thanks', 'thank', 'appreciate']))
+    && zuri_alle_woorden_ok($woorden, $bedanktSet, $bedanktTik)) {
     return 'bedankt';
   }
 
   // 5. Groet ("morgen" alleen als het bericht ermee begint, anders betekent het tomorrow)
-  if (preg_match('/\b(hoi|hoii|hi|hii|hey|heyy|hee|hallo|halo|halllo|dag|goedemorgen|goedmorgen|godemorgen|goede morgen|goedemiddag|goede middag|goedenavond|goedeavond|goede avond|hello|helo|good morning|goodmorning|good afternoon|good evening|morning|mornin|hiya|howdy|yo)\b/', $s)
-    || preg_match('/^morgen\b/', $s)
-    || zuri_woord_lijkt($woorden, ['hallo', 'goedemorgen', 'goedemiddag', 'goedenavond', 'goedeavond', 'hello', 'morning', 'afternoon', 'evening'])) {
+  $groetSet = array_flip(array_merge($groetLijst, ['zuri', 'bot', 'there', 'everyone', 'all', 'alles', 'goed', 'hoe', 'gaat', 'het', 'how', 'are', 'you', 'u', 'hier', 'here', 'weer', 'again', 'vandaag', 'today']));
+  if ((preg_match('/\b(hoi|hoii|hi|hii|hey|heyy|hee|hallo|halo|halllo|dag|goedemorgen|goedmorgen|godemorgen|goede morgen|goedemiddag|goede middag|goedenavond|goedeavond|goede avond|hello|helo|good morning|goodmorning|good afternoon|good evening|morning|mornin|hiya|howdy|yo)\b/', $s)
+      || preg_match('/^morgen\b/', $s)
+      || zuri_woord_lijkt($woorden, $groetTik))
+    && zuri_alle_woorden_ok($woorden, $groetSet, $groetTik)) {
     return 'groet';
   }
 
