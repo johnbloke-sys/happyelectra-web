@@ -98,11 +98,38 @@ check_file "database/pg_dumpall.sql" "Database-export (pg_dumpall)"
 check_dir_nonempty "n8n/data" "n8n gegevens"
 check_file "n8n/encryption_key.env" "n8n encryptiesleutel"
 check_file "compose/docker-compose.yml" "docker-compose.yml"
-check_file "compose/.env" ".env"
+if [ -s "${STAGE}/compose/.env" ]; then
+  printf '  [OK] .env\n'
+else
+  printf '  [INFO] Geen .env naast docker-compose.yml (instellingen staan mogelijk in docker-compose.yml)\n'
+fi
 check_dir_nonempty "etc_happyelectra" "/etc/happyelectra"
 check_dir_nonempty "nginx" "nginx instellingen"
 check_dir_nonempty "traefik" "traefik instellingen"
-check_dir_nonempty "webdata" "antwoorden, foto's en he_*.json"
+
+# Controleer gegevens op inhoud: bestand uit $BACKUP_FILE én minstens één he_*.json
+BACKUP_FILE_NAME=""
+if [ -r "${STAGE}/etc_happyelectra/wash-config.php" ]; then
+  BACKUP_FILE_PAD="$(sed -n "s/.*\$BACKUP_FILE[[:space:]]*=[[:space:]]*['\"]\([^'\"]*\)['\"].*/\1/p" "${STAGE}/etc_happyelectra/wash-config.php" | head -n 1 || true)"
+  if [ -n "${BACKUP_FILE_PAD}" ]; then
+    BACKUP_FILE_NAME="$(basename "${BACKUP_FILE_PAD}")"
+  fi
+fi
+if [ -z "${BACKUP_FILE_NAME}" ]; then
+  printf '  [MIST] $BACKUP_FILE niet gevonden in etc_happyelectra/wash-config.php\n' >&2
+  fouten=$(( fouten + 1 ))
+else
+  check_file "data/${BACKUP_FILE_NAME}" "Antwoordbestand uit \$BACKUP_FILE (${BACKUP_FILE_NAME})"
+fi
+
+HE_JSON_GEVONDEN="$(find "${STAGE}/data" -maxdepth 2 -type f -name 'he_*.json' -size +0c 2>/dev/null | head -n 1 || true)"
+if [ -n "${HE_JSON_GEVONDEN}" ]; then
+  printf '  [OK] Minstens één he_*.json bestand gevonden\n'
+else
+  printf '  [MIST] Geen niet-leeg he_*.json bestand in data/\n' >&2
+  fouten=$(( fouten + 1 ))
+fi
+
 check_file "manifest.txt" "manifest.txt"
 check_file "sha256sums.txt" "sha256sums.txt"
 

@@ -10,7 +10,7 @@ Log in op de server via SSH en plak deze ene regel:
 sudo bash /opt/happyelectra-web/server/kopie.sh
 ```
 
-Het script vraagt twee keer om een sterk wachtwoord. Dat wachtwoord wordt nergens opgeslagen. Bewaar het wachtwoord zelf op een veilige plek (bijvoorbeeld in je wachtwoordkluis op je telefoon en op papier).
+Het script vraagt twee keer om een sterk wachtwoord (minstens 12 tekens). Dat wachtwoord wordt nergens opgeslagen. Bewaar het wachtwoord zelf op een veilige plek (bijvoorbeeld in je wachtwoordkluis op je telefoon en op papier).
 
 Controleer daarna direct of de kopie echt te openen is:
 
@@ -67,7 +67,7 @@ Volg deze stappen op een schone Ubuntu-server als de oude server ooit weg is:
      ```
    - `docker-compose.yml` en `.env`: kopieer `compose/docker-compose.yml` en `compose/.env` naar de map waar je Docker-project staat (bijvoorbeeld `/opt/happyelectra/`). Controleer dat `N8N_ENCRYPTION_KEY` uit `n8n/encryption_key.env` in `.env` staat.
    - nginx en traefik: kopieer de mappen uit `nginx/` en `traefik/` terug naar hun plek op de host of in het volume.
-   - website-gegevens (`wash`, `img`, `he_*.json`): kopieer de inhoud van `webdata/` terug naar `/var/www/html/`.
+   - antwoorden, foto's en `he_*.json`: kopieer de inhoud van `data/` terug naar de map van `$BACKUP_FILE` uit `/etc/happyelectra/wash-config.php` (buiten de webmap).
 6. Start de database-container en zet de database terug:
    ```bash
    docker compose up -d postgres
