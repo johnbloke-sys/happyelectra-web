@@ -148,3 +148,15 @@ Object.assign(window.__TRL.sw, {
   "Fixed and not a choice: safety (a fuse in every device, checked by an electrician), for washing the washerwoman pays per tub to the Mama and her family member (mobile or cash) and they pay the organisation's share, for cooking a family pays the organisation, and roofs, sun and the compound are confirmed.": "Ni lazima na si chaguo: usalama (fyuzi katika kila kifaa, ikikaguliwa na fundi umeme), kwa kufua mfuaji hulipa kwa kila beseni kwa Mama na mwanafamilia wake (pesa za simu au taslimu) nao hulipa sehemu ya shirika, kwa kupika familia hulipa shirika, na paa, jua na boma zimethibitishwa.",
   "To my tasks": "Nenda kwenye kazi zangu"
 });
+
+Object.assign(window.__TRL.sw, {
+  "Test a laundry drum by hand": "Jaribio la kuosha kwa pipa kwa mkono",
+  "Never lift a full drum. Never put your head or upper body inside. Keep children away.": "Usinyanyue pipa lililojaa. Usiingize kichwa au sehemu ya juu ya mwili ndani ya pipa. Weka watoto mbali.",
+  "You must be # or older. The washing machine does not exist yet. We test by hand without a motor or electricity. You can stop at any time.": "Lazima uwe na miaka # au zaidi. Mashine ya kufua bado haijajengwa. Tunajaribu kwa mkono bila mota wala umeme. Unaweza kuacha wakati wowote.",
+  "Skilled builder. You build a stand and secure the drum.": "Fundi stadi. Unatengeneza kiunzi na kufunga pipa imara.",
+  "We need two women who often wash clothes. You check if you can reach the last sock without bending far. Time and fee per woman.": "Tunatafuta wanawake wawili wanaofua mara nyingi. Unajaribu kuchukua soksi ya mwisho bila kuinama sana. Muda na malipo ni kwa kila mwanamke.",
+  "You measure the water and time. You take five photos and a short video without showing faces.": "Unapima maji na muda. Unapiga picha tano na kurekodi video fupi bila kuonyesha nyuso.",
+  "We pay people first, then pay for materials and then transport.": "Tunalipa watu kwanza, kisha vifaa na mwisho usafiri.",
+  "Use Contact to tell us your city and role. Applying does not guarantee a place. John chooses who takes part and in which city.": "Tumia Mawasiliano kutaja mji wako na kazi unayotaka. Kujiandikisha hakuhakikishi nafasi. John anachagua washiriki na mji.",
+  "minutes": "dakika"
+});

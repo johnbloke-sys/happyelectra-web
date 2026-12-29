@@ -144,3 +144,15 @@ Object.assign(window.__TRL.fr, {
   "Fixed and not a choice: safety (a fuse in every device, checked by an electrician), for washing the washerwoman pays per tub to the Mama and her family member (mobile or cash) and they pay the organisation's share, for cooking a family pays the organisation, and roofs, sun and the compound are confirmed.": "Fixe et non négociable : la sécurité (un fusible dans chaque appareil, vérifié par un électricien), pour le lavage la laveuse paie par bassine à la Mama et au membre de sa famille (mobile money ou espèces) qui reversent la part de l’organisation, pour la cuisson la famille paie l’organisation, et les toits, le soleil et la concession sont vérifiés.",
   "To my tasks": "Aller à mes tâches"
 });
+
+Object.assign(window.__TRL.fr, {
+  "Test a laundry drum by hand": "Essai à la main avec un fût de lavage",
+  "Never lift a full drum. Never put your head or upper body inside. Keep children away.": "Ne soulevez jamais un fût plein. Ne mettez jamais la tête ou le haut du corps dedans. Gardez les enfants à distance.",
+  "You must be # or older. The washing machine does not exist yet. We test by hand without a motor or electricity. You can stop at any time.": "Il faut avoir au moins # ans. La machine à laver n’existe pas encore. Nous faisons cet essai à la main, sans moteur ni électricité. Vous pouvez arrêter à tout moment.",
+  "Skilled builder. You build a stand and secure the drum.": "Vous savez construire. Vous fabriquez un support et fixez le fût.",
+  "We need two women who often wash clothes. You check if you can reach the last sock without bending far. Time and fee per woman.": "Nous cherchons deux femmes qui lavent souvent le linge. Vous vérifiez si vous pouvez saisir la dernière chaussette sans trop vous pencher. Durée et indemnité par femme.",
+  "You measure the water and time. You take five photos and a short video without showing faces.": "Vous mesurez la quantité d’eau et la durée. Vous prenez cinq photos et une courte vidéo sans montrer les visages.",
+  "We pay people first, then pay for materials and then transport.": "Nous payons les personnes en premier, puis le matériel et enfin le transport.",
+  "Use Contact to tell us your city and role. Applying does not guarantee a place. John chooses who takes part and in which city.": "Indiquez votre ville et votre rôle via Contact. L’inscription ne garantit pas de place. John choisit les personnes et la ville.",
+  "minutes": "minutes"
+});

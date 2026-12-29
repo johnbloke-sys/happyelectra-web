@@ -147,3 +147,15 @@ Object.assign(window.__TRL.es, {
   "Fixed and not a choice: safety (a fuse in every device, checked by an electrician), for washing the washerwoman pays per tub to the Mama and her family member (mobile or cash) and they pay the organisation's share, for cooking a family pays the organisation, and roofs, sun and the compound are confirmed.": "Fijo y no opcional: la seguridad (un fusible en cada aparato, revisado por un electricista), para lavar la lavandera paga por barreño a la Mama y a su familiar (dinero móvil o efectivo) y ellos pagan la parte de la organización, para cocinar la familia paga a la organización, y los techos, el sol y el patio están confirmados.",
   "To my tasks": "Ir a mis tareas"
 });
+
+Object.assign(window.__TRL.es, {
+  "Test a laundry drum by hand": "Prueba a mano con un bidón de lavado",
+  "Never lift a full drum. Never put your head or upper body inside. Keep children away.": "Nunca levantes un bidón lleno. No metas la cabeza ni el torso en él. Mantén a los niños alejados.",
+  "You must be # or older. The washing machine does not exist yet. We test by hand without a motor or electricity. You can stop at any time.": "Debes tener al menos # años. La lavadora aún no existe. Hacemos la prueba a mano, sin motor ni electricidad. Puedes parar cuando quieras.",
+  "Skilled builder. You build a stand and secure the drum.": "Si sabes construir, haces un soporte y fijas el bidón.",
+  "We need two women who often wash clothes. You check if you can reach the last sock without bending far. Time and fee per woman.": "Buscamos a dos mujeres que laven ropa a menudo. Compruebas si alcanzas el último calcetín sin agacharte mucho. Tiempo y compensación por mujer.",
+  "You measure the water and time. You take five photos and a short video without showing faces.": "Mides el agua y el tiempo. Tomas cinco fotos y grabas un vídeo corto sin mostrar caras.",
+  "We pay people first, then pay for materials and then transport.": "Primero pagamos a las personas, luego el material y después el transporte.",
+  "Use Contact to tell us your city and role. Applying does not guarantee a place. John chooses who takes part and in which city.": "Indica tu ciudad y tu función en Contacto. Inscribirte no garantiza una plaza. John elige quién participa y en qué ciudad.",
+  "minutes": "minutos"
+});

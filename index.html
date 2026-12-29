@@ -8106,14 +8106,53 @@ function donerenKasHtml(){
   +'<ul style="margin:0 0 10px;padding-left:20px"><li><b>'+T.d1[0]+'</b> '+T.d1[1]+'</li><li><b>'+T.d2[0]+'</b> '+T.d2[1]+'</li><li><b>'+T.d3[0]+'</b> '+T.d3[1]+'</li></ul>'
   +'<p style="margin:0"><b>'+T.na+'</b></p></div>';
 }
+const HANDPROEF_AAN = false;
+function handproef(stad, taal){
+ if(!HANDPROEF_AAN || !window.HE_STEDEN?.lijst[stad]) return null;
+ const plaats=HE_STEDEN.lijst[stad], uur=HE_STEDEN.uur(stad);
+ const t=(nl,en)=>taal==='nl'?nl:TRX(en,taal==='tw'?'en':taal)||en;
+ const kaart=document.createElement('details');
+ kaart.className='notr rbox';
+ kaart.id='handproef';
+ kaart.style.cssText='padding:0 12px 12px;scroll-margin-top:64px;overflow-wrap:anywhere';
+ function regel(tag,tekst){
+  const el=document.createElement(tag);
+  el.textContent=tekst;
+  kaart.append(el);
+  return el;
+ }
+ const kop=regel('summary',t("Handproef met een waston", "Test a laundry drum by hand")+' · '+plaats.naam);
+ kop.style.cssText='min-height:44px;padding:12px;cursor:pointer;font-weight:bold';
+ regel('strong',t("Til nooit een vol vat. Steek je hoofd of bovenlijf nooit in het vat. Houd kinderen op afstand.", "Never lift a full drum. Never put your head or upper body inside. Keep children away."));
+ regel('p',t("Je moet 18 jaar of ouder zijn. De wasmachine bestaat nog niet. We testen met de hand, zonder motor en zonder stroom. Je mag altijd stoppen.", "You must be 18 or older. The washing machine does not exist yet. We test by hand without a motor or electricity. You can stop at any time."));
+ function rol(tekst,minuten,tarief){
+  regel('p',tekst);
+  const geld=(minuten*tarief/60).toLocaleString(taal==='su'?'fr':taal==='tw'?'en':taal,{maximumFractionDigits:2});
+  const tijd=taal==='sw'?t("minuten", "minutes")+' '+minuten:minuten+' '+t("minuten", "minutes");
+  regel('b',tijd+' · '+plaats.munt+' '+geld).style.display='block';
+ }
+ rol(t("Handige bouwer. Je maakt een steun en zet het vat stevig vast.", "Skilled builder. You build a stand and secure the drum."),240,uur.vak);
+ rol(t("We zoeken twee vrouwen die vaak wassen. Je test of je de laatste sok kunt pakken zonder diep te bukken. Tijd en vergoeding per vrouw.", "We need two women who often wash clothes. You check if you can reach the last sock without bending far. Time and fee per woman."),110,uur.vraag);
+ rol(t("Je meet het water en de tijd. Je maakt vijf foto’s en een korte film zonder gezichten.", "You measure the water and time. You take five photos and a short video without showing faces."),140,uur.vraag);
+ regel('p',t("Eerst betalen we de mensen, dan het materiaal en dan het vervoer.", "We pay people first, then pay for materials and then transport."));
+ regel('p',t("Geef via Contact je stad en je rol door. Aanmelden geeft geen zekerheid. John kiest wie meedoet en in welke stad.", "Use Contact to tell us your city and role. Applying does not guarantee a place. John chooses who takes part and in which city."));
+ return kaart;
+}
 function roleDia(){ css(); if(window.__skipRoleDia){ const d0=document.getElementById("roledia"); if(d0) d0.hidden=true; document.body.classList.remove("rdon"); LASTR=""; return; } const r=curRole(), cr=host(); let d=document.getElementById("roledia");
  if(!r||!RD[r]||SEEN[r]){ if(d) d.hidden=true; document.body.classList.remove("rdon"); return; }
  if(!cr) return; if(!d){ d=document.createElement("section"); d.id="roledia"; d.setAttribute("aria-live","polite"); }
  const sec=cr.parentNode; if(d.previousElementSibling!==sec) sec.parentNode.insertBefore(d,sec.nextSibling);
  const nl=isNL(), hasSt=stadGekozen(), _cb=hasSt?document.querySelector('#cityseg button[aria-pressed="true"]'):null, _C=hasSt?((window.__DCSTAD&&window.__DCSTAD[(_cb&&_cb.dataset.c)||'kumasi'])||{sym:'GH₵',pay:'MoMo'}):{sym:'€',pay:nl?'mobiel geld':'mobile money'}, _sy=(nl||!hasSt||(window.__cur&&window.__cur()==='eur'))?'€':_C.sym, x=RD[r][nl?"nl":((window.curUILang&&RD[r][window.curUILang()])?window.curUILang():"en")].map(function(t){return String(t).replace(/GH₵/g,_sy).replace(/MoMo/g,_C.pay)}), L=nl?[/^(was0|giver|giver_gh)$/.test(r)?"Wat betekent dit voor u?":"Wat betekent dit voor jou?","Wie?","Wat?","Waarom?","Wanneer?","Verder naar de vragen"]:["What does this mean for you?","Who?","What?","Why?","When?","On to the questions"];
  d.hidden=false; document.body.classList.add("rdon"); CUR=r;
- const key=r+"|"+(r==="naai0"?(hasSt?stad():"geen"):"")+"|"+hasSt+"|"+nl+"|"+(window.curUILang?window.curUILang():"")+"|"+_C.sym+"|"+(window.HE_KAS?window.HE_KAS.ontvangen+":"+window.HE_KAS.uitgegeven:"");
+ const hpStad=r==='aanmeld' && _cb ? _cb.dataset.c : '';
+ const hpTaal=window.curUILang?.()||'en';
+ const key=(HANDPROEF_AAN && hpStad ? hpStad+'|'+!!window.__TRL?.[hpTaal]+'|' : '')+r+"|"+(r==="naai0"?(hasSt?stad():"geen"):"")+"|"+hasSt+"|"+nl+"|"+(window.curUILang?window.curUILang():"")+"|"+_C.sym+"|"+(window.HE_KAS?window.HE_KAS.ontvangen+":"+window.HE_KAS.uitgegeven:"");
+ const toonProef=HANDPROEF_AAN && hpStad && d.dataset.k!==key;
  if(d.dataset.k!==key){ d.dataset.k=key; d.innerHTML=('<div class="focusbar"><span></span><button type="button" class="btn" id="rdback">'+(nl?'◀ Terug naar startscherm':'◀ Back to home screen')+'</button></div>')+'<h3>'+L[0]+'</h3>'+(r==="giver"?keuzeHulp():"")+'<p><b>'+x[0]+'</b></p>'+(window.__figR?window.__figR(r):'')+window.heRelatief(r)+((r==="giver"||r==="giver_gh")?donerenKasHtml():"")+rdMd(x[1])+rolInfo(r,_C,nl)+(r==="naai0"&&hasSt?naaiExtra(nl):"")+('<button type="button" class="btn primary" id="rdgo">'+L[5]+'</button>'); }
+ if(toonProef){
+  const kaart=handproef(hpStad,hpTaal);
+  if(kaart) d.querySelector('h3').after(kaart);
+ }
 }
 document.addEventListener('click',e=>{
  if(e.target.closest('#giftkeuze')) document.getElementById('rdgo').click();
