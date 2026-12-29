@@ -45,7 +45,7 @@ label{display:flex;gap:6px;align-items:center}input[type=range]{width:180px}
 /* 0.187: Bouwspel — rustig woordenspel met 3D wasmachine op de binnenplaats */
 body.bouwspel{display:flex!important;flex-direction:column!important;min-height:100vh;min-height:calc(var(--vh,1vh)*100);min-height:100dvh;height:100vh;height:calc(var(--vh,1vh)*100);height:100dvh;overflow:hidden;padding:0 0 env(safe-area-inset-bottom,0px) 0!important;background:#f6f3ec}
 @media(min-width:960px){body:not(.bouwspel){display:block!important;max-width:860px;margin-left:auto!important;margin-right:auto!important}body:not(.bouwspel) #view{height:60vh;margin:4px 14px 10px;width:auto}body:not(.bouwspel) #navwrap,body:not(.bouwspel) #info,body:not(.bouwspel) .bar,body:not(.bouwspel) #partlistwrap,body:not(.bouwspel) #controle,body:not(.bouwspel) .sm{margin-left:14px;margin-right:14px}}
-@media(max-width:480px){#bs-top-btns{flex-wrap:nowrap!important;gap:5px!important;width:100%}.bs-tbtn{flex:1 1 auto;padding:4px 3px!important;font-size:12.5px!important}} /* 0.254 (verzoek John 17-12): netjes in het midden op een groot scherm */
+@media(max-width:480px){body.bouwspel #bs-top-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:100%}body.bouwspel .bs-tbtn{min-width:0;white-space:normal;padding:4px;font-size:13px}} /* 0.254 (verzoek John 17-12): netjes in het midden op een groot scherm */
 body.bouwspel{align-items:stretch!important;max-width:760px;margin-left:auto!important;margin-right:auto!important}
 body.bouwspel #d3crumb{display:none!important}
 #bs-start{position:absolute;inset:0;z-index:30;background:rgba(246,243,236,.97);overflow:auto;display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 14px 20px;text-align:center}
@@ -126,7 +126,6 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
 #tonkeuze button[aria-pressed=true]{background:#263974;color:white}
 #tonoud{font-weight:bold}
 body.bouwspel #tonkeuze button,body.bouwspel #tonput{display:none}
-body.bouwspel .bs-tbtn{white-space:normal;overflow-wrap:anywhere;min-width:0}
 body.bouwspel #tonkeuze{font-size:12px;padding:2px}
 </style>
 <section id="tonkeuze" hidden>
