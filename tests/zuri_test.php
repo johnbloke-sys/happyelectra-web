@@ -364,7 +364,7 @@ eis(zuri_herken_zin('goedemorgen zuri') === 'groet', 'Opdracht 88: goedemorgen z
 eis(zuri_herken_zin('hoi, mama is gevallen') === '', 'Opdracht 88: hoi + mama is gevallen is geen groet');
 eis(zuri_herken_zin('ik ben klaar met leven') === '', 'Opdracht 88: ik ben klaar met leven is geen afvinken');
 $r88brand = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4001', 'type' => 'private'], 'from' => ['id' => '4001', 'language_code' => 'nl'], 'text' => 'hoi mijn hand is verbrand door heet water']], $geheim, $nu + $uid86);
-eis(!empty($r88brand['spoed']) && $r88brand['tekst'] === $D78['NOOD']['nl'], 'Opdracht 88: hoi + hand verbrand geeft medische noodtekst NOOD');
+eis(!empty($r88brand['spoed']) && $r88brand['tekst'] === $D78['BRAND']['nl'], 'Opdracht 89: hoi + hand verbrand geeft brandwondtekst BRAND');
 $r88leven = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4001', 'type' => 'private'], 'from' => ['id' => '4001', 'language_code' => 'nl'], 'text' => 'ik ben klaar met leven']], $geheim, $nu + $uid86);
 eis(!empty($r88leven['spoed']) && $r88leven['tekst'] === $D78['NOOD']['nl'], 'Opdracht 88: ik ben klaar met leven geeft NOOD, geen Afvinken');
 $r88onb = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4001', 'type' => 'private'], 'from' => ['id' => '4001', 'language_code' => 'nl'], 'text' => 'hoi, mijn buurman heeft rare uitslag']], $geheim, $nu + $uid86);

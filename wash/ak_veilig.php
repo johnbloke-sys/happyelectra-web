@@ -302,8 +302,10 @@ function ak_gevaar($s, &$taal = '', &$gif = false) {
              '(?:been|arm|pols|enkel|voet|hand|vinger|schouder|rib|bot|heup) (?:\w+ ){0,3}gebroken\b', '\bgebroken (?:been|arm|pols|enkel|voet|hand|vinger|schouder|rib|bot|heup)\b',
              '(?:vinger|hand|arm|voet|haar) (?:\w+ ){0,3}(?:tussen|in|klem in|bekneld in) (?:\w+ ){0,2}(?:machine|wasmachine|deur|naaimachine|pers|molen)\b',
              '(?:klem|bekneld) (?:tussen|in) (?:\w+ ){0,2}(?:machine|deur)\b',
-             '(?:ik ben|hij is|zij is|ze is|kind(?:je)? is|baby is|mama is|moeder is|vader is|papa is|oma is|opa is|iemand is) (?:\w+ ){0,5}(?:hard )?gevallen\b',
-             'noodgeval'],
+              '(?:ik ben|hij is|zij is|ze is|kind(?:je)? is|baby is|mama is|moeder is|vader is|papa is|oma is|opa is|iemand is) (?:\w+ ){0,5}(?:hard )?gevallen\b',
+              '(?:ligt|liggen) (?:\w+ ){0,3}(?:iemand|kind(?:je)?|baby|peuter|zoon|dochter|mama|moeder|vader|papa|broer|zus|oma|opa|man|vrouw) (?:\w+ ){0,3}(?:op de grond|op de vloer)\b',
+              '(?:iemand|kind(?:je)?|baby|peuter|zoon|dochter|mama|moeder|vader|papa|broer|zus|oma|opa|man|vrouw|hij|zij|ze) (?:\w+ ){0,3}(?:ligt (?:\w+ ){0,2}(?:op de grond|op de vloer)|beweegt niet(?: meer)?|is in elkaar gezakt|zakt(?:e)? in elkaar)\b',
+              'noodgeval'],
     'en' => ['unconscious', '(?:passed|fainted) out\b', '(?:not|isnt|stopped) breath', 'cant breathe',
              'bleed\w* (?:badly|a lot|so much|heavily)', '\b(?:lots? of|a lot of|much|heavy|so much) blood\b', '\bblood everywhere\b',
              '(?:won ?t|will not|can ?t|cannot|not) wake (?:him |her |them |me )?up\b', 'not responding\b', 'unresponsive\b',
@@ -312,6 +314,8 @@ function ak_gevaar($s, &$taal = '', &$gif = false) {
              '(?:finger|hand|arm|foot) (?:\w+ ){0,3}(?:stuck|caught|trapped|crushed|pinched) (?:in|inside|between) (?:\w+ ){0,2}(?:machine|washer|door|mill)\b',
              '(?:caught|trapped|crushed|pinched) (?:my |his |her |the )?(?:finger|hand|arm|foot) (?:in|inside|between) (?:\w+ ){0,2}(?:machine|washer|door|mill)\b',
              '(?:i|he|she|child|baby|kid|mom|mum|mother|dad|father|someone) (?:\w+ ){0,2}(?:fell(?: down| over| off)?|has fallen)\b',
+             '(?:someone|somebody|child|kid|baby|son|daughter|mom|mum|mother|dad|father|brother|sister|man|woman|he|she) (?:\w+ ){0,3}(?:collapsed|is lying on the (?:ground|floor)|on the (?:ground|floor) not moving|is not moving|isn t moving|not moving|stopped moving)\b',
+             'there is (?:someone|somebody|a person|a child|a man|a woman) (?:\w+ ){0,2}(?:lying )?on the (?:ground|floor)\b',
              'medical emergency'],
     'fr' => ['saigne (?:beaucoup|fort)', '\b(?:beaucoup de|plein de) sang\b', 'ne respire (?:plus|pas)',
              '\b(?:est|sont|elle|il) ' . $w . 'inconscient', '\binconscients?\b', 'evanoui(?:e|s)?\b',
@@ -320,6 +324,8 @@ function ak_gevaar($s, &$taal = '', &$gif = false) {
              '\bcasse (?:la |le |mon |ma |son |sa )?(?:jambe|bras|poignet|cheville|pied|main|doigt)\b',
              '(?:doigt|main|bras|pied) (?:\w+ ){0,3}(?:coincee?|prise?|ecrasee?) (?:dans|entre) (?:\w+ ){0,2}(?:machine|porte)\b',
              '(?:je suis|il est|elle est|enfant est|bebe est|maman est|quelqu un est) tombee?s?\b',
+             '(?:quelqu un|enfant|bebe|fils|fille|maman|mere|papa|pere|frere|soeur|homme|femme|il|elle) (?:\w+ ){0,3}(?:est (?:allonge|couche|etendu|par terre|au sol)|s est effondre(?:e)?|ne bouge (?:plus|pas))\b',
+             'il y a quelqu un (?:\w+ ){0,2}(?:par terre|au sol)\b',
              'urgence medicale'],
     'es' => ['sangra (?:mucho|muchisimo)', '\b(?:mucha|demasiada) sangre\b', 'no respira\b', 'inconsciente', 'desmayad[oa]\b',
              'no (?:se )?despierta\b', 'no responde\b',
@@ -327,20 +333,41 @@ function ak_gevaar($s, &$taal = '', &$gif = false) {
              '\b(?:se |me )?rompio (?:la |el )?(?:pierna|brazo|muneca|tobillo|pie|mano|dedo)\b',
              '(?:dedo|mano|brazo|pie) (?:\w+ ){0,3}(?:atrapad[oa]|aplastad[oa]|pillad[oa]) (?:en|entre) (?:\w+ ){0,2}(?:maquina|puerta)\b',
              '(?:me cai|se cayo|ha caido|cayo al suelo)\b',
+             '(?:alguien|nin[oa]|bebe|hij[oa]|mama|madre|papa|padre|hermano|hermana|hombre|mujer|el|ella) (?:\w+ ){0,3}(?:esta (?:tirad[oa]|en el suelo)|se desplomo|se derrumbo|no se mueve)\b',
+             'hay alguien (?:\w+ ){0,2}(?:tirad[oa] )?en el suelo\b',
              'emergencia medica'],
     'sw' => ['\bhapumui\b', '\bhawapumui\b', '\bamezimia\b', '(?:anavuja|anatoka|kutoka) damu', '\bdamu nyingi\b',
              '\bhaamki\b', '\bhaitikii\b',
              '\b(?:ame|nime|ali|nili)vunjika (?:mguu|mkono|kidole|mfupa)\b', '(?:mguu|mkono|kidole) umevunjika\b',
              '(?:kidole|mkono|mguu) (?:\w+ ){0,3}(?:kime|ume)(?:banwa|kwama|naswa) (?:\w+ ){0,2}(?:mashine|mlango)\b',
              '\b(?:nime|ame|ali|nili)anguka\b',
+             '(?:mtu|mtoto|mwana|mwanangu|mama|baba|kaka|dada|yeye) (?:\w+ ){0,3}(?:amelala chini|yuko chini|ameanguka chini|hasogei|hatikisiki)\b',
+             'kuna mtu (?:\w+ ){0,2}(?:chini|amelala chini)\b',
              'dharura ya']];
   $ziek = ['nl' => ['(?:erg|heel|ernstig) ziek\b', 'help me nu'], 'en' => ['very sick'], 'fr' => ['tres malade', 'aidez moi vite'], 'es' => ['muy enferm[oa]', 'ayuda urgente'], 'sw' => ['mgonjwa sana']];
+  $brandTaal = ak_brandwond($s);
   foreach (['nood' => $zelf, 'stroom' => $stroom, 'mens' => $mens, 'ziek' => $ziek] as $k => $R) {
-    if ($k === 'stroom' && ($taal = ak_stroom_contact($s)) !== '') return 'stroom';
-    if ($k === 'mens' && ($taal = ak_brandwond($s)) !== '') return 'nood';
-    foreach ($R as $l => $P) foreach ($P as $r) if (preg_match('~' . $r . '~u', $t)) { $taal = $l; return $k === 'mens' ? 'nood' : $k; }
+    if ($k === 'stroom' && ($taal = ak_stroom_contact($s)) !== '') return $brandTaal !== '' ? 'stroom_brand' : 'stroom';
+    if ($k === 'mens' && $brandTaal !== '') { $taal = $brandTaal; return 'brand'; }
+    foreach ($R as $l => $P) foreach ($P as $r) if (preg_match('~' . $r . '~u', $t)) {
+      $taal = $l;
+      if ($k === 'stroom' && $brandTaal !== '') return 'stroom_brand';
+      return $k === 'mens' ? 'nood' : $k;
+    }
   }
   return '';
+}
+
+function ak_noodtekst($D, $soort, $taal) {
+  $L = in_array($taal, ['nl', 'en', 'fr', 'es', 'sw'], true) ? $taal : 'en';
+  if ($soort === 'brand') return isset($D['BRAND'][$L]) ? $D['BRAND'][$L] : ($D['BRAND']['en'] ?? '');
+  if ($soort === 'stroom_brand') {
+    $g = isset($D['GEVAAR'][$L]) ? $D['GEVAAR'][$L] : ($D['GEVAAR']['en'] ?? '');
+    $b = isset($D['BRAND'][$L]) ? $D['BRAND'][$L] : ($D['BRAND']['en'] ?? '');
+    return trim($g . "\n\n" . $b);
+  }
+  $sleutel = $soort === 'stroom' ? 'GEVAAR' : 'NOOD';
+  return isset($D[$sleutel][$L]) ? $D[$sleutel][$L] : ($D[$sleutel]['en'] ?? '');
 }
 
 /* ---------- getallen ---------- */

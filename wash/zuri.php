@@ -390,12 +390,11 @@ function zuri_verwerk($u, $geheim = '', $nu = null) {
       if ($gif) {
         return ['chat' => $chat, 'cb' => '', 'tekst' => ak_giftekst($gt ?: $L), 'markup' => null, 'spoed' => true];
       }
-      if ($gevaar === 'nood' || $gevaar === 'stroom') {
+      if ($gevaar === 'nood' || $gevaar === 'stroom' || $gevaar === 'brand' || $gevaar === 'stroom_brand') {
         $D = zuri_ak_noodteksten();
         $GL = $gt ?: ak_tg_taal($ruw, $L);
         if (!in_array($GL, ['nl', 'en', 'fr', 'es', 'sw'], true)) $GL = $L;
-        $sleutel = $gevaar === 'nood' ? 'NOOD' : 'GEVAAR';
-        $noodTekst = isset($D[$sleutel][$GL]) ? $D[$sleutel][$GL] : ($D[$sleutel]['en'] ?? '');
+        $noodTekst = ak_noodtekst($D, $gevaar, $GL);
         if ($noodTekst !== '') {
           return ['chat' => $chat, 'cb' => '', 'tekst' => $noodTekst, 'markup' => null, 'spoed' => true];
         }

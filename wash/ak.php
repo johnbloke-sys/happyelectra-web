@@ -231,10 +231,10 @@ function ak_lees($u, &$G, $nu) {
   if (($r = ak_start($vraag, $G, $S, $chat)) !== null) return $r; // startcode van de site
   $gevaar = ak_gevaar($vraag, $gt, $gif);
   $GL = isset($u['wa']) ? ak_taal_van($vraag,$gt?:$L) : ak_tg_taal($vraag,$gt?:$L); // eerst de veiligheid, zonder AI en ook als de dag vol is
-  if ($gevaar === 'nood') {
+  if ($gevaar === 'nood' || $gevaar === 'brand' || $gevaar === 'stroom_brand') {
     unset($S['rk'], $S['oe']);
     if ($gif) return ['spoed'=>true] + $A->stuur(ak_giftekst($gt));
-    return $A->stuur($A->D['NOOD'][$GL], $A->gewoon());
+    return ['spoed'=>true] + $A->stuur(ak_noodtekst($A->D, $gevaar, $GL), $A->gewoon());
   }
   if (!empty($S['tg']) && $gevaar==='stroom') { unset($S['rk'],$S['oe']); return $A->stuur($A->D['GEVAAR'][$GL]); }
   if (AK_ETEN && !isset($u['wa']) && $S['c']==='ama' && !$gevaar && substr($vraag,0,1)!=='/') {
@@ -489,8 +489,8 @@ function ak_werk($s, $u) {
       $A=new AkGesprek($G,$S,$L,$v['chat'],'');
       return ['k'=>$A->knoppen()]+$v;
     }) ?: $v;
-    if ($risico==='nood'||$risico==='stroom') {
-      ak_bericht($s,$v,$D[$risico==='nood'?'NOOD':'GEVAAR'][ak_tg_taal($hoor,$gt?:$L)]); return;
+    if ($risico==='nood'||$risico==='stroom'||$risico==='brand'||$risico==='stroom_brand') {
+      ak_bericht($s,['spoed'=>true]+$v,ak_noodtekst($D,$risico,ak_tg_taal($hoor,$gt?:$L))); return;
     }
   }
   if (!$wa && $soort==='gevaar') {
@@ -504,8 +504,8 @@ function ak_werk($s, $u) {
       return;
     }
   }
-  if ($wa && $v['stem'] && ($risico ?? '') === 'nood') {
-    ak_bericht($s, $v, $D['NOOD'][$L]); return;
+  if ($wa && $v['stem'] && in_array($risico ?? '', ['nood', 'brand', 'stroom_brand'], true)) {
+    ak_bericht($s, ['spoed'=>true] + $v, ak_noodtekst($D, $risico, $gt ?: $L)); return;
   }
   if ($v['stem'] && $hoor !== '' && $v['coach'] === 'kofi' && kofi_rol($v['chat'], $wa, 'kofi') === 'junior' && kofi_junior_vraagt_bouw($hoor)) {
     ak_bericht($s, ['vraagjohn' => true] + $v, kofi_junior_tekst($L)); return;
