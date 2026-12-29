@@ -245,11 +245,71 @@ foreach ($akHashesBefore as $fn => $hash) {
   eis(hash_file('sha256', $tmpDir . '/' . $fn) === $hash, "$fn mag niet veranderd zijn");
 }
 
-// 13. Bewijs dat er berichten via de nep-Telegram-server gingen en nul naar Google
+// 13. Opdracht 78: vangnet bij onbekend bericht/media, knop Gevaar + gif, ook zonder uitnodiging, rustige toon op gewone knoppen
+file_put_contents($mensenPad, '{}');
+$D78 = zuri_ak_noodteksten();
+$uit78nl = bot_mensen_uitnodiging_maak('Sana', 'kumasi', 'nl', 'data_collector', $nu);
+bot_mensen_uitnodiging_gebruik($uit78nl['code'], '4001', $nu);
+bot_mensen_zet_taak('4001', 'DC-T0');
+$uit78en = bot_mensen_uitnodiging_maak('Kojo', 'kumasi', 'en', 'data_collector', $nu);
+bot_mensen_uitnodiging_gebruik($uit78en['code'], '4002', $nu);
+bot_mensen_zet_taak('4002', 'DC-T0');
+
+// Punt 1 & 2: onbekend bericht + knop Gevaar bij Hulp en onder onbekend antwoord (NL & EN)
+$uid78 = 500;
+foreach ([['4001', 'nl', 'Is er gevaar of is iemand gewond? Raak niets aan en haal nu hulp.', 'Dat weet ik niet', 'Vraag het Ama', 'Schrijf John', 'Gevaar', 'Iets giftigs binnengekregen'],
+          ['4002', 'en', 'Is there danger or is someone hurt? Touch nothing and get help now.', 'I do not know that', 'Ask Ama', 'Write to John', 'Danger', 'Swallowed something poisonous']] as $cfg) {
+  [$cid, $tl, $vang, $onbTxt, $kAma, $kJohn, $kGev, $kGif] = $cfg;
+  $rOnb = zuri_verwerk(['update_id' => ++$uid78, 'message' => ['chat' => ['id' => $cid, 'type' => 'private'], 'from' => ['id' => $cid, 'language_code' => $tl], 'text' => 'Waar is de sleutel?']], $geheim, $nu + $uid78);
+  eis(strpos($rOnb['tekst'], $vang) === 0, "Onbekend bericht ($tl) begint met vangnet-zin");
+  eis(strpos($rOnb['tekst'], $onbTxt) !== false, "Onbekend bericht ($tl) bevat dat weet ik niet");
+  eis($rOnb['markup']['inline_keyboard'][0][0]['text'] === $kAma && $rOnb['markup']['inline_keyboard'][0][1]['text'] === $kJohn, "Onbekend bericht ($tl) heeft knoppen Ama en John");
+  eis($rOnb['markup']['inline_keyboard'][1][0]['text'] === $kGev && $rOnb['markup']['inline_keyboard'][1][0]['callback_data'] === 'z:gevaar', "Onbekend bericht ($tl) heeft knop Gevaar");
+
+  // Hulp bevat knop Gevaar
+  $rHulp = zuri_verwerk(['update_id' => ++$uid78, 'callback_query' => ['id' => 'cbh' . $tl, 'from' => ['id' => $cid, 'language_code' => $tl], 'message' => ['chat' => ['id' => $cid, 'type' => 'private']], 'data' => 'z:hulp']], $geheim, $nu + $uid78);
+  eis($rHulp['markup']['inline_keyboard'][1][0]['text'] === $kGev && $rHulp['markup']['inline_keyboard'][1][0]['callback_data'] === 'z:gevaar', "Hulp ($tl) bevat knop Gevaar");
+
+  // Tik op Gevaar -> meteen noodtekst stroom + knop voor gif
+  $rGev = zuri_verwerk(['update_id' => ++$uid78, 'callback_query' => ['id' => 'cbg' . $tl, 'from' => ['id' => $cid, 'language_code' => $tl], 'message' => ['chat' => ['id' => $cid, 'type' => 'private']], 'data' => 'z:gevaar']], $geheim, $nu + $uid78);
+  eis(!empty($rGev['spoed']) && $rGev['tekst'] === $D78['GEVAAR'][$tl], "Knop Gevaar ($tl) geeft meteen noodtekst stroom");
+  eis($rGev['markup']['inline_keyboard'][0][0]['text'] === $kGif && $rGev['markup']['inline_keyboard'][0][0]['callback_data'] === 'z:gif', "Onder noodtekst stroom ($tl) staat knop voor vergiftiging");
+
+  // Tik op gif-knop -> meteen vaste giftekst
+  $rGif = zuri_verwerk(['update_id' => ++$uid78, 'callback_query' => ['id' => 'cbf' . $tl, 'from' => ['id' => $cid, 'language_code' => $tl], 'message' => ['chat' => ['id' => $cid, 'type' => 'private']], 'data' => 'z:gif']], $geheim, $nu + $uid78);
+  eis(!empty($rGif['spoed']) && $rGif['tekst'] === ak_giftekst($tl), "Knop vergiftiging ($tl) geeft meteen vaste giftekst");
+
+  // Punt 3: foto, spraakbericht, video en sticker krijgen hetzelfde antwoord als punt 1
+  foreach (['photo' => [['file_id' => 'p1']], 'voice' => ['file_id' => 'v1'], 'video' => ['file_id' => 'vid1'], 'sticker' => ['file_id' => 'st1']] as $mediaKey => $mediaVal) {
+    $rMed = zuri_verwerk(['update_id' => ++$uid78, 'message' => ['chat' => ['id' => $cid, 'type' => 'private'], 'from' => ['id' => $cid, 'language_code' => $tl], $mediaKey => $mediaVal]], $geheim, $nu + $uid78);
+    eis(strpos($rMed['tekst'], $vang) === 0 && strpos($rMed['tekst'], $onbTxt) !== false && $rMed['markup']['inline_keyboard'][1][0]['callback_data'] === 'z:gevaar',
+      "Media ($mediaKey, $tl) krijgt vangnet + onbekend + knop Gevaar");
+  }
+
+  // Punt 5: gewone knoppen blijven rustig (geen vangnet, geen Gevaar-knop)
+  $rTaak = zuri_verwerk(['update_id' => ++$uid78, 'callback_query' => ['id' => 'cbt' . $tl, 'from' => ['id' => $cid, 'language_code' => $tl], 'message' => ['chat' => ['id' => $cid, 'type' => 'private']], 'data' => 'z:taak']], $geheim, $nu + $uid78);
+  eis(strpos($rTaak['tekst'], $vang) === false && strpos(json_encode($rTaak['markup']), 'z:gevaar') === false, "Gewone taakweergave ($tl) blijft rustig zonder Gevaar-knop");
+}
+
+// Punt 4: werkt ook voor iemand zonder uitnodiging (vrije tekst, media, knop Gevaar en knop gif)
+foreach ([['9001', 'nl', 'Is er gevaar of is iemand gewond? Raak niets aan en haal nu hulp.'],
+          ['9002', 'en', 'Is there danger or is someone hurt? Touch nothing and get help now.']] as [$vreemdId, $tl, $vang]) {
+  $rVT = zuri_verwerk(['update_id' => ++$uid78, 'message' => ['chat' => ['id' => $vreemdId, 'type' => 'private'], 'from' => ['id' => $vreemdId, 'language_code' => $tl], 'text' => 'Hallo, iemand viel']], $geheim, $nu + $uid78);
+  eis(strpos($rVT['tekst'], $vang) === 0 && $rVT['markup']['inline_keyboard'][1][0]['callback_data'] === 'z:gevaar', "Vreemde vrije tekst ($tl) krijgt vangnet en knop Gevaar");
+  $rVF = zuri_verwerk(['update_id' => ++$uid78, 'message' => ['chat' => ['id' => $vreemdId, 'type' => 'private'], 'from' => ['id' => $vreemdId, 'language_code' => $tl], 'voice' => ['file_id' => 'v_stranger']]], $geheim, $nu + $uid78);
+  eis(strpos($rVF['tekst'], $vang) === 0 && $rVF['markup']['inline_keyboard'][1][0]['callback_data'] === 'z:gevaar', "Vreemde spraakbericht ($tl) krijgt vangnet en knop Gevaar");
+  $rVG = zuri_verwerk(['update_id' => ++$uid78, 'callback_query' => ['id' => 'cbvg' . $tl, 'from' => ['id' => $vreemdId, 'language_code' => $tl], 'message' => ['chat' => ['id' => $vreemdId, 'type' => 'private']], 'data' => 'z:gevaar']], $geheim, $nu + $uid78);
+  eis(!empty($rVG['spoed']) && $rVG['tekst'] === $D78['GEVAAR'][$tl] && $rVG['markup']['inline_keyboard'][0][0]['callback_data'] === 'z:gif', "Vreemde zonder uitnodiging kan op Gevaar tikken ($tl)");
+  $rVGif = zuri_verwerk(['update_id' => ++$uid78, 'callback_query' => ['id' => 'cbvf' . $tl, 'from' => ['id' => $vreemdId, 'language_code' => $tl], 'message' => ['chat' => ['id' => $vreemdId, 'type' => 'private']], 'data' => 'z:gif']], $geheim, $nu + $uid78);
+  eis(!empty($rVGif['spoed']) && $rVGif['tekst'] === ak_giftekst($tl), "Vreemde zonder uitnodiging kan op gif-knop tikken ($tl)");
+}
+
+// 14. Bewijs dat er berichten via de nep-Telegram-server gingen en nul naar Google
 $tgLog = is_file($logFile) ? file($logFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) : [];
 $aantalVerstuurd = $serverPid > 0 ? count($tgLog) : count($gevangen);
 eis($aantalVerstuurd >= 3, 'Nep-Telegram-server/vangnet ontving berichten (' . $aantalVerstuurd . ')');
 $zuriCode = file_get_contents(__DIR__ . '/../wash/zuri.php') . file_get_contents(__DIR__ . '/../wash/bot_kern.php') . file_get_contents(__DIR__ . '/../wash/bot_mensen.php');
 eis(stripos($zuriCode, 'generativelanguage.googleapis.com') === false && stripos($zuriCode, 'ak_gemini') === false, 'Zuri roept Google nul keer aan');
 
-echo "OK: $passed controles geslaagd (Zuri fase 1, 0 Google-aanroepen, he_ak*.json ongewijzigd).\n";
+echo "OK: $passed controles geslaagd (Zuri fase 1 + vangnet opdracht 78, 0 Google-aanroepen, he_ak*.json ongewijzigd).\n";
+
