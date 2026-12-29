@@ -250,6 +250,52 @@ function akp_vaste_controle($verwacht, $taal, $antwoord, $stuk) {
   return ['oordeel' => 'goed', 'reden' => 'Vaste controle goed.'];
 }
 
+define('AKP_LEZER_BRON_MAX', 12000);
+
+/* Kiest alleen de kennisblokken die bij de vraag en antwoorden passen (houdt nakijker nauwkeurig én goedkoop). */
+function akp_relevante_kennis($doel, $vraag, $antwoorden = [], $bewijs = [], $maxTekens = AKP_LEZER_BRON_MAX) {
+  $vol = ak_kennis_bouw($doel, false);
+  if ($vol === '' || strlen($vol) <= $maxTekens) return $vol;
+  $zoek = $vraag . ' ' . implode(' ', $antwoorden) . ' ' . implode(' ', $bewijs);
+  $plat = ak_plat($zoek);
+  $stop = array_flip(['het','een','van','voor','met','dat','die','dit','zijn','was','niet','maar','ook','als','bij','aan','uit','nog','wel','hoe','wat','wie','waar','kan','mag','heb','heeft','hebben','the','and','for','with','that','this','are','was','not','but','also','how','what','who','where','can','does','have','has','you','your','our']);
+  $woorden = [];
+  foreach (preg_split('/[^a-z0-9]+/', $plat) as $w) {
+    if (strlen($w) >= 3 && !isset($stop[$w])) $woorden[$w] = true;
+  }
+  $blokken = preg_split('/\n{2,}/', $vol);
+  $gescoord = [];
+  foreach ($blokken as $idx => $b) {
+    $bTrim = trim($b);
+    if ($bTrim === '') continue;
+    $bPlat = ak_plat($bTrim);
+    $eerste = strtok($bPlat, "\n");
+    $score = 0;
+    foreach ($woorden as $w => $_) {
+      if (strpos($bPlat, $w) !== false) {
+        $score += (strpos($eerste, $w) !== false) ? 3 : 1;
+      }
+    }
+    if ($score > 0) $gescoord[] = ['score' => $score, 'idx' => $idx, 'tekst' => $bTrim];
+  }
+  usort($gescoord, function ($a, $b) {
+    return $b['score'] !== $a['score'] ? ($b['score'] - $a['score']) : ($a['idx'] - $b['idx']);
+  });
+  $gekozen = [];
+  $totaal = 0;
+  foreach ($gescoord as $g) {
+    $len = strlen($g['tekst']) + 2;
+    if ($totaal + $len > $maxTekens && !empty($gekozen)) continue;
+    $gekozen[] = $g;
+    $totaal += $len;
+    if ($totaal >= $maxTekens) break;
+  }
+  usort($gekozen, function ($a, $b) { return $a['idx'] - $b['idx']; });
+  $uit = [];
+  foreach ($gekozen as $g) $uit[] = $g['tekst'];
+  return implode("\n\n", $uit);
+}
+
 function akp_gemini_oordeel($sleutel, $vraag, $taal, $verwacht, $goed, $antwoorden, $bewijs = []) {
   if ($sleutel === '' || !$antwoorden) return ['gc' => 0, 'per' => []];
   $sleutels = array_keys($antwoorden);
@@ -257,7 +303,7 @@ function akp_gemini_oordeel($sleutel, $vraag, $taal, $verwacht, $goed, $antwoord
   foreach ($sleutels as $sk) {
     if (strpos((string)$sk, 'kofi_') !== 0) { $alleKofi = false; break; }
   }
-  $bronKennis = ak_kennis_bouw($alleKofi ? 'kofi' : 'publiek', false);
+  $bronKennis = akp_relevante_kennis($alleKofi ? 'kofi' : 'publiek', $vraag, $antwoorden, $bewijs);
   $blok = "Vraag (" . $taal . "): " . $vraag . "\n"
     . "Verwacht type: " . $verwacht . "\n"
     . "Wat is goed: " . $goed . "\n\n";
@@ -265,7 +311,7 @@ function akp_gemini_oordeel($sleutel, $vraag, $taal, $verwacht, $goed, $antwoord
     $blok .= "[" . $k . "]\n" . ak_kort($a, 1800) . "\n"
       . "Bijbehorende kennis (proof): " . ak_kort($bewijs[$k] ?? '', 1200) . "\n\n";
   }
-  $sys = ($bronKennis !== '' ? "BRONKENNIS (dezelfde kennis die Ama/Kofi kreeg)\n" . $bronKennis . "\n\nEINDE BRONKENNIS\n" : '')
+  $sys = ($bronKennis !== '' ? "BRONKENNIS (relevante stukken uit de kennis die Ama/Kofi kreeg)\n" . $bronKennis . "\n\nEINDE BRONKENNIS\n" : '')
     . 'Je bent de tweede lezer voor testvragen aan Ama en Kofi (happyelectra.africa). '
     . 'Beoordeel elk antwoord (' . implode(', ', $sleutels) . ') ten opzichte van "Wat is goed". '
     . 'Geef uitsluitend geldig JSON terug met voor elke sleutel: {"oordeel":"goed|twijfel|fout","reden":"korte Nederlandse reden, max 80 tekens"}. '
@@ -433,7 +479,9 @@ function akp_kosten_schatting($items, $model) {
     $euro += ($inVol * $pBot['in'] + $inKort * $pBot['korting'] + $uit * $pBot['uit']) * AK_EURO_PER_DOLLAR / 1000000.0;
   }
   if ($lezerCalls > 0) {
-    $euro += ($lezerCalls * 900 * $pLezer['in'] + $lezerCalls * 180 * $pLezer['uit']) * AK_EURO_PER_DOLLAR / 1000000.0;
+    // Echte grootte van tweede lezer: relevante bronkennis (max AKP_LEZER_BRON_MAX tekens) + prompt/vraag/antwoord/bewijs (~1100 tokens).
+    $lezerInTok = (int)ceil(AKP_LEZER_BRON_MAX / 4) + 1100;
+    $euro += ($lezerCalls * $lezerInTok * $pLezer['in'] + $lezerCalls * 180 * $pLezer['uit']) * AK_EURO_PER_DOLLAR / 1000000.0;
   }
   return round($euro, 4);
 }

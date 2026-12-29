@@ -208,7 +208,9 @@ if (is_file($blind83Pad)) {
   }
   echo "Blinde 40 vragen opdracht 83 (tweede agent): {$b83Goed}/" . count($b83) . " goed\n";
   foreach ($b83Fout as $bf) echo "  MIST Blind83: $bf\n";
+  eis($b83Goed === count($b83), 'Alle 40 blinde zinnen opdracht 83 worden goed herkend');
 }
+eis(esy_beoordeel_tekst('i throw up after every meal', 'en')['reply_id'] === 'eating', 'Terugval hersteld: i throw up after every meal -> eating');
 
 /* 7. Privacy & isolatie: geen ruwe chat-id, geen tekst opgeslagen, he_ak.json en he_zuri.json ongewijzigd */
 $staatRaw = (string)@file_get_contents($tmpDir . '/he_esy_s.json');
