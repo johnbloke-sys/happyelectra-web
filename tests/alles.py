@@ -54,7 +54,7 @@ def regel9():
     for pad in sorted(paden):
         for nr, regel in enumerate(pad.read_text().splitlines(), 1):
             if patroon.search(regel):
-                sleutel = str(pad.relative_to(ROOT)) + ' ' + hashlib.sha256(regel.strip().encode()).hexdigest()[:16]
+                sleutel = str(pad.relative_to(ROOT)) + ' ' + hashlib.sha256(re.sub(r'([?&]v=)\d+\.\d+', r'\1#', regel.strip()).encode()).hexdigest()[:16]
                 bekend[sleutel] -= 1
                 if bekend[sleutel] < 0:
                     fout(f'{pad.relative_to(ROOT)}:{nr}', 'Controleer regel 9 van AGENTS.md')
