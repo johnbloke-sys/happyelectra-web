@@ -60,6 +60,11 @@ geld:function(){return '<h1 tabindex="-1">Geld geven</h1><p>Wilt u bijdragen? Vr
 anders:function(){return '<h1 tabindex="-1">Uw idee</h1><p>Kunt u iets goed, of wilt u iets anders doen? Vertel het John.</p>'+contact('Dag John, ik heb een idee: ')}
 };
 function st(n){return '<span class="stap">Stap '+n+' van 5</span>'}
+if(new URLSearchParams(location.search).get('van')==='geven'){
+ const terug=document.createElement('a');
+ terug.href='../?lang=nl#give-nl'; terug.textContent='◀ Terug naar de keuzes';
+ document.querySelector('footer').lastElementChild.before(terug);
+}
 function toon(f){var h=location.hash.slice(1);if(!P[h])h="";document.getElementById("m").innerHTML=P[h]();document.getElementById("fBegin").style.visibility=h?"":"hidden";window.scrollTo(0,0);if(f)document.querySelector("h1").focus({preventScroll:true})}
 window.addEventListener("hashchange",function(){toon(true)});toon(false);
 })();
