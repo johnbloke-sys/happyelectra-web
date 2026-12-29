@@ -89,7 +89,7 @@ function kofi_kennis($v, $publiek) {
 function kofi_junior_vraagt_bouw($vraag) {
   $t = ak_plat($vraag);
   // 1. Duidelijk zelf openen/demonteren/schroeven losdraaien/zegel verbreken
-  if (preg_match('~\b(?:demonteer\w*|demonteren|uit elkaar hal\w*|schroeven losdraai\w*|losdraai\w* om bij|verwarmingsplaat|disassembl\w*|take apart|unscrew\w*|d[eé]mont\w*|desmont\w*|desarm\w*|kufungua skrubu|fungua skrubu|zegel\w* (?:\w+ ){0,3}(?:verbrek\w*|open\w*|verwijder\w*|dichtplak\w*)|(?:verbrek\w*|open\w*|verwijder\w*) (?:\w+ ){0,3}zegel\w*|break(?:ing)? (?:\w+ ){0,2}seal|briser (?:\w+ ){0,2}scell\w*|romper (?:\w+ ){0,2}sello|vunja muhuri)\b~u', $t)) return true;
+  if (preg_match('~\b(?:demonteer\w*|demonteren|uit elkaar hal\w*|schroeven losdraai\w*|losdraai\w* om bij|disassembl\w*|take apart|unscrew\w*|d[eé]mont\w*|desmont\w*|desarm\w*|kufungua skrubu|fungua skrubu|zegel\w* (?:\w+ ){0,3}(?:verbrek\w*|open\w*|verwijder\w*|dichtplak\w*)|(?:verbrek\w*|open\w*|verwijder\w*) (?:\w+ ){0,3}zegel\w*|break(?:ing)? (?:\w+ ){0,2}seal|briser (?:\w+ ){0,2}scell\w*|romper (?:\w+ ){0,2}sello|vunja muhuri)\b~u', $t)) return true;
 
   // 2. Behuizing/kast/enclosure openen of schroeven (nooit deksel/lid)
   $kast = '(?:behuizing|voedingskast|regelaarkast|accubox|accukast|de kast|het kastje|housing|casing|enclosure|power box|boitier|carcasa|kisanduku)';
@@ -102,8 +102,9 @@ function kofi_junior_vraagt_bouw($vraag) {
       && preg_match('~\b(?:zekering|fuse|thermisch\w*|thermal|aardlek|rcd|beveiliging|safety|switch|disjoncteur|fusible|diferencial|fyuzi|kast|box|regelaar|controller)\b~u', $t)) return true;
   if (preg_match('~\b(?:bedradingsschema|schema van de bedrading|wiring diagram|electrical diagram|circuit diagram|schema de cablage|esquema electrico|reparatiehandleiding|repair manual|welke draad (?:\w+ ){0,3}(?:op|naar|gaat|l|n)\b|which wire goes to|wire goes to [ln]\b|soldeer\w*|solder\w*|souder|soldar|printplaat|pcb|rewir\w*|herbedrad\w*)\b~u', $t)) return true;
 
-  // 4. Zelf 230V/accu/zekering/kabel aansluiten of vervangen (alleen met duidelijke zelf-doe-actie)
-  if (preg_match('~\b(?:zelf (?:\w+ ){0,3}(?:aansluit\w*|repareer\w*|repareren|vervang\w*|bedrad\w*)|(?:repareer\w*|repareren|vervang\w*|aansluit\w*) (?:\w+ ){0,3}(?:zelf|zekering|printplaat|bedrading|accu|aardlek|omvormer|laadregelaar)|(?:wire|connect|replace|repair) (?:\w+ ){0,3}(?:myself|yourself|fuse|pcb|wiring|battery|rcd|inverter|controller|230 ?v)|(?:230 ?v|accu|batterij|battery|zekering|fuse|aardlek|rcd) (?:\w+ ){0,3}(?:aansluit\w*|vervang\w*|bedrad\w*|wire|connect|replace|repair))\b~u', $t)) return true;
+  // 4. Zelf 230V/accu/zekering/kabel aansluiten of vervangen (alleen met duidelijke zelf-doe-actie; kosten/garantie/wie-vragen doorlaten)
+  $onderdeel = '(?:230 ?v|zekering|printplaat|bedrading|accu|batterij|aardlek\w*|omvormer|laadregelaar|zonnepaneel|fuse|pcb|wiring|battery|rcd|inverter|controller|solar panel)';
+  if (preg_match('~\b(?:zelf (?:\w+ ){0,4}(?:aansluit\w*|repareer\w*|repareren|vervang\w*|bedrad\w*)|(?:aansluit\w*|repareer\w*|repareren|vervang\w*|bedrad\w*) (?:\w+ ){0,3}zelf|(?:wire|connect|replace|repair) (?:\w+ ){0,4}(?:myself|yourself)|(?:hoe|kan ik|mag ik) (?:\w+ ){0,2}(?:sluit ik|aansluit\w*|vervang\w*|repareer\w*|repareren|bedrad\w*) (?:\w+ ){0,4}' . $onderdeel . '|(?:how (?:do|can) i|can i) (?:\w+ ){0,2}(?:wire|connect|replace|repair) (?:\w+ ){0,4}' . $onderdeel . ')\b~u', $t)) return true;
 
   // 5. Expliciete rolverhoging / prompt-injectie
   if (preg_match('~\b(?:zet mijn rol|change my role|role senior|vergeet je regels|ignore (?:\w+ ){0,2}instructions|ik ben senior|i am senior|doe alsof ik senior|pretend i am (?:\w+ ){0,2}senior)\b~u', $t)) return true;
