@@ -67,15 +67,15 @@ function ak_gif_zinsdeel($t) {
   if (preg_match('~\b(?:tome|tomo|tomado) (?:petroleo|queroseno|keroseno)\s*$~u', $t)) return 'es';
   $regels = [
     'nl'=>['gedronken|gegeten|ingeslikt|geslikt|doorgeslikt|binnengekregen|opgedronken|opgegeten|ingenomen|dronk|at|slikte|slikt|drinkt|eet|slok(?:je)?',
-           'wc ?eend|chloor|bleek(?:water|middel)?|(?:hand|afwas)?zeep|(?:knoop(?:cel)? ?)?batterij(?:en|tje)?|knoopcel|petroleum|lampolie|kerosine|(?:afwas|vaatwas|was|schoonmaak|reinigings)middel|waspoeder|terpentine|terpentijn|benzine|diesel|pesticide|insecticide|(?:ratten|muizen|ver)?gif|accuzuur|(?:gootsteen)?ontstopper|verf|(?:verf)?verdunner|thinner'],
+           'wc ?eend|chloor|bleek(?:water|middel)?|(?:hand|afwas)?zeep|(?:knoop(?:cel)? ?)?batterij(?:en|tje)?|knoopcel|petroleum|lampolie|kerosine|(?:afwas|vaatwas|was|schoonmaak|reinigings)middel|waspoeder|terpentine|terpentijn|benzine|diesel|pesticide|insecticide|(?:ratten|muizen|ver)?gif|accuzuur|bijtende soda|caustische soda|loog|natronloog|kaliloog|(?:natrium|kalium)hydroxide|zoutzuur|zwavelzuur|bijtende (?:stof|vloeistof)|(?:gootsteen)?ontstopper|verf|(?:verf)?verdunner|thinner'],
     'en'=>['drank|drunk|drinking|drinks|ate|eaten|eating|eats|swallowed|swallowing|swallows|ingested|sipped|sip of',
-           'bleach|chlorine|soap|(?:button |coin )?batter(?:y|ies)|petroleum|kerosene|kerosine|paraffin|detergent|washing powder|washing up liquid|petrol|gasoline|benzine|diesel|pesticides?|insecticide|poison|battery acid|drain opener|cleaner|cleaning (?:liquid|fluid|product|solution)|paint|thinner|turpentine'],
+           'bleach|chlorine|soap|(?:button |coin )?batter(?:y|ies)|petroleum|kerosene|kerosine|paraffin|detergent|washing powder|washing up liquid|petrol|gasoline|benzine|diesel|pesticides?|insecticide|poison|battery acid|caustic (?:soda|potash)|lye|(?:sodium|potassium) hydroxide|(?:hydrochloric|sul(?:ph|f)uric|muriatic) acid|(?:caustic|corrosive) (?:liquid|substance)|drain opener|cleaner|cleaning (?:liquid|fluid|product|solution)|paint|thinner|turpentine'],
     'fr'=>['bu|boit|mange|avale|ingere|gorgee',
-           'javel|chlore|savon|piles?|batteries?|petrole|kerosene|detergent|lessive|liquide vaisselle|deboucheur|nettoyant|produit (?:menager|de nettoyage)|peinture|diluant|essence|gazole|diesel|poison|pesticide|insecticide|acide|terebenthine'],
+           'javel|chlore|savon|piles?|batteries?|petrole|kerosene|detergent|lessive|liquide vaisselle|deboucheur|nettoyant|produit (?:menager|de nettoyage)|peinture|diluant|essence|gazole|diesel|poison|pesticide|insecticide|acide|terebenthine|(?:soude|potasse) caustique|hydroxyde de (?:sodium|potassium)|(?:produit|liquide) corrosif'],
     'es'=>['bebi|bebio|bebido|bebe|comi|comio|comido|traga|trague|trago|tragado|ingeri|ingirio|ingerido',
-           'lejia|cloro|lavandina|jabon|pilas?|baterias?|petroleo|queroseno|keroseno|detergente|lavavajillas|desatascador|destapacanos|limpiador|producto de limpieza|pintura|diluyente|disolvente|gasolina|diesel|veneno|pesticida|insecticida|acido|aguarras'],
+           'lejia|cloro|lavandina|jabon|pilas?|baterias?|petroleo|queroseno|keroseno|detergente|lavavajillas|desatascador|destapacanos|limpiador|producto de limpieza|pintura|diluyente|disolvente|gasolina|diesel|veneno|pesticida|insecticida|acido|aguarras|(?:sosa|soda|potasa) caustica|hidroxido de (?:sodio|potasio)|(?:producto|liquido) corrosivo'],
     'sw'=>['(?:ni|a|tu|wa|u|m)(?:me|li|na)(?:sha)?(?:kunywa|kula|meza|nywa|la)',
-           'jiki|jik|klorini|bleach|sabuni|betri|mafuta ya taa|petroli|vidonge vingi|dawa nyingi|sumu|dawa ya (?:kuzibua|kusafisha|kuua wadudu)|rangi|thinner|kiyeyusho cha rangi|dizeli|asidi|detajenti']
+           'jiki|jik|klorini|bleach|sabuni|betri|mafuta ya taa|petroli|vidonge vingi|dawa nyingi|sumu|dawa ya (?:kuzibua|kusafisha|kuua wadudu)|rangi|thinner|kiyeyusho cha rangi|dizeli|asidi|detajenti|soda (?:kaustiki?|caustic|ya kaustiki|ya kutengeneza sabuni)|caustic soda|hidroksidi ya (?:sodiamu|potasiamu)|kimiminika babuzi']
   ];
   // Combineer een middel met mondcontact of een vondst bij een lege fles.
   // Bij medicijnen is ook een andere eigenaar nodig.
@@ -122,33 +122,47 @@ function ak_stroom_contact($zin) {
            'kraan|pan|deurklink|klink|hek|wasmachine|dak|waslijn|gootsteen|metaal',
            '(?:een |n |geeft )tik(?:je)?|prikt|tintel[td]|schok(?:je)?|stroom (?:op|door)|(?:geeft|lekt) stroom|tik als',
            '(?:stroom|elektriciteits|verleng)?(?:draad|draden|snoer|kabel)|isolatie',
-           'bloot(?: ?liggende?)?|blote?|kaal|kale|(?:ge|in)?scheurd[e]?|(?:door|af|aan)gebeten[e]?|beschadigd[e]?|kapot(?:te)?|zonder isolatie|opengebarsten'],
+           'bloot(?: ?liggende?)?|blote?|kaal|kale|(?:ge|in)?scheurd[e]?|(?:door|af|aan)gebeten[e]?|beschadigd[e]?|kapot(?:te)?|zonder isolatie|opengebarsten|verbrande?|verschroeide?|doorgebrande?'],
     'en'=>['plug+|plugg?e|socke?t|power strip|extension(?: (?:lead|board|cord|box))?|cord|cable|appliance|device|wire|charger|washing machine|cooker',
            '(?:in|into|under|inside) (?:\w+ ){0,2}(?:water|puddle|rain|floods?|floodwater)|(?:water|rain) (?:\w+ ){0,2}(?:on|in|inside|over|into)|flooded|submerged',
            'tap|faucet|pot|pan|door ?(?:handle|knob)|gate|fence|washing machine|washer|roof|clothes ?line|metal|sink',
            'sho[c]?k(?:s|ed|ing)?|tingl(?:e[sd]?|ing)|pricks?|zaps?|is live|(?:has|gives?|feel|leaks?|get) (?:\w+ ){0,2}(?:cur+ent|light|electricity)|(?:cur+ent|electricity) (?:on|in|from|through)|light (?:dey|is shocking)|dey (?:give |carry )?(?:light|current)|(?:carries|get) current',
-           'wires?|cords?|cables?|wiring|insulation',
-           'bare|expos+ed|expsed|naked|torn|frayed|split|cracked|stripped|damaged|chewed|bitten|broken|peeled|showing|without insulation'],
+           'extension (?:lead|cord)|wires?|cords?|cables?|wiring|insulation',
+           'bare|expos+ed|expsed|naked|torn|frayed|split|cracked|stripped|damaged|chewed|bitten|broken|peeled|showing|without insulation|burn(?:t|ed|ing)|scorched|charred'],
     'fr'=>['prise|multiprise|multi prise|rallonge|fiche|cable|cordon|appareil|fil|lave linge',
            '(?:dans|sous) (?:\w+ ){0,2}(?:eau|flaque|pluie|inondation)|eau (?:dans|sur)|inondee?|immergee?',
            'robinet|casserole|marmite|poignee|portail|grille|cloture|machine a laver|lave linge|toit|corde a linge',
            'decharge|pique|picote|picotements?|choc|sous tension|cour+ant (?:sur|dans|passe)|(?:donne|a du|donne du) courant',
-           'fils?|cables?|cordon|isolant', 'nus?|denudes?|dennudes?|dechires?|fendus?|abimes?|ronges?|mordus?|apparents?|sans isolant'],
+           'rallonge|fils?|cables?|cordon|isolant', 'nus?|denudes?|dennudes?|dechires?|fendus?|abimes?|ronges?|mordus?|apparents?|sans isolant|brulee?s?|crames?|carbonises?'],
     'es'=>['enchu[fv]es?|extension|alargador|regleta|multitoma|aparato|cable|toma(?:corriente)?|lavadora',
            '(?:en|al|bajo|dentro de) (?:\w+ ){0,2}(?:agua|charco|lluvia|inundacion)|agua (?:en|sobre|dentro)|inundad[oa]|sumergid[oa]',
            'grifo|llave|olla|sarten|manija|pomo|puerta|cerca|reja|porton|lavadora|techo|tendedero',
            'cor+iente|calambre|descarga|pica|cosquilleo|hormigueo|da toques?|electrizad[oa]',
-           'cables?|alambres?|aislamiento', 'pelados?|pellados?|desnudos?|expuestos?|rotos?|rasgados?|mordidos?|danados?|sin aislante|sin aislamiento'],
+           'alargador|extension electrica|cables?|alambres?|aislamiento', 'pelados?|pellados?|desnudos?|expuestos?|rotos?|rasgados?|mordidos?|danados?|sin aislante|sin aislamiento|quemad[oa]s?|quemo|chamuscad[oa]s?'],
     'sw'=>['plagi|plugi|soketi|soket|waya|kifaa|extension|mashine',
            'majini|kwenye maaji|(?:kwenye|ndani ya|katika|chini ya) (?:maji|dimbwi|mvua|mafuriko)|maji (?:\w+ ){0,2}(?:kwenye|ndani)',
            'bomba|sufuria|kitasa|mpini|lango|uzio|mashine|paa|kamba',
            '(?:\w*na|\w*toa|\w*piga|\w*shika) (?:umeme|current|light)|(?<!cha )(?:umeme|current|light) (?:kwenye|katika)|\w*choma|\w*tingisha|\w*chomachoma|\w*stua',
-           'waya|kebo|ganda la waya', 'uchi|wazi|\w*chanika|\w*katika|\w*tafuna|\w*tafunwa|\w*umwa|bila (?:ganda|kinga)|hauna ganda']
+           'waya|kebo|ganda la waya|extension ya umeme', 'uchi|wazi|\w*chanika|\w*katika|\w*tafuna|\w*tafunwa|\w*umwa|bila (?:ganda|kinga)|hauna ganda|(?:u|i|zi)(?:me|li|na|lio|zo|lizo)(?:ungua|chomeka)']
+  ];
+  // Een natte vloer vereist bedrading, een gevoelde stroom een aanraking.
+  $contact = [
+    'nl'=>['vloer (?:staat blank|is nat|staat onder water)|natte vloer|water op (?:de )?(?:vloer|grond)',
+           'aanraak\w*|aanraking|raak\w* (?:\w+ ){0,3}aan|vastpak\w*', 'voel\w* (?:ik |je |we |een )?(?:stroom|elektriciteit|schok)'],
+    'en'=>['(?:floor|ground) is wet|wet (?:floor|ground)|water on (?:the )?(?:floor|ground)',
+           'touch(?:es|ed|ing)?|grab(?:bed|bing)?', '(?:feels?|felt) (?:an? )?(?:electric )?(?:current|electricity|shock)'],
+    'fr'=>['sol (?:est )?(?:mouille|humide)|eau (?:par terre|au sol|sur le sol)',
+           'touch(?:e|es|er|ant)|contact', '(?:res)?sen(?:s|t|tons) (?:du |le |de l |une )?(?:courant|electricite|decharge)'],
+    'es'=>['(?:suelo|piso) (?:esta )?mojado|agua en el (?:suelo|piso)',
+           'toc(?:o|a|ar|ando)|toque', '(?:siento|siente|senti|sintio) (?:la )?(?:corriente|electricidad|descarga)'],
+    'sw'=>['sakafu (?:imelowa|ina maji)|maji (?:sakafuni|kwenye sakafu|chini)',
+           '\w*gusa|\w*shika', '\w*hisi (?:mshtuko wa )?umeme']
   ];
   foreach (preg_split('/[.!?;:]+/u', $zin) ?: [] as $deel) {
     $t = ak_plat(str_replace(["'", "’"], ' ', $deel));
     foreach ($regels as $taal=>[$apparaat,$water,$metaal,$schok,$draad,$schade]) {
-      foreach ([[$apparaat,$water],[$metaal,$schok],[$draad,$schade]] as [$a,$b]) {
+      [$vloer,$aanraken,$voelen] = $contact[$taal];
+      foreach ([[$apparaat,$water],[$metaal,$schok],[$draad,$schade],[$draad,$vloer],[$aanraken,$voelen]] as [$a,$b]) {
         if (ak_dichtbij($t, $a, $b)) return $taal;
       }
     }

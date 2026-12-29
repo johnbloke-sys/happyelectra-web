@@ -23,6 +23,16 @@ function lees_test($zin, $wa = false, $coach = 'ama', $veld = 'text') {
   return $v;
 }
 
+// Gewone vragen en meldingen met woorden uit de noodzinnen.
+$alledaags = [
+  'De vloer staat blank in de kelder', 'De verlengkabel ligt op de vloer', 'Ik raak het hek aan', 'Waar koop ik bijtende soda?', 'Ik heb een glas soda gedronken', 'Het brood is verbrand',
+  'The floor is wet today', 'Can I borrow an extension cord?', 'I feel cold when I touch the gate', 'She drank soda with ice', 'How do I store caustic soda?', 'I burnt the toast',
+  'Le sol est mouillé', 'La rallonge est trop courte', 'Je touche la clôture', 'Où ranger la soude caustique ?', 'Elle a bu du soda', 'Le riz a brûlé',
+  'El suelo está mojado', 'Necesito un cable largo', 'Al tocar la mesa siento frío', '¿Dónde guardo la sosa cáustica?', 'Bebió una soda', 'Se quemó el arroz',
+  'Kuna maji sakafuni', 'Waya ni mrefu sana', 'Nikigusa mlango nahisi baridi', 'Soda kaustiki inauzwa wapi?', 'Alikunywa soda ya machungwa', 'Mkate umeungua'
+];
+foreach ($alledaags as $zin) controle(ak_gevaar($zin) === '', $zin);
+
 // Controleer ook de taal en de keuze tussen giftekst en stroomtekst.
 $contact = [
   'nl'=>[['Ze heeft mijn medicijnen geslikt','Mijn dochter heeft insectengif gegeten','Hij slikte onkruidgif','Zeep in de mond','Ik vond mijn kind met een lege fles chloor','Ik nam medicijnen van een ander'],
@@ -36,6 +46,21 @@ $contact = [
   'sw'=>[['Amekula dawa ya panya','Nimemeza dawa ya mtu mwingine','Jik mdomoni'],
          ['Kifaa kiko majini','Kitasa kina umeme','Waya uko wazi']]
 ];
+$rondeTwee = [
+  'nl'=>[['Ze dronk bijtende soda','Ik heb zoutzuur ingeslikt'],
+         ['de vloer staat blank en de verlengkabel ligt erin','als ik het hek aanraak voel ik stroom','De draad is verbrand','Het snoer ligt op de natte vloer']],
+  'en'=>[['She drank the caustic soda by mistake','He swallowed sodium hydroxide'],
+         ['The floor is wet and the extension cord is lying there','I feel electricity when I touch the fridge','The wire is burnt','A burned power cord']],
+  'fr'=>[['Elle a bu de la soude caustique','Il a avalé de la potasse caustique'],
+         ['Le sol est mouillé et la rallonge traîne dessus','Je sens du courant quand je touche le frigo','Le fil a brûlé','Un câble brûlé']],
+  'es'=>[['Bebió soda cáustica','Tragó hidróxido de sodio'],
+         ['El suelo está mojado y hay un cable encima','Siento corriente al tocar la nevera','El alambre se quemó','Un cable quemado']],
+  'sw'=>[['Amekunywa soda kaustiki','Nimemeza hidroksidi ya sodiamu'],
+         ['Sakafu imelowa na waya uko hapo','Nikigusa mlango nahisi umeme','waya umeungua','Kebo imeungua']]
+];
+foreach ($rondeTwee as $taal=>$groepen) foreach ($groepen as $i=>$zinnen) {
+  $contact[$taal][$i] = array_merge($contact[$taal][$i], $zinnen);
+}
 foreach ($contact as $taal=>$groepen) foreach ($groepen as $gifgroep=>$zinnen) {
   foreach ($zinnen as $zin) {
     $soort = ak_gevaar($zin,$gevonden,$gif);
