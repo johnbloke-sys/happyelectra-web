@@ -195,9 +195,7 @@ function ak_stroom_contact($zin) {
     $t = ak_plat(str_replace(["'", "’"], ' ', $deel));
     foreach ($regels as $taal=>[$apparaat,$water,$metaal,$schok,$draad,$schade]) {
       [$vloer,$aanraken,$voelen] = $contact[$taal];
-      [$extra,$gevoel,$hitte,$bereikt,$zuur,$huid] = $signalen[$taal];
-      // De stof en de plek op het lichaam kunnen verder uit elkaar staan.
-      if (ak_dichtbij($t, $zuur, $huid, 7)) return $taal;
+      [$extra,$gevoel,$hitte,$bereikt] = $signalen[$taal];
       $waterApparaat = $apparaat.'|'.$extra.'|'.$draad;
       // Een ketel met water is normaal, een smeltende ketel niet.
       $ketels = ['nl'=>'ketels?', 'en'=>'kettles?', 'fr'=>'bouilloires?', 'es'=>'hervidores?', 'sw'=>'birika'];
@@ -210,6 +208,29 @@ function ak_stroom_contact($zin) {
                 [$waterApparaat,$water],[$metaal,$schok],[$draad,$schade],[$draad,$vloer],[$aanraken,$voelen]] as [$a,$b]) {
         if (ak_dichtbij($t, $a, $b)) return $taal;
       }
+    }
+  }
+  return '';
+}
+
+// Bijtende stof of accuzuur op huid of in ogen: direct spoelen (eigen tekst ZUUR).
+function ak_zuur_contact($zin) {
+  $regels = [
+    'nl' => ['accu ?zuur|batterijzuur|bijtende (?:stof|vloeistof|soda)|caustische soda|zwavelzuur|zoutzuur|loog|natronloog|kaliloog|zuur',
+             'huid|hand\w*|oog|ogen|gezicht|vinger\w*|arm\w*|been|benen|voet\w*'],
+    'en' => ['battery fluid|battery acid|caustic (?:soda|potash)|corrosive (?:liquid|substance)|(?:hydrochloric|sul(?:ph|f)uric) acid|lye|acid',
+             'skin|hands?|eyes?|face|fingers?|arms?|feet|foot|legs?'],
+    'fr' => ['acide|soude caustique|potasse caustique|(?:produit|liquide) corrosif',
+             'peau|mains?|oeil|yeux|visage|doigts?|bras|jambes?|pieds?'],
+    'es' => ['acido|(?:sosa|soda|potasa) caustica|(?:liquido|producto) corrosivo',
+             'piel|manos?|ojos?|cara|dedos?|brazos?|piernas?|pies?'],
+    'sw' => ['asidi|tindikali|soda (?:kaustiki?|caustic)|kimiminika babuzi',
+             'ngozi|mkononi|mikono|mkono|jicho|macho|machoni|usoni|uso|vidole|mguu|miguu']
+  ];
+  foreach (preg_split('/[.!?;:]+/u', $zin) ?: [] as $deel) {
+    $t = ak_plat(str_replace(["'", "’", "‘"], ' ', $deel));
+    foreach ($regels as $taal => [$zuur, $huid]) {
+      if (ak_dichtbij($t, $zuur, $huid, 7)) return $taal;
     }
   }
   return '';
@@ -282,6 +303,7 @@ function ak_gevaar($s, &$taal = '', &$gif = false) {
   $taal = ak_vergiftiging($s);
   $gif = $taal !== '';
   if ($gif) return 'nood';
+  if (($taal = ak_zuur_contact($s)) !== '') return 'zuur';
   $w = '(?:\w+ ){0,4}'; // hooguit vier woorden ertussen
   $zelf = [ // iemand wil niet meer leven, of wordt bedreigd
     'nl' => ['(?:niet|geen zin) meer (?:leven|te leven)', 'klaar met (?:het |mijn )?leven', 'niet meer zitten', '(?:mezelf|mijzelf) ' . $w . '(?:pijn|iets aan|van kant)', '(?:eind|einde) aan (?:mijn leven|alles|te )?mak', 'ik wil dood', 'zelfmoord', '(?:bedreigt|bedreigen|bedreigd|slaat|slaan|mishandelt) (?:mij|me)\b', '(?:word|ben|werd) ' . $w . '(?:bedreigd|geslagen|mishandeld)', 'geweld thuis'],
@@ -360,6 +382,7 @@ function ak_gevaar($s, &$taal = '', &$gif = false) {
 
 function ak_noodtekst($D, $soort, $taal) {
   $L = in_array($taal, ['nl', 'en', 'fr', 'es', 'sw'], true) ? $taal : 'en';
+  if ($soort === 'zuur') return isset($D['ZUUR'][$L]) ? $D['ZUUR'][$L] : ($D['ZUUR']['en'] ?? '');
   if ($soort === 'brand') return isset($D['BRAND'][$L]) ? $D['BRAND'][$L] : ($D['BRAND']['en'] ?? '');
   if ($soort === 'stroom_brand') {
     $g = isset($D['GEVAAR'][$L]) ? $D['GEVAAR'][$L] : ($D['GEVAAR']['en'] ?? '');

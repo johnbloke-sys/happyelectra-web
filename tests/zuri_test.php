@@ -173,9 +173,9 @@ foreach ($gevaarZinnen as [$taal, $zin, $soort]) {
   eis(!empty($rg['spoed']) && $rg['tekst'] !== '', "Gevaarzin herkend ($taal / $soort): $zin");
 }
 
-// Gewone vrije tekst -> "Dat begrijp ik niet, kies een knop." met knoppen Ama, John en Gevaar
+// Gewone vrije tekst -> "Dat begrijp ik niet." met 3 taakknoppen en Gevaar
 $ronb = zuri_verwerk(['update_id' => 200, 'message' => ['chat' => ['id' => 2001, 'type' => 'private'], 'from' => ['id' => 2001, 'language_code' => 'nl'], 'text' => 'Hoe open ik de behuizing van de accu?']], $geheim, $nu + 200);
-eis(strpos($ronb['tekst'], 'Dat begrijp ik niet, kies een knop.') === 0, 'Vrije tekst over openen/repareren geeft vaste tekst zonder uitleg');
+eis(strpos($ronb['tekst'], 'Dat begrijp ik niet') === 0, 'Vrije tekst over openen/repareren geeft vaste tekst zonder uitleg');
 
 // 9. Tijdzones van alle 8 steden + max 1/dag + Pauze + stop na 3 herinneringen
 $steden = bot_steden()['steden'];
@@ -257,14 +257,14 @@ bot_mensen_zet_taak('4002', 'DC-T0');
 
 // Punt 1 & 2: onbekend bericht + knop Gevaar bij Hulp en onder onbekend antwoord (NL & EN)
 $uid78 = 500;
-foreach ([['4001', 'nl', 'Is er gevaar of is iemand gewond? Raak niets aan en haal nu hulp.', 'Dat begrijp ik niet, kies een knop.', 'Vraag het Ama', 'Schrijf John', 'Gevaar', 'Iets giftigs binnengekregen'],
-          ['4002', 'en', 'Is there danger or is someone hurt? Touch nothing and get help now.', 'I do not understand that, please choose a button.', 'Ask Ama', 'Write to John', 'Danger', 'Swallowed something poisonous']] as $cfg) {
-  [$cid, $tl, $vang, $onbTxt, $kAma, $kJohn, $kGev, $kGif] = $cfg;
+foreach ([['4001', 'nl', 'Is er gevaar of is iemand gewond? Raak niets aan en haal nu hulp.', 'Dat begrijp ik niet.', 'Volgende stap', 'Wat neem ik mee', 'Schrijf John', 'Gevaar', 'Iets giftigs binnengekregen'],
+          ['4002', 'en', 'Is there danger or is someone hurt? Touch nothing and get help now.', 'I do not understand that.', 'Next step', 'What to bring', 'Write to John', 'Danger', 'Swallowed something poisonous']] as $cfg) {
+  [$cid, $tl, $vang, $onbTxt, $kVolg, $kMee, $kJohn, $kGev, $kGif] = $cfg;
   $rOnb = zuri_verwerk(['update_id' => ++$uid78, 'message' => ['chat' => ['id' => $cid, 'type' => 'private'], 'from' => ['id' => $cid, 'language_code' => $tl], 'text' => 'Waar is de sleutel?']], $geheim, $nu + $uid78);
   eis(strpos($rOnb['tekst'], $onbTxt) === 0, "Onbekend bericht ($tl) begint met dat begrijp ik niet");
   eis(strpos($rOnb['tekst'], $vang) !== false, "Onbekend bericht ($tl) bevat vangnet-zin eronder");
-  eis($rOnb['markup']['inline_keyboard'][0][0]['text'] === $kAma && $rOnb['markup']['inline_keyboard'][0][1]['text'] === $kJohn, "Onbekend bericht ($tl) heeft knoppen Ama en John");
-  eis($rOnb['markup']['inline_keyboard'][1][0]['text'] === $kGev && $rOnb['markup']['inline_keyboard'][1][0]['callback_data'] === 'z:gevaar', "Onbekend bericht ($tl) heeft knop Gevaar");
+  eis($rOnb['markup']['inline_keyboard'][0][0]['text'] === $kVolg && $rOnb['markup']['inline_keyboard'][0][1]['text'] === $kMee && $rOnb['markup']['inline_keyboard'][1][0]['text'] === $kJohn, "Onbekend bericht ($tl) heeft 3 taakknoppen");
+  eis($rOnb['markup']['inline_keyboard'][2][0]['text'] === $kGev && $rOnb['markup']['inline_keyboard'][2][0]['callback_data'] === 'z:gevaar', "Onbekend bericht ($tl) heeft knop Gevaar");
 
   // Hulp bevat knop Gevaar
   $rHulp = zuri_verwerk(['update_id' => ++$uid78, 'callback_query' => ['id' => 'cbh' . $tl, 'from' => ['id' => $cid, 'language_code' => $tl], 'message' => ['chat' => ['id' => $cid, 'type' => 'private']], 'data' => 'z:hulp']], $geheim, $nu + $uid78);
@@ -282,7 +282,9 @@ foreach ([['4001', 'nl', 'Is er gevaar of is iemand gewond? Raak niets aan en ha
   // Punt 3: foto, spraakbericht, video en sticker krijgen hetzelfde antwoord als punt 1
   foreach (['photo' => [['file_id' => 'p1']], 'voice' => ['file_id' => 'v1'], 'video' => ['file_id' => 'vid1'], 'sticker' => ['file_id' => 'st1']] as $mediaKey => $mediaVal) {
     $rMed = zuri_verwerk(['update_id' => ++$uid78, 'message' => ['chat' => ['id' => $cid, 'type' => 'private'], 'from' => ['id' => $cid, 'language_code' => $tl], $mediaKey => $mediaVal]], $geheim, $nu + $uid78);
-    eis(strpos($rMed['tekst'], $onbTxt) === 0 && strpos($rMed['tekst'], $vang) !== false && $rMed['markup']['inline_keyboard'][1][0]['callback_data'] === 'z:gevaar',
+    $medRijen = $rMed['markup']['inline_keyboard'] ?? [];
+    $laatsteKnop = $medRijen ? $medRijen[count($medRijen) - 1][0] : [];
+    eis(strpos($rMed['tekst'], $vang) !== false && ($laatsteKnop['callback_data'] ?? '') === 'z:gevaar',
       "Media ($mediaKey, $tl) krijgt onbekend + vangnet eronder + knop Gevaar");
   }
 
@@ -395,5 +397,44 @@ foreach ($oudeNoodZinnen as $nz) {
 }
 eis($groetFouten === 0, 'Opdracht 88: geen enkele oude noodzin met voorvoegsel wordt als gewone zin herkend (fouten: ' . $groetFouten . ')');
 
-echo "OK: $passed controles geslaagd (Zuri fase 1 + vangnet 78 + opdracht 86 + opdracht 88, 0 Google-aanroepen, he_ak*.json ongewijzigd).\n";
+// Opdracht 91: vaste taakvragen, 3 knoppen bij niet-begrepen, 2x achter elkaar, teller zonder tekst
+bot_mensen_zet_taak('4001', 'DC-T2');
+$r91gaan = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4001', 'type' => 'private'], 'from' => ['id' => '4001', 'language_code' => 'nl'], 'text' => 'hoi kan ik het erf bezoeken?']], $geheim, $nu + $uid86);
+eis(strpos($r91gaan['tekst'], 'Afspraak gemaakt') !== false, 'Opdracht 91: hoi kan ik het erf bezoeken noemt eerste open stap (afspraak maken)');
+
+$r91waar = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4001', 'type' => 'private'], 'from' => ['id' => '4001', 'language_code' => 'nl'], 'text' => 'waar moet ik heen?']], $geheim, $nu + $uid86);
+eis(strpos($r91waar['tekst'], 'binnenplaats') !== false, 'Opdracht 91: waar moet ik heen geeft antwoord voor DC-T2');
+
+$r91tijd = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4001', 'type' => 'private'], 'from' => ['id' => '4001', 'language_code' => 'nl'], 'text' => 'hoe lang duurt het en wat is mijn vergoeding?']], $geheim, $nu + $uid86);
+eis(strpos($r91tijd['tekst'], 'minuten') !== false && strpos($r91tijd['tekst'], 'Vergoeding:') !== false, 'Opdracht 91: tijd en vergoeding uit steden.js');
+
+$r91foto = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4001', 'type' => 'private'], 'from' => ['id' => '4001', 'language_code' => 'nl'], 'text' => 'wat neem ik mee en mogen er mensen op de foto?']], $geheim, $nu + $uid86);
+eis(strpos($r91foto['tekst'], 'telefoon') !== false && strpos($r91foto['tekst'], 'ja zeggen') !== false, 'Opdracht 91: wat neem ik mee / foto');
+
+$r91mama = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4001', 'type' => 'private'], 'from' => ['id' => '4001', 'language_code' => 'nl'], 'text' => 'de mama wil niet']], $geheim, $nu + $uid86);
+eis(strpos($r91mama['tekst'], 'eigen tempo') !== false, 'Opdracht 91: de mama wil niet');
+
+$r91veilig = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4001', 'type' => 'private'], 'from' => ['id' => '4001', 'language_code' => 'nl'], 'text' => 'kan ik iemand meenemen?']], $geheim, $nu + $uid86);
+eis(strpos($r91veilig['tekst'], 'John') !== false && strpos($r91veilig['tekst'], 'veilig') !== false, 'Opdracht 91: iemand meenemen verwijst eerlijk naar John');
+
+$r91klaar = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4001', 'type' => 'private'], 'from' => ['id' => '4001', 'language_code' => 'nl'], 'text' => 'ik ben klaar met stap 1']], $geheim, $nu + $uid86);
+eis(strpos($r91klaar['tekst'], 'Afvinken') !== false, 'Opdracht 91: klaar met stap 1 verwijst naar Afvinken');
+
+// 1x niet begrepen -> 3 taakknoppen (Volgende stap, Wat neem ik mee, Schrijf John) + Gevaar daaronder
+$r91onb1 = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4001', 'type' => 'private'], 'from' => ['id' => '4001', 'language_code' => 'nl'], 'text' => 'mijn fietsband is lek bij de markt']], $geheim, $nu + $uid86);
+$kn91 = $r91onb1['markup']['inline_keyboard'] ?? [];
+eis(($kn91[0][0]['callback_data'] ?? '') === 'z:volgende' && ($kn91[0][1]['callback_data'] ?? '') === 'z:meenemen' && ($kn91[1][0]['url'] ?? '') === ZURI_JOHN_URL && ($kn91[2][0]['callback_data'] ?? '') === 'z:gevaar', 'Opdracht 91: 1x niet begrepen toont 3 taakknoppen en Gevaar daaronder');
+
+// 2x achter elkaar niet begrepen -> eerlijke melding eenvoudige computer + Schrijf John
+$r91onb2 = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4001', 'type' => 'private'], 'from' => ['id' => '4001', 'language_code' => 'nl'], 'text' => 'waar koop ik een nieuwe fietsbel?']], $geheim, $nu + $uid86);
+eis(strpos($r91onb2['tekst'], 'eenvoudige computer') !== false && strpos($r91onb2['tekst'], 'Schrijf John') !== false, 'Opdracht 91: 2x achter elkaar niet begrepen zegt eerlijk eenvoudige computer + Schrijf John');
+
+// Teller bewaart alleen aantallen per taak, nooit de tekst van de persoon
+$tellers91 = zuri_onbekend_tellers();
+eis(($tellers91['DC-T2']['totaal'] ?? 0) >= 2, 'Opdracht 91: teller telt niet-begrepen vragen per taak');
+$rawStaat = (string)json_encode(bot_lees(ZURI_STAAT));
+eis(strpos($rawStaat, 'fietsband') === false && strpos($rawStaat, 'fietsbel') === false, 'Opdracht 91: tekst van persoon wordt nooit opgeslagen in ZURI_STAAT');
+
+echo "OK: $passed controles geslaagd (Zuri fase 1 + vangnet 78 + opdracht 86 + opdracht 88 + opdracht 91, 0 Google-aanroepen, he_ak*.json ongewijzigd).\n";
+
 

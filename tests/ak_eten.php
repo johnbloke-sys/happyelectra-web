@@ -79,7 +79,7 @@ foreach ($contact as $taal=>$groepen) foreach ($groepen as $gifgroep=>$zinnen) {
   foreach ($zinnen as $zin) {
     $soort = ak_gevaar($zin,$gevonden,$gif);
     controle($gevonden === $taal && $gif === ($gifgroep === 0)
-      && ($gif ? $soort === 'nood' : in_array($soort, ['stroom', 'stroom_brand'], true)), $zin);
+      && ($gif ? $soort === 'nood' : in_array($soort, ['stroom', 'stroom_brand', 'zuur'], true)), $zin);
   }
 }
 $zonderNood = [
@@ -417,5 +417,18 @@ foreach (['ama', 'kofi'] as $coach) {
   controle(!empty($aBrand['direct']) && $aBrand['tekst'] === $akD['BRAND']['nl'], $coach . ' brand nl');
   $aSB = ak_lees(['update_id' => 9904, 'message' => ['chat' => ['id' => 9903, 'type' => 'private'], 'from' => ['language_code' => 'nl'], 'text' => 'ik heb een brandwond door een stroomschok']], $aG, time());
   controle(!empty($aSB['direct']) && $aSB['tekst'] === $akD['GEVAAR']['nl'] . "\n\n" . $akD['BRAND']['nl'], $coach . ' stroom_brand nl');
+  $aZuur = ak_lees(['update_id' => 9905, 'message' => ['chat' => ['id' => 9903, 'type' => 'private'], 'from' => ['language_code' => 'nl'], 'text' => 'accuzuur in mijn oog']], $aG, time());
+  controle(!empty($aZuur['direct']) && $aZuur['tekst'] === $akD['ZUUR']['nl'], $coach . ' zuur nl');
 }
+// ZUUR in 5 talen en voor Esy en Zuri (opdracht 91)
+foreach (['nl' => 'Accuzuur op mijn huid', 'en' => 'Battery fluid in my eyes', 'fr' => 'Acide dans les yeux', 'es' => 'Ácido en la mano', 'sw' => 'Asidi machoni'] as $tl => $zin) {
+  controle(!empty($akD['ZUUR'][$tl]), 'ZUUR tekst aanwezig voor ' . $tl);
+  $zt = ''; $zg = false;
+  controle(ak_gevaar($zin, $zt, $zg) === 'zuur' && $zt === $tl && !$zg, 'ak_gevaar zuur ' . $tl);
+  controle(ak_noodtekst($akD, 'zuur', $tl) === $akD['ZUUR'][$tl], 'ak_noodtekst zuur ' . $tl);
+}
+$eZuur = esy_beoordeel_tekst('accuzuur in mijn oog', 'nl');
+controle($eZuur['reply_id'] === 'ak_zuur' && $eZuur['tekst'] === $akD['ZUUR']['nl'], 'Esy zuur nl');
+$zZuur = zuri_verwerk(['message' => ['chat' => ['id' => 9901, 'type' => 'private'], 'from' => ['language_code' => 'nl'], 'text' => 'accuzuur in mijn oog']], '', time());
+controle(!empty($zZuur['spoed']) && $zZuur['tekst'] === $akD['ZUUR']['nl'], 'Zuri zuur nl');
 echo "OK\n";

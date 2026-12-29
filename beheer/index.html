@@ -609,6 +609,16 @@ function zuriVak(){var z=S.o&&S.o.zuri;if(!z)return el("div",{cls:"wit"},p("Zuri
    ]);
   })));
  }
+ var ot=z.onbekend_tellers&&typeof z.onbekend_tellers==="object"?z.onbekend_tellers:{};
+ var otKeys=Object.keys(ot).sort();
+ if(otKeys.length){
+  o.push(el("h3",{style:"margin:12px 0 6px;font-size:15px"},"Wat we nog leren (niet begrepen, alleen aantallen)"));
+  o.push(el("ul",{cls:"ul"},otKeys.map(function(tk){
+   var it=ot[tk]||{},sr=it.soort||{};
+   var delen=Object.keys(sr).sort().map(function(k){return k+": "+sr[k]}).join(" · ");
+   return el("li",null,el("span",null,[el("b",null,tk+": "+(it.totaal||0)),delen?el("small",null,delen):null]));
+  })));
+ }
  if(S.zurif)o.push(el("p",{cls:"fout",role:"alert"},S.zurif));
  return el("div",{cls:"wit"},o)}
 /* ---------- waar mensen stoppen bij een taak (opdracht 74): rustig rijtje balken, <5 = nog te weinig ---------- */

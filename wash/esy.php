@@ -140,6 +140,9 @@ function esy_beoordeel_tekst($tekst, $taal = 'en') {
   if ($akGevaar === 'brand') {
     return ['soort' => 'nood', 'reply_id' => 'ak_brand', 'tekst' => esy_ak_noodtekst($L, 'BRAND'), 'markup' => null];
   }
+  if ($akGevaar === 'zuur') {
+    return ['soort' => 'nood', 'reply_id' => 'ak_zuur', 'tekst' => esy_ak_noodtekst($L, 'ZUUR'), 'markup' => null];
+  }
 
   /* 1b. Acuut medisch gevaar uit esy_nl/en.json (vóór algemene NOOD-tekst, ongeacht leeftijd of appvraag) */
   $heeftHitte = preg_match('/\b(hitte|snikheet|heet|warm|warmte|zon|volle zon|zonnesteek|oververhit\w*|heat|hot|overheat\w*|sunstroke|sun)\b/u', $t);

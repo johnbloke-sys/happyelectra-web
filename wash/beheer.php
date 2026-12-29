@@ -357,7 +357,8 @@ function hb_zuri() {
     'uitnodigingen' => $uitnodigingen,
     'steden' => $steden,
     'open_taken' => $openTaken,
-    'rollen' => BOT_ZURI_ROLLEN
+    'rollen' => BOT_ZURI_ROLLEN,
+    'onbekend_tellers' => zuri_onbekend_tellers()
   ];
 }
 

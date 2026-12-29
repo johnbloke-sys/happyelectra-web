@@ -7,6 +7,7 @@
  */
 require_once __DIR__ . '/bot_mensen.php';
 require_once __DIR__ . '/zuri_tekst.php';
+require_once __DIR__ . '/zuri_vragen.php';
 require_once __DIR__ . '/ak_veilig.php';
 
 const ZURI_CONFIG = 'he_zuri';
@@ -150,13 +151,23 @@ function zuri_vreemde_antwoord($taal, $sleutel = 'vreemde', $metVangnet = false)
   ];
 }
 
-function zuri_onbekend_antwoord($taal) {
+function zuri_onbekend_antwoord($taal, $reeks = 1) {
   $L = bot_mensen_taal_ok($taal);
   $K = zuri_teksten()[$L]['knop'];
+  if ($reeks >= 2) {
+    return [
+      'tekst' => zuri_t($L, 'onbekend_2'),
+      'markup' => ['inline_keyboard' => [
+        [['text' => $K['john'], 'url' => ZURI_JOHN_URL]],
+        [['text' => $K['gevaar'], 'callback_data' => 'z:gevaar']]
+      ]]
+    ];
+  }
   return [
     'tekst' => zuri_t($L, 'onbekend'),
     'markup' => ['inline_keyboard' => [
-      [['text' => $K['ama'], 'url' => zuri_ama_url()], ['text' => $K['john'], 'url' => ZURI_JOHN_URL]],
+      [['text' => $K['volgende'], 'callback_data' => 'z:volgende'], ['text' => $K['meenemen'], 'callback_data' => 'z:meenemen']],
+      [['text' => $K['john'], 'url' => ZURI_JOHN_URL]],
       [['text' => $K['gevaar'], 'callback_data' => 'z:gevaar']]
     ]]
   ];
@@ -390,7 +401,7 @@ function zuri_verwerk($u, $geheim = '', $nu = null) {
       if ($gif) {
         return ['chat' => $chat, 'cb' => '', 'tekst' => ak_giftekst($gt ?: $L), 'markup' => null, 'spoed' => true];
       }
-      if ($gevaar === 'nood' || $gevaar === 'stroom' || $gevaar === 'brand' || $gevaar === 'stroom_brand') {
+      if ($gevaar === 'nood' || $gevaar === 'stroom' || $gevaar === 'brand' || $gevaar === 'stroom_brand' || $gevaar === 'zuur') {
         $D = zuri_ak_noodteksten();
         $GL = $gt ?: ak_tg_taal($ruw, $L);
         if (!in_array($GL, ['nl', 'en', 'fr', 'es', 'sw'], true)) $GL = $L;
@@ -418,9 +429,16 @@ function zuri_verwerk($u, $geheim = '', $nu = null) {
 
   // Knoppen
   if ($cb) {
+    zuri_reset_onbekend($chat);
     $d = isset($cb['data']) && is_string($cb['data']) ? $cb['data'] : '';
     if ($d === 'z:taak') {
       return ['chat' => $chat, 'cb' => $cbId] + zuri_taak_weergave($mens);
+    }
+    if ($d === 'z:volgende') {
+      return ['chat' => $chat, 'cb' => $cbId] + zuri_taakvraag_antwoord('volgende_stap', $mens, $geheim);
+    }
+    if ($d === 'z:meenemen') {
+      return ['chat' => $chat, 'cb' => $cbId] + zuri_taakvraag_antwoord('meenemen_foto', $mens, $geheim);
     }
     if ($d === 'z:vink') {
       return ['chat' => $chat, 'cb' => $cbId] + zuri_vink_weergave($mens, $geheim);
@@ -482,6 +500,7 @@ function zuri_verwerk($u, $geheim = '', $nu = null) {
   // Tekstcommando's of vrije tekst van een bekende deelnemer
   $ruw = isset($m['text']) && is_string($m['text']) ? trim($m['text']) : '';
   if (preg_match('/^\/start\b/', $ruw)) {
+    zuri_reset_onbekend($chat);
     return [
       'chat' => $chat,
       'cb' => '',
@@ -490,12 +509,19 @@ function zuri_verwerk($u, $geheim = '', $nu = null) {
     ];
   }
   if ($ruw !== '' && substr($ruw, 0, 1) !== '/') {
+    $taakVraag = zuri_herken_taakvraag($ruw);
+    if ($taakVraag !== '') {
+      zuri_reset_onbekend($chat);
+      return ['chat' => $chat, 'cb' => ''] + zuri_taakvraag_antwoord($taakVraag, $mens, $geheim);
+    }
     $soort = zuri_herken_zin($ruw);
     if ($soort !== '') {
+      zuri_reset_onbekend($chat);
       return ['chat' => $chat, 'cb' => ''] + zuri_gewone_zin_antwoord($soort, $mens, $geheim);
     }
   }
-  return ['chat' => $chat, 'cb' => ''] + zuri_onbekend_antwoord($ML);
+  $reeks = zuri_registreer_onbekend($chat, (string)($mens['taak'] ?? ''), zuri_onbekend_soort($ruw));
+  return ['chat' => $chat, 'cb' => ''] + zuri_onbekend_antwoord($ML, $reeks);
 }
 
 function zuri_stuur($token, $antwoord) {
