@@ -67,6 +67,12 @@ herstel() {
   return 0
 }
 
+if [ "$#" -gt 1 ]; then echo "Geef één optie." >&2; exit 2; fi
+case "${1:-}" in
+  ""|--blokkeer|--meld|--terug) ;;
+  *) echo "Onbekende optie. Kies --blokkeer, --meld of --terug." >&2; exit 2 ;;
+esac
+
 if [ "${1:-}" = "--terug" ]; then
   if [ ! -d "$BACKUP_BASE/origineel" ]; then
     echo "Geen originele reservekopie gevonden in $BACKUP_BASE/origineel." >&2
@@ -101,14 +107,23 @@ if [ -z "$PHP_GID" ] || [ "$PHP_GID" = "0" ]; then PHP_GID="82"; fi
 
 # 2. Reservekopie maken (origineel wordt apart bewaard en NOOIT overschreven)
 TS=$(date +%Y%m%d-%H%M%S)
-BDIR="$BACKUP_BASE/$TS"
-mkdir -p "$BDIR"
+mkdir -p "$BACKUP_BASE"
+BDIR=$(mktemp -d "$BACKUP_BASE/$TS.XXXXXX")
 docker cp "$WEB_C:$NGINX_CONF" "$BDIR/default.conf"
 if [ -f "$HOST_NGINX_CONF" ]; then
   cp -f "$HOST_NGINX_CONF" "$BDIR/host-nginx-default.conf"
 fi
-docker cp "$WEB_C:$SNIPPET_PATH" "$BDIR/happyelectra-koppen.conf" 2>/dev/null || true
-docker cp "$PHP_C:$PHP_INI_PATH" "$BDIR/99-happyelectra-veilig.ini" 2>/dev/null || true
+# Een mislukte kopie mag niet gelden als een eerste installatie.
+bewaar_indien_aanwezig() {
+  aanwezig=$(docker exec "$1" sh -c 'if [ -e "$1" ]; then echo ja; else echo nee; fi' sh "$2")
+  case "$aanwezig" in
+    ja) docker cp "$1:$2" "$BDIR/$3" ;;
+    nee) ;;
+    *) exit 1 ;;
+  esac
+}
+bewaar_indien_aanwezig "$WEB_C" "$SNIPPET_PATH" happyelectra-koppen.conf
+bewaar_indien_aanwezig "$PHP_C" "$PHP_INI_PATH" 99-happyelectra-veilig.ini
 if [ ! -d "$BACKUP_BASE/origineel" ]; then
   cp -a "$BDIR" "$BACKUP_BASE/origineel"
 fi
@@ -118,12 +133,27 @@ TMPDIR=$(mktemp -d)
 trap 'rm -rf "$TMPDIR"' EXIT
 
 # 3. Veilige koppen in los snippet (ook bij foutpagina's via 'always')
-cat <<'EOF' > "$TMPDIR/happyelectra-koppen.conf"
+CSP=Content-Security-Policy-Report-Only
+case "${1:-}" in
+  --blokkeer) CSP=Content-Security-Policy ;;
+  --meld) ;;
+  "")
+    oud="$BDIR/happyelectra-koppen.conf"
+    if [ -f "$oud" ]; then
+      if grep -Eq '^[[:space:]]*add_header[[:space:]]+Content-Security-Policy[[:space:]]' "$oud"; then
+        CSP=Content-Security-Policy
+      elif ! grep -Eq '^[[:space:]]*add_header[[:space:]]+Content-Security-Policy-Report-Only[[:space:]]' "$oud"; then
+        echo "Onbekende CSP-stand. Niets veranderd." >&2
+        exit 1
+      fi
+    fi ;;
+esac
+cat <<EOF > "$TMPDIR/happyelectra-koppen.conf"
 add_header Strict-Transport-Security "max-age=86400" always;
 add_header X-Frame-Options "SAMEORIGIN" always;
 add_header X-Content-Type-Options "nosniff" always;
 add_header Referrer-Policy "strict-origin-when-cross-origin" always;
-add_header Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://happyelectra.africa; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com; frame-src 'self'; frame-ancestors 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'" always;
+add_header $CSP "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://happyelectra.africa; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com; frame-src 'self'; frame-ancestors 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'" always;
 EOF
 
 # 4. nginx-instelling veilig aanpassen (idempotent)
@@ -139,6 +169,8 @@ txt = pat.sub("", txt)
 server_block = f"    {begin_m}\n    server_tokens off;\n    include {snippet};\n    {end_m}\n"
 txt = re.sub(r"(server\s*\{[ \t]*\n)", r"\1" + server_block, txt, count=1)
 
+if begin_m not in txt:
+    sys.exit("Geen passend serverblok gevonden.")
 out = []
 lines = txt.splitlines(keepends=True)
 i = 0
@@ -174,25 +206,21 @@ expose_php = Off
 EOF
 
 # 6. Kopieer naar containers en test met nginx -t
+trap 'rc=$?; trap - EXIT; herstel "$BDIR" || true; rm -rf "$TMPDIR"; exit "$rc"' EXIT
 docker exec "$WEB_C" mkdir -p "$(dirname "$SNIPPET_PATH")"
 docker cp "$TMPDIR/happyelectra-koppen.conf" "$WEB_C:$SNIPPET_PATH"
 docker cp "$TMPDIR/default.conf.new" "$WEB_C:$NGINX_CONF"
 docker cp "$TMPDIR/99-happyelectra-veilig.ini" "$PHP_C:$PHP_INI_PATH"
 
-if ! docker exec "$WEB_C" nginx -t >/dev/null 2>&1; then
-  herstel "$BDIR" || true
-  exit 1
-fi
-
-if ! docker exec "$WEB_C" nginx -s reload >/dev/null 2>&1; then
-  herstel "$BDIR" || true
-  exit 1
-fi
+docker exec "$WEB_C" nginx -t
+docker exec "$WEB_C" nginx -s reload
 
 # Werk ook de host-kopie /etc/happyelectra/nginx-default.conf bij als die map bestaat
 if [ -d "$(dirname "$HOST_NGINX_CONF")" ]; then
   cp -f "$TMPDIR/default.conf.new" "$HOST_NGINX_CONF"
 fi
+
+trap 'rm -rf "$TMPDIR"' EXIT
 
 # PHP-FPM herladen
 docker exec "$PHP_C" sh -c 'kill -USR2 1 2>/dev/null || true' >/dev/null 2>&1 || true
@@ -207,7 +235,7 @@ fi
 echo "Klaar. Nginx en PHP zijn veilig ingesteld en getest."
 echo "- Originele reservekopie (blijft altijd bewaard): $BACKUP_BASE/origineel"
 echo "- Terugzetten naar origineel: sh server/beveilig.sh --terug"
-echo "- Koppen: HSTS (1 dag, alleen hoofddomein), X-Frame-Options SAMEORIGIN, nosniff, CSP Report-Only, server_tokens uit"
+echo "- Koppen: HSTS (1 dag, alleen hoofddomein), X-Frame-Options SAMEORIGIN, nosniff, $CSP, server_tokens uit"
 echo "- PHP: display_errors uit, log_errors aan, expose_php uit"
 if [ -d "$(dirname "$HOST_NGINX_CONF")" ]; then
   echo "- Host-kopie bijgewerkt: $HOST_NGINX_CONF"

@@ -643,6 +643,11 @@ function wisAlles(){V.lfs=0;if(V.bezig){setTimeout(wisAlles,300);return}V.vraag=
  if(V.voorbeeld){DEMO.prof=null;DEMO.runs=[];V.melding=t("gewist");teken();ververs();return}
  V.bezig=true;vraagServer({act:"wis"},function(r){V.bezig=false;if(r.ok){var oud=ST;ST=leegST();["tr","tz","tq"].forEach(function(k){if(oud[k])ST[k]=oud[k]});if(ST.tr)bewaar();else try{localStorage.removeItem(KEY)}catch(e){}V.vorige=false;V.sc="";thema();V.bord=r;V.melding=t("gewist")}else V.melding=t("wisniet");teken()})}
 /* ---------- trainers ---------- */
+try{
+ var telKeuze=new URLSearchParams(location.search).get("telniet");
+ if(telKeuze==="1")localStorage.setItem("he_telniet","1");
+ if(telKeuze==="0")localStorage.removeItem("he_telniet");
+}catch(_){}
 function tel(k){if(V.voorbeeld||LOS||navigator.webdriver||navigator.doNotTrack==="1"||navigator.globalPrivacyControl)return;try{if(localStorage.getItem("he_telniet")==="1")return;navigator.sendBeacon("../wash/teller.php",new Blob([JSON.stringify({t:[["k",k]]})],{type:"text/plain"}))}catch(e){}}
 function adres(q){return(LOS?"https://happyelectra.africa/runners/":location.origin+location.pathname.replace(/index\.html$/,""))+(q||"")}
 function kopieer(s,b){var ok=function(){b.textContent=t("tgek");setTimeout(function(){teken(true)},1600)},oud=function(){var a=el("textarea",{style:"position:fixed;opacity:0"});a.value=s;document.body.appendChild(a);a.select();try{if(document.execCommand("copy"))ok()}catch(e){}a.remove()};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(ok,oud);else oud()}

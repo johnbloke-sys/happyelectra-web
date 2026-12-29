@@ -159,6 +159,7 @@ def pagina(browser, basis, geval, plaats, taak=False):
     ctx = browser.new_context(viewport={'width': breed, 'height': 844}, locale=taal,
                               color_scheme=thema, service_workers='block')
     ctx.set_default_timeout(3500)
+    ctx.set_default_navigation_timeout(10000)  # Alleen laden krijgt extra tijd.
 
     def filter_url(route):
         req = route.request
