@@ -557,8 +557,10 @@ function zuriVak(){var z=S.o&&S.o.zuri;if(!z)return el("div",{cls:"wit"},p("Zuri
   o.push(el("h3",{style:"margin-top:14px"},"Mensen bij Zuri ("+(z.mensen?z.mensen.length:0)+")"));
   if(!z.mensen||!z.mensen.length)o.push(p("Nog niemand aangemeld bij Zuri.","klein"));
   else o.push(el("div",{cls:"tboard"},z.mensen.map(function(m){
-   var rSel=el("select",{"aria-label":"Rol voor "+m.naam});["","kandidaat","data_collector","hub_operator"].forEach(function(rl){var op=el("option",{value:rl},ROLN[rl]||rl);if(m.rol===rl)op.selected=true;rSel.appendChild(op)});
+   var rSel=el("select",{"aria-label":"Zuri-rol voor "+m.naam});["","kandidaat","data_collector","hub_operator"].forEach(function(rl){var op=el("option",{value:rl},"Zuri: "+(ROLN[rl]||rl));if(m.rol===rl)op.selected=true;rSel.appendChild(op)});
    rSel.addEventListener("change",function(){zuriDoe({wat:"rol",chat:m.chat,rol:rSel.value})()});
+   var kSel=el("select",{"aria-label":"Kofi-rol voor "+m.naam});[["junior","Kofi: Junior"],["bouwer","Kofi: Bouwer"],["senior","Kofi: Senior"]].forEach(function(kr){var op=el("option",{value:kr[0]},kr[1]);if((m.kofi_rol||"junior")===kr[0])op.selected=true;kSel.appendChild(op)});
+   kSel.addEventListener("change",function(){zuriDoe({wat:"kofi_rol",chat:m.chat,kofi_rol:kSel.value})()});
    var tSel=el("select",{"aria-label":"Taak voor "+m.naam});var leegOp=el("option",{value:""},"Geen taak");if(!m.taak)leegOp.selected=true;tSel.appendChild(leegOp);
    ((z.open_taken&&z.open_taken[m.stad])||[]).forEach(function(tk){var op=el("option",{value:tk.code},tk.code+" · "+tk.titel+(tk.bedrag?" ("+tk.bedrag+")":""));if(m.taak===tk.code)op.selected=true;tSel.appendChild(op)});
    tSel.addEventListener("change",function(){zuriDoe({wat:"taak",chat:m.chat,taak:tSel.value})()});
@@ -566,7 +568,7 @@ function zuriVak(){var z=S.o&&S.o.zuri;if(!z)return el("div",{cls:"wit"},p("Zuri
    return el("div",{cls:"wit",style:"margin:6px 0"},[
     p(m.naam+" · "+m.stad+" · "+m.taal+(m.pauze?" · gepauzeerd ("+(m.gepauzeerd_door||"zelf")+")":"")),
     p("Taak: "+(m.taak?m.taak+" · voortgang "+m.gedaan+" van "+m.totaal+" stappen":"geen")+" · herinneringen: "+m.herinneringen,"klein"),
-    el("div",{cls:"tact"},[rSel,tSel]),
+    el("div",{cls:"tact"},[rSel,kSel,tSel]),
     el("div",{cls:"tact"},[
      btn(m.pauze?"Hervat":"Pauzeer",zuriDoe({wat:"pauze",chat:m.chat,pauze:!m.pauze})),
      S.zeker===wk?btn("Ja, wis meteen",zuriDoe({wat:"wis_mens",chat:m.chat}),"rood"):btn("Wis persoon",function(){S.zeker=wk;teken(true)},"rood")

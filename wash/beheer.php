@@ -351,6 +351,12 @@ if ($act === 'zuri') {
     $rol = isset($in['rol']) && is_string($in['rol']) ? $in['rol'] : '';
     $r = bot_mensen_zet_rol($chat, $rol);
     if ($r === false) hb_uit(['ok' => false, 'fout' => 'weg'], 404);
+  } elseif ($wat === 'kofi_rol') {
+    require_once __DIR__ . '/kofi_rollen.php';
+    $chat = isset($in['chat']) && is_scalar($in['chat']) ? (string)$in['chat'] : '';
+    $krol = isset($in['kofi_rol']) && is_string($in['kofi_rol']) ? $in['kofi_rol'] : 'junior';
+    $r = kofi_zet_rol($chat, $krol);
+    if ($r === false) hb_uit(['ok' => false, 'fout' => 'weg'], 404);
   } elseif ($wat === 'pauze') {
     $chat = isset($in['chat']) && is_scalar($in['chat']) ? (string)$in['chat'] : '';
     $pauze = !empty($in['pauze']);
