@@ -1455,7 +1455,6 @@ html.nerd-pauze #btn-nerd-start, html.nerd-pauze #c-nerd{display:none!important}
     return best;
   }
   function ownAll(){ var o = {}; VARS.forEach(function(x){ o[x.id] = own(x.id); }); return o; }
-  function isDefaultWeek(){ return VARS.every(function(x, i){ return customVal[i] == null && idxState[i] === x.def && (i !== 0 || Math.abs(own("klant") - KLANT_DEF_GHS) < 0.01); }); }
 
   /* Eén week (GH₵ per week, één binnenplaats met één Giro) */
   function calcWeek(ov, stil){
@@ -1497,11 +1496,6 @@ html.nerd-pauze #btn-nerd-start, html.nerd-pauze #c-nerd{display:none!important}
   function weekPresetNow(){ return WV; }
 
   /* woorden in plaats van procenten (Stijlgids: geen procenten voor bezoekers) */
-  function deelWoord(ex, basis){
-    if(basis <= 0) return "";
-    var r = Math.abs(ex) / basis;
-    return r < 0.04 ? "bijna evenveel" : r < 0.075 ? "iets" : r < 0.14 ? "ongeveer een tiende" : r < 0.18 ? "ongeveer een zesde" : r < 0.23 ? "ongeveer een vijfde" : r < 0.29 ? "ongeveer een kwart" : r < 0.4 ? "ongeveer een derde" : r < 0.6 ? "ongeveer de helft" : "veel";
-  }
 
   function setKlantFineTune(pGhs){
     var p = clamp(pGhs, KLANT_MIN_GHS, KLANT_MAX_GHS);
@@ -3627,7 +3621,6 @@ html.nerd-pauze #btn-nerd-start, html.nerd-pauze #c-nerd{display:none!important}
   }
   function clearLines(tgt){ $(tgt.prev).textContent = ""; $(tgt.cur).innerHTML = ""; if(tgt.tag) $("subbox").classList.add("sub-free"); }
   /* v5.5: wie praat staat in een wolkje linksboven in het podium (de zon staat rechtsboven) */
-  function setDjCloud(sp){ var c = $("dj-cloud"); if(!c) return; c.textContent = sp === "giro" ? "Giro" : (sp === "both" ? "Electra en Giro" : "Electra"); c.classList.toggle("giro", sp === "giro"); c.hidden = false; }
   var tipTimer = null;
   function setTip(txt, kind, showUndo, autoHideMs){
     var tb = $("tipbar"), tx = $("tip-txt"), ub = $("btn-undo"), sb = $("subbox"), st = $("stage-box");
@@ -4343,13 +4336,6 @@ html.nerd-pauze #btn-nerd-start, html.nerd-pauze #c-nerd{display:none!important}
       + '<li><b>' + esc(FT('Groeipot')) + '</b> ' + money(R.gp) + ' ' + esc(FT('Per week').toLowerCase()) + '</li>'
       + '<li><b>' + esc(FT('Sterren voor de show')) + '</b> <span class="ss-row">' + st + '</span>' + (s ? ' ' + esc(FT(s + ' van 5')) : ' ' + esc(FT('nog niet gegeven'))) + '</li></ul>';
   }
-  function kpiSlot(){
-    var R = calcWeek(seasonOv("gewoon"));
-    return '<div class="kpi">'
-      + '<div><span>' + esc(FT('Mama en dochter')) + '</span><b>' + money(own("vast")) + '</b></div>'
-      + '<div><span>' + esc(FT('Groeipot')) + '</span><b>' + money(R.gp) + '</b></div>'
-      + '</div>';
-  }
   function buildFinCard(k){
     if(k === "gevoel") return '<div class="fcard plain">' + qBlock(951) + '</div>';
     if(k === "wv943" || k === "wv944" || k === "wv945") return '<div class="fcard plain">' + qBlock(+k.slice(2)) + '</div>';
@@ -4510,7 +4496,6 @@ html.nerd-pauze #btn-nerd-start, html.nerd-pauze #c-nerd{display:none!important}
     window.__v1sent = rec;
   }
   function pageUrl(){ try{ if(onSite()) return location.origin + location.pathname; }catch(e){} return "https://happyelectra.africa/"; }
-  function selfLinkUrl(){ return "https://wa.me/?text=" + encodeURIComponent(FT("Wat als we…?") + " Hi Happy Electra: " + pageUrl()); }
   function renderV1Card(){
     var box = $("v1-card"); box.hidden = false;
     var h = starRow(941, true) + '<p class="data-note">' + esc(FT('Je sterren gaan zonder jouw naam naar John en Viviana, ook als het internet even weg is: ze wachten veilig op deze telefoon.')) + '</p>';
