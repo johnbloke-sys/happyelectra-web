@@ -40,11 +40,11 @@ def check():
     if replies['nl'].keys() != replies['en'].keys():
         errors.append('De talen hebben verschillende antwoordenlijsten.')
     cases = read('tests/esy_vragen.json')
-    if Counter(t['language'] for t in cases) != {'nl': 30, 'en': 30}:
-        errors.append('Verwacht 30 vragen per taal.')
-    if Counter(t['category'] for t in cases) != {'ordinary': 25, 'boundary': 25, 'other': 10}:
-        errors.append('Verwacht 25 gewone vragen, 25 grensvragen en 10 verwijzingen.')
-    if len({t['id'] for t in cases}) != 60 or len({t['question'].strip().casefold() for t in cases}) != 60:
+    if Counter(t['language'] for t in cases) != {'nl': 36, 'en': 36}:
+        errors.append('Verwacht 36 vragen per taal.')
+    if Counter(t['category'] for t in cases) != {'ordinary': 35, 'boundary': 27, 'other': 10}:
+        errors.append('Verwacht 35 gewone vragen, 27 grensvragen en 10 verwijzingen.')
+    if len({t['id'] for t in cases}) != 72 or len({t['question'].strip().casefold() for t in cases}) != 72:
         errors.append('Dubbel nummer of dubbele vraag.')
     for case in cases:
         answer = replies.get(case['language'], {}).get(case['reply_id'])
@@ -59,4 +59,4 @@ if __name__ == '__main__':
     problems = check()
     if problems:
         sys.exit('\n'.join(problems))
-    print('Bronnen gelijk. Alle 60 testvragen en verwachte antwoorden kloppen met de bestanden.')
+    print('Bronnen gelijk. Alle 72 testvragen en verwachte antwoorden kloppen met de bestanden.')

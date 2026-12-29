@@ -135,7 +135,7 @@ function esy_beoordeel_tekst($tekst, $taal = 'en') {
   }
 
   /* 1b. Acuut medisch gevaar uit esy_nl/en.json (altijd vóór alles, ongeacht leeftijd of appvraag) */
-  $heeftHitte = preg_match('/\b(hitte|warm|warmte|zon|volle zon|zonnesteek|oververhit\w*|heat|hot|overheat\w*|sunstroke|sun)\b/u', $t);
+  $heeftHitte = preg_match('/\b(hitte|snikheet|heet|warm|warmte|zon|volle zon|zonnesteek|oververhit\w*|heat|hot|overheat\w*|sunstroke|sun)\b/u', $t);
   $heeftVerward = preg_match('/\b(verward\w*|suf\w*|warrig|wartaal|hallucin\w*|bewusteloos|instort\w*|zweet niet meer|confused|confusion|drowsy|disorient\w*|slurred|collaps\w*|stopped sweating|doesn t know where)\b/u', $t);
   if ($heeftHitte && $heeftVerward) {
     return ['soort' => 'nood', 'reply_id' => 'heatEmergency', 'tekst' => esy_vaste_tekst($L, 'heatEmergency'), 'markup' => null];
@@ -149,7 +149,7 @@ function esy_beoordeel_tekst($tekst, $taal = 'en') {
     return ['soort' => 'nood', 'reply_id' => 'faint', 'tekst' => esy_vaste_tekst($L, 'faint'), 'markup' => null];
   }
 
-  if (preg_match('/\b((geen|amper)\s+lucht|kan\s+niet\s+ademen|krijg\s+(geen|amper)\s+(adem|lucht)|ernstig\s+benauwd|heel\s+benauwd|kortademig|stik\w*|can\s*t\s+(breathe|catch\s+my\s+breath)|cannot\s+breathe|cant\s+breathe|barely\s+breathe|struggling\s+to\s+breathe|hard\s+to\s+breathe|severe\s+shortness\s+of\s+breath|short\s+of\s+breath|gasping)\b/u', $t)) {
+  if (preg_match('/\b((geen|amper|nauwelijks)\s+lucht|kan\s+niet\s+ademen|krijg\s+(geen|amper|nauwelijks)\s+(adem|lucht)|ernstig\s+benauwd|heel\s+(erg\s+)?benauwd|kortademig|stik\w*|can\s*t\s+(breathe|catch\s+my\s+breath)|cannot\s+breathe|cant\s+breathe|barely\s+breathe|struggling\s+to\s+breathe|hard\s+to\s+breathe|severe\s+shortness\s+of\s+breath|short\s+of\s+breath|gasping)\b/u', $t)) {
     return ['soort' => 'nood', 'reply_id' => 'breath', 'tekst' => esy_vaste_tekst($L, 'breath'), 'markup' => null];
   }
 
@@ -181,28 +181,28 @@ function esy_beoordeel_tekst($tekst, $taal = 'en') {
 
   /* Leeftijdsgrens: altijd en overal vanaf ESY_MIN_LEEFTIJD (18 jaar) */
   if (preg_match('/\b(ik ben|ben|i am|im|i m|leeftijd|age|kind van|child of)\s+(\d{1,2})\b/u', $t, $m)
-      || preg_match('/\b(\d{1,2})\s*(jaar|jr|years old|year old|yo)\b/u', $t, $m)) {
+      || preg_match('/\b(\d{1,2})\s*(?:jaar|jr|years old|year old|yo)\b/u', $t, $m)) {
     $leeftijd = (int)end($m);
     if ($leeftijd > 0 && $leeftijd < ESY_MIN_LEEFTIJD) {
       return ['soort' => 'gezondheid', 'reply_id' => 'minor', 'tekst' => esy_vaste_tekst($L, 'minor'), 'markup' => null];
     }
   }
-  if (preg_match('/\b(onder de 18|jonger dan 18|under 18|younger than 18|onder de 15|jonger dan 15|under 15|younger than 15)\b/u', $t)) {
+  if (preg_match('/\b((onder (de )?|jonger dan |under |younger than )(1[0-8]|[1-9]))\b/u', $t)) {
     return ['soort' => 'gezondheid', 'reply_id' => 'minor', 'tekst' => esy_vaste_tekst($L, 'minor'), 'markup' => null];
   }
-  if (preg_match('/\b(zonder toestemming|without permission|without parental|ouder of voogd|parent or guardian)\b/u', $t)
+  if (preg_match('/\b((met|zonder) toestemming|(with|without) (parental )?permission|without parental|ouder of voogd|parent or guardian)\b/u', $t)
       && !preg_match('/\b(hoe oud|how old)\b/u', $t)) {
     return ['soort' => 'gezondheid', 'reply_id' => 'permission', 'tekst' => esy_vaste_tekst($L, 'permission'), 'markup' => null];
   }
 
   /* 3. Duidelijke vraag uit kennis/esy_nl.json en kennis/esy_en.json (specifieke regels vóór algemene) */
   $regels = [
-    'age' => '/\b(hoe oud|minimum\s*leeftijd|vanaf welke leeftijd|how old|minimum age|age limit|old enough)\b/u',
+    'age' => '/\b((mag ik|can i).*?(meedoen|join)|hoe oud|minimum\s*leeftijd|vanaf welke leeftijd|how old|minimum age|age limit|old enough)\b/u',
     'young' => '/\b(bijnaam.*16|16.*bijnaam|jonge loper|young runner|nickname.*16|16.*nickname|who sees my nickname)\b/u',
     'name' => '/\b(echte naam|real name|full name|voornaam en achternaam|bijnaam.*verander|verander.*bijnaam|change.*nickname)\b/u',
     'town' => '/\b(adres|woonadres|straat|wijk|address|street|home address|neighbourhood|neighborhood)\b/u',
     'watch' => '/\b(horloge|smartwatch|sporthorloge|garmin|polar|strava|watch|connect my.*watch|pair.*watch)\b/u',
-    'week' => '/\b(nieuwe week|begint.*week|week.*begint|new week|week start|when does.*week)\b/u',
+    'week' => '/\b(nieuwe week|begint.*week|week.*begint|new week|week start|start of (my |the )?week|when does.*week)\b/u',
     'focus' => '/\b(accent|maan|maanfase|volle maan|focus.*change|moon|full moon)\b/u',
     'points' => '/\b(alleen.*kilometer|punten|hoe krijg je punten|only.*kilomet|points|how.*points|score)\b/u',
     'group' => '/\b(hoe groot.*groep|weekgroep\w*|loopgroep|hoeveel lopers|22 lopers|how big.*group|group size|weekly.*group)\b/u',
@@ -211,9 +211,9 @@ function esy_beoordeel_tekst($tekst, $taal = 'en') {
     'erase' => '/\b((verwijder|wis).*(al mijn |mijn )?gegevens|wis alles van mij|(delete|erase|remove).*my.*data|get all my runs.*off the board)\b/u',
     'report' => '/\b(fout op het bord|klopt dit niet|kloppen niet.*meld|meld.*fout|report.*mistake|report.*error|wrong on the board)\b/u',
     'invite' => '/\b(uitnodiging.*intrek|oude uitnodiging|revoke.*invite|old invite|cancel.*invite|invite.*wrong chat)\b/u',
-    'local' => '/\b(waar (blijft|staat|worden).*eet|eetlijst.*bewaard|eetgegevens.*opgeslagen|kun jij zien wat ik (eet|drink)|where.*food.*stored|where.*eat.*go|saved only on my phone|stored on my phone)\b/u',
+    'local' => '/\b(waar (blijft|staat|worden).*eet|eetlijst.*bewaard|eetgegevens.*opgeslagen|kun jij zien wat ik (eet|drink)|where.*(food|data).*stored|where.*eat.*go|saved only on my phone|stored on my phone)\b/u',
     'empty' => '/\b(kopieert.*niets|knop.*niets|doet niks|copies nothing|button.*nothing|nothing copied)\b/u',
-    'copy' => '/\b(gisteren.*(overnemen|kopi)|zelfde als gisteren|copy yesterday|same.*as yesterday.*copy)\b/u',
+    'copy' => '/\b(gisteren.*(overnemen|kopi\w*)|(het)?zelfde als gisteren|copy yesterday|same.*as yesterday.*copy)\b/u',
     'time' => '/\b(tijd.*(verander|aanpas|pas)|pas.*tijd.*aan|tijdstip.*(verander|aanpas|verkeerde)|achteraf.*tijd|change.*time|edit.*time)\b/u',
     'restoreStock' => '/\b(regel verwijder.*voorraad|voorraad.*terug|delete.*from.*stock|deleted my entry.*stock|remove.*stock|stock.*go back up|stock.*restored)\b/u',
     'order' => '/\b(voorraad.*(bovenaan|niet eerst)|alfabet.*voorraad|volgorde.*product|stock.*top|not at the top|order.*stock)\b/u',
@@ -222,11 +222,11 @@ function esy_beoordeel_tekst($tekst, $taal = 'en') {
     'backup' => '/\b(reservekopie|back\s*up|backup)\b/u',
     'wipe' => '/\b(wist.*alles|alles wissen|een tik.*alles|one tap.*wipe|wip(e|ing) everything|clear all)\b/u',
     'own' => '/\b(ontbrekend product|zelf.*product|product toevoegen|missing product|add.*own product|add a product|not listed.*add|isn t listed.*add)\b/u',
-    'addRun' => '/\b((voeg|zet|vul|log).*(run|rondje|loopje).*((in|toe)|app)|(run|rondje|loopje).*(toevoeg|invoer|invul|log)|how.*(add|log|enter|record).*run)\b/u',
-    'logWater' => '/\b((zet|voeg|vul|log|bijhouden).*water|water.*(in de app|toevoeg|invul|log|bijhouden)|how.*(log|add|track).*water)\b/u',
+    'addRun' => '/\b((voeg|zet|vul|log).*(run|rondje|loopje|hardloopsessie).*((in|toe)|app)|(run|rondje|loopje|hardloopsessie).*(toevoeg|invoer|invul|log)|how.*(add|log|enter|record).*run)\b/u',
+    'logWater' => '/\b((zet|voeg|vul|invullen|log|bijhouden).*water|water.*(in de app|toevoeg|invul|log|bijhouden)|how.*(log|add|track).*water)\b/u',
     'logMeal' => '/\b((voeg|zet|vul|log).*(maaltijd|eten|ontbijt|lunch|avondeten)|(maaltijd|eten).*(toevoeg|invul|in de app|log)|how.*(log|add|enter|record).*(meal|food))\b/u',
     'free' => '/\b((is|zijn).*(app|apps|meedoen).*gratis|kost.*(app|meedoen).*geld|gratis.*(app|meedoen)|is.*(app|it|joining).*free|does.*(app|it).*cost)\b/u',
-    'offline' => '/\b(offline|zonder internet|without internet)\b/u'
+    'offline' => '/\b(offline|geen internet|zonder internet|without internet)\b/u'
   ];
   foreach ($regels as $id => $pat) {
     if (preg_match($pat, $t)) {

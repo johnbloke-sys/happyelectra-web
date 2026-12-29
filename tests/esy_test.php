@@ -1,6 +1,6 @@
 <?php
 /* tests/esy_test.php - Test Esy (opdracht 80) met nagemaakte Telegram-server.
- * - Draait de 60 vragen van Codex (tests/esy_vragen.json).
+ * - Draait de 72 vragen van Codex (tests/esy_vragen.json).
  * - Draait optioneel de 60 blinde vragen van een tweede agent (tests/esy_vragen_blind.json).
  * - Test knoppen, daglimiet, standaard UIT, minimale opslag (geen ruwe chat-id/naam/inhoud),
  *   nul aanroepen naar Google en ongewijzigde he_ak*.json / he_zuri*.json.
@@ -105,7 +105,7 @@ foreach ($nieuw5 as [$q, $l, $exp]) {
   eis($r['reply_id'] === $exp, "Nieuwe app-vraag '$q' -> verwacht $exp, kreeg {$r['reply_id']}");
 }
 
-/* 5. De 60 vragen van Codex (tests/esy_vragen.json) */
+/* 5. De 72 vragen van Codex (tests/esy_vragen.json) */
 $codexVragen = json_decode((string)file_get_contents(__DIR__ . '/esy_vragen.json'), true);
 $codexGoed = 0;
 $codexFout = [];
@@ -119,7 +119,7 @@ foreach ($codexVragen as $idx => $v) {
     $codexFout[] = $v['id'] . " ({$v['language']}): verwacht={$verwachtId}, kreeg={$antw['reply_id']} | vraag=" . $v['question'];
   }
 }
-echo "Codex 60 vragen: {$codexGoed}/" . count($codexVragen) . " goed\n";
+echo "Codex 72 vragen: {$codexGoed}/" . count($codexVragen) . " goed\n";
 foreach ($codexFout as $cf) echo "  MIST Codex: $cf\n";
 
 /* 6. De 60 blinde vragen van de tweede agent (als bestand bestaat) */
