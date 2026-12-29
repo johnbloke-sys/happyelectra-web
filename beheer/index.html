@@ -510,7 +510,7 @@ function akProefVak(){var d=S.o.akp;if(!d)return p("Nu niet te lezen.");var pr=d
   !S.akpLoop&&btn("Snelle proef",function(){akpStart("snel")},"geel"),
   !S.akpLoop&&btn("Deel 1 · Losse vragen",function(){akpStart("deel1")}),
   !S.akpLoop&&btn("Deel 2 · Gesprekken",function(){akpStart("deel2")}),
-  !S.akpLoop&&d.kennis_vragen&&btn("Kennisproef",function(){akpStart("kennis")}),
+  !S.akpLoop&&d.kennis_vragen>0&&btn("Kennisproef",function(){akpStart("kennis")}),
   S.akpLoop&&btn("Stop",akpStop,"rood"),
   pr&&pr.uitslag&&pr.uitslag.length>0&&btn("Kopieer uitslag",function(){akpKopieer(pr)})]));
  if(S.akpFout)o.push(el("p",{cls:"fout",role:"alert"},S.akpFout));

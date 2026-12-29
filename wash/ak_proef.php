@@ -44,7 +44,7 @@ function akp_schrijf($d) {
 function akp_vragen_bron() {
   static $cache = null;
   if ($cache !== null) return $cache;
-  $f = dirname(__DIR__) . '/tests/ak_testvragen.json';
+  $f = dirname(__DIR__) . '/kennis/ak_testvragen.json';
   $d = json_decode((string)@file_get_contents($f), true);
   if (!is_array($d) || !isset($d['vragen'], $d['gesprekken'], $d['zelf_telegram'])) return null;
   return $cache = $d;
@@ -53,7 +53,7 @@ function akp_vragen_bron() {
 function akp_kennis_bron() {
   static $cache = null;
   if ($cache !== null) return $cache;
-  $f = dirname(__DIR__) . '/tests/ak_kennisvragen.json';
+  $f = dirname(__DIR__) . '/kennis/ak_kennisvragen.json';
   $d = json_decode((string)@file_get_contents($f), true);
   if (!is_array($d) || empty($d['vragen']) || !is_array($d['vragen'])) return null;
   return $cache = $d;

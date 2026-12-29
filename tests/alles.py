@@ -62,6 +62,10 @@ def regel9():
 
 def php():
     bestanden = sorted(ROOT.rglob('*.php'))
+    # tests/ en server/ gaan niet naar de website: code op de site mag daar niets uit lezen.
+    for pad in bestanden:
+        if pad.relative_to(ROOT).parts[0] not in ('tests', 'server') and re.search(r"['\"]/?(?:\.\./)*(?:tests|server)/", pad.read_text()):
+            fout(str(pad.relative_to(ROOT)), 'Leest uit tests/ of server/, die map staat niet op de website')
     tests = [p for p in bestanden if ROOT / 'tests' in p.parents]
     for vlag, groep in [(['-l'], bestanden), ([], tests)]:
         for pad in groep:
