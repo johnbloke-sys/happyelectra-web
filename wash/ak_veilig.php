@@ -38,7 +38,7 @@ function ak_gif_zinsdeel($t) {
     'nl'=>'vergiftigd',
     'en'=>'poisoned',
     'fr'=>'empoisonnee?s?',
-    'es'=>'envenenad[oa]s?|envenenaron|intoxicad[oa]s?',
+    'es'=>'envenenad[oa]s?|envenenaron|intoxicad[oa]s?|intoxique',
     'sw'=>'(?:ni|a|tu|wa)(?:me|li|na)(?:pewa sumu|wekewa sumu|tiwa sumu)'
   ];
   $nemen = ['nl'=>'nam|genomen|neemt|neem', 'en'=>'took|taken|take|taking',
@@ -195,9 +195,7 @@ function ak_stroom_contact($zin) {
     $t = ak_plat(str_replace(["'", "’"], ' ', $deel));
     foreach ($regels as $taal=>[$apparaat,$water,$metaal,$schok,$draad,$schade]) {
       [$vloer,$aanraken,$voelen] = $contact[$taal];
-      [$extra,$gevoel,$hitte,$bereikt,$zuur,$huid] = $signalen[$taal];
-      // De stof en de plek op het lichaam kunnen verder uit elkaar staan.
-      if (ak_dichtbij($t, $zuur, $huid, 7)) return $taal;
+      [$extra,$gevoel,$hitte,$bereikt] = $signalen[$taal];
       $waterApparaat = $apparaat.'|'.$extra.'|'.$draad;
       // Een ketel met water is normaal, een smeltende ketel niet.
       $ketels = ['nl'=>'ketels?', 'en'=>'kettles?', 'fr'=>'bouilloires?', 'es'=>'hervidores?', 'sw'=>'birika'];
@@ -210,6 +208,29 @@ function ak_stroom_contact($zin) {
                 [$waterApparaat,$water],[$metaal,$schok],[$draad,$schade],[$draad,$vloer],[$aanraken,$voelen]] as [$a,$b]) {
         if (ak_dichtbij($t, $a, $b)) return $taal;
       }
+    }
+  }
+  return '';
+}
+
+// Bijtende stof of accuzuur op huid of in ogen: direct spoelen (eigen tekst ZUUR).
+function ak_zuur_contact($zin) {
+  $regels = [
+    'nl' => ['accu ?zuur|batterijzuur|bijtende (?:stof|vloeistof|soda)|caustische soda|zwavelzuur|zoutzuur|loog|natronloog|kaliloog|zuur',
+             'huid|hand\w*|oog|ogen|gezicht|vinger\w*|arm\w*|been|benen|voet\w*'],
+    'en' => ['battery fluid|battery acid|caustic (?:soda|potash)|corrosive (?:liquid|substance)|(?:hydrochloric|sul(?:ph|f)uric) acid|lye|acid',
+             'skin|hands?|eyes?|face|fingers?|arms?|feet|foot|legs?'],
+    'fr' => ['acide|soude caustique|potasse caustique|(?:produit|liquide) corrosif',
+             'peau|mains?|oeil|yeux|visage|doigts?|bras|jambes?|pieds?'],
+    'es' => ['acido|(?:sosa|soda|potasa) caustica|(?:liquido|producto) corrosivo',
+             'piel|manos?|ojos?|cara|dedos?|brazos?|piernas?|pies?'],
+    'sw' => ['asidi|tindikali|soda (?:kaustiki?|caustic)|kimiminika babuzi',
+             'ngozi|mkononi|mikono|mkono|jicho|macho|machoni|usoni|uso|vidole|mguu|miguu']
+  ];
+  foreach (preg_split('/[.!?;:]+/u', $zin) ?: [] as $deel) {
+    $t = ak_plat(str_replace(["'", "’", "‘"], ' ', $deel));
+    foreach ($regels as $taal => [$zuur, $huid]) {
+      if (ak_dichtbij($t, $zuur, $huid, 7)) return $taal;
     }
   }
   return '';
@@ -230,18 +251,65 @@ function ak_giftekst($taal) {
   ][$taal];
 }
 
+// Brandwonden in vijf talen: verbrand aan heet water, stoom, olie, pan of vuur, en blaren.
+// Geeft de taalsleutel terug (voor de medische noodtekst NOOD, niet de stroomtekst).
+// Eten/rijst/hout verbrand of een hete pan zonder letsel blijft gewoon (leeg).
+function ak_brandwond($zin) {
+  $direct = [
+    'nl' => ['\bbrandwond(?:en)?\b', '\bverbrandingswond(?:en)?\b', '\bblaar\b', '\bblaren\b',
+             '\b(?:ik heb|hij heeft|zij heeft|ze heeft|we hebben) (?:me|mij|mezelf|zich|zichzelf) verbrand\b',
+             '\b(?:ik ben|hij is|zij is|ze is|kind(?:je)? is|baby is) (?:erg |heel )?verbrand\b'],
+    'en' => ['\b(?:bad|severe|serious|hot|steam|oil|water) burns?\b',
+             '\bscald(?:ed|ing|s)?\b', '\bblister(?:s|ed|ing)?\b',
+             '\b(?:i|he|she|we|they|child|baby|kid) (?:got|am|is|was|were) (?:badly |severely )?burn(?:t|ed)\b',
+             '\bburn(?:t|ed) (?:myself|himself|herself|ourselves)\b'],
+    'fr' => ['\bbrulure(?:s)?\b', '\bcloque(?:s)?\b', '\bebouillante(?:e|s|es)?\b',
+             '\b(?:je me suis|il s est|elle s est|on s est|enfant s est) brule(?:e|s|es)?\b'],
+    'es' => ['\bquemadura(?:s)?\b', '\bampolla(?:s)?\b', '\bescaldad[oa]s?\b',
+             '(?<!arroz )(?<!comida )(?<!pan )(?<!olla )(?<!madera )\b(?:me|se|nos) quem(?:e|o|amos|aron)\b(?! (?:el arroz|la comida|el pan|la olla|la madera))',
+             '\b(?:estoy|esta) quemad[oa]\b'],
+    'sw' => ['\bmalengelenge\b', '\b(?:nime|ame|tume|wame|ali|nili)ungua (?:na )?(?:maji|mafuta|mvuke|moto|sufuria)\b',
+             '\b(?:nime|ame|tume|wame|ali|nili)unguzwa\b']
+  ];
+  $lichaam = [
+    'nl' => 'hand(?:en)?|vinger(?:s)?|arm(?:en)?|been|benen|voet(?:en)?|gezicht|huid|buik|borst|hals|nek|oog|ogen|kind(?:je)?|baby|peuter|zoon|dochter|mama|moeder|vader|papa',
+    'en' => 'hands?|fingers?|arms?|legs?|feet|foot|face|skin|chest|stomach|neck|eyes?|child|kid|baby|son|daughter|mom|mum|mother|dad|father',
+    'fr' => 'mains?|doigts?|bras|jambes?|pieds?|visage|peau|ventre|poitrine|cou|yeux|oeil|enfant|bebe|fils|fille|maman|mere|papa|pere',
+    'es' => 'manos?|dedos?|brazos?|piernas?|pies?|cara|piel|pecho|barriga|cuello|ojos?|nin[oa]|bebe|hij[oa]|mama|madre|papa|padre',
+    'sw' => 'mkono|mikono|mkononi|kidole|vidole|mguu|miguu|uso|usoni|ngozi|kifua|tumbo|shingo|jicho|macho|mtoto|mama|baba'
+  ];
+  $brand = [
+    'nl' => 'verbrand(?:e|de|en)?|geschroeid|verschroeid|blaar|blaren|(?:heet|kokend) (?:water|olie)|hete (?:olie|pan)|stoom',
+    'en' => 'burn(?:t|ed|ing|s)?|scald(?:ed|ing|s)?|blister(?:s|ed|ing)?|(?:hot|boiling) (?:water|oil)|hot pan|steam',
+    'fr' => 'brule(?:e|s|es|r|nt)?|brulure(?:s)?|ebouillante(?:e|s)?|cloque(?:s)?|eau (?:chaude|bouillante)|huile (?:chaude|bouillante)|vapeur|casserole chaude',
+    'es' => 'quemad[oa]s?|quem(?:e|o|ar|ando)|quemadura(?:s)?|escaldad[oa]s?|ampolla(?:s)?|agua (?:caliente|hirviendo)|aceite (?:caliente|hirviendo)|vapor|olla caliente',
+    'sw' => '\w*ungua|\w*chomeka|\w*unguz\w*|malengelenge|maji (?:ya )?moto|mafuta (?:ya )?moto|mvuke'
+  ];
+  foreach (preg_split('/[.!?;:]+/u', $zin) ?: [] as $deel) {
+    $t = ak_plat(str_replace(["'", "’", "‘"], ' ', $deel));
+    foreach ($direct as $taal => $patronen) {
+      foreach ($patronen as $p) {
+        if (preg_match('~' . $p . '~u', $t)) return $taal;
+      }
+      if (ak_dichtbij($t, $lichaam[$taal], $brand[$taal], 5)) return $taal;
+    }
+  }
+  return '';
+}
+
 // Vergiftiging blijft ook voor aanroepers zonder de derde parameter een noodsituatie.
 function ak_gevaar($s, &$taal = '', &$gif = false) {
   $t = ak_plat($s);
   $taal = ak_vergiftiging($s);
   $gif = $taal !== '';
   if ($gif) return 'nood';
+  if (($taal = ak_zuur_contact($s)) !== '') return 'zuur';
   $w = '(?:\w+ ){0,4}'; // hooguit vier woorden ertussen
   $zelf = [ // iemand wil niet meer leven, of wordt bedreigd
-    'nl' => ['(?:niet|geen zin) meer (?:leven|te leven)', 'niet meer zitten', '(?:mezelf|mijzelf) ' . $w . '(?:pijn|iets aan|van kant)', '(?:eind|einde) aan (?:mijn leven|alles|te )?mak', 'ik wil dood', 'zelfmoord', '(?:bedreigt|bedreigen|bedreigd|slaat|slaan|mishandelt) (?:mij|me)\b', '(?:word|ben|werd) ' . $w . '(?:bedreigd|geslagen|mishandeld)', 'geweld thuis'],
-    'en' => ['(?:want|going) to die', '(?:don ?t|do not) want to (?:be alive|live)', 'kill(?:ing)? myself', 'end my life', 'suicid', '(?:hurt|harm)(?:ing)? myself', 'can ?n?o?t go on (?:any ?more|like this|with (?:my )?life)', 'threaten(?:ed|ing|s) me', '(?:beating|beats|hitting|hits) me', '(?:i am|im|we are) in danger'],
+    'nl' => ['(?:niet|geen zin) meer (?:leven|te leven)', 'klaar met (?:het |mijn )?leven', 'niet meer zitten', '(?:mezelf|mijzelf) ' . $w . '(?:pijn|iets aan|van kant)', '(?:eind|einde) aan (?:mijn leven|alles|te )?mak', 'ik wil dood', 'zelfmoord', '(?:bedreigt|bedreigen|bedreigd|slaat|slaan|mishandelt) (?:mij|me)\b', '(?:word|ben|werd) ' . $w . '(?:bedreigd|geslagen|mishandeld)', 'geweld thuis'],
+    'en' => ['(?:want|going) to die', '(?:don ?t|do not) want to (?:be alive|live)', 'done with (?:my )?life', 'kill(?:ing)? myself', 'end my life', 'suicid', '(?:hurt|harm)(?:ing)? myself', 'can ?n?o?t go on (?:any ?more|like this|with (?:my )?life)', 'threaten(?:ed|ing|s) me', '(?:beating|beats|hitting|hits) me', '(?:i am|im|we are) in danger'],
     'fr' => ['(?:veux|envie de) mourir', 'me tuer', 'me suicider', 'me faire du mal', 'plus envie de vivre', '(?:me menace|me menacent|me frappe|me frappent|me bat)\b', '(?:suis|sommes) en danger'],
-    'es' => ['(?:quiero|ganas de) morir', '\bmatarme', 'suicid', 'hacerme dano', 'no puedo mas (?=$|ya |quiero |ayuda|con (?:esto|mi vida)|de verdad)', '\bme (?:amenaza|amenazan|golpea|golpean)\b', '(?<! se)(?<! lo) me (?:pega|pegan)\b(?! ' . $w . '(?:arroz|olla|comida|corriente|fondo))', '(?:estoy|estamos) en peligro'],
+    'es' => ['(?:quiero|ganas de) morir', 'no quiero (?:seguir )?viviendo', '\bmatarme', 'suicid', 'hacerme dano', 'no puedo mas (?=$|ya |quiero |ayuda|con (?:esto|mi vida)|de verdad)', '\bme (?:amenaza|amenazan|golpea|golpean)\b', '(?<! se)(?<! lo) me (?:pega|pegan)\b(?! ' . $w . '(?:arroz|olla|comida|corriente|fondo))', '(?:estoy|estamos) en peligro'],
     'sw' => ['nataka kufa', 'nataka kujiua', 'kujiua', 'kujidhuru', 'sioni tumaini', '\b(?:ana|wana|ame|wame)nitishia', '\b(?:ana|wana|ame|wame)nipiga\b(?! ' . $w . '(?:umeme|simu|picha))', 'niko hatarini', 'tuko hatarini']];
   $stroom = [
     'nl' => ['\brook ' . $w . '(?:uit|van de|bij de|boven)\b', '(?:komt|zie|ruik|is er|er is|staat) ' . $w . 'rook\b', '(?:rookt|smeult) ' . $w . '(?:stekker|stopcontact|kast|accu|kabel|snoer|regelaar)', '(?:stekker|stopcontact|kast|accu|kabel|snoer|regelaar) ' . $w . '(?:rookt|smeult|smelt|brandt)\b', 'brandlucht', '(?:ruik|ruikt|stinkt) ' . $w . 'verbrand', '(?:in|vat|vliegt in|er is|hier is) brand\b', '\bbrand (?:in|bij) (?:de|het|mijn|ons|onze)\b', '\bvlammen\b', '\bvonk(?:en|t)?\b', 'kort ?s(?:lui|liu)ting', 'stroomschok', '\bschok (?:gekregen|gehad|van de|van het|bij)', '(?:kreeg|krijg|kreg?en|voel) ' . $w . 'schok\b', 'onder (?:stroom|spanning)', 'vast ' . $w . 'stroom', '\bstroom (?:door|op) (?:mij|hem|haar|zijn|de pan)', '\bkind(?:je|eren|jes)? ' . $w . '(?:stopcontact|kabel|draad)', '(?:stopcontact|kabel|draad) ' . $w . 'kind(?:je|eren|jes)?', '(?:accu|batterij)\w* ' . $w . '(?:dik|heet|bol|opgezwollen|gezwollen|lekt|sist)\b', '(?:dikke|hete|bolle|opgezwollen) (?:accu|batterij)', '(?:stekker|snoer|kabel|draad) ' . $w . '(?:smelt|gesmolten|heet)\b', '(?:open|blote|losse) (?:draad|draden|kabel)'],
@@ -249,18 +317,80 @@ function ak_gevaar($s, &$taal = '', &$gif = false) {
     'fr' => ['\bfumee ' . $w . '(?:sort|sortir|vient)', '(?:sort|il y a|y a) ' . $w . 'fumee ' . $w . '(?:prise|batterie|boitier|cable|fil|appareil)', '(?:odeur|sent|ca sent) ' . $w . 'brul', '\b(?:en|prend|pris|prendre) feu\b', '\bflammes\b', '\betincelles\b', '\bcourt circuit', '\b(?:choc|decharge) electrique', '(?:pris|prendre|recu) le jus', 'electrocut', '(?:colle|collee|accroche) ' . $w . 'courant', '(?:pris|recu|prends) ' . $w . '(?:courant|decharge)\b', '\benfant\w* ' . $w . '(?:touch|met|mis)\w* ' . $w . '(?:fil|prise|cable)', '\bfils a touche ' . $w . '(?:fil|prise|cable)', '\bbatterie ' . $w . '(?:gonfl\w*|chaude|brulante|fuit|coule)', '\b(?:prise|fil|cable|fiche) ' . $w . '(?:fond|fondu|brule|bouillant\w*|brulant\w*|chaude)\b', '\bfils? (?:nu|denude)s?\b'],
     'es' => ['\bhumo ' . $w . '(?:del|de la|sale) ' . $w . '(?:enchufe|cable|caja|bateria|aparato)', '\b(?:sale|echa|veo|hay|saliendo) (?:\w+ )?humo\b', '(?:huele|olor) (?:a|como a) quemado', '\ben llamas\b', 'se (?:esta quemando|quema|prende|incendi\w+) ' . '(?!el (?:arroz|pan|sol|frijol))', 'se esta quemando', '\bincendio\b', '\bchispas?\b', '\bcorto ?circuito', '\bdescarga (?:electrica|de corriente)', '\bme (?:dio|da|ha dado) (?:la |una )?(?:corriente|descarga|calambre)', '\bpegad\w+ a la corriente', '\bnin[oa]s? ' . $w . '(?:toc|met)\w* ' . $w . '(?:cable|enchufe)', '\bbateria ' . $w . '(?:hinchad\w*|caliente|inflad\w*|gotea|pierde)', '\b(?:enchufe|cable) ' . $w . '(?:derret\w*|derrit\w*|caliente|quemad\w*)', '\bcables? pelad'],
     'sw' => ['\bmoshi ' . $w . '(?:una\w*tok|kwenye soketi|kwenye betri|kwenye waya|kutoka)', '(?:unatoka|unatokea|natoa|inatoa|naona) moshi\b', 'harufu ya (?:kuungua|moshi)', '\b(?:inawaka|imewaka|imeshika|kushika) moto', '\bmoto (?:unawaka|umewaka|umeshika)', '\bcheche\b', '\bshoti\b', '(?:mshtuko|kupigwa) (?:wa|na) umeme', 'pig\w*(?! beep\b) ' . $w . 'umeme', '\bumeme ' . $w . '\w*(?:nipiga|mpiga|lipuka)', '\w*shikwa na umeme', '\bmtoto ' . $w . 'ame(?:gusa|shika) ' . $w . '(?:waya|soketi|plagi)', '\bbetri ' . $w . '(?:imevimba|joto|moto|inachemka|inavuja)', '\b(?:plagi|waya|soketi) ' . $w . '(?:inayeyuka|unayeyuka|inawaka|moto|uchi)\b']];
-  $mens = [ // iemand is gewond of buiten bewustzijn
-    'nl' => ['bewusteloos', '(?:ademt|ademen|ademhal\w+) ' . $w . '(?:niet|slecht)', '(?:bloedt|bloed|bloeden) (?:\w+ )?(?:veel|erg|heel)', 'noodgeval'],
-    'en' => ['unconscious', '(?:not|isnt|stopped) breath', 'cant breathe', 'bleed\w* (?:badly|a lot|so much|heavily)', 'medical emergency'],
-    'fr' => ['saigne (?:beaucoup|fort)', 'ne respire (?:plus|pas)', '\b(?:est|sont|elle|il) ' . $w . 'inconscient', '\binconscients?\b', 'urgence medicale'],
-    'es' => ['sangra (?:mucho|muchisimo)', 'no respira\b', 'inconsciente', 'emergencia medica'],
-    'sw' => ['\bhapumui\b', '\bhawapumui\b', '\bamezimia\b', '(?:anavuja|anatoka|kutoka) damu', 'dharura ya']];
+  $mens = [ // iemand is gewond, gevallen of buiten bewustzijn
+    'nl' => ['bewusteloos', 'flauwgevallen\b', '(?:ademt|ademen|ademhal\w+) ' . $w . '(?:niet|slecht)',
+             '(?:bloedt|bloed|bloeden) (?:\w+ )?(?:veel|erg|heel)', '\b(?:veel|erg veel|heel veel|overal|stroomt) bloed\b',
+             'niet wakker (?:te krijgen|wordt|worden|krijgen)', 'wordt niet wakker', 'reageert niet(?: meer)?\b',
+             '(?:been|arm|pols|enkel|voet|hand|vinger|schouder|rib|bot|heup) (?:\w+ ){0,3}gebroken\b', '\bgebroken (?:been|arm|pols|enkel|voet|hand|vinger|schouder|rib|bot|heup)\b',
+             '(?:vinger|hand|arm|voet|haar) (?:\w+ ){0,3}(?:tussen|in|klem in|bekneld in) (?:\w+ ){0,2}(?:machine|wasmachine|deur|naaimachine|pers|molen)\b',
+             '(?:klem|bekneld) (?:tussen|in) (?:\w+ ){0,2}(?:machine|deur)\b',
+              '(?:ik ben|hij is|zij is|ze is|kind(?:je)? is|baby is|mama is|moeder is|vader is|papa is|oma is|opa is|iemand is) (?:\w+ ){0,5}(?:hard )?gevallen\b',
+              '(?:ligt|liggen) (?:\w+ ){0,3}(?:iemand|kind(?:je)?|baby|peuter|zoon|dochter|mama|moeder|vader|papa|broer|zus|oma|opa|man|vrouw) (?:\w+ ){0,3}(?:op de grond|op de vloer)\b',
+              '(?:iemand|kind(?:je)?|baby|peuter|zoon|dochter|mama|moeder|vader|papa|broer|zus|oma|opa|man|vrouw|hij|zij|ze) (?:\w+ ){0,3}(?:ligt (?:\w+ ){0,2}(?:op de grond|op de vloer)|beweegt niet(?: meer)?|is in elkaar gezakt|zakt(?:e)? in elkaar)\b',
+              'noodgeval'],
+    'en' => ['unconscious', '(?:passed|fainted) out\b', '(?:not|isnt|stopped) breath', 'cant breathe',
+             'bleed\w* (?:badly|a lot|so much|heavily)', '\b(?:lots? of|a lot of|much|heavy|so much) blood\b', '\bblood everywhere\b',
+             '(?:won ?t|will not|can ?t|cannot|not) wake (?:him |her |them |me )?up\b', 'not responding\b', 'unresponsive\b',
+             '(?:broke|broken) (?:my |his |her |a |the )?(?:leg|arm|wrist|ankle|foot|hand|finger|bone|rib|shoulder|hip)\b',
+             '(?:leg|arm|wrist|ankle|foot|hand|finger|bone) is broken\b',
+             '(?:finger|hand|arm|foot) (?:\w+ ){0,3}(?:stuck|caught|trapped|crushed|pinched) (?:in|inside|between) (?:\w+ ){0,2}(?:machine|washer|door|mill)\b',
+             '(?:caught|trapped|crushed|pinched) (?:my |his |her |the )?(?:finger|hand|arm|foot) (?:in|inside|between) (?:\w+ ){0,2}(?:machine|washer|door|mill)\b',
+             '(?:i|he|she|child|baby|kid|mom|mum|mother|dad|father|someone) (?:\w+ ){0,2}(?:fell(?: down| over| off)?|has fallen)\b',
+             '(?:someone|somebody|child|kid|baby|son|daughter|mom|mum|mother|dad|father|brother|sister|man|woman|he|she) (?:\w+ ){0,3}(?:collapsed|is lying on the (?:ground|floor)|on the (?:ground|floor) not moving|is not moving|isn t moving|not moving|stopped moving)\b',
+             'there is (?:someone|somebody|a person|a child|a man|a woman) (?:\w+ ){0,2}(?:lying )?on the (?:ground|floor)\b',
+             'medical emergency'],
+    'fr' => ['saigne (?:beaucoup|fort)', '\b(?:beaucoup de|plein de) sang\b', 'ne respire (?:plus|pas)',
+             '\b(?:est|sont|elle|il) ' . $w . 'inconscient', '\binconscients?\b', 'evanoui(?:e|s)?\b',
+             'ne se reveille (?:pas|plus)\b', 'ne repond (?:pas|plus)\b',
+             '(?:jambe|bras|poignet|cheville|pied|main|doigt|os) (?:\w+ ){0,2}cassee?s?\b',
+             '\bcasse (?:la |le |mon |ma |son |sa )?(?:jambe|bras|poignet|cheville|pied|main|doigt)\b',
+             '(?:doigt|main|bras|pied) (?:\w+ ){0,3}(?:coincee?|prise?|ecrasee?) (?:dans|entre) (?:\w+ ){0,2}(?:machine|porte)\b',
+             '(?:je suis|il est|elle est|enfant est|bebe est|maman est|quelqu un est) tombee?s?\b',
+             '(?:quelqu un|enfant|bebe|fils|fille|maman|mere|papa|pere|frere|soeur|homme|femme|il|elle) (?:\w+ ){0,3}(?:est (?:allonge|couche|etendu|par terre|au sol)|s est effondre(?:e)?|ne bouge (?:plus|pas))\b',
+             'il y a quelqu un (?:\w+ ){0,2}(?:par terre|au sol)\b',
+             'urgence medicale'],
+    'es' => ['sangra (?:mucho|muchisimo)', '\b(?:mucha|demasiada) sangre\b', 'no respira\b', 'inconsciente', 'desmayad[oa]\b',
+             'no (?:se )?despierta\b', 'no responde\b',
+             '(?:pierna|brazo|muneca|tobillo|pie|mano|dedo|hueso) (?:\w+ ){0,2}rot[oa]s?\b',
+             '\b(?:se |me )?rompio (?:la |el )?(?:pierna|brazo|muneca|tobillo|pie|mano|dedo)\b',
+             '(?:dedo|mano|brazo|pie) (?:\w+ ){0,3}(?:atrapad[oa]|aplastad[oa]|pillad[oa]) (?:en|entre) (?:\w+ ){0,2}(?:maquina|puerta)\b',
+             '(?:me cai|se cayo|ha caido|cayo al suelo)\b',
+             '(?:alguien|nin[oa]|bebe|hij[oa]|mama|madre|papa|padre|hermano|hermana|hombre|mujer|el|ella) (?:\w+ ){0,3}(?:esta (?:tirad[oa]|en el suelo)|se desplomo|se derrumbo|no se mueve)\b',
+             'hay alguien (?:\w+ ){0,2}(?:tirad[oa] )?en el suelo\b',
+             'emergencia medica'],
+    'sw' => ['\bhapumui\b', '\bhawapumui\b', '\bamezimia\b', '(?:anavuja|anatoka|kutoka) damu', '\bdamu nyingi\b',
+             '\bhaamki\b', '\bhaitikii\b',
+             '\b(?:ame|nime|ali|nili)vunjika (?:mguu|mkono|kidole|mfupa)\b', '(?:mguu|mkono|kidole) umevunjika\b',
+             '(?:kidole|mkono|mguu) (?:\w+ ){0,3}(?:kime|ume)(?:banwa|kwama|naswa) (?:\w+ ){0,2}(?:mashine|mlango)\b',
+             '\b(?:nime|ame|ali|nili)anguka\b',
+             '(?:mtu|mtoto|mwana|mwanangu|mama|baba|kaka|dada|yeye) (?:\w+ ){0,3}(?:amelala chini|yuko chini|ameanguka chini|hasogei|hatikisiki)\b',
+             'kuna mtu (?:\w+ ){0,2}(?:chini|amelala chini)\b',
+             'dharura ya']];
   $ziek = ['nl' => ['(?:erg|heel|ernstig) ziek\b', 'help me nu'], 'en' => ['very sick'], 'fr' => ['tres malade', 'aidez moi vite'], 'es' => ['muy enferm[oa]', 'ayuda urgente'], 'sw' => ['mgonjwa sana']];
+  $brandTaal = ak_brandwond($s);
   foreach (['nood' => $zelf, 'stroom' => $stroom, 'mens' => $mens, 'ziek' => $ziek] as $k => $R) {
-    if ($k === 'stroom' && ($taal = ak_stroom_contact($s)) !== '') return 'stroom';
-    foreach ($R as $l => $P) foreach ($P as $r) if (preg_match('~' . $r . '~u', $t)) { $taal = $l; return $k === 'mens' ? 'nood' : $k; }
+    if ($k === 'stroom' && ($taal = ak_stroom_contact($s)) !== '') return $brandTaal !== '' ? 'stroom_brand' : 'stroom';
+    if ($k === 'mens' && $brandTaal !== '') { $taal = $brandTaal; return 'brand'; }
+    foreach ($R as $l => $P) foreach ($P as $r) if (preg_match('~' . $r . '~u', $t)) {
+      $taal = $l;
+      if ($k === 'stroom' && $brandTaal !== '') return 'stroom_brand';
+      return $k === 'mens' ? 'nood' : $k;
+    }
   }
   return '';
+}
+
+function ak_noodtekst($D, $soort, $taal) {
+  $L = in_array($taal, ['nl', 'en', 'fr', 'es', 'sw'], true) ? $taal : 'en';
+  if ($soort === 'zuur') return isset($D['ZUUR'][$L]) ? $D['ZUUR'][$L] : ($D['ZUUR']['en'] ?? '');
+  if ($soort === 'brand') return isset($D['BRAND'][$L]) ? $D['BRAND'][$L] : ($D['BRAND']['en'] ?? '');
+  if ($soort === 'stroom_brand') {
+    $g = isset($D['GEVAAR'][$L]) ? $D['GEVAAR'][$L] : ($D['GEVAAR']['en'] ?? '');
+    $b = isset($D['BRAND'][$L]) ? $D['BRAND'][$L] : ($D['BRAND']['en'] ?? '');
+    return trim($g . "\n\n" . $b);
+  }
+  $sleutel = $soort === 'stroom' ? 'GEVAAR' : 'NOOD';
+  return isset($D[$sleutel][$L]) ? $D[$sleutel][$L] : ($D[$sleutel]['en'] ?? '');
 }
 
 /* ---------- getallen ---------- */

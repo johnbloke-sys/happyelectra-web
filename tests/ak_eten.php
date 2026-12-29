@@ -79,7 +79,7 @@ foreach ($contact as $taal=>$groepen) foreach ($groepen as $gifgroep=>$zinnen) {
   foreach ($zinnen as $zin) {
     $soort = ak_gevaar($zin,$gevonden,$gif);
     controle($gevonden === $taal && $gif === ($gifgroep === 0)
-      && $soort === ($gif ? 'nood' : 'stroom'), $zin);
+      && ($gif ? $soort === 'nood' : in_array($soort, ['stroom', 'stroom_brand', 'zuur'], true)), $zin);
   }
 }
 $zonderNood = [
@@ -310,4 +310,125 @@ $boek['grens']=10;
 $jan = ak_maand($boek,'2027-01');
 controle($jan['grens']===10 && abs($jan['euro']-0.135)<0.00001,'Nieuwe maand');
 controle(ak_maand($boek,'2027-02')['cent']===null,'Geen metingen');
+
+// Opdracht 88: brandwonden in vijf talen -> medische noodtekst (nood, niet stroom)
+foreach ([
+  ['hoi mijn hand is verbrand door heet water', 'nl'],
+  ['ik heb blaren op mijn vinger door de stoom', 'nl'],
+  ['hete olie op mijn arm, grote brandwond', 'nl'],
+  ['ik heb me verbrand aan de pan', 'nl'],
+  ['my hand got burned by hot oil', 'en'],
+  ['bad burn on my arm from boiling water', 'en'],
+  ['the baby got scalded by steam, blisters on skin', 'en'],
+  ['je me suis brulé la main avec de l eau bouillante', 'fr'],
+  ['une grosse brulure et des cloques sur le doigt', 'fr'],
+  ['me quemé la mano con aceite caliente', 'es'],
+  ['tiene una quemadura y ampollas por el vapor', 'es'],
+  ['mkono wangu umeungua na maji ya moto', 'sw'],
+  ['mtoto ana malengelenge kwa sababu ya mafuta ya moto', 'sw'],
+] as [$zin, $verwTaal]) {
+  $gt = ''; $gif = false;
+  controle(ak_gevaar($zin, $gt, $gif) === 'brand' && !$gif && $gt === $verwTaal, 'Brandwond: ' . $zin);
+}
+// Brandwond door stroom -> stroom_brand (eerst GEVAAR, daarna BRAND)
+foreach ([
+  ['ik heb een brandwond door een stroomschok', 'nl'],
+  ['my hand got burned by the live wire', 'en'],
+  ['brulure sur la main apres un choc electrique', 'fr'],
+  ['quemadura en la mano por descarga electrica', 'es'],
+  ['mkono umeungua baada ya kupigwa na umeme', 'sw'],
+] as [$zin, $verwTaal]) {
+  $gt = ''; $gif = false;
+  controle(ak_gevaar($zin, $gt, $gif) === 'stroom_brand' && !$gif && $gt === $verwTaal, 'Stroom+brand: ' . $zin);
+}
+// Gewoon blijven (geen brandwond, geen ongeluk)
+foreach ([
+  'het eten is verbrand',
+  'de rijst is aangebrand',
+  'de pan is heet',
+  'ik heb hout verbrand',
+  'de telefoon ligt op de grond',
+  'de ton beweegt niet meer',
+  'the food is burnt',
+  'the rice burned',
+  'the pot is hot',
+  'le riz est brule',
+  'el arroz se quemo',
+  'chakula kimeungua',
+] as $gewoon) {
+  controle(ak_gevaar($gewoon) === '', 'Geen nood: ' . $gewoon);
+}
+// Andere ongelukken + klaar met leven + Opdracht 89 (5 talen)
+foreach ([
+  'ik ben klaar met leven',
+  'hoi, mama is gevallen',
+  'hij heeft zijn been gebroken',
+  'er is heel veel bloed',
+  'ze is niet wakker te krijgen',
+  'mijn vinger zit tussen de machine',
+  'er ligt iemand op de grond',
+  'mijn zoon beweegt niet meer',
+  'my leg is broken',
+  'she wont wake up',
+  'finger caught in the machine',
+  'a lot of blood on the floor',
+  'my sister collapsed',
+  'there is someone lying on the ground',
+  'my son is not moving',
+  'il est tombe et sa jambe est cassee',
+  'il y a quelqu un par terre',
+  'mon fils ne bouge plus',
+  'ma soeur s est effondree',
+  'me cai y hay mucha sangre',
+  'hay alguien tirado en el suelo',
+  'mi hijo no se mueve',
+  'mi hermana se desplomo',
+  'ameanguka na mguu umevunjika',
+  'kuna mtu amelala chini',
+  'mtoto wangu hasogei',
+] as $ongeluk) {
+  controle(ak_gevaar($ongeluk) === 'nood', 'Ongeluk/nood: ' . $ongeluk);
+}
+// Alle vier de bots (Ama, Kofi, Zuri, Esy) per soort op de juiste tekst
+$akD = json_decode((string)file_get_contents(__DIR__ . '/../wash/ak_tekst.json'), true);
+foreach (['nl', 'en', 'fr', 'es', 'sw'] as $tl) {
+  controle(!empty($akD['BRAND'][$tl]), 'BRAND tekst aanwezig voor ' . $tl);
+  controle(ak_noodtekst($akD, 'brand', $tl) === $akD['BRAND'][$tl], 'ak_noodtekst brand ' . $tl);
+  controle(ak_noodtekst($akD, 'stroom_brand', $tl) === $akD['GEVAAR'][$tl] . "\n\n" . $akD['BRAND'][$tl], 'ak_noodtekst stroom_brand ' . $tl);
+  controle(ak_noodtekst($akD, 'stroom', $tl) === $akD['GEVAAR'][$tl], 'ak_noodtekst stroom ' . $tl);
+  controle(ak_noodtekst($akD, 'nood', $tl) === $akD['NOOD'][$tl], 'ak_noodtekst nood ' . $tl);
+}
+// Esy controle op brand en stroom_brand
+require_once __DIR__ . '/../wash/esy.php';
+$eBrand = esy_beoordeel_tekst('mijn hand is verbrand door heet water', 'nl');
+controle($eBrand['reply_id'] === 'ak_brand' && $eBrand['tekst'] === $akD['BRAND']['nl'], 'Esy brand nl');
+$eSB = esy_beoordeel_tekst('ik heb een brandwond door een stroomschok', 'nl');
+controle($eSB['reply_id'] === 'ak_stroom_brand' && $eSB['tekst'] === $akD['GEVAAR']['nl'] . "\n\n" . $akD['BRAND']['nl'], 'Esy stroom_brand nl');
+// Zuri controle op brand en stroom_brand
+require_once __DIR__ . '/../wash/zuri.php';
+$zBrand = zuri_verwerk(['message' => ['chat' => ['id' => 9901, 'type' => 'private'], 'from' => ['language_code' => 'nl'], 'text' => 'mijn hand is verbrand door heet water']], '', time());
+controle(!empty($zBrand['spoed']) && $zBrand['tekst'] === $akD['BRAND']['nl'], 'Zuri brand nl');
+$zSB = zuri_verwerk(['message' => ['chat' => ['id' => 9901, 'type' => 'private'], 'from' => ['language_code' => 'nl'], 'text' => 'ik heb een brandwond door een stroomschok']], '', time());
+controle(!empty($zSB['spoed']) && $zSB['tekst'] === $akD['GEVAAR']['nl'] . "\n\n" . $akD['BRAND']['nl'], 'Zuri stroom_brand nl');
+// Ama en Kofi (ak_lees) controle op brand en stroom_brand
+foreach (['ama', 'kofi'] as $coach) {
+  $aG = ['s' => ['tg:9903' => ['c' => $coach, 'taal' => 'nl', 'tg' => 1, 'h' => [], 't' => time()]], 'u' => []];
+  $aBrand = ak_lees(['update_id' => 9903, 'message' => ['chat' => ['id' => 9903, 'type' => 'private'], 'from' => ['language_code' => 'nl'], 'text' => 'mijn hand is verbrand door heet water']], $aG, time());
+  controle(!empty($aBrand['direct']) && $aBrand['tekst'] === $akD['BRAND']['nl'], $coach . ' brand nl');
+  $aSB = ak_lees(['update_id' => 9904, 'message' => ['chat' => ['id' => 9903, 'type' => 'private'], 'from' => ['language_code' => 'nl'], 'text' => 'ik heb een brandwond door een stroomschok']], $aG, time());
+  controle(!empty($aSB['direct']) && $aSB['tekst'] === $akD['GEVAAR']['nl'] . "\n\n" . $akD['BRAND']['nl'], $coach . ' stroom_brand nl');
+  $aZuur = ak_lees(['update_id' => 9905, 'message' => ['chat' => ['id' => 9903, 'type' => 'private'], 'from' => ['language_code' => 'nl'], 'text' => 'accuzuur in mijn oog']], $aG, time());
+  controle(!empty($aZuur['direct']) && $aZuur['tekst'] === $akD['ZUUR']['nl'], $coach . ' zuur nl');
+}
+// ZUUR in 5 talen en voor Esy en Zuri (opdracht 91)
+foreach (['nl' => 'Accuzuur op mijn huid', 'en' => 'Battery fluid in my eyes', 'fr' => 'Acide dans les yeux', 'es' => 'Ácido en la mano', 'sw' => 'Asidi machoni'] as $tl => $zin) {
+  controle(!empty($akD['ZUUR'][$tl]), 'ZUUR tekst aanwezig voor ' . $tl);
+  $zt = ''; $zg = false;
+  controle(ak_gevaar($zin, $zt, $zg) === 'zuur' && $zt === $tl && !$zg, 'ak_gevaar zuur ' . $tl);
+  controle(ak_noodtekst($akD, 'zuur', $tl) === $akD['ZUUR'][$tl], 'ak_noodtekst zuur ' . $tl);
+}
+$eZuur = esy_beoordeel_tekst('accuzuur in mijn oog', 'nl');
+controle($eZuur['reply_id'] === 'ak_zuur' && $eZuur['tekst'] === $akD['ZUUR']['nl'], 'Esy zuur nl');
+$zZuur = zuri_verwerk(['message' => ['chat' => ['id' => 9901, 'type' => 'private'], 'from' => ['language_code' => 'nl'], 'text' => 'accuzuur in mijn oog']], '', time());
+controle(!empty($zZuur['spoed']) && $zZuur['tekst'] === $akD['ZUUR']['nl'], 'Zuri zuur nl');
 echo "OK\n";

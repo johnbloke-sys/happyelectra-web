@@ -7,6 +7,7 @@
  */
 require_once __DIR__ . '/bot_mensen.php';
 require_once __DIR__ . '/zuri_tekst.php';
+require_once __DIR__ . '/zuri_vragen.php';
 require_once __DIR__ . '/ak_veilig.php';
 
 const ZURI_CONFIG = 'he_zuri';
@@ -150,15 +151,168 @@ function zuri_vreemde_antwoord($taal, $sleutel = 'vreemde', $metVangnet = false)
   ];
 }
 
-function zuri_onbekend_antwoord($taal) {
+function zuri_onbekend_antwoord($taal, $reeks = 1) {
   $L = bot_mensen_taal_ok($taal);
   $K = zuri_teksten()[$L]['knop'];
+  if ($reeks >= 2) {
+    return [
+      'tekst' => zuri_t($L, 'onbekend_2'),
+      'markup' => ['inline_keyboard' => [
+        [['text' => $K['john'], 'url' => ZURI_JOHN_URL]],
+        [['text' => $K['gevaar'], 'callback_data' => 'z:gevaar']]
+      ]]
+    ];
+  }
   return [
     'tekst' => zuri_t($L, 'onbekend'),
     'markup' => ['inline_keyboard' => [
-      [['text' => $K['ama'], 'url' => zuri_ama_url()], ['text' => $K['john'], 'url' => ZURI_JOHN_URL]],
+      [['text' => $K['volgende'], 'callback_data' => 'z:volgende'], ['text' => $K['meenemen'], 'callback_data' => 'z:meenemen']],
+      [['text' => $K['john'], 'url' => ZURI_JOHN_URL]],
       [['text' => $K['gevaar'], 'callback_data' => 'z:gevaar']]
     ]]
+  ];
+}
+
+function zuri_met_gevaar_knop($markup, $taal) {
+  $L = bot_mensen_taal_ok($taal);
+  $K = zuri_teksten()[$L]['knop'];
+  $rijen = is_array($markup) && isset($markup['inline_keyboard']) && is_array($markup['inline_keyboard'])
+    ? $markup['inline_keyboard']
+    : [];
+  $rijen[] = [['text' => $K['gevaar'], 'callback_data' => 'z:gevaar']];
+  return ['inline_keyboard' => $rijen];
+}
+
+function zuri_woord_ok($w, $toegestaan, $tikfoutDoelen = []) {
+  if (isset($toegestaan[$w])) return true;
+  $len = strlen($w);
+  if ($len < 4) return false;
+  foreach ($tikfoutDoelen as $d) {
+    if (strlen($d) >= 5 && abs($len - strlen($d)) <= 1 && levenshtein($w, $d) <= 1) return true;
+  }
+  return false;
+}
+
+function zuri_alle_woorden_ok($woorden, $toegestaan, $tikfoutDoelen = []) {
+  foreach ($woorden as $w) {
+    if (!zuri_woord_ok($w, $toegestaan, $tikfoutDoelen)) return false;
+  }
+  return true;
+}
+
+function zuri_woord_lijkt($woorden, $doelen) {
+  foreach ($woorden as $w) {
+    $len = strlen($w);
+    if ($len < 4) continue;
+    foreach ($doelen as $d) {
+      if ($w === $d) return true;
+      if (strlen($d) >= 5 && abs($len - strlen($d)) <= 1 && levenshtein($w, $d) <= 1) return true;
+    }
+  }
+  return false;
+}
+
+/* Herkent gewone zinnen (zonder AI) in NL en EN, inclusief tikfouten.
+ * Alleen als de HELE zin over een groet, bedankje, taak, afvinken of vergoeding gaat.
+ * Staat er iets anders bij dat Zuri niet kent, dan geeft ze '' terug (onbekend + gevaar-zin + knop Gevaar).
+ */
+function zuri_herken_zin($tekst) {
+  $s = strtolower(trim((string)$tekst));
+  if ($s === '') return '';
+  $s = str_replace(["'", "\u{2019}", "\u{2018}"], '', $s);
+  $s = (string)preg_replace('/[^a-z0-9\s]+/u', ' ', $s);
+  $s = (string)preg_replace('/([a-z])\1{2,}/', '$1$1', $s);
+  $s = trim((string)preg_replace('/\s+/', ' ', $s));
+  if ($s === '') return '';
+  $woorden = explode(' ', $s);
+  if (count($woorden) > 10) return '';
+
+  $groetLijst = ['hoi', 'hoii', 'hi', 'hii', 'hey', 'heyy', 'hee', 'hallo', 'halo', 'halllo', 'dag', 'goedemorgen', 'goedmorgen', 'godemorgen', 'goede', 'morgen', 'goedemiddag', 'middag', 'goedenavond', 'goedeavond', 'avond', 'hello', 'helo', 'good', 'morning', 'mornin', 'afternoon', 'evening', 'hiya', 'howdy', 'yo'];
+  $groetTik = ['hallo', 'goedemorgen', 'goedemiddag', 'goedenavond', 'goedeavond', 'hello', 'morning', 'afternoon', 'evening'];
+  $vulLijst = ['ik', 'je', 'jij', 'mij', 'me', 'mijn', 'mn', 'we', 'wij', 'u', 'uw', 'de', 'het', 'een', 'n', 'er', 'is', 'zijn', 'ben', 'heb', 'hebt', 'heeft', 'kan', 'mag', 'moet', 'wil', 'word', 'wordt', 'voor', 'van', 'op', 'in', 'met', 'aan', 'om', 'te', 'al', 'nog', 'nu', 'weer', 'ook', 'even', 'graag', 'alsjeblieft', 'aub', 'hoor', 'wel', 'echt', 'heel', 'erg', 'veel', 'zo', 'dit', 'dat', 'die', 'deze', 'wat', 'welke', 'hoe', 'wanneer', 'waar', 'en', 'of', 'zuri', 'bot', 'john', 'vandaag', 'hier', 'daar',
+    'i', 'im', 'am', 'you', 'my', 'our', 'the', 'a', 'an', 'are', 'be', 'do', 'does', 'did', 'have', 'has', 'got', 'can', 'could', 'should', 'will', 'would', 'to', 'for', 'of', 'at', 'with', 'about', 'now', 'yet', 'still', 'already', 'please', 'pls', 'plz', 'very', 'much', 'lot', 'really', 'just', 'there', 'everyone', 'all', 'this', 'that', 'what', 'whats', 'which', 'how', 'when', 'where', 'and', 'or', 'any', 'some', 'new', 'next', 'today', 'here'];
+
+  // 1. Geld / vergoeding
+  $geldTik = array_merge($groetTik, ['vergoeding', 'betaling', 'betaald', 'uitbetaling', 'payment', 'payout', 'money', 'compensation']);
+  $geldSet = array_flip(array_merge($groetLijst, $vulLijst, ['geld', 'vergoeding', 'vergoed', 'betaal', 'betaling', 'betaald', 'uitbetaling', 'uitbetaald', 'krijg', 'krijgen', 'ontvang', 'ontvangen', 'komt', 'binnen', 'money', 'mony', 'payment', 'paymnt', 'paid', 'payout', 'fee', 'fees', 'compensation', 'pay', 'get', 'receive', 'coming', 'taak', 'taken', 'task', 'tasks', 'werk', 'work', 'klaar', 'done', 'finished', 'afgerond']));
+  if ((preg_match('/\b(geld|vergoeding|vergoed|betaal|betaling|betaald|uitbetaling|uitbetaald|money|mony|payment|paymnt|paid|payout|fee|fees|compensation|pay me|get paid|when.*pay|wanneer.*krijg)\b/', $s)
+      || zuri_woord_lijkt($woorden, ['vergoeding', 'betaling', 'betaald', 'uitbetaling', 'payment', 'payout', 'money', 'compensation']))
+    && zuri_alle_woorden_ok($woorden, $geldSet, $geldTik)) {
+    return 'geld';
+  }
+
+  // 2. Vraag naar een taak / werk (voor vink, zodat "klaar om te beginnen, welke taak heb ik" taak geeft)
+  $taakTik = array_merge($groetTik, ['taken', 'opdracht', 'tasks', 'assignment']);
+  $taakSet = array_flip(array_merge($groetLijst, $vulLijst, ['taak', 'taken', 'taaken', 'takken', 'taks', 'tsak', 'task', 'tasks', 'opdracht', 'opdrachten', 'assignment', 'assignments', 'werk', 'work', 'job', 'doen', 'nieuwe', 'nieuw', 'volgende', 'klaar', 'beginnen', 'start', 'starten', 'ready', 'open', 'zien', 'show', 'see', 'give', 'geef', 'check']));
+  if ((preg_match('/\b(taak|taken|taaken|takken|taks|tsak|task|tasks|opdracht|opdrachten|assignment|assignments|wat moet ik\b.*\bdoen|wat kan ik\b.*\bdoen|heb je werk|werk voor mij|is er werk|any work|work for me|my work|what should i do|what do i do|got work|new work|my job|what is my job|mijn werk)\b/', $s)
+      || zuri_woord_lijkt($woorden, ['taken', 'opdracht', 'tasks', 'assignment']))
+    && zuri_alle_woorden_ok($woorden, $taakSet, $taakTik)) {
+    return 'taak';
+  }
+
+  // 3. Klaar / volgende stap / hoe ver ben ik / afvinken
+  $vinkTik = array_merge($groetTik, ['klaar', 'afvinken', 'voortgang', 'volgende', 'finished', 'progress', 'checklist']);
+  $vinkSet = array_flip(array_merge($groetLijst, $vulLijst, ['klaar', 'klara', 'kalr', 'afgerond', 'volgende', 'volgend', 'stap', 'stappen', 'ver', 'hoever', 'afvink', 'afvinken', 'voortgang', 'done', 'finised', 'finished', 'complete', 'completed', 'step', 'steps', 'far', 'progress', 'checklist', 'check', 'off', 'checkoff', 'taak', 'task', 'werk', 'work', 'opdracht', 'alles']));
+  if ((preg_match('/\b(klaar|klara|kalr|afgerond|volgende stap|volgend stap|hoe ver|hoever|afvink|afvinken|voortgang|stappen|done|finised|finished|complete|completed|next step|how far|progress|checklist|check off|checkoff|steps)\b/', $s)
+      || zuri_woord_lijkt($woorden, ['klaar', 'afvinken', 'voortgang', 'volgende', 'finished', 'progress', 'checklist']))
+    && zuri_alle_woorden_ok($woorden, $vinkSet, $vinkTik)) {
+    return 'vink';
+  }
+
+  // 4. Bedankt
+  $bedanktTik = array_merge($groetTik, ['bedankt', 'dankje', 'dankjewel', 'thanks', 'thank', 'appreciate']);
+  $bedanktSet = array_flip(array_merge($groetLijst, ['bedankt', 'bedakt', 'bedaknt', 'dankje', 'dankjewel', 'dank', 'thx', 'tnx', 'ty', 'thanks', 'thnaks', 'thaks', 'thank', 'thankyou', 'tank', 'appreciate', 'cheers', 'merci', 'zuri', 'bot', 'john', 'je', 'wel', 'u', 'hoor', 'heel', 'erg', 'veel', 'voor', 'de', 'het', 'alles', 'you', 'so', 'very', 'much', 'a', 'lot', 'for', 'the', 'it', 'that', 'all', 'i', 'really', 'top', 'super', 'fijn', 'prima', 'great', 'nice']));
+  if ((preg_match('/\b(bedankt|bedakt|bedaknt|dankje|dankjewel|dank je|dank u|dank|thx|tnx|ty|thanks|thnaks|thaks|thank you|thankyou|tank you|appreciate|cheers|merci)\b/', $s)
+      || zuri_woord_lijkt($woorden, ['bedankt', 'dankje', 'dankjewel', 'thanks', 'thank', 'appreciate']))
+    && zuri_alle_woorden_ok($woorden, $bedanktSet, $bedanktTik)) {
+    return 'bedankt';
+  }
+
+  // 5. Groet ("morgen" alleen als het bericht ermee begint, anders betekent het tomorrow)
+  $groetSet = array_flip(array_merge($groetLijst, ['zuri', 'bot', 'there', 'everyone', 'all', 'alles', 'goed', 'hoe', 'gaat', 'het', 'how', 'are', 'you', 'u', 'hier', 'here', 'weer', 'again', 'vandaag', 'today']));
+  if ((preg_match('/\b(hoi|hoii|hi|hii|hey|heyy|hee|hallo|halo|halllo|dag|goedemorgen|goedmorgen|godemorgen|goede morgen|goedemiddag|goede middag|goedenavond|goedeavond|goede avond|hello|helo|good morning|goodmorning|good afternoon|good evening|morning|mornin|hiya|howdy|yo)\b/', $s)
+      || preg_match('/^morgen\b/', $s)
+      || zuri_woord_lijkt($woorden, $groetTik))
+    && zuri_alle_woorden_ok($woorden, $groetSet, $groetTik)) {
+    return 'groet';
+  }
+
+  return '';
+}
+
+function zuri_gewone_zin_antwoord($soort, $mens, $geheim) {
+  $L = bot_mensen_taal_ok($mens['taal'] ?? 'en');
+  $K = zuri_teksten()[$L]['knop'];
+  if ($soort === 'taak') {
+    $res = zuri_taak_weergave($mens);
+    $res['markup'] = zuri_met_gevaar_knop($res['markup'], $L);
+    return $res;
+  }
+  if ($soort === 'vink') {
+    $res = zuri_vink_weergave($mens, $geheim);
+    $res['markup'] = zuri_met_gevaar_knop($res['markup'], $L);
+    return $res;
+  }
+  if ($soort === 'geld') {
+    return [
+      'tekst' => zuri_t($L, 'geld'),
+      'markup' => ['inline_keyboard' => [
+        [['text' => $K['john'], 'url' => ZURI_JOHN_URL]],
+        [['text' => $K['gevaar'], 'callback_data' => 'z:gevaar']]
+      ]]
+    ];
+  }
+  if ($soort === 'bedankt') {
+    return [
+      'tekst' => zuri_t($L, 'bedankt'),
+      'markup' => ['inline_keyboard' => [
+        [['text' => $K['gevaar'], 'callback_data' => 'z:gevaar']]
+      ]]
+    ];
+  }
+  return [
+    'tekst' => zuri_t($L, 'groet', ['{naam}' => (string)($mens['naam'] ?? '')]),
+    'markup' => zuri_met_gevaar_knop(zuri_hoofdknoppen($mens), $L)
   ];
 }
 
@@ -220,6 +374,18 @@ function zuri_verwerk($u, $geheim = '', $nu = null) {
           'markup' => zuri_hoofdknoppen($mens)
         ];
       }
+      $rolAl = bot_mensen_zuri_rol($chat);
+      $mensAl = $rolAl !== '' ? bot_mensen_vind($chat) : null;
+      if ($rolAl !== '' && $mensAl !== null) {
+        $ML = bot_mensen_taal_ok($mensAl['taal'] ?? $L);
+        bot_mensen_contact($chat, $nu);
+        return [
+          'chat' => $chat,
+          'cb' => '',
+          'tekst' => zuri_t($ML, 'al_bezig', ['{naam}' => (string)($mensAl['naam'] ?? '')]),
+          'markup' => zuri_hoofdknoppen($mensAl)
+        ];
+      }
       $v = zuri_vreemde_antwoord($L, 'code_verlopen', false);
       return ['chat' => $chat, 'cb' => ''] + $v;
     }
@@ -235,12 +401,11 @@ function zuri_verwerk($u, $geheim = '', $nu = null) {
       if ($gif) {
         return ['chat' => $chat, 'cb' => '', 'tekst' => ak_giftekst($gt ?: $L), 'markup' => null, 'spoed' => true];
       }
-      if ($gevaar === 'nood' || $gevaar === 'stroom') {
+      if ($gevaar === 'nood' || $gevaar === 'stroom' || $gevaar === 'brand' || $gevaar === 'stroom_brand' || $gevaar === 'zuur') {
         $D = zuri_ak_noodteksten();
         $GL = $gt ?: ak_tg_taal($ruw, $L);
         if (!in_array($GL, ['nl', 'en', 'fr', 'es', 'sw'], true)) $GL = $L;
-        $sleutel = $gevaar === 'nood' ? 'NOOD' : 'GEVAAR';
-        $noodTekst = isset($D[$sleutel][$GL]) ? $D[$sleutel][$GL] : ($D[$sleutel]['en'] ?? '');
+        $noodTekst = ak_noodtekst($D, $gevaar, $GL);
         if ($noodTekst !== '') {
           return ['chat' => $chat, 'cb' => '', 'tekst' => $noodTekst, 'markup' => null, 'spoed' => true];
         }
@@ -264,9 +429,16 @@ function zuri_verwerk($u, $geheim = '', $nu = null) {
 
   // Knoppen
   if ($cb) {
+    zuri_reset_onbekend($chat);
     $d = isset($cb['data']) && is_string($cb['data']) ? $cb['data'] : '';
     if ($d === 'z:taak') {
       return ['chat' => $chat, 'cb' => $cbId] + zuri_taak_weergave($mens);
+    }
+    if ($d === 'z:volgende') {
+      return ['chat' => $chat, 'cb' => $cbId] + zuri_taakvraag_antwoord('volgende_stap', $mens, $geheim);
+    }
+    if ($d === 'z:meenemen') {
+      return ['chat' => $chat, 'cb' => $cbId] + zuri_taakvraag_antwoord('meenemen_foto', $mens, $geheim);
     }
     if ($d === 'z:vink') {
       return ['chat' => $chat, 'cb' => $cbId] + zuri_vink_weergave($mens, $geheim);
@@ -328,6 +500,7 @@ function zuri_verwerk($u, $geheim = '', $nu = null) {
   // Tekstcommando's of vrije tekst van een bekende deelnemer
   $ruw = isset($m['text']) && is_string($m['text']) ? trim($m['text']) : '';
   if (preg_match('/^\/start\b/', $ruw)) {
+    zuri_reset_onbekend($chat);
     return [
       'chat' => $chat,
       'cb' => '',
@@ -335,7 +508,20 @@ function zuri_verwerk($u, $geheim = '', $nu = null) {
       'markup' => zuri_hoofdknoppen($mens)
     ];
   }
-  return ['chat' => $chat, 'cb' => ''] + zuri_onbekend_antwoord($ML);
+  if ($ruw !== '' && substr($ruw, 0, 1) !== '/') {
+    $taakVraag = zuri_herken_taakvraag($ruw);
+    if ($taakVraag !== '') {
+      zuri_reset_onbekend($chat);
+      return ['chat' => $chat, 'cb' => ''] + zuri_taakvraag_antwoord($taakVraag, $mens, $geheim);
+    }
+    $soort = zuri_herken_zin($ruw);
+    if ($soort !== '') {
+      zuri_reset_onbekend($chat);
+      return ['chat' => $chat, 'cb' => ''] + zuri_gewone_zin_antwoord($soort, $mens, $geheim);
+    }
+  }
+  $reeks = zuri_registreer_onbekend($chat, (string)($mens['taak'] ?? ''), zuri_onbekend_soort($ruw));
+  return ['chat' => $chat, 'cb' => ''] + zuri_onbekend_antwoord($ML, $reeks);
 }
 
 function zuri_stuur($token, $antwoord) {
@@ -356,9 +542,61 @@ function zuri_stuur($token, $antwoord) {
   $zend('sendMessage', $p);
 }
 
+/* Stuurt eenmalig een bericht zodra John een taak kiest. Alleen tussen 09:00 en 19:00 lokale tijd in de stad. */
+function zuri_taak_meldingen($nu = null, $alleenChat = '') {
+  $nu = $nu === null ? time() : (int)$nu;
+  $alleenChat = (string)$alleenChat;
+  $s = zuri_stand();
+  if (empty($s['aan']) || empty($s['t'])) return ['verstuurd' => 0];
+  $steden = bot_steden()['steden'];
+  $meta = zuri_taken_meta();
+  $teSturen = [];
+
+  bot_bestand(BOT_MENSEN_BESTAND, function (&$db) use ($nu, $alleenChat, $steden, $meta, &$teSturen) {
+    if (empty($db['mensen']) || !is_array($db['mensen'])) return true;
+    foreach ($db['mensen'] as $chat => &$m) {
+      if (!is_array($m)) continue;
+      if ($alleenChat !== '' && (string)$chat !== $alleenChat) continue;
+      if (!in_array($m['rol'] ?? '', BOT_ZURI_ROLLEN, true)) continue;
+      if (!empty($m['gepauzeerd_door']) && $m['gepauzeerd_door'] === 'john') continue;
+      if (!empty($m['pauze'])) continue;
+      $taak = (string)($m['taak'] ?? '');
+      $melding = (string)($m['taak_melding'] ?? '');
+      if ($melding === '' || $melding !== $taak || !isset($meta[$taak])) continue;
+
+      $stad = (string)($m['stad'] ?? 'kumasi');
+      $tzName = isset($steden[$stad]['tz']) ? $steden[$stad]['tz'] : 'UTC';
+      $tz = new DateTimeZone($tzName);
+      $lokaal = (new DateTimeImmutable('@' . $nu))->setTimezone($tz);
+      $uur = (int)$lokaal->format('G');
+      if ($uur < 9 || $uur >= 19) continue; // anders de volgende ochtend via klok.php
+
+      $m['taak_melding'] = '';
+      $L = bot_mensen_taal_ok($m['taal'] ?? 'en');
+      $teSturen[] = [
+        'chat' => (string)$chat,
+        'tekst' => zuri_t($L, 'nieuwe_taak', [
+          '{naam}' => (string)($m['naam'] ?? ''),
+          '{titel}' => $meta[$taak]['titel'][$L],
+          '{code}' => $taak
+        ]),
+        'markup' => zuri_hoofdknoppen($m)
+      ];
+    }
+    unset($m);
+    return true;
+  });
+
+  foreach ($teSturen as $item) {
+    zuri_stuur($s['t'], $item);
+  }
+  return ['verstuurd' => count($teSturen)];
+}
+
 /* Herinneringen vanuit klok.php: hooguit 1/dag, tussen 09:00 en 19:00 lokale tijd in de stad, nooit na Pauze, max 3 keer. */
 function zuri_herinneringen($nu = null) {
   $nu = $nu === null ? time() : (int)$nu;
+  zuri_taak_meldingen($nu);
   $s = zuri_stand();
   if (empty($s['aan']) || empty($s['t'])) return ['verstuurd' => 0, 'gestopt' => 0];
   $steden = bot_steden()['steden'];
