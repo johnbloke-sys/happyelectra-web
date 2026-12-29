@@ -8,7 +8,7 @@
    - `X-Frame-Options: SAMEORIGIN` (eigen site mag zichzelf laden voor 3D en films)
    - `X-Content-Type-Options: nosniff`
    - `Referrer-Policy: strict-origin-when-cross-origin`
-   - `Content-Security-Policy-Report-Only` (eerst alleen meten, niets blokkeren)
+   - `Content-Security-Policy-Report-Only` bij de eerste installatie zonder optie
    - Neemt het koppen-snippet ook op in `location`-blokken met `add_header` of `fastcgi_pass`, zodat PHP-antwoorden en statische pagina's allemaal dezelfde koppen krijgen.
 3. Zet in `happyelectra-php`:
    - `display_errors = Off`, `display_startup_errors = Off`, `log_errors = On`, `expose_php = Off`
@@ -21,10 +21,10 @@
 - `https://raw.githubusercontent.com`: alleen in de werkplaats (`beheer/index.html`) bij de knop *Is de site dezelfde als onze code?*.
 - Inline scripts en styles (`'unsafe-inline'`): `index.html` en `beheer/index.html` bevatten inline `<script>`- en `<style>`-blokken.
 
-## Wat is later nodig om CSP echt te blokkeren
-1. Kijk 1 tot 2 weken in de browserconsole op telefoon en computer (startscherm, 3D, films, spellen, voedingsapp, hardloop-app, werkplaats) of er `Content-Security-Policy-Report-Only`-meldingen verschijnen.
-2. Verschijnen er geen meldingen meer? Vervang dan in `/etc/nginx/snippets/happyelectra-koppen.conf` de kopnaam `Content-Security-Policy-Report-Only` door `Content-Security-Policy` en herlaad nginx (`docker exec happyelectra-web nginx -s reload`). Pas daarna wordt het oranje punt *Vreemde code blokkeren* in de werkplaats groen.
-3. Als op termijn ook `'unsafe-inline'` weg moet, moeten inline scripts en event-handlers (`onclick=...`) eerst naar losse `.js`-bestanden verplaatst worden.
+## Vreemde code blokkeren
+Met `--blokkeer` gebruikt nginx `Content-Security-Policy`. Met `--meld` meldt de browser overtredingen alleen in de console. Zonder optie blijft de bestaande stand behouden. Controleer de kop na het herladen.
+
+Bij blokkeren weigert de browser scripts van andere sites. **`'unsafe-inline'` staat nog aan** voor scripts en stijlen. Code die in onze eigen pagina zelf terechtkomt kan dus nog steeds draaien, ook in een gebeurtenis zoals `onclick`.
 
 ## Terugzetten
 ```sh
