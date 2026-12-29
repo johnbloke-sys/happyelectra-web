@@ -129,6 +129,12 @@ body:not(.klas) .kopband{border-width:2px;border-radius:16px;background:#1b1433}
     {k:'kigali', sym:'RWF', n:'Kigali', c:{nl:'Rwanda',en:'Rwanda'}, pay:'MoMo / Airtel', dish:{nl:'isombe met rijst', en:'isombe with rice'}}
   ];
 
+  let bronStad=new URLSearchParams(location.search).get('stad');
+  try{
+    if(!bronStad && sessionStorage.getItem('he_regio2')!=='nl') bronStad=localStorage.getItem('he_stad');
+  }catch(e){}
+  if(CITIES.some(c=>c.k===bronStad)){ctx='af'; activeCity=bronStad;}
+
   // Clean single-color SVG icons (Stijlgids Blok 7)
   const SVG_IC = {
     lead:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0z"/><path d="M12 13v5M9.5 15.5h5" stroke="var(--rc,#fff)" stroke-width="1.8" stroke-linecap="round"/></svg>',
@@ -524,12 +530,15 @@ body:not(.klas) .kopband{border-width:2px;border-radius:16px;background:#1b1433}
   function getCity(){ return CITIES.find(c => c.k === activeCity) || CITIES[0]; }
 
   function renderSetting(){
+    const link=document.querySelector('[data-i18n="gHand"]');
+    if(link) link.href='docent.html?lang='+lang+'&stad='+(ctx==='af'?activeCity:'nl');
     document.querySelectorAll('.plekkeuze').forEach(p => { p.textContent = '';
       [['nl',I18N[lang].ctxNl],['af',I18N[lang].ctxAf]].forEach(x => { const b = maak('button','',x[1]); b.type = 'button'; b.setAttribute('aria-pressed', String(ctx === x[0])); b.onclick = () => { ctx = x[0]; kaartOpen = ctx === 'af'; reken.s = reken.h = ''; alles(); }; p.appendChild(b); });
       if(ctx === 'af') p.appendChild(kaartOpen ? afKies(activeCity, k => { activeCity = k; kaartOpen = false; reken.s = reken.h = ''; alles(); }) : Object.assign(maak('button','',getCity().n + ' (' + getCity().c[lang] + ') · ' + TT('andere stad','other city')),{type:'button',onclick:() => { kaartOpen = true; renderSetting(); }}));
     });
   }
-  function alles(){ renderSetting(); renderTeamAndPhases(); updateDial(); tekenReken(); }
+  function alles(){
+    renderSetting(); renderTeamAndPhases(); updateDial(); tekenReken(); }
 
   let rolNu = '';
   function renderRoles(){
