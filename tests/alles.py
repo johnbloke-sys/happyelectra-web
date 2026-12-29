@@ -41,6 +41,25 @@ def geen_verbind(server=False):
         raise RuntimeError('Netwerkfilter niet actief')
 
 
+def regel9():
+    """Meld nieuwe en veranderde regels, ook bij gelijkblijvend aantal."""
+    import hashlib
+    from collections import Counter
+    bestand = ROOT / 'tests' / 'regel9.txt'
+    bekend = Counter(bestand.read_text().splitlines())
+    patroon = re.compile(r'(?:innerHTML|outerHTML|srcdoc)\s*\+?=(?!=)|insertAdjacentHTML\s*\(|document\.writeln?\s*\(|createContextualFragment\s*\(')
+    paden = [ROOT / 'index.html']
+    for mapnaam in ('runners', 'lifestyle', 'posts', 'games', 'beheer'):
+        paden.extend(p for p in (ROOT / mapnaam).rglob('*') if p.suffix in ('.html', '.js', '.mjs'))
+    for pad in sorted(paden):
+        for nr, regel in enumerate(pad.read_text().splitlines(), 1):
+            if patroon.search(regel):
+                sleutel = str(pad.relative_to(ROOT)) + ' ' + hashlib.sha256(regel.strip().encode()).hexdigest()[:16]
+                bekend[sleutel] -= 1
+                if bekend[sleutel] < 0:
+                    fout(f'{pad.relative_to(ROOT)}:{nr}', 'Controleer regel 9 van AGENTS.md')
+
+
 def php():
     bestanden = sorted(ROOT.rglob('*.php'))
     tests = [p for p in bestanden if ROOT / 'tests' in p.parents]
@@ -242,6 +261,7 @@ def main():
     parser.add_argument('--fotos', type=Path)
     args = parser.parse_args()
     start = time.monotonic()
+    regel9()
     php()
     lijst = re.search(r'Schrijf nooit: ([^.]+)', (ROOT/'AGENTS.md').read_text())[1]
     woorden = re.compile(r'\b(?:'+'|'.join(map(re.escape, lijst.split(', ')))+r')\b', re.I)
