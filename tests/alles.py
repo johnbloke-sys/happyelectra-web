@@ -260,6 +260,63 @@ def bezoek(p, stad, foto, woorden, plek):
         fout(plek, f'onjuist opgeslagen {opgeslagen}')
 
 
+def handproef(browser, basis, aan=False):
+    # Alleen de lokale browserkopie krijgt een testhaak en eventueel de open stand.
+    bron = (ROOT / 'index.html').read_text()
+    schakelaar = 'const HANDPROEF_AAN = false;'
+    if bron.count(schakelaar) != 1:
+        fout('Handproef', 'De handproef moet standaard dicht zijn')
+        return
+    if aan:
+        bron = bron.replace(schakelaar, 'const HANDPROEF_AAN = true;')
+    bron = bron.replace('function handproef(', 'window.testKaart=handproef; function handproef(')
+    for taal in ((*TALEN, 'tw', 'su') if aan else ('nl',)):
+        plek = f'Handproef {taal} {aan}'
+        with pagina(browser, basis, (390, taal, 'light', False), [plek]) as p:
+            p.route(basis+'/?lang='+taal, lambda r: r.fulfill(content_type='text/html', body=bron))
+            p.goto(basis+'/?lang='+taal)
+            p.wait_for_function('typeof window.testKaart === "function"')
+            if aan and taal in ('fr', 'es', 'sw', 'su'):
+                p.wait_for_function('l=>!!window.__TRL?.[l]', arg=taal)
+            for breed in (320, 390, 1460):
+                p.set_viewport_size({'width': breed, 'height': 844})
+                fouten = p.evaluate("""([taal,aan])=>{
+                  const steden=Object.keys(HE_STEDEN.lijst);
+                  const fouten=steden.length===8?[]:['steden'];
+                  for(const stad of steden){
+                    const kaart=testKaart(stad,taal);
+                    if(!aan){
+                      for(const l of ['nl','en','fr','es','sw','tw','su'])
+                        if(testKaart(stad,l)) fouten.push(stad+' '+l);
+                      continue;
+                    }
+                    if(!kaart){ fouten.push(stad); continue; }
+                    document.body.append(kaart);
+                    kaart.open=true;
+                    const u=HE_STEDEN.uur(stad);
+                    const bedragen=[240*u.vak,110*u.vraag,140*u.vraag];
+                    const regels=kaart.querySelectorAll('b');
+                    const taalcode=taal==='su'?'fr':taal==='tw'?'en':taal;
+                    const veiligheid={nl:'Til nooit',en:'Never lift',fr:'Ne soulevez',es:'Nunca levantes',sw:'Usinyanyue'};
+                    if(!kaart.querySelector('strong').textContent.startsWith(veiligheid[taalcode])
+                       || !kaart.textContent.includes('18') || kaart.scrollWidth>kaart.clientWidth+1
+                       || regels.length!==3 || bedragen.some((v,i)=>!regels[i].textContent.endsWith(
+                           HE_STEDEN.lijst[stad].munt+' '+(v/60).toLocaleString(taalcode,{maximumFractionDigits:2}))))
+                      fouten.push(stad);
+                    kaart.remove();
+                  }
+                  return fouten;
+                }""", [taal, aan])
+                if fouten:
+                    fout(plek, f'{breed} px {fouten}')
+            if taal == 'nl':
+                p.evaluate('window.__earnDC()')
+                p.locator('[data-earncity=kitale]').first.click()
+                p.locator('#roledia:visible').wait_for()
+                if p.locator('#roledia #handproef').count() != int(aan):
+                    fout(plek, 'Onjuiste zichtbaarheid bij Betaalde taken')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--snel', action='store_true')
@@ -278,6 +335,9 @@ def main():
         browser = pw.chromium.launch(executable_path=shutil.which('chromium'),
             args=['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1', '--disable-background-networking',
                   '--proxy-server=http://127.0.0.1:1', '--proxy-bypass-list=127.0.0.1'])
+        handproef(browser, basis)
+        if not args.snel:
+            handproef(browser, basis, aan=True)
         for geval in gevallen:
             schermen(browser, basis, geval, woorden, args.fotos)
             if not args.snel and geval[-1] and geval[2]=='dark':
