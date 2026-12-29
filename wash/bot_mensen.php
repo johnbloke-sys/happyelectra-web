@@ -160,6 +160,7 @@ function bot_mensen_zet_taak($chat, $taak) {
       $db['mensen'][$chat]['taak'] = $taak;
       $db['mensen'][$chat]['stappen'] = [];
       $db['mensen'][$chat]['herinnering'] = ['laatst' => 0, 'aantal' => 0, 'sein' => false];
+      $db['mensen'][$chat]['taak_melding'] = $taak;
     }
     return true;
   });

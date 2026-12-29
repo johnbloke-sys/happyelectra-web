@@ -439,6 +439,10 @@ if ($act === 'zuri') {
     $taak = isset($in['taak']) && is_string($in['taak']) ? $in['taak'] : '';
     $r = bot_mensen_zet_taak($chat, $taak);
     if ($r === false) hb_uit(['ok' => false, 'fout' => 'weg'], 404);
+    if ($r === true && $taak !== '') {
+      require_once __DIR__ . '/zuri.php';
+      zuri_taak_meldingen(null, $chat);
+    }
   } elseif ($wat === 'wis_mens') {
     $chat = isset($in['chat']) && is_scalar($in['chat']) ? (string)$in['chat'] : '';
     $r = bot_mensen_wis($chat);

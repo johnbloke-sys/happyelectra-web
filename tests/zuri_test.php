@@ -173,9 +173,9 @@ foreach ($gevaarZinnen as [$taal, $zin, $soort]) {
   eis(!empty($rg['spoed']) && $rg['tekst'] !== '', "Gevaarzin herkend ($taal / $soort): $zin");
 }
 
-// Gewone vrije tekst -> "Dat weet ik niet" met knoppen Ama en John
+// Gewone vrije tekst -> "Dat begrijp ik niet, kies een knop." met knoppen Ama, John en Gevaar
 $ronb = zuri_verwerk(['update_id' => 200, 'message' => ['chat' => ['id' => 2001, 'type' => 'private'], 'from' => ['id' => 2001, 'language_code' => 'nl'], 'text' => 'Hoe open ik de behuizing van de accu?']], $geheim, $nu + 200);
-eis(strpos($ronb['tekst'], 'Dat weet ik niet') !== false, 'Vrije tekst over openen/repareren geeft vaste tekst zonder uitleg');
+eis(strpos($ronb['tekst'], 'Dat begrijp ik niet, kies een knop.') === 0, 'Vrije tekst over openen/repareren geeft vaste tekst zonder uitleg');
 
 // 9. Tijdzones van alle 8 steden + max 1/dag + Pauze + stop na 3 herinneringen
 $steden = bot_steden()['steden'];
@@ -257,12 +257,12 @@ bot_mensen_zet_taak('4002', 'DC-T0');
 
 // Punt 1 & 2: onbekend bericht + knop Gevaar bij Hulp en onder onbekend antwoord (NL & EN)
 $uid78 = 500;
-foreach ([['4001', 'nl', 'Is er gevaar of is iemand gewond? Raak niets aan en haal nu hulp.', 'Dat weet ik niet', 'Vraag het Ama', 'Schrijf John', 'Gevaar', 'Iets giftigs binnengekregen'],
-          ['4002', 'en', 'Is there danger or is someone hurt? Touch nothing and get help now.', 'I do not know that', 'Ask Ama', 'Write to John', 'Danger', 'Swallowed something poisonous']] as $cfg) {
+foreach ([['4001', 'nl', 'Is er gevaar of is iemand gewond? Raak niets aan en haal nu hulp.', 'Dat begrijp ik niet, kies een knop.', 'Vraag het Ama', 'Schrijf John', 'Gevaar', 'Iets giftigs binnengekregen'],
+          ['4002', 'en', 'Is there danger or is someone hurt? Touch nothing and get help now.', 'I do not understand that, please choose a button.', 'Ask Ama', 'Write to John', 'Danger', 'Swallowed something poisonous']] as $cfg) {
   [$cid, $tl, $vang, $onbTxt, $kAma, $kJohn, $kGev, $kGif] = $cfg;
   $rOnb = zuri_verwerk(['update_id' => ++$uid78, 'message' => ['chat' => ['id' => $cid, 'type' => 'private'], 'from' => ['id' => $cid, 'language_code' => $tl], 'text' => 'Waar is de sleutel?']], $geheim, $nu + $uid78);
-  eis(strpos($rOnb['tekst'], $vang) === 0, "Onbekend bericht ($tl) begint met vangnet-zin");
-  eis(strpos($rOnb['tekst'], $onbTxt) !== false, "Onbekend bericht ($tl) bevat dat weet ik niet");
+  eis(strpos($rOnb['tekst'], $onbTxt) === 0, "Onbekend bericht ($tl) begint met dat begrijp ik niet");
+  eis(strpos($rOnb['tekst'], $vang) !== false, "Onbekend bericht ($tl) bevat vangnet-zin eronder");
   eis($rOnb['markup']['inline_keyboard'][0][0]['text'] === $kAma && $rOnb['markup']['inline_keyboard'][0][1]['text'] === $kJohn, "Onbekend bericht ($tl) heeft knoppen Ama en John");
   eis($rOnb['markup']['inline_keyboard'][1][0]['text'] === $kGev && $rOnb['markup']['inline_keyboard'][1][0]['callback_data'] === 'z:gevaar', "Onbekend bericht ($tl) heeft knop Gevaar");
 
@@ -282,8 +282,8 @@ foreach ([['4001', 'nl', 'Is er gevaar of is iemand gewond? Raak niets aan en ha
   // Punt 3: foto, spraakbericht, video en sticker krijgen hetzelfde antwoord als punt 1
   foreach (['photo' => [['file_id' => 'p1']], 'voice' => ['file_id' => 'v1'], 'video' => ['file_id' => 'vid1'], 'sticker' => ['file_id' => 'st1']] as $mediaKey => $mediaVal) {
     $rMed = zuri_verwerk(['update_id' => ++$uid78, 'message' => ['chat' => ['id' => $cid, 'type' => 'private'], 'from' => ['id' => $cid, 'language_code' => $tl], $mediaKey => $mediaVal]], $geheim, $nu + $uid78);
-    eis(strpos($rMed['tekst'], $vang) === 0 && strpos($rMed['tekst'], $onbTxt) !== false && $rMed['markup']['inline_keyboard'][1][0]['callback_data'] === 'z:gevaar',
-      "Media ($mediaKey, $tl) krijgt vangnet + onbekend + knop Gevaar");
+    eis(strpos($rMed['tekst'], $onbTxt) === 0 && strpos($rMed['tekst'], $vang) !== false && $rMed['markup']['inline_keyboard'][1][0]['callback_data'] === 'z:gevaar',
+      "Media ($mediaKey, $tl) krijgt onbekend + vangnet eronder + knop Gevaar");
   }
 
   // Punt 5: gewone knoppen blijven rustig (geen vangnet, geen Gevaar-knop)
@@ -304,12 +304,59 @@ foreach ([['9001', 'nl', 'Is er gevaar of is iemand gewond? Raak niets aan en ha
   eis(!empty($rVGif['spoed']) && $rVGif['tekst'] === ak_giftekst($tl), "Vreemde zonder uitnodiging kan op gif-knop tikken ($tl)");
 }
 
-// 14. Bewijs dat er berichten via de nep-Telegram-server gingen en nul naar Google
+// 14. Opdracht 86: gewone zinnen (NL/EN + tikfouten), gevaar altijd voor, oude uitnodiging, nieuwe taak melding
+$uid86 = 700;
+// 14a. Groet (NL & EN) -> voornaam + knoppen + alleen knop Gevaar (geen gevaar-zin in tekst)
+$rG1 = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4001', 'type' => 'private'], 'from' => ['id' => '4001', 'language_code' => 'nl'], 'text' => 'Goedmorgen!']], $geheim, $nu + $uid86);
+eis(strpos($rG1['tekst'], 'Sana') !== false && strpos($rG1['tekst'], 'Is er gevaar') === false && strpos(json_encode($rG1['markup']), 'z:gevaar') !== false, 'Groet NL met tikfout groet met voornaam en knop Gevaar zonder gevaar-zin');
+
+// 14b. Vraag naar taak incl. groet: 'hi heb je taken voor mij?' -> toont Mijn taak
+$rT1 = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4001', 'type' => 'private'], 'from' => ['id' => '4001', 'language_code' => 'nl'], 'text' => 'hi heb je taken voor mij?']], $geheim, $nu + $uid86);
+eis(strpos($rT1['tekst'], 'DC-T0') !== false && strpos($rT1['tekst'], 'Is er gevaar') === false && strpos(json_encode($rT1['markup']), 'z:gevaar') !== false, 'Vraag naar taak NL toont Mijn taak + knop Gevaar');
+$rT2 = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4002', 'type' => 'private'], 'from' => ['id' => '4002', 'language_code' => 'en'], 'text' => 'any work for me?']], $geheim, $nu + $uid86);
+eis(strpos($rT2['tekst'], 'DC-T0') !== false && strpos($rT2['tekst'], 'Is there danger') === false, 'Vraag naar taak EN toont My task');
+
+// 14c. Klaar / volgende stap / hoe ver ben ik -> Afvinken
+$rV1 = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4001', 'type' => 'private'], 'from' => ['id' => '4001', 'language_code' => 'nl'], 'text' => 'ik ben klara, volgende stap?']], $geheim, $nu + $uid86);
+eis(strpos($rV1['tekst'], 'Afvinken voor') !== false && strpos(json_encode($rV1['markup']), 'z:gevaar') !== false, 'Klaar NL met tikfout toont Afvinken + knop Gevaar');
+
+// 14d. Geld / vergoeding -> John kijkt eerst na + knop Schrijf John + knop Gevaar
+$rM1 = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4001', 'type' => 'private'], 'from' => ['id' => '4001', 'language_code' => 'nl'], 'text' => 'wanneer krijg ik mijn vergoedin?']], $geheim, $nu + $uid86);
+eis(strpos($rM1['tekst'], 'John kijkt je taak eerst na') !== false && ($rM1['markup']['inline_keyboard'][0][0]['url'] ?? '') === ZURI_JOHN_URL && strpos(json_encode($rM1['markup']), 'z:gevaar') !== false, 'Geldvraag NL geeft vaste tekst + Schrijf John + Gevaar');
+
+// 14e. Bedankt -> kort antwoord + knop Gevaar
+$rB1 = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4002', 'type' => 'private'], 'from' => ['id' => '4002', 'language_code' => 'en'], 'text' => 'thnaks!']], $geheim, $nu + $uid86);
+eis(strpos($rB1['tekst'], 'welcome') !== false && strpos(json_encode($rB1['markup']), 'z:gevaar') !== false, 'Bedankt EN met tikfout geeft kort antwoord + knop Gevaar');
+
+// 14f. Gevaar gaat altijd voor, ook met groet
+$rGV = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4001', 'type' => 'private'], 'from' => ['id' => '4001', 'language_code' => 'nl'], 'text' => 'hi, er komt rook uit de koker']], $geheim, $nu + $uid86);
+eis(!empty($rGV['spoed']) && $rGV['tekst'] === $D78['GEVAAR']['nl'], 'Gevaar met groet geeft altijd noodtekst');
+
+// 14g. Gebruikte uitnodiging door bestaande deelnemer -> Je doet al mee + hoofdknoppen
+$rAl = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4001', 'type' => 'private'], 'from' => ['id' => '4001', 'language_code' => 'nl'], 'text' => '/start ' . $uit78nl['code']]], $geheim, $nu + $uid86);
+eis(strpos($rAl['tekst'], 'Je doet al mee') !== false && count($rAl['markup']['inline_keyboard']) === 3, 'Bestaande deelnemer op oude uitnodiging krijgt Je doet al mee + hoofdknoppen');
+
+// 14h. Nog geen taak + eenmalige melding zodra John een taak kiest (09:00-19:00 lokaal, anders volgende ochtend)
+$uit86 = bot_mensen_uitnodiging_maak('Kofi', 'kumasi', 'nl', 'data_collector', $nu);
+bot_mensen_uitnodiging_gebruik($uit86['code'], '4003', $nu);
+$rGeen = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4003', 'type' => 'private'], 'from' => ['id' => '4003', 'language_code' => 'nl'], 'text' => 'heb je taken?']], $geheim, $nu + $uid86);
+eis(strpos($rGeen['tekst'], 'Je krijgt een bericht zodra die er is.') !== false, 'Nog geen taak meldt dat er een bericht komt');
+bot_mensen_zet_taak('4003', 'DC-T0');
+// Om 22:00 UTC (22:00 in Kumasi): nog NIET versturen
+$mAvond = zuri_taak_meldingen(gmmktime(22, 0, 0, 12, 29, 2026), '4003');
+eis($mAvond['verstuurd'] === 0, 'Taakmelding wordt niet om 22:00 lokaal verstuurd');
+// Volgende ochtend om 09:30 UTC (09:30 in Kumasi): WEL versturen, precies een keer
+$mOchtend = zuri_taak_meldingen(gmmktime(9, 30, 0, 12, 30, 2026), '4003');
+eis($mOchtend['verstuurd'] === 1, 'Taakmelding wordt de volgende ochtend om 09:30 lokaal verstuurd');
+$mTweede = zuri_taak_meldingen(gmmktime(10, 0, 0, 12, 30, 2026), '4003');
+eis($mTweede['verstuurd'] === 0, 'Taakmelding wordt hooguit een keer verstuurd');
+
+// 15. Bewijs dat er berichten via de nep-Telegram-server gingen en nul naar Google
 $tgLog = is_file($logFile) ? file($logFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) : [];
 $aantalVerstuurd = $serverPid > 0 ? count($tgLog) : count($gevangen);
 eis($aantalVerstuurd >= 3, 'Nep-Telegram-server/vangnet ontving berichten (' . $aantalVerstuurd . ')');
 $zuriCode = file_get_contents(__DIR__ . '/../wash/zuri.php') . file_get_contents(__DIR__ . '/../wash/bot_kern.php') . file_get_contents(__DIR__ . '/../wash/bot_mensen.php');
 eis(stripos($zuriCode, 'generativelanguage.googleapis.com') === false && stripos($zuriCode, 'ak_gemini') === false, 'Zuri roept Google nul keer aan');
 
-echo "OK: $passed controles geslaagd (Zuri fase 1 + vangnet opdracht 78, 0 Google-aanroepen, he_ak*.json ongewijzigd).\n";
+echo "OK: $passed controles geslaagd (Zuri fase 1 + vangnet 78 + opdracht 86, 0 Google-aanroepen, he_ak*.json ongewijzigd).\n";
 

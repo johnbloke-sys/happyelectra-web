@@ -162,6 +162,109 @@ function zuri_onbekend_antwoord($taal) {
   ];
 }
 
+function zuri_met_gevaar_knop($markup, $taal) {
+  $L = bot_mensen_taal_ok($taal);
+  $K = zuri_teksten()[$L]['knop'];
+  $rijen = is_array($markup) && isset($markup['inline_keyboard']) && is_array($markup['inline_keyboard'])
+    ? $markup['inline_keyboard']
+    : [];
+  $rijen[] = [['text' => $K['gevaar'], 'callback_data' => 'z:gevaar']];
+  return ['inline_keyboard' => $rijen];
+}
+
+function zuri_woord_lijkt($woorden, $doelen) {
+  foreach ($woorden as $w) {
+    $len = strlen($w);
+    if ($len < 4) continue;
+    foreach ($doelen as $d) {
+      if ($w === $d) return true;
+      if (strlen($d) >= 5 && abs($len - strlen($d)) <= 1 && levenshtein($w, $d) <= 1) return true;
+    }
+  }
+  return false;
+}
+
+/* Herkent gewone zinnen (zonder AI) in NL en EN, inclusief tikfouten. */
+function zuri_herken_zin($tekst) {
+  $s = strtolower(trim((string)$tekst));
+  if ($s === '') return '';
+  $s = str_replace(["'", "\u{2019}", "\u{2018}"], '', $s);
+  $s = (string)preg_replace('/[^a-z0-9\s]+/u', ' ', $s);
+  $s = (string)preg_replace('/([a-z])\1{2,}/', '$1$1', $s);
+  $s = trim((string)preg_replace('/\s+/', ' ', $s));
+  if ($s === '') return '';
+  $woorden = explode(' ', $s);
+
+  // 1. Geld / vergoeding
+  if (preg_match('/\b(geld|vergoeding|vergoed|betaal|betaling|betaald|uitbetaling|uitbetaald|money|mony|payment|paymnt|paid|payout|fee|fees|compensation|pay me|get paid|when.*pay|wanneer.*krijg)\b/', $s)
+    || zuri_woord_lijkt($woorden, ['vergoeding', 'betaling', 'betaald', 'uitbetaling', 'payment', 'payout', 'money', 'compensation'])) {
+    return 'geld';
+  }
+
+  // 2. Vraag naar een taak / werk (voor vink, zodat "klaar om te beginnen, welke taak heb ik" taak geeft)
+  if (preg_match('/\b(taak|taken|taaken|takken|taks|tsak|task|tasks|opdracht|opdrachten|assignment|assignments|wat moet ik\b.*\bdoen|wat kan ik\b.*\bdoen|heb je werk|werk voor mij|is er werk|any work|work for me|my work|what should i do|what do i do|got work|new work|my job|what is my job|mijn werk)\b/', $s)
+    || zuri_woord_lijkt($woorden, ['taken', 'opdracht', 'tasks', 'assignment'])) {
+    return 'taak';
+  }
+
+  // 3. Klaar / volgende stap / hoe ver ben ik / afvinken
+  if (preg_match('/\b(klaar|klara|kalr|afgerond|volgende stap|volgend stap|hoe ver|hoever|afvink|afvinken|voortgang|stappen|done|finised|finished|complete|completed|next step|how far|progress|checklist|check off|checkoff|steps)\b/', $s)
+    || zuri_woord_lijkt($woorden, ['klaar', 'afvinken', 'voortgang', 'volgende', 'finished', 'progress', 'checklist'])) {
+    return 'vink';
+  }
+
+  // 4. Bedankt
+  if (preg_match('/\b(bedankt|bedakt|bedaknt|dankje|dankjewel|dank je|dank u|dank|thx|tnx|ty|thanks|thnaks|thaks|thank you|thankyou|tank you|appreciate|cheers|merci)\b/', $s)
+    || zuri_woord_lijkt($woorden, ['bedankt', 'dankje', 'dankjewel', 'thanks', 'thank', 'appreciate'])) {
+    return 'bedankt';
+  }
+
+  // 5. Groet ("morgen" alleen als het bericht ermee begint, anders betekent het tomorrow)
+  if (preg_match('/\b(hoi|hoii|hi|hii|hey|heyy|hee|hallo|halo|halllo|dag|goedemorgen|goedmorgen|godemorgen|goede morgen|goedemiddag|goede middag|goedenavond|goedeavond|goede avond|hello|helo|good morning|goodmorning|good afternoon|good evening|morning|mornin|hiya|howdy|yo)\b/', $s)
+    || preg_match('/^morgen\b/', $s)
+    || zuri_woord_lijkt($woorden, ['hallo', 'goedemorgen', 'goedemiddag', 'goedenavond', 'goedeavond', 'hello', 'morning', 'afternoon', 'evening'])) {
+    return 'groet';
+  }
+
+  return '';
+}
+
+function zuri_gewone_zin_antwoord($soort, $mens, $geheim) {
+  $L = bot_mensen_taal_ok($mens['taal'] ?? 'en');
+  $K = zuri_teksten()[$L]['knop'];
+  if ($soort === 'taak') {
+    $res = zuri_taak_weergave($mens);
+    $res['markup'] = zuri_met_gevaar_knop($res['markup'], $L);
+    return $res;
+  }
+  if ($soort === 'vink') {
+    $res = zuri_vink_weergave($mens, $geheim);
+    $res['markup'] = zuri_met_gevaar_knop($res['markup'], $L);
+    return $res;
+  }
+  if ($soort === 'geld') {
+    return [
+      'tekst' => zuri_t($L, 'geld'),
+      'markup' => ['inline_keyboard' => [
+        [['text' => $K['john'], 'url' => ZURI_JOHN_URL]],
+        [['text' => $K['gevaar'], 'callback_data' => 'z:gevaar']]
+      ]]
+    ];
+  }
+  if ($soort === 'bedankt') {
+    return [
+      'tekst' => zuri_t($L, 'bedankt'),
+      'markup' => ['inline_keyboard' => [
+        [['text' => $K['gevaar'], 'callback_data' => 'z:gevaar']]
+      ]]
+    ];
+  }
+  return [
+    'tekst' => zuri_t($L, 'groet', ['{naam}' => (string)($mens['naam'] ?? '')]),
+    'markup' => zuri_met_gevaar_knop(zuri_hoofdknoppen($mens), $L)
+  ];
+}
+
 /* Verwerkt een Telegram-update (puur zonder AI). Geeft array met antwoord(en) of null bij dubbel/ongeldig. */
 function zuri_verwerk($u, $geheim = '', $nu = null) {
   $nu = $nu === null ? time() : (int)$nu;
@@ -218,6 +321,18 @@ function zuri_verwerk($u, $geheim = '', $nu = null) {
           'cb' => '',
           'tekst' => zuri_t($ML, 'welkom', ['{naam}' => $mens['naam']]),
           'markup' => zuri_hoofdknoppen($mens)
+        ];
+      }
+      $rolAl = bot_mensen_zuri_rol($chat);
+      $mensAl = $rolAl !== '' ? bot_mensen_vind($chat) : null;
+      if ($rolAl !== '' && $mensAl !== null) {
+        $ML = bot_mensen_taal_ok($mensAl['taal'] ?? $L);
+        bot_mensen_contact($chat, $nu);
+        return [
+          'chat' => $chat,
+          'cb' => '',
+          'tekst' => zuri_t($ML, 'al_bezig', ['{naam}' => (string)($mensAl['naam'] ?? '')]),
+          'markup' => zuri_hoofdknoppen($mensAl)
         ];
       }
       $v = zuri_vreemde_antwoord($L, 'code_verlopen', false);
@@ -335,6 +450,12 @@ function zuri_verwerk($u, $geheim = '', $nu = null) {
       'markup' => zuri_hoofdknoppen($mens)
     ];
   }
+  if ($ruw !== '' && substr($ruw, 0, 1) !== '/') {
+    $soort = zuri_herken_zin($ruw);
+    if ($soort !== '') {
+      return ['chat' => $chat, 'cb' => ''] + zuri_gewone_zin_antwoord($soort, $mens, $geheim);
+    }
+  }
   return ['chat' => $chat, 'cb' => ''] + zuri_onbekend_antwoord($ML);
 }
 
@@ -356,9 +477,61 @@ function zuri_stuur($token, $antwoord) {
   $zend('sendMessage', $p);
 }
 
+/* Stuurt eenmalig een bericht zodra John een taak kiest. Alleen tussen 09:00 en 19:00 lokale tijd in de stad. */
+function zuri_taak_meldingen($nu = null, $alleenChat = '') {
+  $nu = $nu === null ? time() : (int)$nu;
+  $alleenChat = (string)$alleenChat;
+  $s = zuri_stand();
+  if (empty($s['aan']) || empty($s['t'])) return ['verstuurd' => 0];
+  $steden = bot_steden()['steden'];
+  $meta = zuri_taken_meta();
+  $teSturen = [];
+
+  bot_bestand(BOT_MENSEN_BESTAND, function (&$db) use ($nu, $alleenChat, $steden, $meta, &$teSturen) {
+    if (empty($db['mensen']) || !is_array($db['mensen'])) return true;
+    foreach ($db['mensen'] as $chat => &$m) {
+      if (!is_array($m)) continue;
+      if ($alleenChat !== '' && (string)$chat !== $alleenChat) continue;
+      if (!in_array($m['rol'] ?? '', BOT_ZURI_ROLLEN, true)) continue;
+      if (!empty($m['gepauzeerd_door']) && $m['gepauzeerd_door'] === 'john') continue;
+      if (!empty($m['pauze'])) continue;
+      $taak = (string)($m['taak'] ?? '');
+      $melding = (string)($m['taak_melding'] ?? '');
+      if ($melding === '' || $melding !== $taak || !isset($meta[$taak])) continue;
+
+      $stad = (string)($m['stad'] ?? 'kumasi');
+      $tzName = isset($steden[$stad]['tz']) ? $steden[$stad]['tz'] : 'UTC';
+      $tz = new DateTimeZone($tzName);
+      $lokaal = (new DateTimeImmutable('@' . $nu))->setTimezone($tz);
+      $uur = (int)$lokaal->format('G');
+      if ($uur < 9 || $uur >= 19) continue; // anders de volgende ochtend via klok.php
+
+      $m['taak_melding'] = '';
+      $L = bot_mensen_taal_ok($m['taal'] ?? 'en');
+      $teSturen[] = [
+        'chat' => (string)$chat,
+        'tekst' => zuri_t($L, 'nieuwe_taak', [
+          '{naam}' => (string)($m['naam'] ?? ''),
+          '{titel}' => $meta[$taak]['titel'][$L],
+          '{code}' => $taak
+        ]),
+        'markup' => zuri_hoofdknoppen($m)
+      ];
+    }
+    unset($m);
+    return true;
+  });
+
+  foreach ($teSturen as $item) {
+    zuri_stuur($s['t'], $item);
+  }
+  return ['verstuurd' => count($teSturen)];
+}
+
 /* Herinneringen vanuit klok.php: hooguit 1/dag, tussen 09:00 en 19:00 lokale tijd in de stad, nooit na Pauze, max 3 keer. */
 function zuri_herinneringen($nu = null) {
   $nu = $nu === null ? time() : (int)$nu;
+  zuri_taak_meldingen($nu);
   $s = zuri_stand();
   if (empty($s['aan']) || empty($s['t'])) return ['verstuurd' => 0, 'gestopt' => 0];
   $steden = bot_steden()['steden'];
