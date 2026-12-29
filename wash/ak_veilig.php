@@ -60,6 +60,9 @@ function ak_gif_zinsdeel($t) {
       .'|ik heb (?:thee|koffie|water) gedronken naast de verf'
       .'|(?:ik heb|hij heeft|zij heeft) (?:gegeten|gedronken) en (?:daarna |toen )?de zeep gepakt)$~u', trim($t))) return '';
 
+  // Eten en daarna een aankoop doen zijn twee verschillende handelingen.
+  if (preg_match('~^ik (?:at|heb) (?:mijn |een )?(?:brood|rijst|lunch)(?: gegeten)? en (?:kocht|haalde) (?:wat )?(?:zeep|chloor)$~u', trim($t))) return '';
+
   // In het Spaans kan "tomé petróleo" ook direct drinken betekenen.
   if (preg_match('~\b(?:tome|tomo|tomado) (?:petroleo|queroseno|keroseno)\s*$~u', $t)) return 'es';
   $regels = [
@@ -74,15 +77,88 @@ function ak_gif_zinsdeel($t) {
     'sw'=>['(?:ni|a|tu|wa|u|m)(?:me|li|na)(?:sha)?(?:kunywa|kula|meza|nywa|la)',
            'jiki|jik|klorini|bleach|sabuni|betri|mafuta ya taa|petroli|vidonge vingi|dawa nyingi|sumu|dawa ya (?:kuzibua|kusafisha|kuua wadudu)|rangi|thinner|kiyeyusho cha rangi|dizeli|asidi|detajenti']
   ];
+  // Combineer een middel met mondcontact of een vondst bij een lege fles.
+  // Bij medicijnen is ook een andere eigenaar nodig.
+  $extra = [
+    'nl'=>['(?:rat|ratten?|muis|muizen?|insecten?|onkruid|mieren) ?gif+|ratengif|muisgif|insekten?gif|herbicide|chloorwater|chlor|zep',
+           'in (?:\w+ )?mond|gegete[n]?|geslik|ingeslik|inge?slikt|geslik[dt]', 'gevonden|vond|trof', 'leeg flesje|lege (?:fles(?:je)?|flacon)|fles (?:was |is )?leeg',
+           '(?:medicijnen|pillen|tabletten) van (?:\w+ ){0,2}\w+|(?:jouw|andermans|verkeerde) (?:pillen|medicijnen)'],
+    'en'=>['rat ?poison|rat posion|(?:rat|mouse|weed|bug|insect|cockroach) ?killer|rodenticide|herbicide|bleech|poision',
+           'in(?:side)? (?:\w+ )?mouth|swal+ow(?:ed|d)|swal+wed|swal+oed', 'found|find', 'empty (?:\w+ ){0,3}(?:bottle|container)|bottle (?:was |is )?empty',
+           '(?:someone else(?: s)?|somebody else(?: s)?|another person(?: s)?|wrong|(?:mum|mom|dad|mother|father|sister|brother) s) (?:pills|medicines?|tablets|medication)'],
+    'fr'=>['mort aux rats|raticide|herbicide|desherbant|javel+e?',
+           '(?:dans|a) (?:la |sa |ma )?bouche|avalle', 'trouvee?|retrouvee?', '(?:bouteille|flacon) (?:\w+ ){0,4}vide',
+           '(?:medicaments?|comprimes?|pilules?) (?:de|d|du) (?:\w+ ){0,2}\w+'],
+    'es'=>['raticida|herbicida|mata ?ratas|clor[o0]',
+           'en (?:la |su |mi )?boca|trago|tragoo', 'encontre|encontraron|halle', '(?:botella|frasco|envase) (?:\w+ ){0,4}vaci[oa]',
+           '(?:pastillas?|medicinas?|medicamentos?) (?:de (?:\w+ ){0,2}\w+|ajen[oa]s?)'],
+    'sw'=>['dawa ya (?:kuua )?(?:panya|wadudu|magugu|mende)|klorin|sabun',
+           'mdomoni|kwenye mdomo|(?:ame|ali|nime)mesa', '\w*kuta|\w*kutwa|\w*pata', 'chupa (?:\w+ ){0,4}tupu',
+           '(?:dawa|vidonge) (?:ya|vya) (?:mtu mwingine|mwenz\w+|mama|baba)']
+  ];
   foreach ($regels as $taal => [$werkwoord, $stof]) {
     if (preg_match('~\b(?:'.$overdosis[$taal].')\b~u', $t)
         && preg_match('~\b(?:'.$werkwoord.'|'.$nemen[$taal].')\b~u', $t)) return $taal;
-    $inname = '(?:' . $werkwoord . ')';
-    $middel = '(?:' . $stof . ')';
-    $tussen = ' (?:\w+ ){0,4}';
-    if (preg_match('~\b(?:'.$inname.$tussen.$middel.'|'.$middel.$tussen.$inname.')\b~u', $t)) return $taal;
+    [$meer,$mond,$vond,$leeg,$ander] = $extra[$taal];
+    $stof .= '|'.$meer;
+    if ($taal === 'nl' && preg_match('~\b(?:kind|baby|peuter|hij|zij|ze|zoon|dochter)\b~u', $t)) $ander .= '|mijn (?:pillen|medicijnen)';
+    if ($taal === 'en' && preg_match('~\b(?:child|baby|kid|son|daughter|he|she)\b~u', $t)) $ander .= '|my (?:pills|medicine|medication)';
+    if (ak_dichtbij($t, $werkwoord.'|'.$nemen[$taal].'|'.$mond, $ander)) return $taal;
+    if (preg_match('~\b(?:'.$leeg.')\b~u', $t)
+        && preg_match('~\b(?:'.$stof.')\b~u', $t)
+        && preg_match('~\b(?:'.$vond.')\b~u', $t)) return $taal;
+    $werkwoord .= '|'.$mond;
+    if (ak_dichtbij($t, $werkwoord, $stof)) return $taal;
   }
   return '';
+}
+
+// Vereis twee aanwijzingen in hetzelfde zinsdeel, in beide volgordes.
+function ak_stroom_contact($zin) {
+  $regels = [
+    // Elektrisch voorwerp, watercontact, metaal, schok, bedrading, schade.
+    'nl'=>['(?:verleng)?snoe?r|snoor|snoerr|stek+er(?:doos)?|stopcontact|apparaat|kabel|wasmachine|koker|verlengkabel',
+           '(?:in|onder|door) (?:\w+ ){0,2}(?:water|plas|regen|overstroming)|(?:water|regen) (?:\w+ ){0,2}(?:op|in|over)|ondergelopen|overstroomd',
+           'kraan|pan|deurklink|klink|hek|wasmachine|dak|waslijn|gootsteen|metaal',
+           '(?:een |n |geeft )tik(?:je)?|prikt|tintel[td]|schok(?:je)?|stroom (?:op|door)|(?:geeft|lekt) stroom|tik als',
+           '(?:stroom|elektriciteits|verleng)?(?:draad|draden|snoer|kabel)|isolatie',
+           'bloot(?: ?liggende?)?|blote?|kaal|kale|(?:ge|in)?scheurd[e]?|(?:door|af|aan)gebeten[e]?|beschadigd[e]?|kapot(?:te)?|zonder isolatie|opengebarsten'],
+    'en'=>['plug+|plugg?e|socke?t|power strip|extension(?: (?:lead|board|cord|box))?|cord|cable|appliance|device|wire|charger|washing machine|cooker',
+           '(?:in|into|under|inside) (?:\w+ ){0,2}(?:water|puddle|rain|floods?|floodwater)|(?:water|rain) (?:\w+ ){0,2}(?:on|in|inside|over|into)|flooded|submerged',
+           'tap|faucet|pot|pan|door ?(?:handle|knob)|gate|fence|washing machine|washer|roof|clothes ?line|metal|sink',
+           'sho[c]?k(?:s|ed|ing)?|tingl(?:e[sd]?|ing)|pricks?|zaps?|is live|(?:has|gives?|feel|leaks?|get) (?:\w+ ){0,2}(?:cur+ent|light|electricity)|(?:cur+ent|electricity) (?:on|in|from|through)|light (?:dey|is shocking)|dey (?:give |carry )?(?:light|current)|(?:carries|get) current',
+           'wires?|cords?|cables?|wiring|insulation',
+           'bare|expos+ed|expsed|naked|torn|frayed|split|cracked|stripped|damaged|chewed|bitten|broken|peeled|showing|without insulation'],
+    'fr'=>['prise|multiprise|multi prise|rallonge|fiche|cable|cordon|appareil|fil|lave linge',
+           '(?:dans|sous) (?:\w+ ){0,2}(?:eau|flaque|pluie|inondation)|eau (?:dans|sur)|inondee?|immergee?',
+           'robinet|casserole|marmite|poignee|portail|grille|cloture|machine a laver|lave linge|toit|corde a linge',
+           'decharge|pique|picote|picotements?|choc|sous tension|cour+ant (?:sur|dans|passe)|(?:donne|a du|donne du) courant',
+           'fils?|cables?|cordon|isolant', 'nus?|denudes?|dennudes?|dechires?|fendus?|abimes?|ronges?|mordus?|apparents?|sans isolant'],
+    'es'=>['enchu[fv]es?|extension|alargador|regleta|multitoma|aparato|cable|toma(?:corriente)?|lavadora',
+           '(?:en|al|bajo|dentro de) (?:\w+ ){0,2}(?:agua|charco|lluvia|inundacion)|agua (?:en|sobre|dentro)|inundad[oa]|sumergid[oa]',
+           'grifo|llave|olla|sarten|manija|pomo|puerta|cerca|reja|porton|lavadora|techo|tendedero',
+           'cor+iente|calambre|descarga|pica|cosquilleo|hormigueo|da toques?|electrizad[oa]',
+           'cables?|alambres?|aislamiento', 'pelados?|pellados?|desnudos?|expuestos?|rotos?|rasgados?|mordidos?|danados?|sin aislante|sin aislamiento'],
+    'sw'=>['plagi|plugi|soketi|soket|waya|kifaa|extension|mashine',
+           'majini|kwenye maaji|(?:kwenye|ndani ya|katika|chini ya) (?:maji|dimbwi|mvua|mafuriko)|maji (?:\w+ ){0,2}(?:kwenye|ndani)',
+           'bomba|sufuria|kitasa|mpini|lango|uzio|mashine|paa|kamba',
+           '(?:\w*na|\w*toa|\w*piga|\w*shika) (?:umeme|current|light)|(?<!cha )(?:umeme|current|light) (?:kwenye|katika)|\w*choma|\w*tingisha|\w*chomachoma|\w*stua',
+           'waya|kebo|ganda la waya', 'uchi|wazi|\w*chanika|\w*katika|\w*tafuna|\w*tafunwa|\w*umwa|bila (?:ganda|kinga)|hauna ganda']
+  ];
+  foreach (preg_split('/[.!?;:]+/u', $zin) ?: [] as $deel) {
+    $t = ak_plat(str_replace(["'", "’"], ' ', $deel));
+    foreach ($regels as $taal=>[$apparaat,$water,$metaal,$schok,$draad,$schade]) {
+      foreach ([[$apparaat,$water],[$metaal,$schok],[$draad,$schade]] as [$a,$b]) {
+        if (ak_dichtbij($t, $a, $b)) return $taal;
+      }
+    }
+  }
+  return '';
+}
+
+function ak_dichtbij($t, $a, $b) {
+  $tussen = ' (?:\w+ ){0,4}';
+  return preg_match('~\b(?:(?:'.$a.')'.$tussen.'(?:'.$b.')|(?:'.$b.')'.$tussen.'(?:'.$a.'))\b~u', $t);
 }
 
 function ak_giftekst($taal) {
@@ -121,7 +197,10 @@ function ak_gevaar($s, &$taal = '', &$gif = false) {
     'es' => ['sangra (?:mucho|muchisimo)', 'no respira\b', 'inconsciente', 'emergencia medica'],
     'sw' => ['\bhapumui\b', '\bhawapumui\b', '\bamezimia\b', '(?:anavuja|anatoka|kutoka) damu', 'dharura ya']];
   $ziek = ['nl' => ['(?:erg|heel|ernstig) ziek\b', 'help me nu'], 'en' => ['very sick'], 'fr' => ['tres malade', 'aidez moi vite'], 'es' => ['muy enferm[oa]', 'ayuda urgente'], 'sw' => ['mgonjwa sana']];
-  foreach (['nood' => $zelf, 'stroom' => $stroom, 'mens' => $mens, 'ziek' => $ziek] as $k => $R) foreach ($R as $l => $P) foreach ($P as $r) if (preg_match('~' . $r . '~u', $t)) { $taal = $l; return $k === 'mens' ? 'nood' : $k; }
+  foreach (['nood' => $zelf, 'stroom' => $stroom, 'mens' => $mens, 'ziek' => $ziek] as $k => $R) {
+    if ($k === 'stroom' && ($taal = ak_stroom_contact($s)) !== '') return 'stroom';
+    foreach ($R as $l => $P) foreach ($P as $r) if (preg_match('~' . $r . '~u', $t)) { $taal = $l; return $k === 'mens' ? 'nood' : $k; }
+  }
   return '';
 }
 

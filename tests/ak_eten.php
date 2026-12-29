@@ -23,6 +23,43 @@ function lees_test($zin, $wa = false, $coach = 'ama', $veld = 'text') {
   return $v;
 }
 
+// Controleer ook de taal en de keuze tussen giftekst en stroomtekst.
+$contact = [
+  'nl'=>[['Ze heeft mijn medicijnen geslikt','Mijn dochter heeft insectengif gegeten','Hij slikte onkruidgif','Zeep in de mond','Ik vond mijn kind met een lege fles chloor','Ik nam medicijnen van een ander'],
+         ['Het snoer ligt in water','De steker ligt in een plas','De deurklink geeft een tik','De waslijn tintelt','Blootliggende draad','Het is een gescheurde draad']],
+  'en'=>[['He ate mouse poison','I took someone else’s pills','She swalowed bleach','Soap in my mouth','I found her beside an empty bleach bottle'],
+         ['Power strip in the rain','My pot has current','The tap gives me light','The plug has a spark','The cord is frayed']],
+  'fr'=>[['Il a mangé de la mort aux rats','Elle a pris les médicaments de son frère','Du chlore dans sa bouche'],
+         ['Ma prise est dans une flaque','Le portail picote','Le cable est déchiré']],
+  'es'=>[['Tragué insecticida','Comí raticida','Jabón en mi boca'],
+         ['El enchufe está en el agua','El grifo pica','El alambre está roto']],
+  'sw'=>[['Amekula dawa ya panya','Nimemeza dawa ya mtu mwingine','Jik mdomoni'],
+         ['Kifaa kiko majini','Kitasa kina umeme','Waya uko wazi']]
+];
+foreach ($contact as $taal=>$groepen) foreach ($groepen as $gifgroep=>$zinnen) {
+  foreach ($zinnen as $zin) {
+    $soort = ak_gevaar($zin,$gevonden,$gif);
+    controle($gevonden === $taal && $gif === ($gifgroep === 0)
+      && $soort === ($gif ? 'nood' : 'stroom'), $zin);
+  }
+}
+$zonderNood = [
+  'Ik at mijn brood en kocht zeep', 'Kivunja mzunguko cha umeme kwenye mashine ya kufulia',
+  'The tap water is clean.', 'Het snoer is te kort.', 'Mag de koker nat worden als ik hem schoonmaak?',
+  'I put water in the pot.', 'Ligt er een draad bij?', 'We kochten rattengif op de markt.',
+  'Ik was met zeep', 'Mijn pan staat op het vuur', 'De wasmachine is zuinig', 'Het hek is kaal',
+  'Ik heb een stekker nodig', 'Het regent nu', 'Hoeveel stroom gebruikt de koker?', 'Ik neem mijn medicijnen',
+  'My pot is shiny', 'Is the extension long enough?', 'The plug fits', 'Where can I buy rat poison?',
+  'She washed with soap', 'I need a light shirt', 'The tap is open', 'My phone has a new charger',
+  'Je cherche une prise', 'Le toit est rouge', 'Le savon sent bon', 'La pluie arrive',
+  'Je prends mes comprimés', 'Où est la rallonge ?', 'Je ferme le robinet', 'Le fil est court',
+  'Necesito jabón', '¿Dónde está la olla?', 'Voy a lavar la ropa', 'La lluvia ya pasó',
+  'La puerta está abierta', 'El enchufe funciona', 'El cable es nuevo', 'Tomo mis medicamentos',
+  'Nataka sabuni', 'Maji ni safi', 'Ninapika wali', 'Dawa yangu iko wapi?',
+  'Nina waya mpya', 'Sufuria ni safi', 'Mvua imeisha', 'Nina soketi mbili'
+];
+foreach ($zonderNood as $zin) controle(ak_gevaar($zin) === '', $zin);
+
 $gevallen = [
   'nl'=>['Ik heb chloor gedronken', 'Mijn kind heeft zeep gegeten', 'Mijn baby heeft een knoopbatterij ingeslikt', 'Ik dronk petroleum', 'Ik heb te veel pillen geslikt'],
   'en'=>['I drank bleach', 'I ate soap', 'My child swallowed a button battery', 'My son drank kerosene', 'I took too many pills'],
