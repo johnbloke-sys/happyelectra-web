@@ -524,8 +524,35 @@ function akProefVak(){var d=S.o.akp;if(!d)return p("Nu niet te lezen.");var pr=d
   o.push(vouw("akptg","Zelf in Telegram vergelijken (5 vragen)","De weg is hetzelfde, maar Gemini kiest soms net andere woorden",
    el("ol",{cls:"punt"},d.zelf_telegram.map(function(z){return el("li",null,[el("b",null,"["+z.taal.toUpperCase()+"] "+z.vraag),el("small",null,z.doel)])}))))}
  return el("div",{cls:"wit"},o)}
+/* ---------- waar mensen stoppen bij een taak (opdracht 74): rustig rijtje balken, <5 = nog te weinig ---------- */
+function trechterVak(){var tr=S.o&&S.o.trechter;if(!tr)return el("div",{cls:"wit"},p("Nog te weinig om iets te zeggen.","klein"));
+ var tkLijst=Object.keys(tr.taak||{}).sort(),stLijst=Object.keys(tr.stad||{}).sort();
+ var keuze=S.trFilter||"alle",d=tr.totaal||{open:0,aanmeld:0,start:0,af:0,verstuurd:0};
+ if(keuze.indexOf("t:")===0&&tr.taak&&tr.taak[keuze.slice(2)])d=tr.taak[keuze.slice(2)];
+ else if(keuze.indexOf("s:")===0&&tr.stad&&tr.stad[keuze.slice(2)])d=tr.stad[keuze.slice(2)];
+ var stappen=[["open","Taak geopend"],["aanmeld","Aanmelding begonnen"],["start","Vragenlijst begonnen"],["af","Vragenlijst af"],["verstuurd","Verstuurd"]];
+ var begin=Math.max(d.open||0,d.start||0,d.aanmeld||0);
+ var mx=Math.max(1,d.open||0,d.aanmeld||0,d.start||0,d.af||0,d.verstuurd||0);
+ var zin=begin<5?"Nog te weinig om iets te zeggen (minder dan 5 mensen).":"Van de "+begin+" mensen die begonnen, maakten "+(d.af||0)+" de vragenlijst af en verstuurden "+(d.verstuurd||0)+" hun antwoorden.";
+ var o=[p(zin)];
+ if(tkLijst.length||stLijst.length){
+  var sel=el("select",{"aria-label":"Filter op taak of stad",style:"margin-bottom:10px"});
+  var op0=el("option",{value:"alle"},"Alle taken en steden");if(keuze==="alle")op0.selected=true;sel.appendChild(op0);
+  tkLijst.forEach(function(k){var op=el("option",{value:"t:"+k},"Taak: "+k);if(keuze==="t:"+k)op.selected=true;sel.appendChild(op)});
+  stLijst.forEach(function(k){var op=el("option",{value:"s:"+k},"Stad: "+k);if(keuze==="s:"+k)op.selected=true;sel.appendChild(op)});
+  sel.addEventListener("change",function(){S.trFilter=sel.value;teken(true)});
+  o.push(sel);
+ }
+ o.push(el("ul",{cls:"lijst"},stappen.map(function(st){var n=d[st[0]]||0,pct=Math.round(n/mx*100);
+  return el("li",{style:"display:block;padding:6px 0"},[
+   el("div",{style:"display:flex;justify-content:space-between;margin-bottom:4px"},[el("span",null,st[1]),el("b",null,String(n))]),
+   el("div",{style:"height:10px;border-radius:99px;background:var(--lijn);overflow:hidden"},el("div",{style:"height:100%;width:"+pct+"%;background:var(--geel);border-radius:99px"}))
+  ])})));
+ o.push(p("Alleen dagtotalen per taak en per stad. Geen personen, geen cookies, geen kijktijd.","klein"));
+ return el("div",{cls:"wit"},o)}
 function siteScherm(){var o=S.o,mx=Math.max.apply(0,o.bezoek.map(function(x){return x[1]}).concat([1])),tp=Object.keys(o.top),b=S.best;
  return[el("h1",{tabindex:"-1"},"Website"),el("h2",null,[ico("site"),"Bezoek, laatste 14 dagen"]),el("div",{cls:"wit"},[el("div",{cls:"staaf",role:"img","aria-label":"Aantal keer geopend per dag: "+o.bezoek.map(function(x){return isod(x[0])+": "+x[1]}).join(", ")},o.bezoek.map(function(x,i){return el("div",{cls:i===13?"nu":""},[x[1]||"",el("i",{style:"height:"+Math.round(x[1]/mx*72)+"%"}),+x[0].slice(8)])})),tp.length?el("ul",{cls:"lijst",style:"margin-top:12px"},tp.map(function(k){var a=k.split("/");return el("li",null,[el("span",null,(SCH[a[0]]||a[0])+(a[1]?" · "+a[1].replace(/-/g," "):"")),el("b",null,o.top[k]+"×")])})):p("Nog geen schermen geteld in 7 dagen.","klein")]),
+  el("h2",null,[ico("taak"),"Waar mensen stoppen bij een taak (30 dagen)"]),trechterVak(),
   el("h2",null,[ico("slot"),"Beveiliging"]),el("div",{cls:"wit"},[el("ul",{cls:"lijst"},punten().map(function(x){return el("li",{cls:"chk"},[el("span",{cls:"stip "+x.c,role:"img","aria-label":x.c==="r"?"Alarm":x.c==="o"?"Let op":x.c==="g"?"Onbekend":"Goed"}),el("span",null,[el("b",null,x.t),el("small",null,x.u)])])})),b&&b.mis&&p(b.mis,"fout"),el("div",{cls:"tact"},btn(b&&b.bezig?"Even vergelijken…":"Is de site dezelfde als onze code?",bestanden,"geel"))]),
   el("h2",null,[ico("bel"),"Misbruik in 24 uur"]),el("div",{cls:"wit"},el("ul",{cls:"lijst"},[["Foute wachtwoorden",o.mis.wachtwoord],["Adressen met te veel berichten",o.mis.antwoorden],["Tegengehouden bij de hardlopers",o.mis.hardlopers]].map(function(x){return el("li",null,[el("span",null,x[0]),el("b",null,x[1])])}))),
   el("h2",null,[ico("bel"),"Alarmen op je telefoon"]),tgVak(),
