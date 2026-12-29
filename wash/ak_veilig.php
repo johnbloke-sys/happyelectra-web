@@ -145,6 +145,39 @@ function ak_stroom_contact($zin) {
            '(?:\w*na|\w*toa|\w*piga|\w*shika) (?:umeme|current|light)|(?<!cha )(?:umeme|current|light) (?:kwenye|katika)|\w*choma|\w*tingisha|\w*chomachoma|\w*stua',
            'waya|kebo|ganda la waya|extension ya umeme', 'uchi|wazi|\w*chanika|\w*katika|\w*tafuna|\w*tafunwa|\w*umwa|bila (?:ganda|kinga)|hauna ganda|(?:u|i|zi)(?:me|li|na|lio|zo|lizo)(?:ungua|chomeka)']
   ];
+  // Per taal: extra apparaten, lichamelijk contact, hitte/brand, water, bijtende stof, lichaamsdeel.
+  $signalen = [
+    'nl'=>[
+      '(?:koelkast|vriezer|ventilator|lamp|televisie|machine|regelaar|omvormer|lader|telefoonlader|meter|pomp|stekker|kabel|wasmachine|droger|oven|magnetron|ketel|accu|batterij|zonnepaneel|stopcontact|strijkijzer|snoer|apparaat|verlengsnoer|tv)(?:s|en)?|koelkasten|apparaten|draden|batterijen|zonnepanelen|draad|groepenkast',
+      '(?:ge)?tintel\w*|prik(?:t|te|ken|je)?|tik(?:je)?|klap|schok\w*|(?:niet|geen kant meer) (?:meer )?(?:los\w*|laten gaan)|zit vast aan|vastzat aan',
+      'vlam\w*|st(?:ink|onk)\w*|(?:ge)?sm(?:elt|olt)\w*|(?:te|erg|heel|gloeiend) heet|gloeit|oververhit\w*|rook(?:t|te)?|smeul\w*|brandt|brandde',
+      'water (?:bereik\w*|komt|kwam|liep|loopt|staat|stroom\w*)|doorweekt\w*|nat geworden',
+      'accu ?zuur|batterijzuur|bijtende stof|zwavelzuur','huid|hand\w*|oog|ogen|gezicht|vinger\w*|arm\w*'],
+    'en'=>[
+      '(?:fridge|refrigerator|freezer|fan|lamp|light bulb|tv|television|iron|charger|phone|machine|washer|dryer|oven|microwave|kettle|pump|meter|inverter|controller|regulator|solar panel|switch|appliance|plug|wire|socket|cable|cord|adapter|generator|blender|power bank)s?|batter(?:y|ies)|fuse box|extension box',
+      'tingl\w*|prick\w*|zap\w*|sho+c?k\w*|(?:can ?not|can t|cant|couldn t|couldnt|no fit|unable to) (?:let go|release|leave|drop)|stuck (?:on|to)|dey (?:hold|bite) me',
+      '(?:very|too|really|so|dey|extremely) hot|overheat\w*|st(?:ink|ank|unk)\w*|smell(?:s|ed|ing)? (?:bad|funny|strange|burn\w*)|melt\w*|smok\w*|burn(?:s|ing|t|ed)?|dey spark|catch fire',
+      '(?:water|flood\w*|rain) (?:\w+ ){0,2}(?:reach\w*|enter\w*|touch\w*|cover\w*|hit|got into)|soaked|got wet',
+      'battery acid|acid|caustic soda|corrosive liquid','skin|hands?|eyes?|face|fingers?|arms?|feet|leg[s]?'],
+    'fr'=>[
+      '(?:frigo|refrigerateur|ventilateur|lampe|tele|tv|fer a repasser|chargeur|telephone|machine|four|bouilloire|pompe|compteur|onduleur|regulateur|batterie|prise|multiprise|rallonge|appareil|interrupteur)s?|panneaux?|congelateurs?',
+      'picot\w*|fourmill\w*|decharges?|chocs?|pique\w*|(?:pas|plus|impossible de) (?:a )?(?:lach\w*|relach\w*)|collee? (?:a|au)',
+      'flammes?|brulant\w*|(?:tres|trop) chaud\w*|surchauff\w*|sent(?:ent|ait)? mauvais|pu(?:e|ent|ait)|fond(?:ent|u\w*|ait)?|fum\w*|brule\w*',
+      'eau (?:a |est )?(?:atteint|arrive\w*|entre\w*|touche\w*)|trempee?s?|mouillee?s?',
+      'acide|soude caustique|produit corrosif','peau|mains?|oeil|yeux|visage|doigts?|bras'],
+    'es'=>[
+      '(?:nevera|refrigerador|ventilador|lampara|tele|tv|televisor|plancha|cargador|telefono|maquina|horno|bomba|medidor|inversor|regulador|controlador|bateria|panel|enchufe|regleta|lavadora|aparato|alargador|interruptor|congelador)(?:es|s)?|extensiones',
+      'hormigue\w*|cosquill\w*|calambres?|descargas?|toques?|corrientazo\w*|no (?:pued\w*|pudo|pude|pueden) soltar\w*|pegad[oa] a',
+      'llamas?|(?:muy|demasiado) caliente\w*|sobrecal\w*|apest\w*|h(?:uele|uelen|olia) mal|derri\w*|derret\w*|humo|ard(?:e|en|ia|iendo)|quem\w*',
+      'agua (?:ha )?(?:lleg\w*|alcanz\w*|toc\w*|entr\w*|cubr\w*)|mojad[oa]s?',
+      'acido|sosa caustica|liquido corrosivo','piel|manos?|ojos?|cara|dedos?|brazos?'],
+    'sw'=>[
+      'friji|feni|taa|tv|runinga|pasi|chaja|simu|jiko|mashine|pampu|mita|inverta|kidhibiti|vidhibiti|betri|paneli|swichi|vifaa|kebo|nyaya',
+      '\w*(?:chomachoma|tingisha|stua|nasa)|\w*shikwa na umeme|\w*wezi ku(?:achia|acha)|\w*piga shoti',
+      '\w*(?:yeyuka|ungua|waka moto|nuka|toa moshi|toa cheche|chemka)|moto sana|harufu mbaya|moshi|miali ya moto',
+      'maji \w*(?:fika|ingia|gusa|funika)|\w*low(?:a|ana)',
+      'asidi|tindikali|soda kaustiki','ngozi|mkononi|mikono|mkono|jicho|macho|machoni|usoni|vidole']
+  ];
   // Een natte vloer vereist bedrading, een gevoelde stroom een aanraking.
   $contact = [
     'nl'=>['vloer (?:staat blank|is nat|staat onder water)|natte vloer|water op (?:de )?(?:vloer|grond)',
@@ -162,7 +195,10 @@ function ak_stroom_contact($zin) {
     $t = ak_plat(str_replace(["'", "’"], ' ', $deel));
     foreach ($regels as $taal=>[$apparaat,$water,$metaal,$schok,$draad,$schade]) {
       [$vloer,$aanraken,$voelen] = $contact[$taal];
-      foreach ([[$apparaat,$water],[$metaal,$schok],[$draad,$schade],[$draad,$vloer],[$aanraken,$voelen]] as [$a,$b]) {
+      [$extra,$gevoel,$hitte,$bereikt,$zuur,$huid] = $signalen[$taal];
+      $apparaat .= '|'.$extra.'|'.$draad;
+      foreach ([[$apparaat,$gevoel],[$apparaat,$hitte],[$apparaat,$bereikt],[$zuur,$huid],
+                [$apparaat,$water],[$metaal,$schok],[$draad,$schade],[$draad,$vloer],[$aanraken,$voelen]] as [$a,$b]) {
         if (ak_dichtbij($t, $a, $b)) return $taal;
       }
     }

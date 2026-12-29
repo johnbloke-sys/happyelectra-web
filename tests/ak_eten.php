@@ -61,6 +61,20 @@ $rondeTwee = [
 foreach ($rondeTwee as $taal=>$groepen) foreach ($groepen as $i=>$zinnen) {
   $contact[$taal][$i] = array_merge($contact[$taal][$i], $zinnen);
 }
+$rondeDrie = [
+  'nl'=>['Ik voel getintel als ik de koelkast vastpak','opa kan de kabel niet loslaten',
+         'de regelaar wordt gloeiend heet en stinkt','er kwam een vlam uit het stopcontact',
+         'Mijn man kreeg een klap van de machine','De ventilatoren smolten','Accuzuur op mijn huid'],
+  'en'=>['flood water has reached the extension box','I feel tingling when I hold the fridge',
+         'he cannot let go of the wire','the controller is very hot and smells bad',
+         'my hand is burning after touching the battery acid','I no fit release the plug'],
+  'fr'=>['Les chargeurs ont fondu','Je ne peux plus lâcher le fil','Acide dans les yeux','La lampe sent mauvais'],
+  'es'=>['el agua llegó al alargador','La plancha huele mal','No pude soltar el cable','Ácido en la mano'],
+  'sw'=>['waya umeyeyuka','Asidi machoni','Chaja inanuka','Siwezi kuachia waya']
+];
+foreach ($rondeDrie as $taal=>$zinnen) {
+  $contact[$taal][1] = array_merge($contact[$taal][1], $zinnen);
+}
 foreach ($contact as $taal=>$groepen) foreach ($groepen as $gifgroep=>$zinnen) {
   foreach ($zinnen as $zin) {
     $soort = ak_gevaar($zin,$gevonden,$gif);
@@ -69,6 +83,8 @@ foreach ($contact as $taal=>$groepen) foreach ($groepen as $gifgroep=>$zinnen) {
   }
 }
 $zonderNood = [
+  'de pan is heet','het eten is verbrand','de vloer is nat','vandaag is er geen stroom',
+  'ik raak het scherm aan','mijn handen prikken van de peper','hij kan niet loslaten in het spel',
   'Ik at mijn brood en kocht zeep', 'Kivunja mzunguko cha umeme kwenye mashine ya kufulia',
   'The tap water is clean.', 'Het snoer is te kort.', 'Mag de koker nat worden als ik hem schoonmaak?',
   'I put water in the pot.', 'Ligt er een draad bij?', 'We kochten rattengif op de markt.',
