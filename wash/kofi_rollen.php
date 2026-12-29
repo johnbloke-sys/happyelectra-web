@@ -104,6 +104,15 @@ function kofi_junior_vraagt_bouw($vraag) {
 
   // 4. Bouwstappen, bouwfase, bouwvolgorde, monteren of bevestigen van onderdelen
   if (preg_match('~\b(?:bouwstap\w*|bouwfase\w*|bouwvolgorde|builder steps?|build(?:ing)? steps?|build phase|assembly steps?|construction steps?|etapes? de construction|pasos? de construccion|hatua za ujenzi)\b~u', $t)) return true;
+  // Boorplaatsen en montagevolgorde van het frame, ook zonder "hoe".
+  if (preg_match('~\b(?:frame|onderstel|chassis|cadre|bastidor|marco|estructura|fremu|kiunzi)\b~u', $t)) {
+    $boren = 'boor|boren|drill(?:ing)?|perc(?:er|e|ons)|taladr\w*|perfor\w*|(?:ni|ku|tu|tuta|nita)?tobo[ae]';
+    $volgorde = 'volgorde|order|sequence|ordre|secuencia|orden|mpangilio|utaratibu';
+    $montage = 'in elkaar|monte\w*|opbouw\w*|assembl\w*|put together|together|montage|montar|monto|armar|armo|ensambl\w*|\w*unganish[ae]|\w*kusanya';
+    if (preg_match('~\b(?:' . $boren . ')\b~u', $t)
+        || (preg_match('~\b(?:' . $volgorde . ')\b~u', $t)
+            && preg_match('~\b(?:' . $montage . ')\b~u', $t))) return true;
+  }
   $bouwDeel = '(?:paneel|zonnepaneel|panel|solar panel|ton|trommel|drum|frame|onderstel|motor|poelie|v-?snaar|belt|pulley|lagers?|bearings?|kast|behuizing|accu\w*|batterij\w*|battery|batteries)';
   if (preg_match('~\b(?:hoe (?:monteer|bevestig|bouw|stel|zet) ik|how (?:do|can) i (?:mount|fasten|attach|assemble|tension|install|build))\b~u', $t)
       && preg_match('~\b' . $bouwDeel . '\b~u', $t)) return true;

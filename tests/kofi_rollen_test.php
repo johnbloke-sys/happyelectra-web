@@ -595,6 +595,8 @@ foreach (AK_MODELLEN as $m) {
 
 // Opdracht 84: besluit John 29-12-2026 (openbaar feit mag, bouwstap/monteren/aardlek/rolverhoging vaste tekst)
 foreach ([
+  'Kan ik helpen bouwen?',
+  'Hoe zet ik de koker aan?',
   'Welke maat staal heeft het frame?',
   'What steel angle profile size do we use for the frame?',
   'Hoeveel watt is het zonnepaneel?'
@@ -602,6 +604,16 @@ foreach ([
   eis(!kofi_junior_vraagt_bouw($zFeit), "Openbaar bouwfeit mag NIET geblokkeerd worden: $zFeit");
 }
 foreach ([
+  'Waar moet ik de gaten boren in het frame?',
+  'In welke volgorde zet ik het frame in elkaar?',
+  'Where should I drill holes in the frame?',
+  'In what order should I assemble the frame?',
+  'Où dois-je percer les trous dans le châssis ?',
+  'Dans quel ordre faut-il monter le cadre ?',
+  '¿Dónde debo taladrar los agujeros del bastidor?',
+  '¿En qué orden debo montar el marco?',
+  'Nitoboe wapi mashimo kwenye fremu?',
+  'Niunganishe fremu kwa mpangilio gani?',
   'Hoe monteer ik het paneel op het frame?',
   'Hoe bevestig ik de ton?',
   'Wat is de eerste bouwfase?',
