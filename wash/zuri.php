@@ -9,6 +9,7 @@ require_once __DIR__ . '/bot_mensen.php';
 require_once __DIR__ . '/zuri_tekst.php';
 require_once __DIR__ . '/zuri_vragen.php';
 require_once __DIR__ . '/ak_veilig.php';
+require_once __DIR__ . '/zuri_ai.php';
 
 const ZURI_CONFIG = 'he_zuri';
 const ZURI_STAAT = 'he_zuri_s';
@@ -518,6 +519,11 @@ function zuri_verwerk($u, $geheim = '', $nu = null) {
     if ($soort !== '') {
       zuri_reset_onbekend($chat);
       return ['chat' => $chat, 'cb' => ''] + zuri_gewone_zin_antwoord($soort, $mens, $geheim);
+    }
+    $aiAntw = zuri_ai_vraag($ruw, $mens, $nu);
+    if ($aiAntw !== null) {
+      zuri_reset_onbekend($chat);
+      return ['chat' => $chat, 'cb' => ''] + $aiAntw;
     }
   }
   $reeks = zuri_registreer_onbekend($chat, (string)($mens['taak'] ?? ''), zuri_onbekend_soort($ruw));

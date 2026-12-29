@@ -218,8 +218,8 @@ function zuri_taakvraag_antwoord($soort, $mens, $geheim) {
 
   if ($soort === 'meenemen_veilig') {
     $tekst = $L === 'nl'
-      ? 'Voel je je niet veilig? Stop meteen en ga weg. Jij bent belangrijker dan de taak. Klim niet op het dak en praat alleen met mensen van 18 jaar of ouder. Over iemand meenemen staat niets in onze uitleg: vraag dat even aan John.'
-      : 'Do you not feel safe? Stop right away and leave. You matter more than the task. Do not climb on the roof and only talk with people aged 18 or older. Our guide does not say whether you can bring someone along: please ask John.';
+      ? 'Je mag alleen gaan of met zijn tweeën. De tweede krijgt alleen een vergoeding als dat echt nodig is, en John beslist dat vooraf. In een wijk die onveilig is, ga je niet. Voel je je niet veilig? Stop meteen en ga weg. Klim niet op het dak en praat alleen met mensen van 18 jaar of ouder.'
+      : 'You may go alone or as a pair. The second person only gets a fee if that is really needed, and John decides that in advance. Do not go into a neighbourhood that is unsafe. Do you not feel safe? Stop right away and leave. Do not climb on the roof and only talk with people aged 18 or older.';
     return [
       'tekst' => $tekst,
       'markup' => ['inline_keyboard' => [
