@@ -3,6 +3,7 @@ from collections import Counter
 import hashlib
 import json
 from pathlib import Path
+import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -11,6 +12,12 @@ FILES = ('runners/index.html', 'lifestyle/index.html')
 
 def read(path):
     return json.loads((ROOT / path).read_text(encoding='utf-8'))
+
+
+def source_hash(content):
+    # Alleen de cacheversies en de versie van de voedingsapp wisselen per uitgave.
+    content = re.sub(rb'(\?v=|var LSVER=")\d+\.\d+(?=["\'])', rb'\1', content)
+    return hashlib.sha256(content).hexdigest()
 
 
 def check():
@@ -22,7 +29,7 @@ def check():
             errors.append(f'{lang} verkeerde taal of bronnenlijst')
         for file in FILES:
             path = ROOT / file
-            if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != data['sources_sha256'].get(file):
+            if not path.is_file() or source_hash(path.read_bytes()) != data['sources_sha256'].get(file):
                 errors.append(f'{file} ontbreekt of is gewijzigd. Controleer de antwoorden in {lang}.')
         items = {}
         for row in data['knowledge']:
