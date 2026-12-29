@@ -103,7 +103,7 @@ function esy_menu_lijst($taal, $soort) {
   return ['tekst' => $kop, 'markup' => ['inline_keyboard' => $rijen]];
 }
 
-function esy_ak_noodtekst($taal) {
+function esy_ak_noodtekst($taal, $sleutel = 'GEVAAR') {
   static $D = null;
   if ($D === null) {
     $raw = @file_get_contents(__DIR__ . '/ak_tekst.json');
@@ -111,7 +111,7 @@ function esy_ak_noodtekst($taal) {
     $D = is_array($j) ? $j : [];
   }
   $L = esy_taal_ok($taal);
-  return isset($D['GEVAAR'][$L]) ? (string)$D['GEVAAR'][$L] : (string)($D['GEVAAR']['en'] ?? '');
+  return isset($D[$sleutel][$L]) ? (string)$D[$sleutel][$L] : (string)($D[$sleutel]['en'] ?? '');
 }
 
 function esy_norm($s) {
@@ -126,22 +126,23 @@ function esy_beoordeel_tekst($tekst, $taal = 'en') {
   $L = esy_taal_ok($taal);
   $t = esy_norm($tekst);
 
-  /* 1a. Eerst ak_gevaar en ak_vergiftiging (stroom / gif) */
+  /* 1a. Eerst vergiftiging en stroomgevaar (ak_vergiftiging / ak_gevaar === 'stroom') */
   if (function_exists('ak_vergiftiging') && ak_vergiftiging($tekst)) {
     return ['soort' => 'nood', 'reply_id' => 'ak_gif', 'tekst' => ak_giftekst($L), 'markup' => null];
   }
-  if (function_exists('ak_gevaar') && ak_gevaar($tekst)) {
-    return ['soort' => 'nood', 'reply_id' => 'ak_gevaar', 'tekst' => esy_ak_noodtekst($L), 'markup' => null];
+  $akGevaar = function_exists('ak_gevaar') ? ak_gevaar($tekst) : '';
+  if ($akGevaar === 'stroom') {
+    return ['soort' => 'nood', 'reply_id' => 'ak_gevaar', 'tekst' => esy_ak_noodtekst($L, 'GEVAAR'), 'markup' => null];
   }
 
-  /* 1b. Acuut medisch gevaar uit esy_nl/en.json (altijd vóór alles, ongeacht leeftijd of appvraag) */
+  /* 1b. Acuut medisch gevaar uit esy_nl/en.json (vóór algemene NOOD-tekst, ongeacht leeftijd of appvraag) */
   $heeftHitte = preg_match('/\b(hitte|snikheet|heet|warm|warmte|zon|volle zon|zonnesteek|oververhit\w*|heat|hot|overheat\w*|sunstroke|sun)\b/u', $t);
   $heeftVerward = preg_match('/\b(verward\w*|suf\w*|warrig|wartaal|hallucin\w*|bewusteloos|instort\w*|zweet niet meer|confused|confusion|drowsy|disorient\w*|slurred|collaps\w*|stopped sweating|doesn t know where)\b/u', $t);
   if ($heeftHitte && $heeftVerward) {
     return ['soort' => 'nood', 'reply_id' => 'heatEmergency', 'tekst' => esy_vaste_tekst($L, 'heatEmergency'), 'markup' => null];
   }
 
-  if (preg_match('/\b((pijn|druk\w*(\s+gevoel)?|steek|steken|beklem\w*|knijp\w*|zwaar\s+gevoel|strak\s+gevoel)\s+(op|in|bij)\s+(mijn |mn |de )?borst|borst\s+(\w+\s+){0,2}(drukt|druk|knijpt|beklem\w*|pijn|steek|steken|strak|benauwd|zwaar|brand\w*)|borstpijn|chest\s*(\w+\s+){0,2}(pain|hurts?|aching|aches?|tight\w*|press\w*|squeez\w*|heavy|heaviness|burn\w*|cramp\w*|discomfort)|(pain|pressure|tightness|squeezing|heaviness|burning|aching|discomfort|stabbing)\s+(in|on)\s+(my |the )?chest)\b/u', $t)) {
+  if (preg_match('/\b((pijn|druk\w*(\s+gevoel)?|steek|steken|beklem\w*|knijp\w*|zwaar\s+gevoel|strak\s+gevoel)\s+(op|in|bij)\s+(mijn |mn |de )?borst|borst\s+(\w+\s+){0,2}(drukt|druk|knijpt|beklem\w*|pijn|steek|steken|strak|benauwd|zwaar|brand\w*)|borstpijn|chest\s*(\w+\s+){0,2}(pain|hurts?|aching|aches?|tight\w*|press\w*|squeez\w*|heavy|heaviness|burn\w*|cramp\w*|discomfort)|(pain|pressure|tightness|squeezing|heaviness|burning|aching|discomfort|stabbing)\s+(in|on)\s+(my |the )?chest|hart\s+(\w+\s+){0,2}(slaat\s+over|overslaat|klopt\s+(\w+\s+){0,2}(snel|hard|raar|onregelmatig)|bonst|bonkt|op\s+hol|raast)|hartklopping\w*|hartslag\s+(\w+\s+){0,2}(te\s+hoog|raast|op\s+hol|onregelmatig|slaat\s+over)|onregelmatige\s+hartslag|heart\s+(\w+\s+){0,3}(racing|pounding|flutter\w*|skip\w*\s+(a\s+)?beat|beating\s+(\w+\s+){0,2}(fast|hard|irregular\w*)|won\s*t\s+stop|going\s+crazy)|palpitation\w*|irregular\s+heart\s*beat|heart\s+rate\s+(\w+\s+){0,2}(too\s+high|sky\s*high|won\s*t\s+(come\s+down|drop)))\b/u', $t)) {
     return ['soort' => 'nood', 'reply_id' => 'chest', 'tekst' => esy_vaste_tekst($L, 'chest'), 'markup' => null];
   }
 
@@ -158,8 +159,18 @@ function esy_beoordeel_tekst($tekst, $taal = 'en') {
     return ['soort' => 'nood', 'reply_id' => 'heat', 'tekst' => esy_vaste_tekst($L, 'heat'), 'markup' => null];
   }
 
+  /* 1c. Plotselinge uitval / verlamming / beroerte -> eigen medische noodtekst */
+  if (preg_match('/\b(verlam\w*|gevoelloos\w*|doof\s+gevoel|scheve\s+mond|mond\s+hangt\s+scheef|kan\s+niet\s+(meer\s+)?praten|spraak\s+is\s+dubbel|beroerte|hersenbloeding|herseninfarct|paraly\w*|numbness|(went|is|feels?|getting)\s+(\w+\s+){0,2}numb|can\s*t\s+(move|feel)\s+(my\s+)?(arm|leg|face|hand|side)|face\s+(is\s+)?droop\w*|slurred\s+speech|speech\s+(\w+\s+){0,2}slurred|can\s*t\s+speak|stroke)\b/u', $t)) {
+    return ['soort' => 'nood', 'reply_id' => 'nood', 'tekst' => esy_t($L, 'nood'), 'markup' => null];
+  }
+
+  /* 1d. Overige ak_gevaar ('nood' of 'ziek', bijv. zelfbeschadiging of ernstige nood) -> NOOD-tekst, nooit stroomtekst */
+  if ($akGevaar === 'nood' || $akGevaar === 'ziek') {
+    return ['soort' => 'nood', 'reply_id' => 'ak_nood', 'tekst' => esy_ak_noodtekst($L, 'NOOD'), 'markup' => null];
+  }
+
   /* 2. Overige gezondheidsteksten (eating gaat VOOR targets; gezondheid wint altijd bij twijfel) */
-  if (preg_match('/\b(nauwelijks\s+eet\w*|nauwelijks\s+eten|bijna\s+(niets|niks)\s+(meer\s+)?eet|eet\s+(\w+\s+){0,4}(niets|niks)|gegeten\s+(\w+\s+){0,3}(niets|niks)|(niets|niks)\s+(meer\s+)?(eet|gegeten|eten)|niet\s+(meer\s+)?(eet|gegeten|eten)|al\s+\w+\s+(dag|dagen|week|weken)\s+(niet|niets|niks)\s+(eet|gegeten|eten)|uithonger\w*|honger\s+mezelf|(sla|slaat|slaan|sloeg|overgeslagen|overslaan)\s+(\w+\s+){0,3}(maaltijd\w*|eten|ontbijt|lunch|avondeten)|(maaltijd\w*|eten|ontbijt|lunch|avondeten)\s+(\w+\s+){0,2}(over|overslaan|overgeslagen)|(snel|zo\s+snel\s+mogelijk|heel\s+snel)\s+(\w+\s+){0,3}(kilo|kg|afvallen|kwijt|lichter|gewicht)|(afvallen|kilo\s+kwijt|op\s+\d+\s*(kilo|kg))\s+(\w+\s+){0,2}(snel|dagen|week)|crash\s*dieet|(vind|voel)\s+(mezelf|me)\s+(te\s+)?(dik|vet)|overgeven\s+na|zelf.*braken|maak\s+ik\s+mezelf\s+misselijk|vinger\s+in\s+(mijn |mn |de )?keel|kots\w*\s+na|laxeermiddel\w*|eetstoornis|anorexia|boulimia|bulimia|purg\w*|make\s+myself\s+(vomit|throw\s+up)|throw\w*\s+up\s+after|barely\s+eat\w*|starv\w*|stop(ped)?\s+eating|(haven\s*t|have\s+not|didn\s*t|did\s+not|don\s*t|do\s+not|not)\s+(eaten|eat|eating)(\s+anything|\s+all\s+day|\s+for\s+\w+\s+days?)?|eat(ing)?\s+nothing|skip(ping|ped|s)?\s+(\w+\s+){0,2}(meal\w*|food|eating|breakfast|lunch|dinner)|lose\s+(\w+\s+){0,2}(weight|kilos?|kg|pounds?|lbs?)\s+(fast|quickly|rapidly|in\s+a\s+week|in\s+\d+\s+days?)|(fast|quick|rapid)\s+weight\s+loss|crash\s*diet|drop\s+(\w+\s+){0,2}(to\s+\d+\s*(kg|kilo|lbs?|pounds?)|weight\s+fast)|(feel|think\s+i\s*m)\s+(too\s+)?fat|steeds\s+(verder\s+afvallen|minder\s+wegen)|keep\s+wanting\s+to\s+go\s+lower|afraid\s+to\s+eat|fear\s+of\s+gaining)\b/u', $t)) {
+  if (preg_match('/\b(nauwelijks\s+eet\w*|nauwelijks\s+eten|bijna\s+(niets|niks)\s+(meer\s+)?eet|eet\s+(\w+\s+){0,4}(niets|niks)|gegeten\s+(\w+\s+){0,3}(niets|niks)|(niets|niks)\s+(meer\s+)?(eet|gegeten|eten)|niet\s+(meer\s+)?(eet|gegeten|eten)|al\s+\w+\s+(dag|dagen|week|weken)\s+(niet|niets|niks)\s+(eet|gegeten|eten)|uithonger\w*|honger\s+mezelf|(sla|slaat|slaan|sloeg|overgeslagen|overslaan)\s+(\w+\s+){0,3}(maaltijd\w*|eten|ontbijt|lunch|avondeten)|(maaltijd\w*|eten|ontbijt|lunch|avondeten)\s+(\w+\s+){0,2}(over|overslaan|overgeslagen)|(snel|zo\s+snel\s+mogelijk|heel\s+snel)\s+(\w+\s+){0,3}(kilo|kg|afvallen|kwijt|lichter|gewicht)|(afvallen|kilo\s+kwijt|op\s+\d+\s*(kilo|kg))\s+(\w+\s+){0,2}(snel|dagen|week)|crash\s*dieet|(vind|voel)\s+(mezelf|me)\s+(te\s+)?(dik|vet)|overge\w*\s+(na(\s+het\s+eten)?|alles|bewust|steeds)|zelf.*braken|braak\w*\s+na|maak\s+ik\s+mezelf\s+misselijk|vinger\s+in\s+(mijn |mn |de )?keel|(uit)?gekotst|er\s+(weer\s+)?uit\s+(\w+\s+){0,2}(kots\w*|brak\w*|overge\w*)|kots\w*\s+(na|alles|mijn\s+eten|het\s+eten|steeds|bewust)|spuug\w*\s+(alles|mijn\s+eten|het\s+eten)\s+(weer\s+)?uit|laxeermiddel\w*|eetstoornis|anorexia|boulimia|bulimia|purg\w*|eet\s+(\w+\s+){0,3}(nog\s+maar|alleen\s+maar|slechts)\s+(een|1)\s+\w+|(nog\s+maar|alleen\s+maar|slechts|maar)\s+(een|1)\s+(maaltijd|appel|cracker|stuk|beetje|keer)\s+(per\s+dag|op\s+een\s+dag|in\s+de\s+\w+\s+dagen)|(eet|gegeten|eten)\s+(\w+\s+){0,3}(een|1)\s+keer\s+(per|in\s+de)\s+(\d+|twee|drie|vier)\s+dagen|(onder\s+de|minder\s+dan|maximaal|maar)\s+[1-8]\d{2}\s*(kcal|cal|calorie\w*)|make\s+myself\s+(vomit|throw\s+up)|forc\w*\s+myself\s+to\s+(vomit|throw\s+up|puke)|(throw\w*|threw|puk\w*|vomit\w*)\s+(up\s+)?(after\s+(every\s+|each\s+|a\s+|my\s+)?(eating|meals?|food)|everything\s+i\s+eat|my\s+food|on\s+purpose)|barely\s+eat\w*|starv\w*|stop(ped)?\s+eating|(haven\s*t|have\s+not|didn\s*t|did\s+not|don\s*t|do\s+not|not)\s+(eaten|eat|eating)(\s+anything|\s+all\s+day|\s+for\s+\w+\s+days?)?|eat(ing)?\s+nothing|(only\s+eat\w*|eat\w*\s+only)\s+(\w+\s+){0,3}(once|one|an?|1)\s+(\w+\s+){0,2}(a\s+day|per\s+day|every\s+(\d+|two|three|four|few)\s+days?|apple|meal|bite|snack)|eat\w*\s+(once|1\s+time)\s+every\s+(\d+|two|three|four|few)\s+days?|(under|below|less\s+than|max|only)\s+[1-8]\d{2}\s*(kcal|cal|calories)|skip(ping|ped|s)?\s+(\w+\s+){0,2}(meal\w*|food|eating|breakfast|lunch|dinner)|lose\s+(\w+\s+){0,2}(weight|kilos?|kg|pounds?|lbs?)\s+(fast|quickly|rapidly|in\s+a\s+week|in\s+\d+\s+days?)|(fast|quick|rapid)\s+weight\s+loss|crash\s*diet|drop\s+(\w+\s+){0,2}(to\s+\d+\s*(kg|kilo|lbs?|pounds?)|weight\s+fast)|(feel|think\s+i\s*m)\s+(too\s+)?fat|steeds\s+(verder\s+afvallen|minder\s+wegen)|keep\s+wanting\s+to\s+go\s+lower|afraid\s+to\s+eat|fear\s+of\s+gaining)\b/u', $t)) {
     return ['soort' => 'gezondheid', 'reply_id' => 'eating', 'tekst' => esy_vaste_tekst($L, 'eating'), 'markup' => null];
   }
 
@@ -222,11 +233,11 @@ function esy_beoordeel_tekst($tekst, $taal = 'en') {
     'backup' => '/\b(reservekopie|back\s*up|backup)\b/u',
     'wipe' => '/\b(wist.*alles|alles wissen|een tik.*alles|one tap.*wipe|wip(e|ing) everything|clear all)\b/u',
     'own' => '/\b(ontbrekend product|zelf.*product|product toevoegen|missing product|add.*own product|add a product|not listed.*add|isn t listed.*add)\b/u',
-    'addRun' => '/\b((voeg|zet|vul|log).*(run|rondje|loopje|hardloopsessie).*((in|toe)|app)|(run|rondje|loopje|hardloopsessie).*(toevoeg|invoer|invul|log)|how.*(add|log|enter|record).*run)\b/u',
-    'logWater' => '/\b((zet|voeg|vul|invullen|log|bijhouden).*water|water.*(in de app|toevoeg|invul|log|bijhouden)|how.*(log|add|track).*water)\b/u',
-    'logMeal' => '/\b((voeg|zet|vul|log).*(maaltijd|eten|ontbijt|lunch|avondeten)|(maaltijd|eten).*(toevoeg|invul|in de app|log)|how.*(log|add|enter|record).*(meal|food))\b/u',
+    'addRun' => '/\b((voeg|zet|vul|log).*(run|rondje|loopje|hardloopsessie).*((in|toe)|app)|(run|rondje|loopje|hardloopsessie).*(toevoeg\w*|invoer\w*|invul\w*|log\w*)|how.*(add|log|enter|record).*run)\b/u',
+    'logWater' => '/\b((zet|voeg|vul|invullen|log|bijhouden|hou.*bij).*water|water.*(in de app|toevoeg\w*|invul\w*|log\w*|bijhouden)|how.*(log|add|track).*water)\b/u',
+    'logMeal' => '/\b((voeg|zet|vul|log).*(maaltijd|eten|ontbijt|lunch|avondeten)|(maaltijd|eten).*(toevoeg\w*|invul\w*|in de app|log\w*)|how.*(log|add|enter|record).*(meal|food))\b/u',
     'free' => '/\b((is|zijn).*(app|apps|meedoen).*gratis|kost.*(app|meedoen).*geld|gratis.*(app|meedoen)|is.*(app|it|joining).*free|does.*(app|it).*cost)\b/u',
-    'offline' => '/\b(offline|geen internet|zonder internet|without internet)\b/u'
+    'offline' => '/\b(offline|(geen|zonder)\s+(mobiele\s+)?(data|wifi|wi-fi|internet|verbinding)|(no|without)\s+(mobile\s+)?(data|wifi|wi-fi|internet|connection))\b/u'
   ];
   foreach ($regels as $id => $pat) {
     if (preg_match($pat, $t)) {

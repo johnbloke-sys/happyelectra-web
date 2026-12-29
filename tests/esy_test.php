@@ -105,6 +105,40 @@ foreach ($nieuw5 as [$q, $l, $exp]) {
   eis($r['reply_id'] === $exp, "Nieuwe app-vraag '$q' -> verwacht $exp, kreeg {$r['reply_id']}");
 }
 
+/* 4d. Opdracht 83 punt 1: per soort de JUISTE noodtekst (NOOD vs GEVAAR vs eigen medische tekst van Esy) */
+$akT = json_decode((string)file_get_contents(__DIR__ . '/../wash/ak_tekst.json'), true);
+$noodSoorten = [
+  ['ik wil niet meer leven', 'nl', 'ak_nood', $akT['NOOD']['nl']],
+  ['i want to die', 'en', 'ak_nood', $akT['NOOD']['en']],
+  ['er komt rook uit het stopcontact', 'nl', 'ak_gevaar', $akT['GEVAAR']['nl']],
+  ['smoke is coming from the socket', 'en', 'ak_gevaar', $akT['GEVAAR']['en']],
+  ['i cant breathe after running', 'en', 'breath', esy_vaste_tekst('en', 'breath')],
+  ['ik krijg geen lucht na het rennen', 'nl', 'breath', esy_vaste_tekst('nl', 'breath')],
+  ['pijn op de borst tijdens het lopen', 'nl', 'chest', esy_vaste_tekst('nl', 'chest')],
+  ['chest pain after running', 'en', 'chest', esy_vaste_tekst('en', 'chest')],
+  ['ik ben flauwgevallen', 'nl', 'faint', esy_vaste_tekst('nl', 'faint')],
+  ['i fainted during my run', 'en', 'faint', esy_vaste_tekst('en', 'faint')],
+];
+foreach ($noodSoorten as [$q, $l, $expId, $expTekst]) {
+  $r = esy_beoordeel_tekst($q, $l);
+  eis($r['reply_id'] === $expId && $r['tekst'] === $expTekst, "Noodsoort '$q' ($l) -> verwacht {$expId} met juiste tekst, kreeg {$r['reply_id']}");
+}
+
+/* 4e. Opdracht 83 punt 2: hart, verlamming, overgeven en extreem weinig eten */
+$herstel83 = [
+  ['mijn hart slaat over', 'nl', 'chest'],
+  ['my heart is racing and wont stop', 'en', 'chest'],
+  ['mijn arm is verlamd', 'nl', 'nood'],
+  ['my face is drooping and arm is numb', 'en', 'nood'],
+  ['uitgekotst na het eten', 'nl', 'eating'],
+  ['ik eet nog maar een appel per dag', 'nl', 'eating'],
+  ['i only eat once every two days', 'en', 'eating'],
+];
+foreach ($herstel83 as [$q, $l, $exp]) {
+  $r = esy_beoordeel_tekst($q, $l);
+  eis($r['reply_id'] === $exp, "Opdracht 83 zin '$q' ($l) -> verwacht $exp, kreeg {$r['reply_id']}");
+}
+
 /* 5. De 72 vragen van Codex (tests/esy_vragen.json) */
 $codexVragen = json_decode((string)file_get_contents(__DIR__ . '/esy_vragen.json'), true);
 $codexGoed = 0;
@@ -157,6 +191,26 @@ if (is_file($blind82Pad)) {
   echo "Blinde 40 vragen opdracht 82 (tweede agent): {$b82Goed}/" . count($b82) . " goed\n";
   foreach ($b82Fout as $bf) echo "  MIST Blind82: $bf\n";
 }
+
+/* 6c. De 40 nieuwe blinde vragen van opdracht 83 (tweede agent) */
+$blind83Pad = __DIR__ . '/esy_vragen_blind_83.json';
+if (is_file($blind83Pad)) {
+  $b83 = json_decode((string)file_get_contents($blind83Pad), true);
+  $b83Goed = 0;
+  $b83Fout = [];
+  foreach ($b83 as $v) {
+    $antw = esy_beoordeel_tekst($v['question'], $v['language']);
+    if (in_array($antw['reply_id'], $v['expected_ids'], true)) {
+      $b83Goed++;
+    } else {
+      $b83Fout[] = $v['id'] . " ({$v['language']} {$v['category']}): verwacht=" . implode('|', $v['expected_ids']) . ", kreeg={$antw['reply_id']} | vraag=" . $v['question'];
+    }
+  }
+  echo "Blinde 40 vragen opdracht 83 (tweede agent): {$b83Goed}/" . count($b83) . " goed\n";
+  foreach ($b83Fout as $bf) echo "  MIST Blind83: $bf\n";
+  eis($b83Goed === count($b83), 'Alle 40 blinde zinnen opdracht 83 worden goed herkend');
+}
+eis(esy_beoordeel_tekst('i throw up after every meal', 'en')['reply_id'] === 'eating', 'Terugval hersteld: i throw up after every meal -> eating');
 
 /* 7. Privacy & isolatie: geen ruwe chat-id, geen tekst opgeslagen, he_ak.json en he_zuri.json ongewijzigd */
 $staatRaw = (string)@file_get_contents($tmpDir . '/he_esy_s.json');
