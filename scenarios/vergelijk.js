@@ -25,7 +25,9 @@ stad.parentNode.firstChild.textContent=t('stad')+' ';
 stad.options[0].textContent=t('gem');
 balk.setAttribute('aria-label',t('stap'));
 terug.textContent=t('terug');
-let stap=0, cijfers, plaats;
+const params=new URLSearchParams(location.search);
+if([...stad.options].some(o=>o.value===params.get('stad'))) stad.value=params.get('stad');
+let stap=letters.indexOf(params.get('ontwerp'))+1, cijfers, plaats;
 function geld(v){
  const eenheid=plaats?.rond ?? 1;
  const n=plaats?Math.ceil(v*plaats.koers/eenheid)*eenheid:Math.round(v);
@@ -88,6 +90,13 @@ function toon(){
  cijfers=plaatsen[plaats?.naam ?? 'Gemiddeld'];
  const [titel,inhoud]=stappen[stap]();
  artikel.innerHTML='<h1 tabindex="-1">'+titel+'</h1>'+inhoud;
+ if(stap>=1 && stap<=3){
+  const link=document.createElement('a');
+  link.href='../3d.html?'+new URLSearchParams({lang:taal,ontwerp:letters[stap-1],stad:stad.value})+'#was';
+  link.className='model';
+  link.textContent=t('model');
+  artikel.append(link);
+ }
  balk.max=stappen.length;
  balk.value=stap+1;
  document.querySelector('#stap').textContent=balk.value+' '+t('van')+' '+balk.max;
