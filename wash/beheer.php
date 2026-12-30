@@ -475,8 +475,9 @@ function hb_taak($x, $oud = null) {
   $t = hb_tekst(isset($x['t']) ? $x['t'] : '', 140); if ($t === '') return null;
   $kies = function ($k, $l, $d) use ($x) { return isset($x[$k]) && in_array($x[$k], $l, true) ? $x[$k] : $d; };
   $s = $kies('s', [0, 1, 2], 0); $nu = time();
-  return ['i' => $oud ? $oud['i'] : bin2hex(random_bytes(6)), 't' => $t, 'u' => hb_tekst(isset($x['u']) ? $x['u'] : '', 800), 'w' => $kies('w', ['john', 'claude', 'dc', 'bouwer', 'anders'], 'john'),
-    'h' => $kies('h', ['veilig', 'site', 'veld', 'bouw', 'anders'], 'anders'), 'p' => $kies('p', [0, 1], 0), 'f' => $kies('f', [0, 1], 0), 's' => $s, 'm' => $oud ? $oud['m'] : $nu, 'k' => $s === 2 ? ($oud && $oud['s'] === 2 ? $oud['k'] : $nu) : 0];
+  return ['i' => $oud ? $oud['i'] : bin2hex(random_bytes(6)), 't' => $t, 'u' => hb_tekst(isset($x['u']) ? $x['u'] : '', 800), 'w' => $kies('w', ['john', 'samen', 'claude', 'dc', 'bouwer', 'anders'], 'john'),
+    'h' => $kies('h', ['veilig', 'site', 'veld', 'bouw', 'anders'], 'anders'), 'p' => $kies('p', [0, 1], 0), 'f' => $kies('f', [0, 1], 0), 's' => $s, 'm' => $oud ? $oud['m'] : $nu, 'k' => $s === 2 ? ($oud && $oud['s'] === 2 ? $oud['k'] : $nu) : 0,
+    'r' => $oud && isset($oud['r']) ? (int)$oud['r'] : 0, 'c' => $oud && isset($oud['c']) ? (string)$oud['c'] : ''];
 }
 if ($act === 'taak') {
   $id = isset($in['i']) && is_string($in['i']) ? $in['i'] : ''; $x = isset($in['taak']) && is_array($in['taak']) ? $in['taak'] : []; $n = -1;
@@ -649,8 +650,24 @@ if (empty($db['fase330'])) {
     if (preg_match('/\b(benader\w*|aanschrijven|uitnodig\w*|werven|gesprek(ken)?|interviews?|bellen|bel|loopgroep\w*|hardloopgroep\w*|atletiekclub\w*|kerk(en)?|moskee\w*|partners? zoeken|flyers?|promot\w*|verspreid\w*|vrienden)\b/iu', $x['t'])) $db['taken'][$i]['f'] = 1; }
   $db['fase330'] = 1; hb_bewaar();
 }
-$nu = time(); $uit = ['ok' => true, 'nu' => $nu, 'taken' => $db['taken']];
-require_once __DIR__ . '/werklijst.php'; $uit['werk'] = he_werklijst(); $uit['wl'] = $db['wl'] ?: new stdClass;
+require_once __DIR__ . '/werklijst.php';
+/* 0.437 (John 30-12): taken op volgorde van belang. De lijst staat in werklijst.php. Elke nieuwe datum wordt één keer verwerkt. Wat John zelf afvinkte, blijft klaar. Niets wordt gewist. */
+$prio = he_prio();
+if ((isset($db['prio']) ? $db['prio'] : '') !== $prio['op']) {
+  foreach ($db['taken'] as $i => $x) $db['taken'][$i]['r'] = 0;
+  $zoek = function ($c, $t) use (&$db) { foreach ($db['taken'] as $i => $x) if ((isset($x['c']) && $x['c'] === $c) || $x['t'] === $t) return $i; return -1; };
+  foreach ($prio['lijst'] as $nr => $x) { $i = $zoek($x[0], $x[3]); $oud = $i >= 0 ? $db['taken'][$i] : null;
+    if ($oud && $oud['s'] === 2) continue;
+    if (!$oud && in_array($x[0], isset($db['prioweg']) ? $db['prioweg'] : [], true)) continue; // John wiste hem
+    $q = hb_taak(['t' => $x[3], 'u' => $x[4], 'w' => $x[1], 'h' => $x[2], 'p' => $nr < 5 ? 1 : 0, 's' => $oud ? $oud['s'] : 0, 'f' => 0], $oud); $q['r'] = $nr + 1; $q['c'] = $x[0];
+    if ($oud) $db['taken'][$i] = $q; elseif (count($db['taken']) < 1000) $db['taken'][] = $q; }
+  foreach ($prio['klaar'] as $x) { $i = $zoek($x[0], $x[3]);
+    if ($i < 0) { if (count($db['taken']) >= 1000) continue; $q = hb_taak(['t' => $x[3], 'u' => $x[4], 'w' => $x[1], 'h' => $x[2], 's' => 2]); $q['c'] = $x[0]; $db['taken'][] = $q; }
+    elseif ($db['taken'][$i]['s'] !== 2) { $db['taken'][$i]['s'] = 2; $db['taken'][$i]['k'] = time(); } }
+  foreach ($db['taken'] as $i => $x) if ($x['s'] !== 2 && preg_match($prio['af'], $x['t'])) { $db['taken'][$i]['s'] = 2; $db['taken'][$i]['k'] = time(); }
+  $db['prioweg'] = array_map(function ($x) { return $x[0]; }, array_merge($prio['lijst'], $prio['klaar'])); $db['prio'] = $prio['op']; hb_bewaar();
+}
+$nu = time(); $uit = ['ok' => true, 'nu' => $nu, 'taken' => $db['taken']]; $uit['werk'] = he_werklijst(); $uit['wl'] = $db['wl'] ?: new stdClass;
 // bezoek
 $te = json_decode((string)@file_get_contents(hb_map('he_teller') . '/he_teller.json'), true); $dg = is_array($te) && isset($te['d']) && is_array($te['d']) ? $te['d'] : []; $bz = []; $top = [];
 for ($i = 13; $i >= 0; $i--) { $d = date('Y-m-d', strtotime("-$i day", strtotime('today 12:00'))); $s = 0; foreach (isset($dg[$d]) ? $dg[$d] : [] as $k => $n) { if (strncmp($k, 'b:', 2) === 0) $s += (int)$n; if ($i < 7 && strncmp($k, 's:', 2) === 0) $top[substr($k, 2)] = (isset($top[substr($k, 2)]) ? $top[substr($k, 2)] : 0) + (int)$n; } $bz[] = [$d, $s]; }

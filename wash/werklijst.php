@@ -4,10 +4,41 @@
  * Deze code is openbaar: zet hier nooit namen van mensen of geheimen. Alleen John ziet het scherm (wash/beheer.php). */
 function he_veiligprompt() { return "Je controleert de veiligheid van Hi Happy Electra. Wij verhuren kookapparaten en wasmachines op binnenplaatsen in Kumasi, Kitale, Conakry, Dakar, Lagos, Nairobi, Kampala en Kigali. Schrijf in eenvoudig Nederlands.\n\nLEES\nWerkdocument 3 (3): 04.27 Aarde, 04.28 Bouwhulp, 04.29 Ontwerp assistenten, 04.30 Toets, 06.19 Reactie Neon High, 02.03 BOM Kookapparaten en 02.26 Boorlijst staal.\nBestand Kennis van Ama en Kofi: Koken en Elektriciens.\nSite: happyelectra.africa.\nOpen nooit het tabblad Creds en geen tabbladen met namen of contacten.\n\nZOEK\n1. Wat is er sinds de vorige controle veranderd in kennis, normen, producten of prijzen?\n2. Wat is bij ons gevaarlijk, fout of verouderd?\n3. Waar spreken twee teksten elkaar tegen?\n4. Welke betaalbare oplossing werkt in onze steden, met onderdelen die daar te koop zijn?\n\nZO WERK JE\n- Noem bij elk probleem meteen een haalbare oplossing. Een probleem zonder oplossing helpt niemand.\n- Schrijf met respect. Elektriciens en bouwers in Afrika zijn vakmensen. Leg geen norm op, maar leg uit wat hij oplost.\n- Zeg bij elk punt: gemeten, geschat of mening. Geef de link en de datum.\n- Niets gevonden? Schrijf: niet gevonden, en waar je zocht. Verzin niets.\n- Vat niets samen als het over gevaar gaat. Schrijf het volledig op.\n- Verander zelf niets. Stuur niemand een bericht.\n\nEINDIG MET\nDe 3 belangrijkste punten, met per punt een meerkeuzevraag voor John."; }
 function he_weekprompt($maand) { return "Je kijkt de site happyelectra.africa na voor John. " . ($maand ? "Dit is de lijst van elke maand." : "Dit is de lijst van elke week.") . " Schrijf in eenvoudig Nederlands.\n\nLEES\nWerkdocument 3 (3), tabblad 00.19 Elke week en maand, " . ($maand ? "deel 2, regels M1 en verder." : "deel 1, regels W1 en verder.") . "\nOpen nooit de tabbladen Creds, Gebruikers en 00.09 Besloten kring.\n\nZO WERK JE\n- Loop elke regel af, van boven naar beneden. Sla niets over.\n- Kijk op de site wat er nu staat. Noem bij elk nieuw getal de bron en de datum.\n- Zeg bij elk getal: gemeten, geschat of mening. Niets gevonden? Schrijf: niet gevonden. Verzin niets.\n- Vul kolom G en H in. Kun je niet in het bestand schrijven? Geef dan een tabel met nummer, datum en uitkomst.\n- Verander niets op de site. Alleen de Claude-sessie die de site bouwt doet dat.\n- Stuur niemand een bericht.\n\nEINDIG MET\n1. Wat is veranderd en moet op de site?\n2. Wat klopt nog?\n3. Meerkeuzevragen voor John, met jouw advies, en als laatste keuze: Anders, namelijk."; }
-function he_werklijst() { return ['op' => '30 december 2026', 'v' => '0.436', 'lijst' => [
+/* 0.437 (John 30-12): taken op volgorde van belang. Eerst alles wat nodig is om Data Collectors veilig en zonder onnodige fouten te laten starten.
+ * [code, wie, waar, titel, uitleg]. Wie: john = alleen John, zonder AI; samen = John met AI; claude = AI alleen; dc = Data Collector; bouwer = vakmens; anders = iemand anders.
+ * Nieuwe volgorde? Verander 'op', dan verwerkt wash/beheer.php de lijst één keer. Geen namen van mensen: deze code is openbaar. */
+function he_prio() { return ['op' => '2026-12-30a', 'lijst' => [
+  ['p-prijslijst', 'claude', 'veld', 'Prijslijsten voor Data Collectors gelijk maken met de nieuwe ontwerpen', 'Neon en Codex. De lijsten in de app komen nog van een ouder ontwerp. Zonder deze stap vragen mensen prijzen die we niet meer nodig hebben, en missen we de prijzen die we wel nodig hebben. De prijstaken blijven dicht tot dit klaar is.'],
+  ['p-route', 'claude', 'veld', 'De hele weg van een Data Collector testen, in 8 steden', 'Codex. Van aanmelden tot versturen, ook zonder internet. Met een waarschuwing als een prijs tien keer te hoog of te laag lijkt, en controle van munt, eenheid en foto.'],
+  ['p-zelf', 'john', 'veld', 'Zelf één keer Data Collector spelen, op je eigen telefoon', 'Dit kan AI niet: een echte telefoon is nog nooit getest. Meld je aan, doe één tip over een binnenplaats en maak een foto. Schrijf op waar je twijfelt. Duurt ongeveer 20 minuten. Zeg erbij dat het een test is.'],
+  ['p-betaal', 'john', 'veld', 'Proefbetaling doen: komt een klein bedrag goed aan?', 'Alleen jij mag betalen. Begin met Kumasi en Kitale. Betaal een klein bedrag aan iemand die je kent, en noteer de kosten en hoe lang het duurt. Pas daarna beloven we iemand een vergoeding.'],
+  ['p-akproef', 'samen', 'site', 'Hele proef van Ama en Kofi: 31 december om 11.00 uur', 'Jij start de proef op dit dashboard. Stuur de uitslag aan Claude. Claude kijkt hem na en maakt taken van de fouten.'],
+  ['p-zurikort', 'samen', 'site', 'Zuri: kleine proef doen en haar AI aanzetten', 'Website, dan Zuri. Tik op Start kleine Zuri-proef. Is het goed, tik dan op AI van Zuri aan. Twijfel je, stuur de uitslag dan eerst aan Claude.'],
+  ['p-testers', 'samen', 'veld', 'Twee testers uitnodigen: één in Kumasi en één in Kitale', 'Claude schrijft het bericht, jij verstuurt het. Zij krijgen een halve dag echte taken met vergoeding. Begin met een tip en een bezoek aan een binnenplaats. Pas als dat goed gaat, volgen de andere steden.'],
+  ['p-zuriopen', 'claude', 'site', 'Zuri openstellen voor bezoekers, met een proeftaak', 'Neon. Iedereen vanaf 18 jaar kan dan oefenen, zonder uitnodiging en zonder vergoeding. Echte taken blijven alleen voor mensen die jij uitnodigt.'],
+  ['p-expertlink', 'john', 'veld', 'De pagina Help ons kiezen aan 5 vakmensen sturen', 'Kies zelf wie je kent: een elektricien, een metaalbewerker of een constructeur. Link: happyelectra.africa/experts. Hun advies komt binnen bij Binnen.'],
+  ['p-erven', 'samen', 'veld', 'Per stad drie goede binnenplaatsen kiezen', 'Als er tips binnen zijn. Claude zet ze naast elkaar, jij kiest. Pas bij drie binnenplaatsen gaan in die stad de andere taken open: bellen, winkels, markt en AliExpress.'],
+  ['p-tips', 'dc', 'veld', 'Tips over binnenplaatsen en naai-ateliers sturen, in 8 steden', 'Deze taken staan al open. Een nee is ook een goed antwoord.'],
+  ['p-tijd', 'dc', 'veld', 'Echte tijd per taak bijhouden', 'Alle minuten zijn nu schattingen. De eerste Data Collectors meten ze, ook het lopen. Daarna kloppen de vergoedingen beter.'],
+  ['p-taal', 'anders', 'veld', 'Teksten over veiligheid laten nalezen in Twi en Susu', 'Door iemand die de taal van huis uit spreekt. Tot dan zien mensen Engels in Kumasi en Frans in Conakry. Spreek eerst de vergoeding af.'],
+  ['p-esy', 'samen', 'site', 'Esy aanzetten en zelf testen', 'Maak bij BotFather in Telegram een bot voor Esy. Plak de sleutel bij Website, Esy, en tik op Esy aan. Stel daarna 10 vragen. Esy werkt zonder AI, in Nederlands en Engels.'],
+  ['p-elek', 'bouwer', 'veilig', 'Stekker en snoer laten testen door een elektricien', 'Twee pannen gebruiken 1.800 watt. Past het snoer van 2,5 mm² goed in de stekker, en blijft die koel na een uur? Eerst meten, dan pas verhuren.'],
+  ['p-metaal', 'bouwer', 'bouw', 'Ontwerpen van de wasmachine laten bekijken door een metaalbewerker', 'Vier ontwerpen in 3D. Eerst laten bekijken, dan pas boren of kopen.'],
+  ['p-uur', 'samen', 'veld', 'Uurbedragen per stad vaststellen', 'Wacht op antwoorden van Data Collectors ter plaatse. Tot dan blijven de bedragen op de site zoals ze zijn.'],
+  ['p-foto', 'john', 'site', 'Goede foto van jezelf maken', 'Voor WhatsApp Business en voor Leer John kennen. Mensen vertrouwen een echt gezicht meer.'],
+  ['p-kopie', 'john', 'veilig', 'Reservekopie van het Google-bestand maken', 'Bestand, Kopie maken, datum in de naam. Alles staat in dat ene bestand. Elke week.'],
+ ], 'klaar' => [
+  ['k-experts', 'claude', 'site', 'Pagina voor vakmensen: Help ons kiezen', 'Live in 0.437, met tien keuzes.'],
+  ['k-vier', 'claude', 'bouw', 'Vier ontwerpen van de wasmachine vergelijken en in 3D tekenen', 'Live in 0.436 en 0.437: A, B, C en D, met kosten per stad.'],
+  ['k-zuripriv', 'claude', 'site', 'Privacytekst van Zuri zichtbaar maken', 'Live in 0.436, in vijf talen.'],
+  ['k-zuriai', 'claude', 'site', 'Zuri: AI die alleen vaste antwoorden kiest', 'Gebouwd en getest. Jij zet hem aan.'],
+  ['k-top10', 'claude', 'site', 'De tien grootste fouten voor nieuwe bezoekers oplossen', 'Live in 0.435.'],
+  ['chatbots330', 'claude', 'site', 'Chatbots Ama en Kofi: aanpak maken', 'Klaar. Ama en Kofi draaien in onze eigen code.'],
+ ],
+ /* oude taken die zeker klaar of vervallen zijn, op titel */
+ 'af' => '/^(versie 0\.\d+.*live zetten|ama en kofi (versie \d+ inlezen|aanzetten) in n8n)/iu']; }
+function he_werklijst() { return ['op' => '30 december 2026', 'v' => '0.437', 'lijst' => [
   ['john', 'Jij: kan nu', [
-    ['tienvragen', '10 testvragen door Data Collectors laten stellen', 'Nu. De vragen staan in 3 (3), tabblad 06.23, onderaan ook in het Engels.'],
-    ['foto', 'Goede foto maken en sturen', 'Voor WhatsApp Business en voor Leer John kennen.'],
     ['groet', 'Belangrijk: korte groet met beeld opnemen', 'Ongeveer 10 seconden, voor op de site. Later, maar niet vergeten. Eerst komt de foto op WhatsApp Business.'],
     ['fhtest', 'Filehelden laten testen op een telefoon', 'Vraag daarna: welk van de drie spellen wil je nog een keer doen? Wat snapte je niet? Bleef het beeld vloeiend?'],
     ['carbon', 'Carbon weer aanzetten zodra hij tokens heeft', 'Kan vanaf vrijdag 25 december. Zeg: ga verder waar je was. Nog te doen: winkelprijzen van aardlekschakelaars en prijzen voor extra inkomsten, per stad. Zijn antwoord plak je in de chat van Claude.'],
@@ -17,13 +48,11 @@ function he_werklijst() { return ['op' => '30 december 2026', 'v' => '0.436', 'l
     ['bout3d', '3D: bouten en gaten laten nakijken', 'Door een metaalbewerker. Het nieuwe ontwerp is klaar: geen gat zit meer te dicht bij de hoek. Eerst laten nakijken, dan pas boren. Boorlijst: 3 (3), tabblad 02.26.'],
     ['tafelmaat', 'Maten van de tafeltjes voor de Alles-Koker opschrijven', 'Er zijn verschillende hoogtes. Per tafel: hoogte, breedte, diepte en voor welk model.'],
     ['blokjes', 'Blokjes tegen draaien van de pan testen', 'Met stevig deeg, zoals banku of fufu.'],
-    ['bot', 'Ama en Kofi versie 12 inlezen in n8n', 'Nieuw: de rekenhulp, en oefenen voor een taak. Volg de zes stappen in het gele blok van het bestand. Zet oudere versies eerst uit.'],
     ['sleutels', 'n8n opruimen', 'De punten staan in de chat van 23 december.'],
     ['twintig', 'Ama en Kofi: 20 vragen stellen', '10 aan Ama, 10 aan Kofi. Ook 5 gesproken.'],
     ['kokerkennis', 'Alles-Kokers: antwoorden nakijken', 'Google Sheet Kennis van Ama en Kofi, tabblad Koken. Begin bij de gele vakjes en bij het deel over aarde.'],
     ['tien', 'Tien teksten nakijken', 'Knop Teksten nakijken op het scherm Vandaag.'],
     ['luister', 'Films beluisteren op je telefoon', 'Stoort de muziek de stem?'],
-    ['kerst', 'Film Leefstijl laten zien met kerst', 'Vraag daarna: waar ging dit over?'],
     ['regelaar', 'Foto\'s of schema van de vermogensregelaar sturen', 'Dan maakt Claude een tekening.'],
     ['tafel', 'Foto\'s van het tafeltje maken, met meetlint', 'Dan maakt Claude een 3D-tekening.'],
     ['pantest', 'Een of twee stalen pannen kopen en thuis testen', '10 keer rijst en 5 keer stoofpot, naast de oude pan.'],
@@ -118,6 +147,9 @@ function he_werklijst() { return ['op' => '30 december 2026', 'v' => '0.436', 'l
   ['privacy6', 'Oude gegevens weghalen', 'm1', 'Elke eerste maandag. Op de site staat dat we namen, telefoonnummers en foto\'s tot 6 maanden na het laatste contact bewaren.', 'Haal namen, telefoonnummers en foto\'s weg van mensen die 6 maanden niets lieten horen. Kijk in de Sheet met antwoorden, bij de foto\'s en in de reservekopie op de server. Weet je niet hoe? Vraag het Claude.', ''],
   ['regelsai', 'Regels en kosten van Google AI nakijken', 90, 'Elke 3 maanden. Regels en prijzen veranderen.', 'Vraag Claude: klopt nog wat in 04.29 en 04.31 staat over Google AI?', ''],
 ], 'vgl' => [
+  ['experts437', 'Nieuwe pagina: Help ons kiezen (voor vakmensen)', 'Tien lastige keuzes, zoals aardlek, aarde en kantelen of niet. Vakmensen geven hun oordeel, zonder naam. Je leest het bij Binnen.', 'experts437', '../experts/?lang=nl', '', 'nieuw'],
+  ['vier437', 'Vier ontwerpen van de wasmachine', 'Ook de kantelbare ton staat er nu bij, met kosten per stad en een eigen tekening in 3D.', 'vier437', '../scenarios/?lang=nl', '', 'nieuw'],
+  ['taken437', 'Taken op volgorde van belang', 'Nummer 1 is het belangrijkst. Je ziet per taak wie hem doet: jij zonder AI, jij met AI, AI alleen of anderen.', 'taken437', '', '', 'nieuw'],
   ['breed412', 'Startscherm op een groot scherm', 'Links film en taken, rechts Waar woon je? met Mijn werkplek eronder. De rest staat in het midden.', 'breed412', '../?lang=nl', '', 'nieuw'],
   ['personen412', 'Ik ben iemand anders', 'Tot vijf mensen op één telefoon, elk met een eigen code, antwoorden en taken. De knop staat bij je code in Mijn werkplek. Gemaakt door ChatGPT, nagekeken door Claude.', 'personen412', '../?lang=nl#my-workspace', '', 'nieuw'],
   ['teken411', 'Betaalde tekentaak is weg', 'Wie een oude link opent, ziet: Deze taak is gestopt. Bekijk de andere taken. Gemaakt door ChatGPT, nagekeken door Claude.', 'teken411', '../?lang=nl#work-with-us/sketchup', '', 'nieuw'],
