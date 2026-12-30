@@ -344,17 +344,17 @@ def ontwerpen(browser, basis, woorden, fotos, snel):
                 fout(label, 'steden ontbreken')
             for stad in (steden[:2] if snel or taal != "nl" else steden):
                 p.select_option('#stad', stad)
-                for stap in range(1, 9):
+                for stap in range(1, 10):
                     plek = f'{label} {stad} {stap}'
                     meet(p, plek, woorden)
-                    if p.locator('progress').evaluate('e=>[e.value,e.max]') != [stap, 8]:
+                    if p.locator('progress').evaluate('e=>[e.value,e.max]') != [stap, 9]:
                         fout(plek, 'onverwachte stap')
-                    if 2 <= stap <= 4:
+                    if 2 <= stap <= 5:
                         link = p.locator('article a.model')
-                        doel = f'../3d.html?lang={taal}&ontwerp={"ABC"[stap-2]}&stad={stad}#was'
+                        doel = f'../3d.html?lang={taal}&ontwerp={"ABCD"[stap-2]}&stad={stad}#was'
                         if link.count() != 1 or link.get_attribute('href') != doel:
                             fout(plek, 'verkeerde 3D-link')
-                    if stap in range(2, 7):
+                    if stap in range(2, 8):
                         munt = p.evaluate("s=>s?HE_STEDEN.lijst[s].munt:'€'", stad)
                         if not p.evaluate("""m=>[...document.querySelectorAll('section')].every(s=>
                          s.innerText.includes(t('schatting')) && s.querySelector('small').innerText.includes(t('open',0).split('0').pop())

@@ -35,9 +35,9 @@ function geld(v){
 }
 function schets(k){
  const {aantal,wielen}=cijfers[k];
- const hoog=k==='A';
+ const hoog=k==='A'||k==='D';
  const panel = hoog?'M110 126V29H234V126':'M12 63L64 32L112 63H12V126H90V63';
- const voet = k==='A'?'M98 116h26v14H98z M220 116h26v14h-26z':
+ const voet = hoog?'M98 116h26v14H98z M220 116h26v14h-26z':
    k==='B'?'M102 102h25v20h-25z M216 102h25v20h-25z':'M109 116v16m-6 -14h12m119 -2v16m-6 -14h12';
  return `<svg viewBox="0 0 310 145" role="img" aria-label="${t(k)}">
  <g stroke="#223759" stroke-width="3" stroke-linejoin="round" fill="none">
@@ -48,6 +48,7 @@ function schets(k){
  <path d="M28 0v19M55 0v19M82 0v19M110 0v19M0 10h138" stroke="#acd3fa" stroke-width="1.5"/></g>
  <path d="M110 125V95H234V125M110 119H234" stroke-width="5"/>
  <path d="${voet}" fill="#9eaebe"/>
+ ${k==='D'?'<path d="M113 70V96H236V70" stroke-width="5"/><circle cx="175" cy="96" r="6" fill="#ffc340"/>':''}
  <g transform="rotate(-12 174 68)">
  <rect x="123" y="46" width="100" height="43" rx="11" fill="#357fc4"/>
  <path d="M149 46v43M195 46v43" stroke="#a9d8fa"/>
@@ -72,7 +73,7 @@ function ontwerp(k){
  ${k==='C'?`<p>${t('later',geld(d.tweede))}</p>`:''}
  <h2>${t('helpt')}</h2><p>${t('hulp'+k)}</p>
  <h2>${t('check')}</h2><p>${t('vraag'+k)}</p>
- ${k==='A'?'':`<p class="status">${t('dak')}</p>`}`];
+ ${k==='A'||k==='D'?'':`<p class="status">${t('dak')}</p>`}`];
 }
 const stappen=[
  ()=>[t('waarom'),`<p>${t('intro')}</p><p>${t('kies')}</p>`],
@@ -90,7 +91,7 @@ function toon(){
  cijfers=plaatsen[plaats?.naam ?? 'Gemiddeld'];
  const [titel,inhoud]=stappen[stap]();
  artikel.innerHTML='<h1 tabindex="-1">'+titel+'</h1>'+inhoud;
- if(stap>=1 && stap<=3){
+ if(stap>=1 && stap<=letters.length){
   const link=document.createElement('a');
   link.href='../3d.html?'+new URLSearchParams({lang:taal,ontwerp:letters[stap-1],stad:stad.value})+'#was';
   link.className='model';

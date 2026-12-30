@@ -78,6 +78,27 @@ for i, (letter, label) in enumerate(zip('ABC', ['Basis', 'Slim', 'Extreem']), 1)
             d["tweede"] = tweede[stad]
         data['plaatsen'][stad][letter] = d
 
+kantel = vanaf('D · Kantelbare ton    •')
+extra = {n: waarden(regel('Verschil D t.o.v. A · '+n, rows))
+         for n in ('laag', 'gewoon', 'hoog')}
+open_d = waarden(regel('D · Kantelbare ton · open', kantel))
+for stad, ontwerpen in data['plaatsen'].items():
+    a = ontwerpen['A']
+    d = a.copy()
+    for niveau, verschil in extra.items():
+        for soort in ('Eerste', 'Volgende'):
+            k = soort+niveau
+            d[k] = waarden(regel(soort+' · '+niveau, kantel))[stad]
+            if abs(d[k]-a[k]-verschil[stad]) > 0.011:
+                raise ValueError(f'Verschil D-A klopt niet: {stad} {k}')
+    if open_d[stad] != a['open']+6:
+        raise ValueError(f'Controleer open posten D: {stad}')
+    d['open'] = int(open_d[stad])
+    # Dezelfde aandrijving als A. De bron rondt motorvarianten af op hele euro’s.
+    d['motorprijzen'] = [round(v+extra['gewoon'][stad]) for v in a['motorprijzen']]
+    d['motorprijzen'][0] = round(d['Eerstegewoon'])
+    ontwerpen['D'] = d
+
 Path(__file__).with_name('data.js').write_text(
     '// Bron 02.32, gegenereerd met maak.py. Bedragen in euro.\nwindow.ONTWERPEN = ' +
     json.dumps(data, ensure_ascii=False, indent=2) + ';\n', encoding='utf-8')

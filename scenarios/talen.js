@@ -1,8 +1,12 @@
 'use strict';
 const teksten = {
+ D:['Kantelbare ton','Tilting drum','Cuve basculante','Tambor basculante','Pipa linaloinamishwa'],
+ infoD:['Net als A, met een wieg die kan kantelen. Eerst moet het water eruit.','Like A, with a tilting cradle. Drain the water first.','Comme A, avec un berceau basculant. Il faut d’abord vider l’eau.','Como A, con un soporte basculante. Primero hay que vaciar el agua.','Kama A, lakini fremu ya pipa inaweza kuinamishwa. Maji lazima yatolewe kwanza.'],
+ hulpD:['De natte was komt makkelijker uit de ton.','Wet laundry comes out more easily.','Le linge mouillé sort plus facilement.','Es más fácil sacar la ropa mojada.','Ni rahisi zaidi kutoa nguo zenye maji.'],
+ vraagD:['Een vakman moet de rem, de borging aan beide kanten, de wieg en de fundering keuren.','A qualified specialist must inspect the brake, locks on both sides, cradle and foundation.','Un spécialiste doit vérifier le frein, les verrous des deux côtés, le berceau et les fondations.','Un especialista debe revisar el freno, los seguros de ambos lados, el soporte y los cimientos.','Mtaalamu lazima akague breki, kufuli za pande zote mbili, fremu ya pipa na msingi.'],
  model:['Bekijk in 3D','View in 3D','Voir en 3D','Ver en 3D','Angalia kwa 3D'],
  home:['Hele website','Full website','Site complet','Sitio completo','Tovuti nzima'],
- titel:['Drie ontwerpen van de wasmachine','Three washing machine designs','Trois modèles de lave-linge','Tres diseños de lavadora','Miundo mitatu ya mashine ya kufulia'],
+ titel:['Vier ontwerpen van de wasmachine','Four washing machine designs','Quatre modèles de lave-linge','Cuatro diseños de lavadora','Miundo minne ya mashine ya kufulia'],
  status:['Er is nog niets gekozen.','No design has been chosen.','Aucun modèle n’est retenu.','Aún no se ha elegido un diseño.','Bado hatujachagua muundo.'],
  bouw:['De machine is nog niet gebouwd of goedgekeurd.','The machine has yet to be built and approved.','La machine n’est encore ni construite ni homologuée.','La máquina aún no se ha construido ni aprobado.','Mashine bado haijajengwa wala kuidhinishwa.'],
  stad:['Stad','City','Ville','Ciudad','Jiji'],
@@ -13,7 +17,7 @@ const teksten = {
  verder:['Volgende','Next','Suivant','Siguiente','Endelea'],
  begin:['Naar het begin','Start again','Au début','Al inicio','Anza tena'],
  datum:['Schattingen van','Estimates dated','Estimations du','Estimaciones del','Makadirio ya'],
- waarom:['Waarom drie ontwerpen?','Why three designs?','Pourquoi trois modèles ?','¿Por qué tres diseños?','Kwa nini miundo mitatu?'],
+ waarom:['Waarom vier ontwerpen?','Why four designs?','Pourquoi quatre modèles ?','¿Por qué cuatro diseños?','Kwa nini miundo minne?'],
  intro:['Sommige binnenplaatsen hebben een stevig dak. Elders is er ruimte voor een apart frame. Ook de vloer en de afvoer verschillen.','Some yards have a strong roof. Others have room for a separate frame. Floors and drains vary too.','Certaines cours ont un toit solide. D’autres ont de la place pour un support séparé. Le sol et l’évacuation varient aussi.','Algunos patios tienen un techo resistente. Otros tienen espacio para un soporte aparte. El suelo y el desagüe también varían.','Baadhi ya ua zina paa imara. Nyingine zina nafasi ya fremu tofauti. Sakafu na mifereji pia hutofautiana.'],
  kies:['Vergelijk wat je nodig hebt om veilig te wassen. Kies een stad voor bedragen in eigen geld. Zonder stad zie je gemiddelden in euro’s.','Compare what you need to wash safely. Choose a city for local prices or leave it blank for averages in euros.','Comparez les besoins pour laver en sécurité. Choisissez une ville pour les prix en monnaie locale. Sans ville, les moyennes sont en euros.','Compara lo necesario para lavar con seguridad. Elige una ciudad para ver precios en moneda local. Sin ciudad verás promedios en euros.','Linganisha mahitaji ya kufua kwa usalama. Chagua jiji kuona bei kwa pesa za eneo lako. Bila jiji utaona wastani kwa euro.'],
  A:['Hoog frame','Tall frame','Support haut','Soporte alto','Fremu ndefu'],
