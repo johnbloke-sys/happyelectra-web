@@ -775,10 +775,8 @@ html,body{height:100%}
 /* v6.3: neutrale klikbare voettekst-link, enkel driehoekje in Chill, blauw vat kantelt af en toe om water weg te laten lopen */
 .page-foot a{color:inherit!important;text-decoration:none!important;font-weight:600}
 #v-main.in-fin .tri2{display:none}
-.y-vat-tilt{transform-box:view-box;transform-origin:116px 166px;animation:vatDrain 9.5s ease-in-out infinite}
-@keyframes vatDrain{0%,72%,100%{transform:rotate(0deg)}79%,88%{transform:rotate(-58deg)}94%{transform:rotate(0deg)}}
 .y-vat-pour{opacity:0;animation:vatPour 9.5s ease-in-out infinite}
-@keyframes vatPour{0%,76%,92%,100%{opacity:0;transform:translateY(-2px)}81%,88%{opacity:.9;transform:translateY(3px)}}
+@keyframes vatPour{0%,62%,98%,100%{opacity:0}73%,86%{opacity:.9}}
 .dank-box{text-align:center;padding:16px 12px;display:flex;flex-direction:column;gap:12px;align-items:center}
 .dank-msg{font-size:18px;font-weight:700;color:var(--indigo);margin:0;line-height:1.4}
 .topline{flex-wrap:wrap!important;row-gap:3px!important}
@@ -952,7 +950,7 @@ html,body{height:100%}
 .y-hart{opacity:0}.y-on .y-hart{animation:yHart 2.700s ease-in-out infinite}.y-on .y-hart.b{animation-delay:.9s}.y-on .y-hart.c{animation-delay:1.800s}
 @keyframes yHart{0%{opacity:0;transform:translate(0,0)}18%{opacity:1}50%{transform:translate(22px,-22px)}82%{opacity:1}100%{opacity:0;transform:translate(44px,6px)}}
 .y-wolk-in{transform:translateX(-70px);transition:transform 2s ease-in-out}.y-on .y-wolk-in{transform:none}
-.yard.stil .y-vat-tilt,.yard.stil .y-vat-pour{animation-play-state:paused}
+.yard.stil .y-vat-pour{animation-play-state:paused}
 .y-sip{opacity:0}.yard.stil .y-sip{opacity:1}.yard.stil .y-lach{opacity:0}
 .y-slaap{transform-box:fill-box;transform-origin:50% 100%;animation:ySlaap 2.200s ease-in-out infinite alternate}@keyframes ySlaap{from{transform:scaleY(1)}to{transform:scaleY(1.060)}}
 #v-main:not(.nerd-on) .tl.easy-dots{gap:4px}#v-main:not(.nerd-on) .tl-dot{width:9px;height:9px}#v-main:not(.nerd-on) .tl-dot.now{width:20px}
@@ -2976,7 +2974,7 @@ html.nerd-pauze #btn-nerd-start, html.nerd-pauze #c-nerd{display:none!important}
     return '<g id="d-giro" class="dancer">'
       + '<g id="y-g-frame" class="y-el" fill="none" stroke="#2a3a8f" stroke-width="2.4" stroke-linecap="round"><path d="M' + (x - 18) + ' 188 V150 M' + (x + 18) + ' 188 V153 M' + (x - 18) + ' 178 H' + (x + 18) + '"/></g>'
       + '<g id="y-g-panel" class="y-el"><path d="M' + (x - 18) + ' 150 V121 M' + (x + 18) + ' 153 V124" stroke="#2a3a8f" stroke-width="1.8" stroke-linecap="round"/><polygon class="y-panel" points="' + (x - 26) + ',114 ' + (x + 26) + ',120 ' + (x + 24) + ',127 ' + (x - 28) + ',121" stroke="#2a3a8f" stroke-width="2" stroke-linejoin="round"/></g>'
-      + '<g id="y-g-vat" class="y-el"><g class="y-vat-tilt"><g transform="rotate(-12 ' + x + ' 166)"><rect x="' + (x - 14) + '" y="157" width="28" height="19" rx="5" fill="#e1efff" stroke="#1868b2" stroke-width="2.2"/></g>'
+      + '<g id="y-g-vat" class="y-el"><g ><g><rect x="' + (x - 14) + '" y="157" width="28" height="19" rx="5" fill="#e1efff" stroke="#1868b2" stroke-width="2.2"/></g>'
       /* het gezicht van Giro zit op de trommel en draait mee */
       + '<g class="y-drum"><circle cx="' + x + '" cy="166.5" r="8" fill="#f4f9ff" stroke="#1868b2" stroke-width="1.8" stroke-dasharray="6 4"/>'
       + '<circle cx="' + (x - 3) + '" cy="164.5" r="1.1" fill="#1d2433"/><circle cx="' + (x + 3) + '" cy="164.5" r="1.1" fill="#1d2433"/>'
