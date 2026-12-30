@@ -5405,7 +5405,20 @@ function dcAteliers(){ return (lsGet('wash_ateliertips')||[]).filter(function(x)
 function dc2Start(){ st.lastErf=undefined; var v=dc2Volgende(); st.role='scout'; st.blok='scout'; st.fromDC='DC-T2'; st.a={}; st.skip={}; st.open={}; st.saved=null; st.editRij=undefined; st.mLock=undefined; st.t0=Date.now(); st.code=bezoekersCode();
  if(!v){ st.fromDC=undefined; st.startRij=undefined; st.dcDeel=undefined; persist(); render(); return; }
  st.startRij=v.start; st.dcDeel=v.deel; if(v.a244!==undefined) st.a[244]=v.a244; persist(); render(); }
-function dcTicketBoard(){
+window.openTaken=function(){
+ const c=dcS(), lijst=document.createElement('ul');
+ lijst.className='notr';
+ for(const t of dcTicketBoard(true)){
+  if(t.locked||t.cur>=t.max) continue;
+  const li=document.createElement('li'), naam=document.createElement('template');
+  naam.innerHTML=t.title;
+  li.textContent=naam.content.textContent+' · '+HE_STEDEN.minuten(stad(),t.num)+' min · '+c.sym+' '+c.fee[t.num].toLocaleString(dcLoc());
+  li.style.marginBottom='10px';
+  lijst.append(li);
+ }
+ return lijst;
+};
+function dcTicketBoard(preview=false){
  var nl=NL(), box=el('div','tboard');
  var quotes=lsGet('wash_mat_quotes')||{};
  var matCnt=Object.keys(quotes).length;
@@ -5515,7 +5528,9 @@ function dcTicketBoard(){
  if(window.HE_KAART) tickets=window.HE_KAART(tickets,{pay:dcS().pay,dS:dcN(dcS().dS),dL:dcN(dcS().dL),tr:dcN(dcS().tr),vv:dcS().vv,m:dcS().markt,m1:dcS().markt1,n:impTot},tipsPast.map(function(x){return x.code+(x.wijk?' ('+x.wijk+')':'')}).join(', ')); /* 0.370 */
  tickets.forEach(function(t){ t.nslot=(t.num==='DC-T1d'||t.num==='DC-T5d'||t.num==='DC-T2b'); t.locked=t.nslot?!dcAteliers().length:(slot&&!t.taal&&t.num!=='DC-T0'&&t.num!=='DC-T0b'&&t.num!=='DC-T2'); }); /* 0.300: naai-taken gaan open na een eigen atelier-tip die past */
  tickets=tickets.filter(function(t){return !t.locked}).concat(tickets.filter(function(t){return t.locked&&t.nslot}),tickets.filter(function(t){return t.locked&&!t.nslot})); /* open tickets eerst */
- var erfBox=el('div','rbox'); erfBox.style.cssText='margin:0 0 10px;background:rgba(42,120,214,.11)'; /* 0.372: was wit op wit in de donkere stand */
+ if(preview) return tickets;
+ var erfBox=el('div','rbox');
+ erfBox.style.cssText='margin:0 0 10px;background:rgba(42,120,214,.11)'; /* 0.372: was wit op wit in de donkere stand */
  var _ek=dcErvenGekozen(), _enog=Math.max(0,3-_ek); erfBox.innerHTML=slot?(nl?'<h3>Eerst zoeken we samen minstens 3 goede binnenplaatsen in '+stN+'</h3><p>'+(_ek===0?'We hebben nog geen 3 geschikte binnenplaatsen gevonden in '+stN+' (<b>nog 3 te gaan</b>).':'We hebben <b>'+_ek+' van de 3</b> geschikte binnenplaatsen gevonden in '+stN+' (nog '+_enog+' te gaan).')+'</p><p>Zonder een goede binnenplaats is er geen plek voor de wasmachine. Daarom gaan de gesprekken over wassen en koken en het prijzen opvragen <b>pas open als er 3 binnenplaatsen gekozen zijn</b>.</p><p>Voor naaien heb je alleen een naai-atelier nodig dat past.</p>':'<h3>First we look together for at least 3 good compounds in '+stN+'</h3><p>'+(_ek===0?'We still have not found 3 suitable compounds in '+stN+' (<b>3 still to go</b>).':'We have found <b>'+_ek+' of the 3</b> suitable compounds in '+stN+' ('+_enog+' still to go).')+'</p><p>Without a good compound there is no place for the washing machine. That is why the talks about washing and cooking and the price tasks <b>only open once 3 compounds have been chosen</b>.</p><p>For sewing you only need a sewing workshop that fits.</p>'):(nl?'<p>✓ In '+stN+' zijn 3 geschikte binnenplaatsen gevonden. <b>Alle taken staan nu open.</b></p>':'<p>✓ 3 suitable compounds have been found in '+stN+'. <b>All tasks are now open.</b></p>');
  box.appendChild(erfBox);
  { var sup=el('p','note startupnoot'); sup.textContent=nl?'Met deze taken help je een start-up in jouw wijk voor te bereiden. Het doel is dat jongvolwassenen daar later zelf machines verhuren. Dat kan nu nog niet.':'With these tasks you help to prepare a start-up in your neighbourhood. The goal is that young adults will rent out machines there themselves one day. That is not possible yet.'; box.appendChild(sup); } /* 0.404 */
@@ -8146,9 +8161,14 @@ function roleDia(){ css(); if(window.__skipRoleDia){ const d0=document.getElemen
  d.hidden=false; document.body.classList.add("rdon"); CUR=r;
  const hpStad=r==='aanmeld' && _cb ? _cb.dataset.c : '';
  const hpTaal=window.curUILang?.()||'en';
- const key=(HANDPROEF_AAN && hpStad ? hpStad+'|'+!!window.__TRL?.[hpTaal]+'|' : '')+r+"|"+(r==="naai0"?(hasSt?stad():"geen"):"")+"|"+hasSt+"|"+nl+"|"+(window.curUILang?window.curUILang():"")+"|"+_C.sym+"|"+(window.HE_KAS?window.HE_KAS.ontvangen+":"+window.HE_KAS.uitgegeven:"");
+ const key=(hpStad ? hpStad+'|'+!!window.__TRL?.[hpTaal]+'|' : '')+r+"|"+(r==="naai0"?(hasSt?stad():"geen"):"")+"|"+hasSt+"|"+nl+"|"+(window.curUILang?window.curUILang():"")+"|"+_C.sym+"|"+(window.HE_KAS?window.HE_KAS.ontvangen+":"+window.HE_KAS.uitgegeven:"");
  const toonProef=HANDPROEF_AAN && hpStad && d.dataset.k!==key;
  if(d.dataset.k!==key){ d.dataset.k=key; d.innerHTML=('<div class="focusbar"><span></span><button type="button" class="btn" id="rdback">'+(nl?'◀ Terug naar startscherm':'◀ Back to home screen')+'</button></div>')+'<h3>'+L[0]+'</h3>'+(r==="was0"?'<p class="notr"><strong>'+(nl?'De wasmachine moeten we nog bouwen.':contactTaal('We still need to build the washing machine.','Il reste à construire la machine à laver.','Aún tenemos que construir la lavadora.','Bado tunahitaji kujenga mashine ya kufulia.'))+'</strong></p>':'')+(r==="giver"?keuzeHulp():"")+'<p><b>'+x[0]+'</b></p>'+(window.__figR?window.__figR(r):'')+window.heRelatief(r)+((r==="giver"||r==="giver_gh")?donerenKasHtml():"")+rdMd(x[1])+rolInfo(r,_C,nl)+(r==="naai0"&&hasSt?naaiExtra(nl):"")+('<button type="button" class="btn primary" id="rdgo">'+L[5]+'</button>'); }
+ if(hpStad && !d.querySelector('#openTaken')){
+  const taken=window.openTaken();
+  taken.id='openTaken';
+  d.querySelector('h3').after(taken);
+ }
  if(toonProef){
   const kaart=handproef(hpStad,hpTaal);
   if(kaart) d.querySelector('h3').after(kaart);
@@ -8161,12 +8181,6 @@ function rolInfo(r,c,nl){
  if(r==='was0') return '<p class="notr">'+heMelding('apparaat')+'</p>';
  if(r!=='aanmeld'&&r!=='scout') return '';
  let tekst='<p class="notr">'+heMelding('taak')+'</p>';
- if(c.fee){
-   const bedrag=k=>c.sym+' '+c.fee[k].toLocaleString();
-   const bezoek=nl?'Bezoek aan een geschikte binnenplaats':contactTaal('Visit to a suitable compound','Visite d’une concession adaptée','Visita a un patio adecuado','Ziara katika boma linalofaa');
-   const prijzen=nl?'Winkelprijzen opvragen':contactTaal('Check shop prices','Relever les prix en magasin','Consultar precios en tiendas','Uliza bei madukani');
-   tekst+='<ul class="notr"><li>'+bezoek+' · '+bedrag('DC-T2')+'</li><li>'+prijzen+' · '+bedrag('DC-T3')+'</li></ul>';
- }
  return tekst;
 }
 function keuzeHulp(){
