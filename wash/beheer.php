@@ -351,6 +351,12 @@ function hb_zuri() {
   }
   return [
     'aan' => !empty($s['aan']),
+    'ai_aan' => !empty($s['ai_aan']),
+    'ai_sleutel' => zuri_ai_sleutel() !== '',
+    'ai_model' => ZURI_AI_MODEL,
+    'ai_dag_max' => ZURI_AI_DAG_MAX,
+    'ai_kosten' => zuri_kosten(),
+    'proef_schatting' => zuri_proef_kosten_schatting(),
     'bot' => !empty($s['t']),
     'naam' => isset($s['n']) ? (string)$s['n'] : '',
     'mensen' => $mensen,
@@ -444,6 +450,15 @@ if ($act === 'zuri') {
       require_once __DIR__ . '/zuri.php';
       zuri_taak_meldingen(null, $chat);
     }
+  } elseif ($wat === 'ai_aan') {
+    if (zuri_ai_sleutel() === '') hb_uit(['ok' => false, 'fout' => 'weg'], 404);
+    $r = bot_bestand(ZURI_CONFIG, function (&$x) { $x['ai_aan'] = 1; return true; });
+  } elseif ($wat === 'ai_uit') {
+    $r = bot_bestand(ZURI_CONFIG, function (&$x) { $x['ai_aan'] = 0; return true; });
+  } elseif ($wat === 'proef') {
+    $pr = zuri_proef_draai();
+    if (empty($pr['ok'])) hb_uit($pr, 404);
+    hb_uit(['ok' => true, 'proef' => $pr, 'zuri' => hb_zuri()]);
   } elseif ($wat === 'wis_mens') {
     $chat = isset($in['chat']) && is_scalar($in['chat']) ? (string)$in['chat'] : '';
     $r = bot_mensen_wis($chat);

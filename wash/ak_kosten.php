@@ -53,6 +53,11 @@ function ak_tel_kosten(&$boek, $dag, $u, $model, $bron='gesprek') {
   foreach (['vragen'=>1,'in'=>$in,'korting'=>$korting,'uit'=>$uit,'euro'=>$euro] as $veld=>$aantal) {
     $boek['dagen'][$dag][$veld] = ($boek['dagen'][$dag][$veld] ?? 0) + $aantal;
   }
+  if ($bron === 'zuri' || $bron === 'zuri_proef') {
+    foreach (['vragen'=>1,'in'=>$in,'korting'=>$korting,'uit'=>$uit,'euro'=>$euro] as $veld=>$aantal) {
+      $boek['zuri'][$dag][$veld] = ($boek['zuri'][$dag][$veld] ?? 0) + $aantal;
+    }
+  }
   return $euro;
 }
 
@@ -67,7 +72,7 @@ function ak_boek_antwoord($j, $bron) {
       $euro = ak_tel_kosten($boek,$dag,$u,$model,$bron);
       return ak_maand($boek, substr($dag,0,7));
     });
-    if ($bron === 'gesprek' || $bron === 'reactie') ak_kosten_alarm($kosten);
+    if ($bron === 'gesprek' || $bron === 'reactie' || $bron === 'zuri') ak_kosten_alarm($kosten);
   }
   return ['model'=>$model,'euro'=>$euro];
 }
@@ -95,9 +100,24 @@ function ak_kosten() {
   return is_array($boek) ? ak_maand($boek, substr(ak_vandaag(),0,7)) : null;
 }
 
+function zuri_kosten() {
+  $pad = he_al_map('he_beheer').'/he_ak_kosten.json';
+  $boek = is_file($pad) ? json_decode((string)@file_get_contents($pad), true) : [];
+  if (!is_array($boek)) return null;
+  $maand = substr(ak_vandaag(), 0, 7);
+  $n = 0; $euro = 0.0;
+  foreach ($boek['zuri'] ?? [] as $dag => $d) {
+    if (substr($dag, 0, 7) !== $maand) continue;
+    $n += (int)($d['vragen'] ?? 0);
+    $euro += (float)($d['euro'] ?? 0);
+  }
+  $totaal = ak_maand($boek, $maand);
+  return ['maand' => $maand, 'vragen' => $n, 'euro' => $euro, 'totaal_euro' => $totaal['euro'], 'grens' => $totaal['grens']];
+}
+
 function ak_kosten_alarm($k) {
   if (!$k || $k['euro'] <= $k['grens']) return;
-  he_alarm('ak_kosten_'.$k['maand'], 'Ama en Kofi kosten deze maand naar schatting € ' .
+  he_alarm('ak_kosten_'.$k['maand'], 'Ama, Kofi en Zuri kosten deze maand naar schatting € ' .
     number_format($k['euro'],2,',','.') . '. Je waarschuwing staat op € ' .
     number_format($k['grens'],2,',','.') . '.', 32*86400);
 }

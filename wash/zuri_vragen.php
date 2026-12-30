@@ -218,12 +218,51 @@ function zuri_taakvraag_antwoord($soort, $mens, $geheim) {
 
   if ($soort === 'meenemen_veilig') {
     $tekst = $L === 'nl'
-      ? 'Voel je je niet veilig? Stop meteen en ga weg. Jij bent belangrijker dan de taak. Klim niet op het dak en praat alleen met mensen van 18 jaar of ouder. Over iemand meenemen staat niets in onze uitleg: vraag dat even aan John.'
-      : 'Do you not feel safe? Stop right away and leave. You matter more than the task. Do not climb on the roof and only talk with people aged 18 or older. Our guide does not say whether you can bring someone along: please ask John.';
+      ? 'Je mag alleen gaan of met zijn tweeën. De tweede krijgt alleen een vergoeding als dat echt nodig is, en John beslist dat vooraf. In een wijk die onveilig is, ga je niet. Voel je je niet veilig? Stop meteen en ga weg. Klim niet op het dak en praat alleen met mensen van 18 jaar of ouder.'
+      : 'You may go alone or as a pair. The second person only gets a fee if that is really needed, and John decides that in advance. Do not go into a neighbourhood that is unsafe. Do you not feel safe? Stop right away and leave. Do not climb on the roof and only talk with people aged 18 or older.';
     return [
       'tekst' => $tekst,
       'markup' => ['inline_keyboard' => [
         [['text' => $K['john'], 'url' => ZURI_JOHN_URL]],
+        [['text' => $K['gevaar'], 'callback_data' => 'z:gevaar']]
+      ]]
+    ];
+  }
+
+  if ($soort === 'foto_privacy') {
+    $tekst = $L === 'nl'
+      ? 'De foto wordt niet gepubliceerd. Zet de foto alleen op de website, niet in deze chat. Mensen mogen alleen op de foto als zij eerst ja zeggen, liever geen kinderen.'
+      : 'The photo is not published. Upload the photo only on the website, not in this chat. People may only be in the photo if they say yes first, rather no children.';
+    return [
+      'tekst' => $tekst,
+      'markup' => ['inline_keyboard' => [
+        [['text' => $K['open'], 'url' => $openUrl]],
+        [['text' => $K['gevaar'], 'callback_data' => 'z:gevaar']]
+      ]]
+    ];
+  }
+
+  if ($soort === 'vragenlijst_link') {
+    $tekst = $L === 'nl'
+      ? 'Open de vragenlijst op de website met de knop hieronder. Vul daar je antwoorden in en verstuur ze op de website.'
+      : 'Open the questionnaire on the website using the button below. Fill in your answers there and send them on the website.';
+    return [
+      'tekst' => $tekst,
+      'markup' => ['inline_keyboard' => [
+        [['text' => $K['open'], 'url' => $openUrl], ['text' => $K['taak'], 'callback_data' => 'z:taak']],
+        [['text' => $K['gevaar'], 'callback_data' => 'z:gevaar']]
+      ]]
+    ];
+  }
+
+  if ($soort === 'gegevens_wissen') {
+    $tekst = $L === 'nl'
+      ? 'Wil je dat Zuri jouw gegevens meteen wist? Tik op Hulp en daarna op Wis mijn gegevens. Je kunt daarna alleen terug met een nieuwe uitnodiging van John.'
+      : 'Want Zuri to delete your data right away? Tap Help and then Delete my data. After that you will need a new invitation from John to return.';
+    return [
+      'tekst' => $tekst,
+      'markup' => ['inline_keyboard' => [
+        [['text' => $K['hulp'], 'callback_data' => 'z:hulp']],
         [['text' => $K['gevaar'], 'callback_data' => 'z:gevaar']]
       ]]
     ];
