@@ -222,7 +222,7 @@ def schermen(browser, basis, geval, woorden, fotos):
                 p.wait_for_timeout(200)
                 meet(p, plek[0], woorden)
                 if naam == 'start' and p.locator('[href*="scenarios"],[data-route*="scenarios"]').count():
-                    fout(plek[0], 'ontwerpen zijn zichtbaar op start')
+                    fout(plek[0], 'ontwerpen staan buiten Wassen op start')
                 if fotos and naam == 'start':
                     p.screenshot(path=fotos / (label+'.png'))
             except Error as e:
@@ -317,30 +317,45 @@ def handproef(browser, basis, aan=False):
                 p.locator('#roledia:visible').wait_for()
                 if p.locator('#roledia #handproef').count() != int(aan):
                     fout(plek, 'Onjuiste zichtbaarheid bij Betaalde taken')
+
+
 def ontwerpen(browser, basis, woorden, fotos, snel):
-    for breed, thema in itertools.product([320, 390, 1300, 1460], ['light', 'dark']):
-        label = f'ontwerpen {breed} {thema}'
-        with pagina(browser, basis, (breed, 'nl', thema, False), [label]) as p:
-            p.goto(basis+'/scenarios/')
-            if 'noindex' not in p.locator('meta[name=robots]').get_attribute('content').split(','):
-                fout(label, 'noindex ontbreekt')
+    for breed, thema, taal in itertools.product([320, 390, 1300, 1460], ['light', 'dark'], TALEN):
+        label = f'ontwerpen {breed} {thema} {taal}'
+        with pagina(browser, basis, (breed, taal, thema, False), [label]) as p:
+            if breed == 390 and thema == 'light':
+                p.goto(f'{basis}/?lang={taal}#wash/kumasi', wait_until='domcontentloaded')
+                link = p.locator('#roledia a[href*="scenarios"]')
+                link.wait_for()
+                meet(p, label+' knop', woorden)
+                if fotos and taal == 'nl':
+                    link.scroll_into_view_if_needed()
+                    p.screenshot(path=fotos/'knop.png')
+                link.click()
+                p.wait_for_url('**/scenarios/**')
+            else:
+                p.goto(f'{basis}/scenarios/?lang={taal}')
+            if p.locator('meta[name=robots][content*="noindex"]').count():
+                fout(label, 'noindex aanwezig')
+            if p.locator('html').get_attribute('lang') != taal or p.locator('#home').get_attribute('href') != '../?lang='+taal:
+                fout(label, 'taal of teruglink klopt niet')
             steden = p.locator('#stad option').evaluate_all('opts=>opts.map(o=>o.value)')
             if len(steden) != 9:
                 fout(label, 'steden ontbreken')
-            for stad in (steden[:2] if snel else steden):
+            for stad in (steden[:2] if snel or taal != "nl" else steden):
                 p.select_option('#stad', stad)
                 for stap in range(1, 9):
                     plek = f'{label} {stad} {stap}'
                     meet(p, plek, woorden)
-                    if p.locator('#stap').inner_text() != f'{stap} van 8':
+                    if p.locator('progress').evaluate('e=>[e.value,e.max]') != [stap, 8]:
                         fout(plek, 'onverwachte stap')
                     if stap in range(2, 7):
                         munt = p.evaluate("s=>s?HE_STEDEN.lijst[s].munt:'€'", stad)
                         if not p.evaluate("""m=>[...document.querySelectorAll('section')].every(s=>
-                         s.innerText.includes('Schatting') && s.innerText.includes('prijzen ontbreken')
+                         s.innerText.includes(t('schatting')) && s.querySelector('small').innerText.includes(t('open',0).split('0').pop())
                          && [...s.querySelectorAll('b')].every(b=>b.textContent.startsWith(m)))""", munt):
                             fout(plek, 'onvolledige schatting')
-                    if fotos and breed == 390 and thema == 'light' and not stad:
+                    if fotos and breed == 390 and thema == 'light' and not stad and taal == 'nl':
                         p.screenshot(path=fotos/f'ontwerp-{stap}.png', full_page=True)
                     p.locator('#verder').click()
                 p.locator('#verder').click()

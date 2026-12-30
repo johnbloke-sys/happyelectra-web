@@ -51,6 +51,7 @@ def waarden(r):
 scenario = vanaf('Drie scenario’s per stad · euro’s exclusief open prijzen')
 open_prijzen = vanaf('Open prijzen en meerkosten bij directe bouw')
 inzicht = vanaf('Inzicht voor het gezamenlijke besluit')
+tweede = waarden(regel("Motor twee later kopen", inzicht))
 keuzes = [r for r in rows if len(r) >= 4 and all(r[1:4]) and r[1].startswith('Basis (')]
 aandrijving = regel('M7 • Aantal motoren (test!)', keuzes)
 wielen = regel('M12 • Steunwielen & lagers', keuzes)
@@ -73,6 +74,8 @@ for i, (letter, label) in enumerate(zip('ABC', ['Basis', 'Slim', 'Extreem']), 1)
         d.update(open=int(openstaand[stad]), motorprijzen=[m[stad] for m in types],
                  aantal=int(re.search(r'(\d+) motor', aandrijving[i])[1]),
                  wielen=int(re.search(r'(\d+) (?:gelagerde steunwielen|wielen)', wielen[i])[1]))
+        if letter == "C":
+            d["tweede"] = tweede[stad]
         data['plaatsen'][stad][letter] = d
 
 Path(__file__).with_name('data.js').write_text(

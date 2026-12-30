@@ -8170,6 +8170,12 @@ function roleDia(){ css(); if(window.__skipRoleDia){ const d0=document.getElemen
   plan.className='notr';
   plan.textContent=nl?'De wasmachine moeten we nog bouwen.':contactTaal('We still need to build the washing machine.','Il reste à construire la machine à laver.','Aún tenemos que construir la lavadora.','Bado tunahitaji kujenga mashine ya kufulia.');
   d.querySelector('h3').after(plan);
+  const link=document.createElement('a');
+  link.className='btn notr';
+  link.style.cssText='display:flex;align-items:center;min-height:44px;margin:12px 0';
+  link.href='scenarios/?lang='+encodeURIComponent(window.curUILang());
+  link.textContent=nl?'Drie ontwerpen van de wasmachine':contactTaal('Three washing machine designs','Trois modèles de lave-linge','Tres diseños de lavadora','Miundo mitatu ya mashine ya kufulia');
+  plan.after(link);
  }
  if(r==='giver_gh' && !d.querySelector('#keuzes')){
   const keuzes=new DOMParser().parseFromString(keuzeHulp(),'text/html');

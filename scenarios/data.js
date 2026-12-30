@@ -20,7 +20,7 @@ window.ONTWERPEN = {
         "motorprijzen": [
           1212.0,
           1148.0,
-          1144.0,
+          1150.0,
           1203.0
         ],
         "aantal": 2,
@@ -37,7 +37,7 @@ window.ONTWERPEN = {
         "motorprijzen": [
           895.0,
           831.0,
-          827.0,
+          833.0,
           886.0
         ],
         "aantal": 2,
@@ -54,11 +54,12 @@ window.ONTWERPEN = {
         "motorprijzen": [
           741.0,
           709.0,
-          707.0,
+          710.0,
           737.0
         ],
         "aantal": 1,
-        "wielen": 4
+        "wielen": 4,
+        "tweede": 92.0
       }
     },
     "Kitale": {
@@ -73,7 +74,7 @@ window.ONTWERPEN = {
         "motorprijzen": [
           1161.0,
           1098.0,
-          1094.0,
+          1100.0,
           1153.0
         ],
         "aantal": 2,
@@ -90,7 +91,7 @@ window.ONTWERPEN = {
         "motorprijzen": [
           886.0,
           823.0,
-          819.0,
+          825.0,
           878.0
         ],
         "aantal": 2,
@@ -107,11 +108,12 @@ window.ONTWERPEN = {
         "motorprijzen": [
           739.0,
           707.0,
-          705.0,
+          708.0,
           734.0
         ],
         "aantal": 1,
-        "wielen": 4
+        "wielen": 4,
+        "tweede": 92.0
       }
     },
     "Nairobi": {
@@ -126,7 +128,7 @@ window.ONTWERPEN = {
         "motorprijzen": [
           1144.0,
           1102.0,
-          1098.0,
+          1104.0,
           1157.0
         ],
         "aantal": 2,
@@ -143,7 +145,7 @@ window.ONTWERPEN = {
         "motorprijzen": [
           861.0,
           819.0,
-          814.0,
+          821.0,
           873.0
         ],
         "aantal": 2,
@@ -160,11 +162,12 @@ window.ONTWERPEN = {
         "motorprijzen": [
           723.0,
           702.0,
-          700.0,
+          703.0,
           729.0
         ],
         "aantal": 1,
-        "wielen": 4
+        "wielen": 4,
+        "tweede": 82.0
       }
     },
     "Conakry": {
@@ -179,7 +182,7 @@ window.ONTWERPEN = {
         "motorprijzen": [
           1283.0,
           1219.0,
-          1215.0,
+          1221.0,
           1274.0
         ],
         "aantal": 2,
@@ -196,7 +199,7 @@ window.ONTWERPEN = {
         "motorprijzen": [
           960.0,
           896.0,
-          892.0,
+          898.0,
           951.0
         ],
         "aantal": 2,
@@ -213,11 +216,12 @@ window.ONTWERPEN = {
         "motorprijzen": [
           805.0,
           774.0,
-          772.0,
+          775.0,
           801.0
         ],
         "aantal": 1,
-        "wielen": 4
+        "wielen": 4,
+        "tweede": 92.0
       }
     },
     "Dakar": {
@@ -232,7 +236,7 @@ window.ONTWERPEN = {
         "motorprijzen": [
           1270.0,
           1206.0,
-          1202.0,
+          1208.0,
           1261.0
         ],
         "aantal": 2,
@@ -249,7 +253,7 @@ window.ONTWERPEN = {
         "motorprijzen": [
           983.0,
           920.0,
-          916.0,
+          922.0,
           975.0
         ],
         "aantal": 2,
@@ -266,11 +270,12 @@ window.ONTWERPEN = {
         "motorprijzen": [
           817.0,
           785.0,
-          783.0,
+          786.0,
           813.0
         ],
         "aantal": 1,
-        "wielen": 4
+        "wielen": 4,
+        "tweede": 92.0
       }
     },
     "Lagos": {
@@ -285,7 +290,7 @@ window.ONTWERPEN = {
         "motorprijzen": [
           1110.0,
           931.0,
-          927.0,
+          933.0,
           986.0
         ],
         "aantal": 2,
@@ -302,7 +307,7 @@ window.ONTWERPEN = {
         "motorprijzen": [
           887.0,
           709.0,
-          705.0,
+          711.0,
           764.0
         ],
         "aantal": 2,
@@ -319,11 +324,12 @@ window.ONTWERPEN = {
         "motorprijzen": [
           678.0,
           589.0,
-          587.0,
+          590.0,
           617.0
         ],
         "aantal": 1,
-        "wielen": 4
+        "wielen": 4,
+        "tweede": 148.0
       }
     },
     "Kampala": {
@@ -338,7 +344,7 @@ window.ONTWERPEN = {
         "motorprijzen": [
           1159.0,
           1096.0,
-          1092.0,
+          1098.0,
           1151.0
         ],
         "aantal": 2,
@@ -355,7 +361,7 @@ window.ONTWERPEN = {
         "motorprijzen": [
           896.0,
           832.0,
-          828.0,
+          834.0,
           887.0
         ],
         "aantal": 2,
@@ -372,11 +378,12 @@ window.ONTWERPEN = {
         "motorprijzen": [
           743.0,
           711.0,
-          709.0,
+          712.0,
           738.0
         ],
         "aantal": 1,
-        "wielen": 4
+        "wielen": 4,
+        "tweede": 92.0
       }
     },
     "Kigali": {
@@ -391,7 +398,7 @@ window.ONTWERPEN = {
         "motorprijzen": [
           1132.0,
           1068.0,
-          1064.0,
+          1070.0,
           1123.0
         ],
         "aantal": 2,
@@ -408,7 +415,7 @@ window.ONTWERPEN = {
         "motorprijzen": [
           855.0,
           792.0,
-          787.0,
+          794.0,
           846.0
         ],
         "aantal": 2,
@@ -425,11 +432,12 @@ window.ONTWERPEN = {
         "motorprijzen": [
           703.0,
           671.0,
-          669.0,
+          672.0,
           699.0
         ],
         "aantal": 1,
-        "wielen": 4
+        "wielen": 4,
+        "tweede": 92.0
       }
     },
     "Gemiddeld": {
@@ -444,7 +452,7 @@ window.ONTWERPEN = {
         "motorprijzen": [
           1184.0,
           1109.0,
-          1104.0,
+          1111.0,
           1164.0
         ],
         "aantal": 2,
@@ -461,7 +469,7 @@ window.ONTWERPEN = {
         "motorprijzen": [
           903.0,
           828.0,
-          824.0,
+          830.0,
           883.0
         ],
         "aantal": 2,
@@ -478,11 +486,12 @@ window.ONTWERPEN = {
         "motorprijzen": [
           744.0,
           706.0,
-          704.0,
+          707.0,
           733.0
         ],
         "aantal": 1,
-        "wielen": 4
+        "wielen": 4,
+        "tweede": 98.0
       }
     }
   }

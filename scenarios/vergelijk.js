@@ -8,22 +8,28 @@ const verder = document.querySelector('#verder');
 const balk = document.querySelector('progress');
 const steden = window.HE_STEDEN.lijst;
 for (const [id, info] of Object.entries(steden)) stad.add(new Option(info.naam,id));
-const ontwerpen = {
- A:['Hoog frame','Het paneel staat op een hoog stalen frame met bouten en betonvoeten. De machine krijgt een waterleiding en een eigen afvoerput.',
-    'Er is geen dak nodig voor het paneel. Je vult de ton via een kraan.',
-    'Kan de grond het frame dragen en blijft het bij harde wind stabiel?'],
- B:['Laag frame met twee motoren','Het paneel komt op een bestaand dak. Gewichten houden het gelaste frame op zijn plek. Je vult met een emmer en gebruikt een bestaande afvoer.',
-    'Er hoeft geen nieuwe put te komen. De motoren delen het werk.',
-    'Kan het dak het paneel dragen en houden de gewichten het frame op zijn plek?'],
- C:['Laag frame met één motor','Het paneel komt op een bestaand dak. Bouten verankeren het gelaste frame in de betonvloer. Je vult met een emmer. De stroomkast staat binnen.',
-    'De bestaande afvoer kan met een pluiszeef worden gebruikt. Er zijn minder onderdelen voor de aandrijving.',
-    'Is de vloer geschikt en kan de motor met natte was starten zonder te heet te worden?']
-};
-let stap = 0;
-let cijfers, plaats;
+let taal=new URLSearchParams(location.search).get('lang');
+if(!taal) try { taal=localStorage.getItem('he_lang'); } catch {}
+if(!['nl','en','fr','es','sw','tw','su'].includes(taal)) taal='nl';
+const lang=taal==='tw'?'en':taal==='su'?'fr':taal;
+const kolom=['nl','en','fr','es','sw'].indexOf(lang);
+const t=(id,getal)=>teksten[id][kolom].replace('@',getal);
+document.documentElement.lang=lang;
+document.title=t('titel')+' · Hi Happy Electra';
+const home=document.querySelector('#home');
+home.href='../?lang='+taal;
+home.textContent=t('home');
+document.querySelector('.status strong').textContent=t('status');
+document.querySelector('.status').lastChild.textContent=' '+t('bouw');
+stad.parentNode.firstChild.textContent=t('stad')+' ';
+stad.options[0].textContent=t('gem');
+balk.setAttribute('aria-label',t('stap'));
+terug.textContent=t('terug');
+let stap=0, cijfers, plaats;
 function geld(v){
- const n = Math.round(v*(plaats?.koers ?? 1));
- return (plaats?.munt ?? '€')+' '+n.toLocaleString('nl-NL');
+ const eenheid=plaats?.rond ?? 1;
+ const n=plaats?Math.ceil(v*plaats.koers/eenheid)*eenheid:Math.round(v);
+ return (plaats?.munt ?? '€')+' '+n.toLocaleString(lang);
 }
 function schets(k){
  const {aantal,wielen}=cijfers[k];
@@ -31,7 +37,7 @@ function schets(k){
  const panel = hoog?'M110 126V29H234V126':'M12 63L64 32L112 63H12V126H90V63';
  const voet = k==='A'?'M98 116h26v14H98z M220 116h26v14h-26z':
    k==='B'?'M102 102h25v20h-25z M216 102h25v20h-25z':'M109 116v16m-6 -14h12m119 -2v16m-6 -14h12';
- return `<svg viewBox="0 0 310 145" role="img" aria-label="${ontwerpen[k][0]}">
+ return `<svg viewBox="0 0 310 145" role="img" aria-label="${t(k)}">
  <g stroke="#223759" stroke-width="3" stroke-linejoin="round" fill="none">
  <path d="M8 126H302" stroke="#859bb0"/>
  <path d="${panel}" fill="${hoog?'none':'#f3d9aa'}"/>
@@ -50,36 +56,32 @@ function schets(k){
  </g></svg>`;
 }
 function prijzen(k,regels){
- const d=cijfers[k];
- return `<section><h2>${k} · Schatting</h2><small>${d.open} prijzen ontbreken en zijn niet meegeteld.</small>
- ${regels.map(([naam,v])=>`<div class="rij"><span>${naam}</span><b>${geld(v)}</b></div>`).join('')}</section>`;
+ return `<section><h2>${k} · ${t('schatting')}</h2><small>${t('open',cijfers[k].open)}</small>
+ ${regels.map(([naam,v])=>`<div class="rij"><span>${t(naam)}</span><b>${geld(v)}</b></div>`).join('')}</section>`;
+}
+function aantal(d){
+ return d.aantal+' '+t(d.aantal===1?'motor':'motoren');
 }
 function ontwerp(k){
- const [naam,inhoud,hulp,vraag]=ontwerpen[k], d=cijfers[k];
- return [k+' · '+naam,`<figure>${schets(k)}<figcaption>Dit is geen bouwtekening.</figcaption></figure>
- <p>${inhoud}</p><p>${d.aantal} ${d.aantal===1?'motor':'motoren'} en ${d.wielen} steunwielen.</p>
- ${prijzen(k,[['Gewoon',d.Eerstegewoon],['Laag',d.Eerstelaag],['Hoog',d.Eerstehoog]])}
- <h2>Wat helpt?</h2><p>${hulp}</p><h2>Wat zoeken we nog uit?</h2><p>${vraag}</p>`];
+ const d=cijfers[k];
+ return [k+' · '+t(k),`<figure>${schets(k)}<figcaption>${t('tekening')}</figcaption></figure>
+ <p>${t('info'+k)}</p><p>${aantal(d)} ${t('wielen',d.wielen)}.</p>
+ ${prijzen(k,['laag','gewoon','hoog'].map(n=>[n,d['Eerste'+n]]))}
+ ${k==='C'?`<p>${t('later',geld(d.tweede))}</p>`:''}
+ <h2>${t('helpt')}</h2><p>${t('hulp'+k)}</p>
+ <h2>${t('check')}</h2><p>${t('vraag'+k)}</p>
+ ${k==='A'?'':`<p class="status">${t('dak')}</p>`}`];
 }
 const stappen=[
- ()=>['Waarom drie ontwerpen?',`<p>Op de ene binnenplaats is er een stevig dak. Op de andere is er ruimte voor een apart frame. Ook de vloer en de afvoer verschillen.</p>
- <p>Vergelijk wat er nodig is om op jullie plek veilig te wassen. Kies bovenaan een stad om de schattingen in lokaal geld te zien.</p>
- <p>Zonder stad zie je het gemiddelde in euro’s.</p>`],
+ ()=>[t('waarom'),`<p>${t('intro')}</p><p>${t('kies')}</p>`],
  ...letters.map(k=>()=>ontwerp(k)),
- ()=>['De ontwerpen naast elkaar',`<p>Bij de eerste machine kopen we gereedschap. Bij de volgende gebruiken we dat opnieuw.</p>
- <div class="naast">${letters.map(k=>prijzen(k,[['Eerste machine',cijfers[k].Eerstegewoon],['Volgende machine',cijfers[k].Volgendegewoon]])).join('')}</div>
- <p>De bedragen zijn de gewone schattingen met nieuwe ruitenwissermotoren.</p>`],
- ()=>['Welke motor en hoeveel?',`<p>Hier zie je de kosten van de hele eerste machine per motorsoort. Een reductiemotor draait langzamer door tandwielen. Een borstelloze motor werkt zonder koolborstels.</p>
- ${letters.map(k=>`<h2>${k} · ${cijfers[k].aantal} ${cijfers[k].aantal===1?'motor':'motoren'}</h2>`+prijzen(k,motoren.map((m,i)=>[m,cijfers[k].motorprijzen[i]]))).join('')}
- <p>We moeten nog testen hoe elke motor start en stopt met een volle ton natte was.</p>`],
- ()=>['Wat weten we nog niet?',`<p>De mensen die prijzen verzamelen vragen nog bedragen op bij winkels en vakmensen. Ook de praktijkproeven staan open.</p>
- <ul><li>Blijven de wielen goed lopen met natte was?</li><li>Hoe warm worden de motoren en hoeveel stroom gebruiken ze?</li>
- <li>Werken de beveiliging en de noodstop volgens de elektricien?</li><li>Zijn dak, frame en bevestiging bestand tegen wind en beweging?</li>
- <li>Loopt het water weg, blijft de kleding heel en is onderhoud haalbaar?</li></ul>`],
- ()=>['Samen beslissen',`<p>Als de gegevens er zijn, vergelijken mama en dochter, de wasvrouwen, de organisatie en haar partners, John en zijn dochter de ontwerpen samen.</p>
- <h2>Waar letten we op?</h2><ul><li>Veiligheid voor iedereen op de binnenplaats.</li><li>Hoe schoon de was wordt en of de kleding heel blijft.</li>
- <li>Het geld voor bouwen, wassen en onderhoud.</li><li>De ruimte, het water en de afvoer op de plek.</li><li>Wie de machine kan repareren en aan onderdelen kan komen.</li></ul>
- <p class="status"><strong>Zonder goede keuring gaat een ontwerp niet door.</strong></p>`]
+ ()=>[t('vergelijk'),`<p>${t('gereedschap')}</p>
+ <div class="naast">${letters.map(k=>prijzen(k,[['eerste',cijfers[k].Eerstegewoon],['volgende',cijfers[k].Volgendegewoon]])).join('')}</div>`],
+ ()=>[t('soorten'),`<p>${t('uitleg')}</p>
+ ${letters.map(k=>`<h2>${k} · ${aantal(cijfers[k])}</h2>`+prijzen(k,motoren.map((m,i)=>['m'+i,cijfers[k].motorprijzen[i]]))).join('')}
+ <p>${t('proef')}</p>`],
+ ()=>[t('onbekend'),`<p>${t('winkel')}</p><ul>${['wieltest','stroom','stop','wind','afvoer'].map(id=>'<li>'+t(id)+'</li>').join('')}</ul>`],
+ ()=>[t('samen'),`<p>${t('besluit')}</p><p>${t('criteria')}</p><p class="status"><strong>${t('keuring')}</strong></p>`]
 ];
 function toon(){
  plaats=steden[stad.value];
@@ -88,9 +90,9 @@ function toon(){
  artikel.innerHTML='<h1 tabindex="-1">'+titel+'</h1>'+inhoud;
  balk.max=stappen.length;
  balk.value=stap+1;
- document.querySelector('#stap').textContent=balk.value+' van '+balk.max;
+ document.querySelector('#stap').textContent=balk.value+' '+t('van')+' '+balk.max;
  terug.hidden=!stap;
- verder.textContent=stap===stappen.length-1?'Naar het begin':'Volgende';
+ verder.textContent=stap===stappen.length-1?t('begin'):t('verder');
 }
 function ga(n){
  stap=n;
@@ -101,5 +103,5 @@ function ga(n){
 stad.onchange=toon;
 terug.onclick=()=>ga(stap-1);
 verder.onclick=()=>ga((stap+1)%stappen.length);
-document.querySelector('footer').textContent='Schattingen van '+datum.split('-').reverse().join('-');
+document.querySelector('footer').textContent=t('datum')+' '+datum.split('-').reverse().join('-');
 toon();
