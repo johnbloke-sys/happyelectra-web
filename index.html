@@ -8163,7 +8163,7 @@ function roleDia(){ css(); if(window.__skipRoleDia){ const d0=document.getElemen
  const hpTaal=window.curUILang?.()||'en';
  const key=(hpStad ? hpStad+'|'+!!window.__TRL?.[hpTaal]+'|' : '')+r+"|"+(r==="naai0"?(hasSt?stad():"geen"):"")+"|"+hasSt+"|"+nl+"|"+(window.curUILang?window.curUILang():"")+"|"+_C.sym+"|"+(window.HE_KAS?window.HE_KAS.ontvangen+":"+window.HE_KAS.uitgegeven:"");
  const toonProef=HANDPROEF_AAN && hpStad && d.dataset.k!==key;
- if(d.dataset.k!==key){ d.dataset.k=key; d.innerHTML=('<div class="focusbar"><span></span><button type="button" class="btn" id="rdback">'+(nl?'◀ Terug naar startscherm':'◀ Back to home screen')+'</button></div>')+'<h3>'+L[0]+'</h3>'+(r==="was0"?'<p class="notr"><strong>'+(nl?'De wasmachine moeten we nog bouwen.':contactTaal('We still need to build the washing machine.','Il reste à construire la machine à laver.','Aún tenemos que construir la lavadora.','Bado tunahitaji kujenga mashine ya kufulia.'))+'</strong></p>':'')+(r==="giver"?keuzeHulp():"")+'<p><b>'+x[0]+'</b></p>'+(window.__figR?window.__figR(r):'')+window.heRelatief(r)+((r==="giver"||r==="giver_gh")?donerenKasHtml():"")+rdMd(x[1])+rolInfo(r,_C,nl)+(r==="naai0"&&hasSt?naaiExtra(nl):"")+('<button type="button" class="btn primary" id="rdgo">'+L[5]+'</button>'); }
+ if(d.dataset.k!==key){ d.dataset.k=key; d.innerHTML=('<div class="focusbar"><span></span><button type="button" class="btn" id="rdback">'+(nl?'◀ Terug naar startscherm':'◀ Back to home screen')+'</button></div>')+'<h3>'+L[0]+'</h3>'+(r==="was0"?'<p class="notr"><strong>'+(nl?'De wasmachine moeten we nog bouwen.':contactTaal('We still need to build the washing machine.','Il reste à construire la machine à laver.','Aún tenemos que construir la lavadora.','Bado tunahitaji kujenga mashine ya kufulia.'))+'</strong></p>':'')+((r==="giver"||r==="giver_gh")?keuzeHulp():"")+'<p><b>'+x[0]+'</b></p>'+(window.__figR?window.__figR(r):'')+window.heRelatief(r)+((r==="giver"||r==="giver_gh")?donerenKasHtml():"")+rdMd(x[1])+rolInfo(r,_C,nl)+(r==="naai0"&&hasSt?naaiExtra(nl):"")+('<button type="button" class="btn primary" id="rdgo">'+L[5]+'</button>'); }
  if(hpStad && !d.querySelector('#openTaken')){
   const taken=window.openTaken();
   taken.id='openTaken';
@@ -8185,12 +8185,13 @@ function rolInfo(r,c,nl){
 }
 function keuzeHulp(){
  const l=window.curUILang(), labels={
- nl:['Helpen met tijd of kennis','Een gift kiezen'],en:['Give time or share skills','Choose a gift'],
+ nl:['Vrijwilligerswerk','Doneren'],en:['Give time or share skills','Choose a gift'],
  fr:['Donner du temps ou partager ses compétences','Choisir un don'],
  es:['Aportar tiempo o conocimientos','Elegir una donación'],
  sw:['Toa muda au ujuzi','Chagua mchango']};
  const t=labels[l==='su'?'fr':l]||labels.en;
- return '<div id="keuzes" translate="no" style="display:grid;gap:10px"><a class="btn" href="meedoen/?van=geven">'+t[0]+'</a><button type="button" class="btn primary" id="giftkeuze">'+t[1]+'</button></div>';
+ const vrij=l==='nl'?'Je kunt eenmalig geven, zonder verdere verplichtingen.':contactTaal('You can give once with no further commitment.','Vous pouvez faire un don unique sans autre engagement.','Puedes donar una vez sin más compromiso.','Unaweza kuchangia mara moja bila wajibu mwingine.');
+ return '<p class="notr">'+vrij+'</p><div id="keuzes" translate="no" style="display:grid;gap:10px"><a class="btn" href="meedoen/?van=geven">'+t[0]+'</a><button type="button" class="btn primary" id="giftkeuze">'+t[1]+'</button></div>';
 }
 window.__roleIntro=function(){ if(CUR){ delete SEEN[CUR]; document.body.classList.remove("kfocus"); roleDia(); window.scrollTo(0,0); } }; /* 0.112: Vorige vraag bij doneren gaat terug naar het introscherm */
 function openNaarVragen(){ SEEN[CUR]=1; if(document.body.classList.contains("washon")) document.body.classList.add("focuson"); else if(document.querySelector('#rolegroups [data-r][aria-pressed="true"]')) document.body.classList.add("kfocus"); roleDia(); const w=document.getElementById("washwrap"), k=document.getElementById("knobswrap"), tgt=(w&&!w.hidden&&w.offsetHeight)?w:k; if(tgt) tgt.scrollIntoView({block:"start"}); else window.scrollTo(0,0); }
