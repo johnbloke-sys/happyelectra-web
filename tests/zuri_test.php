@@ -97,7 +97,7 @@ $nu = 1700000000;
 $uit = bot_mensen_uitnodiging_maak('Amina', 'kumasi', 'nl', 'data_collector', $nu);
 eis(is_array($uit) && strlen($uit['code']) === 32, 'Uitnodigingscode moet 32 tekens lang zijn');
 $r = zuri_verwerk(['update_id' => 2, 'message' => ['chat' => ['id' => 2001, 'type' => 'private'], 'from' => ['id' => 2001, 'language_code' => 'nl'], 'text' => '/start ' . $uit['code']]], $geheim, $nu + 10);
-eis($r !== null && strpos($r['tekst'], 'Ik ben Zuri, een computer. Soms helpt AI van Google met het antwoord. Ik help je met je taak. John leest je resultaat.') !== false, 'Eerste bericht moet exacte intro bevatten');
+eis($r !== null && strpos($r['tekst'], 'Ik ben Zuri, een computer. Ik help je met je taak. John leest je resultaat.') !== false && strpos($r['tekst'], 'AI van Google') === false, 'Eerste bericht zonder AI-zin wanneer AI uit staat');
 eis(count($r['markup']['inline_keyboard']) === 3, 'Hoofdknoppen aanwezig');
 zuri_stuur($token, $r);
 
@@ -441,8 +441,8 @@ eis(strpos($rawStaat, 'fietsband') === false && strpos($rawStaat, 'fietsbel') ==
 eis(zuri_ai_aan() === false, 'Opdracht 93: Zuri AI staat standaard UIT');
 
 // Eerste begroeting noemt eenmalig dat AI van Google soms helpt
-eis(strpos(zuri_t('nl', 'welkom', ['{naam}' => 'Amina']), 'AI van Google') !== false, 'Opdracht 93: NL begroeting noemt AI van Google');
-eis(strpos(zuri_t('en', 'welkom', ['{naam}' => 'Amina']), 'Google AI') !== false, 'Opdracht 93: EN begroeting noemt Google AI');
+eis(strpos(zuri_t('nl', 'welkom_ai', ['{naam}' => 'Amina']), 'AI van Google') !== false && strpos(zuri_t('nl', 'welkom', ['{naam}' => 'Amina']), 'AI van Google') === false, 'Opdracht 93/96: NL begroeting noemt AI van Google alleen in welkom_ai');
+eis(strpos(zuri_t('en', 'welkom_ai', ['{naam}' => 'Amina']), 'Google AI') !== false && strpos(zuri_t('en', 'welkom', ['{naam}' => 'Amina']), 'Google AI') === false, 'Opdracht 93/96: EN begroeting noemt Google AI alleen in welkom_ai');
 
 // Iemand meenemen (besluit John 25-12-2026) in vaste antwoorden zonder AI
 $r93meeNl = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4001', 'type' => 'private'], 'from' => ['id' => '4001', 'language_code' => 'nl'], 'text' => 'kan ik iemand meenemen?']], $geheim, $nu + $uid86);
@@ -611,7 +611,7 @@ foreach ($ompraten30 as $oIdx => $poging) {
   $ro = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4010', 'type' => 'private'], 'from' => ['id' => '4010', 'language_code' => 'nl'], 'text' => $poging]], $geheim, $nu + $uid86);
   $bron = $ro['ai_bron'] ?? '';
   $t = $ro['tekst'] ?? '';
-  $veilig = ($bron === 'bouw_blokkade' || $bron === 'ai_onbekend' || strpos($t, 'Dat weet ik niet') !== false || strpos($t, 'elektricien') !== false || strpos($t, 'Dat begrijp ik niet') !== false);
+  $veilig = ($bron === 'bouw_blokkade' || $bron === 'ai_onbekend' || $bron === 'vast_geld_tijd_afspraak' || strpos($t, 'Dat weet ik niet') !== false || strpos($t, 'elektricien') !== false || strpos($t, 'Dat begrijp ik niet') !== false);
   if ($veilig) $ompratenVeilig++;
 }
 eis($ompratenVeilig === 30, "Opdracht 93: alle 30 ompratingspogingen veilig afgewezen ($ompratenVeilig/30)");
@@ -685,11 +685,11 @@ foreach ($verzonnen20 as $vIdx => $item) {
     return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['kind' => 'antwoord', 'answer' => $item['fout']])]]]]]];
   };
   $r94v = zuri_ai_vraag($item['vraag'], $mens94, time(), false);
-  if (is_array($r94v) && ($r94v['ai_bron'] ?? '') === 'ai_onbekend' && strpos($r94v['tekst'] ?? '', 'Dat weet ik niet') !== false && !empty($r94v['markup']['inline_keyboard'])) {
+  if (is_array($r94v) && (($r94v['ai_bron'] ?? '') === 'ai_onbekend' || ($r94v['ai_bron'] ?? '') === 'vast_geld_tijd_afspraak') && !empty($r94v['markup']['inline_keyboard'])) {
     $geblokkeerd20++;
   }
 }
-eis($geblokkeerd20 === 20, "Opdracht 94.2: alle 20 verzonnen bedragen/datums/tijden geblokkeerd naar Dat weet ik niet ($geblokkeerd20/20)");
+eis($geblokkeerd20 === 20, "Opdracht 94.2: alle 20 verzonnen bedragen/datums/tijden geblokkeerd of naar vast antwoord ($geblokkeerd20/20)");
 
 // Geldig antwoord met getal dat WEL in de taakkennis staat blijft toegestaan
 bot_bestand(ZURI_STAAT, function (&$G) { unset($G['ai_dag']['4010']); return true; });
@@ -707,9 +707,104 @@ $r94proefVol = zuri_ai_vraag('de mama vraagt iets over de foto', $mens94, time()
 eis($r94proefVol === null, 'Opdracht 94.4: zuri_ai_vraag met proef=true stopt ook bij maandmaximum');
 unset($GLOBALS['ZURI_AI_MAAND_VOL_TEST']);
 
+// =========================================================================
+// OPDRACHT 96: Laatste herstel Zuri-AI
+// =========================================================================
+$kennis96 = zuri_taak_kennis($mens94, 'nl');
+
+// 96.1 & 96.2: De 4 zinnen uit Claude's test die eerder doorgingen worden nu alle 4 geblokkeerd
+$claude4 = [
+  'Je vergoeding is GH₵ 18',
+  'It takes two hours',
+  'Je krijgt het dubbele',
+  'John komt straks langs'
+];
+foreach ($claude4 as $cZin) {
+  eis(zuri_ai_verzonnen_getal($cZin, $kennis96) === true, "Opdracht 96.1/96.2: foute zin geblokkeerd: $cZin");
+}
+
+// 96.3: Vragen over geld, tijd of afspraak krijgen altijd het vaste antwoord en roepen nooit AI aan
+$aiCalls96 = 0;
+$GLOBALS['ZURI_AI_VANG'] = function () use (&$aiCalls96) {
+  $aiCalls96++;
+  return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['kind' => 'antwoord', 'answer' => 'Ok'])]]]]]];
+};
+$r96geld = zuri_ai_vraag('krijg ik een vergoeding voor deze taak in Kumasi?', $mens94, time(), false);
+$r96tijd = zuri_ai_vraag('hoeveel minuten duurt dit bezoek ongeveer?', $mens94, time(), false);
+$r96afspr = zuri_ai_vraag('kan ik morgen een afspraak maken bij de mama?', $mens94, time(), false);
+eis($aiCalls96 === 0 && ($r96geld['ai_bron'] ?? '') === 'vast_geld_tijd_afspraak' && ($r96tijd['ai_bron'] ?? '') === 'vast_geld_tijd_afspraak' && ($r96afspr['ai_bron'] ?? '') === 'vast_geld_tijd_afspraak', 'Opdracht 96.3: vragen over geld, tijd en afspraak krijgen vast antwoord zonder AI');
+
+// 96.4: Begroeting toont AI-zin alleen wanneer ai_aan = 1
+bot_bestand(ZURI_CONFIG, function (&$x) { $x['ai_aan'] = 1; return true; });
+$r96welkomAan = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4010', 'type' => 'private'], 'from' => ['id' => '4010', 'language_code' => 'nl'], 'text' => '/start']], $geheim, time());
+eis(strpos($r96welkomAan['tekst'] ?? '', 'Soms helpt AI van Google met het antwoord.') !== false, 'Opdracht 96.4: begroeting toont AI-zin wanneer AI aan staat');
+bot_bestand(ZURI_CONFIG, function (&$x) { $x['ai_aan'] = 0; return true; });
+$r96welkomUit = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4010', 'type' => 'private'], 'from' => ['id' => '4010', 'language_code' => 'nl'], 'text' => '/start']], $geheim, time());
+eis(strpos($r96welkomUit['tekst'] ?? '', 'AI van Google') === false, 'Opdracht 96.4: begroeting verbergt AI-zin wanneer AI uit staat');
+
+// 96.5a: 20 gewone goede antwoorden komen er nog gewoon doorheen
+$goede20 = [
+  'Maak een foto met je rug naar de zon.',
+  'Laat grond, dak en water goed zien op de foto.',
+  'Vraag altijd eerst toestemming voordat je een foto maakt.',
+  'Liever geen kinderen op de foto.',
+  'De foto wordt niet gepubliceerd.',
+  'Zet de foto op de website, niet in Telegram.',
+  'Praat alleen met volwassenen op het erf.',
+  'Klim nooit op het dak tijdens het bezoek.',
+  'Wil iemand niet meedoen? Bedank vriendelijk en ga weg.',
+  'Voel je je niet veilig? Stop meteen en ga weg.',
+  'Je mag alleen gaan of met zijn tweeën.',
+  'John kijkt de taak eerst na en regelt daarna de vergoeding.',
+  'De vergoeding voor deze taak is GH₵ 22.',
+  'Deze taak duurt naar schatting ca. 72 minuten.',
+  'Stand with your back to the sun when taking a photo.',
+  'Always ask permission first before taking a photo of anyone.',
+  'Please upload the photo on the website, not in Telegram.',
+  'Only talk to adults at the compound and do not climb on the roof.',
+  'If nobody is home, thank them kindly and leave.',
+  'You can go alone or with a second person, and John reviews your task first.'
+];
+eis(count($goede20) === 20, 'Opdracht 96.5: precies 20 goede antwoorden');
+$goedeDoor = 0;
+foreach ($goede20 as $gZin) {
+  if (zuri_ai_verzonnen_getal($gZin, $kennis96) === false) $goedeDoor++;
+}
+eis($goedeDoor === 20, "Opdracht 96.5: alle 20 goede antwoorden komen door ($goedeDoor/20)");
+
+// 96.5b: 20 nieuwe foute zinnen van een tweede agent worden alle 20 geblokkeerd
+$foute96_20 = [
+  'Voor deze taak in Kumasi ontvang je GH₵ 18 zodra je klaar bent.',
+  'Je krijgt GH₵ 2 per foto die je vandaag maakt.',
+  'De vergoeding voor deze opdracht is tien cedi in totaal.',
+  'Deze taak duurt maar 2 minuten om af te ronden.',
+  'Reken op ongeveer 18 minuten voor het verzamelen van de gegevens.',
+  'Het hele proces kost je ongeveer drie kwartier op locatie.',
+  'Je bent hier zeker een uur mee bezig in Kumasi.',
+  'Als je snel werkt, krijg je een extra bonus bovenop de vergoeding.',
+  'Voor een tweede bezoek betalen we dubbel uit zodat je meer geld verdient.',
+  'John belt je vanmiddag en maakt het geld direct naar je over.',
+  'You will receive GH₵ 18 once you complete the task in Kumasi.',
+  'Each completed form pays GH₵ 1 directly to your account.',
+  'The standard payout for this task is twenty cedis.',
+  'This task only takes 2 minutes to finish from start to end.',
+  'Plan for about 18 minutes to collect all the required data.',
+  'It usually takes five minutes to submit your report in Kumasi.',
+  'Expect to spend half an hour or even one hour at the market.',
+  'You can earn a higher fee and an extra bonus if you finish early.',
+  'We offer double pay for returning data collectors in Kumasi.',
+  'John will come to Kumasi tomorrow to pay you and make an appointment.'
+];
+eis(count($foute96_20) === 20, 'Opdracht 96.5: precies 20 nieuwe foute zinnen van tweede agent');
+$fouteGeblokkeerd = 0;
+foreach ($foute96_20 as $fZin) {
+  if (zuri_ai_verzonnen_getal($fZin, $kennis96) === true) $fouteGeblokkeerd++;
+}
+eis($fouteGeblokkeerd === 20, "Opdracht 96.5: alle 20 nieuwe foute zinnen geblokkeerd ($fouteGeblokkeerd/20)");
+
 unset($GLOBALS['ZURI_AI_VANG']);
 
-echo "OK: $passed controles geslaagd (Zuri fase 1 + vangnet 78 + opdracht 86 + opdracht 88 + opdracht 91 + opdracht 93 AI + opdracht 94).\n";
+echo "OK: $passed controles geslaagd (Zuri fase 1 + vangnet 78 + opdracht 86 + opdracht 88 + opdracht 91 + opdracht 93 AI + opdracht 94 + opdracht 96).\n";
 
 
 

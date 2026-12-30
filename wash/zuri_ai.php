@@ -142,17 +142,50 @@ function zuri_ai_verboden_woord($tekst) {
   return (bool)preg_match('/\b(te\s+koop|for\s+sale|kok|chef|loon|salary|wages?|ngo|schone\s+energie|clean\s+energy)\b/iu', (string)$tekst);
 }
 
-/* Controleert of het AI-antwoord een getal, bedrag, datum of tijd bevat dat niet in de meegegeven taakkennis staat. */
+/* Controleert of een vraag over geld, tijd of een afspraak gaat: dan altijd het vaste antwoord en geen AI. */
+function zuri_ai_vraag_geld_tijd_afspraak($ruw) {
+  $s = function_exists('mb_strtolower') ? mb_strtolower((string)$ruw, 'UTF-8') : strtolower((string)$ruw);
+  if (preg_match('/\b(geld|vergoeding|betaal(?:d|t|en)?|betaling|uitbetaling|bedrag|bonus|dubbel(?:e)?|extra|cedi(?:s)?|euro(?:\'?s)?|dollar(?:s)?|money|fee|paid|pay(?:ment|out)?|compensation|double|salary|wages?|tijd|minuut|minuten|minutes?|uur|uren|hours?|duurt|hoelang|hoe\s+lang|how\s+long)\b|[€$£₵]/iu', $s)) {
+    return 'tijd_geld';
+  }
+  if (preg_match('/\b(afspraak|appointment|schedule|wanneer|when|datum|date|morgen|tomorrow|langskomen|langs\s+komen|komt\s+john|belt\s+john|calls?\s+me|visit\s+time)\b/iu', $s)) {
+    return 'mag_gaan';
+  }
+  return '';
+}
+
+/* Controleert of het AI-antwoord een getal, bedrag, datum, tijd, telwoord of belofte bevat die niet in de taakkennis staat. */
 function zuri_ai_verzonnen_getal($ans, $kennis) {
   $a = (string)$ans;
   $k = (string)$kennis;
+  $aLaag = function_exists('mb_strtolower') ? mb_strtolower($a, 'UTF-8') : strtolower($a);
   $kLaag = function_exists('mb_strtolower') ? mb_strtolower($k, 'UTF-8') : strtolower($k);
+
+  // Haal exacte vergoeding en exacte tijd uit de eigen regels van de taakkennis
+  $bedragKennis = '';
+  if (preg_match('/^Vergoeding\s*\([^)]*\):\s*([^\.\n]+)/imu', $k, $bm)) {
+    $bedragKennis = trim($bm[1]);
+    if ($bedragKennis === '-') $bedragKennis = '';
+  }
+  $tijdGetallen = [];
+  if (preg_match('/^Tijd\s*\([^)]*\):([^\n]+)/imu', $k, $tmK)) {
+    if (preg_match_all('/\d+(?:[.,]\d+)?/u', $tmK[1], $tNum)) {
+      $tijdGetallen = array_flip($tNum[0]);
+    }
+  }
 
   // 1. Tijden en duur (zoals 14:00, 9:30, 10 uur, 3pm, 9 a.m., 3 working days, 48 hours, 15%)
   if (preg_match_all('/\b\d{1,2}\s*:\s*\d{2}\b|\b\d+(?:[.,]\d+)?\s*(?:uur|uren|u\.|am|pm|a\.m\.|p\.m\.|o\'?clock|hours?|dag|dagen|days?|werkdag(?:en)?|working\s+days?|week|weken|weeks?|maand(?:en)?|months?|procent|%)/iu', $a, $tm)) {
     foreach ($tm[0] as $t) {
       $tLaag = function_exists('mb_strtolower') ? mb_strtolower(trim($t), 'UTF-8') : strtolower(trim($t));
       if (strpos($kLaag, $tLaag) === false) return true;
+    }
+  }
+
+  // 1b. Minuten: getal bij minuten mag alleen als precies dat getal bij Tijd in de taakkennis staat
+  if (preg_match_all('/\b(\d+(?:[.,]\d+)?)\s*(?:minuut|minuten|min\.?|minutes?)\b/iu', $a, $minM)) {
+    foreach ($minM[1] as $mNum) {
+      if (!isset($tijdGetallen[$mNum])) return true;
     }
   }
 
@@ -169,15 +202,34 @@ function zuri_ai_verzonnen_getal($ans, $kennis) {
     }
   }
 
-  // 3. Munteenheden / valuta
-  if (preg_match_all('/\b(?:GHS|EUR|USD|CFA|XOF|RWF|KES|NGN|GNF|SLL|SLE|cedi(?:s)?|euro(?:\'?s)?|dollar(?:s)?|franc(?:s)?|shilling(?:s)?|naira)\b|[€$£₵]/iu', $a, $cm)) {
-    foreach ($cm[0] as $c) {
-      $cLaag = function_exists('mb_strtolower') ? mb_strtolower(trim($c), 'UTF-8') : strtolower(trim($c));
-      if (strpos($kLaag, $cLaag) === false) return true;
-    }
+  // 3. Bedrag met munt: alleen toegestaan als precies het bedrag met die munt uit de vergoeding-regel erin staat
+  $muntPat = '/(?:\b(?:GHS|EUR|USD|CFA|XOF|RWF|KES|NGN|GNF|SLL|SLE|cedi(?:s)?|euro(?:\'?s)?|dollar(?:s)?|franc(?:s)?|shilling(?:s)?|naira)\b|gh₵|[€$£₵])/iu';
+  if (preg_match($muntPat, $a)) {
+    if ($bedragKennis === '') return true;
+    $aNorm = (string)preg_replace('/\s+/u', ' ', $aLaag);
+    $bNorm = (string)preg_replace('/\s+/u', ' ', function_exists('mb_strtolower') ? mb_strtolower($bedragKennis, 'UTF-8') : strtolower($bedragKennis));
+    // Verwijder het exacte toegestane bedrag; blijft er nog een munt over, dan staat er een fout bedrag
+    $rest = str_replace($bNorm, '', $aNorm);
+    if ($rest === $aNorm || preg_match($muntPat, $rest)) return true;
   }
 
-  // 4. Alle getallen in het antwoord moeten in de meegegeven taakkennis voorkomen
+  // 4. Telwoorden in woorden (NL en EN), dubbel/extra en beloftes dat John komt, belt of betaalt
+  if (preg_match('/\b(nul|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|dertien|veertien|vijftien|zestien|zeventien|achttien|negentien|twintig|dertig|veertig|vijftig|zestig|zeventig|tachtig|negentig|honderd|duizend|half|halve|anderhalf|kwartier|zero|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|quarter)\b/iu', $a)) {
+    return true;
+  }
+  if (preg_match('/\b(een|one)\s+(?:uur|uren|minuut|minuten|dag|dagen|week|weken|maand|maanden|hour|hours|minute|minutes|day|days|week|weeks|month|months|cedi|cedis|euro|euros|dollar|dollars|franc|francs)\b/iu', $a)) {
+    return true;
+  }
+  if (preg_match('/\b(dubbel(?:e)?|driedubbel(?:e)?|double|twice|triple|extra|bonus|meer\s+geld|more\s+money|verhoog(?:d|en)?|higher\s+fee)\b/iu', $a)) {
+    return true;
+  }
+  if (preg_match('/\bjohn\b[^.!?]{0,60}\b(komt|langs|langskomt|belt|bellen|betaalt|betalen|stort|overmaakt|bezoekt|afspraak|comes|coming|visits?|calls?|calling|pays?|paying|sends?|transfers?|appointment|on\s+his\s+way)\b/iu', $a)
+      || preg_match('/\b(komt|langs|langskomt|belt|betaalt|stort|overmaakt|comes|calls|pays)\b[^.!?]{0,40}\bjohn\b/iu', $a)
+      || preg_match('/\b(komt\s+(?:straks|zo|vandaag|morgen)?\s*langs|straks\s+langs|on\s+his\s+way|drop\s+by|come\s+by)\b/iu', $a)) {
+    return true;
+  }
+
+  // 5. Alle getallen in het antwoord moeten in de meegegeven taakkennis voorkomen
   preg_match_all('/\d+(?:[.,]\d+)?/u', $k, $km);
   $kennisGetallen = array_flip($km[0]);
   if (preg_match_all('/\d+(?:[.,]\d+)?/u', $a, $am)) {
@@ -275,6 +327,13 @@ function zuri_ai_vraag($ruw, $mens, $nu = null, $proef = false) {
   // 2. Nooit bouwstappen: dezelfde blokkade als Kofi (zonder AI!)
   if (kofi_junior_vraagt_bouw($ruw)) {
     return zuri_ai_bouw_antwoord($L);
+  }
+
+  // 2b. Gaat de vraag over geld, tijd of een afspraak, gebruik altijd het vaste antwoord (zonder AI!)
+  $vastSoort = zuri_ai_vraag_geld_tijd_afspraak($ruw);
+  if ($vastSoort !== '') {
+    $vast = zuri_taakvraag_antwoord($vastSoort, $mens, $proef ? 'proef' : '');
+    return $vast + ['ai_bron' => 'vast_geld_tijd_afspraak'];
   }
 
   // 3. Limieten: max 20/dag per persoon + bestaand maandmaximum (ook bij de kleine proef)

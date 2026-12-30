@@ -12,7 +12,8 @@ function zuri_teksten() {
     'nl' => [
       'vreemde' => 'Hoi. Ik ben Zuri. Je hebt een persoonlijke uitnodiging van John nodig om hier te werken. Heb je een algemene vraag over Hi Happy Electra? Stel die gerust aan Ama.',
       'code_verlopen' => 'Deze uitnodiging is verlopen of al gebruikt. Vraag John om een nieuwe link, of stel een algemene vraag aan Ama.',
-      'welkom' => "Hoi {naam}. Ik ben Zuri, een computer. Soms helpt AI van Google met het antwoord. Ik help je met je taak. John leest je resultaat.\n\nKies hieronder wat je wilt doen.",
+      'welkom' => "Hoi {naam}. Ik ben Zuri, een computer. Ik help je met je taak. John leest je resultaat.\n\nKies hieronder wat je wilt doen.",
+      'welkom_ai' => "Hoi {naam}. Ik ben Zuri, een computer. Soms helpt AI van Google met het antwoord. Ik help je met je taak. John leest je resultaat.\n\nKies hieronder wat je wilt doen.",
       'geen_taak' => 'John heeft nog geen taak voor je klaargezet. Je krijgt een bericht zodra die er is.',
       'nieuwe_taak' => "Hoi {naam}, John heeft een nieuwe taak voor je klaargezet: {titel} ({code}).\n\nTik op Mijn taak om de details te zien.",
       'al_bezig' => 'Je doet al mee. Kies hieronder wat je wilt doen.',
@@ -53,7 +54,8 @@ function zuri_teksten() {
     'en' => [
       'vreemde' => 'Hi. I am Zuri. You need a personal invitation from John to work here. Do you have a general question about Hi Happy Electra? Feel free to ask Ama.',
       'code_verlopen' => 'This invitation has expired or has already been used. Ask John for a new link, or ask Ama a general question.',
-      'welkom' => "Hi {naam}. I am Zuri, a computer. Sometimes Google AI helps with the answer. I help you with your task. John reads your result.\n\nChoose what you want to do below.",
+      'welkom' => "Hi {naam}. I am Zuri, a computer. I help you with your task. John reads your result.\n\nChoose what you want to do below.",
+      'welkom_ai' => "Hi {naam}. I am Zuri, a computer. Sometimes Google AI helps with the answer. I help you with your task. John reads your result.\n\nChoose what you want to do below.",
       'geen_taak' => 'John has not assigned a task for you yet. You will get a message as soon as one is ready.',
       'nieuwe_taak' => "Hi {naam}, John has assigned a new task for you: {titel} ({code}).\n\nTap My task to see the details.",
       'al_bezig' => 'You are already taking part. Choose what you want to do below.',

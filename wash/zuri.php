@@ -371,7 +371,7 @@ function zuri_verwerk($u, $geheim = '', $nu = null) {
         return [
           'chat' => $chat,
           'cb' => '',
-          'tekst' => zuri_t($ML, 'welkom', ['{naam}' => $mens['naam']]),
+          'tekst' => zuri_t($ML, zuri_ai_aan() ? 'welkom_ai' : 'welkom', ['{naam}' => $mens['naam']]),
           'markup' => zuri_hoofdknoppen($mens)
         ];
       }
@@ -505,7 +505,7 @@ function zuri_verwerk($u, $geheim = '', $nu = null) {
     return [
       'chat' => $chat,
       'cb' => '',
-      'tekst' => zuri_t($ML, 'welkom', ['{naam}' => $mens['naam']]),
+      'tekst' => zuri_t($ML, zuri_ai_aan() ? 'welkom_ai' : 'welkom', ['{naam}' => $mens['naam']]),
       'markup' => zuri_hoofdknoppen($mens)
     ];
   }
