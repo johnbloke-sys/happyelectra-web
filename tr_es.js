@@ -159,3 +159,14 @@ Object.assign(window.__TRL.es, {
   "Use Contact to tell us your city and role. Applying does not guarantee a place. John chooses who takes part and in which city.": "Indica tu ciudad y tu función en Contacto. Inscribirte no garantiza una plaza. John elige quién participa y en qué ciudad.",
   "minutes": "minutos"
 });
+
+Object.assign(window.__TRL.es,{
+  "Find a voice for Wolof": "Busca una voz para el wolof",
+  "Record # sentences": "Graba # frases",
+  "Listen and tell us what you hear": "Escucha y cuenta lo que oyes",
+  "Improve the recordings": "Mejora las grabaciones",
+  "Find someone to check Kinyarwanda": "Busca a alguien que revise el kiñaruanda",
+  "Check # words": "Revisa # palabras",
+  "Check # sentences": "Revisa # frases",
+  "Read # sentences and tell us what they say": "Lee # frases y explica lo que dicen"
+});

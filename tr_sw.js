@@ -160,3 +160,14 @@ Object.assign(window.__TRL.sw, {
   "Use Contact to tell us your city and role. Applying does not guarantee a place. John chooses who takes part and in which city.": "Tumia Mawasiliano kutaja mji wako na kazi unayotaka. Kujiandikisha hakuhakikishi nafasi. John anachagua washiriki na mji.",
   "minutes": "dakika"
 });
+
+Object.assign(window.__TRL.sw,{
+  "Find a voice for Wolof": "Tafuta msemaji wa Kiwolofu",
+  "Record # sentences": "Rekodi sentensi #",
+  "Listen and tell us what you hear": "Sikiliza na ueleze unachosikia",
+  "Improve the recordings": "Boresha rekodi",
+  "Find someone to check Kinyarwanda": "Tafuta mtu wa kukagua Kinyarwanda",
+  "Check # words": "Kagua maneno #",
+  "Check # sentences": "Kagua sentensi #",
+  "Read # sentences and tell us what they say": "Soma sentensi # na ueleze maana yake"
+});
