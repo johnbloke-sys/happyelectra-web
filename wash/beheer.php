@@ -694,7 +694,7 @@ $tg4 = []; if (is_array($h) && isset($h['t'])) { $per = []; foreach ($h['p'] as 
 $uit['trainers'] = array_slice($tg4, 0, 200);
 $uit['ak'] = hb_ak();
 // feedback uit de apps, nieuwste eerst
-$fb = json_decode((string)@file_get_contents(hb_map('he_feedback') . '/he_feedback.json'), true); $uit['feedback'] = is_array($fb) && isset($fb['f']) && is_array($fb['f']) ? array_slice(array_reverse($fb['f']), 0, 200) : [];
+$fb = json_decode((string)@file_get_contents(hb_map('he_feedback') . '/he_feedback.json'), true); $uit['feedback'] = is_array($fb) && isset($fb['f']) && is_array($fb['f']) ? array_slice(array_reverse(array_values(array_filter($fb['f'], function($x){ return $x['t'] > time()-365*86400; }))), 0, 200) : [];
 require_once __DIR__ . '/maan.php'; $hm = is_array($h) && isset($h['p']) ? $h : ['p' => [], 't' => []]; if (!isset($hm['t'])) $hm['t'] = []; hm_ronde($hm, hm_vandaag()); $uit['maan'] = hm_beheer($hm, hm_vandaag());
 // cijfers voor verbeteringen (wash/stem.php)
 require_once __DIR__ . '/stem.php'; $sm = hs_lees(); $uit['stem'] = $sm === null ? null : hs_stand($sm);

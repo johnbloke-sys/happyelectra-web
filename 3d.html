@@ -126,7 +126,7 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
 #tonkeuze button[aria-pressed=true]{background:#263974;color:white}
 #tonoud{font-weight:bold}
 #tonterug:not([hidden]){display:inline-flex;align-items:center;min-height:44px;color:inherit}
-body.bouwspel #tonterug{display:none!important}
+body.bouwspel #tonexpert,body.bouwspel #tonterug{display:none!important}
 #tonkeuze button{height:auto;line-height:1.25}
 body.bouwspel #tonkeuze button,body.bouwspel #tonput{display:none}
 body.bouwspel #tonkeuze{font-size:12px;padding:2px}
@@ -134,7 +134,7 @@ body.bouwspel #tonkeuze{font-size:12px;padding:2px}
 <section id="tonkeuze" hidden>
  <div id="tonplan"></div>
  <button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button>
- <div id="tonoud" hidden></div><div id="tonput"></div><a id="tonterug"></a>
+ <div id="tonoud" hidden></div><div id="tonput"></div><a id="tonterug"></a> <a id="tonexpert" style="color:inherit;display:inline-flex;align-items:center;min-height:44px" target="_top"></a>
 </section>
 <section id="uitleg" hidden aria-live="polite"><div id="ul-kop"><b id="ul-titel"></b><span id="ul-tel"></span></div><p id="ul-tekst"></p><label id="ul-schuif"><span id="ul-schuiflbl"></span><input type="range" id="ul-e" min="0" max="100" value="100"></label><div id="ul-voort" aria-hidden="true"><i></i></div><div id="ul-knoppen"><button type="button" id="ul-vorige"></button><button type="button" id="ul-auto"></button><button type="button" id="ul-volgende"></button></div><div id="ul-onder"><button type="button" id="ul-stem"></button><button type="button" id="ul-opnieuw"></button><button type="button" id="ul-echt" aria-pressed="false"></button><button type="button" id="ul-sluit"></button></div></section>
 <div id="bs-bubble" hidden>Top! Nu vliegt de was erdoorheen.</div>
@@ -12344,6 +12344,9 @@ function toonTon(k){
  if(laag)document.getElementById("tonplan").textContent+=" "+(ontwerp==="B"
   ?tonTaal("Zes wielen, gewichten onderaan en een kunststof kast.","Six wheels, weights at the base and a plastic box.","Six roues, des poids à la base et un coffret en plastique.","Seis ruedas, pesas en la base y una caja de plástico.","Magurudumu sita, uzito chini na sanduku la plastiki.")
   :tonTaal("Vier gelagerde steunwielen. Keilbouten in de betonvloer. De kast staat binnen bij mama.","Four support wheels with bearings. Anchor bolts in the concrete floor. The box is inside Mama’s home.","Quatre roues sur roulements. Des goujons dans le sol en béton. Le coffret est chez maman.","Cuatro ruedas con rodamientos. Pernos en el suelo de hormigón. La caja está dentro de la casa de mamá.","Magurudumu manne yenye fani. Bolti za nanga kwenye sakafu ya zege. Sanduku liko ndani ya nyumba ya mama."));
+ const expert=document.getElementById("tonexpert");
+ expert.textContent=tonTaal("Help ons kiezen (voor vakmensen)", "Help us choose (for specialists)", "Aidez-nous à choisir (professionnels)", "Ayúdanos a elegir (profesionales)", "Tusaidie kuchagua (kwa wataalamu)");
+ expert.href="experts/?lang="+encodeURIComponent(LG3());
  const link=document.getElementById("tonterug");
  link.hidden=kantelbaar;
  link.textContent=tonTaal("Bekijk dit ontwerp en de kosten","View this design and its costs","Voir ce modèle et son coût","Ver este diseño y su coste","Angalia muundo huu na gharama zake");

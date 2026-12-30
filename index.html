@@ -817,7 +817,7 @@ header .tools .seg:not(.lang){width:auto!important;max-width:220px;margin:0;min-
 
 <a id="naarInhoud" href="#start3">Skip to content</a>
 <main class="book">
-<div id="hfbar"><div class="focusbar"><span></span><button type="button" class="btn" id="hfback"></button></div><h2 id="hftitel"></h2></div>
+<div id="hfbar"><div class="focusbar"><span></span><button type="button" class="btn" id="hfback"></button></div><h2 id="hftitel"></h2></div><a id="expertlink" class="btn"></a>
 <header>
   <div class="tools">
     <div class="langwrap">
@@ -11169,7 +11169,9 @@ html body:not(.hf-meer) .book>#tourbtn,html body:not(.hf-meer) .book>#story7btn,
 #hfbar,#figbox{display:none}
 body.hf #hfbar{display:block;width:100%;max-width:760px;margin:0 auto 8px;box-sizing:border-box}body.hf #hfbar .focusbar{position:sticky;top:0;z-index:6}
 #hftitel{margin:12px 2px 10px;font:800 clamp(20px,5.4vw,25px)/1.25 var(--f-display,inherit)}
-body.hf.hf-meer .book>:not(#hfbar):not(#tourbtn):not(#story7btn):not(#tryoutbtn):not(#bbar),
+#expertlink{display:none}
+body.hf-meer #expertlink{display:flex;align-items:center;justify-content:center;min-height:50px;margin:12px auto;max-width:560px}
+body.hf.hf-meer .book>:not(#expertlink):not(#hfbar):not(#tourbtn):not(#story7btn):not(#tryoutbtn):not(#bbar),
 body.hf.hf-fig .book>:not(#hfbar):not(#figbox),
 body.hf.hf-nieuw .book>:not(#hfbar):not(#pagefoot){display:none!important}
 body.hf.hf-nieuw #pagefoot>:not(#changelogbox):not(.he-screen-foot){display:none!important}
@@ -11193,7 +11195,13 @@ html body #roledia,html body #tour,html body #story7,html body #earncity .ecbox{
  var B1={nl:'◀ Terug',en:'◀ Back',fr:'◀ Retour',es:'◀ Volver',sw:'◀ Rudi',tw:'◀ San kɔ',su:'◀ Gbilen'};
  function L(){ return (window.curUILang&&window.curUILang())||'en'; }
  function tx(q){ var e=document.querySelector(q); return e?e.textContent.replace(/\s+/g,' ').trim():''; }
- function kop(){ var k=document.body.dataset.hf; if(!k) return; var h=document.getElementById('hftitel'), b=document.getElementById('hfback'), n=k==='meer'?(TI[L()]||TI.en).meer:k==='fig'?tx('#figbtn b'):tx('#changelogbtn .clnew'), bt=uit0('back_home'); if(h.textContent!==n) h.textContent=n; if(b.textContent!==bt) b.textContent=bt; }
+ function kop(){ var k=document.body.dataset.hf;
+  if(k==='meer'){
+   var link=document.getElementById('expertlink'), taal=L(), namen={"nl": "Help ons kiezen (voor vakmensen)", "en": "Help us choose (for specialists)", "fr": "Aidez-nous à choisir (professionnels)", "es": "Ayúdanos a elegir (profesionales)", "sw": "Tusaidie kuchagua (kwa wataalamu)"};
+   link.href='experts/?lang='+encodeURIComponent(taal);
+   link.textContent=namen[taal]||(taal==='su'?namen.fr:namen.en);
+  }
+   if(!k) return; var h=document.getElementById('hftitel'), b=document.getElementById('hfback'), n=k==='meer'?(TI[L()]||TI.en).meer:k==='fig'?tx('#figbtn b'):tx('#changelogbtn .clnew'), bt=uit0('back_home'); if(h.textContent!==n) h.textContent=n; if(b.textContent!==bt) b.textContent=bt; }
  var uit0=window.uiT||function(){ return B1[L()]||B1.en; };
  /* vanuit Meer zegt elke terugknop gewoon 'Terug' en gaat hij terug naar Meer */
  window.uiT=function(k){ if(k==='back_home'&&window.__vanMeer) return B1[L()]||B1.en; return uit0.apply(this,arguments); };
