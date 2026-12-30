@@ -1,6 +1,6 @@
 <?php
-/* Feedback uit de hardloop-app en de leefstijl-app (feedback.js). John leest dit op zijn dashboard (wash/beheer.php).
- * - Bewaard: soort, tekst, scherm, taal, versie, tijd. Geen naam, geen sleutel, geen leesbaar IP-adres.
+/* Feedback uit de apps en advies van vakmensen. John leest dit op zijn dashboard (wash/beheer.php).
+ * - Bewaard: soort, tekst, scherm, eventueel antwoord en rol, taal, versie, tijd. Geen naam, geen sleutel, geen leesbaar IP-adres.
  * - Buiten de webmap, hooguit een jaar en hooguit 1000 berichten.
  */
 require_once __DIR__ . '/alarm.php';
@@ -13,8 +13,16 @@ if (isset($_SERVER['HTTP_SEC_FETCH_SITE']) && !in_array($_SERVER['HTTP_SEC_FETCH
 $raw = (string)file_get_contents('php://input', false, null, 0, 8001); if (strlen($raw) > 8000) hf_uit(['ok' => false], 413);
 $in = json_decode($raw, true); if (!is_array($in)) hf_uit(['ok' => false], 400);
 $k = function ($n, $re) use ($in) { return isset($in[$n]) && is_string($in[$n]) && preg_match($re, $in[$n]) ? $in[$n] : null; };
-$id = $k('id', '/^[0-9a-f]{16}$/D'); $app = $k('app', '/^(hardlopen|leefstijl)$/D'); $soort = $k('soort', '/^(fout|vraag|idee|fijn|anders)$/D');
+$id = $k('id', '/^[0-9a-f]{16}$/D'); $app = $k('app', '/^(hardlopen|leefstijl|experts)$/D'); $soort = $k('soort', '/^(fout|vraag|idee|fijn|anders|expert)$/D');
 if ($id === null || $app === null || $soort === null) hf_uit(['ok' => false], 400);
+$expert = $app === 'experts';
+if ($expert !== ($soort === 'expert')) hf_uit(['ok' => false], 400);
+if ($expert) {
+    if (!$k('scherm', '/^keuze-([1-9]|10)$/D') || !$k('taal', '/^(nl|en|fr|es|sw|tw|su)$/D')) hf_uit(['ok' => false], 400);
+    foreach (['antwoord','rol'] as $veld) {
+        if (!isset($in[$veld]) || !is_int($in[$veld]) || $in[$veld] < 0 || $in[$veld] > 4) hf_uit(['ok' => false], 400);
+    }
+}
 $t = isset($in['tekst']) && is_string($in['tekst']) && preg_match('//u', $in['tekst']) ? $in['tekst'] : '';
 $t = trim((string)preg_replace('/[^\P{C}\n]/u', '', $t)); if (preg_match('/^.{0,600}/us', $t, $m)) $t = $m[0];
 if ($t === '' && $soort !== 'fijn') hf_uit(['ok' => false], 422);
@@ -31,9 +39,14 @@ if ($van >= 6 || $dag >= 300) hf_uit(['ok' => false], 429);
 $db['r'][] = [$nu, $h];
 $db['f'] = array_values(array_filter($db['f'], function ($x) use ($nu) { return $x['t'] > $nu - 365 * 86400; }));
 $db['f'][] = ['i' => $id, 't' => $nu, 'a' => $app, 's' => $soort, 'x' => $t, 'w' => (string)$k('scherm', '/^[a-z0-9-]{1,24}$/D'), 'l' => (string)$k('taal', '/^[a-z]{2}$/D'), 'v' => (string)$k('v', '/^[0-9.]{1,8}$/D'), 'g' => 0];
+if ($expert) {
+    $laatste = count($db['f']) - 1;
+    $db['f'][$laatste]['antwoord'] = $in['antwoord'];
+    $db['f'][$laatste]['rol'] = $in['rol'];
+}
 $db['f'] = array_slice($db['f'], -1000);
 $js = json_encode($db, JSON_UNESCAPED_UNICODE); $tmp = $file . '.nieuw';
 if ($js === false || @file_put_contents($tmp, $js) !== strlen($js) || !@chmod($tmp, 0600) || !@rename($tmp, $file)) { @unlink($tmp); hf_uit(['ok' => false], 503); }
 flock($lock, LOCK_UN); fclose($lock);
 echo json_encode(['ok' => true]); if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
-he_alarm('feedback', 'Er is nieuwe feedback uit de ' . ($app === 'hardlopen' ? 'hardloop-app' : 'leefstijl-app') . '.');
+he_alarm('feedback', $expert ? 'Er is nieuw advies van een vakmens.' : 'Er is nieuwe feedback uit de ' . ($app === 'hardlopen' ? 'hardloop-app' : 'leefstijl-app') . '.');
