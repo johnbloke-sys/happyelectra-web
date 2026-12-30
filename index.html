@@ -5412,7 +5412,7 @@ window.openTaken=function(){
   if(t.locked||t.cur>=t.max) continue;
   const li=document.createElement('li');
   const naam=t.title.replace(/<[^>]*>/g,'');
-  li.textContent=(NL()?naam:dcVertaal(naam))+' · '+HE_STEDEN.minuten(stad(),t.num)+' min · '+c.sym+' '+c.fee[t.num].toLocaleString(dcLoc());
+  li.textContent=(NL()||window.curUILang()==='tw'?naam:dcVertaal(naam))+' · '+HE_STEDEN.minuten(stad(),t.num)+' min · '+c.sym+' '+c.fee[t.num].toLocaleString(dcLoc());
   li.style.marginBottom='10px';
   lijst.append(li);
  }
