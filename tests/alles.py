@@ -221,6 +221,8 @@ def schermen(browser, basis, geval, woorden, fotos):
                         fout(plek[0], 'onverwacht thema ' + actief)
                 p.wait_for_timeout(200)
                 meet(p, plek[0], woorden)
+                if naam == 'start' and p.locator('[href*="scenarios"],[data-route*="scenarios"]').count():
+                    fout(plek[0], 'ontwerpen zijn zichtbaar op start')
                 if fotos and naam == 'start':
                     p.screenshot(path=fotos / (label+'.png'))
             except Error as e:
@@ -260,6 +262,38 @@ def bezoek(p, stad, foto, woorden, plek):
         fout(plek, f'onjuist opgeslagen {opgeslagen}')
 
 
+def ontwerpen(browser, basis, woorden, fotos, snel):
+    for breed, thema in itertools.product([320, 390, 1300, 1460], ['light', 'dark']):
+        label = f'ontwerpen {breed} {thema}'
+        with pagina(browser, basis, (breed, 'nl', thema, False), [label]) as p:
+            p.goto(basis+'/scenarios/')
+            if 'noindex' not in p.locator('meta[name=robots]').get_attribute('content').split(','):
+                fout(label, 'noindex ontbreekt')
+            steden = p.locator('#stad option').evaluate_all('opts=>opts.map(o=>o.value)')
+            if len(steden) != 9:
+                fout(label, 'steden ontbreken')
+            for stad in (steden[:2] if snel else steden):
+                p.select_option('#stad', stad)
+                for stap in range(1, 9):
+                    plek = f'{label} {stad} {stap}'
+                    meet(p, plek, woorden)
+                    if p.locator('#stap').inner_text() != f'{stap} van 8':
+                        fout(plek, 'onverwachte stap')
+                    if stap in range(2, 7):
+                        munt = p.evaluate("s=>s?HE_STEDEN.lijst[s].munt:'€'", stad)
+                        if not p.evaluate("""m=>[...document.querySelectorAll('section')].every(s=>
+                         s.innerText.includes('Schatting') && s.innerText.includes('prijzen ontbreken')
+                         && [...s.querySelectorAll('b')].every(b=>b.textContent.startsWith(m)))""", munt):
+                            fout(plek, 'onvolledige schatting')
+                    if fotos and breed == 390 and thema == 'light' and not stad:
+                        p.screenshot(path=fotos/f'ontwerp-{stap}.png', full_page=True)
+                    p.locator('#verder').click()
+                p.locator('#verder').click()
+                p.locator('#terug').click()
+                if not p.locator('#terug').is_hidden():
+                    fout(label, 'terug werkt niet')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--snel', action='store_true')
@@ -278,6 +312,7 @@ def main():
         browser = pw.chromium.launch(executable_path=shutil.which('chromium'),
             args=['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1', '--disable-background-networking',
                   '--proxy-server=http://127.0.0.1:1', '--proxy-bypass-list=127.0.0.1'])
+        ontwerpen(browser, basis, woorden, args.fotos, args.snel)
         for geval in gevallen:
             schermen(browser, basis, geval, woorden, args.fotos)
             if not args.snel and geval[-1] and geval[2]=='dark':
