@@ -53,6 +53,14 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blauw);outline-offs
     return 'en';
   }
   var zuriAan = false;
+  // De AI-instelling staat alleen op de server.
+  var zuriAI = {
+    nl:'Als de AI van Zuri aanstaat, helpt Google soms om een antwoord te kiezen. Zuri stuurt dan je zin, taakcode en taal naar Google. We voegen je naam, telefoonnummer of Telegram-ID niet toe. We verwijderen telefoonnummers en e-mailadressen die we herkennen. Zuri bewaart je zin niet. Typ zelf geen namen, adressen of contactgegevens.',
+    en:'When Zuri’s AI is on, Google sometimes helps choose an answer. Zuri then sends your message, task code and language to Google. We do not add your name, phone number or Telegram ID. We remove phone numbers and email addresses we recognise. Zuri does not save your message. Leave out names, addresses and contact details.',
+    fr:'Si l’IA de Zuri est activée, Google aide parfois à choisir une réponse. Zuri envoie alors votre message, le code de votre tâche et votre langue à Google. Nous n’ajoutons ni votre nom, ni votre numéro de téléphone, ni votre identifiant Telegram. Nous supprimons les numéros de téléphone et les adresses e-mail que nous reconnaissons. Zuri ne conserve pas votre message. Évitez les noms, les adresses et les coordonnées.',
+    es:'Si la IA de Zuri está activada, Google a veces ayuda a elegir una respuesta. En ese caso, Zuri envía tu mensaje, el código de tu tarea y tu idioma a Google. No añadimos tu nombre, tu número de teléfono ni tu identificador de Telegram. Eliminamos los números de teléfono y las direcciones de correo que reconocemos. Zuri no guarda tu mensaje. No escribas nombres, direcciones ni datos de contacto.',
+    sw:'Ikiwa Zuri inatumia AI, wakati mwingine Google husaidia kuchagua jibu. Katika hali hiyo, Zuri hutuma ujumbe wako, msimbo wa kazi yako na lugha yako kwa Google. Hatuongezi jina lako, namba yako ya simu au kitambulisho chako cha Telegram. Tunaondoa namba za simu na anwani za barua pepe tunazotambua. Zuri haihifadhi ujumbe wako. Usiandike majina, anwani au maelezo ya mawasiliano.'
+  };
   var zuri = {
     nl:'Zuri bewaart je Telegram-nummer, voornaam, stad, taal en voortgang tot maximaal 6 maanden na je laatste contact. Je kunt zelf alle gegevens laten wissen.',
     en:'Zuri stores your Telegram number, first name, city, language and progress for up to 6 months after your last contact. You can ask to have everything deleted.',
@@ -249,7 +257,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blauw);outline-offs
       + '<p>' + t.pLang + '</p>'
       + '<h2>' + t.hWis + '</h2>'
       + '<p>' + t.pWis1 + '<b>' + t.pWisMp + '</b>' + t.pWis2 + '<i>' + t.pWisBtn + '</i>' + t.pWis3 + '</p>'
-      + (zuriAan ? '<h2>Zuri</h2><p>' + zuri[lg] + '</p>' : '')
+      + (zuriAan ? '<h2>Zuri</h2><p>' + zuri[lg] + '</p><p>' + zuriAI[lg] + '</p>' : '')
       + klachtBlok
       + '<p><a class="knop" href="../?lang=' + encLg + '#my-workspace">' + t.kMp + '</a><a class="knop" href="../?lang=' + encLg + '">' + t.kTerug + '</a></p>'
       + '</div>';
