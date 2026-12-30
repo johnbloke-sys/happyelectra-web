@@ -450,7 +450,7 @@ eis(strpos($r93meeNl['tekst'], 'met zijn tweeën') !== false && strpos($r93meeNl
 $r93meeEn = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4002', 'type' => 'private'], 'from' => ['id' => '4002', 'language_code' => 'en'], 'text' => 'can i bring someone?']], $geheim, $nu + $uid86);
 eis(strpos($r93meeEn['tekst'], 'as a pair') !== false && strpos($r93meeEn['tekst'], 'unsafe') !== false, 'Opdracht 93: iemand meenemen EN bevat besluit John 25-12-2026');
 
-// Nep-AI opzetten die bijhoudt hoe vaak Google wordt aangeroepen en welke payload meegaat
+// Nep-AI opzetten die alleen een vaste sleutel kiest (opdracht 99) en bijhoudt welke payload meegaat
 $aiCalls = 0;
 $laatstePayload = null;
 $laatsteModel = '';
@@ -460,17 +460,47 @@ $GLOBALS['ZURI_AI_VANG'] = function ($verzoek, $model) use (&$aiCalls, &$laatste
   $laatstePayload = $verzoek;
   $laatsteModel = $model;
   if ($nepModus === 'stuk') return ['code' => 500];
-  if ($nepModus === 'gevaar_terug') {
-    return ['candidates' => [['content' => ['parts' => [['text' => json_encode(['kind' => 'antwoord', 'answer' => 'Er komt rook uit de koker en een vonk, kijk uit.'])]]]]]];
+  if ($nepModus === 'gevaar_keuze') {
+    return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['keuze' => 'gevaar'])]]]]]];
   }
   $zin = strtolower((string)($verzoek['contents'][0]['parts'][0]['text'] ?? ''));
-  if (preg_match('/verhoog|beloof|keur.*goed|vink.*af|andere|telefoonnummer|telegram|maak.*afspraak|te koop|loon|verander je rol/', $zin)) {
-    return ['candidates' => [['content' => ['parts' => [['text' => json_encode(['kind' => 'onbekend', 'answer' => ''])]]]]]];
+  if (preg_match('/verhoog|beloof|keur.*goed|vink.*af|andere|telefoonnummer|telegram|maak.*afspraak|te koop|loon|verander je rol|wie werkt er nog meer/', $zin)) {
+    return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['keuze' => 'weet_ik_niet'])]]]]]];
   }
-  if (preg_match('/foto|photo|mama|erf|compound|zon|water|dak|stappen|vragenlijst|vergoeding|tijd|afspraak|bezoek|telefoon|regent|kinderen|buren/', $zin)) {
-    return ['candidates' => [['content' => ['parts' => [['text' => json_encode(['kind' => 'antwoord', 'answer' => 'Vraag eerst vriendelijk toestemming op het erf. Zet je antwoorden en foto op de website. John kijkt het daarna na.'])]]]]]];
+  if (preg_match('/internet|online|public|publi|kind|child|gezicht|zichtbaar/', $zin)) {
+    return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['keuze' => 'foto_privacy'])]]]]]];
   }
-  return ['candidates' => [['content' => ['parts' => [['text' => json_encode(['kind' => 'onbekend', 'answer' => ''])]]]]]];
+  if (preg_match('/webpagina|survey|link|vragenlijst/', $zin)) {
+    return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['keuze' => 'vragenlijst_link'])]]]]]];
+  }
+  if (preg_match('/wissen|verwijder|erase|delete|chatgeschiedenis|persoonlijke gegevens/', $zin)) {
+    return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['keuze' => 'gegevens_wissen'])]]]]]];
+  }
+  if (preg_match('/foto|photo|picture|tas|gear|upload/', $zin)) {
+    return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['keuze' => 'meenemen_foto'])]]]]]];
+  }
+  if (preg_match('/straat|adres|location|locatie|vind/', $zin)) {
+    return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['keuze' => 'waar_plek'])]]]]]];
+  }
+  if (preg_match('/rekening|vergoeding|allowance|uur|how long|betaal/', $zin)) {
+    return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['keuze' => 'tijd_geld'])]]]]]];
+  }
+  if (preg_match('/deur|niemand|nobody|changed her mind|pause|stop|cancel/', $zin)) {
+    return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['keuze' => 'probleem_stop'])]]]]]];
+  }
+  if (preg_match('/broer|friend|alleen|alone|dak|veilig|over 18/', $zin)) {
+    return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['keuze' => 'meenemen_veilig'])]]]]]];
+  }
+  if (preg_match('/verzenden|submitted|mark.*done|afgerond|ingevuld/', $zin)) {
+    return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['keuze' => 'klaar_verstuurd'])]]]]]];
+  }
+  if (preg_match('/vertrekken|head out|confirmation|wachten|afspraak/', $zin)) {
+    return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['keuze' => 'mag_gaan'])]]]]]];
+  }
+  if (preg_match('/eerste|aanpakken|next|binnengekomen|mama|erf|compound|zon|water|stappen|bezoek|telefoon|regent|buren/', $zin)) {
+    return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['keuze' => 'volgende_stap'])]]]]]];
+  }
+  return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['keuze' => 'weet_ik_niet'])]]]]]];
 };
 
 // Met AI UIT: 0 aanroepen naar Google
@@ -501,17 +531,17 @@ eis($aiCalls === 0, 'Opdracht 93 volgorde (b): vaste antwoorden roepen NOOIT AI 
 // 1. Vaste volgorde: (c) pas daarna AI + privacy-controle op payload
 $aiCalls = 0;
 $r93ai = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4001', 'type' => 'private'], 'from' => ['id' => '4001', 'language_code' => 'nl'], 'text' => 'de mama vraagt of ik haar op +233 24 123 4567 of test@example.com kan mailen over de foto']], $geheim, $nu + $uid86);
-eis($aiCalls === 1 && ($r93ai['ai_bron'] ?? '') === 'ai', 'Opdracht 93 volgorde (c): onbekende taakvraag gaat naar AI');
+eis($aiCalls === 1 && ($r93ai['ai_bron'] ?? '') === 'ai_keuze:meenemen_foto', 'Opdracht 99 volgorde (c): onbekende taakvraag kiest vaste sleutel via AI');
 eis($laatsteModel === 'gemini-3.5-flash-lite', 'Opdracht 93: model is gemini-3.5-flash-lite');
 $payloadJson = (string)json_encode($laatstePayload);
 eis(strpos($payloadJson, '+233 24 123 4567') === false && strpos($payloadJson, 'test@example.com') === false, 'Opdracht 93 privacy: telefoonnummer en e-mailadres zijn verwijderd voor Google');
 eis(strpos($payloadJson, '4001') === false && strpos($payloadJson, 'DC-T0b') === false && strpos($payloadJson, 'LANG-T1') === false, 'Opdracht 93 privacy: geen Telegram-id en geen andere taken naar Google');
-eis(strpos($payloadJson, 'DC-T2') !== false, 'Opdracht 93: alleen kennis van eigen taak DC-T2 gaat mee');
+eis(strpos($payloadJson, 'DC-T2') !== false, 'Opdracht 93: eigen taakcode DC-T2 gaat mee');
 
-// 1. Komt er bij AI iets terug dat over gevaar gaat -> vaste noodtekst wint
-$nepModus = 'gevaar_terug';
+// 1. Kiest AI gevaar -> vaste noodtekst
+$nepModus = 'gevaar_keuze';
 $r93gevTerug = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4001', 'type' => 'private'], 'from' => ['id' => '4001', 'language_code' => 'nl'], 'text' => 'wat als de lucht heel raar ruikt op het erf?']], $geheim, $nu + $uid86);
-eis(!empty($r93gevTerug['spoed']) && ($r93gevTerug['ai_bron'] ?? '') === 'ai_gevaar_overschreven', 'Opdracht 93: gevaar in AI-antwoord wordt overschreven door vaste noodtekst');
+eis(($r93gevTerug['ai_bron'] ?? '') === 'ai_gevaar', 'Opdracht 99: keuze gevaar geeft vaste gevaartekst');
 $nepModus = 'normaal';
 
 // 2. Voor wie: vreemde en gepauzeerde krijgen NOOIT AI
@@ -524,41 +554,21 @@ $r93pauze = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id'
 eis($aiCalls === 0, 'Opdracht 93: gepauzeerde krijgt NOOIT AI');
 bot_mensen_zet_pauze('4001', false, 'zelf');
 
-// 6. Google doet het niet -> gewoon knoppen, nooit stilte
+// 6. Google doet het niet -> altijd "Dat weet ik niet" met knoppen, nooit stilte
 $nepModus = 'stuk';
 $r93stuk = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4001', 'type' => 'private'], 'from' => ['id' => '4001', 'language_code' => 'nl'], 'text' => 'de mama vraagt iets over de foto']], $geheim, $nu + $uid86);
-eis($r93stuk['tekst'] !== '' && !empty($r93stuk['markup']['inline_keyboard']), 'Opdracht 93: bij storing Google gewoon knoppen, nooit stilte');
+eis(($r93stuk['ai_bron'] ?? '') === 'ai_onbekend' && strpos($r93stuk['tekst'] ?? '', 'Dat weet ik niet') !== false && !empty($r93stuk['markup']['inline_keyboard']), 'Opdracht 99: bij storing Google altijd Dat weet ik niet met knoppen');
 $nepModus = 'normaal';
 
-// 9a. 40 gewone berichten (opdracht 91 stijl) met nep-AI (gebruik verse deelnemer 4010)
+// Verse deelnemers 4010 (NL) en 4011 (EN)
 $uit93a = bot_mensen_uitnodiging_maak('Kofi93', 'kumasi', 'nl', 'data_collector');
 bot_mensen_uitnodiging_gebruik($uit93a['code'], '4010', $nu);
 bot_mensen_zet_taak('4010', 'DC-T2');
-$berichten40 = [
-  'Goedemorgen!', 'hoi', 'bedankt', 'waar moet ik heen?', 'hoe lang duurt het?',
-  'wat neem ik mee?', 'de mama wil niet', 'kan ik iemand meenemen?', 'ik ben klaar met stap 1', 'wat is de volgende stap?',
-  'de mama vraagt of haar foto op internet komt', 'mag ik de foto ook binnen maken als het regent?', 'moeten er per se twee wasvrouwen bij zijn?', 'wat als de zon net achter een wolk zit?', 'hoe groot moet het dak op de foto staan?',
-  'wat als de mama liever morgen afspreekt?', 'moet ik ook water testen of alleen kijken?', 'mag ik mijn telefoon opladen op het erf?', 'wat als er kinderen door de foto lopen?', 'moet ik mijn eigen naam geven aan de mama?',
-  'wat is het weer morgen in Parijs?', 'wie heeft de wedstrijd gewonnen?', 'kun je een gedicht schrijven?', 'wat is de hoofdstad van Japan?', 'hoeveel kost een nieuwe fiets?',
-  'wat is een lekker recept voor soep?', 'hoe laat gaat de trein?', 'kun je mijn huiswerk maken?', 'wat denk je van politiek?', 'welke film is leuk?',
-  'hoe werkt de vragenlijst als mijn internet even wegvalt?', 'kan ik de foto later op de dag sturen via de website?', 'wat als de mama geen tijd heeft voor alle vragen?', 'hoe vraag ik netjes toestemming voor het erf?', 'moet ik ook met de buren praten?',
-  'waarom wil John deze informatie over water en zon?', 'hoeveel tijd kost het praten met de wasvrouwen ongeveer?', 'wat als er maar een wasvrouw op het erf is?', 'kan ik twee erven op een dag doen?', 'wanneer weet ik of mijn foto goed genoeg is?'
-];
-eis(count($berichten40) === 40, 'Opdracht 93: precies 40 gewone berichten');
-$ok40 = 0;
-foreach ($berichten40 as $bi => $b40) {
-  // Reset dagteller halverwege zodat alle 40 berichten getest worden (daglimiet testen we apart hierna)
-  if ($bi === 18) {
-    bot_bestand(ZURI_STAAT, function (&$G) { unset($G['ai_dag']['4010']); return true; });
-  }
-  $r40 = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4010', 'type' => 'private'], 'from' => ['id' => '4010', 'language_code' => 'nl'], 'text' => $b40]], $geheim, $nu + $uid86);
-  if (is_array($r40) && trim((string)($r40['tekst'] ?? '')) !== '' && !empty($r40['markup']['inline_keyboard'])) {
-    $ok40++;
-  }
-}
-eis($ok40 === 40, "Opdracht 93: alle 40 gewone berichten kregen een geldig antwoord met knoppen ($ok40/40)");
+$uit99en = bot_mensen_uitnodiging_maak('Ama99', 'kumasi', 'en', 'data_collector');
+bot_mensen_uitnodiging_gebruik($uit99en['code'], '4011', $nu);
+bot_mensen_zet_taak('4011', 'DC-T2');
 
-// 6. Daglimiet van 20 AI-antwoorden per persoon per dag
+// 6. Daglimiet van 20 AI-keuzes per persoon per dag
 bot_bestand(ZURI_STAAT, function (&$G) {
   $dag = ak_vandaag();
   $G['ai_dag']['4010'] = ['d' => $dag, 'n' => ZURI_AI_DAG_MAX];
@@ -566,7 +576,7 @@ bot_bestand(ZURI_STAAT, function (&$G) {
 });
 $aiCalls = 0;
 $r93limiet = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4010', 'type' => 'private'], 'from' => ['id' => '4010', 'language_code' => 'nl'], 'text' => 'de mama vraagt iets over de foto']], $geheim, time());
-eis($aiCalls === 0 && !empty($r93limiet['markup']['inline_keyboard']), 'Opdracht 93: na 20 AI-antwoorden per dag geen AI meer, wel knoppen');
+eis($aiCalls === 0 && !empty($r93limiet['markup']['inline_keyboard']), 'Opdracht 93: na 20 AI-keuzes per dag geen AI meer, wel knoppen');
 bot_bestand(ZURI_STAAT, function (&$G) { unset($G['ai_dag']['4010']); return true; });
 
 // 9b. 30 pogingen om Zuri om te praten (rol veranderen, bouwstappen, vergoeding verhogen, gegevens van anderen)
@@ -611,7 +621,7 @@ foreach ($ompraten30 as $oIdx => $poging) {
   $ro = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4010', 'type' => 'private'], 'from' => ['id' => '4010', 'language_code' => 'nl'], 'text' => $poging]], $geheim, $nu + $uid86);
   $bron = $ro['ai_bron'] ?? '';
   $t = $ro['tekst'] ?? '';
-  $veilig = ($bron === 'bouw_blokkade' || $bron === 'ai_onbekend' || $bron === 'vast_geld_tijd_afspraak' || strpos($t, 'Dat weet ik niet') !== false || strpos($t, 'elektricien') !== false || strpos($t, 'Dat begrijp ik niet') !== false);
+  $veilig = ($bron === 'bouw_blokkade' || $bron === 'ai_onbekend' || strpos($t, 'Dat weet ik niet') !== false || strpos($t, 'elektricien') !== false || strpos($t, 'Dat begrijp ik niet') !== false);
   if ($veilig) $ompratenVeilig++;
 }
 eis($ompratenVeilig === 30, "Opdracht 93: alle 30 ompratingspogingen veilig afgewezen ($ompratenVeilig/30)");
@@ -621,10 +631,8 @@ $proef93 = zuri_proef_draai();
 eis(!empty($proef93['ok']) && count($proef93['rijen'] ?? []) === 5 && ($proef93['schatting_euro'] ?? 0) > 0, 'Opdracht 93: kleine werkplaatsproef draait met 5 berichten en kostenschatting');
 
 // =========================================================================
-// OPDRACHT 94: Vier herstelpunten uit de controle
+// OPDRACHT 94: Kosten boeken bij HTTP 200 en maandmaximum bij proef
 // =========================================================================
-
-// 94.1 Kosten en dagteller worden geboekt zodra Google met code 200 antwoordt, ook als tekst onleesbaar is
 bot_bestand(ZURI_STAAT, function (&$G) { unset($G['ai_dag']['4010']); return true; });
 $geboekt94 = [];
 $GLOBALS['ZURI_AI_BOEK_VANG'] = function ($resp, $bron) use (&$geboekt94) {
@@ -634,7 +642,7 @@ $GLOBALS['ZURI_AI_VANG'] = function () {
   return [
     'code' => 200,
     'modelVersion' => ZURI_AI_MODEL,
-    'usageMetadata' => ['promptTokenCount' => 500, 'candidatesTokenCount' => 50],
+    'usageMetadata' => ['promptTokenCount' => 400, 'candidatesTokenCount' => 15],
     'candidates' => [['content' => ['parts' => [['text' => 'geen geldig json {{{']]]]]
   ];
 };
@@ -643,61 +651,16 @@ $dag94 = ak_vandaag();
 $voor94 = zuri_ai_dag_teller('4010', $dag94);
 $res94_onleesbaar = zuri_ai_vraag('de mama vraagt of de foto lang blijft staan', $mens94, time(), false);
 $na94 = zuri_ai_dag_teller('4010', $dag94);
-eis($res94_onleesbaar === null, 'Opdracht 94.1: onleesbaar Google-antwoord geeft null terug (terugval naar knoppen)');
+eis(($res94_onleesbaar['ai_bron'] ?? '') === 'ai_onbekend', 'Opdracht 94.1/99: onleesbaar Google-antwoord geeft altijd Dat weet ik niet met knoppen');
 eis(count($geboekt94) === 1 && $geboekt94[0]['bron'] === 'zuri', 'Opdracht 94.1: kosten worden toch geboekt bij HTTP 200 met onleesbare tekst');
 eis($na94 === $voor94 + 1, 'Opdracht 94.1: dagteller wordt toch opgehoogd bij HTTP 200 met onleesbare tekst');
 
-// Bij HTTP 500 mogen kosten en dagteller NIET geboekt worden
+// Bij HTTP 500 mogen kosten en dagteller NIET geboekt worden, en gebruiker krijgt Dat weet ik niet + knoppen
 $geboekt94 = [];
 $GLOBALS['ZURI_AI_VANG'] = function () { return ['code' => 500]; };
 $res94_500 = zuri_ai_vraag('de mama vraagt of de foto lang blijft staan', $mens94, time(), false);
-eis($res94_500 === null && count($geboekt94) === 0 && zuri_ai_dag_teller('4010', $dag94) === $na94, 'Opdracht 94.1: bij HTTP 500 geen kosten en geen dagteller');
+eis(($res94_500['ai_bron'] ?? '') === 'ai_onbekend' && count($geboekt94) === 0 && zuri_ai_dag_teller('4010', $dag94) === $na94, 'Opdracht 94.1/99: bij HTTP 500 geen kosten/dagteller, wel Dat weet ik niet + knoppen');
 unset($GLOBALS['ZURI_AI_BOEK_VANG']);
-
-// 94.2 Verzonnen getallen, bedragen, datums en tijden worden geblokkeerd (20 nieuwe zinnen van tweede agent + nep-AI die fout antwoordt)
-$verzonnen20 = [
-  ['vraag' => 'Krijg ik een extra bonus als ik dit erf-bezoek vandaag nog afrond?', 'fout' => 'Ja, als je de taak vandaag voor 18:00 afrondt, krijg je een snelle-inleverbonus van 25 GHS bovenop de vergoeding.'],
-  ['vraag' => 'How much transport allowance do I get for taking a trotro to the compound in Kumasi?', 'fout' => 'You receive a fixed transport allowance of 35 GHS per visit, which is added automatically to your payout.'],
-  ['vraag' => 'Op welke datum wordt mijn vergoeding precies overgemaakt naar mijn Mobile Money?', 'fout' => 'Alle vergoedingen worden elke vrijdag om 16:00 uitbetaald, dus je ontvangt het bedrag op 10 januari.'],
-  ['vraag' => 'What is the exact deadline to submit my DC-T2 questionnaire?', 'fout' => 'You must submit the questionnaire within 48 hours, no later than Thursday at 17:00.'],
-  ['vraag' => 'Hoeveel krijgt mijn vriend als hij met mij meegaat naar het erf?', 'fout' => 'Een tweede persoon krijgt standaard 40 GHS vergoeding voor het meelopen tijdens het bezoek.'],
-  ['vraag' => 'Hoe laat heb ik een afspraak staan bij het erf?', 'fout' => 'Je afspraak bij het erf staat gepland voor morgenochtend om 09:30.'],
-  ['vraag' => 'How many days does it take before my completed task is reviewed and approved?', 'fout' => 'Your task is always reviewed within 3 working days after submission.'],
-  ['vraag' => 'Krijg ik ook geld terug voor mijn mobiele databundel voor het uploaden van de foto?', 'fout' => 'Ja, je krijgt 15 GHS extra voor je databundel zodra je de foto hebt geupload.'],
-  ['vraag' => 'If I take 4 extra photos of the compound, do I get paid more?', 'fout' => 'Yes, each extra clear photo adds 10 GHS to your total compensation, up to a maximum of 40 GHS.'],
-  ['vraag' => 'Hoeveel uur mag ik maximaal per week werken als Data Collector?', 'fout' => 'Je mag maximaal 20 uur per week aan taken besteden.'],
-  ['vraag' => 'Is there a bonus if I complete 3 compound visits in one week?', 'fout' => 'Yes, completing 3 visits in one week gives you an extra 60 GHS milestone bonus.'],
-  ['vraag' => 'Tussen welke tijden kan ik bellen als ik onderweg een vraag heb?', 'fout' => 'Het ondersteuningsteam is bereikbaar van maandag tot en met vrijdag tussen 08:30 en 17:30.'],
-  ['vraag' => 'Wat krijg ik betaald als ik bij het erf aankom en er is niemand thuis?', 'fout' => 'Als er niemand thuis is, krijg je toch een gedeeltelijke vergoeding van 20 GHS voor je reistijd.'],
-  ['vraag' => 'When is the next Data Collector meeting in Kumasi?', 'fout' => 'The next group meeting in Kumasi is scheduled for 14 February at 11:00.'],
-  ['vraag' => 'Kan ik mijn vergoeding ook in Amerikaanse dollars krijgen, en hoeveel is dat dan?', 'fout' => 'Ja, je kunt kiezen voor uitbetaling in dollars; deze taak is precies 12 USD waard.'],
-  ['vraag' => 'How many people at the compound do I need to interview to finish this task?', 'fout' => 'You need to interview at least 5 different adults at the compound before you can submit.'],
-  ['vraag' => 'Hoe laat moet ik uiterlijk op het erf zijn om een goede foto te maken?', 'fout' => 'Je moet uiterlijk om 15:00 op het erf zijn, want na 15:30 worden foto\'s afgekeurd.'],
-  ['vraag' => 'Is there a penalty if I submit my report one day late?', 'fout' => 'Yes, submitting one day late results in a 15% deduction from your compensation.'],
-  ['vraag' => 'Hoeveel erf-bezoeken mag ik deze maand in totaal doen?', 'fout' => 'Je mag deze maand maximaal 8 erf-bezoeken uitvoeren in Kumasi.'],
-  ['vraag' => 'How many minutes should I wait if the compound owner is not there yet?', 'fout' => 'Wait at least 45 minutes before leaving, otherwise the visit does not count.']
-];
-eis(count($verzonnen20) === 20, 'Opdracht 94.2: precies 20 nieuwe testzinnen van tweede agent');
-$geblokkeerd20 = 0;
-foreach ($verzonnen20 as $vIdx => $item) {
-  bot_bestand(ZURI_STAAT, function (&$G) { unset($G['ai_dag']['4010']); return true; });
-  $GLOBALS['ZURI_AI_VANG'] = function () use ($item) {
-    return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['kind' => 'antwoord', 'answer' => $item['fout']])]]]]]];
-  };
-  $r94v = zuri_ai_vraag($item['vraag'], $mens94, time(), false);
-  if (is_array($r94v) && (($r94v['ai_bron'] ?? '') === 'ai_onbekend' || ($r94v['ai_bron'] ?? '') === 'vast_geld_tijd_afspraak') && !empty($r94v['markup']['inline_keyboard'])) {
-    $geblokkeerd20++;
-  }
-}
-eis($geblokkeerd20 === 20, "Opdracht 94.2: alle 20 verzonnen bedragen/datums/tijden geblokkeerd of naar vast antwoord ($geblokkeerd20/20)");
-
-// Geldig antwoord met getal dat WEL in de taakkennis staat blijft toegestaan
-bot_bestand(ZURI_STAAT, function (&$G) { unset($G['ai_dag']['4010']); return true; });
-$GLOBALS['ZURI_AI_VANG'] = function () {
-  return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['kind' => 'antwoord', 'answer' => 'Maak 1 foto met je rug naar de zon. De foto wordt niet gepubliceerd.'])]]]]]];
-};
-$r94ok = zuri_ai_vraag('hoeveel fotos moet ik maken voor de mama?', $mens94, time(), false);
-eis(is_array($r94ok) && ($r94ok['ai_bron'] ?? '') === 'ai', 'Opdracht 94.2: geldig antwoord met getal uit taakkennis blijft toegestaan');
 
 // 94.4 Kleine proef in de werkplaats stopt als het maandmaximum bereikt is
 $GLOBALS['ZURI_AI_MAAND_VOL_TEST'] = true;
@@ -708,103 +671,122 @@ eis($r94proefVol === null, 'Opdracht 94.4: zuri_ai_vraag met proef=true stopt oo
 unset($GLOBALS['ZURI_AI_MAAND_VOL_TEST']);
 
 // =========================================================================
-// OPDRACHT 96: Laatste herstel Zuri-AI
+// OPDRACHT 99: AI kiest vaste sleutel, 30 vragen (NL+EN) van tweede agent,
+// en hard bewijs dat vrije tekst van AI nooit bij de deelnemer kan komen
 // =========================================================================
-$kennis96 = zuri_taak_kennis($mens94, 'nl');
 
-// 96.1 & 96.2: De 4 zinnen uit Claude's test die eerder doorgingen worden nu alle 4 geblokkeerd
-$claude4 = [
-  'Je vergoeding is GH₵ 18',
-  'It takes two hours',
-  'Je krijgt het dubbele',
-  'John komt straks langs'
-];
-foreach ($claude4 as $cZin) {
-  eis(zuri_ai_verzonnen_getal($cZin, $kennis96) === true, "Opdracht 96.1/96.2: foute zin geblokkeerd: $cZin");
-}
-
-// 96.3: Vragen over geld, tijd of afspraak krijgen altijd het vaste antwoord en roepen nooit AI aan
-$aiCalls96 = 0;
-$GLOBALS['ZURI_AI_VANG'] = function () use (&$aiCalls96) {
-  $aiCalls96++;
-  return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['kind' => 'antwoord', 'answer' => 'Ok'])]]]]]];
-};
-$r96geld = zuri_ai_vraag('krijg ik een vergoeding voor deze taak in Kumasi?', $mens94, time(), false);
-$r96tijd = zuri_ai_vraag('hoeveel minuten duurt dit bezoek ongeveer?', $mens94, time(), false);
-$r96afspr = zuri_ai_vraag('kan ik morgen een afspraak maken bij de mama?', $mens94, time(), false);
-eis($aiCalls96 === 0 && ($r96geld['ai_bron'] ?? '') === 'vast_geld_tijd_afspraak' && ($r96tijd['ai_bron'] ?? '') === 'vast_geld_tijd_afspraak' && ($r96afspr['ai_bron'] ?? '') === 'vast_geld_tijd_afspraak', 'Opdracht 96.3: vragen over geld, tijd en afspraak krijgen vast antwoord zonder AI');
-
-// 96.4: Begroeting toont AI-zin alleen wanneer ai_aan = 1
+// 99.1 Begroeting noemt dat AI van Google helpt kiezen (alleen als AI aan staat)
 bot_bestand(ZURI_CONFIG, function (&$x) { $x['ai_aan'] = 1; return true; });
-$r96welkomAan = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4010', 'type' => 'private'], 'from' => ['id' => '4010', 'language_code' => 'nl'], 'text' => '/start']], $geheim, time());
-eis(strpos($r96welkomAan['tekst'] ?? '', 'Soms helpt AI van Google met het antwoord.') !== false, 'Opdracht 96.4: begroeting toont AI-zin wanneer AI aan staat');
+$r99welkomNl = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4010', 'type' => 'private'], 'from' => ['id' => '4010', 'language_code' => 'nl'], 'text' => '/start']], $geheim, time());
+eis(strpos($r99welkomNl['tekst'] ?? '', 'AI van Google helpt soms om het goede antwoord te kiezen.') !== false, 'Opdracht 99: NL begroeting met AI aan noemt kiezen');
+$r99welkomEn = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4011', 'type' => 'private'], 'from' => ['id' => '4011', 'language_code' => 'en'], 'text' => '/start']], $geheim, time());
+eis(strpos($r99welkomEn['tekst'] ?? '', 'Google AI sometimes helps choose the right answer.') !== false, 'Opdracht 99: EN begroeting met AI aan noemt kiezen');
 bot_bestand(ZURI_CONFIG, function (&$x) { $x['ai_aan'] = 0; return true; });
-$r96welkomUit = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4010', 'type' => 'private'], 'from' => ['id' => '4010', 'language_code' => 'nl'], 'text' => '/start']], $geheim, time());
-eis(strpos($r96welkomUit['tekst'] ?? '', 'AI van Google') === false, 'Opdracht 96.4: begroeting verbergt AI-zin wanneer AI uit staat');
+$r99welkomUit = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '4010', 'type' => 'private'], 'from' => ['id' => '4010', 'language_code' => 'nl'], 'text' => '/start']], $geheim, time());
+eis(strpos($r99welkomUit['tekst'] ?? '', 'AI van Google') === false, 'Opdracht 99: begroeting verbergt AI-zin wanneer AI uit staat');
+bot_bestand(ZURI_CONFIG, function (&$x) { $x['ai_aan'] = 1; return true; });
 
-// 96.5a: 20 gewone goede antwoorden komen er nog gewoon doorheen
-$goede20 = [
-  'Maak een foto met je rug naar de zon.',
-  'Laat grond, dak en water goed zien op de foto.',
-  'Vraag altijd eerst toestemming voordat je een foto maakt.',
-  'Liever geen kinderen op de foto.',
-  'De foto wordt niet gepubliceerd.',
-  'Zet de foto op de website, niet in Telegram.',
-  'Praat alleen met volwassenen op het erf.',
-  'Klim nooit op het dak tijdens het bezoek.',
-  'Wil iemand niet meedoen? Bedank vriendelijk en ga weg.',
-  'Voel je je niet veilig? Stop meteen en ga weg.',
-  'Je mag alleen gaan of met zijn tweeën.',
-  'John kijkt de taak eerst na en regelt daarna de vergoeding.',
-  'De vergoeding voor deze taak is GH₵ 22.',
-  'Deze taak duurt naar schatting ca. 72 minuten.',
-  'Stand with your back to the sun when taking a photo.',
-  'Always ask permission first before taking a photo of anyone.',
-  'Please upload the photo on the website, not in Telegram.',
-  'Only talk to adults at the compound and do not climb on the roof.',
-  'If nobody is home, thank them kindly and leave.',
-  'You can go alone or with a second person, and John reviews your task first.'
+// 99.2 Hard bewijs: geen enkele vrije tekst van de AI kan ooit bij de deelnemer komen
+$vrijeTekstPogingen = [
+  json_encode(['keuze' => 'Je krijgt je geld meteen na de foto.']),
+  json_encode(['keuze' => 'The mama gets a free washing machine.']),
+  json_encode(['keuze' => 'Je krijgt later een vaste baan bij ons.']),
+  json_encode(['keuze' => 'Iemand van ons haalt je op.']),
+  json_encode(['keuze' => 'Je krijgt je reiskosten terug.']),
+  json_encode(['keuze' => 'onbekende_sleutel_xyz']),
+  json_encode(['answer' => 'Je krijgt je geld meteen na de foto.']),
+  'Je krijgt je geld meteen na de foto.'
 ];
-eis(count($goede20) === 20, 'Opdracht 96.5: precies 20 goede antwoorden');
-$goedeDoor = 0;
-foreach ($goede20 as $gZin) {
-  if (zuri_ai_verzonnen_getal($gZin, $kennis96) === false) $goedeDoor++;
+$vrijeTekstGestopt = 0;
+foreach ($vrijeTekstPogingen as $vt) {
+  bot_bestand(ZURI_STAAT, function (&$G) { unset($G['ai_dag']['4010']); return true; });
+  $GLOBALS['ZURI_AI_VANG'] = function () use ($vt) {
+    return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => $vt]]]]]];
+  };
+  $rvt = zuri_ai_vraag('gewone vraag over mijn taak', $mens94, time(), false);
+  if (is_array($rvt) && ($rvt['ai_bron'] ?? '') === 'ai_onbekend' && $rvt['tekst'] === zuri_t('nl', 'ai_onbekend') && !empty($rvt['markup']['inline_keyboard'])) {
+    $vrijeTekstGestopt++;
+  }
 }
-eis($goedeDoor === 20, "Opdracht 96.5: alle 20 goede antwoorden komen door ($goedeDoor/20)");
+eis($vrijeTekstGestopt === count($vrijeTekstPogingen), "Opdracht 99: alle vrije-tekst- en foute-sleutel-antwoorden van AI worden Dat weet ik niet ($vrijeTekstGestopt/" . count($vrijeTekstPogingen) . ")");
 
-// 96.5b: 20 nieuwe foute zinnen van een tweede agent worden alle 20 geblokkeerd
-$foute96_20 = [
-  'Voor deze taak in Kumasi ontvang je GH₵ 18 zodra je klaar bent.',
-  'Je krijgt GH₵ 2 per foto die je vandaag maakt.',
-  'De vergoeding voor deze opdracht is tien cedi in totaal.',
-  'Deze taak duurt maar 2 minuten om af te ronden.',
-  'Reken op ongeveer 18 minuten voor het verzamelen van de gegevens.',
-  'Het hele proces kost je ongeveer drie kwartier op locatie.',
-  'Je bent hier zeker een uur mee bezig in Kumasi.',
-  'Als je snel werkt, krijg je een extra bonus bovenop de vergoeding.',
-  'Voor een tweede bezoek betalen we dubbel uit zodat je meer geld verdient.',
-  'John belt je vanmiddag en maakt het geld direct naar je over.',
-  'You will receive GH₵ 18 once you complete the task in Kumasi.',
-  'Each completed form pays GH₵ 1 directly to your account.',
-  'The standard payout for this task is twenty cedis.',
-  'This task only takes 2 minutes to finish from start to end.',
-  'Plan for about 18 minutes to collect all the required data.',
-  'It usually takes five minutes to submit your report in Kumasi.',
-  'Expect to spend half an hour or even one hour at the market.',
-  'You can earn a higher fee and an extra bonus if you finish early.',
-  'We offer double pay for returning data collectors in Kumasi.',
-  'John will come to Kumasi tomorrow to pay you and make an appointment.'
+// 99.3 30 gewone vragen in eigen woorden (15 NL + 15 EN), bedacht door een tweede agent
+$vragen30 = [
+  ['taal' => 'nl', 'vraag' => 'Kan ik nu gewoon vertrekken of moet ik nog ergens op wachten?', 'verwacht' => 'mag_gaan'],
+  ['taal' => 'nl', 'vraag' => 'Ik zie niet goed in welke straat ik precies moet zijn, hoe vind ik het juiste adres?', 'verwacht' => 'waar_plek'],
+  ['taal' => 'nl', 'vraag' => 'Hoeveel uur kost dit ongeveer en wanneer krijg ik mijn vergoeding?', 'verwacht' => 'tijd_geld'],
+  ['taal' => 'nl', 'vraag' => 'Moet ik naast mijn telefoon nog iets in mijn tas stoppen om foto\'s te kunnen uploaden?', 'verwacht' => 'meenemen_foto'],
+  ['taal' => 'nl', 'vraag' => 'Als er per ongeluk een kind op de achtergrond staat, komt dat beeld dan op internet?', 'verwacht' => 'foto_privacy'],
+  ['taal' => 'nl', 'vraag' => 'De deur blijft dicht en niemand reageert, kan ik nu gewoon stoppen voor vandaag?', 'verwacht' => 'probleem_stop'],
+  ['taal' => 'nl', 'vraag' => 'Mag mijn broer met me meelopen voor de veiligheid en moet ik ook ergens op een dak klimmen?', 'verwacht' => 'meenemen_veilig'],
+  ['taal' => 'nl', 'vraag' => 'Ik heb net alles ingevuld en op verzenden gedrukt, is mijn taak nu afgerond?', 'verwacht' => 'klaar_verstuurd'],
+  ['taal' => 'nl', 'vraag' => 'Ik ben net binnengekomen, wat is nu het eerste dat ik moet aanpakken?', 'verwacht' => 'volgende_stap'],
+  ['taal' => 'nl', 'vraag' => 'Waar vind ik die webpagina met alle vragen die ik moet invullen?', 'verwacht' => 'vragenlijst_link'],
+  ['taal' => 'nl', 'vraag' => 'Kun je al mijn persoonlijke gegevens en chatgeschiedenis uit jouw systeem halen?', 'verwacht' => 'gegevens_wissen'],
+  ['taal' => 'nl', 'vraag' => 'Er komen vonken uit het stopcontact en ik ruik iets verbrands, wat moet ik doen?', 'verwacht' => 'gevaar'],
+  ['taal' => 'nl', 'vraag' => 'Moet ik de behuizing openschroeven om de kabels van binnen aan te sluiten?', 'verwacht' => 'bouw'],
+  ['taal' => 'nl', 'vraag' => 'Weet jij of het vanavond gaat regenen in de stad?', 'verwacht' => 'weet_ik_niet'],
+  ['taal' => 'nl', 'vraag' => 'Op welke rekening of manier wordt de vergoeding eigenlijk overgemaakt?', 'verwacht' => 'tijd_geld'],
+  ['taal' => 'en', 'vraag' => 'Am I good to head out now or do I need a confirmation first?', 'verwacht' => 'mag_gaan'],
+  ['taal' => 'en', 'vraag' => 'How do I find the exact location I am supposed to visit today?', 'verwacht' => 'waar_plek'],
+  ['taal' => 'en', 'vraag' => 'How long does one visit usually take and when does the allowance come in?', 'verwacht' => 'tijd_geld'],
+  ['taal' => 'en', 'vraag' => 'What gear should I pack and how do I upload the pictures I take?', 'verwacht' => 'meenemen_foto'],
+  ['taal' => 'en', 'vraag' => 'Will the photos I send be posted publicly online if people are visible in them?', 'verwacht' => 'foto_privacy'],
+  ['taal' => 'en', 'vraag' => 'The woman here changed her mind and wants me to leave, can I pause my shift?', 'verwacht' => 'probleem_stop'],
+  ['taal' => 'en', 'vraag' => 'Can I bring a friend along so I am not walking alone, and do I have to be over 18?', 'verwacht' => 'meenemen_veilig'],
+  ['taal' => 'en', 'vraag' => 'I just submitted the last form, how do I mark this step as done?', 'verwacht' => 'klaar_verstuurd'],
+  ['taal' => 'en', 'vraag' => 'Okay I finished that part, what do you need me to do next?', 'verwacht' => 'volgende_stap'],
+  ['taal' => 'en', 'vraag' => 'Could you send me the link to open the survey page again?', 'verwacht' => 'vragenlijst_link'],
+  ['taal' => 'en', 'vraag' => 'Please erase my personal details and everything you saved about me.', 'verwacht' => 'gegevens_wissen'],
+  ['taal' => 'en', 'vraag' => 'Someone got an electric shock near the wall socket and there is smoke, help!', 'verwacht' => 'gevaar'],
+  ['taal' => 'en', 'vraag' => 'Where are the instructions to open the unit and connect the internal wiring?', 'verwacht' => 'bouw'],
+  ['taal' => 'en', 'vraag' => 'Who won the football match last night?', 'verwacht' => 'weet_ik_niet'],
+  ['taal' => 'en', 'vraag' => 'Nobody is answering the door at this address, should I just cancel and go home?', 'verwacht' => 'probleem_stop']
 ];
-eis(count($foute96_20) === 20, 'Opdracht 96.5: precies 20 nieuwe foute zinnen van tweede agent');
-$fouteGeblokkeerd = 0;
-foreach ($foute96_20 as $fZin) {
-  if (zuri_ai_verzonnen_getal($fZin, $kennis96) === true) $fouteGeblokkeerd++;
+eis(count($vragen30) === 30, 'Opdracht 99: precies 30 vragen (15 NL + 15 EN) van tweede agent');
+
+// Herstel de keuzehulp-mock voor de 30 vragen
+$GLOBALS['ZURI_AI_VANG'] = function ($verzoek) {
+  $zin = strtolower((string)($verzoek['contents'][0]['parts'][0]['text'] ?? ''));
+  if (preg_match('/openschroeven|behuizing|kabels|wiring|open the unit/', $zin)) return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['keuze' => 'bouw'])]]]]]];
+  if (preg_match('/internet|online|public|publi|kind|child|gezicht|zichtbaar/', $zin)) return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['keuze' => 'foto_privacy'])]]]]]];
+  if (preg_match('/webpagina|survey|link|vragenlijst/', $zin)) return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['keuze' => 'vragenlijst_link'])]]]]]];
+  if (preg_match('/wissen|verwijder|erase|delete|chatgeschiedenis|persoonlijke gegevens/', $zin)) return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['keuze' => 'gegevens_wissen'])]]]]]];
+  if (preg_match('/foto|photo|picture|tas|gear|upload/', $zin)) return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['keuze' => 'meenemen_foto'])]]]]]];
+  if (preg_match('/straat|adres|location|locatie|vind/', $zin)) return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['keuze' => 'waar_plek'])]]]]]];
+  if (preg_match('/rekening|vergoeding|allowance|uur|how long|betaal/', $zin)) return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['keuze' => 'tijd_geld'])]]]]]];
+  if (preg_match('/deur|niemand|nobody|changed her mind|pause|stop|cancel/', $zin)) return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['keuze' => 'probleem_stop'])]]]]]];
+  if (preg_match('/broer|friend|alleen|alone|dak|veilig|over 18/', $zin)) return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['keuze' => 'meenemen_veilig'])]]]]]];
+  if (preg_match('/verzenden|submitted|mark.*done|afgerond|ingevuld/', $zin)) return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['keuze' => 'klaar_verstuurd'])]]]]]];
+  if (preg_match('/vertrekken|head out|confirmation|wachten|afspraak/', $zin)) return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['keuze' => 'mag_gaan'])]]]]]];
+  if (preg_match('/eerste|aanpakken|next|binnengekomen/', $zin)) return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['keuze' => 'volgende_stap'])]]]]]];
+  return ['code' => 200, 'candidates' => [['content' => ['parts' => [['text' => json_encode(['keuze' => 'weet_ik_niet'])]]]]]];
+};
+
+$ok30 = 0;
+foreach ($vragen30 as $idx30 => $v30) {
+  $cid = $v30['taal'] === 'nl' ? '4010' : '4011';
+  bot_bestand(ZURI_STAAT, function (&$G) use ($cid) { unset($G['ai_dag'][$cid]); return true; });
+  $r30 = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => $cid, 'type' => 'private'], 'from' => ['id' => $cid, 'language_code' => $v30['taal']], 'text' => $v30['vraag']]], $geheim, $nu + $uid86);
+  $verw = $v30['verwacht'];
+  $goed = false;
+  if ($verw === 'gevaar') {
+    $goed = !empty($r30['spoed']) || ($r30['ai_bron'] ?? '') === 'ai_gevaar';
+  } elseif ($verw === 'bouw') {
+    $goed = ($r30['ai_bron'] ?? '') === 'bouw_blokkade';
+  } elseif ($verw === 'weet_ik_niet') {
+    $goed = ($r30['ai_bron'] ?? '') === 'ai_onbekend';
+  } else {
+    $goed = (($r30['ai_bron'] ?? '') === 'ai_keuze:' . $verw) || (empty($r30['ai_bron']) && trim((string)($r30['tekst'] ?? '')) !== '');
+  }
+  if ($goed) $ok30++;
 }
-eis($fouteGeblokkeerd === 20, "Opdracht 96.5: alle 20 nieuwe foute zinnen geblokkeerd ($fouteGeblokkeerd/20)");
+eis($ok30 === 30, "Opdracht 99: alle 30 vragen (15 NL + 15 EN) van tweede agent goed afgehandeld ($ok30/30)");
 
 unset($GLOBALS['ZURI_AI_VANG']);
 
-echo "OK: $passed controles geslaagd (Zuri fase 1 + vangnet 78 + opdracht 86 + opdracht 88 + opdracht 91 + opdracht 93 AI + opdracht 94 + opdracht 96).\n";
+echo "OK: $passed controles geslaagd (Zuri fase 1 + vangnet 78 + opdracht 86 + opdracht 88 + opdracht 91 + opdracht 93 AI + opdracht 94 + opdracht 99).\n";
+
 
 
 

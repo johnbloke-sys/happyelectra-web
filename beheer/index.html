@@ -621,7 +621,7 @@ function zuriVak(){var z=S.o&&S.o.zuri;if(!z)return el("div",{cls:"wit"},p("Zuri
  }
   o.push(el("h3",{style:"margin-top:14px"},"AI van Zuri (standaard uit)"));
   var zk=z.ai_kosten||{};
-  o.push(p(z.ai_aan?"AI van Zuri staat aan ("+(z.ai_model||"gemini-3.5-flash-lite")+", max "+(z.ai_dag_max||20)+"/dag per persoon). Gevaar en vaste antwoorden gaan altijd eerst zonder AI.":"AI van Zuri staat uit. Zuri gebruikt alleen vaste antwoorden en knoppen."));
+  o.push(p(z.ai_aan?"AI van Zuri staat aan ("+(z.ai_model||"gemini-3.5-flash-lite")+", max "+(z.ai_dag_max||20)+"/dag per persoon). Gevaar en vaste antwoorden gaan altijd eerst zonder AI. AI kiest alleen een vast antwoord.":"AI van Zuri staat uit. Zuri gebruikt alleen vaste antwoorden en knoppen."));
   o.push(p("Kosten Zuri deze maand (schatting): "+((zk.vragen||0))+" vragen, € "+(Number(zk.euro||0).toFixed(4).replace(".",","))+" (telt mee in het maandmaximum van € "+(Number(zk.grens||15).toFixed(2).replace(".",","))+").","klein"));
   if(!z.ai_sleutel)o.push(p("Vul eerst de Google AI-sleutel bij Ama en Kofi in voordat je AI van Zuri aanzet.","klein"));
   else o.push(el("div",{cls:"tact"},[

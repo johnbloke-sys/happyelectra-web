@@ -229,6 +229,45 @@ function zuri_taakvraag_antwoord($soort, $mens, $geheim) {
     ];
   }
 
+  if ($soort === 'foto_privacy') {
+    $tekst = $L === 'nl'
+      ? 'De foto wordt niet gepubliceerd. Zet de foto alleen op de website, niet in deze chat. Mensen mogen alleen op de foto als zij eerst ja zeggen, liever geen kinderen.'
+      : 'The photo is not published. Upload the photo only on the website, not in this chat. People may only be in the photo if they say yes first, rather no children.';
+    return [
+      'tekst' => $tekst,
+      'markup' => ['inline_keyboard' => [
+        [['text' => $K['open'], 'url' => $openUrl]],
+        [['text' => $K['gevaar'], 'callback_data' => 'z:gevaar']]
+      ]]
+    ];
+  }
+
+  if ($soort === 'vragenlijst_link') {
+    $tekst = $L === 'nl'
+      ? 'Open de vragenlijst op de website met de knop hieronder. Vul daar je antwoorden in en verstuur ze op de website.'
+      : 'Open the questionnaire on the website using the button below. Fill in your answers there and send them on the website.';
+    return [
+      'tekst' => $tekst,
+      'markup' => ['inline_keyboard' => [
+        [['text' => $K['open'], 'url' => $openUrl], ['text' => $K['taak'], 'callback_data' => 'z:taak']],
+        [['text' => $K['gevaar'], 'callback_data' => 'z:gevaar']]
+      ]]
+    ];
+  }
+
+  if ($soort === 'gegevens_wissen') {
+    $tekst = $L === 'nl'
+      ? 'Wil je dat Zuri jouw gegevens meteen wist? Tik op Hulp en daarna op Wis mijn gegevens. Je kunt daarna alleen terug met een nieuwe uitnodiging van John.'
+      : 'Want Zuri to delete your data right away? Tap Help and then Delete my data. After that you will need a new invitation from John to return.';
+    return [
+      'tekst' => $tekst,
+      'markup' => ['inline_keyboard' => [
+        [['text' => $K['hulp'], 'callback_data' => 'z:hulp']],
+        [['text' => $K['gevaar'], 'callback_data' => 'z:gevaar']]
+      ]]
+    ];
+  }
+
   // klaar_verstuurd
   $tekst = $L === 'nl'
     ? 'Mooi werk. Tik hieronder op Afvinken om je stap af te vinken. Heb je de vragenlijst op de website verstuurd? John bekijkt je resultaat.'
