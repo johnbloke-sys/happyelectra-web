@@ -349,6 +349,11 @@ def ontwerpen(browser, basis, woorden, fotos, snel):
                     meet(p, plek, woorden)
                     if p.locator('progress').evaluate('e=>[e.value,e.max]') != [stap, 8]:
                         fout(plek, 'onverwachte stap')
+                    if 2 <= stap <= 4:
+                        link = p.locator('article a.model')
+                        doel = f'../3d.html?lang={taal}&ontwerp={"ABC"[stap-2]}&stad={stad}#was'
+                        if link.count() != 1 or link.get_attribute('href') != doel:
+                            fout(plek, 'verkeerde 3D-link')
                     if stap in range(2, 7):
                         munt = p.evaluate("s=>s?HE_STEDEN.lijst[s].munt:'€'", stad)
                         if not p.evaluate("""m=>[...document.querySelectorAll('section')].every(s=>

@@ -1,5 +1,6 @@
 'use strict';
 const teksten = {
+ model:['Bekijk in 3D','View in 3D','Voir en 3D','Ver en 3D','Angalia kwa 3D'],
  home:['Hele website','Full website','Site complet','Sitio completo','Tovuti nzima'],
  titel:['Drie ontwerpen van de wasmachine','Three washing machine designs','Trois modèles de lave-linge','Tres diseños de lavadora','Miundo mitatu ya mashine ya kufulia'],
  status:['Er is nog niets gekozen.','No design has been chosen.','Aucun modèle n’est retenu.','Aún no se ha elegido un diseño.','Bado hatujachagua muundo.'],
