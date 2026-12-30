@@ -11846,11 +11846,33 @@ const view=document.getElementById("view"); if(SHOT){ view.style.height="100vh";
 const scene=new THREE.Scene(); if(!SHOT) scene.background=new THREE.Color(0xf6f3ec);
 const cam=new THREE.PerspectiveCamera(32,1,10,60000);
 /* 0.255: lukt 3D niet op dit toestel, dan een duidelijke melding in plaats van een leeg vak */
-let _ok=false; try{ const _t=document.createElement("canvas"); _ok=!!(_t.getContext("webgl2")||_t.getContext("webgl")); }catch(_){}
-if(!_ok){ const _l=(window.__LANG||new URLSearchParams(location.search).get("lang")||"nl"), _m=_l==="nl"?["Dit toestel kan de 3D-tekening nu niet laten zien.","Sluit andere apps of vensters en probeer het opnieuw, of open de site in Chrome of Safari.","Probeer opnieuw"]:["This device cannot show the 3D drawing right now.","Close other apps or windows and try again, or open the site in Chrome or Safari.","Try again"];
- const _d=document.createElement("div"); _d.setAttribute("role","status"); _d.style.cssText="position:fixed;inset:0;z-index:99;background:#fff;color:#1d2433;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;font:600 18px/1.5 system-ui,sans-serif";
- _d.innerHTML="<b>"+_m[0]+"</b><span style='font-weight:400'>"+_m[1]+"</span><button type='button' style='min-height:48px;padding:8px 20px;border:2px solid #2a3a8f;border-radius:12px;background:#fff;font:inherit;color:inherit'>"+_m[2]+"</button>"; _d.querySelector("button").onclick=()=>location.reload(); document.body.appendChild(_d); }
-const ren=new THREE.WebGLRenderer({antialias:true,alpha:!!SHOT,preserveDrawingBuffer:!!SHOT}); ren.setPixelRatio(SHOT?1:Math.min(2,window.devicePixelRatio||1)); if(SHOT) ren.setClearColor(0x000000,0);
+let ren;
+try {
+ const canvas=document.createElement("canvas");
+ const context=canvas.getContext("webgl2",{antialias:true,alpha:!!SHOT,preserveDrawingBuffer:!!SHOT})||canvas.getContext("webgl",{antialias:true,alpha:!!SHOT,preserveDrawingBuffer:!!SHOT});
+ if(!context) throw Error();
+ ren=new THREE.WebGLRenderer({canvas,context,alpha:!!SHOT,preserveDrawingBuffer:!!SHOT});
+} catch {
+ const l=LG3(), k=window.__H||location.hash.slice(1);
+ const machine=["pers","naai","besch","start","prem","kist","tap"].includes(k)?k:"was";
+ const [msg,plan,retry]=({
+  nl:["3D werkt nu niet.","Deze machine moeten we nog bouwen.","Probeer opnieuw"],
+  fr:["La vue 3D est indisponible.","Il reste à construire cette machine.","Réessayer"],
+  es:["La vista 3D no está disponible.","Aún tenemos que construir esta máquina.","Volver a intentar"],
+  sw:["Mwonekano wa 3D haupatikani.","Bado tunahitaji kujenga mashine hii.","Jaribu tena"]
+ })[l==="su"?"fr":l]||["3D is unavailable.","We still need to build this machine.","Try again"];
+ const box=document.createElement("main"), img=new Image(), button=document.createElement("button");
+ box.style.cssText="text-align:center;padding:16px;overflow:auto;max-height:90vh";
+ img.src="img/3d/"+machine+".webp";
+ img.style.cssText="display:block;margin:auto;max-width:100%;height:45vh;object-fit:contain";
+ button.textContent=retry;
+ button.style.cssText="display:block;min-height:48px;margin:16px auto";
+ button.onclick=()=>location.reload();
+ box.append(msg,img,["was","pers","naai","tap","kist"].includes(machine)?plan:"",button);
+ document.body.replaceChildren(box);
+ return;
+}
+ ren.setPixelRatio(SHOT?1:Math.min(2,window.devicePixelRatio||1)); if(SHOT) ren.setClearColor(0x000000,0);
 view.appendChild(ren.domElement);
 scene.add(new THREE.HemisphereLight(0xffffff,0xb8a98e,1.15)); const sun=new THREE.DirectionalLight(0xffffff,0.55); sun.position.set(1200,2600,1800); scene.add(sun);
 let grid=new THREE.GridHelper(8000,80,0xc9c1ae,0xe2dccd); scene.add(grid);
