@@ -1,0 +1,33 @@
+:root{color-scheme:light dark;--papier:#f6f3ec;--kaart:#fff;--inkt:#1b2350;--lijn:#ccd1db;--klein:#50596e;--zon:#fff0c7;--blauw:#e2eef8}
+@media(prefers-color-scheme:dark){
+ :root{--papier:#141a2c;--kaart:#202a43;--inkt:#f1f3fc;--lijn:#52617d;--klein:#cad3e9;--zon:#41341e;--blauw:#233956}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papier);color:var(--inkt);font:17px/1.45 system-ui,sans-serif}
+header{background:#1b2350;color:white;font-weight:750}
+header div,main{max-width:680px;margin:auto;padding:14px 16px}
+header div,.balk,nav,.rij{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+header span{color:#ffcb54}
+.status{background:var(--zon);padding:10px 14px;border-left:4px solid #e0a019;border-radius:6px;margin:0 0 12px;font-size:15px}
+.status strong,small{display:block}
+.balk,small,footer,figcaption{font-size:14px;color:var(--klein)}
+button,select{min-height:44px;padding:8px 12px;border:1px solid var(--lijn);border-radius:12px;background:var(--kaart);font:inherit;color:var(--inkt);cursor:pointer}
+select{margin-left:4px}
+progress{width:100%;height:7px;accent-color:#c5870c}
+h1{font-size:clamp(23px,5vw,30px);line-height:1.15;margin:14px 0}
+h1:focus{outline:none}
+h2{font-size:18px;margin:16px 0 4px}
+p,figure{margin:0 0 12px}
+figure{text-align:center}
+svg{display:block;width:100%;height:145px;background:var(--blauw);border-radius:15px;margin-bottom:4px}
+section{padding:10px 14px;margin:10px 0;background:var(--kaart);border:1px solid var(--lijn);border-radius:14px}
+section h2{margin:0 0 4px}
+.rij{padding:6px 0;font-size:16px}
+.rij+.rij,section+small{border-top:1px solid var(--lijn)}
+.rij b{font-variant-numeric:tabular-nums}
+nav{margin:20px 0 12px}
+button{flex:1;font-weight:700;min-height:50px}
+#verder{background:#ffbf35;color:#192041;border-color:#c78d10}
+footer{text-align:center}
+li{margin-bottom:10px}
+@media(min-width:640px){.naast{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.naast section{margin:0}.naast .rij{display:block}.naast b{display:block}}
