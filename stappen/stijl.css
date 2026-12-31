@@ -1,0 +1,37 @@
+:root{color-scheme:light dark;--papier:#f6f3ec;--kaart:#fff;--inkt:#1b2350;--lijn:#ccd1db;--klein:#50596e;--zon:#fff0c7;--blauw:#e2eef8;--accent:#ffbf35;--accent-inkt:#192041;--accent-lijn:#c78d10;--groen:#1f6f43;--groen-bg:#e4f4eb}
+@media(prefers-color-scheme:dark){
+ :root{--papier:#141a2c;--kaart:#202a43;--inkt:#f1f3fc;--lijn:#52617d;--klein:#cad3e9;--zon:#41341e;--blauw:#233956;--groen:#8be0b0;--groen-bg:#1b382a}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papier);color:var(--inkt);font:17px/1.45 system-ui,sans-serif;overflow-wrap:anywhere}
+header{background:#1b2350;color:#fff;font-weight:750}
+header div,main{max-width:680px;margin:auto;padding:14px 16px}
+header div,.rij,.kop-rij{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header a{color:#ffcb54;display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+header a:hover,header a:focus-visible{text-decoration:underline}
+.status{background:var(--zon);padding:10px 14px;border-left:4px solid #e0a019;border-radius:8px;margin:0 0 14px;font-size:15px}
+.status strong{display:block;margin-bottom:2px}
+.kaart{background:var(--kaart);border:1px solid var(--lijn);border-radius:14px;padding:16px;margin:0 0 14px}
+.kaart.hoofd{border-width:2px;border-color:var(--accent-lijn)}
+.label{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--klein);margin:0 0 4px}
+h1{font-size:clamp(22px,5vw,28px);line-height:1.2;margin:0 0 8px}
+h2{font-size:18px;line-height:1.25;margin:0 0 8px}
+p{margin:0 0 12px}
+.bedrag{font-size:clamp(28px,6vw,36px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1;margin:4px 0 10px}
+.bedrag-klein{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.rij{padding:8px 0;font-size:16px;border-top:1px solid var(--lijn)}
+.rij:first-of-type{margin-top:8px}
+.rij b{font-variant-numeric:tabular-nums}
+.klein{font-size:14px;color:var(--klein);margin:8px 0 0}
+.knop{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:10px 16px;border-radius:12px;border:1px solid var(--accent-lijn);background:var(--accent);color:var(--accent-inkt);font:inherit;font-weight:700;cursor:pointer;margin-top:10px}
+.knop.licht{background:var(--kaart);color:var(--inkt);border-color:var(--lijn)}
+.lijst{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.stap-item{background:var(--kaart);border:1px solid var(--lijn);border-radius:12px;padding:12px 14px}
+.stap-item.actief{border-color:var(--accent-lijn);border-width:2px}
+.stap-item.klaar{background:var(--groen-bg);border-color:var(--groen)}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--blauw);color:var(--inkt)}
+.stap-item.klaar .badge{background:var(--groen);color:#fff}
+.stap-item.actief .badge{background:var(--accent);color:var(--accent-inkt)}
+.details{font-size:14px;color:var(--klein);margin:6px 0 0}
+footer{font-size:14px;color:var(--klein);text-align:center;margin:18px 0 8px}
+[hidden]{display:none !important}
