@@ -7675,7 +7675,8 @@ setTimeout(draw,400);
               if(t&&!t.disabled){ if(hervat&&huidig.role===rol) window.__wash.verder(); else t.click(); }
               setTimeout(function(){
                 var rd=document.getElementById('roledia');
-                if((!rd||rd.hidden)&&window.__roleIntro) window.__roleIntro();
+                // Bij snel doortikken heeft de bezoeker de inleiding al gesloten.
+                if((!snelStart||!document.body.classList.contains('focuson'))&&(!rd||rd.hidden)&&window.__roleIntro) window.__roleIntro();
                 setTitle(resolve(cur()));
               },80);
             } finally { routing=pr3; }
