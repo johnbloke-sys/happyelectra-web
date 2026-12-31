@@ -40,14 +40,16 @@ foreach (json_decode(file_get_contents(__DIR__ . '/../kennis/kern.json'), true) 
   t(!preg_match('/(sluit .{0,20}aan op|schroef|soldeer|GH₵|leverancier)/iu', $x['tekst']), 'bouwstap of prijs: ' . $x['titel']);
 }
 t(strpos(ak_huurprijs(), '0,69') !== false, 'huurprijs');
-// 11. Ama weet een technische vraag niet: dan biedt ze Kofi aan
-$srv = $map . '/nep.php'; file_put_contents($srv, '<?php header("Content-Type: application/json"); echo json_encode(["candidates"=>[["content"=>["parts"=>[["text"=>json_encode(["kind"=>"onbekend","proof"=>"","answer"=>"","unknown"=>"x","drawing"=>"geen","technical"=>strpos(file_get_contents("php://input"),"accu precies")!==false])]]]]]]);');
-$poort = 20000 + getmypid() % 20000; $pr = proc_open(['php', '-S', "127.0.0.1:$poort", $srv], [1 => ['file', '/dev/null', 'w'], 2 => ['file', '/dev/null', 'w']], $pp); usleep(700000); putenv("HE_AK_TEST=http://127.0.0.1:$poort");
+// 11. Ama weet een technische vraag niet: dan biedt ze Kofi aan (zonder netwerkverbinding, werkt ook in alles.py)
+$GLOBALS['AK_TEST_AI'] = function ($p) {
+  $js = json_encode($p, JSON_UNESCAPED_UNICODE);
+  return ['candidates' => [['content' => ['parts' => [['text' => json_encode(['kind' => 'onbekend', 'proof' => '', 'answer' => '', 'unknown' => 'x', 'drawing' => 'geen', 'technical' => strpos($js, 'accu precies') !== false])]]]]]];
+};
 $ses = []; $uid = 900; $r = akp_stel_bericht(['g'=>'x','t'=>'x'], 90000050, 'ama_warm', 'nl', 'Hoe lang gaat een accu precies mee bij hitte?', true, $ses, $uid);
 t(strpos($r['tekst'], 'Dat weet ik niet. Dit gaat over techniek. Kofi') !== false, 'aanbod Kofi: ' . $r['tekst']);
 $ses = []; $r = akp_stel_bericht(['g'=>'x','t'=>'x'], 90000051, 'ama_warm', 'nl', 'Wie won de wedstrijd?', true, $ses, $uid);
 t($r['tekst'] === ak_t()['ONB']['nl'], 'gewone onbekende vraag: ' . $r['tekst']);
-proc_terminate($pr); putenv('HE_AK_TEST');
+unset($GLOBALS['AK_TEST_AI']);
 // 12. De proef ziet een antwoord zonder prijs, en noemt niet-nagekeken geen goed
 $ok = ['oordeel' => 'goed', 'reden' => 'Vaste controle goed.'];
 t(akp_moet($ok, '0[,.]69', 'Wij verhuren alleen. Kies een stad op de site.', 'nl')['oordeel'] === 'fout', 'zonder prijs is fout');
