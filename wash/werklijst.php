@@ -7,12 +7,11 @@ function he_weekprompt($maand) { return "Je kijkt de site happyelectra.africa na
 /* 0.437 (John 30-12): taken op volgorde van belang. Eerst alles wat nodig is om Data Collectors veilig en zonder onnodige fouten te laten starten.
  * [code, wie, waar, titel, uitleg, en soms een zoekpatroon: heeft John zelf al zo'n taak gemaakt, dan krijgt die het volgnummer]. Wie: john = alleen John, zonder AI; samen = John met AI; claude = AI alleen; dc = Data Collector; bouwer = vakmens; anders = iemand anders.
  * Nieuwe volgorde? Verander 'op', dan verwerkt wash/beheer.php de lijst één keer. Geen namen van mensen: deze code is openbaar. */
-function he_prio() { return ['op' => '2026-12-31b', 'lijst' => [
+function he_prio() { return ['op' => '2026-12-31c', 'lijst' => [
   ['p-zelf', 'john', 'veld', 'Zelf één keer Data Collector spelen, op je eigen telefoon', 'Dit kan AI niet: een echte telefoon is nog nooit getest. Meld je aan, doe één tip over een binnenplaats en maak een foto. Schrijf op waar je twijfelt. Duurt ongeveer 20 minuten. Zeg erbij dat het een test is.'],
   ['p-betaal', 'john', 'veld', 'Proefbetaling doen: komt een klein bedrag goed aan?', 'Alleen jij mag betalen. Doe dit vóór de uitnodigingen. Begin met Kumasi en Kitale, daarna de andere steden. Noteer per stad de kosten en hoe lang het duurt.'],
   ['p-esy', 'samen', 'site', 'Esy aanzetten en zelf testen', 'Stap 1: maak in Telegram bij BotFather een nieuwe bot voor Esy. Stap 2: plak de sleutel hier bij Website, Esy. Nooit in de chat. Stap 3: tik op Esy aan. Stap 4: stel 10 vragen in het Nederlands of Engels. Schrijf foute antwoorden op en stuur ze aan Claude. Esy werkt zonder AI.', '/\besy\b.*(aan|test)|(aan|test).*\besy\b/iu'],
-  ['p-akproef', 'samen', 'site', 'Hele proef van Ama en Kofi: 31 december om 11.00 uur', 'Jij start de proef op dit dashboard. Stuur de uitslag aan Claude. Claude kijkt hem na en maakt taken van de fouten.'],
-  ['p-prijslijst', 'claude', 'veld', 'Prijslijsten voor Data Collectors verbeteren en in de app zetten', 'De nieuwe lijst van Neon is af: 237 regels in vijf talen. Codex zet hem nu in de app, in rondes met een eigen vergoeding. De prijstaken blijven dicht tot dit klaar is.'],
+  ['p-akproef', 'samen', 'site', 'Hele proef van Ama en Kofi: kan nu', 'Website, Ama en Kofi. Tik op Deel 1, Losse vragen. Kopieer de uitslag en stuur hem aan Claude. Doe daarna pas Deel 2, Gesprekken: een nieuwe proef wist de vorige uitslag. Claude kijkt hem na en maakt taken van de fouten.'],
   ['p-testers', 'samen', 'veld', 'Testers uitnodigen in alle 8 steden, twee per stad', 'De berichten staan klaar bij Berichten, Testers: in het Engels en in het Frans. Jij verstuurt ze. Doe eerst de proefbetaling. Open zijn: tips over binnenplaatsen, tips over naai-ateliers en bezoek aan een binnenplaats.'],
   ['p-zurikort', 'samen', 'site', 'Zuri: kleine proef doen en haar AI aanzetten', 'Website, dan Zuri. Tik op Start kleine Zuri-proef. Is het goed, tik dan op AI van Zuri aan. Twijfel je, stuur de uitslag dan eerst aan Claude.'],
   ['p-zuriopen', 'samen', 'site', 'Zuri openzetten voor bezoekers', 'Website, Zuri. Tik op Open voor bezoekers aan. Probeer het dan zelf met een ander Telegram-account. Geef daarna de naam van de bot aan Claude, dan komt er een knop op de site.'],
@@ -27,6 +26,7 @@ function he_prio() { return ['op' => '2026-12-31b', 'lijst' => [
   ['p-foto', 'john', 'site', 'Goede foto van jezelf maken', 'Voor WhatsApp Business en voor Leer John kennen. Mensen vertrouwen een echt gezicht meer.'],
   ['p-kopie', 'john', 'veilig', 'Reservekopie van het Google-bestand maken', 'Bestand, Kopie maken, datum in de naam. Alles staat in dat ene bestand. Elke week.'],
  ], 'klaar' => [
+  ['p-prijslijst', 'claude', 'veld', 'Prijslijsten voor Data Collectors verbeteren en in de app zetten', 'De nieuwe lijst van Neon is af: 237 regels in vijf talen. Hij staat in de app, in 16 rondes met een eigen vergoeding. De reis naar de markt telt één keer per dag. De prijstaken gaan per stad open bij 3 gekozen binnenplaatsen.'],
   ['p-route', 'claude', 'veld', 'De hele weg van een Data Collector testen, in 8 steden', 'Klaar in 0.438. In elke stad kan iemand beginnen met tips. Twee keer tikken geeft geen dubbele taak meer.'],
   ['k-zuribouw', 'claude', 'site', 'Zuri: proeftaak voor bezoekers bouwen', 'Klaar in 0.438. Jij zet hem open.'],
   ['k-experts', 'claude', 'site', 'Pagina voor vakmensen: Help ons kiezen', 'Live in 0.437, met tien keuzes.'],
@@ -38,7 +38,7 @@ function he_prio() { return ['op' => '2026-12-31b', 'lijst' => [
  ],
  /* oude taken die zeker klaar of vervallen zijn, op titel */
  'af' => '/^(versie 0\.\d+.*live zetten|ama en kofi (versie \d+ inlezen|aanzetten) in n8n)/iu']; }
-function he_werklijst() { return ['op' => '31 december 2026', 'v' => '0.441', 'lijst' => [
+function he_werklijst() { return ['op' => '31 december 2026', 'v' => '0.442', 'lijst' => [
   ['john', 'Jij: kan nu', [
     ['groet', 'Belangrijk: korte groet met beeld opnemen', 'Ongeveer 10 seconden, voor op de site. Later, maar niet vergeten. Eerst komt de foto op WhatsApp Business.'],
     ['fhtest', 'Filehelden laten testen op een telefoon', 'Vraag daarna: welk van de drie spellen wil je nog een keer doen? Wat snapte je niet? Bleef het beeld vloeiend?'],
