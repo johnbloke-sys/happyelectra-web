@@ -171,3 +171,28 @@ Object.assign(window.__TRL.fr,{
   "Sending…": "Envoi en cours…",
   "Not sent. Try again.": "Échec de l’envoi. Réessayez."
 });
+
+Object.assign(window.__TRL.fr, {
+  "This amount is for an older, more expensive design. We are recalculating it.": "Ce montant correspond à un ancien modèle plus cher. Nous le recalculons.",
+  "A #-litre drum turns in a low welded frame. One #-volt motor drives it. The solar panel goes on an existing roof by the compound.": "Un tambour de # litres tourne dans un cadre bas soudé. Un seul moteur de # volts le fait tourner. Le panneau solaire sera sur un toit existant près de la cour.",
+  "# Wp solar panel on the roof": "Panneau solaire de # Wc sur le toit",
+  "The roof owner must agree. We secure the panel with roof brackets.": "Il faut l’accord du propriétaire du toit. Nous fixons le panneau avec des supports de toiture.",
+  "Low welded frame": "Cadre bas soudé",
+  "We weld square steel tubes of # × # × # mm together. We bolt the frame to a concrete floor. A specialist still needs to check its strength.": "Nous soudons des tubes en acier de # × # × # mm. Nous boulonnons le cadre au sol en béton. Un spécialiste doit encore vérifier sa solidité.",
+  "One #-volt motor": "Un seul moteur de # volts",
+  "We start with one windscreen wiper motor. We can add a second if the test shows we need it.": "Nous commençons avec un moteur d’essuie-glace. Nous pourrons en ajouter un deuxième si l’essai en montre le besoin.",
+  "Four support wheels carry the drum.": "Quatre roues soutiennent le tambour.",
+  "The locked power box stays indoors at Mama’s home in a dry place.": "Le coffret électrique fermé à clé reste au sec chez la maman.",
+  "Fill the drum from a bucket or container next to the machine. A hose also works if the water pressure is high enough.": "Remplis le tambour avec un seau ou un bidon à côté de la machine. Un tuyau convient aussi si la pression suffit.",
+  "Water passes through a lint filter into an existing drain.": "L’eau passe par un filtre à peluches puis rejoint un caniveau existant.",
+  "Drain with lint filter": "Caniveau avec filtre à peluches",
+  "You work in pairs on the low welded frame, the drum, the Wet Clothes Press and the wiring. You learn to work with solar power.": "Vous travaillez à deux sur le cadre bas soudé, le tambour, la presse à linge humide et le câblage. Vous apprenez à utiliser l’énergie solaire.",
+  "We still need to build the washing machine. First we try the Wet Clothes Press. If that goes well, we build the washing machine.": "Il reste à construire la machine à laver. Nous essayons d’abord la presse à linge humide. Si tout se passe bien, nous construirons la machine.",
+  "Build in pairs on the low welded frame, drum, press and wiring — step by step per approved ticket. The Solar Sewing Hub needs builders too: panel on the roof, battery box and motors on sewing machines. That amount follows after the price checks.": "Construisez en binôme le cadre bas soudé, le tambour, la presse et le câblage — étape par étape par tâche approuvée. Le Hub Couture Solaire (modèle) a aussi besoin de constructeurs : panneau sur le toit, coffre à batterie et moteurs sur les machines à coudre. Ce montant suivra après les relevés de prix.",
+  "Tap to turn it in #D (~# MB).": "Touche pour faire tourner la machine en #D (~# Mo).",
+  "Weld the low frame and bolt it to the concrete floor": "Souder le cadre bas et le boulonner au sol en béton",
+  "Fit the drum, four support wheels, one motor and the guard": "Monter le tambour, les quatre roues, un moteur et le capot de protection",
+  "Fit the panel on an existing roof with the owner’s permission": "Installer le panneau sur un toit existant avec l’accord du propriétaire",
+  "Water": "Eau",
+  "Safety. You hold the key of the machine; nobody else starts it. Children keep away: all moving parts are behind a guard. In danger you press the red emergency stop. Remove the key. Wait for the drum to stop and secure it before draining.": "<b>Sécurité.</b> Tu gardes la clé de la machine. Éloigne les enfants. Un capot protège les pièces mobiles. En cas de danger, appuie sur le bouton rouge d’arrêt d’urgence. Retire la clé. Attends que le tambour s’arrête et bloque-le avant de le vider."
+});
