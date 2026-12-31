@@ -39,6 +39,23 @@ function openVraag(n) {
  id = null;
  toon();
 }
+function illustratie(ouder,n){
+ const vormen={
+  3:'<rect x="26" y="14" width="68" height="37" rx="10"/><ellipse cx="93" cy="32" rx="8" ry="18" fill="#a2dcff"/><path d="M45 14v37M72 14v37"/>',
+  4:'<path d="M12 56H110M12 56L95 8M50 56Q50 45 45 37" fill="none"/><rect x="30" y="27" width="65" height="24" rx="6" transform="rotate(-30 30 51)"/>',
+  6:'<path d="M23 12H44V47H103V58H23Z"/><circle cx="34" cy="32" r="7" fill="#ffc340"/>',
+  7:'<path d="M10 44H110V59H10Z" fill="#bbc6d0"/><path d="M51 6H69V34H92V44H28V34H51Z"/><path d="M37 27V54M83 27V54"/>',
+  8:'<path d="M10 57L60 23L110 57" fill="#edc598"/><path d="M10 50L60 16L52 5L2 39Z"/><path d="M19 28L27 39M36 16L44 27"/>',
+  9:'<path d="M13 21H52V32H13ZM52 26H84V45H74V36H52Z"/><path d="M63 45V60H96V45" fill="#54bfb2"/>'
+ };
+ if(!vormen[n])return;
+ const img=voeg(ouder,'img','');
+ img.alt='';
+ img.width=96;
+ img.height=52;
+ img.style.maxWidth='100%';
+ img.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 65"><g stroke="#223759" stroke-width="3" fill="#498bd0" stroke-linejoin="round">'+vormen[n]+'</g></svg>');
+}
 function toon() {
  artikel.replaceChildren();
  nav.replaceChildren();
@@ -53,6 +70,7 @@ function toon() {
   vragen.forEach((v,n) => {
    const b = knop(groep,'',()=>openVraag(n));
    voeg(b,'b',n+1);
+   illustratie(b,n);
    voeg(b,'span',v[i].split('|')[0]);
   });
   return;
@@ -61,6 +79,7 @@ function toon() {
   voeg(artikel,'p',t[22],'status');
   return;
  }
+ if(stap<=2)illustratie(artikel,nr);
  const balk = voeg(artikel,'progress','');
  balk.max = 8;
  balk.value = stap;
