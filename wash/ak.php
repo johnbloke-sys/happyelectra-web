@@ -455,7 +455,9 @@ function ak_test($n) { $b = (string)getenv($n); return strpos($b, 'http://127.0.
 function ak_gemini($sleutel, $p, $proef = false, $model = null) {
   $model = $model ?? $GLOBALS['AK_PROEF']['model'] ?? ak_model();
   if (!in_array($model, AK_MODELLEN, true)) return ['code'=>400];
-  if (!empty($GLOBALS['AK_PROEF'])) $GLOBALS['AK_PROEF']['gc'] = (int)($GLOBALS['AK_PROEF']['gc'] ?? 0) + 1; $b = ak_test('HE_AK_TEST') ?: 'https://generativelanguage.googleapis.com'; $js = json_encode($p, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+  if (!empty($GLOBALS['AK_PROEF'])) $GLOBALS['AK_PROEF']['gc'] = (int)($GLOBALS['AK_PROEF']['gc'] ?? 0) + 1;
+  if (PHP_SAPI === 'cli' && !empty($GLOBALS['AK_TEST_AI']) && is_callable($GLOBALS['AK_TEST_AI'])) return ($GLOBALS['AK_TEST_AI'])($p, $model);
+  $b = ak_test('HE_AK_TEST') ?: 'https://generativelanguage.googleapis.com'; $js = json_encode($p, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
   for ($i = 0; $i < 2; $i++) { $r = ak_web($b . '/v1beta/models/' . $model . ':generateContent', ['Content-Type: application/json', 'x-goog-api-key: ' . $sleutel], $js, 45); if ($proef || !empty($GLOBALS['AK_PROEF']) || $r[0] === 200 || ($r[0] !== 429 && $r[0] < 500 && $r[0] !== 0)) break; if ($i === 0) usleep(1500000); }
   $j = $r[0] === 200 ? json_decode($r[1], true) : null;
   if (is_array($j) && !ak_test('HE_AK_TEST')) {
