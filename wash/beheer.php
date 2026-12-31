@@ -18,7 +18,7 @@ $SEIN = []; // seintje naar de telefoon van John, na het antwoord
 register_shutdown_function(function () {
   global $SEIN; if (!$SEIN || !is_file(__DIR__ . '/alarm.php')) return;
   if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
-  require_once __DIR__ . '/alarm.php'; foreach ($SEIN as $k => $t) he_alarm($k, $t);
+  require_once __DIR__ . '/alarm.php'; foreach ($SEIN as $k => $t) he_alarm($k, $t, $k === 'in' ? 0 : 21600);
 });
 function hb_slot() { global $db, $SEIN; $n = 0; foreach ($db['fout'] as $x) if ($x[0] > time() - 86400) $n++; if ($n >= 5) $SEIN['slot'] = 'Iemand probeert in te loggen op je dashboard. Er waren ' . $n . ' foute pogingen in 24 uur.'; }
 
@@ -89,7 +89,7 @@ foreach ($db['sess'] as $k => $t) if ($t < time() - HB_DAGEN * 86400) unset($db[
 $host = strtolower((string)preg_replace('/:\d+$/', '', isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : ''));
 $lokaal = in_array($host, ['localhost', '127.0.0.1'], true);
 function hb_koek($v, $tot) { global $lokaal; setcookie('he_beheer', $v, ['expires' => $tot, 'path' => '/wash/', 'secure' => !$lokaal, 'httponly' => true, 'samesite' => 'Strict']); }
-function hb_binnen() { global $db; $t = bin2hex(random_bytes(32)); $db['sess'][hash('sha256', $t)] = time(); if (count($db['sess']) > 10) { asort($db['sess']); $db['sess'] = array_slice($db['sess'], -10, null, true); } $db['in'][] = time(); $db['in'] = array_slice($db['in'], -30); hb_bewaar(); hb_koek($t, time() + HB_DAGEN * 86400); }
+function hb_binnen() { global $db; $t = bin2hex(random_bytes(32)); $db['sess'][hash('sha256', $t)] = time(); if (count($db['sess']) > 10) { asort($db['sess']); $db['sess'] = array_slice($db['sess'], -10, null, true); } $db['in'][] = time(); $db['in'] = array_slice($db['in'], -30); hb_bewaar(); $GLOBALS['SEIN']['in'] = 'Er is net ingelogd op je werkplaats. Was jij dat niet? Ga naar Website, Jouw toegang, en tik op Overal uitloggen. Kies daarna een ander wachtwoord.'; hb_koek($t, time() + HB_DAGEN * 86400); }
 $tok = isset($_COOKIE['he_beheer']) && is_string($_COOKIE['he_beheer']) ? hash('sha256', $_COOKIE['he_beheer']) : '';
 $binnen = $tok !== '' && isset($db['sess'][$tok]);
 $start = $db['som'] !== START_SOM; // startcode nog niet gebruikt
@@ -482,15 +482,15 @@ function hb_taak($x, $oud = null) {
   $kies = function ($k, $l, $d) use ($x) { return isset($x[$k]) && in_array($x[$k], $l, true) ? $x[$k] : $d; };
   $s = $kies('s', [0, 1, 2], 0); $nu = time();
   return ['i' => $oud ? $oud['i'] : bin2hex(random_bytes(6)), 't' => $t, 'u' => hb_tekst(isset($x['u']) ? $x['u'] : '', 800), 'w' => $kies('w', ['john', 'samen', 'claude', 'dc', 'bouwer', 'anders'], 'john'),
-    'h' => $kies('h', ['veilig', 'site', 'veld', 'bouw', 'anders'], 'anders'), 'p' => $kies('p', [0, 1], 0), 'f' => $kies('f', [0, 1], 0), 's' => $s, 'm' => $oud ? $oud['m'] : $nu, 'k' => $s === 2 ? ($oud && $oud['s'] === 2 ? $oud['k'] : $nu) : 0,
-    'r' => $oud && isset($oud['r']) ? (int)$oud['r'] : 0, 'c' => $oud && isset($oud['c']) ? (string)$oud['c'] : ''];
+    'h' => $kies('h', ['veilig', 'site', 'veld', 'bouw', 'anders'], 'anders'), 'p' => $kies('p', [0, 1, 2], 1), 'f' => $kies('f', [0, 1], 0), 's' => $s, 'm' => $oud ? $oud['m'] : $nu, 'k' => $s === 2 ? ($oud && $oud['s'] === 2 ? $oud['k'] : $nu) : 0,
+    'r' => $oud && isset($oud['r']) ? (int)$oud['r'] : 0, 'c' => $oud && isset($oud['c']) ? (string)$oud['c'] : '', 'z' => $oud && !empty($oud['z']) ? 1 : 0];
 }
 if ($act === 'taak') {
   $id = isset($in['i']) && is_string($in['i']) ? $in['i'] : ''; $x = isset($in['taak']) && is_array($in['taak']) ? $in['taak'] : []; $n = -1;
   foreach ($db['taken'] as $j => $q) if ($q['i'] === $id) $n = $j;
   if ($id !== '' && $n < 0) hb_uit(['ok' => false, 'fout' => 'weg'], 404);
   if (!empty($in['weg'])) { if ($n >= 0) array_splice($db['taken'], $n, 1); }
-  else { $q = hb_taak($n >= 0 ? $x + $db['taken'][$n] : $x, $n >= 0 ? $db['taken'][$n] : null); if (!$q) hb_uit(['ok' => false, 'fout' => 'leeg'], 422); if ($n >= 0) $db['taken'][$n] = $q; elseif (count($db['taken']) < 1000) $db['taken'][] = $q; else hb_uit(['ok' => false, 'fout' => 'vol'], 422); }
+  else { $q = hb_taak($n >= 0 ? $x + $db['taken'][$n] : $x, $n >= 0 ? $db['taken'][$n] : null); if (!$q) hb_uit(['ok' => false, 'fout' => 'leeg'], 422); if ($n >= 0 && $q['p'] !== $db['taken'][$n]['p']) $q['z'] = 1; if ($n >= 0) $db['taken'][$n] = $q; elseif (count($db['taken']) < 1000) $db['taken'][] = $q; else hb_uit(['ok' => false, 'fout' => 'vol'], 422); }
   hb_bewaar(); hb_uit(['ok' => true, 'taken' => $db['taken']]);
 }
 if ($act === 'taken') { // meer tegelijk; een taak met dezelfde titel komt er niet dubbel in
@@ -663,6 +663,8 @@ if (empty($db['fase330'])) {
     if (preg_match('/\b(benader\w*|aanschrijven|uitnodig\w*|werven|gesprek(ken)?|interviews?|bellen|bel|loopgroep\w*|hardloopgroep\w*|atletiekclub\w*|kerk(en)?|moskee\w*|partners? zoeken|flyers?|promot\w*|verspreid\w*|vrienden)\b/iu', $x['t'])) $db['taken'][$i]['f'] = 1; }
   $db['fase330'] = 1; hb_bewaar();
 }
+/* 0.443 (John 31-12): drie niveaus. p = 2 hoog, 1 middel, 0 laag. Eén keer omzetten; daarna telt wat John zelf kiest (z = 1). */
+if (empty($db['p3'])) { foreach ($db['taken'] as $i => $x) $db['taken'][$i]['p'] = !empty($x['f']) ? 0 : (!empty($x['p']) ? 2 : (empty($x['c']) && empty($x['r']) && $x['m'] > 1798666800 ? 1 : 0)); $db['p3'] = 1; hb_bewaar(); }
 require_once __DIR__ . '/werklijst.php';
 /* 0.437 (John 30-12): taken op volgorde van belang. De lijst staat in werklijst.php. Elke nieuwe datum wordt één keer verwerkt. Wat John zelf afvinkte, blijft klaar. Niets wordt gewist. */
 $prio = he_prio();
@@ -678,7 +680,7 @@ if ((isset($db['prio']) ? $db['prio'] : '') !== $prio['op']) {
     if ($eigen === '' && $oud && strpos($oud['u'], 'Jouw taak: ') === 0 && ($e = strpos($oud['u'], "\n\n")) !== false) $x[4] = substr($oud['u'], 0, $e + 2) . $x[4]; // eigen tekst van John blijft staan
     if ($oud && $oud['s'] === 2) continue;
     if (!$oud && in_array($x[0], isset($db['prioweg']) ? $db['prioweg'] : [], true)) continue; // John wiste hem
-    $q = hb_taak(['t' => $x[3], 'u' => $x[4], 'w' => $x[1], 'h' => $x[2], 'p' => $nr < 5 ? 1 : 0, 's' => $oud ? $oud['s'] : 0, 'f' => 0], $oud); $q['r'] = $nr + 1; $q['c'] = $x[0];
+    $q = hb_taak(['t' => $x[3], 'u' => $x[4], 'w' => $x[1], 'h' => $x[2], 'p' => $oud && !empty($oud['z']) ? $oud['p'] : ($nr < $prio['hoog'] ? 2 : ($nr < $prio['middel'] ? 1 : 0)), 's' => $oud ? $oud['s'] : 0, 'f' => 0], $oud); $q['r'] = $nr + 1; $q['c'] = $x[0];
     if ($oud) $db['taken'][$i] = $q; elseif (count($db['taken']) < 1000) $db['taken'][] = $q; }
   foreach ($prio['klaar'] as $x) { $i = $zoek($x[0], $x[3]);
     if ($i < 0) { if (count($db['taken']) >= 1000) continue; $q = hb_taak(['t' => $x[3], 'u' => $x[4], 'w' => $x[1], 'h' => $x[2], 's' => 2]); $q['c'] = $x[0]; $db['taken'][] = $q; }

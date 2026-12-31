@@ -116,7 +116,9 @@ window.heRelatief=function(plek){
   giver:[3,4,7],giver_gh:[3,4,7],werk:[4,6],jong_gh:[4,6],jong_nl:[4,6]
  };
  const ids=groepen[plek];
- if(!heMod('relatief')||!ids||!['nl','en','tw'].includes(taal)) return '';
+ const stapTekst={nl:'Bekijk de volgende stap',fr:'Voir la prochaine étape',su:'Voir la prochaine étape',es:'Ver el próximo paso',sw:'Ona hatua inayofuata'}[taal]||'See the next step';
+ const stapKnop=plek==='giver'||plek==='giver_gh'?'<p><a class="actieknop" style="display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border-radius:999px;background:#ffca55;color:#1c2350;font-weight:700;text-decoration:none" href="stappen/?lang='+encodeURIComponent(taal)+'">'+stapTekst+'</a></p>':'';
+ if(!heMod('relatief')||!ids||!['nl','en','tw'].includes(taal)) return stapKnop;
  const nl=taal==='nl', t=(n,e)=>nl?n:e;
  const tekst=[
   t('Een groot bedrag, in kleine stappen','A large amount, in small steps'),
@@ -152,5 +154,6 @@ window.heRelatief=function(plek){
   regels.slice(0,tonen).map(alinea).join('')+
   (regels.length>tonen?'<details><summary style="min-height:44px;padding-inline:12px;cursor:pointer">'+t('Lees meer','Read more')+'</summary>'+
     regels.slice(tonen).map(alinea).join('')+'</details>':'')+
+  stapKnop+
   (plek==='details'?'<div id="he-teilkosten"></div>':'')+'</section>';
 };

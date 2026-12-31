@@ -71,18 +71,18 @@ window.STAPPEN_TALEN = {
     'Usafiri na maandalizi'
   ],
   schattingLagos: [
-    'Schatting met prijzen uit Lagos (ontwerp C). Bedragen zijn afgerond; vergoedingen voor mensen niet.',
-    'Estimate using prices from Lagos (design C). Costs are rounded; allowances for people are not.',
-    'Estimation avec des prix de Lagos (modèle C). Les coûts sont arrondis ; les indemnités pour les personnes ne le sont pas.',
-    'Estimación con precios de Lagos (diseño C). Los costos están redondeados; las compensaciones para personas no.',
-    'Makadirio kwa bei za Lagos (muundo C). Gharama zimekadiriwa; posho za watu hazijakadiriwa.'
+    'Schatting met prijzen uit Lagos (ontwerp 1). Bedragen zijn afgerond; vergoedingen voor mensen niet.',
+    'Estimate using prices from Lagos (design 1). Costs are rounded; allowances for people are not.',
+    'Estimation avec des prix de Lagos (modèle 1). Les coûts sont arrondis ; les indemnités pour les personnes ne le sont pas.',
+    'Estimación con precios de Lagos (diseño 1). Los costos están redondeados; las compensaciones para personas no.',
+    'Makadirio kwa bei za Lagos (muundo 1). Gharama zimekadiriwa; posho za watu hazijakadiriwa.'
   ],
   totaalKop: [
-    'Hele wasmachine (ontwerp C)',
-    'Complete washing machine (design C)',
-    'Machine à laver complète (modèle C)',
-    'Lavadora completa (diseño C)',
-    'Mashine kamili ya kufulia (muundo C)'
+    'Hele wasmachine (ontwerp 1)',
+    'Complete washing machine (design 1)',
+    'Machine à laver complète (modèle 1)',
+    'Lavadora completa (diseño 1)',
+    'Mashine kamili ya kufulia (muundo 1)'
   ],
   totaalRij: [
     'Geschat totaal (7 stappen)',
