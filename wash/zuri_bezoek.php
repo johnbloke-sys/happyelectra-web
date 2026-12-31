@@ -25,7 +25,7 @@ function zuri_bezoek_code($chat, $geheim = '') {
 
 function zuri_bezoek_dc_url($taal) {
   $L = bot_mensen_taal_ok($taal);
-  return 'https://happyelectra.africa/?lang=' . rawurlencode($L) . '#i-am-data-collector';
+  return 'https://happyelectra.africa/?lang=' . rawurlencode($L) . '#earn';
 }
 
 function zuri_bezoek_film_url($taal) {

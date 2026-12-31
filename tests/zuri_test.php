@@ -826,7 +826,7 @@ eis(stripos((string)$bS3['tekst'], 'Stap 3 van 3') !== false, 'Opdracht 105: sta
 
 $bKlaar = zuri_verwerk(['update_id' => ++$uid86, 'callback_query' => ['id' => 'cb105_kl', 'from' => ['id' => '99107', 'language_code' => 'nl'], 'message' => ['chat' => ['id' => '99107', 'type' => 'private']], 'data' => 'zb:klaar:geen']], $geheim, $nu + 206);
 $kJson = json_encode($bKlaar['markup']);
-eis(stripos((string)$bKlaar['tekst'], 'proeftaak') !== false && strpos($kJson, '#i-am-data-collector') !== false, 'Opdracht 105: afronding toont knop naar Data Collector worden');
+eis(stripos((string)$bKlaar['tekst'], 'proeftaak') !== false && strpos($kJson, '#earn') !== false, 'Opdracht 105: afronding toont knop naar Data Collector worden');
 
 // 4. Privacy: alleen onleesbare code, taal en voortgang; geen raw chat-id in bestand
 $dbB = bot_lees(ZURI_BEZOEK_BESTAND);

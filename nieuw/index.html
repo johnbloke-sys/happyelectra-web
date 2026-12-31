@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<script src="../interface/profiel.js?v=0.439"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b2350">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../icon-192.png">
+<title>Hi Happy Electra</title>
+<style>
+/* Rondje langs het nieuwe (John 31-12-2026): elk nieuw scherm echt openen, met één knop door naar het volgende.
+   De lijst komt uit mijlpalen.js: elke regel met een veld u (link) doet mee. */
+:root{color-scheme:light dark;--bg:#fdfbf7;--ink:#1e293b;--muted:#475569;--line:#cbd5e1;--knop:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14172a;--ink:#ecebf3;--muted:#b4b8cc;--line:#4a5180;--knop:#1c2038}}
+:root[data-theme="dark"]{--bg:#14172a;--ink:#ecebf3;--muted:#b4b8cc;--line:#4a5180;--knop:#1c2038}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;height:100dvh;background:var(--bg);color:var(--ink);font:16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header,nav{flex:none;width:100%;max-width:760px;margin:0 auto;padding:8px 12px}
+.rij{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rij span{font-size:14px;color:var(--muted);font-weight:600}
+h1{font-size:17px;line-height:1.3;margin:4px 0 2px;overflow-wrap:anywhere}
+h1:focus{outline:none}
+#vak{flex:1;min-height:0;border-top:2px solid var(--line);border-bottom:2px solid var(--line);background:var(--knop)}
+iframe{display:block;width:100%;height:100%;border:0}
+nav{display:flex;gap:10px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+button,.uit{min-height:48px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;background:var(--knop);color:var(--ink);font:700 16px/1.2 system-ui,sans-serif;cursor:pointer}
+.uit{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-size:15px}
+nav button{flex:1}
+#verder{background:#e0a019;border-color:#c5870c;color:#1b2350}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid #2a78d6;outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div class="rij"><span id="tel" role="status"></span><a class="uit" id="uit"></a></div><h1 id="kop" tabindex="-1"></h1></header>
+<div id="vak"></div>
+<nav><button type="button" id="terug"></button><button type="button" id="verder"></button></nav>
+<script src="../mijlpalen.js?v=0.439"></script>
+<script>
+(function(){
+ 'use strict';
+ if(window.self!==window.top){ window.top.location.replace(location.href); return; }
+ var q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase(); try{ q=q||localStorage.getItem('he_lang')||''; }catch(e){}
+ q=(q||navigator.language||'en').slice(0,2); if(!/^(nl|en|fr|es|sw|tw|su)$/.test(q)) q='en';
+ var l=q==='tw'?'en':q==='su'?'fr':q;
+ var T={nl:['Nieuw','van','Sluiten','Vorige','Volgende','Klaar'],en:['New','of','Close','Previous','Next','Done'],fr:['Nouveau','sur','Fermer','Précédent','Suivant','Terminé'],es:['Nuevo','de','Cerrar','Anterior','Siguiente','Listo'],sw:['Mpya','kati ya','Funga','Iliyopita','Inayofuata','Tayari']}[l];
+ var L=window.HE_NIEUW?window.HE_NIEUW():[], i=0, thuis='../?lang='+q, $=function(x){ return document.getElementById(x); };
+ document.documentElement.lang=l; $('uit').href=thuis; $('uit').textContent=T[2]; $('terug').textContent='◀ '+T[3];
+ if(!L.length){ location.replace(thuis); return; }
+ try{ i=Math.min(L.length-1,Math.max(0,+sessionStorage.getItem('he_nieuw_stap')||0)); }catch(e){}
+ function toon(f){
+  var x=L[i], d=new Date(x.d+'T12:00:00'), u=x.u.split('#'), k=document.createElement('iframe');
+  $('tel').textContent=T[0]+' '+(i+1)+' '+T[1]+' '+L.length+' · '+d.toLocaleDateString(l,{day:'numeric',month:'long'});
+  $('kop').textContent=x[l]||x.en; document.title=(x[l]||x.en)+' · Hi Happy Electra';
+  k.title=x[l]||x.en; k.src='../'+u[0]+(u[0].indexOf('?')<0?'?':'&')+'lang='+q+(u[1]?'#'+u[1]:'');
+  $('vak').textContent=''; $('vak').appendChild(k); /* steeds een nieuw venster: zo groeit de geschiedenis van de browser niet */
+  $('terug').disabled=i===0; $('verder').textContent=i===L.length-1?T[5]:T[4]+' ▶';
+  try{ sessionStorage.setItem('he_nieuw_stap',i); }catch(e){}
+  if(f) $('kop').focus();
+ }
+ $('terug').onclick=function(){ if(i>0){ i--; toon(true); } };
+ $('verder').onclick=function(){ if(i<L.length-1){ i++; toon(true); return; } try{ sessionStorage.removeItem('he_nieuw_stap'); }catch(e){} location.href=thuis; };
+ $('uit').onclick=function(){ try{ sessionStorage.removeItem('he_nieuw_stap'); }catch(e){} };
+ toon();
+})();
+</script>
+</body>
+</html>

@@ -7,13 +7,13 @@ function he_weekprompt($maand) { return "Je kijkt de site happyelectra.africa na
 /* 0.437 (John 30-12): taken op volgorde van belang. Eerst alles wat nodig is om Data Collectors veilig en zonder onnodige fouten te laten starten.
  * [code, wie, waar, titel, uitleg, en soms een zoekpatroon: heeft John zelf al zo'n taak gemaakt, dan krijgt die het volgnummer]. Wie: john = alleen John, zonder AI; samen = John met AI; claude = AI alleen; dc = Data Collector; bouwer = vakmens; anders = iemand anders.
  * Nieuwe volgorde? Verander 'op', dan verwerkt wash/beheer.php de lijst één keer. Geen namen van mensen: deze code is openbaar. */
-function he_prio() { return ['op' => '2026-12-31a', 'lijst' => [
+function he_prio() { return ['op' => '2026-12-31b', 'lijst' => [
   ['p-zelf', 'john', 'veld', 'Zelf één keer Data Collector spelen, op je eigen telefoon', 'Dit kan AI niet: een echte telefoon is nog nooit getest. Meld je aan, doe één tip over een binnenplaats en maak een foto. Schrijf op waar je twijfelt. Duurt ongeveer 20 minuten. Zeg erbij dat het een test is.'],
   ['p-betaal', 'john', 'veld', 'Proefbetaling doen: komt een klein bedrag goed aan?', 'Alleen jij mag betalen. Doe dit vóór de uitnodigingen. Begin met Kumasi en Kitale, daarna de andere steden. Noteer per stad de kosten en hoe lang het duurt.'],
   ['p-esy', 'samen', 'site', 'Esy aanzetten en zelf testen', 'Stap 1: maak in Telegram bij BotFather een nieuwe bot voor Esy. Stap 2: plak de sleutel hier bij Website, Esy. Nooit in de chat. Stap 3: tik op Esy aan. Stap 4: stel 10 vragen in het Nederlands of Engels. Schrijf foute antwoorden op en stuur ze aan Claude. Esy werkt zonder AI.', '/\besy\b.*(aan|test)|(aan|test).*\besy\b/iu'],
   ['p-akproef', 'samen', 'site', 'Hele proef van Ama en Kofi: 31 december om 11.00 uur', 'Jij start de proef op dit dashboard. Stuur de uitslag aan Claude. Claude kijkt hem na en maakt taken van de fouten.'],
-  ['p-prijslijst', 'claude', 'veld', 'Prijslijsten voor Data Collectors verbeteren en in de app zetten', 'Neon en Codex. De nieuwe lijst is er, maar de Engelse en Franse teksten zijn nog niet goed en sommige taken duren te lang. De prijstaken blijven dicht tot dit klaar is.'],
-  ['p-testers', 'samen', 'veld', 'Testers uitnodigen in alle 8 steden', 'Claude schreef het bericht, jij verstuurt het. Doe eerst de proefbetaling. Begin met één of twee mensen per stad. Open zijn: tips over binnenplaatsen, tips over naai-ateliers en bezoek aan een binnenplaats.'],
+  ['p-prijslijst', 'claude', 'veld', 'Prijslijsten voor Data Collectors verbeteren en in de app zetten', 'De nieuwe lijst van Neon is af: 237 regels in vijf talen. Codex zet hem nu in de app, in rondes met een eigen vergoeding. De prijstaken blijven dicht tot dit klaar is.'],
+  ['p-testers', 'samen', 'veld', 'Testers uitnodigen in alle 8 steden, twee per stad', 'De berichten staan klaar bij Berichten, Testers: in het Engels en in het Frans. Jij verstuurt ze. Doe eerst de proefbetaling. Open zijn: tips over binnenplaatsen, tips over naai-ateliers en bezoek aan een binnenplaats.'],
   ['p-zurikort', 'samen', 'site', 'Zuri: kleine proef doen en haar AI aanzetten', 'Website, dan Zuri. Tik op Start kleine Zuri-proef. Is het goed, tik dan op AI van Zuri aan. Twijfel je, stuur de uitslag dan eerst aan Claude.'],
   ['p-zuriopen', 'samen', 'site', 'Zuri openzetten voor bezoekers', 'Website, Zuri. Tik op Open voor bezoekers aan. Probeer het dan zelf met een ander Telegram-account. Geef daarna de naam van de bot aan Claude, dan komt er een knop op de site.'],
   ['p-expertlink', 'john', 'veld', 'De pagina Help ons kiezen aan 5 vakmensen sturen', 'Kies zelf wie je kent: een elektricien, een metaalbewerker of een constructeur. Link: happyelectra.africa/experts. Hun advies komt binnen bij Binnen.'],
@@ -38,7 +38,7 @@ function he_prio() { return ['op' => '2026-12-31a', 'lijst' => [
  ],
  /* oude taken die zeker klaar of vervallen zijn, op titel */
  'af' => '/^(versie 0\.\d+.*live zetten|ama en kofi (versie \d+ inlezen|aanzetten) in n8n)/iu']; }
-function he_werklijst() { return ['op' => '31 december 2026', 'v' => '0.438', 'lijst' => [
+function he_werklijst() { return ['op' => '31 december 2026', 'v' => '0.439', 'lijst' => [
   ['john', 'Jij: kan nu', [
     ['groet', 'Belangrijk: korte groet met beeld opnemen', 'Ongeveer 10 seconden, voor op de site. Later, maar niet vergeten. Eerst komt de foto op WhatsApp Business.'],
     ['fhtest', 'Filehelden laten testen op een telefoon', 'Vraag daarna: welk van de drie spellen wil je nog een keer doen? Wat snapte je niet? Bleef het beeld vloeiend?'],
@@ -148,6 +148,7 @@ function he_werklijst() { return ['op' => '31 december 2026', 'v' => '0.438', 'l
   ['privacy6', 'Oude gegevens weghalen', 'm1', 'Elke eerste maandag. Op de site staat dat we namen, telefoonnummers en foto\'s tot 6 maanden na het laatste contact bewaren.', 'Haal namen, telefoonnummers en foto\'s weg van mensen die 6 maanden niets lieten horen. Kijk in de Sheet met antwoorden, bij de foto\'s en in de reservekopie op de server. Weet je niet hoe? Vraag het Claude.', ''],
   ['regelsai', 'Regels en kosten van Google AI nakijken', 90, 'Elke 3 maanden. Regels en prijzen veranderen.', 'Vraag Claude: klopt nog wat in 04.29 en 04.31 staat over Google AI?', ''],
 ], 'vgl' => [
+  ['rondje439', 'Knop: bekijk het nieuwe, stap voor stap', 'Onderaan het startscherm bij Wat is er nieuw?. De knop opent elk nieuw scherm van de laatste 3 dagen.', 'rondje439', '', '', 'nieuw'],
   ['eigen438', 'Je eigen taken staan nu bovenaan', 'Maak je zelf een taak, dan staat hij bij Zelf toegevoegd. Eerst zat hij dichtgevouwen onderaan.', 'taken437', '', '', 'nieuw'],
   ['experts437', 'Nieuwe pagina: Help ons kiezen (voor vakmensen)', 'Tien lastige keuzes, zoals aardlek, aarde en kantelen of niet. Vakmensen geven hun oordeel, zonder naam. Je leest het bij Binnen.', 'experts437', '../experts/?lang=nl', '', 'nieuw'],
   ['vier437', 'Vier ontwerpen van de wasmachine', 'Ook de kantelbare ton staat er nu bij, met kosten per stad en een eigen tekening in 3D.', 'vier437', '../scenarios/?lang=nl', '', 'nieuw'],

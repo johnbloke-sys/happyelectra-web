@@ -668,6 +668,7 @@ if ((isset($db['prio']) ? $db['prio'] : '') !== $prio['op']) {
       if ($i >= 0 && $db['taken'][$i]['s'] !== 2) { array_splice($db['taken'], $i, 1); if ($j > $i) $j--; }
       $i = $j; break; }
     $x[4] = $eigen . $x[4]; $oud = $i >= 0 ? $db['taken'][$i] : null;
+    if ($eigen === '' && $oud && strpos($oud['u'], 'Jouw taak: ') === 0 && ($e = strpos($oud['u'], "\n\n")) !== false) $x[4] = substr($oud['u'], 0, $e + 2) . $x[4]; // eigen tekst van John blijft staan
     if ($oud && $oud['s'] === 2) continue;
     if (!$oud && in_array($x[0], isset($db['prioweg']) ? $db['prioweg'] : [], true)) continue; // John wiste hem
     $q = hb_taak(['t' => $x[3], 'u' => $x[4], 'w' => $x[1], 'h' => $x[2], 'p' => $nr < 5 ? 1 : 0, 's' => $oud ? $oud['s'] : 0, 'f' => 0], $oud); $q['r'] = $nr + 1; $q['c'] = $x[0];
