@@ -534,7 +534,7 @@ foreach ($blind76Kofi as $i => [$tl, $q]) {
   eis(in_array('ama', $op['generationConfig']['responseSchema']['properties']['kind']['enum'], true), 'Kofi-schema bevat soort ama');
   $nepOk = ['candidates' => [['content' => ['parts' => [['text' => json_encode([
     'kind' => 'antwoord',
-    'proof' => 'Alle bedragen zijn schattingen. Wij verhuren alleen; niets is te koop.',
+    'proof' => 'Alle bedragen zijn schattingen. Wij verhuren alleen. Wij verkopen niets.',
     'answer' => 'Ok.',
     'unknown' => '',
     'drawing' => 'geen',

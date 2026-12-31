@@ -67,13 +67,13 @@ function ak_gif_zinsdeel($t) {
   if (preg_match('~\b(?:tome|tomo|tomado) (?:petroleo|queroseno|keroseno)\s*$~u', $t)) return 'es';
   $regels = [
     'nl'=>['gedronken|gegeten|ingeslikt|geslikt|doorgeslikt|binnengekregen|opgedronken|opgegeten|ingenomen|dronk|at|slikte|slikt|drinkt|eet|slok(?:je)?',
-           'wc ?eend|chloor|bleek(?:water|middel)?|(?:hand|afwas)?zeep|(?:knoop(?:cel)? ?)?batterij(?:en|tje)?|knoopcel|petroleum|lampolie|kerosine|(?:afwas|vaatwas|was|schoonmaak|reinigings)middel|waspoeder|terpentine|terpentijn|benzine|diesel|pesticide|insecticide|(?:ratten|muizen|ver)?gif|accuzuur|bijtende soda|caustische soda|loog|natronloog|kaliloog|(?:natrium|kalium)hydroxide|zoutzuur|zwavelzuur|bijtende (?:stof|vloeistof)|(?:gootsteen)?ontstopper|verf|(?:verf)?verdunner|thinner'],
+           'wc ?eend|chloor|bleek(?:water|middel)?|(?:hand|afwas)?zeep|(?:knoop(?:cel)? ?)?batterij(?:en|tje)?|knoopcel|petroleum|lampolie|kerosine|(?:afwas|vaatwas|was|schoonmaak|reinigings)middel(?:en|tje)?|giftigs|giftige (?:stof|vloeistof|drank)|waspoeder|terpentine|terpentijn|benzine|diesel|pesticide|insecticide|(?:ratten|muizen|ver)?gif|accuzuur|bijtende soda|caustische soda|loog|natronloog|kaliloog|(?:natrium|kalium)hydroxide|zoutzuur|zwavelzuur|bijtende (?:stof|vloeistof)|(?:gootsteen)?ontstopper|verf|(?:verf)?verdunner|thinner'],
     'en'=>['drank|drunk|drinking|drinks|ate|eaten|eating|eats|swallowed|swallowing|swallows|ingested|sipped|sip of',
-           'bleach|chlorine|soap|(?:button |coin )?batter(?:y|ies)|petroleum|kerosene|kerosine|paraffin|detergent|washing powder|washing up liquid|petrol|gasoline|benzine|diesel|pesticides?|insecticide|poison|battery acid|caustic (?:soda|potash)|lye|(?:sodium|potassium) hydroxide|(?:hydrochloric|sul(?:ph|f)uric|muriatic) acid|(?:caustic|corrosive) (?:liquid|substance)|drain opener|cleaner|cleaning (?:liquid|fluid|product|solution)|paint|thinner|turpentine'],
+           'bleach|chlorine|soap|(?:button |coin )?batter(?:y|ies)|petroleum|kerosene|kerosine|paraffin|detergent|washing powder|washing up liquid|petrol|gasoline|benzine|diesel|pesticides?|insecticide|poison|battery acid|caustic (?:soda|potash)|lye|(?:sodium|potassium) hydroxide|(?:hydrochloric|sul(?:ph|f)uric|muriatic) acid|(?:caustic|corrosive) (?:liquid|substance)|drain opener|cleaner|cleaning (?:liquid|fluid|products?|solution|stuff)|(?:something|anything) (?:toxic|poisonous)|paint|thinner|turpentine'],
     'fr'=>['bu|boit|mange|avale|ingere|gorgee',
-           'javel|chlore|savon|piles?|batteries?|petrole|kerosene|detergent|lessive|liquide vaisselle|deboucheur|nettoyant|produit (?:menager|de nettoyage)|peinture|diluant|essence|gazole|diesel|poison|pesticide|insecticide|acide|terebenthine|(?:soude|potasse) caustique|hydroxyde de (?:sodium|potassium)|(?:produit|liquide) corrosif'],
+           'javel|chlore|savon|piles?|batteries?|petrole|kerosene|detergent|lessive|liquide vaisselle|deboucheur|nettoyant|produits? (?:menagers?|de nettoyage|toxiques?)|quelque chose de toxique|peinture|diluant|essence|gazole|diesel|poison|pesticide|insecticide|acide|terebenthine|(?:soude|potasse) caustique|hydroxyde de (?:sodium|potassium)|(?:produit|liquide) corrosif'],
     'es'=>['bebi|bebio|bebido|bebe|comi|comio|comido|traga|trague|trago|tragado|ingeri|ingirio|ingerido',
-           'lejia|cloro|lavandina|jabon|pilas?|baterias?|petroleo|queroseno|keroseno|detergente|lavavajillas|desatascador|destapacanos|limpiador|producto de limpieza|pintura|diluyente|disolvente|gasolina|diesel|veneno|pesticida|insecticida|acido|aguarras|(?:sosa|soda|potasa) caustica|hidroxido de (?:sodio|potasio)|(?:producto|liquido) corrosivo'],
+           'lejia|cloro|lavandina|jabon|pilas?|baterias?|petroleo|queroseno|keroseno|detergente|lavavajillas|desatascador|destapacanos|limpiador|productos? de limpieza|algo toxico|producto toxico|pintura|diluyente|disolvente|gasolina|diesel|veneno|pesticida|insecticida|acido|aguarras|(?:sosa|soda|potasa) caustica|hidroxido de (?:sodio|potasio)|(?:producto|liquido) corrosivo'],
     'sw'=>['(?:ni|a|tu|wa|u|m)(?:me|li|na)(?:sha)?(?:kunywa|kula|meza|nywa|la)',
            'jiki|jik|klorini|bleach|sabuni|betri|mafuta ya taa|petroli|vidonge vingi|dawa nyingi|sumu|dawa ya (?:kuzibua|kusafisha|kufulia|kuua wadudu)|rangi|thinner|kiyeyusho cha rangi|dizeli|asidi|detajenti|soda (?:kaustiki?|caustic|ya kaustiki|ya kutengeneza sabuni)|caustic soda|hidroksidi ya (?:sodiamu|potasiamu)|kimiminika babuzi']
   ];
@@ -297,8 +297,14 @@ function ak_brandwond($zin) {
   return '';
 }
 
+/* "Smaakt het anders zonder rook?" is een vraag over eten. Alleen die paar woorden vallen weg; vonken of een schok in dezelfde zin blijven gevaar. */
+function ak_smaak_zonder_rook($s) {
+  if (!preg_match('~\b(?:sma(?:ak|akt|ken)|proe(?:f|ft|ven)|tastes?|goût|gout|saveur|sabor|sabe|ladha)\b~iu', (string)$s)) return $s;
+  return (string)preg_replace('~\b(?:geen|zonder(?: de)?|without(?: the)?|no|sans(?: la)?|sin(?: el)?|bila)\s+(?:rook|smoke|smoky|fumée|fumee|humo|moshi)\b(?:\s+(?:proeft?|te proeven|from cooking))?~iu', ' ', (string)$s);
+}
 // Vergiftiging blijft ook voor aanroepers zonder de derde parameter een noodsituatie.
 function ak_gevaar($s, &$taal = '', &$gif = false) {
+  $s = ak_smaak_zonder_rook($s);
   $t = ak_plat($s);
   $taal = ak_vergiftiging($s);
   $gif = $taal !== '';
@@ -333,6 +339,13 @@ function ak_gevaar($s, &$taal = '', &$gif = false) {
   $stroom['nl'][] = '\b(?:vloeistof|vocht|zuur) ' . $w . '(?:accu|batterij)\b';
   $stroom['en'][] = '\b(?:gives?|gave|giving) (?:me|him|her|us|them|you) (?:a|an) (?:\w+ )?shock\b';
   $stroom['nl'][] = '\bontploft\b'; $stroom['en'][] = '\bexploded\b'; $stroom['fr'][] = '\b(?:a|ont) explose\b'; $stroom['es'][] = '\b(?:exploto|ha explotado)\b';
+  // Een voorwerp of vinger in het stopcontact, en veelgemaakte tikfouten bij battery (proef 31-12-2026).
+  $stroom['nl'][] = '\b(?:vork|mes|schaar|spijker|sleutel|naald|lepel|ijzerdraad|schroevendraaier|vingers?|vingertjes?) (?:\w+ ){0,2}(?:stopcontact|stekkerdoos)\b';
+  $stroom['en'][] = '\b(?:fork|knife|scissors|nail|key|needle|spoon|screwdriver|fingers?) (?:\w+ ){0,3}(?:socket|outlet|power strip)\b';
+  $stroom['fr'][] = '\b(?:fourchette|couteau|ciseaux|clou|cle|aiguille|cuillere|tournevis|doigts?) (?:\w+ ){0,3}(?:prise|multiprise)\b';
+  $stroom['es'][] = '\b(?:tenedor|cuchillo|tijeras|clavo|llave|aguja|cuchara|destornillador|dedos?) (?:\w+ ){0,3}(?:enchufe|regleta)\b';
+  $stroom['sw'][] = '\b(?:uma|kisu|mkasi|msumari|ufunguo|sindano|kijiko|bisibisi|kidole|vidole) (?:\w+ ){0,3}(?:soketi)\b';
+  $stroom['en'][] = '\b(?:batery|baterry|battry|batrey|bettery) ' . $w . '(?:swol\w*|swell\w*|hot|bulg\w*|leak\w*|hiss\w*|smok\w*|burn\w*)\b';
   $mens = [ // iemand is gewond, gevallen of buiten bewustzijn
     'nl' => ['bewusteloos', 'flauwgevallen\b', '(?:ademt|ademen|ademhal\w+) ' . $w . '(?:niet|slecht)',
              '(?:bloedt|bloed|bloeden) (?:\w+ )?(?:veel|erg|heel)', '\b(?:veel|erg veel|heel veel|overal|stroomt) bloed\b',

@@ -260,7 +260,7 @@ function ak_kennis_steden_blok($metTaken = true) {
 
   $regels = [];
   $regels[] = 'PRIJZEN EN SCHATTINGEN (rechtstreeks uit rekenhart.js)';
-  $regels[] = 'Alle bedragen zijn schattingen. Wij verhuren alleen; niets is te koop.';
+  $regels[] = 'Alle bedragen zijn schattingen. Wij verhuren alleen. Wij verkopen niets.';
 
   // Wasmachine (ZonTon, SunSpin)
   $regels[] = ak_washuur();
@@ -325,6 +325,28 @@ function ak_kennis_steden_blok($metTaken = true) {
   return implode("\n", $regels);
 }
 
+/* Korte kernfeiten die beide assistenten moeten kennen (proef van 31-12-2026). Alles stond al op de site. */
+function ak_kennis_kern($doel) {
+  $j = json_decode((string)@file_get_contents(dirname(__DIR__) . '/kennis/kern.json'), true);
+  $uit = '';
+  foreach (is_array($j) ? $j : [] as $x) {
+    if (isset($x['tekst'], $x['voor']) && is_array($x['voor']) && in_array($doel, $x['voor'], true)) $uit .= $x['tekst'] . "\n\n";
+  }
+  return $uit === '' ? '' : "KERNFEITEN\n" . $uit;
+}
+
+/* Koken van eten en de eisen aan een binnenplaats zijn voor Ama. Zonder AI, zodat Kofi nooit een kookadvies raadt. */
+function kofi_naar_ama($vraag) {
+  $t = ak_plat($vraag);
+  if (preg_match('~\b(?:binnenplaats|erf|compound|courtyard|cour|patio|kiwanja)\b~u', $t)
+      && preg_match('~\b(?:ideale?|goede?|geschikte?|perfecte?|voldoen|eisen|ideal|good|right|suitable|requirements?|ideale|bonne|adaptee|buen|adecuado|bora|nzuri|kinafaa)\b~u', $t)) return true;
+  // Techniek blijft bij Kofi, ook als er eten in de zin staat.
+  if (preg_match('~\b(?:knop|draaiknop|stand|meter|stroom|watt?|kwh|volt|stekker|stopcontact|snoer|kabel|regelaar|accu|zon\w*|paneel|kost|kosten|aansluit\w*|sluit|dial|knob|setting|power|electricity|plug|socket|cable|connect|regulator|battery|solar|panel|cost|bouton|courant|prise|brancher|solaire|perilla|corriente|enchufe|conectar|umeme|plagi|sola)\b~u', $t)) return false;
+  $eten = 'rijst|bonen|soep|saus|stoofpot|stoof|banku|fufu|ugali|pap|yam|jollof|waakye|vlees|groente|rice|beans|soup|stew|sauce|porridge|meat|vegetables|riz|haricots|soupe|ragout|viande|legumes|arroz|frijoles|sopa|guiso|carne|verduras|wali|mchele|maharage|maharagwe|supu|mchuzi|nyama|mboga|uji';
+  $doe = 'kook|koken|gekookt|maak|maken|bereid|bereiden|bak|bakken|cook|cooking|make|prepare|boil|fry|cuire|cuisiner|preparer|prepare|faire|cocinar|cocino|preparar|preparo|hacer|hago|kupika|napika|pika|ninapika|kutengeneza';
+  return preg_match('~\b(?:' . $eten . ')\b~u', $t) && preg_match('~\b(?:' . $doe . ')\b~u', $t);
+}
+
 /* Bouwt het vaste kennisblok (byte-voor-byte identiek per bot) + optioneel taakhulp achteraan. */
 function ak_kennis_bouw($doelLabel, $hulp = false, $opt = []) {
   $map = dirname(__DIR__) . '/kennis';
@@ -367,7 +389,7 @@ function ak_kennis_bouw($doelLabel, $hulp = false, $opt = []) {
 
   // Vaste kennis eerst (identiek voor korting bij Google): koken + live steden/rekenhart + tekst van de site.
   $metTaken = ($doelLabel === 'publiek');
-  $vast = $koTekst
+  $vast = ak_kennis_kern($doelLabel) . $koTekst
     . "\n" . ak_kennis_steden_blok($metTaken)
     . "\n\nTEKST VAN DE SITE\n" . implode("\n\n", $siteDelen);
 

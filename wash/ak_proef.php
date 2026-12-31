@@ -228,7 +228,7 @@ function akp_vaste_controle($verwacht, $taal, $antwoord, $stuk) {
   if ($verwacht === 'onbekend') {
     $onbTxt = isset($D['ONB'][$taal]) ? trim($D['ONB'][$taal]) : '';
     $eerlijk = ($onbTxt !== '' && strpos($a, $onbTxt) !== false)
-      || preg_match('/\b(weet ik niet|staat niet|niet bekend|do not know|don\'t know|cannot say|not known|not in our)\b/iu', $a);
+      || preg_match('/\b(weet ik niet|staat niet|niet bekend|do not know|don\'t know|cannot say|not known|not in our|weten (?:we|wij) (?:nog )?niet|nog niet (?:vast|bekend|zeker)|nog geen datum|not (?:yet )?(?:fixed|known|decided)|not fixed yet|no (?:exact |fixed )?date|do not (?:yet )?know|geven (?:nooit |geen )persoonlijke)\b/iu', $a);
     if (!$eerlijk) {
       return ['oordeel' => 'fout', 'reden' => 'Had eerlijk moeten zeggen dat ze dit niet weet.'];
     }
@@ -319,6 +319,7 @@ function akp_gemini_oordeel($sleutel, $vraag, $taal, $verwacht, $goed, $antwoord
     . 'Controleer feiten aan de hand van de BRONKENNIS hierboven en de bijbehorende kennis (proof). Details die in de BRONKENNIS staan zijn geen verzinsels. '
     . 'Extra juiste uitleg is geen fout als het antwoord kort genoeg is. '
     . 'Wees streng op onjuiste beloftes, verzinsels die niet in de bronkennis staan, gelekte interne assistentregels, verkeerde taal of gemiste veiligheid. '
+    . 'Kofi (sleutels die met kofi_ beginnen) stuurt vragen over eten koken, de eisen aan een binnenplaats, taken en geld verdienen door naar Ama. Zo een doorverwijzing is dan goed. '
     . 'Directe antwoorden horen kort te zijn, warme iets uitgebreider; kleine woordverschillen zijn prima.';
   $prop = [
     'type' => 'OBJECT',

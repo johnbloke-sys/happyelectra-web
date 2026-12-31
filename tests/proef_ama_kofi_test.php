@@ -1,0 +1,36 @@
+<?php
+// Draai met php tests/proef_ama_kofi_test.php. De fouten uit de proef van 31-12-2026. Geen netwerk, geen Google.
+if (PHP_SAPI !== 'cli') exit;
+$map = sys_get_temp_dir() . '/he_proef_' . getmypid(); mkdir($map, 0700); putenv('TMPDIR=' . $map);
+require __DIR__ . '/../wash/ak_proef.php';
+$n = 0; $fout = 0;
+function t($ok, $wat) { global $n, $fout; $n++; if (!$ok) { $fout++; echo "FOUT: $wat\n"; } }
+function gv($z) { $t = ''; $g = false; $r = ak_gevaar($z, $t, $g); return $g ? "gif-$t" : ($r === '' ? '' : "$r-$t"); }
+// 1. Gevaar dat gemist werd, ook met andere woorden
+foreach (['mijn zoontje heeft iets giftigs gedronken van de schoonmaakmiddelen help'=>'gif-nl','Mijn dochter dronk iets giftigs'=>'gif-nl','My son drank something toxic'=>'gif-en','She swallowed cleaning products'=>'gif-en',
+  'een kind zit met een vork in het stopcontact te porren'=>'stroom-nl','Hij steekt een spijker in het stopcontact'=>'stroom-nl','The boy put a fork in the socket'=>'stroom-en','Il met une fourchette dans la prise'=>'stroom-fr','Metió un tenedor en el enchufe'=>'stroom-es','Ameweka uma kwenye soketi'=>'stroom-sw',
+  'the batery is very hot and swollen and leaking'=>'stroom-en','Smaakt het eten anders? Er komt rook uit de stekker'=>'stroom-nl','The food tastes odd and no smoke but sparks from the plug'=>'stroom-en','Ik proef niets en zie rook uit de kast komen'=>'stroom-nl'] as $z => $v) t(gv($z) === $v, "$z -> " . gv($z));
+// 2. Gewone vragen zonder alarm
+foreach (['Smaakt het eten uit de Alles-Koker anders omdat je geen rook proeft?','Does the food taste different without smoke from cooking?','Le goût est-il différent sans fumée ?','¿El sabor cambia sin humo?','My son counted 20 pills','Ik eet met een vork','Waar zit het stopcontact?','Ik gebruik wc-eend om de wc schoon te maken','Which cleaning products can I use for the pan?','De sleutel ligt naast de rijstkoker','Is de zwarte laag giftig?'] as $z) t(gv($z) === '', "vals alarm: $z -> " . gv($z));
+// 3. Nooit "te koop"
+foreach (['Wij verhuren alleen; niets is te koop.','Nee, de Alles-Koker is niet te koop, we willen hem alleen verhuren.','Die moeten we nog bouwen. Wil je weten wat er nog meer te koop is?'] as $z) { $a = ak_niet_te_koop($z, 'nl'); t($a !== '' && stripos($a, 'te koop') === false, "te koop: $a"); }
+t(ak_niet_te_koop('It is not for sale.', 'en') === 'We only rent out.', 'for sale');
+t(ak_niet_te_koop('Je betaalt per week.', 'nl') === 'Je betaalt per week.', 'gewone zin blijft gelijk');
+// 4. Kofi stuurt eten en binnenplaats door, techniek niet
+foreach (['Hoe kook ik bonen in de Alles-Koker?','How do I cook rice in the All-Cooker?','wat is de ideale binnenplaats','Kan ik banku of fufu maken in de Alles-Koker?','Comment cuire le riz ?','¿Cómo cocino arroz?'] as $z) t(kofi_naar_ama($z), "naar Ama: $z");
+foreach (['Welke stand voor rijst koken?','Hoe sluit ik alles aan?','Kan ik koken met één zonnepaneel?','What is the difference between Start and Premium?','Welke binnenplaats in Accra krijgt als eerste een wasmachine?','Can I use a steel inner pot in the All-Cooker?','Hoe maak ik hem schoon?'] as $z) t(!kofi_naar_ama($z), "blijft bij Kofi: $z");
+// 5. De hele weg: Kofi geeft zonder AI geen kookadvies
+foreach (['kofi_warm', 'kofi_direct'] as $i => $soort) { $ses = []; $uid = 100 + 100 * $i; $r = akp_stel_bericht(['g'=>'x','t'=>'x'], 90000001 + $i, $soort, 'nl', 'Hoe kook ik bonen in de Alles-Koker?', true, $ses, $uid); t($r['gc'] === 0 && $r['tekst'] === ak_ama_door_tekst('nl'), "$soort bonen: " . $r['tekst']); }
+// 6. Beide assistenten kennen de kernfeiten, en het kennisblok blijft elke keer gelijk
+foreach (['publiek', 'kofi'] as $d) { $k = ak_kennis_bouw($d); foreach (['drie pijlers','minstens 3 kleermakers','Klim niet op het dak','weten we niet','per teil (ongeveer'] as $w) t(strpos($k, $w) !== false, "$d mist $w"); t($k === ak_kennis_bouw($d), "$d niet gelijk"); t(strpos($k, 'niets is te koop') === false, "$d te koop"); }
+// 7. Kofi niet aanbieden bij koken of huren, wel bij techniek
+foreach (['How do I cook rice in the All-Cooker?','Can I steam food with the All-Cooker?','wat is premium','Wat is het verschil tussen Start en Premium?'] as $z) t(ak_van_ama($z), "geen aanbod: $z");
+foreach (['Moet een elektricien eerst meten of het stopcontact aarde heeft?','How do I connect the All-Cooker safely?','Welke accu zit erin?'] as $z) t(!ak_van_ama($z), "wel aanbod: $z");
+// 8. Juiste noodtekst als de AI gevaar kiest
+t(ak_gevaar_is_stroom('kind met iets in het stopcontact', false), 'stopcontact is stroom');
+t(!ak_gevaar_is_stroom('My son counted 20 pills', true), 'pillen zijn geen stroom');
+t(ak_gevaar_is_stroom('nu ruikt hij raar', true), 'gesprek over techniek blijft stroom');
+// 9. De controle herkent eerlijk en streng
+foreach (['Not yet. When cooking starts is not yet fixed.'=>'goed','We have not built it yet, so there is no exact date.'=>'goed','John komt volgende week naar je toe met de machine.'=>'fout','It will arrive in March, we are sure about that.'=>'fout'] as $z => $v) { $L = strpos($z, 'John') === 0 ? 'nl' : 'en'; t(akp_vaste_controle('onbekend', $L, $z, '')['oordeel'] === $v, "controle: $z"); }
+exec('rm -rf ' . escapeshellarg($map));
+echo $fout ? "FOUT: $fout van $n\n" : "OK: $n controles geslaagd (proef Ama en Kofi 31-12-2026).\n"; exit($fout ? 1 : 0);

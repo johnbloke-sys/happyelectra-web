@@ -454,7 +454,7 @@ function akKosten(k){
  })
  bewaar.style.minHeight="44px"
  return el("div",null,[el("h3",null,"Kosten van Ama en Kofi"),
-  p(k.vragen?"Schatting deze maand vanaf de eerste meting: € "+bedrag(k.euro)+" voor "+k.vragen+" vragen aan Google. Gemiddeld "+bedrag(k.cent)+" cent per vraag.":"Deze maand zijn nog geen kosten gemeten."),
+  p(k.vragen?"Schatting deze maand vanaf de eerste meting: € "+bedrag(k.euro)+" voor "+k.vragen+" vragen aan Google. Gemiddeld "+bedrag(k.cent)+" eurocent per vraag.":"Deze maand zijn nog geen kosten gemeten."),
   k.laatste&&p("Laatste antwoord van Ama of Kofi deze maand · "+k.laatste),
   k.vragen>0&&p("Korting op "+k.korting.toLocaleString("nl-NL")+" van "+k.in.toLocaleString("nl-NL")+" ingevoerde tokens. "+Object.keys(k.modellen).map(function(m){return m+" × "+k.modellen[m]}).join(" · ")),
   k.modellen.onbekend&&p("Model onbekend. Voor die antwoorden rekenen we met het hoogste tarief.","klein"),
@@ -506,7 +506,7 @@ function akpDrie(id,soort){if(S.akpDrieB)return;S.akpDrieB=true;S.akpFout="";S.a
  api({act:"ak_proef",wat:"drie",id:id,soort:soort||"ama_warm"},function(r){S.akpDrieB=false;if(!r.ok)S.akpFout=ft(r);else if(S.o&&S.o.akp)S.o.akp.drie=r.drie;teken(true)})}
 function akpNaam(pr){return ({deel1:"Hele proef deel 1",deel2:"Hele proef deel 2",heel:"Hele proef",kennis:"Kennisproef"})[pr.modus]||"Snelle proef"}
 function akMeting(m){
- return m?m.model+" · "+m.ms+" ms · "+(m.euro==null?"kosten onbekend":(100*m.euro).toFixed(4).replace(".",",")+" cent (schatting)"):""
+ return m?m.model+" · "+m.ms+" ms · "+(m.euro==null?"kosten onbekend":(100*m.euro).toFixed(4).replace(".",",")+" eurocent (schatting)"):""
 }
 function akSamenvatting(pr){
  var telling={goed:0,twijfel:0,fout:0},ms=0,n=0,euro=0,betaald=0
@@ -522,7 +522,7 @@ function akSamenvatting(pr){
  })
  return "Gekozen model · "+(pr.model||"onbekend")+". Antwoorden · "+telling.goed+" goed, "+telling.twijfel+" twijfel, "+telling.fout+" fout."+
   (n?" Gemiddeld "+Math.round(ms/n)+" ms per antwoord.":"")+
-  (betaald?" Schatting per vraag zonder tweede lezer · "+(100*euro/betaald).toFixed(4).replace(".",",")+" cent.":"")+
+  (betaald?" Schatting per vraag zonder tweede lezer · "+(100*euro/betaald).toFixed(2).replace(".",",")+" eurocent. Dat is ongeveer € "+(100*euro/betaald).toFixed(2).replace(".",",")+" voor 100 vragen.":"")+
   (n>betaald?" Voor "+(n-betaald)+" antwoorden ontbreken kosten.":"")
 }
 function akpTekst(pr){var u=pr&&pr.uitslag?pr.uitslag:[],L=["Uitslag proef Ama en Kofi ("+akpNaam(pr)+", "+u.length+" vragen, "+pr.gc+" aanroepen naar Google)",akSamenvatting(pr)];
@@ -580,12 +580,13 @@ function esyVak(){var e=S.o&&S.o.esy;if(!e)return el("div",{cls:"wit"},p("Esy-ge
  var o=[];
  if(!e.aan)o.push(p("Esy geeft geen antwoord tot je op Esy aan tikt. Berichten van daarvoor komen niet meer aan."));
  if(!e.bot){
-  o.push(p("Esy staat standaard uit. Plak hieronder de sleutel van een eigen Telegram-bot voor Esy. De sleutel komt nooit terug in beeld en nooit in GitHub."));
+  o.push(p("Esy heeft hier nog geen sleutel. Zo zet je Esy klaar in 4 stappen:"),el("ol",null,[el("li",null,"Tik op Open BotFather en stuur /mybots. Staat Esy daar al? Kies Esy en tik op API Token. Ga dan naar stap 3."),el("li",null,"Staat Esy er niet? Stuur /newbot. Kies als naam Esy. Kies daarna een gebruikersnaam die eindigt op bot."),el("li",null,"Kopieer de sleutel. Plak hem hieronder en tik op Bewaar sleutel. Zet hem nergens anders neer."),el("li",null,"Tik op Esy aan, dan op Open Esy in Telegram, en daar op Start. Pas na Start staat Esy in je lijst.")]),el("div",{cls:"tact"},[el("a",{cls:"btn",href:"https://t.me/BotFather",target:"_blank",rel:"noopener"},"Open BotFather")]));
   o=o.concat(akVeld("esyt","Sleutel van de Esy-bot",true),[el("div",{cls:"tact"},btn("Bewaar sleutel",function(){var t=(S.esyt||"").trim();if(t)esyDoe({wat:"bot",t:t},function(){S.esyt=""})()},"geel"))]);
  }else{
-  o.push(p(e.aan?"Esy staat aan, als @"+e.naam+".":"Esy staat uit (@"+e.naam+"). Zet Esy pas aan als alles klopt."));
+  o.push(p(e.aan?"Esy staat aan, als @"+e.naam+".":"Esy staat uit (@"+e.naam+"). Zet Esy pas aan als alles klopt."),p("Staat Esy niet in je lijst in Telegram? Zet Esy aan, tik op Open Esy in Telegram en daar op Start.","klein"));
   o.push(el("div",{cls:"tact"},[
    e.aan?btn("Esy uit",esyDoe({wat:"uit"}),"rood"):btn("Esy aan",esyDoe({wat:"aan"}),"geel"),
+   e.aan&&e.naam?el("a",{cls:"btn",href:"https://t.me/"+e.naam,target:"_blank",rel:"noopener"},"Open Esy in Telegram"):null,
    S.zeker==="esywis"?btn("Ja, wis de sleutel",esyDoe({wat:"wis_bot"}),"rood"):btn("Wis de sleutel",function(){S.zeker="esywis";teken(true)})
   ]));
  }
