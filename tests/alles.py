@@ -444,7 +444,7 @@ def knoppen3d(browser, basis):
                 f = p
             else:
                 p.goto(f'{basis}/?lang=nl')
-                p.wait_for_function('window.__open3d')
+                p.wait_for_function('!!window.__open3d')
                 p.evaluate("window.__open3d('was',true)")
                 f = p.frame_locator('#d3ov iframe')
             knoppen = f.locator('#tonkeuze button')
@@ -457,6 +457,8 @@ def knoppen3d(browser, basis):
                 p.wait_for_timeout(300)
                 if knoppen.nth(i).get_attribute('aria-pressed') != 'true':
                     fout(label, f'knop {i+1} werkt niet')
+
+
 def rondje(browser, basis, snel):
     for breed, taal, thema in itertools.product((320, 390), ['nl'] if snel else TALEN, ['light','dark']):
         plek = f'Nieuw {breed} {taal} {thema}'
