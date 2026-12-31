@@ -38,7 +38,7 @@ function he_prio() { return ['op' => '2026-12-31b', 'lijst' => [
  ],
  /* oude taken die zeker klaar of vervallen zijn, op titel */
  'af' => '/^(versie 0\.\d+.*live zetten|ama en kofi (versie \d+ inlezen|aanzetten) in n8n)/iu']; }
-function he_werklijst() { return ['op' => '31 december 2026', 'v' => '0.440', 'lijst' => [
+function he_werklijst() { return ['op' => '31 december 2026', 'v' => '0.441', 'lijst' => [
   ['john', 'Jij: kan nu', [
     ['groet', 'Belangrijk: korte groet met beeld opnemen', 'Ongeveer 10 seconden, voor op de site. Later, maar niet vergeten. Eerst komt de foto op WhatsApp Business.'],
     ['fhtest', 'Filehelden laten testen op een telefoon', 'Vraag daarna: welk van de drie spellen wil je nog een keer doen? Wat snapte je niet? Bleef het beeld vloeiend?'],
