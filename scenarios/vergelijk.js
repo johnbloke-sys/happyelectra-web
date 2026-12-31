@@ -46,14 +46,24 @@ function bedragen(k){
 function schets(k){
  const {aantal,wielen}=cijfers[k];
  const hoog=k==='A'||k==='D';
- const panel = hoog?'M110 126V29H234V126':'M12 63L64 32L112 63H12V126H90V63';
+ const panel = hoog?'M110 126V29H234V126':'';
  const voet = hoog?'M98 116h26v14H98z M220 116h26v14h-26z':
    k==='B'?'M102 102h25v20h-25z M216 102h25v20h-25z':'M109 116v16m-6 -14h12m119 -2v16m-6 -14h12';
  return `<svg viewBox="0 0 310 145" role="img" aria-label="${t(k)}">
  <g stroke="#223759" stroke-width="3" stroke-linejoin="round" fill="none">
  <path d="M8 126H302" stroke="#859bb0"/>
+ <g stroke-width="2">
+ <path fill="#f3d9aa" d="M12 126V63L65 32L113 63V126Z"/>
+ <path fill="#b47445" d="M23 126V79H48V126Z"/>
+ <path fill="#97dbe0" d="M59 76H94V103H59Z"/><path d="M76 76V103M59 89H94M6 66L65 31L118 66"/>
+ <path fill="#344153" d="M257 126V70Q275 58 293 70V126Z"/>
+ <path d="M257 80H293M257 91H293M257 102H293M268 65V59H282V65"/>
+ <rect x="273" y="95" width="25" height="31" rx="4" fill="#3972af"/>
+ <path fill="#ffd347" d="M252 126V105H270V126Z"/><path d="M255 105V100H263V105M272 99H299"/>
+ <path fill="#50b6ad" d="M236 111H251L249 126H238Z"/>
+ </g>
  <path d="${panel}" fill="${hoog?'none':'#f3d9aa'}"/>
- <g transform="${hoog?'translate(104 14)':'translate(10.7 55) rotate(-30.8) scale(.4)'}">
+ <g transform="${hoog?'translate(104 14)':'translate(7 55) rotate(-30.8) scale(.48)'}">
  <rect width="138" height="19" rx="3" fill="#37649c"/>
  <path d="M28 0v19M55 0v19M82 0v19M110 0v19M0 10h138" stroke="#acd3fa" stroke-width="1.5"/></g>
  <path d="M110 125V95H234V125M110 119H234" stroke-width="5"/>
@@ -65,7 +75,7 @@ function schets(k){
  <ellipse cx="221" cy="68" rx="10" ry="21" fill="#a9d8fa"/>
  <ellipse cx="222" cy="68" rx="5" ry="14" fill="#254677"/>
  <path d="M124 99H222" stroke-width="4"/>
- ${Array.from({length:wielen},(_,i)=>`<circle cx="${132+i*82/(wielen-1)}" cy="95" r="5" fill="#eef5fc"/>`).join('')}</g>
+ ${Array.from({length:wielen},(_,i)=>`<circle cx="${132+i*82/(wielen-1)}" cy="94" r="5" fill="#eef5fc"/>`).join('')}</g>
  ${Array.from({length:aantal},(_,i)=>`<rect x="${142+i*34}" y="101" width="25" height="13" rx="4" fill="#ffc340"/>`).join('')}
  </g></svg>`;
 }

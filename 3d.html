@@ -134,6 +134,7 @@ body.bouwspel #tonkeuze{font-size:12px;padding:2px}
 <section id="tonkeuze" hidden>
  <div id="tonplan"></div>
  <button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button>
+ <div><button id="water" type="button"></button><strong id="bron"></strong><div id="druk"></div></div>
  <div id="tonoud" hidden></div><div id="tonput"></div><a id="tonterug"></a> <a id="tonexpert" style="color:inherit;display:inline-flex;align-items:center;min-height:44px" target="_top"></a>
 </section>
 <section id="uitleg" hidden aria-live="polite"><div id="ul-kop"><b id="ul-titel"></b><span id="ul-tel"></span></div><p id="ul-tekst"></p><label id="ul-schuif"><span id="ul-schuiflbl"></span><input type="range" id="ul-e" min="0" max="100" value="100"></label><div id="ul-voort" aria-hidden="true"><i></i></div><div id="ul-knoppen"><button type="button" id="ul-vorige"></button><button type="button" id="ul-auto"></button><button type="button" id="ul-volgende"></button></div><div id="ul-onder"><button type="button" id="ul-stem"></button><button type="button" id="ul-opnieuw"></button><button type="button" id="ul-echt" aria-pressed="false"></button><button type="button" id="ul-sluit"></button></div></section>
@@ -12256,6 +12257,21 @@ let ontwerp=Q.get("mode")==="bouwspel"?"A":(["A","B","C","D"].includes(Q.get("on
 const VOLGORDE="CBAD"; // van goedkoop en simpel naar duur en ingewikkeld (02.32)
 let kantelbaar=false, laag=false;
 const origineel=MATEN.filter(r=>r.m==="was"&&!/^Afvoerput/.test(r.nm));
+// Plaats het loopvlak tangentieel aan de ton, ook met afgeronde broncoördinaten.
+for(const r of origineel){
+ if(r.nm.startsWith("Steunwiel Ø")){
+  const d=Math.sqrt((240+r.lx/2)**2-(r.z+10000)**2);
+  const verschil=(r.x-639)/2-(r.y-722.5)*Math.sqrt(3)/2-d;
+  r.x-=verschil/2;
+  r.y+=verschil*Math.sqrt(3)/2;
+ }
+ if(r.nm.startsWith("Zonnepaneel 200")){
+  // Lage bovenhoeken van de twee horizontale flenzen (x=90 en 970).
+  const a=Math.atan(150/880);
+  r.rz=a/D2R;
+  r.y=2053+(r.x-90)*Math.tan(a)+r.ly/2/Math.cos(a);
+ }
+}
 const vasteRijen=origineel.filter(r=>!/^(Rust-aanslag|Kantelas|Afstandsbus Ø 20|Wiegarm: lagerblok)/.test(r.nm)).map(r=>{
  const q={...r};
  // Verwijder de doorvoeren voor as, afstandsbus, borgpen en aanslagplaat.
@@ -12296,6 +12312,74 @@ const namenLaag={
  wiel:tonTaal("Gelagerd steunwiel","Support wheel with bearing","Roue de support sur roulement","Rueda de apoyo con rodamiento","Gurudumu la kuhimili lenye fani")
 };
 // De ton, aandrijving en wieg houden hun onderlinge posities uit A.
+const kraanDeel=r=>/^(Waterpunt|Kraan:|Slang om)/.test(r.nm);
+const water=document.getElementById("water");
+let kraan=false, erf;
+const bronnen=[
+ tonTaal("Water uit containers","Water from containers","Eau en bidons","Agua de recipientes","Maji kutoka kwenye vyombo"),
+ tonTaal("Kraan met slang (optie 2)","Tap with hose (option 2)","Robinet avec tuyau (option 2)","Grifo con manguera (opción 2)","Bomba na mpira (chaguo la 2)")
+];
+function waterTekst(){
+ water.textContent=bronnen[0]+" / "+bronnen[1];
+ document.getElementById("bron").textContent=bronnen[+kraan];
+ water.setAttribute("aria-pressed",String(kraan));
+ document.getElementById("druk").textContent=tonTaal("De slang werkt alleen bij genoeg waterdruk.","The hose needs enough water pressure.","Le tuyau exige une pression suffisante.","La manguera necesita suficiente presión de agua.","Mpira unahitaji shinikizo la maji la kutosha.")+(laag?"":" "+tonTaal("De kosten zijn inclusief waterleiding, ook bij containers.","Costs include a water pipe even with containers.","Le coût inclut la conduite même avec des bidons.","El coste incluye la tubería incluso con recipientes.","Gharama inajumuisha bomba hata ukitumia vyombo."));
+}
+water.onclick=()=>{
+ window.__UL.sluit(true);
+ kraan=!kraan;
+ load("was");
+};
+const helling=Math.atan(.25);
+function omgeving(){
+ erf=new THREE.Group();
+ G.add(erf);
+ function vorm(g,k,x,y,z){
+  const m=new THREE.Mesh(g,mat(k));
+  m.position.set(x,y,z-10000);
+  erf.add(m);
+  return m;
+ }
+ const blok=(k,x,y,z,a,b,c)=>vorm(new THREE.BoxGeometry(a,b,c),k,x,y,z);
+ const rond=(k,x,y,z,d,h)=>vorm(new THREE.CylinderGeometry(d/2,d/2,h,32),k,x,y,z);
+ // Het dak daalt naar de voorkant. Bovenranden van de muren volgen dezelfde lijn.
+ for(const z of [-2400,-900]){
+  const h=2000-(z+1650)*.25;
+  blok("muur",700,h/2,z,2400,h,60);
+ }
+ for(const x of [-470,1870]){
+  const muur=blok("muur",x,1000,-1650,60,2000,1440);
+  const p=muur.geometry.attributes.position;
+  for(let i=0;i<p.count;i++)if(p.getY(i)>0)p.setY(i,1000-p.getZ(i)*.25);
+ }
+ blok("hout2",40,825,-850,660,1650,40);
+ blok("geel",300,800,-815,45,45,30);
+ blok("hout",1200,1140,-850,860,820,40);
+ for(const x of [1000,1400])for(const y of [950,1330])blok("teil2",x,y,-823,360,340,14);
+ // Alle hoogtes loodrecht op het dak, vanaf de onderzijde.
+ function dak(k,x,h,w,d,l){
+  blok(k,x,2000+h*Math.cos(helling),-1650+h*Math.sin(helling),w,d,l).rotation.x=helling;
+ }
+ dak("grijs",700,10,2640,20,1800);
+ for(let x=-560;x<=1960;x+=90)dak("staal",x,27,24,14,1800);
+ if(laag)for(const x of [250,1150])dak("zwart",x,54,50,40,850);
+ if(!laag)for(const m of erf.children)m.position.z-=1250;
+ if(kraan)return;
+ // Afgesloten voorbeelden, geen productspecificaties.
+ rond("beton",-960,100,-280,860,200);
+ rond("zwart",-960,800,-280,800,1200);
+ for(const y of [350,650,950,1250])rond("rubber",-960,y,-280,824,36);
+ rond("rubber",-960,1430,-280,380,60);
+ rond("ton",-530,420,430,560,840);
+ rond("paneel",-530,860,430,580,40);
+ for(const y of [210,630])rond("paneel",-530,y,430,574,22);
+ rond("teil",100,170,690,320,340);
+ rond("teil2",100,355,690,340,30);
+ blok("geel",-190,205,850,300,410,170);
+ for(const x of [-270,-140])blok("geel",x,440,850,30,60,45);
+ blok("geel",-205,480,850,160,20,45);
+ rond("rood",-80,430,850,50,40);
+}
 function laagFrame(c){
  const delen=vasteRijen.filter(r=>{
   if(!/^(Ton 120|Deksel van de ton|Klemring|PVC-rib|Vlakke schroefdop|Wiegarm|Steunwiel)/.test(r.nm))return false;
@@ -12316,15 +12400,14 @@ function laagFrame(c){
  }
  for(const x of [500,930])blok("koker","staal",x,15,0,30,30,590);
  if(c)blok("vloer","beton",715,-55,0,1250,110,980);
- else blok("kast","wit",715,125,350,185,190,110);
- // Open zijde van het huis, zodat ook de kast binnen zichtbaar is.
- blok("muur","muur",700,875,-1650,1840,1750,60);
- blok("dak","grijs",700,1780,-1120,1940,60,1170);
- delen.push({...origineel.find(r=>r.nm.startsWith("Zonnepaneel 200")),x:700,y:1827.5,z:-11120,rz:0});
- if(c)blok("binnen","wit",400,1100,-1540,360,440,160);
+ blok(c?"binnen":"kast","wit",400,1100,-1010,360,440,160);
+ const paneel=origineel.find(r=>r.nm.startsWith("Zonnepaneel 200"));
+ const h=74+paneel.ly/2;
+ delen.push({...paneel,x:700,y:2000+h*Math.cos(helling),z:-11650+h*Math.sin(helling),rx:helling/D2R,rz:0});
+ if(kraan)delen.push(...origineel.filter(kraanDeel));
  return delen;
 }
-const tonKnoppen=tonPaneel.querySelectorAll("button");
+const tonKnoppen=tonPaneel.querySelectorAll(":scope > button");
 const ontwerpen=[
  tonTaal("Hoog frame","High frame","Cadre haut","Bastidor alto","Fremu ndefu"),
  tonTaal("Laag frame met twee motoren","Low frame with two motors","Cadre bas à deux moteurs","Bastidor bajo con dos motores","Fremu fupi yenye mota mbili"),
@@ -12354,27 +12437,27 @@ function toonTon(k){
  link.href="scenarios/?"+new URLSearchParams({lang:LG3(),ontwerp,stad:Q.get("stad")||""});
  document.getElementById("tonoud").hidden=!kantelbaar;
  tonKnoppen.forEach((b,i)=>b.setAttribute("aria-pressed",String(VOLGORDE[i]===ontwerp)));
- document.getElementById("uw-btn").hidden=kantelbaar||laag;
+ document.getElementById("uw-btn").hidden=kantelbaar; waterTekst();
 }
 tonKnoppen.forEach((b,i)=>b.onclick=()=>{
  if(!window.__UL||ontwerp===VOLGORDE[i])return;
  const modus=window.__UL.modus();
  window.__UL.sluit(true);
- ontwerp=VOLGORDE[i];
+ kraan=false; ontwerp=VOLGORDE[i];
  Q.set("ontwerp",ontwerp);
  try{ history.replaceState(null,"","?"+Q+"#was"); }catch(_){} // binnen het startscherm mag het adres niet veranderen
  load("was");
- if(modus==="expl"&&!laag)window.__UL.open("expl");
+ if(modus==="expl")window.__UL.open("expl");
  else view.scrollIntoView({block:"start"});
 });
 function load(k){ toonTon(k); try{ var ds=document.getElementById("d3stand"); if(ds){ var dh=window.HE_STAND?window.HE_STAND.label(k):""; ds.innerHTML=dh; ds.hidden=!dh; } }catch(e){} /* 0.372 */ setTimeout(()=>{ if(window.__wp4) window.__wp4(k); },0); if(G) scene.remove(G); if(LAB) scene.remove(LAB); PARTS=[]; ANIM=null; G=new THREE.Group(); LAB=new THREE.Group(); scene.add(G); scene.add(LAB);
- const rows=k==="was"?(kantelbaar?origineel:laag?laagFrame(ontwerp==="C"):vasteRijen):MATEN.filter(r=>r.m===k); rows.forEach(r=>{ const o=maak(r); pasHoekAan(o,r); G.add(o); PARTS.push(o); });
+ erf=null; const rows=k==="was"?(kantelbaar?origineel:laag?laagFrame(ontwerp==="C"):vasteRijen):MATEN.filter(r=>r.m===k); rows.forEach(r=>{ const o=maak(r); pasHoekAan(o,r); G.add(o); PARTS.push(o); });
  BOX.setFromObject(G); const c=BOX.getCenter(new THREE.Vector3()), s=BOX.getSize(new THREE.Vector3()); /* V75 (30-11-2026): open ingezoomd op de machine zelf; huis, dak, waslijn, kleding, vrouw en (bij de wasmachine) de pers tellen niet mee voor het eerste beeld */ const CTX=/^(Woning|Dak van golfplaat|Dakbalk|Dakpaal|Gevel|Strook|Kabelclip op het dak|Kabelclip op de muur|Montagerail|Zonnepaneel 410|Aansluitdoos|Zonnekabel van het dak|Paal voor de waslijn|Beton rond de buis|Hoekprofiel|Bout M10|Bout M8 × 80 door het hoekprofiel|Bout M8 × 90 klasse 8.8 door de schoor|Waslijn|Ghanese jurk|Wasknijper|T-shirt|Mouw|Schoor van de waslijnpaal|Beton rond de voet van de schoor|Vrouw|Eigen wasteil)/; const CTXW=/^(Staander van de pers|Beton rond de twee buizen|Afstandsbus tussen|Bout vork|Scharnierpen|Opvangbak|Emmer met gaatjes|Natte was|Persschijf|Losse ronde kop|Tussenblok|Stamper|Schuine kop|Persarm|Handgreep|Afvoerput|Waterpunt|Kraan|Slang|Voorweekbak|Deksel$|Emmer 10 L|Pluiszeefje)/; const FB=new THREE.Box3(); rows.forEach((r,i)=>{ const nm=String(r.nm||''); if(CTX.test(nm)||r.wp||nm.indexOf('Atelier-muur')===0||nm.indexOf('Uitgangskabel poort')===0) return; if(k==='was'&&CTXW.test(nm)) return; FB.expandByObject(PARTS[i]); }); if(k==='naai'){ FB.expandByPoint(new THREE.Vector3(-1370,0,-520)); FB.expandByPoint(new THREE.Vector3(130,2300,-400)); } if(!/^(pers|was|naai|kist|tap)$/.test(k)) FB.makeEmpty(); const fc=FB.isEmpty()?c:FB.getCenter(new THREE.Vector3()), fs=FB.isEmpty()?s:FB.getSize(new THREE.Vector3()), big=Math.max(fs.x,fs.y*1.3,fs.z);
- if(laag){fc.x=700;fc.y=930;fc.z=-10600;} if(k==='naai'){ fc.x-=110; fc.y+=20; } tgt.copy(fc); window.__c0=fc.clone(); R=FB.isEmpty()?big*1.35:big*({pers:1.45,was:1.3,naai:2.2,kist:2.3,tap:2.3}[k]||1.35); if(laag)R=Math.max(5100,4650/cam.aspect); window.__R0=R; th=(k==='kist'?-0.4:(k==='naai'?0.14:-0.85)); ph=(k==='naai'?1.24:1.08); if(laag){th=-0.33;ph=1.17;} window.__th0=th; window.__ph0=ph; { const vis=grid.visible; scene.remove(grid); const gx=Math.ceil((s.x+300)/200)*200, gz=Math.ceil((s.z+300)/200)*200; grid=mkGrid(gx,gz); grid.visible=vis; scene.add(grid); } grid.position.set(c.x,laag?-2:0,c.z); const lk=big/2600;
+ if(k==="was"&&!BOUW){omgeving();fc.set(400,900,-10500); } if(k==='naai'){ fc.x-=110; fc.y+=20; } tgt.copy(fc); window.__c0=fc.clone(); R=FB.isEmpty()?big*1.35:big*({pers:1.45,was:1.3,naai:2.2,kist:2.3,tap:2.3}[k]||1.35); if(erf)R=Math.max(7350,7200/cam.aspect); window.__R0=R; th=(k==='kist'?-0.4:(k==='naai'?0.14:-0.85)); ph=(k==='naai'?1.24:1.08); if(erf){th=-0.28;ph=1.14;} window.__th0=th; window.__ph0=ph; { const vis=grid.visible; scene.remove(grid); const gx=Math.ceil((s.x+300)/200)*200, gz=Math.ceil((s.z+300)/200)*200; grid=mkGrid(gx,gz); grid.visible=vis; scene.add(grid); } grid.position.set(c.x,laag?-2:0,c.z); const lk=big/2600;
  let li=0; const LM=new THREE.LineBasicMaterial({color:0x2a3a8f,depthTest:false}); /* 1.00: labels ruim buiten de machine plaatsen zodat ze geen onderdelen afdekken */
  const topY=(k==='naai'?1680:(FB.isEmpty()?BOX.max.y:FB.max.y));
  const outR=Math.max(fs.x,fs.z)*0.62+180*Math.max(.45,lk);
- rows.forEach((r,i)=>{ if(!r.label) return; const o=PARTS[i]; const b=new THREE.Box3().setFromObject(o); const cc=b.getCenter(new THREE.Vector3()); const lk2=Math.max(.45,lk);
+ rows.forEach((r,i)=>{ if(!r.label||(!kraan&&kraanDeel(r))) return; const o=PARTS[i]; const b=new THREE.Box3().setFromObject(o); const cc=b.getCenter(new THREE.Vector3()); const lk2=Math.max(.45,lk);
   const an=new THREE.Vector3(cc.x,b.max.y,cc.z);
   let dx=cc.x-fc.x, dz=cc.z-fc.z; const dLen=Math.hypot(dx,dz);
   if(dLen<40){ const ang=(li*2.39996); dx=Math.cos(ang); dz=Math.sin(ang); } else { dx/=dLen; dz/=dLen; }
@@ -12422,7 +12505,7 @@ function load(k){ toonTon(k); try{ var ds=document.getElementById("d3stand"); if
 /* 0.254 (verzoek John 17-12): een gekozen onderdeel staat apart, zonder de rest van de machine */
 let ISO=null;
 function isoleer(o){
- ISO=o||null; PARTS.forEach(p=>{ p.visible=!o||p===o; }); boutenZicht(!o); meetStip(o);
+ ISO=o||null; if(erf)erf.visible=!o; PARTS.forEach(p=>{ p.visible=o?p===o:!(erf&&!kraan&&kraanDeel(p.userData)); }); boutenZicht(!o); meetStip(o);
  const lb=document.getElementById("maten"); if(LAB) LAB.visible=!o&&!!(lb&&lb.checked); if(grid) grid.visible=!o;
  const b=document.getElementById("isobar"); if(b) b.hidden=!o;
  miniZet();
@@ -12518,7 +12601,7 @@ if(!BOUW && !SHOT) (function(){
  function zeg(t,wacht){ clearTimeout(ZT); try{ speechSynthesis.cancel(); if(!stem||!t) return; ZT=setTimeout(()=>{ const u=new SpeechSynthesisUtterance(t); u.lang=nl?"nl-NL":({fr:"fr-FR",sw:"sw-KE",es:"es-ES"}[U3TAAL]||"en-GB"); u.rate=.92; speechSynthesis.speak(u); },wacht||60); }catch(_){} }
  function stapTekst(){ const q=W&&W.ST[W.i]; return q?q.t+". "+q.tx:""; }
  function stemUI(){ zetK("ul-stem",stem?"g":"u",stem?T("Geluid aan","Sound on"):T("Geluid uit","Sound off")); $("ul-stem").setAttribute("aria-pressed",String(stem)); $("ul-stem").setAttribute("aria-label",T("Geluid","Sound")); }
- function open(m){ if(laag||(kantelbaar&&m==="werk"))return; const echt=window.__echt&&window.__echt.pauze(); if(modus) sluit(true); bewaar(); modus=m; document.body.classList.add("uitleg",m); $("uitleg").hidden=false; $("ul-schuif").hidden=m!=="expl"; $("ul-knoppen").hidden=m==="expl"; $("ul-stem").hidden=m==="expl"||!window.speechSynthesis; $("ul-opnieuw").hidden=m==="expl"; $("ul-tel").textContent=""; resize(); door(); meld(m==="werk"); if(m==="expl") maakExpl(machine==="pers"?CP:machine==="naai"?CN:null); else { (KF[machine]?maakWerkK:machine==="naai"?maakWerkN:machine==="pers"?maakWerkP:maakWerk)(); W.auto=true; zeg(stapTekst(),450); } if(echt) window.__echt.verder(); autoUI(); try{ (window.self===window.top?$("view"):$("view")).scrollIntoView({block:"start"}); }catch(_){} }
+ function open(m){ if(kantelbaar&&m==="werk")return; if(laag)m="expl"; const echt=window.__echt&&window.__echt.pauze(); if(modus) sluit(true); bewaar(); modus=m; document.body.classList.add("uitleg",m); $("uitleg").hidden=false; $("ul-schuif").hidden=m!=="expl"; $("ul-knoppen").hidden=m==="expl"; $("ul-stem").hidden=m==="expl"||!window.speechSynthesis; $("ul-opnieuw").hidden=m==="expl"; $("ul-tel").textContent=""; resize(); door(); meld(m==="werk"); if(m==="expl") maakExpl(machine==="pers"?CP:machine==="naai"?CN:null); else { (KF[machine]?maakWerkK:machine==="naai"?maakWerkN:machine==="pers"?maakWerkP:maakWerk)(); W.auto=true; zeg(stapTekst(),450); } if(echt) window.__echt.verder(); autoUI(); try{ (window.self===window.top?$("view"):$("view")).scrollIntoView({block:"start"}); }catch(_){} }
  function sluit(stil){ if(!modus) return; const echt=window.__echt&&window.__echt.pauze(); zeg(""); door(); meld(false); herstel(); document.body.classList.remove("uitleg","expl","werk"); modus=null; camG=null; $("uitleg").hidden=true; resize(); if(!stil){ heleMachine(); th=window.__th0; ph=window.__ph0; } if(echt) window.__echt.verder(); }
  $("uw-btn").onclick=()=>open("werk"); $("ue-btn").onclick=()=>open("expl"); $("ul-sluit").onclick=()=>sluit(); $("ul-stem").onclick=()=>{ stem=!stem; stemUI(); zeg(stem&&W&&STL==null?stapTekst():""); }; stemUI();
  function autoUI(){ const a=!!(W&&W.auto); zetK("ul-auto",a?"p":"s",a?T("Pauze","Pause"):T("Speel af","Play")); $("ul-auto").classList.toggle("aan",a); }
@@ -12551,6 +12634,7 @@ if(!BOUW && !SHOT) (function(){
   EX.pts=pts; const bg=new THREE.BufferGeometry(); bg.setAttribute("position",new THREE.Float32BufferAttribute(new Float32Array(pts.length*6),3)); EX.ln=new THREE.LineSegments(bg,new THREE.LineDashedMaterial({color:0x6b7a99,dashSize:26,gapSize:20,transparent:true,opacity:.75})); EX.ln.frustumCulled=false; g.add(EX.ln);
   C.naam.forEach(n=>{ const i=EX.it.find(x=>n[0].test(nm(x.p))); if(!i) return; const sp=label(T(n[1],n[2]),0,0,0,(cam.aspect<1?2.1:1.3)*(C.lab||1)); g.add(sp); const q=n[2]; EX.lab.push({sp,i,dy:C.dy(q)}); });
   $("ul-titel").textContent=T("Onderdelen uit elkaar","Parts apart"); $("ul-tekst").textContent=T("Dit heet een explosieweergave. Je ziet hoe alles in elkaar past. Schuif om de machine in en uit elkaar te zetten. Tik op een onderdeel voor de naam en de maat.","This is called an exploded view. You see how everything fits together. Slide to put the machine together and take it apart. Tap a part for its name and size."); $("ul-e").value=100; $("info").textContent=T("Tik op een onderdeel voor de naam en de maat.","Tap a part for its name and size.");
+  if(laag)$("ul-tekst").textContent=bronnen[+kraan]+". "+tonTaal("Schuif om de onderdelen te zien. Water gaat in de ton en na het wassen naar de afvoer. Het paneel levert via de kast binnen stroom aan de aandrijving.","Slide to see the parts. Water goes into the drum and drains after washing. The panel powers the drive through the indoor box.","Fais glisser pour voir les pièces. L’eau entre dans le tambour puis s’évacue après le lavage. Le panneau alimente le mécanisme via le coffret intérieur.","Desliza para ver las piezas. El agua entra en el tambor y sale por el desagüe tras el lavado. El panel alimenta el mecanismo mediante la caja interior.","Sogeza ili uone sehemu. Maji huingia kwenye pipa na kutoka baada ya kufua. Paneli hupeleka umeme kwenye mfumo wa kuzungusha kupitia sanduku la ndani.");
   cam1(...C.cam); }
  const CW={hide:BUITEN,weg:(n,c)=>weg(n,c),naam:NAAM,dy:q=>q==="Lid"?-470:q==="Clamp ring"?420:q==="Drum"?-60:q==="Solar panel"?200:q==="Steel box"?230:q==="2 Motors"?-260:q==="Cradle"?-480:q==="Key"?-120:q==="4 Posts"?-900:90,cam:[760,1330,-10000,6900,1.02,1.2]};
  $("ul-e").oninput=e=>{ if(EX){ EX.e=EX.doel=e.target.value/100; } };
@@ -12564,7 +12648,7 @@ if(!BOUW && !SHOT) (function(){
  /* elke stap: begin, beweging (u van 0 tot 1), tijd in seconden, camera, tekst */
  const STAP=[
   {t:T("Doe de kleding erin","Put in the clothes"),tx:T("Doe hooguit 5 kilo droge was in de ton. De sleutel staat uit.","Put at most 5 kilos of dry laundry in the drum. The key is off."),d:6,c:[900,800,-9900,2300,1.0,1.02],a:(S,u)=>{ S.kl=u/.92; }},
-  {t:T("Vul met water","Fill with water"),tx:T("Open de kraan. Doe ongeveer 35 liter water in de ton. Doe de kraan dicht en haal de slang eruit.","Open the tap. Put about 35 litres of water in the drum. Close the tap and take out the hose."),d:8,c:[1030,720,-9850,2400,1.15,1.1],v:{kl:1},hl:/^Kraan: handvat/,a:(S,u)=>{ S.sl=u<.95?1:0; S.kr=deel(u,.05,.15)-deel(u,.82,.9); S.V=35*Math.min(1,Math.max(0,(u-.13)/.71)); }},
+  {t:T("Vul met water","Fill with water"),tx:!kraan?bronnen[0]:T("Open de kraan. Doe ongeveer 35 liter water in de ton. Doe de kraan dicht en haal de slang eruit.","Open the tap. Put about 35 litres of water in the drum. Close the tap and take out the hose."),d:8,c:[1030,720,-9850,2400,1.15,1.1],v:{kl:1},hl:/^Kraan: handvat/,a:(S,u)=>{ S.sl=u<.95?1:0; S.kr=deel(u,.05,.15)-deel(u,.82,.9); S.V=35*Math.min(1,Math.max(0,(u-.13)/.71)); }},
   {t:T("Doe de zeep erbij","Add the soap"),tx:T("Gebruik 50 gram zeep. Dat is genoeg.","Use 50 grams of soap. That is enough."),d:5,c:[980,860,-9950,1800,1.1,1.0],v:{kl:1,V:35},a:(S,u)=>{ S.zp=u; S.sch=deel(u,.6,1)*.25; }},
   {t:T("Draai de sleutel om","Turn the key"),tx:T("Draai de sleutel in het contactslot. Nu staat de stroom aan. Alleen jij hebt de sleutel.","Turn the key in the key switch. Now the power is on. Only you have the key."),d:4,c:[620,1470,-9960,900,1.25,1.25],v:{kl:1,V:35,sch:.25},hl:/^Sleutel in/,a:(S,u)=>{ S.key=deel(u,.3,.65); }},
   {t:T("Zet de tijdklok","Set the timer"),tx:T("Draai de knop naar 12 minuten. De klok telt af en stopt de machine.","Turn the knob to 12 minutes. The timer counts down and stops the machine."),d:4,c:[620,1470,-10000,900,1.35,1.25],v:{kl:1,V:35,sch:.25,key:1},hl:/^Tijdklok/,a:(S,u)=>{ S.klok=.8*deel(u,.25,.7); S.spin=deel(u,.75,1); }},
@@ -12643,7 +12727,7 @@ if(!BOUW && !SHOT) (function(){
   W.dop.visible=S.dop<1;
   W.afvoer.visible=S.trechter>0;
   W.afvoer.position.set(vasteDop.x,vasteDop.y-148,-10000+380*(1-S.trechter));
-  W.kg.rotation.x=-S.key*Math.PI/2; W.kg.position.x=617+S.kf*120; W.kg.visible=S.kf<.97; W.ck.rotation.x=-S.klok*2*Math.PI*.83; W.ns.position.x=W.nsx-S.stop*14; W.slang.visible=S.sl>0; W.hv.rotation.y=S.kr*Math.PI/2;
+  W.kg.rotation.x=-S.key*Math.PI/2; W.kg.position.x=617+S.kf*120; W.kg.visible=S.kf<.97; W.ck.rotation.x=-S.klok*2*Math.PI*.83; W.ns.position.x=W.nsx-S.stop*14; W.slang.visible=kraan&&S.sl>0; W.hv.rotation.y=S.kr*Math.PI/2;
   if(W.hl) W.hl.forEach(x=>{ x[2].emissiveIntensity=.35+.35*Math.sin(tt*5); });
   const fi=rad, dc=TC, V=S.V;
   const aan=V>.4; W.wat.visible=W.opp.visible=aan; let Y=0; if(aan){ const h=waterHoogtes; Y=dc.y+h[Math.min(MN-1,Math.floor(V/VT*MN))]; W.vl.constant=Y; const P=W.opp.geometry.attributes.position, sn=Math.sin(fi), cs=Math.cos(fi); for(let i=0;i<=24;i++){ const z=-(RT-3)+i*(2*(RT-3))/24, p=Math.sqrt(Math.max(0,(RT-3)**2-z*z)), d=Y-dc.y; let lo=-HT/2, hi=HT/2; if(Math.abs(sn)>.02){ const a=(d-p*cs)/sn, b=(d+p*cs)/sn; lo=Math.max(lo,Math.min(a,b)); hi=Math.min(hi,Math.max(a,b)); } if(hi<lo) hi=lo=(hi+lo)/2; [lo,hi].forEach((q,j)=>{ const n=(d-q*sn)/cs; P.setXYZ(i*2+j,dc.x+q*cs-n*sn,Y,-10000+z); }); } P.needsUpdate=true; }
