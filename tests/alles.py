@@ -254,7 +254,19 @@ def bezoek(p, stad, foto, woorden, plek):
             k.locator('[aria-pressed]').first.click()
     q.locator('.kgroen h3', has_text='Klaar').wait_for()
     p.wait_for_function("!document.body.classList.contains('kvnieuw')")
+    vraag = p.locator('#taakvraag')
+    vraag.wait_for()
     meet(p, plek+'/Klaar', woorden)
+    if foto:
+        vraag.get_by_text('Overslaan').click()
+    else:
+        with p.expect_request('**/wash/feedback.php') as melding:
+            vraag.get_by_text('Ik snapte een vraag niet').click()
+        data = melding.value.post_data_json
+        if not re.fullmatch('[a-f0-9]{16}', data.pop('id', '')) or data != dict(
+                app='taak', taak='DC-T2', stad=stad, antwoord='vraag', taal='nl'):
+            fout(plek, 'Onjuiste of extra gegevens in taakmelding')
+    vraag.wait_for(state='detached')
     opgeslagen = p.evaluate("""()=>{const lijst=JSON.parse(localStorage.wash_q);if(lijst.length!==1)return lijst.length;const r=lijst[0].rec;
         const a=r.antwoorden.find(x=>x.rij===274);
         return [r.stad,r.ticket,!!a,!!a?.foto]}""")

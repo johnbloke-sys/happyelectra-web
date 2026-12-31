@@ -171,3 +171,18 @@ Object.assign(window.__TRL.sw,{
   "Check # sentences": "Kagua sentensi #",
   "Read # sentences and tell us what they say": "Soma sentensi # na ueleze maana yake"
 });
+
+Object.assign(window.__TRL.sw,{
+  "What was difficult?": "Nini kilikuwa kigumu?",
+  "Everything was clear": "Kila kitu kilikuwa wazi",
+  "I did not understand a question": "Sikuelewa swali moja",
+  "Something did not work": "Kuna kitu hakikufanya kazi",
+  "I did not know when I would be paid": "Sikujua ningelipwa lini",
+  "Something else…": "Jambo lingine…",
+  "It took too long": "Ilichukua muda mrefu sana",
+  "I lost my internet connection": "Intaneti ilikatika",
+  "The language was difficult for me": "Lugha ilikuwa ngumu kwangu",
+  "Another reason": "Sababu nyingine",
+  "Sending…": "Inatuma…",
+  "Not sent. Try again.": "Haijatumwa. Jaribu tena."
+});

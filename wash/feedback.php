@@ -13,7 +13,19 @@ if (isset($_SERVER['HTTP_SEC_FETCH_SITE']) && !in_array($_SERVER['HTTP_SEC_FETCH
 $raw = (string)file_get_contents('php://input', false, null, 0, 8001); if (strlen($raw) > 8000) hf_uit(['ok' => false], 413);
 $in = json_decode($raw, true); if (!is_array($in)) hf_uit(['ok' => false], 400);
 $k = function ($n, $re) use ($in) { return isset($in[$n]) && is_string($in[$n]) && preg_match($re, $in[$n]) ? $in[$n] : null; };
-$id = $k('id', '/^[0-9a-f]{16}$/D'); $app = $k('app', '/^(hardlopen|leefstijl|experts)$/D'); $soort = $k('soort', '/^(fout|vraag|idee|fijn|anders|expert)$/D');
+$id = $k('id', '/^[0-9a-f]{16}$/D'); $app = $k('app', '/^(hardlopen|leefstijl|experts|taak)$/D'); $soort = $k('soort', '/^(fout|vraag|idee|fijn|anders|expert)$/D');
+$taak = $app === 'taak';
+if ($taak) {
+    // Alleen vaste waarden, ook bij rechtstreeks ingestuurde meldingen.
+    $stad = $k('stad', '/^(kumasi|kitale|nairobi|conakry|dakar|lagos|kampala|kigali)$/D');
+    $ticket = $k('taak', '/^(DC-T(0[bm]?|1[a-d]|2b?|[3467]|5[a-d])|LANG-T[1-8]|TEXT-T1|BUILD-T1|ENTRE-T1|NL-T1)$/D');
+    $keuzes = ['fijn'=>'Alles was duidelijk', 'vraag'=>'Vraag niet begrepen', 'fout'=>'Iets werkte niet',
+        'betaling'=>'Betaalmoment onduidelijk', 'tijd'=>'Duurde te lang', 'internet'=>'Internet viel weg',
+        'taal'=>'Taal was moeilijk', 'anders'=>'Andere reden'];
+    $antwoord = $k('antwoord', '/^[a-z]{1,10}$/D');
+    if (!$stad || !$ticket || !isset($keuzes[$antwoord]) || !$k('taal', '/^(nl|en|fr|es|sw|tw|su)$/D')) hf_uit(['ok'=>false], 400);
+    $soort = in_array($antwoord, ['fijn','vraag','fout'], true) ? $antwoord : 'anders';
+}
 if ($id === null || $app === null || $soort === null) hf_uit(['ok' => false], 400);
 $expert = $app === 'experts';
 if ($expert !== ($soort === 'expert')) hf_uit(['ok' => false], 400);
@@ -25,6 +37,7 @@ if ($expert) {
 }
 $t = isset($in['tekst']) && is_string($in['tekst']) && preg_match('//u', $in['tekst']) ? $in['tekst'] : '';
 $t = trim((string)preg_replace('/[^\P{C}\n]/u', '', $t)); if (preg_match('/^.{0,600}/us', $t, $m)) $t = $m[0];
+if ($taak) $t = $keuzes[$antwoord];
 if ($t === '' && $soort !== 'fijn') hf_uit(['ok' => false], 422);
 $lock = @fopen($dir . '/he_feedback.lock', 'c'); if (!$lock || !flock($lock, LOCK_EX)) hf_uit(['ok' => false], 503);
 $db = is_file($file) ? json_decode((string)@file_get_contents($file), true) : ['f' => [], 'r' => []];
@@ -39,6 +52,12 @@ if ($van >= 6 || $dag >= 300) hf_uit(['ok' => false], 429);
 $db['r'][] = [$nu, $h];
 $db['f'] = array_values(array_filter($db['f'], function ($x) use ($nu) { return $x['t'] > $nu - 365 * 86400; }));
 $db['f'][] = ['i' => $id, 't' => $nu, 'a' => $app, 's' => $soort, 'x' => $t, 'w' => (string)$k('scherm', '/^[a-z0-9-]{1,24}$/D'), 'l' => (string)$k('taal', '/^[a-z]{2}$/D'), 'v' => (string)$k('v', '/^[0-9.]{1,8}$/D'), 'g' => 0];
+if ($taak) {
+    $laatste = count($db['f']) - 1;
+    $db['f'][$laatste]['stad'] = $stad;
+    $db['f'][$laatste]['w'] = $ticket;
+    $db['f'][$laatste]['v'] = '';
+}
 if ($expert) {
     $laatste = count($db['f']) - 1;
     $db['f'][$laatste]['antwoord'] = $in['antwoord'];
@@ -49,4 +68,5 @@ $js = json_encode($db, JSON_UNESCAPED_UNICODE); $tmp = $file . '.nieuw';
 if ($js === false || @file_put_contents($tmp, $js) !== strlen($js) || !@chmod($tmp, 0600) || !@rename($tmp, $file)) { @unlink($tmp); hf_uit(['ok' => false], 503); }
 flock($lock, LOCK_UN); fclose($lock);
 echo json_encode(['ok' => true]); if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
+if ($taak) exit;
 he_alarm('feedback', $expert ? 'Er is nieuw advies van een vakmens.' : 'Er is nieuwe feedback uit de ' . ($app === 'hardlopen' ? 'hardloop-app' : 'leefstijl-app') . '.');

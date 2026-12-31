@@ -170,3 +170,18 @@ Object.assign(window.__TRL.es,{
   "Check # sentences": "Revisa # frases",
   "Read # sentences and tell us what they say": "Lee # frases y explica lo que dicen"
 });
+
+Object.assign(window.__TRL.es,{
+  "What was difficult?": "¿Qué te resultó difícil?",
+  "Everything was clear": "Todo estaba claro",
+  "I did not understand a question": "No entendí una pregunta",
+  "Something did not work": "Algo no funcionó",
+  "I did not know when I would be paid": "No sabía cuándo recibiría el pago",
+  "Something else…": "Otra cosa…",
+  "It took too long": "Tardó demasiado",
+  "I lost my internet connection": "Perdí la conexión a internet",
+  "The language was difficult for me": "Me costó entender el idioma",
+  "Another reason": "Otro motivo",
+  "Sending…": "Enviando…",
+  "Not sent. Try again.": "No se envió. Vuelve a intentarlo."
+});

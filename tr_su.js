@@ -136,3 +136,18 @@ Object.assign(window.__TRL.su, {
   "Use Contact to tell us your city and role. Applying does not guarantee a place. John chooses who takes part and in which city.": "Indiquez votre ville et votre rôle via Contact. L’inscription ne garantit pas de place. John choisit les personnes et la ville.",
   "minutes": "minutes"
 });
+
+Object.assign(window.__TRL.su,{
+  "What was difficult?": "Qu’est-ce qui a été difficile ?",
+  "Everything was clear": "Tout était clair",
+  "I did not understand a question": "Je n’ai pas compris une question",
+  "Something did not work": "Quelque chose n’a pas fonctionné",
+  "I did not know when I would be paid": "Je ne savais pas quand je recevrais mon indemnité",
+  "Something else…": "Autre chose…",
+  "It took too long": "Cela a pris trop de temps",
+  "I lost my internet connection": "J’ai perdu ma connexion internet",
+  "The language was difficult for me": "J’ai eu du mal à comprendre la langue",
+  "Another reason": "Une autre raison",
+  "Sending…": "Envoi en cours…",
+  "Not sent. Try again.": "Échec de l’envoi. Réessayez."
+});

@@ -5002,7 +5002,7 @@ function verstuur(rec){/* naar het ontvangpunt op happyelectra.africa (zelfde se
   return x.rec&&open.some(function(y){return y.rec.id===x.rec.id&&y.rec.code===x.rec.code});
  }
  var changed=false;
- try{fetch(WASH_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sleutel:WASH_SLEUTEL,bron:'wash-groot',items:open.map(function(x){if((x.mis||0)<3)return x.rec;var y=JSON.parse(JSON.stringify(x.rec));(y.antwoorden||[]).forEach(function(a){if(a.foto)a.foto='(foto niet verstuurd: te groot; staat nog op de telefoon)'});return y})})}).then(function(r){if(r.status===400||r.status===413){var q3=queue();q3.forEach(function(x){if(!x.hetzner&&inBericht(x)){x.mis=(x.mis||0)+1;changed=true}});setQueue(q3)}return r.ok?r.json():null}).then(function(j){if(j&&j.ok){var q2=queue();q2.forEach(function(x){if(!x.hetzner&&inBericht(x)){x.hetzner=true;changed=true;if(x.rec.status!=='gestopt') taakStap('verstuurd',taakVan(x.rec),x.rec.stad)}});if(changed)setQueue(q2)}}).catch(function(){}).then(function(){bezigH=false;if(changed){if(st.role)render();if(queue().some(function(x){return !x.hetzner&&(x.mis||0)<5}))setTimeout(verstuur,3000)}})}catch(e){bezigH=false}}
+ try{fetch(WASH_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sleutel:WASH_SLEUTEL,bron:'wash-groot',items:open.map(function(x){if((x.mis||0)<3)return x.rec;var y=JSON.parse(JSON.stringify(x.rec));(y.antwoorden||[]).forEach(function(a){if(a.foto)a.foto='(foto niet verstuurd: te groot; staat nog op de telefoon)'});return y})})}).then(function(r){if(r.status===400||r.status===413){var q3=queue();q3.forEach(function(x){if(!x.hetzner&&inBericht(x)){x.mis=(x.mis||0)+1;changed=true}});setQueue(q3)}return r.ok?r.json():null}).then(function(j){if(j&&j.ok){var q2=queue(), verzonden=[];q2.forEach(function(x){if(!x.hetzner&&inBericht(x)){x.hetzner=true;verzonden.push(x);changed=true;if(x.rec.status!=='gestopt') taakStap('verstuurd',taakVan(x.rec),x.rec.stad)}});if(changed)setQueue(q2);vraagNaVerzenden(verzonden)}}).catch(function(){}).then(function(){bezigH=false;if(changed){if(st.role)render();if(queue().some(function(x){return !x.hetzner&&(x.mis||0)<5}))setTimeout(verstuur,3000)}})}catch(e){bezigH=false}}
 setInterval(function(){verstuur()},60000);
 function NL(){var b=document.getElementById('lang-nl');return !!b&&b.getAttribute('aria-pressed')==='true'}
 /* Munt: bedragen in de tab staan in euro; de pagina toont ze in de munt van de gekozen stad (koersen uit Marktdata 17-11: GH₵ 13, GNF 9.850, KSh 144,6 per euro) en slaat de getoonde tekst op. */
@@ -6886,6 +6886,66 @@ function wasVoorbeeld(d){
 function taakStap(stap,taak,plaats){
  if(window.__teller && window.__teller.taak && taak)
    window.__teller.taak(stap,taak,plaats||stad()||'onbekend');
+}
+// Eén vraag per taak in een verzendronde, ook als er meerdere prijzen meegaan.
+var taakVragen=[];
+function vraagNaVerzenden(items){
+ var gezien=new Set();
+ HE_PERSONEN.mijn(items).forEach(function(x){
+  var r=x.rec, sleutel=r.stad+'/'+r.ticket;
+  if(!r.ticket||r.status==='gestopt'||gezien.has(sleutel)) return;
+  gezien.add(sleutel);
+  taakVragen.push({stad:r.stad,taak:r.ticket});
+ });
+ toonTaakVraag();
+}
+function toonTaakVraag(){
+ if(!taakVragen.length||document.getElementById('taakvraag')) return;
+ var data=taakVragen.shift(), d=el('dialog','notr');
+ d.id='taakvraag';
+ d.style.cssText='width:min(90vw,360px);box-sizing:border-box;border:1px solid;border-radius:16px;background:Canvas;color:CanvasText;color-scheme:light dark;padding:16px;max-height:90vh;overflow:auto';
+ function t(nl,en){return NL()?nl:dcVertaal(en)}
+ var naam=DC_NAAM[data.taak];
+ d.appendChild(el('small',null,data.stad.charAt(0).toUpperCase()+data.stad.slice(1)+(naam?' · '+t(naam[0],naam[1]):'')));
+ var kop=el('h3',null,t('Wat was lastig?','What was difficult?'));
+ kop.id='taakvraagkop'; d.setAttribute('aria-labelledby',kop.id); d.appendChild(kop);
+ var keuzes=el('div'), melding=el('p');
+ melding.setAttribute('role','status');
+ d.appendChild(keuzes); d.appendChild(melding);
+ function knop(vak,tekst,actie){
+  var b=el('button','notr',tekst);
+  b.style.cssText='display:block;width:100%;min-height:44px;height:auto;white-space:normal;margin:6px 0;padding:8px;color:inherit;background:transparent;border:1px solid;border-radius:10px';
+  b.onclick=actie; vak.appendChild(b);
+ }
+ var id=Array.from(crypto.getRandomValues(new Uint8Array(8)),function(n){return ('0'+n.toString(16)).slice(-2)}).join('');
+ function optie(code,nl,en){
+  knop(keuzes,t(nl,en),function(){
+   keuzes.querySelectorAll('button').forEach(function(b){b.disabled=true});
+   melding.textContent=t('Bezig met versturen…','Sending…');
+   fetch('/wash/feedback.php',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({id:id,app:'taak',stad:data.stad,taak:data.taak,antwoord:code,taal:window.curUILang()})})
+   .then(function(r){return r.json()}).then(function(r){if(!r.ok)throw Error(); d.close()})
+   .catch(function(){
+    melding.textContent=t('Niet verstuurd. Probeer opnieuw.','Not sent. Try again.');
+    keuzes.querySelectorAll('button').forEach(function(b){b.disabled=false});
+   });
+  });
+ }
+ optie('fijn','Alles was duidelijk','Everything was clear');
+ optie('vraag','Ik snapte een vraag niet','I did not understand a question');
+ optie('fout','Iets werkte niet','Something did not work');
+ optie('betaling','Ik wist niet wanneer ik betaald word','I did not know when I would be paid');
+ knop(keuzes,t('Anders, namelijk…','Something else…'),function(){
+  keuzes.textContent='';
+  optie('tijd','Het duurde te lang','It took too long');
+  optie('internet','Mijn internet viel weg','I lost my internet connection');
+  optie('taal','Ik vond de taal moeilijk','The language was difficult for me');
+  optie('anders','Iets anders','Another reason');
+  keuzes.firstChild.focus();
+ });
+ knop(d,t('Overslaan','Skip'),function(){d.close()});
+ d.onclose=function(){d.remove();toonTaakVraag()};
+ document.body.appendChild(d); d.showModal();
 }
 function taakVan(rec){return rec.ticket||(rec.rol==='aanmeld'?'aanmeld':'');}
 function vraag(q){
