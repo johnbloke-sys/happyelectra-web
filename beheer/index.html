@@ -363,8 +363,8 @@ function feedback(F){
  function groep(x){return x.a==="experts"?Number(x.w.slice(6)):0}
  F=F.slice().sort(function(a,b){return groep(a)-groep(b)});
 F=F.filter(function(x){return!!x.g===(S.msub==="oud")});if(!F.length)return p(S.msub==="oud"?"Nog niets.":"Geen nieuwe feedback.");
- return el("div",{cls:"tboard"},F.map(function(x){var doe=function(w){return function(){api({act:"feedback",i:x.i,wat:w},function(r){if(r.ok){S.o=r;S.melding=""}else S.melding=ft(r);S.zeker="";teken(true)})}},app=x.a==="experts"?expertAdvies(x):x.a==="hardlopen"?"Hardloop-app":"Leefstijl-app";
-  return kaart("f"+x.i,x.g?"klaar":x.s==="fout"?"oranje":"blauw",app,FBS[x.s]||FBS.anders,dat(x.t,true)+" · scherm "+(x.w||"onbekend")+" · taal "+(x.l||"?"),function(){return[p(x.x||"Geen tekst erbij."),el("div",{cls:"tact"},[btn(x.g?"Zet terug bij nieuw":"Bekeken",doe(x.g?"nieuw":"gezien"),"geel"),krKnop(app+": "+(x.x||FBS[x.s])),btn("Maak er een taak van",function(){api({act:"taak",taak:{t:app+": "+(x.x||FBS[x.s]).replace(/\s+/g," ").slice(0,110),u:FBS[x.s]+". Scherm "+(x.w||"onbekend")+", taal "+(x.l||"?")+". "+x.x,w:"claude",h:"site",p:x.s==="fout"?1:0,s:0}},naTaak)}),S.zeker===x.i?btn("Ja, wis dit bericht",doe("weg"),"rood"):btn("Wis",function(){S.zeker=x.i;teken(true)},"rood")])]})}))}
+ return el("div",{cls:"tboard"},F.map(function(x){var doe=function(w){return function(){api({act:"feedback",i:x.i,wat:w},function(r){if(r.ok){S.o=r;S.melding=""}else S.melding=ft(r);S.zeker="";teken(true)})}},app=x.a==="taak"?x.stad+" · "+taakNaam(x.w)+" · "+x.x:x.a==="experts"?expertAdvies(x):x.a==="hardlopen"?"Hardloop-app":"Leefstijl-app";
+  return kaart("f"+x.i,x.g?"klaar":x.s==="fout"?"oranje":"blauw",app,FBS[x.s]||FBS.anders,dat(x.t,true)+(x.a==="taak"?"":" · scherm "+(x.w||"onbekend"))+" · taal "+(x.l||"?"),function(){return[p(x.x||"Geen tekst erbij."),el("div",{cls:"tact"},[btn(x.g?"Zet terug bij nieuw":"Bekeken",doe(x.g?"nieuw":"gezien"),"geel"),krKnop(app+": "+(x.x||FBS[x.s])),btn("Maak er een taak van",function(){api({act:"taak",taak:{t:app+": "+(x.x||FBS[x.s]).replace(/\s+/g," ").slice(0,110),u:FBS[x.s]+". Scherm "+(x.w||"onbekend")+", taal "+(x.l||"?")+". "+x.x,w:"claude",h:"site",p:x.s==="fout"?1:0,s:0}},naTaak)}),S.zeker===x.i?btn("Ja, wis dit bericht",doe("weg"),"rood"):btn("Wis",function(){S.zeker=x.i;teken(true)},"rood")])]})}))}
 /* €10 per nieuwe maan: per land aan of uit, uitslag bevestigen, betaald aanvinken */
 function maanVak(M){if(!M)return p("Dit is nu niet te lezen.");var doe=function(b){return function(){b.act="maan";api(b,function(r){S.zeker="";if(r.ok){S.o=r;S.melding=""}else S.melding=ft(r);teken(true)})}},L=["GH","KE","GN","NL"].concat(M.aan.filter(function(c){return["GH","KE","GN","NL"].indexOf(c)<0})),
  zeker=function(k,l,b,c){return S.zeker===k?btn("Ja, "+l.charAt(0).toLowerCase()+l.slice(1),doe(b),"geel"):btn(l,function(){S.zeker=k;teken(true)},c)},
@@ -653,6 +653,46 @@ function zuriVak(){var z=S.o&&S.o.zuri;if(!z)return el("div",{cls:"wit"},p("Zuri
  if(S.zurif)o.push(el("p",{cls:"fout",role:"alert"},S.zurif));
  return el("div",{cls:"wit"},o)}
 /* ---------- waar mensen stoppen bij een taak (opdracht 74): rustig rijtje balken, <5 = nog te weinig ---------- */
+function taakNaam(code){
+ var namen={"DC-T0":"Erf-tip","DC-T0b":"Atelier-tip","DC-T0m":"Opmeten",
+  "DC-T1a":"Wasvrouwen","DC-T1b":"Koken","DC-T1c":"Ondernemers","DC-T1d":"Kleermakers",
+  "DC-T2":"Erfbezoek","DC-T2b":"Atelierbezoek","DC-T3":"Buurtwinkels","DC-T4":"Telefonische prijzen",
+  "DC-T5a":"Markt · staal","DC-T5b":"Markt · elektra","DC-T5c":"Markt · overige","DC-T5d":"Markt · naaien",
+  "DC-T6":"AliExpress","DC-T7":"Vakman","TEXT-T1":"Teksten nakijken"};
+ return namen[code]||code;
+}
+function taakMeldingen(){
+ var steden=new Map();
+ (S.o.feedback||[]).filter(function(x){return x.a==="taak"}).forEach(function(x){
+  if(!steden.has(x.stad))steden.set(x.stad,{naam:x.stad,problemen:0,aantal:0,taken:new Map()});
+  var stad=steden.get(x.stad);
+  if(!stad.taken.has(x.w))stad.taken.set(x.w,{naam:taakNaam(x.w),problemen:0,aantal:0,redenen:{}});
+  var taak=stad.taken.get(x.w);
+  stad.aantal++;
+  taak.aantal++;
+  if(x.s!=="fijn"){
+   stad.problemen++;
+   taak.problemen++;
+   taak.redenen[x.x]=(taak.redenen[x.x]||0)+1;
+  }
+ });
+ function volgorde(groepen){
+  return Array.from(groepen.values()).sort(function(a,b){
+   return b.problemen-a.problemen||a.naam.localeCompare(b.naam);
+  });
+ }
+ if(!steden.size)return p("Nog geen reacties op taken.");
+ return el("div",{cls:"tboard"},volgorde(steden).map(function(stad){
+  return el("div",{cls:"wit"},[
+   el("strong",null,stad.naam.charAt(0).toUpperCase()+stad.naam.slice(1)+" · moeite bij "+stad.problemen+" van "+stad.aantal+" reacties"),
+   volgorde(stad.taken).map(function(t){
+    var redenen=Object.keys(t.redenen).map(function(r){return r+" ("+t.redenen[r]+")"});
+    if(t.aantal>t.problemen)redenen.push("Alles duidelijk ("+(t.aantal-t.problemen)+")");
+    return p(t.naam+" · "+redenen.join(" · "));
+   })
+  ]);
+ }));
+}
 function trechterVak(){var tr=S.o&&S.o.trechter;if(!tr)return el("div",{cls:"wit"},p("Nog te weinig om iets te zeggen.","klein"));
  var tkLijst=Object.keys(tr.taak||{}).sort(),stLijst=Object.keys(tr.stad||{}).sort();
  var keuze=S.trFilter||"alle",d=tr.totaal||{open:0,aanmeld:0,start:0,af:0,verstuurd:0};
@@ -697,6 +737,7 @@ function telKnop(){
 }
 function siteScherm(){var o=S.o,mx=Math.max.apply(0,o.bezoek.map(function(x){return x[1]}).concat([1])),tp=Object.keys(o.top),b=S.best;
  return[el("h1",{tabindex:"-1"},"Website"),el("h2",null,[ico("site"),"Bezoek, laatste 14 dagen"]),el("div",{cls:"wit"},[telKnop(),el("div",{cls:"staaf",role:"img","aria-label":"Aantal keer geopend per dag: "+o.bezoek.map(function(x){return isod(x[0])+": "+x[1]}).join(", ")},o.bezoek.map(function(x,i){return el("div",{cls:i===13?"nu":""},[x[1]||"",el("i",{style:"height:"+Math.round(x[1]/mx*72)+"%"}),+x[0].slice(8)])})),tp.length?el("ul",{cls:"lijst",style:"margin-top:12px"},tp.map(function(k){var a=k.split("/");return el("li",null,[el("span",null,(SCH[a[0]]||a[0])+(a[1]?" · "+a[1].replace(/-/g," "):"")),el("b",null,o.top[k]+"×")])})):p("Nog geen schermen geteld in 7 dagen.","klein")]),
+  el("h2",null,"Wat testers lastig vonden per stad en taak · laatste 200 reacties uit alle apps"),taakMeldingen(),
   el("h2",null,[ico("taak"),"Waar mensen stoppen bij een taak (30 dagen)"]),trechterVak(),
   el("h2",null,[ico("slot"),"Beveiliging"]),el("div",{cls:"wit"},[el("ul",{cls:"lijst"},punten().map(function(x){return el("li",{cls:"chk"},[el("span",{cls:"stip "+x.c,role:"img","aria-label":x.c==="r"?"Alarm":x.c==="o"?"Let op":x.c==="g"?"Onbekend":"Goed"}),el("span",null,[el("b",null,x.t),el("small",null,x.u)])])})),b&&b.mis&&p(b.mis,"fout"),el("div",{cls:"tact"},btn(b&&b.bezig?"Even vergelijken…":"Is de site dezelfde als onze code?",bestanden,"geel"))]),
   el("h2",null,[ico("bel"),"Misbruik in 24 uur"]),el("div",{cls:"wit"},el("ul",{cls:"lijst"},[["Foute wachtwoorden",o.mis.wachtwoord],["Adressen met te veel berichten",o.mis.antwoorden],["Tegengehouden bij de hardlopers",o.mis.hardlopers]].map(function(x){return el("li",null,[el("span",null,x[0]),el("b",null,x[1])])}))),
