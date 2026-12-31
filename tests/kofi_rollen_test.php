@@ -587,7 +587,7 @@ foreach ([
 // Kennisproef (100 vragen opdracht 70) in ak_proef.php
 require_once __DIR__ . '/../wash/ak_proef.php';
 $stProef = akp_status();
-eis($stProef['kennis_vragen'] === 100, 'Kennisproef bevat precies 100 testvragen uit opdracht 70');
+eis($stProef['kennis_vragen'] === 108, 'Kennisproef bevat 100 testvragen uit opdracht 70 en 8 over de wasmachine');
 eis($stProef['kennis_google_max'] > 0 && $stProef['kennis_google_max'] <= 200, 'Kennisproef max Google-aanroepen klopt (' . $stProef['kennis_google_max'] . ')');
 foreach (AK_MODELLEN as $m) {
   eis(isset($stProef['kennis_kosten'][$m]) && $stProef['kennis_kosten'][$m] > 0, "Kennisproef kostenschatting aanwezig voor $m");

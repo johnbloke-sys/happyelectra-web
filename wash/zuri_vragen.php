@@ -231,8 +231,8 @@ function zuri_taakvraag_antwoord($soort, $mens, $geheim) {
 
   if ($soort === 'foto_privacy') {
     $tekst = $L === 'nl'
-      ? 'De foto wordt niet gepubliceerd. Zet de foto alleen op de website, niet in deze chat. Mensen mogen alleen op de foto als zij eerst ja zeggen, liever geen kinderen.'
-      : 'The photo is not published. Upload the photo only on the website, not in this chat. People may only be in the photo if they say yes first, rather no children.';
+      ? 'De foto komt niet openbaar op internet. Stuur hem alleen via de taak op onze website, niet in deze chat. Mensen mogen alleen op de foto als zij eerst ja zeggen. Liever geen kinderen op de foto.'
+      : 'The photo will not be public on the internet. Send it only through the task on our website, not in this chat. People may only be in the photo if they say yes first. Preferably no children in the photo.';
     return [
       'tekst' => $tekst,
       'markup' => ['inline_keyboard' => [
