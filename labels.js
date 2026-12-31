@@ -18,7 +18,7 @@ var alleen=false;
 function t(){ var l=(window.curUILang&&window.curUILang())||"en"; return T[l]||null; }
 /* 0.423 (John 28-12): exacte minuten uit steden.js, dezelfde als in de vergoeding; niet afronden op tientallen of halve uren */
 var UM={nl:["ongeveer {u} uur en {n} minuten","ongeveer {u} uur"],en:["about {u} h {n} min","about {u} h"],fr:["environ {u} h {n} min","environ {u} h"],es:["unas {u} h {n} min","unas {u} h"],sw:["kama saa {u} na dakika {n}","kama saa {u}"]};
-function minuten(id,m){ var st=(window.__DCSTADNU&&window.__DCSTADNU())||"kumasi", e=window.HE_STEDEN&&window.HE_STEDEN.minuten(st,id); return e||m; }
+function minuten(id,m){ var st=(window.__DCSTADNU&&window.__DCSTADNU())||"kumasi", e=window.HE_STEDEN&&window.HE_STEDEN.minuten(st,id); return (e||m)-(/^DC-T5[a-d]$/.test(id)?60:0); }
 function tijd(m,x){ if(!m) return ""; if(m<90) return x.min.replace("{n}",m); m=Math.round(m); var l=Object.keys(T).filter(function(k){return T[k]===x})[0], u=Math.floor(m/60), r=m%60; return UM[l][r?0:1].replace("{u}",u).replace("{n}",r); }
 function ververs(bak){
  var ks=[].slice.call(bak.querySelectorAll(".tticket")), n=0; ks.forEach(function(k){ var h=k.dataset.hl==="h"||k.dataset.hl==="d"; if(h) n++; k.hidden=alleen&&!h; });

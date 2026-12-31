@@ -706,6 +706,8 @@ $a = array_reverse(array_values(hb_antw())); $w7 = 0; $niet = 0; $lijst = []; $g
 foreach ($a as $x) { if ($x['t'] > $nu - 7 * 86400) { $w7++; if (!$x['sheet']) $niet++; }
   if (count($lijst) < 60) { $it = $x['it']; $f = function ($k) use ($it) { return isset($it[$k]) && is_scalar($it[$k]) ? substr((string)preg_replace('/[^\P{C}]/u', '', (string)$it[$k]), 0, 60) : ''; };
     $lijst[] = ['i' => $x['i'], 't' => $x['t'], 'sheet' => $x['sheet'], 'blok' => $f('blok'), 'rol' => $f('rol'), 'stad' => $f('stad'), 'taal' => $f('taal'), 'n' => isset($it['antwoorden']) && is_array($it['antwoorden']) ? count($it['antwoorden']) : 0, 'gezien' => isset($gz[$x['i']])]; } }
+require_once __DIR__ . '/marktreis.php';
+$uit['marktreizen'] = marktReizen($a);
 $uit['antw'] = ['week' => $w7, 'niet' => $niet, 'lijst' => $lijst];
 // hardlopers
 $h = json_decode((string)@file_get_contents($hf), true); $ma = (int)floor(gmmktime(0, 0, 0, (int)date('n'), (int)date('j'), (int)date('Y')) / 86400); $ma -= ($ma + 3) % 7; $n = 0; $km = 0; $ml = []; $hw = []; $hn = 0; $ho = [];

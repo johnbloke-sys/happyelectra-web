@@ -737,8 +737,15 @@ function telKnop(){
  try{toon()}catch(_){knop.disabled=true;status.textContent="Opslag is niet beschikbaar."}
  return el("div",{cls:"tact"},[knop,status]);
 }
+function reisVak(reizen){
+ if(!reizen.length)return p("Nog geen reizen in de ontvangen marktgegevens.");
+ return el("div",{cls:"wit"},el("ul",{cls:"lijst"},reizen.map(function(r){
+  return el("li",null,[el("span",null,r.dag+" · "+r.stad+" · "+r.code),el("b",null,"1 reis · "+r.munt+" "+r.bedrag.toLocaleString("nl-NL"))]);
+ })));
+}
 function siteScherm(){var o=S.o,mx=Math.max.apply(0,o.bezoek.map(function(x){return x[1]}).concat([1])),tp=Object.keys(o.top),b=S.best;
  return[el("h1",{tabindex:"-1"},"Website"),el("h2",null,[ico("site"),"Bezoek, laatste 14 dagen"]),el("div",{cls:"wit"},[telKnop(),el("div",{cls:"staaf",role:"img","aria-label":"Aantal keer geopend per dag: "+o.bezoek.map(function(x){return isod(x[0])+": "+x[1]}).join(", ")},o.bezoek.map(function(x,i){return el("div",{cls:i===13?"nu":""},[x[1]||"",el("i",{style:"height:"+Math.round(x[1]/mx*72)+"%"}),+x[0].slice(8)])})),tp.length?el("ul",{cls:"lijst",style:"margin-top:12px"},tp.map(function(k){var a=k.split("/");return el("li",null,[el("span",null,(SCH[a[0]]||a[0])+(a[1]?" · "+a[1].replace(/-/g," "):"")),el("b",null,o.top[k]+"×")])})):p("Nog geen schermen geteld in 7 dagen.","klein")]),
+  el("h2",null,"Reis naar de markt, één keer per dag"),reisVak(o.marktreizen||[]),
   el("h2",null,"Wat testers lastig vonden per stad en taak · laatste 200 reacties uit alle apps"),taakMeldingen(),
   el("h2",null,[ico("taak"),"Waar mensen stoppen bij een taak (30 dagen)"]),trechterVak(),
   el("h2",null,[ico("slot"),"Beveiliging"]),el("div",{cls:"wit"},[el("ul",{cls:"lijst"},punten().map(function(x){return el("li",{cls:"chk"},[el("span",{cls:"stip "+x.c,role:"img","aria-label":x.c==="r"?"Alarm":x.c==="o"?"Let op":x.c==="g"?"Onbekend":"Goed"}),el("span",null,[el("b",null,x.t),el("small",null,x.u)])])})),b&&b.mis&&p(b.mis,"fout"),el("div",{cls:"tact"},btn(b&&b.bezig?"Even vergelijken…":"Is de site dezelfde als onze code?",bestanden,"geel"))]),

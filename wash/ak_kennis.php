@@ -295,7 +295,7 @@ function ak_kennis_steden_blok($metTaken = true) {
 
   $regels[] = '';
   $regels[] = 'VERGOEDINGEN, MOBIEL GELD EN STROOMPRIJS PER STAD (rechtstreeks uit steden.js)';
-  $regels[] = 'Alle bedragen zijn schattingen. Telefoondata en, waar nodig, vervoer zitten erin. Op het taakbord van de stad staat welke taken nu open zijn. De vergoeding geldt als John de taak heeft goedgekeurd.';
+  $regels[] = 'Alle bedragen zijn schattingen. Telefoondata zit erin. De reis naar de markt telt één keer per persoon, stad en dag. Twee rondes mogen in één bezoek. Op het taakbord van de stad staat welke taken nu open zijn. De vergoeding geldt als John de taak heeft goedgekeurd.';
 
   $namen = ak_kennis_taak_namen();
   $vasteCodes = ['DC-T0', 'DC-T0b', 'DC-T1a', 'DC-T1b', 'DC-T1c', 'DC-T1d', 'DC-T2b', 'DC-T5d', 'DC-T2', 'DC-T3', 'DC-T4', 'DC-T5a', 'DC-T5b', 'DC-T5c', 'DC-T6', 'DC-T7'];
@@ -307,6 +307,7 @@ function ak_kennis_steden_blok($metTaken = true) {
       . '. Munt: ' . $s['munt'] . '. Betalen gaat via ' . $s['geld'] . '. Stroomprijs, schatting: ' . $stroomTxt . '.';
     $regels[] = 'Link: https://happyelectra.africa/#data-collector/' . $key;
     if ($metTaken) {
+      $regels[] = 'Reis naar de markt, één keer per dag: ' . $s['munt'] . ' ' . bot_marktreis($s);
       $codes = $vasteCodes;
       if (!empty($sd['taal'][$key])) {
         foreach (array_keys($sd['taal'][$key]) as $lc) $codes[] = $lc;
