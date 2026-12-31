@@ -2,6 +2,11 @@
 const {plaatsen, datum, motoren} = window.ONTWERPEN;
 const letters = ['C','B','A','D']; // van goedkoop en simpel naar duur en ingewikkeld
 const nr = k => letters.indexOf(k)+1;
+// Zonder stad: van de laagste schatting (goedkoopste stad) tot de hoogste (duurste stad). Geen gemiddelde.
+const perStad = Object.entries(plaatsen).filter(([s])=>s!=='Gemiddeld');
+function uiterste(k,veld,hoog){
+ return perStad.map(([s,d])=>[d[k][veld],s]).sort((a,b)=>hoog?b[0]-a[0]:a[0]-b[0])[0];
+}
 const stad = document.querySelector('#stad');
 const artikel = document.querySelector('article');
 const terug = document.querySelector('#terug');
@@ -35,7 +40,16 @@ let stap=letters.indexOf(params.get('ontwerp'))+1, cijfers, plaats;
 function geld(v){
  const eenheid=plaats?.rond ?? 1;
  const n=plaats?Math.ceil(v*plaats.koers/eenheid)*eenheid:Math.round(v);
- return (plaats?.munt ?? '€')+' '+n.toLocaleString(lang);
+ return (plaats?.munt ?? '€')+'\u00a0'+n.toLocaleString(lang);
+}
+function marge(k,soort){
+ if(plaats) return geld(cijfers[k][soort+'laag'])+' – '+geld(cijfers[k][soort+'hoog']);
+ return geld(uiterste(k,soort+'laag')[0])+' – '+geld(uiterste(k,soort+'hoog',true)[0]);
+}
+function uitersten(k){
+ const [laag,s1]=plaats?[cijfers[k].Eerstelaag]:uiterste(k,'Eerstelaag');
+ const [hoog,s2]=plaats?[cijfers[k].Eerstehoog]:uiterste(k,'Eerstehoog',true);
+ return [[t('richt')+(s1?' ('+s1+')':''),laag],[t('hoogste')+(s2?' ('+s2+')':''),hoog]];
 }
 function schets(k){
  const {aantal,wielen}=cijfers[k];
@@ -65,7 +79,7 @@ function schets(k){
 }
 function prijzen(k,regels){
  return `<section><h2>${nr(k)} · ${t('schatting')}</h2><small>${t('open',cijfers[k].open)}</small>
- ${regels.map(([naam,v])=>`<div class="rij"><span>${t(naam)}</span><b>${geld(v)}</b></div>`).join('')}</section>`;
+ ${regels.map(([naam,v])=>`<div class="rij"><span>${teksten[naam]?t(naam):naam}</span><b>${typeof v==='string'?v:geld(v)}</b></div>`).join('')}</section>`;
 }
 function aantal(d){
  return d.aantal+' '+t(d.aantal===1?'motor':'motoren');
@@ -74,7 +88,7 @@ function ontwerp(k){
  const d=cijfers[k];
  return [nr(k)+' · '+t(k),`<figure>${schets(k)}<figcaption>${t('tekening')}</figcaption></figure>
  <p>${t('rang'+k)}</p><p>${t('info'+k)}</p><p>${aantal(d)} ${t('wielen',d.wielen)}.</p>
- ${prijzen(k,['laag','gewoon','hoog'].map(n=>[n,d['Eerste'+n]]))}
+ ${prijzen(k,uitersten(k))}
  ${k==='C'?`<p>${t('later',geld(d.tweede))}</p>`:''}
  <h2>${t('helpt')}</h2><p>${t('hulp'+k)}</p>
  <h2>${t('check')}</h2><p>${t('vraag'+k)}</p>
@@ -82,13 +96,13 @@ function ontwerp(k){
 }
 const stappen=[
  ()=>[t('waarom'),`<p>${t('volgorde')}</p>
- <ol>${letters.map(k=>`<li><strong>${t(k)}</strong><br>${t('ongeveer',geld(cijfers[k].Eerstegewoon))}<br>${t('rang'+k)}</li>`).join('')}</ol>
- <p>${t('intro')}</p><p>${t('kies')}</p>`],
+ <ol>${letters.map(k=>`<li><strong>${t(k)}</strong><br>${uitersten(k).map(([n,v],i)=>i?n+': '+geld(v):'<b>'+n+': '+geld(v)+'</b>').join('<br>')}<br>${t('rang'+k)} ${t('open',cijfers[k].open)}</li>`).join('')}</ol>
+ <p>${t('doel')}</p><p>${t('intro')}</p><p>${t('kies')}</p>`],
  ...letters.map(k=>()=>ontwerp(k)),
  ()=>[t('vergelijk'),`<p>${t('gereedschap')}</p>
- <div class="naast">${letters.map(k=>prijzen(k,[['eerste',cijfers[k].Eerstegewoon],['volgende',cijfers[k].Volgendegewoon]])).join('')}</div>`],
+ <div class="naast">${letters.map(k=>prijzen(k,[['eerste',marge(k,'Eerste')],['volgende',marge(k,'Volgende')]])).join('')}</div>`],
  ()=>[t('soorten'),`<p>${t('uitleg')}</p>
- ${letters.map(k=>`<h2>${nr(k)} · ${aantal(cijfers[k])}</h2>`+prijzen(k,motoren.map((m,i)=>['m'+i,cijfers[k].motorprijzen[i]]))).join('')}
+ ${letters.map(k=>`<h2>${nr(k)} · ${aantal(cijfers[k])}</h2>`+prijzen(k,motoren.map((m,i)=>['m'+i,plaats?cijfers[k].motorprijzen[i]:(p=>geld(Math.min(...p))+' – '+geld(Math.max(...p)))(perStad.map(([,d])=>d[k].motorprijzen[i]))]))).join('')}
  <p>${t('proef')}</p>`],
  ()=>[t('onbekend'),`<p>${t('winkel')}</p><ul>${['wieltest','stroom','stop','wind','afvoer'].map(id=>'<li>'+t(id)+'</li>').join('')}</ul>`],
  ()=>[t('samen'),`<p>${t('besluit')}</p><p>${t('criteria')}</p><p class="status"><strong>${t('keuring')}</strong></p>`]
