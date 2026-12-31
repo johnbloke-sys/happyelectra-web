@@ -236,7 +236,7 @@ def bezoek(p, stad, foto, woorden, plek):
     q.locator('.tstart').click()
     for nr in range(1, 26):
         if q.locator('.save button.primary:visible').count():
-            q.locator('.save button.primary:visible').first.click()
+            q.locator('.save button.primary:visible').first.evaluate('e=>{e.click();e.click()}')
             break
         k = q.locator('.knob').last
         k.wait_for()
@@ -255,11 +255,64 @@ def bezoek(p, stad, foto, woorden, plek):
     q.locator('.kgroen h3', has_text='Klaar').wait_for()
     p.wait_for_function("!document.body.classList.contains('kvnieuw')")
     meet(p, plek+'/Klaar', woorden)
-    opgeslagen = p.evaluate("""()=>{const r=JSON.parse(localStorage.wash_q).at(-1).rec;
+    opgeslagen = p.evaluate("""()=>{const lijst=JSON.parse(localStorage.wash_q);if(lijst.length!==1)return lijst.length;const r=lijst[0].rec;
         const a=r.antwoorden.find(x=>x.rij===274);
         return [r.stad,r.ticket,!!a,!!a?.foto]}""")
     if opgeslagen != [stad, 'DC-T2', True, foto]:
         fout(plek, f'onjuist opgeslagen {opgeslagen}')
+
+
+def prijsproef(browser, basis):
+    plek = 'Prijs in Kumasi'
+    bron = (ROOT / 'index.html').read_text()
+    slot = 'return dcErvenGekozen()<3;'
+    if bron.count(slot) != 1:
+        fout(plek, 'Controleer het slot van drie binnenplaatsen')
+        return
+    with pagina(browser, basis, (390, 'nl', 'light', True), [plek], taak=True) as p:
+        p.route(basis+'/?lang=nl', lambda r: r.fulfill(
+            content_type='text/html', body=bron.replace(slot, 'return false;')))
+        p.goto(basis+'/?lang=nl#i-am-data-collector/kumasi')
+        try:
+            p.locator('#rdgo').click()
+            q = p.locator('#washwrap')
+            q.locator('.trow').filter(has=p.locator('.tcode', has_text='DC-T5b')).click()
+            q.locator('.tstart').click()
+            rij = q.locator('[data-bom="ZT01.1"]')
+            rij.locator('.dcrowhead').click()
+            prijs = rij.locator('input[inputmode=decimal]').first
+            prijs.fill('20000')
+            rij.locator('.dcrowhead').click()
+            rij.locator('.dcrowhead').click()
+            if prijs.input_value() != '20000':
+                fout(plek, 'Concept kwijt')
+            vragen = []
+
+            def controle(d):
+                vragen.append(d.message)
+                if len(vragen) == 1:
+                    d.dismiss()
+                else:
+                    d.accept()
+
+            p.on('dialog', controle)
+            p.context.set_offline(True)
+            knop = rij.locator('.dcdrawer button.primary').last
+            knop.click()
+            knop.evaluate('e=>{e.click();e.click()}')
+            if len(vragen) != 2 or p.evaluate('JSON.parse(localStorage.wash_q).length') != 1:
+                fout(plek, 'Controle of dubbel opslaan mislukt')
+            q.locator('.dcrowhead').nth(1).click()
+            q.locator('.dcdrawer button.notr').last.click()
+            if p.evaluate('JSON.parse(localStorage.wash_q).at(-1).rec.antwoorden[0].voorraad') != 'nee':
+                fout(plek, 'Niet gevonden ontbreekt')
+            p.context.set_offline(False)
+            p.wait_for_function('JSON.parse(localStorage.wash_q).every(x=>x.hetzner)')
+            if not p.evaluate("""()=>Object.keys(HE_STEDEN.lijst).every(k=>
+                Object.entries(HE_STEDEN.taken(k).fee).every(([t,v])=>__DCSTAD[k].fee[t]===v))"""):
+                fout(plek, 'Vergoeding wijkt af van steden.js')
+        except Error as e:
+            fout(plek, str(e))
 
 
 def handproef(browser, basis, aan=False):
@@ -387,6 +440,7 @@ def main():
         browser = pw.chromium.launch(executable_path=shutil.which('chromium'),
             args=['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1', '--disable-background-networking',
                   '--proxy-server=http://127.0.0.1:1', '--proxy-bypass-list=127.0.0.1'])
+        prijsproef(browser, basis)
         handproef(browser, basis)
         if not args.snel:
             handproef(browser, basis, aan=True)
