@@ -6,6 +6,7 @@ const AD_DATUM=(HR&&HR.stand)||"11-12-2026";
 const adLg=()=>((window.curUILang&&window.curUILang())||"en");
 const adLoc=()=>({nl:"nl-NL",en:"en-US",fr:"fr-FR",es:"es-ES",sw:"sw-KE",tw:"en-GH",su:"fr-GN"}[adLg()]||"en-US");
 const adT=(nl,en)=>adLg()==="nl"?nl:(window.TRX?window.TRX(en,adLg())||en:en);
+const oudePrijs=()=>'<p class="adtxt">'+window.oudBedrag()+'</p>';
 const JOHNZIN=()=>adT(
   "Alles wat je hier ziet, wordt mogelijk gemaakt door gevers die graag meebouwen aan zonne-energie in 8 Afrikaanse steden. John stopt er zelf geen geld in. John en zijn dochter Viviana (Vief) doen het werk op afstand; daarvoor krijgen ze uit de machinehuur precies evenveel als Mama en iemand uit de familie samen.",
   "Everything you see here is made possible by donors who want to help build solar power in 8 African cities. John does not put in money himself. John and his daughter Viviana (Vief) do the remote work; for this they receive from the machine rent exactly the same as the Mama and a family member together."
@@ -123,7 +124,7 @@ function kloptSend(nr,k,txt,st){ const now=new Date().toISOString(), lg=adLg();
 const KLEUR={1:"kblauw",2:"kblauw",3:"kgroen",4:"kgroen",5:"kblauw",6:"kblauw",7:"kblauw",8:"kblauw",9:"kgroen",10:"koranje",11:"kpaars",12:"kblauw"};
 const FIGH={2:'giro',6:'flamma',12:'filo'};
 function blok(nr,titel,kern,body){ if(window.HE_STAND) body=window.HE_STAND.hoofdstuk(+nr)+body; /* 0.372 */ return '<details class="grp adblok rbox '+(KLEUR[nr]||"kblauw")+'" data-nr="'+nr+'"><summary><span>'+adT("Hoofdstuk ","Chapter ")+nr+'. '+titel+(FIGH[nr]&&window.__figK?' '+window.__figK(FIGH[nr]):'')+'<br><small class="adkern">'+kern+'</small></span></summary><div class="grp-body">'+body+kloptHTML(nr)+'</div></details>'; }
-function fig(k,alt){ return '<figure class="adfig"><a href="3d.html?lang='+encodeURIComponent(adLg())+'#'+k+'" target="_blank" rel="noopener"><img src="img/'+k+'.webp" alt="'+alt+'" loading="lazy" decoding="async" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'inline-flex\'"><span class="hicb hicb-3d" style="display:none;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#2a3a8f;padding:8px 14px;border:2px solid #2a3a8f;border-radius:10px;background:#eef0fb">'+adT("Bekijk in 3D (~1,6 MB) ▶","View in 3D (~1.6 MB) ▶")+'</span></a><figcaption>'+alt+'. '+adT("Tik om hem in 3D te draaien (~1,6 MB).","Tap to turn it in 3D (~1.6 MB).")+'</figcaption></figure>'; }
+function fig(k,alt){ return '<figure class="adfig"><a href="3d.html?lang='+encodeURIComponent(adLg())+'#'+k+'" target="_blank" rel="noopener"><img src="img/'+k+'.webp" alt="'+alt+'" loading="lazy" decoding="async" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'inline-flex\'"><span class="hicb hicb-3d" style="display:none;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#2a3a8f;padding:8px 14px;border:2px solid #2a3a8f;border-radius:10px;background:#eef0fb">'+adT("Bekijk in 3D (~1,6 MB) ▶","View in 3D (~1.6 MB) ▶")+'</span></a><figcaption>'+alt+(/[.!?]$/.test(alt)?' ':'. ')+adT("Tik om hem in 3D te draaien (~1,6 MB).","Tap to turn it in 3D (~1.6 MB).")+'</figcaption></figure>'; }
 function ul(a){ return '<ul class="bl">'+a.map(x=>'<li>'+x+'</li>').join("")+'</ul>'; }
 function wasWordt(a,b,fmt){ if(Math.abs(a-b)<0.005) return '<span class="adww">'+fmt(b)+'</span>'; return '<span class="adww">'+adT("was ","was ")+fmt(a)+' → '+adT("wordt ","becomes ")+fmt(b)+' ('+(b>a?adT("meer","more"):adT("minder","less"))+')</span>'; }
 
@@ -168,7 +169,7 @@ function routesBar(){
 function tegels(){
   return '<div class="adtegels">'+
   /* 0.305 (John 22-12): vakje 'Kumasi: doorgaan?' weg, niet meer nodig */
-  '<div class="rbox kblauw adtile"><b>'+adT("Wat is nodig voor de eerste stap?","What is needed for the first step?")+'</b><span class="adbig">'+eur(EERSTE_EUR)+'</span><small>'+adT(NPAK+" Pakketten met een pers, en de eerste wasmachine. Met al het werk.",NPAK+" Packages with a press, and the first washing machine. Including all work.")+'</small></div>'+
+  '<div class="rbox kblauw adtile"><b>'+adT("Wat is nodig voor de eerste stap?","What is needed for the first step?")+'</b><span class="adbig">'+eur(EERSTE_EUR)+'</span><small>'+adT(NPAK+" Pakketten met een pers, en de eerste wasmachine. Met al het werk.",NPAK+" Packages with a press, and the first washing machine. Including all work.")+'</small>'+oudePrijs()+'</div>'+
   '</div>'; }
 
 function meetplan(){ const q=[
@@ -278,14 +279,13 @@ function html(){ const R=calc(ST);
     adT("Gaat het goed met de pers, dan bouwen twee jonge bouwers uit de buurt een wasmachine die op zonnestroom draait.","If the press works well, two young local builders build a solar washing machine."),
     hand(adT("Dit is de grootste uitgave per binnenplaats; hier zie je waar elke euro heen gaat.","This is the largest expense per compound; here you see where every euro goes."),
          adT("Open een van de 4 groepen hieronder voor elk onderdeel met prijs, marge en zekerheid. Tik op een blauw woord voor uitleg.","Open one of the 4 groups below for each part with price, margin and certainty. Tap a blue word for an explanation."))+
-    fig("was",adT("De wasmachine: een draaiende ton in een stalen frame, met een zonnepaneel op een eigen frame erboven","The solar washing machine: a rotating drum in a steel frame, with a solar panel on its own frame above"))+
+    fig("was",window.wasOntwerp())+
     '<p class="adtxt">'+adT("Alle kosten van de wasmachine, eerst het werk van de mensen per persoon, staan in het diagram in hoofdstuk 6.","All costs of the washing machine, starting with people's work per person, are in the chart in chapter 6.")+'</p>'+
     knob("prijs",adT("Prijzen in Kumasi: laag, basis of hoog","Prices in Kumasi: low, base or high"),0,2,1,EX.prijs,v=>[adT("laag","low"),adT("basis","base"),adT("hoog","high")][v])+
     window.heRelatief('details')+
-    '<div id="ad2res" aria-live="polite"></div>'+zo(2)+
+    '<div id="ad2res" aria-live="polite"></div>'+oudePrijs()+zo(2)+
     ul([
       adT("Keuren en begeleiden zitten al in de vergoedingen (groep 1). De marge van de onderdelen zie je met de knop hierboven.","Inspection and guidance are already included in the fees (group 1). You can see the range of the parts with the slider above."),
-      adT("Leeg ongeveer 93 kg; naar eerste schatting wast hij ongeveer "+Math.floor(al('zon_min',330)/al('min_wasbeurt',40))+" teilen op een zonnige dag.","Empty about 93 kg; as a first estimate it washes about "+Math.floor(al('zon_min',330)/al('min_wasbeurt',40))+" tubs on a sunny day."),
       adT("Grootste onzekerheid: de tweedehands motor en de accu's. Die meten we eerst.","Biggest uncertainty: the second-hand motor and the batteries. We measure those first.")
     ])+
     grpMeer(adT("1. Werk, gereedschap en vervoer","1. Work, tools and transport"),[
@@ -294,22 +294,22 @@ function html(){ const R=calc(ST);
 [adT("Vervoer","Transport"),adT("Vervoer van ton, paneel en onderdelen in Kumasi (bakkie).","Transport of drum, panel and parts in Kumasi (pickup)."),amt("vervoer"),adT("prijs gemeten","measured price")]
 ])+
 grpMeer(adT("2. Zon en stroom","2. Sun and power"),[
-[adT("Zonnepaneel 200 Wp met frame","200 Wp solar panel with frame"),adT("Eén paneel van 200 "+term("wp","Wp")+" op een eigen frame van metaal boven de machine, met bouten vastgezet. Het paneel rijdt nooit mee.","One 200 "+term("wp","Wp")+" panel on its own metal frame above the machine, bolted down. The panel never moves."),amt("paneel"),adT("prijs van leverancier","supplier price")],
+[adT("Zonnepaneel 200 Wp op het dak", "200 Wp solar panel on the roof"),adT("De eigenaar van het dak moet ja zeggen. We zetten het paneel vast met dakbeugels.", "The roof owner must agree. We secure the panel with roof brackets."),amt("paneel"),adT("prijs van leverancier","supplier price")],
 [adT("Accu's","Batteries"),adT("Twee beveiligingsaccu's van 12 volt, samen 24 volt. Ze bewaren de zonnestroom en gaan bijna 2 jaar mee.","Two 12-volt security batteries, together 24 volts. They store solar power and last almost 2 years."),amt("accus"),adT("aanname; eerst testen","assumption; test first")],
 [adT("Laadregelaar, relais en dioden","Charge controller, relay and diodes"),adT("Laadt de accu's en schakelt de motor veilig, met USB-lader en lamp. Werkt met een "+term("relais","relais")+" en een "+term("diode","diode")+".","Charges the batteries and switches the motor safely, with USB charger and lamp. Uses a "+term("relais","relay")+" and a "+term("diode","diode")+"."),amt("laadregelaar"),adT("prijs gemeten","measured price")],
 [adT("Elektra en veiligheid","Electrics and safety"),adT("Hoofdschakelaar, sleutel, noodstop, zekering, tijdklok, thermostaat, gebruikerskaart met plaatjes en sloten voor paneel en accu's.","Main switch, key, emergency stop, fuse, timer, thermostat, picture user card and locks for panel and batteries."),amt(["veiligheid","thermostaten"]),adT("prijs gemeten; veiligheid aanname","price measured; safety assumption")],
-[adT("Voedingskast met slot","Lockable power box"),adT("Een stalen kast met slot voor de accu's, de laadregelaar en het relais.","A lockable steel box for the batteries, the charge controller and the relay."),amt("voedingskast"),adT("aanname; prijs nog navragen","assumption; price still to check")],
+[adT("Voedingskast met slot","Lockable power box"),adT("De stroomkast met slot staat binnen bij de mama, op een droge plek.", "The locked power box stays indoors at Mama’s home in a dry place."),amt("voedingskast"),adT("aanname; prijs nog navragen","assumption; price still to check")],
 [adT("Tellers en laadstroombegrenzer","Counters and charge current limiter"),adT("Tellers meten hoeveel er is gewassen; de "+term("begrenzer","laadstroombegrenzer")+" beschermt de accu tegen te hoge laadstroom.","Counters measure how much was washed; the "+term("begrenzer","charge current limiter")+" protects the battery from too high a charging current."),amt(["tellers","begrenzer"]),adT("prijs gemeten","measured price")]
 ])+
 grpMeer(adT("3. Ton, frame en aandrijving","3. Drum, frame and drive"),[
-[adT("Frame van metaal, met bouten","Metal frame, with bolts"),adT("Een frame van "+term("hoekijzer","hoekijzer")+" (40 × 40 × 3 mm), vastgebout en in beton gezet; niets is gelast. De ton draait op vaste steunen. Een metaalbewerker moet de sterkte van het frame nog controleren. Zo nodig versterken we het frame. Deze machine moeten we nog bouwen.","A frame of "+term("hoekijzer","angle iron")+" (40 × 40 × 3 mm), bolted and set in concrete; nothing is welded. The drum rotates on fixed supports. A metalworker still needs to check the strength of the frame. We can reinforce it if needed. We have yet to build this machine."),amt("frame"),adT("prijzen van leverancier, nog te controleren","supplier prices, still to check")],
+[adT("Laag, gelast frame", "Low welded frame"),adT("We lassen vierkante stalen buizen van 30 × 30 × 2 mm aan elkaar. We zetten het frame met bouten vast in een betonvloer. Een vakman moet de sterkte nog controleren.", "We weld square steel tubes of 30 × 30 × 2 mm together. We bolt the frame to a concrete floor. A specialist still needs to check its strength."),amt("frame"),adT("prijzen van leverancier, nog te controleren","supplier prices, still to check")],
 [adT("Ton van 120 liter","120-litre drum"),adT("Schuine kunststof ton met drie binnenribben en een rooster om water af te tappen.","Tilted plastic drum with three inner ribs and a grate to drain water."),amt("ton"),adT("prijs gemeten","measured price")],
-[adT("Twee motoren 24 V","Two 24 V motors"),adT("Twee tweedehands ruitenwissermotoren van 24 volt uit een zware vrachtwagen, met koelvin en spatkap op een stalen motorplaat met veren.","Two second-hand 24-volt truck wiper motors, with cooling fin and splash guard on a spring-mounted steel plate."),amt("motoren"),adT("prijs gemeten; belasting nog meten","price measured; load still to measure")],
-[adT("Aandrijving zonder riem","Beltless drive"),adT("Zes rubberen wielen en een aandrukveer brengen de draaikracht rechtstreeks over op de ton.","Six rubber wheels and a pressure spring transfer the turning force directly to the drum."),amt("aandrijving"),adT("prijs gemeten; slijtage gok","price measured; wear estimate")]
+[adT("Eén motor van 24 volt", "One 24-volt motor"),adT("We beginnen met één ruitenwissermotor. Later kan er een tweede motor bij als de proef laat zien dat dat nodig is.", "We start with one windscreen wiper motor. We can add a second if the test shows we need it."),amt("motoren"),adT("prijs gemeten; belasting nog meten","price measured; load still to measure")],
+[adT("Aandrijving zonder riem","Beltless drive"),adT("Vier steunwielen dragen de ton.", "Four support wheels carry the drum."),amt("aandrijving"),adT("prijs gemeten; slijtage gok","price measured; wear estimate")]
 ])+
 grpMeer(adT("4. Water en afvalwater","4. Water and wastewater"),[
-[adT("Waterleiding naar de machine","Water pipe to the machine"),adT("Een buis met kranen naar de machine, alleen als het tappunt niet bij de machine staat. Waslijnen en voorweekbakken horen bij het pakket voor het erf (hoofdstuk 6).","A pipe with taps to the machine, only if the tap is not next to the machine. Washing lines and pre-soak bins belong to the compound package (chapter 6)."),amt("waterleiding"),adT("aanname; Data Collectors meten de prijs in Kumasi","assumption; Data Collectors measure the price in Kumasi")],
-[adT("Afvalwater","Wastewater"),adT("Een zeefje voor pluis en een "+term("zakput","zakput")+" met houtskool die vet opvangt.","A lint strainer and a "+term("zakput","soakaway pit")+" with charcoal that catches grease."),amt("afvoerput"),adT("bewezen voor zakputten; aanname voor deze binnenplaats","proven for soakaway pits; assumption for this compound")]
+[adT("Water", "Water"),adT("Je vult de ton uit een emmer of watercontainer naast de machine. Een slang kan ook als er genoeg waterdruk is.", "Fill the drum from a bucket or container next to the machine. A hose also works if the water pressure is high enough."),amt("waterleiding"),adT("aanname; Data Collectors meten de prijs in Kumasi","assumption; Data Collectors measure the price in Kumasi")],
+[adT("Afvalwater","Wastewater"),adT("Het water gaat door een zeef voor pluis naar een bestaande goot.", "Water passes through a lint filter into an existing drain."),amt("afvoerput"),STAT("schat")]
 ]));
 
   const b3=blok(3,
@@ -383,7 +383,7 @@ grpMeer(adT("4. Water en afvalwater","4. Water and wastewater"),[
     hand(adT("Zo zie je wat elk apparaat kost en in welke volgorde het komt.","Here you see what each device costs and in what order it comes."),
          adT("Tik op een diagram: dan zie je wie eraan werkt, wat het materiaal kost en wat het vervoer kost.","Tap a chart to see who works on it, what the materials cost and what transport costs."))+
     '<div id="ad6pies"></div>'+
-    '<div id="ad6res" aria-live="polite"></div>'+zo(6)+
+    '<div id="ad6res" aria-live="polite"></div>'+oudePrijs()+zo(6)+
     kookPlan()+aardeUitleg()+kookVeilig()+
     '<p class="adtxt"><small>'+adT("De Alles-Beschermer komt uit een nieuwe schatting, die we nog nameten in Kumasi. De andere kookapparaten komen nog uit de oude stuklijst en worden bijgewerkt.","The All-Protector comes from a new estimate that we still measure in Kumasi. The other cooking devices still come from the older parts list and are being updated.")+'</small></p>'+
     ul([
@@ -399,7 +399,7 @@ grpMeer(adT("4. Water en afvalwater","4. Water and wastewater"),[
          adT("Draai aan de knop voor het aantal machines.","Move the slider for the number of machines."))+
     bars([[adT("Eerste wasmachine","First washing machine"),MACH_EUR],[adT("Pakket met pers voor "+NPAK+" binnenplaatsen","Package with press for "+NPAK+" compounds"),NPAK*PAK_EUR]].concat(R.perEur<0?[[adT("Bijleggen in het eerste jaar","Top-up in the first year"),-R.perEur]]:[]),v=>eur(v))+
     knob("mach",adT("Aantal machines","Number of machines"),3,20,1,ST.mach,v=>v)+
-    '<div id="ad7res" aria-live="polite"></div>'+zo(7)+
+    '<div id="ad7res" aria-live="polite"></div>'+oudePrijs()+zo(7)+
     ul([
       adT("Ongeveer een kwart van de kosten van een machine gaat als vergoeding naar mensen in Kumasi.","About a quarter of the cost of a machine goes as fees to people in Kumasi."),
       adT("Het is een gift: je krijgt het niet terug. Elke gift gaat naar het bouwen van een pers en een wasmachine voor een volgende binnenplaats. We beloven alleen wat bewezen is.","It is a gift: you do not get it back. Every gift goes to building a press and a washing machine for a next compound. We only promise what is proven."),
@@ -435,7 +435,7 @@ grpMeer(adT("4. Water en afvalwater","4. Water and wastewater"),[
     hand(adT("Elke extra binnenplaats is een pers en een wasmachine erbij.","Every extra compound means one more press and one more washing machine."),
          adT("Kies een bedrag met de knop en zie wat het mogelijk maakt.","Choose an amount with the slider and see what it makes possible."))+
     knob("gift",adT("Een gift van","A gift of"),10,10000,10,EX.gift,v=>eur(v))+
-    '<div id="ad9res" aria-live="polite"></div>'+zo(9)+
+    '<div id="ad9res" aria-live="polite"></div>'+oudePrijs()+zo(9)+
     ul([
       adT("Per extra binnenplaats ongeveer "+eur(EXTRA_EUR)+" voor het pakket met Natte Kleding Pers, waslijnen en voorweekbakken ("+eur(PAK_EUR)+") en de wasmachine ("+eur(MACH_EUR)+"), met al het werk.","Per extra compound about "+eur(EXTRA_EUR)+" for the package with Wet Clothes Press, washing lines and pre-soak bins ("+eur(PAK_EUR)+") and the washing machine ("+eur(MACH_EUR)+"), including all work."),
       adT("Al het werk, ook begeleiding en beheer, in minuten maal het tarief.","All work, including guidance and management, in minutes times the rate."),
@@ -460,7 +460,7 @@ grpMeer(adT("4. Water en afvalwater","4. Water and wastewater"),[
       [adT("Spullen veilig bewaren","Keeping things safe"),adT("We zetten alles stevig vast en kiezen samen met de Mama een veilige plek voor de nacht.","We fasten everything securely and choose a safe spot for the night together with the Mama."),"",adT("aanname","assumption")],
       [adT("Afvalwater en buren","Wastewater and neighbours"),adT("Zaktest vooraf, zeef dagelijks legen.","Drainage test beforehand, empty the strainer daily."),"",adT("aanname","assumption")],
       [adT("Iemand kan even niet","Someone is unavailable"),adT("Vanaf dag één leren twee mensen van de familie het werk, zo kan de een de ander vervangen.","From day one two people in the family learn the work, so one can fill in for the other."),"",adT("aanname","assumption")],
-      [adT("Wind en paneel","Wind and panel"),adT("Vast frame, stijlen 75 cm diep met een dwarslat.","Fixed frame, posts 75 cm deep with a cross bar."),"",adT("gerekend","calculated")]
+      [adT("Wind en paneel","Wind and panel"),adT("De eigenaar van het dak moet ja zeggen. We zetten het paneel vast met dakbeugels.", "The roof owner must agree. We secure the panel with roof brackets."),"",STAT("schat")]
     ]));
 
   const b11=blok(11,

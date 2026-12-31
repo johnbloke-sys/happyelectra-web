@@ -186,3 +186,28 @@ Object.assign(window.__TRL.sw,{
   "Sending…": "Inatuma…",
   "Not sent. Try again.": "Haijatumwa. Jaribu tena."
 });
+
+Object.assign(window.__TRL.sw, {
+  "This amount is for an older, more expensive design. We are recalculating it.": "Kiasi hiki ni cha muundo wa zamani uliogharimu zaidi. Tunakihesabu upya.",
+  "A #-litre drum turns in a low welded frame. One #-volt motor drives it. The solar panel goes on an existing roof by the compound.": "Pipa la lita # huzunguka kwenye fremu fupi iliyochomelewa. Motor moja ya volti # hulizungusha. Paneli ya jua itawekwa kwenye paa lililopo karibu na ua.",
+  "# Wp solar panel on the roof": "Paneli ya jua ya # Wp juu ya paa",
+  "The roof owner must agree. We secure the panel with roof brackets.": "Mwenye paa lazima akubali. Tunafunga paneli kwa vishikio vya paa.",
+  "Low welded frame": "Fremu fupi iliyochomelewa",
+  "We weld square steel tubes of # × # × # mm together. We bolt the frame to a concrete floor. A specialist still needs to check its strength.": "Tunachomelea mirija ya chuma ya # × # × # mm pamoja. Tunafunga fremu kwa bolti kwenye sakafu ya zege. Fundi bado anahitaji kukagua uimara wake.",
+  "One #-volt motor": "Motor moja ya volti #",
+  "We start with one windscreen wiper motor. We can add a second if the test shows we need it.": "Tunaanza na motor moja ya kifuta kioo cha gari. Tunaweza kuongeza nyingine ikiwa jaribio litaonyesha inahitajika.",
+  "Four support wheels carry the drum.": "Magurudumu manne yanashikilia pipa.",
+  "The locked power box stays indoors at Mama’s home in a dry place.": "Sanduku la umeme lililofungwa kwa kufuli linakaa mahali pakavu ndani ya nyumba ya mama.",
+  "Fill the drum from a bucket or container next to the machine. A hose also works if the water pressure is high enough.": "Jaza pipa kwa ndoo au dumu karibu na mashine. Unaweza pia kutumia mpira ikiwa shinikizo la maji linatosha.",
+  "Water passes through a lint filter into an existing drain.": "Maji hupitia kichujio cha nyuzi hadi kwenye mfereji uliopo.",
+  "Drain with lint filter": "Mfereji wenye kichujio cha nyuzi",
+  "You work in pairs on the low welded frame, the drum, the Wet Clothes Press and the wiring. You learn to work with solar power.": "Mnafanya kazi wawili wawili kwenye fremu fupi iliyochomelewa, pipa, kifaa cha kukamua nguo na nyaya. Mnajifunza kutumia nishati ya jua.",
+  "We still need to build the washing machine. First we try the Wet Clothes Press. If that goes well, we build the washing machine.": "Bado tunahitaji kujenga mashine ya kufulia. Kwanza tunajaribu kifaa cha kukamua nguo. Ikiwa kitafanya kazi vizuri, tutajenga mashine.",
+  "Build in pairs on the low welded frame, drum, press and wiring — step by step per approved ticket. The Solar Sewing Hub needs builders too: panel on the roof, battery box and motors on sewing machines. That amount follows after the price checks.": "Jengeni wawili wawili fremu fupi iliyochomelewa, pipa, kifaa cha kukamua na mfumo wa umeme. Fanyeni kazi moja iliyoidhinishwa kwa wakati. Kituo cha ushonaji kinahitaji pia mafundi wa kufunga paneli kwenye paa, sanduku la betri na motor za mashine za kushona. Kiasi kitajulikana baada ya kukagua bei.",
+  "Tap to turn it in #D (~# MB).": "Gusa ili kuizungusha katika #D (~# MB).",
+  "Weld the low frame and bolt it to the concrete floor": "Chomelea fremu fupi na kuifunga kwa bolti kwenye sakafu ya zege",
+  "Fit the drum, four support wheels, one motor and the guard": "Funga pipa, magurudumu manne, motor moja na kifuniko cha usalama",
+  "Fit the panel on an existing roof with the owner’s permission": "Weka paneli juu ya paa lililopo kwa ruhusa ya mwenye paa",
+  "Water": "Maji",
+  "Safety. You hold the key of the machine; nobody else starts it. Children keep away: all moving parts are behind a guard. In danger you press the red emergency stop. Remove the key. Wait for the drum to stop and secure it before draining.": "<b>Usalama.</b> Weka ufunguo wa mashine kwako. Watoto wakae mbali. Sehemu zinazosogea zina kifuniko. Kukitokea hatari, bonyeza kitufe chekundu cha dharura. Ondoa ufunguo. Subiri pipa lisimame na ulizuie lisizunguke kabla ya kulimwaga."
+});
