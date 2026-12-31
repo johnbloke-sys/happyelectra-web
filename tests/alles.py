@@ -289,6 +289,9 @@ def prijsproef(browser, basis):
             p.locator('#rdgo').click()
             q = p.locator('#washwrap')
             q.locator('.trow').filter(has=p.locator('.tcode', has_text='DC-T5b')).click()
+            uitleg = q.locator('.marktreis').inner_text()
+            if not all(x in uitleg for x in ('Deze ronde', 'Reis naar de markt', 'nog niet', 'twee rondes')):
+                fout(plek, 'Ronde of reis ontbreekt voor de start')
             q.locator('.tstart').click()
             rij = q.locator('[data-bom="ZT01.1"]')
             rij.locator('.dcrowhead').click()
@@ -318,10 +321,25 @@ def prijsproef(browser, basis):
             q.locator('.dcdrawer button.notr').last.click()
             if p.evaluate('JSON.parse(localStorage.wash_q).at(-1).rec.antwoorden[0].voorraad') != 'nee':
                 fout(plek, 'Niet gevonden ontbreekt')
+            if not p.evaluate('''()=>{
+                const r=JSON.parse(localStorage.wash_q).map(x=>x.rec);
+                return r.length===2 && r[0].marktreis===30 && !r[1].marktreis &&
+                    r.every(x=>x.marktdag===x.einde.slice(0,10));
+            }'''):
+                fout(plek, 'Offline reis ontbreekt of dubbel')
             p.context.set_offline(False)
             p.wait_for_function('JSON.parse(localStorage.wash_q).every(x=>x.hetzner)')
             if not p.evaluate("""()=>Object.keys(HE_STEDEN.lijst).every(k=>
-                Object.entries(HE_STEDEN.taken(k).fee).every(([t,v])=>__DCSTAD[k].fee[t]===v))"""):
+                Object.entries(HE_STEDEN.taken(k).fee).every(([t,v])=>{
+                    const c=__DCSTAD[k], s=HE_STEDEN.lijst[k];
+                    if(t==='DC-T5')return c.fee[t]===['a','b','c'].reduce((n,l)=>n+c.fee[t+l],0);
+                    if(/^DC-T5[a-d]$/.test(t)){
+                        const verschil=c.fee[t]+c.reis-v;
+                        return c.reis===Math.ceil((HE_STEDEN.uur(k).vraag+s.vervoer)/s.rond-1e-9)*s.rond
+                            && (verschil===0||verschil===s.rond);
+                    }
+                    return c.fee[t]===v;
+                }))"""):
                 fout(plek, 'Vergoeding wijkt af van steden.js')
         except Error as e:
             fout(plek, str(e))
