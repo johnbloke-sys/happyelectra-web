@@ -416,7 +416,7 @@ def ontwerpen(browser, basis, woorden, fotos, snel):
                         fout(plek, 'onverwachte stap')
                     if 2 <= stap <= 5:
                         link = p.locator('article a.model')
-                        doel = f'../3d.html?lang={taal}&ontwerp={"ABCD"[stap-2]}&stad={stad}#was'
+                        doel = f'../3d.html?lang={taal}&ontwerp={"CBAD"[stap-2]}&stad={stad}#was'
                         if link.count() != 1 or link.get_attribute('href') != doel:
                             fout(plek, 'verkeerde 3D-link')
                     if stap in range(2, 8):
@@ -432,6 +432,31 @@ def ontwerpen(browser, basis, woorden, fotos, snel):
                 p.locator('#terug').click()
                 if not p.locator('#terug').is_hidden():
                     fout(label, 'terug werkt niet')
+
+
+def knoppen3d(browser, basis):
+    """Ontwerpknoppen, los en in het scherm boven de startpagina (srcdoc)."""
+    for los in (True, False):
+        label = '3D-knoppen ' + ('los' if los else 'vanaf start')
+        with pagina(browser, basis, (390, 'nl', 'light', False), [label]) as p:
+            if los:
+                p.goto(f'{basis}/3d.html?lang=nl#was')
+                f = p
+            else:
+                p.goto(f'{basis}/?lang=nl')
+                p.wait_for_function('window.__open3d')
+                p.evaluate("window.__open3d('was',true)")
+                f = p.frame_locator('#d3ov iframe')
+            knoppen = f.locator('#tonkeuze button')
+            knoppen.first.wait_for(timeout=60000)
+            p.wait_for_timeout(1500)
+            if knoppen.first.get_attribute('aria-pressed') != 'true':
+                fout(label, 'het goedkoopste ontwerp staat niet voorop')
+            for i in (1, 2, 3, 0):
+                knoppen.nth(i).click()
+                p.wait_for_timeout(300)
+                if knoppen.nth(i).get_attribute('aria-pressed') != 'true':
+                    fout(label, f'knop {i+1} werkt niet')
 
 
 def main():
@@ -456,6 +481,7 @@ def main():
         handproef(browser, basis)
         if not args.snel:
             handproef(browser, basis, aan=True)
+        knoppen3d(browser, basis)
         ontwerpen(browser, basis, woorden, args.fotos, args.snel)
         for geval in gevallen:
             schermen(browser, basis, geval, woorden, args.fotos)

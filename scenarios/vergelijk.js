@@ -1,6 +1,7 @@
 'use strict';
 const {plaatsen, datum, motoren} = window.ONTWERPEN;
-const letters = Object.keys(plaatsen.Gemiddeld);
+const letters = ['C','B','A','D']; // van goedkoop en simpel naar duur en ingewikkeld
+const nr = k => letters.indexOf(k)+1;
 const stad = document.querySelector('#stad');
 const artikel = document.querySelector('article');
 const terug = document.querySelector('#terug');
@@ -46,7 +47,7 @@ function schets(k){
  <g stroke="#223759" stroke-width="3" stroke-linejoin="round" fill="none">
  <path d="M8 126H302" stroke="#859bb0"/>
  <path d="${panel}" fill="${hoog?'none':'#f3d9aa'}"/>
- <g transform="${hoog?'translate(104 14)':'translate(6 44) rotate(-23) scale(.5)'}">
+ <g transform="${hoog?'translate(104 14)':'translate(10.7 55) rotate(-30.8) scale(.4)'}">
  <rect width="138" height="19" rx="3" fill="#37649c"/>
  <path d="M28 0v19M55 0v19M82 0v19M110 0v19M0 10h138" stroke="#acd3fa" stroke-width="1.5"/></g>
  <path d="M110 125V95H234V125M110 119H234" stroke-width="5"/>
@@ -56,13 +57,14 @@ function schets(k){
  <rect x="123" y="46" width="100" height="43" rx="11" fill="#357fc4"/>
  <path d="M149 46v43M195 46v43" stroke="#a9d8fa"/>
  <ellipse cx="221" cy="68" rx="10" ry="21" fill="#a9d8fa"/>
- <ellipse cx="222" cy="68" rx="5" ry="14" fill="#254677"/></g>
- ${Array.from({length:wielen},(_,i)=>`<circle cx="${130+i*84/(wielen-1)}" cy="91" r="5" fill="#eef5fc"/>`).join('')}
+ <ellipse cx="222" cy="68" rx="5" ry="14" fill="#254677"/>
+ <path d="M124 99H222" stroke-width="4"/>
+ ${Array.from({length:wielen},(_,i)=>`<circle cx="${132+i*82/(wielen-1)}" cy="95" r="5" fill="#eef5fc"/>`).join('')}</g>
  ${Array.from({length:aantal},(_,i)=>`<rect x="${142+i*34}" y="101" width="25" height="13" rx="4" fill="#ffc340"/>`).join('')}
  </g></svg>`;
 }
 function prijzen(k,regels){
- return `<section><h2>${k} · ${t('schatting')}</h2><small>${t('open',cijfers[k].open)}</small>
+ return `<section><h2>${nr(k)} · ${t('schatting')}</h2><small>${t('open',cijfers[k].open)}</small>
  ${regels.map(([naam,v])=>`<div class="rij"><span>${t(naam)}</span><b>${geld(v)}</b></div>`).join('')}</section>`;
 }
 function aantal(d){
@@ -70,8 +72,8 @@ function aantal(d){
 }
 function ontwerp(k){
  const d=cijfers[k];
- return [k+' · '+t(k),`<figure>${schets(k)}<figcaption>${t('tekening')}</figcaption></figure>
- <p>${t('info'+k)}</p><p>${aantal(d)} ${t('wielen',d.wielen)}.</p>
+ return [nr(k)+' · '+t(k),`<figure>${schets(k)}<figcaption>${t('tekening')}</figcaption></figure>
+ <p>${t('rang'+k)}</p><p>${t('info'+k)}</p><p>${aantal(d)} ${t('wielen',d.wielen)}.</p>
  ${prijzen(k,['laag','gewoon','hoog'].map(n=>[n,d['Eerste'+n]]))}
  ${k==='C'?`<p>${t('later',geld(d.tweede))}</p>`:''}
  <h2>${t('helpt')}</h2><p>${t('hulp'+k)}</p>
@@ -79,12 +81,14 @@ function ontwerp(k){
  ${k==='A'||k==='D'?'':`<p class="status">${t('dak')}</p>`}`];
 }
 const stappen=[
- ()=>[t('waarom'),`<p>${t('intro')}</p><p>${t('kies')}</p>`],
+ ()=>[t('waarom'),`<p>${t('volgorde')}</p>
+ <ol>${letters.map(k=>`<li><strong>${t(k)}</strong><br>${t('ongeveer',geld(cijfers[k].Eerstegewoon))}<br>${t('rang'+k)}</li>`).join('')}</ol>
+ <p>${t('intro')}</p><p>${t('kies')}</p>`],
  ...letters.map(k=>()=>ontwerp(k)),
  ()=>[t('vergelijk'),`<p>${t('gereedschap')}</p>
  <div class="naast">${letters.map(k=>prijzen(k,[['eerste',cijfers[k].Eerstegewoon],['volgende',cijfers[k].Volgendegewoon]])).join('')}</div>`],
  ()=>[t('soorten'),`<p>${t('uitleg')}</p>
- ${letters.map(k=>`<h2>${k} · ${aantal(cijfers[k])}</h2>`+prijzen(k,motoren.map((m,i)=>['m'+i,cijfers[k].motorprijzen[i]]))).join('')}
+ ${letters.map(k=>`<h2>${nr(k)} · ${aantal(cijfers[k])}</h2>`+prijzen(k,motoren.map((m,i)=>['m'+i,cijfers[k].motorprijzen[i]]))).join('')}
  <p>${t('proef')}</p>`],
  ()=>[t('onbekend'),`<p>${t('winkel')}</p><ul>${['wieltest','stroom','stop','wind','afvoer'].map(id=>'<li>'+t(id)+'</li>').join('')}</ul>`],
  ()=>[t('samen'),`<p>${t('besluit')}</p><p>${t('criteria')}</p><p class="status"><strong>${t('keuring')}</strong></p>`]

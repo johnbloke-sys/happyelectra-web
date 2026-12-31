@@ -12252,7 +12252,8 @@ const tonTaal=(nl,en,fr,es,sw)=>({nl,fr,su:fr,es,sw}[LG3()]||en);
 const tonPaneel=document.getElementById("tonkeuze");
 const steuntxt=tonTaal("Vaste steun","Fixed support","Support fixe","Soporte fijo","Nguzo thabiti");
 const doptxt=tonTaal("Vlakke schroefdop","Flat screw cap","Bouchon plat à vis","Tapón plano de rosca","Kifuniko bapa cha skrubu");
-let ontwerp=Q.get("mode")==="bouwspel"?"A":(["B","C","D"].includes(Q.get("ontwerp"))?Q.get("ontwerp"):"A");
+let ontwerp=Q.get("mode")==="bouwspel"?"A":(["A","B","C","D"].includes(Q.get("ontwerp"))?Q.get("ontwerp"):"C");
+const VOLGORDE="CBAD"; // van goedkoop en simpel naar duur en ingewikkeld (02.32)
 let kantelbaar=false, laag=false;
 const origineel=MATEN.filter(r=>r.m==="was"&&!/^Afvoerput/.test(r.nm));
 const vasteRijen=origineel.filter(r=>!/^(Rust-aanslag|Kantelas|Afstandsbus Ø 20|Wiegarm: lagerblok)/.test(r.nm)).map(r=>{
@@ -12330,16 +12331,17 @@ const ontwerpen=[
  tonTaal("Laag frame met één motor","Low frame with one motor","Cadre bas à un moteur","Bastidor bajo con un motor","Fremu fupi yenye mota moja"),
  tonTaal("Kantelbare ton","Tilting drum","Tambour basculant","Tambor basculante","Pipa linaloinama")
 ];
-tonKnoppen.forEach((b,i)=>b.textContent="ABCD"[i]+" · "+ontwerpen[i]);
+tonKnoppen.forEach((b,i)=>b.textContent=(i+1)+" · "+ontwerpen["ABCD".indexOf(VOLGORDE[i])]);
 const plan=tonTaal("Dit moeten we nog bouwen.","We still need to build this.","Il reste à construire cette machine.","Aún tenemos que construirla.","Bado tunahitaji kujenga mashine hii.");
 const schets=tonTaal("Dit is nog geen bouwtekening.","This is not yet a construction drawing.","Ce dessin ne permet pas encore de construire la machine.","Este dibujo aún no es un plano de construcción.","Huu bado si mchoro wa ujenzi.");
 document.getElementById("tonoud").textContent=tonTaal("Eerst het water aftappen. Een vakman moet rem en borging keuren.","Drain the water first. A specialist must inspect the brake and locking device.","Videz d’abord l’eau. Un spécialiste doit vérifier le frein et le verrouillage.","Primero vacía el agua. Un especialista debe revisar el freno y el bloqueo.","Ondoa maji kwanza. Fundi lazima akague breki na kifaa cha kufunga.");
 document.getElementById("tonput").textContent="→ "+tonTaal("naar de put, minstens 5 meter","to the pit, at least 5 metres","vers le puisard, au moins 5 mètres","al pozo, al menos 5 metros","kuelekea shimoni, angalau mita 5");
+const rang=tonTaal("Van goedkoop en simpel naar duur en ingewikkeld. Wij beginnen met 1.","From cheap and simple to costly and complex. We start with 1.","Du moins cher et plus simple au plus cher et plus complexe. Nous commençons par le 1.","Del más barato y sencillo al más caro y complejo. Empezamos con el 1.","Kuanzia rahisi na nafuu hadi ghali na tata. Tunaanza na 1.");
 function toonTon(k){
  tonPaneel.hidden=k!=="was"||!!SHOT;
  kantelbaar=k==="was"&&ontwerp==="D";
  laag=k==="was"&&(ontwerp==="B"||ontwerp==="C");
- document.getElementById("tonplan").textContent=plan+(kantelbaar?"":" "+schets);
+ document.getElementById("tonplan").textContent=rang+" "+plan+(kantelbaar?"":" "+schets);
  document.getElementById("tonput").hidden=laag;
  if(laag)document.getElementById("tonplan").textContent+=" "+(ontwerp==="B"
   ?tonTaal("Zes wielen, gewichten onderaan en een kunststof kast.","Six wheels, weights at the base and a plastic box.","Six roues, des poids à la base et un coffret en plastique.","Seis ruedas, pesas en la base y una caja de plástico.","Magurudumu sita, uzito chini na sanduku la plastiki.")
@@ -12351,16 +12353,16 @@ function toonTon(k){
  link.textContent=tonTaal("Bekijk dit ontwerp en de kosten","View this design and its costs","Voir ce modèle et son coût","Ver este diseño y su coste","Angalia muundo huu na gharama zake");
  link.href="scenarios/?"+new URLSearchParams({lang:LG3(),ontwerp,stad:Q.get("stad")||""});
  document.getElementById("tonoud").hidden=!kantelbaar;
- tonKnoppen.forEach((b,i)=>b.setAttribute("aria-pressed",String("ABCD"[i]===ontwerp)));
+ tonKnoppen.forEach((b,i)=>b.setAttribute("aria-pressed",String(VOLGORDE[i]===ontwerp)));
  document.getElementById("uw-btn").hidden=kantelbaar||laag;
 }
 tonKnoppen.forEach((b,i)=>b.onclick=()=>{
- if(!window.__UL||ontwerp==="ABCD"[i])return;
+ if(!window.__UL||ontwerp===VOLGORDE[i])return;
  const modus=window.__UL.modus();
  window.__UL.sluit(true);
- ontwerp="ABCD"[i];
+ ontwerp=VOLGORDE[i];
  Q.set("ontwerp",ontwerp);
- history.replaceState(null,"","?"+Q+"#was");
+ try{ history.replaceState(null,"","?"+Q+"#was"); }catch(_){} // binnen het startscherm mag het adres niet veranderen
  load("was");
  if(modus==="expl"&&!laag)window.__UL.open("expl");
  else view.scrollIntoView({block:"start"});
