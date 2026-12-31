@@ -277,6 +277,7 @@ details summary{min-height:44px;display:list-item;padding-top:10px;padding-botto
 </style>
 <script src="modules.js?v=0.437"></script>
 <script src="interface/team.js"></script>
+<script src="interface/dc-prijzen.js"></script>
 <script src="kas.js?v=0.437"></script><script src="steden.js?v=0.437"></script><script>if(!window.HE_STEDEN)document.write('<script src="steden.js?v=0.437&p=2"><\/script>')</script>
 <script defer src="kraam/knop.js?v=0.437"></script>
 <script defer src="kraam/prijs.js?v=0.437"></script><script src="veilig.js?v=0.437"></script><script src="kaarttaal.js?v=0.437"></script><script src="stand.js?v=0.437"></script><script src="stem.js?v=0.437"></script><script src="bundel.js?v=0.437"></script><script src="labels.js?v=0.437"></script><script src="rekenhart.js?v=0.437"></script><script src="teller.js?v=0.437"></script>
@@ -5031,6 +5032,36 @@ window.__DCSTAD=DCSTAD;
 function dcS(){return DCSTAD[stad()]||DCSTAD.kumasi}
 function dcLoc(){var l=(window.curUILang&&window.curUILang())||'';return NL()?'nl-NL':l==='fr'||l==='su'?'fr-FR':l==='es'?'es-ES':'en-GB'} /* 0.370 */
 function dcN(v){var c=dcS(),eu=euroKeuze();if(eu){var ev=Math.round((Number(v)/c.ex)*100)/100;return '€ '+ev.toLocaleString(dcLoc(),{minimumFractionDigits:2,maximumFractionDigits:2});}return c.sym+' '+Number(v).toLocaleString(dcLoc(),{useGrouping:'always'})}
+function dcPrijsEenheid(e){
+ var units={
+  stuk:veldTekst('stuk','piece','pièce','unidad','kipande'),
+  meter:veldTekst('meter','metre','mètre','metro','mita'),
+  'staaf (6 m)':veldTekst('staaf van 6 m','6 m bar','barre de 6 m','barra de 6 m','fimbo ya mita 6'),
+  'zak (50 kg)':veldTekst('zak van 50 kg','50 kg bag','sac de 50 kg','saco de 50 kg','mfuko wa kilo 50'),
+  doos:veldTekst('doos','box','boîte','caja','sanduku')
+ };
+ return units[e]?tx(units[e]):dcUnit(e,NL());
+}
+function dcMist(){return veldTekst('Niet gevonden','Not found','Introuvable','No encontrado','Haikupatikana')}
+function dcBewaar(q){
+ setQueue(q);
+ if(queue().length===q.length)return true;
+ alert(tx(veldTekst('Opslaan mislukt. Houd dit scherm open en maak ruimte vrij op je telefoon.',
+  'Could not save. Keep this screen open and free up space on your phone.',
+  'Échec de l’enregistrement. Gardez cet écran ouvert et libérez de la place sur votre téléphone.',
+  'No se pudo guardar. Mantén esta pantalla abierta y libera espacio en el teléfono.',
+  'Imeshindikana kuhifadhi. Acha ukurasa huu wazi na upate nafasi kwenye simu.')));
+ return false;
+}
+function dcCheck(code,prijs,aantal,eenheid,eu){
+ if(!window.dcAfwijkend||!window.dcAfwijkend(stad(),code,eu?prijs*dcS().ex:prijs,aantal))return true;
+ return confirm((eu?'€':dcS().sym)+' '+prijs+' / '+eenheid+' — '+tx(veldTekst(
+  'Klopt dit bedrag? Kies OK om het zo op te slaan.',
+  'Is this amount correct? Choose OK to save it.',
+  'Ce montant est-il correct ? Validez pour enregistrer.',
+  '¿Es correcto el importe? Pulsa Aceptar para guardarlo.',
+  'Kiasi hiki ni sahihi? Bonyeza OK ili kuhifadhi.')));
+}
 function dcFee(k){return dcN(dcS().fee[k])}
 function dcPH(t){var c=dcS();return t.replace(/\{b:zin\}/g,function(){return window.HE_BUNDEL?window.HE_BUNDEL.zin(c.fee,dcN):''}).replace(/\{f:([A-Za-z0-9-]+)\}/g,function(_,k){return dcFee(k)}).replace(/\{dS\}/g,dcN(c.dS)).replace(/\{dL\}/g,dcN(c.dL)).replace(/\{tr\}/g,dcN(c.tr)).replace(/\{tot\}/g,dcN(c.tot)).replace(/\{sym\}/g,euroKeuze()?'€':c.sym).replace(/\{pay\}/g,c.pay).replace(/\{markt\}/g,c.markt).replace(/\{markt1\}/g,c.markt1).replace(/\{vv\}/g,c.vv).replace(/\{stadnaam\}/g,HE_STEDEN.naam(stad()))}
 function euroKeuze(){try{return NL()||(window.__cur&&window.__cur()==='eur')}catch(e){return NL()}}
@@ -5566,6 +5597,15 @@ function dcTicketBoard(preview=false){
    'Un refus, un prix élevé ou une cour inadaptée sont aussi de bonnes réponses. Votre travail soigné est rémunéré.',
    'Un no, un precio alto o un patio inadecuado también son buenas respuestas. Se paga por trabajar con cuidado.',
    'Jibu la hapana, bei ya juu au boma lisilofaa pia ni jibu zuri. Unalipwa kwa kufanya kazi kwa makini.'))),el('p','note notr',heMelding('taak')));
+  if(isOpen&&card.querySelector('.tbody')){
+   card.querySelector('.tbody').prepend(el('p','notr',tx(veldTekst(
+    'Neem je telefoon mee. Ga overdag en neem iemand mee naar onbekende plekken. Raak geen draden aan. Vraag toestemming voor een foto. Lukt iets niet? Noteer wat ontbreekt. Ook bij ‘Niet gevonden’ blijft de vergoeding gelijk. Rond de stappen af en verstuur je antwoorden. Betaling binnen twee dagen na goedkeuring.',
+    'Bring your phone. Go in daylight and take someone along to unfamiliar places. Do not touch wires. Ask before taking a photo. If a step fails, note what is missing. “Not found” pays the same. Complete the steps and send your answers. Payment within two days of approval.',
+    'Prenez votre téléphone. Sortez de jour et faites-vous accompagner en lieu inconnu. Ne touchez pas aux fils. Demandez la permission avant toute photo. Signalez ce qui manque. « Introuvable » donne droit au même montant. Terminez les étapes et envoyez vos réponses. Paiement sous deux jours après validation.',
+    'Lleva el teléfono. Ve de día y con compañía a lugares desconocidos. No toques cables. Pide permiso para hacer fotos. Indica lo que falta. «No encontrado» se paga igual. Completa los pasos y envía tus respuestas. Pago en dos días tras la aprobación.',
+    'Beba simu. Nenda mchana na uende na mtu mahali usipopajua. Usiguse nyaya. Omba ruhusa kabla ya kupiga picha. Andika kilichokosekana. Malipo ni yale yale ukichagua “Haikupatikana”. Kamilisha hatua na utume majibu. Malipo ndani ya siku mbili baada ya idhini.'
+   ))));
+  }
   if(window.HE_LABEL) window.HE_LABEL.kaart(card,tk.num,box); if(isOpen&&window.HE_TEAM) HE_TEAM.taak(card.querySelector(".tbody"),tk.num);
   card.querySelector('.trow').onclick=function(){ dcOpenTk=(dcOpenTk===tk.num)?'':tk.num; if(dcOpenTk) taakStap('open',tk.num); render(); setTimeout(function(){ var c=document.querySelector('#washwrap .tcompact .trow[aria-expanded="true"]'); if(c) c.scrollIntoView({behavior:'smooth',block:'nearest'}); },60); };
   if(!isOpen||tk.locked){ box.appendChild(card); return; }
@@ -6080,6 +6120,7 @@ function dcPriceListPanel(curQ){
  var waImpMsg=el('p','note',''); waImpMsg.style.margin='2px 0';
  var waImpBtn=el('button','btn primary',nl?'✓ Vul de prijzen in':'✓ Fill in the prices'); waImpBtn.type='button'; waImpBtn.style.minHeight='42px';
  waImpBtn.onclick=function(){
+  if(!waImpBtn.isConnected)return;
   var txt=waImpTa.value.trim(), sName=waImpShop.value.trim()||(nl?'WhatsApp-winkel':'WhatsApp shop'), sWa=waImpNr.value.trim();
   if(!txt){ waImpMsg.textContent=nl?'Plak eerst het WhatsApp-antwoord hierboven.':'Paste the WhatsApp reply above first.'; return; }
   lsSet('wash_last_wa',{shop:sName,wa:sWa});
@@ -6092,17 +6133,18 @@ function dcPriceListPanel(curQ){
    var pMatch=mIdx[2].replace(/,/g,'').match(/(\d+(?:\.\d+)?)/); if(!pMatch) return;
    var pValStr=String(Math.round(parseFloat(pMatch[1])*100)/100);
    var bomCode=sentBoms[idx], matObj=MAT155.filter(function(x){return x[1]===bomCode})[0];
-   if(!matObj) return;
+   if(!matObj||!dcCheck(bomCode,Number(pValStr),1,dcMatTitle(matObj[2],nl)+' / '+dcUnit(matObj[4],nl)))return;
    var prev=quotes[bomCode]||null;
    var use2=!!(prev&&prev.prijs&&prev.winkel!==sName&&!prev.prijs2);
    var entry=Object.assign({},prev||{bom:bomCode,sectie:matObj[6],naam:matObj[2],eenheid:matObj[4],verpakking:'eenheid',wijk:String(lsGet('wash_wijk')||'')},{bron:'whatsapp',winkelWa:sWa||(prev&&prev.winkelWa)||undefined,tijd:tIso});
+   delete entry.voorraad; delete entry.gratis;
    if(use2){ entry.prijs2=pValStr; entry.winkel2=sName; } else { entry.prijs=pValStr; entry.winkel=sName; }
    quotes[bomCode]=entry; dcMarkDone(bomCode);
    var recCode=bezoekersCode();
    var rec={id:'W-'+recCode+'-'+String(now+filled).slice(-5),versie:'wash-v2',blok:'scout',rol:'scout',ticket:st.fromDC||'DC-T4',onderdeel:'prijsmeting-lijst',wijk:entry.wijk||undefined,winkel:entry.winkel||undefined,bron:'whatsapp',winkelWa:entry.winkelWa,scoutcode:lsGet('wash_scoutcode')||undefined,code:recCode,stad:stad(),munt:dcS().sym,taal:nl?'Nederlands':'English',start:tIso,einde:tIso,status:'nieuw',antwoorden:[{rij:matObj[0],bom:bomCode,sectie:matObj[6],eenheid:matObj[4],prijs:entry.prijs,prijs2:entry.prijs2,winkel2:entry.winkel2,verpakking:entry.verpakking,bron:'whatsapp',winkelWa:entry.winkelWa,winkel:entry.winkel,tijd:tIso}]};
    taakStap('af',taakVan(rec)); q2.push({rec:rec,synced:false}); filled++;
   });
-  if(filled>0){ lsSet('wash_mat_quotes',quotes); setQueue(q2); verstuur(); sync(); render(); }
+  if(filled>0){ if(!dcBewaar(q2))return; lsSet('wash_mat_quotes',quotes); verstuur(); sync(); render(); }
   else { waImpMsg.innerHTML=nl?'Geen genummerde prijzen gevonden.<br><b>Zet op elke regel een nummer en een prijs</b>, bijvoorbeeld "1. 750".':'No numbered prices found.<br><b>Put a number and a price on each line</b>, for example "1. 750".'; }
  };
  waImpBody.appendChild(waImpShop); waImpBody.appendChild(waImpNr); waImpBody.appendChild(waImpTa); waImpBody.appendChild(waImpBtn); waImpBody.appendChild(waImpMsg);
@@ -6211,7 +6253,7 @@ function dcPriceListPanel(curQ){
    var subEl=el('div','dcrowsub',subTxt); if(bronK){ var bI=document.createElement('span'); bI.className='hico hico-'+bronK; bI.style.cssText='width:16px;height:16px;margin:0 0 0 6px'; subEl.appendChild(bI); } left.appendChild(subEl);
    head.appendChild(left);
    var reqP=DC_2SHOPS_BOMS[bom]?2:1, nP=savedQ?(savedQ.gratis||savedQ.voorraad?reqP:((savedQ.prijs?1:0)+(savedQ.prijs2?1:0))):0, nOpen=Math.max(0,reqP-nP); /* 0.93 (besluit John 3a): 2 winkels bij grote/dure spullen, 1 winkel bij klein spul */
-   var stTxt=savedQ&&savedQ.gratis?(nl?'✓ gratis':'✓ free'):(nOpen===0?(nl?'✓ klaar':'✓ done'):(nl?('nog '+nOpen+(nOpen===1?' prijs':' prijzen')):(nOpen+(nOpen===1?' price':' prices')+' to go')));
+   var stTxt=savedQ&&savedQ.voorraad==='nee'?tx(dcMist()):savedQ&&savedQ.gratis?(nl?'✓ gratis':'✓ free'):(nOpen===0?(nl?'✓ klaar':'✓ done'):(nl?('nog '+nOpen+(nOpen===1?' prijs':' prijzen')):(nOpen+(nOpen===1?' price':' prices')+' to go')));
    var bdg=el('span','dcbadge dcopen'+(nOpen===0?' ok':'')); bdg.innerHTML='<b>'+(focusBom?(nl?'Sluiten':'Close'):(nl?'Openen':'Open'))+'</b><small>'+stTxt+'</small>';
    head.appendChild(bdg);
    head.onclick=function(){ if(window.getSelection&&String(window.getSelection()).trim()) return; if(dcListState.openBom===bom){ dcBackList(); return; } dcListState.openBom=bom; render(); setTimeout(function(){ var w=document.getElementById('washwrap'); if(w) w.scrollIntoView({block:'start'}); },50); };
@@ -6219,6 +6261,8 @@ function dcPriceListPanel(curQ){
 
    if(dcListState.openBom===bom){
     var dr=el('div','dcdrawer');
+    var draftKey=['wash_dc_draft',stad(),bezoekersCode(),st.fromDC,bom].join(':');
+    savedQ=lsGet(draftKey)||savedQ;
     var leesStekker=bom==='KOOK-12'?stekkerVraag(dr,savedQ||{}):null;
     var reqTxt=dcReqNote(bom,naam,nl);
     if(reqTxt){ var rq=el('div',''); rq.style.cssText='padding:7px 10px;border-radius:7px;background:#fef3c7;border:1px solid #f59e0b;color:#78350f;font-size:13.5px;line-height:1.35'; rq.innerHTML=(nl?'<b>Let op:</b> ':'<b>Note:</b> ')+reqTxt; dr.appendChild(rq); }
@@ -6227,7 +6271,7 @@ function dcPriceListPanel(curQ){
     var p2Val=savedQ&&savedQ.prijs2?savedQ.prijs2:'';
     var w2Val=savedQ&&savedQ.winkel2?savedQ.winkel2:'';
     var waVal=savedQ&&savedQ.winkelWa?savedQ.winkelWa:'';
-    var bronVal=savedQ&&savedQ.bron?savedQ.bron:'winkel';
+    var bronVal=savedQ&&savedQ.bron?savedQ.bron:(st.fromDC==='DC-T4'?'whatsapp':'winkel');
     var verpakVal=savedQ&&savedQ.verpakking?savedQ.verpakking:'eenheid';
     var packCntVal=savedQ&&savedQ.aantalInDoos?String(savedQ.aantalInDoos):'';
     var losVal=savedQ&&savedQ.losTeKoop?savedQ.losTeKoop:'';
@@ -6276,7 +6320,10 @@ function dcPriceListPanel(curQ){
 
     var lblFlex='display:flex;flex-direction:column;justify-content:flex-end;height:100%;margin:0';
     var g2=el('div',''); g2.style.cssText='display:grid;grid-template-columns:1fr 1.3fr;align-items:end;gap:8px';
-    var lbP=document.createElement('label'); lbP.style.cssText=lblFlex; var lbPTxt=document.createTextNode(verpakVal==='doos'?(nl?'Prijs 1 per doos/verpakking ('+dcS().sym+')':'Price 1 per box/pack ('+dcS().sym+')'):(nl?('Prijs 1 per '+eenhT+' ('+dcS().sym+')'):('Price 1 per '+eenhT+' ('+dcS().sym+')'))); lbP.appendChild(lbPTxt);
+    function prijsLabel(n){
+     return tx(veldTekst('Prijs','Price','Prix','Precio','Bei'))+' '+n+' · '+dcS().sym+' / '+dcPrijsEenheid(verpakVal==='doos'?'doos':eenh);
+    }
+    var lbP=document.createElement('label'); lbP.style.cssText=lblFlex; var lbPTxt=document.createTextNode(prijsLabel(1)); lbP.appendChild(lbPTxt);
     var inpNorm=document.createElement('input'); inpNorm.type='number'; inpNorm.inputMode='decimal'; inpNorm.step='any'; inpNorm.min='0'; inpNorm.value=pVal;
     lbP.appendChild(inpNorm); g2.appendChild(lbP);
     var lbW=document.createElement('label'); lbW.style.cssText=lblFlex; lbW.textContent=sLbl1;
@@ -6285,7 +6332,7 @@ function dcPriceListPanel(curQ){
     dr.appendChild(g2);
 
     var g2b=el('div',''); g2b.style.cssText='display:grid;grid-template-columns:1fr 1.3fr;align-items:end;gap:8px';
-    var lbP2=document.createElement('label'); lbP2.style.cssText=lblFlex; var lbP2Txt=document.createTextNode(verpakVal==='doos'?(nl?'Prijs 2 per doos/verpakking ('+dcS().sym+')':'Price 2 per box/pack ('+dcS().sym+')'):(nl?('Prijs 2 per '+eenhT+' ('+dcS().sym+')'):('Price 2 per '+eenhT+' ('+dcS().sym+')'))); lbP2.appendChild(lbP2Txt);
+    var lbP2=document.createElement('label'); lbP2.style.cssText=lblFlex; var lbP2Txt=document.createTextNode(prijsLabel(2)); lbP2.appendChild(lbP2Txt);
     var inpNorm2=document.createElement('input'); inpNorm2.type='number'; inpNorm2.inputMode='decimal'; inpNorm2.step='any'; inpNorm2.min='0'; inpNorm2.value=p2Val;
     lbP2.appendChild(inpNorm2); g2b.appendChild(lbP2);
     var lbW2=document.createElement('label'); lbW2.style.cssText=lblFlex; lbW2.textContent=sLbl2;
@@ -6293,8 +6340,8 @@ function dcPriceListPanel(curQ){
     lbW2.appendChild(inpShop2); g2b.appendChild(lbW2);
     dr.appendChild(g2b);
 
-    bUnit.onclick=function(){ verpakVal='eenheid'; bUnit.className='dcpill on'; bBox.className='dcpill'; packExtra.style.display='none'; lbPTxt.nodeValue=nl?('Prijs 1 per '+eenhT+' ('+dcS().sym+')'):('Price 1 per '+eenhT+' ('+dcS().sym+')'); lbP2Txt.nodeValue=nl?('Prijs 2 per '+eenhT+' ('+dcS().sym+')'):('Price 2 per '+eenhT+' ('+dcS().sym+')'); };
-    bBox.onclick=function(){ verpakVal='doos'; bBox.className='dcpill on'; bUnit.className='dcpill'; packExtra.style.display='grid'; lbPTxt.nodeValue=nl?'Prijs 1 per doos/verpakking ('+dcS().sym+')':'Price 1 per box/pack ('+dcS().sym+')'; lbP2Txt.nodeValue=nl?'Prijs 2 per doos/verpakking ('+dcS().sym+')':'Price 2 per box/pack ('+dcS().sym+')'; };
+    bUnit.onclick=function(){ verpakVal='eenheid'; bUnit.className='dcpill on'; bBox.className='dcpill'; packExtra.style.display='none'; lbPTxt.nodeValue=prijsLabel(1); lbP2Txt.nodeValue=prijsLabel(2); };
+    bBox.onclick=function(){ verpakVal='doos'; bBox.className='dcpill on'; bUnit.className='dcpill'; packExtra.style.display='grid'; lbPTxt.nodeValue=prijsLabel(1); lbP2Txt.nodeValue=prijsLabel(2); };
 
     var lbWaNr=document.createElement('label'); lbWaNr.textContent=nl?'WhatsApp-nummer winkel (optioneel, handig voor inkoop)':'Shop WhatsApp number (optional, helpful for buying)';
     var inpWaNr=document.createElement('input'); inpWaNr.type='tel'; inpWaNr.placeholder=({kumasi:'024 / 055 / +233…',kitale:'0712 / +254…',conakry:'620 / +224…',dakar:'77 / 78 / +221…',lagos:'080 / 081 / +234…',nairobi:'0712 / +254…',kampala:'077 / 075 / +256…',kigali:'078 / 079 / +250…'})[stad()]||'024 / 055 / +233…'; inpWaNr.value=waVal;
@@ -6307,17 +6354,34 @@ function dcPriceListPanel(curQ){
      if(lw.shop){ if(!inpShop.value.trim()) inpShop.value=lw.shop; else if(!inpShop2.value.trim()&&inpShop.value.trim()!==lw.shop) inpShop2.value=lw.shop; }
      if(lw.wa&&!inpWaNr.value.trim()) inpWaNr.value=lw.wa;
     };
+    function bewaarPrijs(rec,entry){
+     var q2=queue();
+     q2.push({rec:rec,synced:false});
+     if(!dcBewaar(q2))return false;
+     localStorage.removeItem(draftKey);
+     quotes[bom]=entry;
+     lsSet('wash_mat_quotes',quotes);
+     dcMarkDone(bom);
+     taakStap('af',taakVan(rec)); verstuur(rec); sync();
+     return true;
+    }
+    function checkPrijzen(){
+     var n=verpakVal==='doos'?Number(inpPackCnt.value):1;
+     var per=dcPrijsEenheid(verpakVal==='doos'?'doos':eenh);
+     return dcCheck(bom,Number(inpNorm.value),n,per)&&dcCheck(bom,Number(inpNorm2.value),n,per);
+    }
     waFwdBtn.onclick=function(){
+     if(!dr.isConnected)return;
      if(leesStekker){saveBtn.click();return}
+     if(!checkPrijzen())return;
      bronVal='whatsapp';
      var lw=lsGet('wash_last_wa')||{};
      var s1=inpShop.value.trim()||lw.shop||(nl?'WhatsApp-winkel':'WhatsApp shop'), wNr=inpWaNr.value.trim()||lw.wa||'';
      lsSet('wash_last_wa',{shop:s1,wa:wNr});
      var now=Date.now(), recCode=bezoekersCode(), tIso=new Date().toISOString();
      var entry={bom:bom,sectie:sid,naam:naam,eenheid:eenh,prijs:inpNorm.value.trim()||'via WhatsApp',winkel:s1,prijs2:inpNorm2.value.trim()||undefined,winkel2:inpShop2.value.trim()||undefined,bron:'whatsapp',waFwd:true,verpakking:verpakVal,winkelWa:wNr||undefined,opm:inpNote.value.trim(),wijk:String(lsGet('wash_wijk')||''),tijd:tIso};
-     quotes[bom]=entry; lsSet('wash_mat_quotes',quotes); dcMarkDone(bom);
      var rec={id:'W-'+recCode+'-'+String(now).slice(-5),versie:'wash-v2',blok:'scout',rol:'scout',ticket:st.fromDC||'DC-T4',onderdeel:'prijsmeting-lijst',wijk:entry.wijk||undefined,winkel:entry.winkel,bron:'whatsapp',winkelWa:entry.winkelWa,scoutcode:lsGet('wash_scoutcode')||undefined,code:recCode,stad:stad(),munt:dcS().sym,taal:nl?'Nederlands':'English',start:tIso,einde:tIso,status:'nieuw',antwoorden:[{rij:nr,bom:bom,sectie:sid,eenheid:eenh,prijs:entry.prijs,prijs2:entry.prijs2,winkel2:entry.winkel2,verpakking:entry.verpakking,bron:'whatsapp',waFwd:true,winkelWa:entry.winkelWa,winkel:entry.winkel,tijd:tIso}]};
-     var q2=queue(); taakStap('af',taakVan(rec)); q2.push({rec:rec,synced:false}); setQueue(q2); verstuur(rec); sync();
+     if(!bewaarPrijs(rec,entry))return;
      dcBackList();
     };
 
@@ -6336,15 +6400,26 @@ function dcPriceListPanel(curQ){
      var fLbl=document.createElement('label'); fLbl.className='btn'; fLbl.style.cssText='min-height:44px;display:inline-flex;align-items:center;cursor:pointer;margin:0';
      fLbl.classList.add('hicb','hicb-camera'); fLbl.textContent=fData?(nl?'Foto gekozen (vervangen)':'Photo added (replace)'):(nl?'Foto maken':'Take photo');
      var fInp=document.createElement('input'); fInp.type='file'; fInp.accept='image/*'; fInp.capture='environment'; fInp.style.display='none';
-     fInp.onchange=function(){ if(fInp.files&&fInp.files[0]) verklein(fInp.files[0],function(d){ fData=d; fLbl.firstChild.nodeValue=nl?'Foto verkleind ✓':'Photo ready ✓'; }); };
+     fInp.onchange=function(){ if(fInp.files&&fInp.files[0]) verklein(fInp.files[0],function(d){ fData=d; concept(); fLbl.firstChild.nodeValue=nl?'Foto verkleind ✓':'Photo ready ✓'; }); };
      fLbl.appendChild(fInp); fWrap.appendChild(fLbl); dr.appendChild(fWrap);
     }
 
     var btnRow=el('div','dcshoprow'); btnRow.style.marginTop='4px';
+    [lbP,lbP2].forEach(function(label){label.style.cssText+=';font-size:18px;font-weight:700;overflow-wrap:anywhere;min-width:0'});
+    function concept(){
+     if(!dr.isConnected)return;
+     lsSet(draftKey,{prijs:inpNorm.value,prijs2:inpNorm2.value,winkel:inpShop.value,winkel2:inpShop2.value,
+      verpakking:verpakVal,aantalInDoos:inpPackCnt.value,losTeKoop:losVal,bron:bronVal,winkelWa:inpWaNr.value,
+      opm:inpNote.value,foto:fData,maat:inpMaat&&inpMaat.value,maatGroter:inpG&&inpG.value,maatKleiner:inpK&&inpK.value});
+    }
+    dr.addEventListener('input',concept);
+    dr.addEventListener('click',function(e){if(e.target.closest('.dcpill'))concept()});
+    var ontbreekt=false;
     var saveBtn=el('button','btn primary',nl?'Opslaan ✓':'Save ✓'); saveBtn.type='button'; saveBtn.style.cssText='min-height:44px;flex:1';
     saveBtn.onclick=function(){
+     if(!dr.isConnected||(!ontbreekt&&!checkPrijzen()))return;
      var pv=parseFloat(String(inpNorm.value||'').replace(',','.'));
-     var plug=leesStekker&&leesStekker();
+     var plug=ontbreekt?{voorraad:'nee'}:leesStekker&&leesStekker();
      if(leesStekker&&!plug)return;
      var geenPlug=plug&&['kast','nee','anders'].includes(plug.voorraad);
      if(geenPlug){
@@ -6360,9 +6435,9 @@ function dcPriceListPanel(curQ){
      if(bronVal==='whatsapp'&&(curShop||curShop2||curWaNr)) lsSet('wash_last_wa',{shop:curShop2||curShop||(lsGet('wash_last_wa')||{}).shop||'',wa:curWaNr||(lsGet('wash_last_wa')||{}).wa||''});
      if(plug){
       Object.assign(entry,plug);
+      if(ontbreekt)entry.gratis=false;
       if(geenPlug){entry.prijs2=undefined;if(plug.voorraad==='nee')entry.foto=undefined}
      }
-     quotes[bom]=entry; lsSet('wash_mat_quotes',quotes); dcMarkDone(bom);
      var now=Date.now(), recCode=bezoekersCode();
      var rec={id:'W-'+recCode+'-'+String(now).slice(-5),versie:'wash-v2',blok:'scout',rol:'scout',ticket:st.fromDC||undefined,onderdeel:'prijsmeting-lijst',wijk:entry.wijk||undefined,winkel:entry.winkel||undefined,bron:entry.bron,winkelWa:entry.winkelWa,scoutcode:lsGet('wash_scoutcode')||undefined,code:recCode,stad:stad(),munt:dcS().sym,taal:nl?'Nederlands':'English',start:entry.tijd,einde:entry.tijd,status:'nieuw',antwoorden:[{rij:nr,bom:bom,ook:((MAT155.filter(function(x){return x[1]===bom})[0]||[])[8]||undefined),sectie:sid,eenheid:eenh,prijs:pExact,prijs2:entry.prijs2,winkel2:entry.winkel2,verpakking:entry.verpakking,aantalInDoos:entry.aantalInDoos,losTeKoop:entry.losTeKoop,bron:entry.bron,winkelWa:entry.winkelWa,maat:entry.maat||undefined,maatGroter:entry.maatGroter,maatKleiner:entry.maatKleiner,opmerking:entry.opm||undefined,winkel:entry.winkel||undefined,gratis:entry.gratis||undefined,foto:entry.foto||undefined,tijd:entry.tijd}]};
      if(plug){
@@ -6370,10 +6445,17 @@ function dcPriceListPanel(curQ){
       Object.assign(antwoord,plug);
       antwoord.opmerking=[plug.voorraad,plug.kast,plug.anders,plug.prijsAlternatief,entry.opm].filter(Boolean).join(' · ');
      }
-     var q2=queue(); taakStap('af',taakVan(rec)); q2.push({rec:rec,synced:false}); setQueue(q2); verstuur(rec); sync();
+     if(!bewaarPrijs(rec,entry))return;
      dcBackList();
     };
     btnRow.appendChild(saveBtn);
+    var miss=el('button','btn notr',tx(dcMist()));
+    miss.type='button'; miss.style.minHeight='44px';
+    miss.onclick=function(){
+     if((inpNorm.value||inpNorm2.value)&&!confirm(tx(dcMist())+'?'))return;
+     ontbreekt=true; saveBtn.click(); ontbreekt=false;
+    };
+    dr.appendChild(miss);
     var bkBot=el('button','btn',nl?'◀ Terug naar de lijst':'◀ Back to the list'); bkBot.type='button'; bkBot.style.minHeight='44px'; bkBot.onclick=dcBackList; btnRow.appendChild(bkBot);
     if(gr){
      var freeBtn=el('button','btn',nl?'Gratis beschikbaar ✓':'Available for free ✓'); freeBtn.type='button'; freeBtn.style.minHeight='44px';
@@ -6740,7 +6822,7 @@ function render(){
    var aanvul=el('button','btn primary notr',tx(veldTekst('Vul de ontbrekende antwoorden aan voordat je de tip verstuurt','Complete the missing answers before sending the tip','Complétez les réponses avant tout envoi','Completa las respuestas antes de enviar la sugerencia','Jaza majibu yanayokosekana kabla ya kutuma pendekezo')));
    aanvul.type='button';aanvul.onclick=function(){delete st.skip[mist];st.editRij=mist;persist();render();naBoven()};box.appendChild(aanvul);
   } else {
-  var isDC=(st.blok==='scout'||st.blok==='aanmeld');var sbLbl=isDC?tx(T.opslaan):(NL()?'Stuur je antwoorden naar John, zonder je naam':'Send your answers to John, without your name');var sb=el('button','btn primary',sbLbl);sb.type='button';sb.onclick=function(){save(w.list);if(st.blok==='kennis')naBoven()};box.appendChild(sb); }
+  var isDC=(st.blok==='scout'||st.blok==='aanmeld');var sbLbl=isDC?tx(T.opslaan):(NL()?'Stuur je antwoorden naar John, zonder je naam':'Send your answers to John, without your name');var sb=el('button','btn primary',sbLbl);sb.type='button';sb.onclick=function(){if(!sb.isConnected)return;save(w.list);if(st.blok==='kennis')naBoven()};box.appendChild(sb); }
   if(st.role==='was0'&&st.a[108.9]===0){var kb=el('button','btn',tx(T.ookKoken));kb.type='button';kb.onclick=function(){var c0=st.code;save(w.list);window.__wpreset={role:'hh_charcoal',a:{'23.9':1},code:c0};var rb=document.querySelector('#rolegroups .role[data-r="hh_charcoal"]');if(rb&&rb.getAttribute('aria-pressed')!=='true')rb.click();else activate('hh_charcoal');};box.appendChild(kb);}
   wrap.appendChild(box);
  }
@@ -6840,8 +6922,19 @@ function vraag(q){
  var cur=st.a[q[0]],openv=null;
  if(o.t){var inp=el('input');inp.className='iv73in';inp.maxLength=o.tl||12;inp.autocomplete='off';inp.placeholder=phTxt(tx(q[4][0]));inp.value=(st.open&&st.open[q[0]])||'';
   if(o.n)inp.inputMode='decimal';if(o.geld)inp.placeholder=muntV().sym;
+  if(o.geld&&st.fromDC==='DC-T7'){
+   var maat=q[0]===296?tx(veldTekst('rol','roll','rouleau','rollo','roli')):dcPrijsEenheid(o.eenheid||'stuk');
+   var geldLabel=el('strong','',muntV().sym+' / '+maat);
+   geldLabel.style.fontSize='18px';d.appendChild(geldLabel);
+  }
   inp.oninput=function(){var v=inp.value.trim();st.a[q[0]]=v?0:undefined;if(o.geld){st.omu=st.omu||{};st.omu[q[0]]=muntV().sym}st.open=st.open||{};st.open[q[0]]=v;st.tijd=st.tijd||{};st.tijd[q[0]]=new Date().toISOString();if(!st.t0)st.t0=Date.now();persist();};
-  inp.onkeydown=function(e){if(e.key==='Enter'&&st.a[q[0]]!==undefined){e.preventDefault();render()}}; d.appendChild(inp);var vb=el('button','btn primary tvbtn',tx(T.verder));vb.type='button';var vm=el('p','note tvbtn');vm.hidden=true;vm.textContent=tx(T.vulIn);vb.onclick=function(){var v=inp.value.trim();if(v){st.a[q[0]]=0;st.open=st.open||{};st.open[q[0]]=v;st.tijd=st.tijd||{};st.tijd[q[0]]=new Date().toISOString();if(!st.t0)st.t0=Date.now();persist();render()}else vm.hidden=false};d.appendChild(vb);d.appendChild(vm);var skt=o.skip||DK;var sk=el('button','btn tvskip',tx(skt));sk.type='button';sk.onclick=function(){noteer(q,0,tx(skt))};d.appendChild(sk); return d; }
+  inp.onkeydown=function(e){if(e.key==='Enter'&&st.a[q[0]]!==undefined){e.preventDefault();vb.click()}}; d.appendChild(inp);var vb=el('button','btn primary tvbtn',tx(T.verder));vb.type='button';var vm=el('p','note tvbtn');vm.hidden=true;vm.textContent=tx(T.vulIn);vb.onclick=function(){var v=inp.value.trim();
+  if(o.geld&&st.fromDC){
+   var code=o.bom||({294.5:'ZT07.9.1',294.6:'ZT07.9.2',297.5:'ZT07.10'})[q[0]];
+   var bedrag=Number(v.replace(',','.'));
+   if(code&&!dcCheck(code,bedrag,1,maat||o.eenheid||'',euroKeuze()))return;
+  }
+  if(v){st.a[q[0]]=0;st.open=st.open||{};st.open[q[0]]=v;st.tijd=st.tijd||{};st.tijd[q[0]]=new Date().toISOString();if(!st.t0)st.t0=Date.now();persist();render()}else vm.hidden=false};d.appendChild(vb);d.appendChild(vm);var skt=o.geld&&st.fromDC?dcMist():(o.skip||DK);var sk=el('button','btn tvskip',tx(skt));sk.type='button';sk.onclick=function(){noteer(q,0,tx(skt))};d.appendChild(sk); return d; }
  if(o.foto){var f=el('input');f.type='file';f.accept='image/*';f.setAttribute('capture','environment');f.className='iv73in';
   var ok=el('p','note',cur!==undefined?((st.open&&st.open[q[0]])?tx(T.foto):tx(T.fotoNee)):'');
   f.onchange=function(){var fl=f.files&&f.files[0];if(!fl){noteer(q,0,'');return}verklein(fl,function(d){noteer(q,0,d)})};
@@ -6905,7 +6998,7 @@ function save(list,gestopt){
   var ovRaw=(st.open&&st.open[q[0]]&&!o.foto)?st.open[q[0]]:undefined;if(ovRaw!==undefined&&o.geld&&o.bom){var nv=parseFloat(String(ovRaw).replace(',','.'));if(isFinite(nv))ovRaw=String(Math.ceil(nv-1e-9));}if(o.bom)dcMarkDone(o.bom);ans.push({rij:q[0],bom:o.bom||undefined,sectie:o.sectie||undefined,veld:o.veld||undefined,eenheid:o.eenheid||undefined,antwoord:o.t||o.foto?undefined:(Array.isArray(a)?a.map(function(k){return loc(q[4][k][0])}):loc(q[4][a][0])),nr:Array.isArray(a)?a.map(function(k){return k+1}):a+1,open:ovRaw,foto:(o.foto&&st.open&&st.open[q[0]])?st.open[q[0]]:undefined,controle:o.k?true:undefined,tijd:(st.tijd&&st.tijd[q[0]])||undefined})});
  var vc=bezoekersCode(); st.code=vc;
  var rec={vragenset:'17-12-2026',id:'W-'+vc+'-'+String(now).slice(-6)+'-'+Math.floor(Math.random()*90+10),versie:'wash-v2',blok:st.nul?'nulmeting':st.blok,rol:st.role==='naai0'?'naaien':st.role,onderdeel:(st.blok==='scout'?(st.dcDeel||['vragenlijst','prijsmeting','dagverslag','compound','bedrijf'][st.a[244]]):undefined),wijk:(st.blok==='scout'?lsGet('wash_wijk')||undefined:undefined),scoutcode:vc,code:vc,stad:stad(),munt:muntV().sym,taal:({nl:'Nederlands',en:'English',es:'Español',fr:'Français',su:'Susu',sw:'Swahili',tw:'Twi'})[['nl','en','es','fr','su','sw','tw'][LI()]],profiel:(st.blok==='kennis'?profiel():undefined),start:new Date(st.t0||now).toISOString(),einde:new Date(now).toISOString(),duur_min:st.t0?Math.round((now-st.t0)/60000):0,status:gestopt?'gestopt':'nieuw',ticket:st.fromDC||st.tTicket||undefined,atelier_oordeel:(st.fromDC==='DC-T0b'?atelierOordeel():(st.fromDC==='DC-T2b'?bezoekOordeel():undefined)),toestemming:(st.fromDC?(st.consentOk?'ja (mondeling, via Data Collector)':undefined):undefined),compound_score:calcCompoundScore(),route:route,antwoorden:ans};
- var q=queue(); q.push({rec:rec,synced:false});setQueue(q);
+ var q=queue(); q.push({rec:rec,synced:false});if(!dcBewaar(q))return;
  if(gestopt){persist();verstuur(rec);sync();render();return}
  taakStap('af',taakVan(rec));
  try{ window.klaarVink(document.querySelector('#washwrap .wrev')||document.querySelector('#washwrap .qcard')); }catch(e){} /* 0.311: vinkje en bedankkaart, alleen na een afgeronde taak */
