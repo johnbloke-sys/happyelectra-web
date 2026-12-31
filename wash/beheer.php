@@ -351,6 +351,8 @@ function hb_zuri() {
   }
   return [
     'aan' => !empty($s['aan']),
+    'bezoekers_aan' => !empty($s['bezoekers_aan']),
+    'bezoekers_totalen' => zuri_bezoek_totalen(),
     'ai_aan' => !empty($s['ai_aan']),
     'ai_sleutel' => zuri_ai_sleutel() !== '',
     'ai_model' => ZURI_AI_MODEL,
@@ -455,6 +457,10 @@ if ($act === 'zuri') {
     $r = bot_bestand(ZURI_CONFIG, function (&$x) { $x['ai_aan'] = 1; return true; });
   } elseif ($wat === 'ai_uit') {
     $r = bot_bestand(ZURI_CONFIG, function (&$x) { $x['ai_aan'] = 0; return true; });
+  } elseif ($wat === 'bezoekers_aan') {
+    $r = bot_bestand(ZURI_CONFIG, function (&$x) { $x['bezoekers_aan'] = 1; return true; });
+  } elseif ($wat === 'bezoekers_uit') {
+    $r = bot_bestand(ZURI_CONFIG, function (&$x) { $x['bezoekers_aan'] = 0; return true; });
   } elseif ($wat === 'proef') {
     $pr = zuri_proef_draai();
     if (empty($pr['ok'])) hb_uit($pr, 404);
