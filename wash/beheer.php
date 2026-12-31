@@ -662,7 +662,12 @@ $prio = he_prio();
 if ((isset($db['prio']) ? $db['prio'] : '') !== $prio['op']) {
   foreach ($db['taken'] as $i => $x) $db['taken'][$i]['r'] = 0;
   $zoek = function ($c, $t) use (&$db) { foreach ($db['taken'] as $i => $x) if ((isset($x['c']) && $x['c'] === $c) || $x['t'] === $t) return $i; return -1; };
-  foreach ($prio['lijst'] as $nr => $x) { $i = $zoek($x[0], $x[3]); $oud = $i >= 0 ? $db['taken'][$i] : null;
+  foreach ($prio['lijst'] as $nr => $x) { $i = $zoek($x[0], $x[3]); $eigen = '';
+    if (isset($x[5])) foreach ($db['taken'] as $j => $q) if ($j !== $i && $q['s'] !== 2 && empty($q['c']) && preg_match($x[5], $q['t'])) { // John maakte hem zelf al: één taak, met zijn tekst erbij
+      $eigen = 'Jouw taak: ' . $q['t'] . ($q['u'] !== '' ? '. ' . $q['u'] : '') . "\n\n";
+      if ($i >= 0 && $db['taken'][$i]['s'] !== 2) { array_splice($db['taken'], $i, 1); if ($j > $i) $j--; }
+      $i = $j; break; }
+    $x[4] = $eigen . $x[4]; $oud = $i >= 0 ? $db['taken'][$i] : null;
     if ($oud && $oud['s'] === 2) continue;
     if (!$oud && in_array($x[0], isset($db['prioweg']) ? $db['prioweg'] : [], true)) continue; // John wiste hem
     $q = hb_taak(['t' => $x[3], 'u' => $x[4], 'w' => $x[1], 'h' => $x[2], 'p' => $nr < 5 ? 1 : 0, 's' => $oud ? $oud['s'] : 0, 'f' => 0], $oud); $q['r'] = $nr + 1; $q['c'] = $x[0];
