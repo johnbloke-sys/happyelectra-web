@@ -254,10 +254,10 @@
   return [...new Set(groep.map(r=>r.ronde))].sort().map(n=>{
    const lijst=groep.filter(r=>r.ronde===n);
    const werk=lijst.length*(t==='3'?3:t.startsWith('5')?4:5);
-   const reis=t.startsWith('5'), min=werk+(reis?60:t==='3'?20:0);
+   const min=werk+(t==='3'?20:0);
    const vak=t==='5a'?werk*62.5/101:['5b','5d'].includes(t)?werk:0;
    const bedrag=((min-vak)*u.vraag+vak*(t==='5a'?u.vak:u.motor))/60+
-     s.data[t==='4'?1:0]+(reis?s.vervoer:0);
+     s.data[t==='4'?1:0];
    return {n,lijst,min,fee:Math.ceil(bedrag/s.rond-1e-9)*s.rond};
   });
  }
