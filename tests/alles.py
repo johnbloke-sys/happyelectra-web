@@ -434,29 +434,46 @@ def ontwerpen(browser, basis, woorden, fotos, snel):
                     fout(label, 'terug werkt niet')
 
 
-def knoppen3d(browser, basis):
+def knoppen3d(browser, basis, snel=True):
     """Ontwerpknoppen, los en in het scherm boven de startpagina (srcdoc)."""
-    for los in (True, False):
+    gevallen = [(390,'nl','light')] if snel else itertools.product((320,390,1300,1460), TALEN, ('light','dark'))
+    for los,(breed,taal,thema) in itertools.product((True,False),gevallen):
         label = '3D-knoppen ' + ('los' if los else 'vanaf start')
-        with pagina(browser, basis, (390, 'nl', 'light', False), [label]) as p:
+        label += f' {breed} {taal} {thema}'
+        with pagina(browser, basis, (breed, taal, thema, False), [label]) as p:
+            p.set_default_timeout(60000)
+            p.set_default_navigation_timeout(60000)
             if los:
-                p.goto(f'{basis}/3d.html?lang=nl#was')
+                p.goto(f'{basis}/3d.html?lang={taal}#was')
                 f = p
             else:
-                p.goto(f'{basis}/?lang=nl')
+                p.goto(f'{basis}/?lang={taal}')
                 p.wait_for_function('!!window.__open3d')
                 p.evaluate("window.__open3d('was',true)")
                 f = p.frame_locator('#d3ov iframe')
-            knoppen = f.locator('#tonkeuze button')
+            knoppen = f.locator('#tonkeuze > button')
             knoppen.first.wait_for(timeout=60000)
-            p.wait_for_timeout(1500)
-            if knoppen.first.get_attribute('aria-pressed') != 'true':
-                fout(label, 'het goedkoopste ontwerp staat niet voorop')
-            for i in (1, 2, 3, 0):
-                knoppen.nth(i).click()
-                p.wait_for_timeout(300)
-                if knoppen.nth(i).get_attribute('aria-pressed') != 'true':
-                    fout(label, f'knop {i+1} werkt niet')
+            fouten = knoppen.evaluate_all("""knoppen=>{
+              const doc=knoppen[0].ownerDocument, water=doc.getElementById('water');
+              const fouten=[], aan=b=>b.getAttribute('aria-pressed')==='true';
+              if(!aan(knoppen[0])) fouten.push('verkeerd eerste ontwerp');
+              for(const i of [1,2,3,0]){
+                knoppen[i].click();
+                if(!aan(knoppen[i])) fouten.push('ontwerp '+(i+1));
+                for(const verwacht of [false,true]){
+                  if(aan(water)!==verwacht) fouten.push('water '+(i+1));
+                  const delen=doc.defaultView.__PARTS();
+                  if(delen.some(p=>p.visible && p.userData.nm.startsWith('Kraan:'))!==verwacht)
+                    fouten.push('kraan '+(i+1));
+                  if(!verwacht && doc.documentElement.scrollWidth>doc.defaultView.innerWidth+1)
+                    fouten.push('te breed '+(i+1));
+                  water.click();
+                }
+              }
+              return fouten;
+            }""")
+            for melding in fouten:
+                fout(label, melding)
 
 
 def rondje(browser, basis, snel):
@@ -501,7 +518,7 @@ def main():
         handproef(browser, basis)
         if not args.snel:
             handproef(browser, basis, aan=True)
-        knoppen3d(browser, basis)
+        knoppen3d(browser, basis, args.snel)
         ontwerpen(browser, basis, woorden, args.fotos, args.snel)
         for geval in gevallen:
             schermen(browser, basis, geval, woorden, args.fotos)
