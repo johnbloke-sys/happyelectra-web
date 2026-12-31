@@ -397,11 +397,16 @@ const out = {
   heet_basis: fmtGhs(rh.heet.heet_maand.basis),
   heet_laag: fmtGhs(rh.heet.heet_maand.laag),
   heet_hoog: fmtGhs(rh.heet.heet_maand.hoog),
+  reizen: {},
   steden: {},
   lrnd_proef: {}
 };
+ctx.HE_STEDEN = hs;
+vm.runInContext(html.match(/function veldTaken\(s,k\)\{[\s\S]*?\n\}/)[0], ctx);
 for (const k of Object.keys(hs.lijst)) {
-  out.steden[k] = hs.taken(k).fee;
+  const taken = ctx.veldTaken(hs.lijst[k],k);
+  out.steden[k] = taken.fee;
+  out.reizen[k] = taken.reis;
   ctx.city = k;
   out.lrnd_proef[k] = [48.62, 117, 156, 1234, 12345, 123456].map(x => ctx.lrnd(x));
 }
@@ -423,6 +428,7 @@ $taakNamen = ak_kennis_taak_namen();
 foreach ($site['steden'] as $stadKey => $fees) {
   $muntS = $sdAll[$stadKey]['munt'];
   $naamS = $sdAll[$stadKey]['naam'];
+  eis(bot_marktreis($sdAll[$stadKey]) === $site['reizen'][$stadKey], "Reis $stadKey gelijk aan site");
   foreach ($fees as $code => $siteBedrag) {
     if (!isset($taakNamen[$code])) continue;
     $verwachtStr = 'Taak in ' . $naamS . ': ' . $taakNamen[$code] . ' | vergoeding ' . $muntS . ' ' . number_format($siteBedrag, 0, ',', '.');
