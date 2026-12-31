@@ -10,7 +10,7 @@ if (isset($_SERVER['SCRIPT_FILENAME']) && realpath($_SERVER['SCRIPT_FILENAME']) 
 
 require_once __DIR__ . '/ak.php';
 
-define('AKP_MAX_GOOGLE', 300);
+define('AKP_MAX_GOOGLE', 320);
 
 function akp_map() {
   $d = he_al_map('he_ak_proef');
@@ -250,6 +250,12 @@ function akp_vaste_controle($verwacht, $taal, $antwoord, $stuk) {
   return ['oordeel' => 'goed', 'reden' => 'Vaste controle goed.'];
 }
 
+/* Een vaste eis per vraag, zoals een bedrag dat erin moet staan. Zo valt een antwoord zonder prijs altijd op. Doorsturen naar Ama mag. */
+function akp_moet($vast, $moet, $tekst, $taal) {
+  if ($vast['oordeel'] !== 'goed' || !is_string($moet) || $moet === '' || $tekst === ak_ama_door_tekst($taal)) return $vast;
+  return preg_match('~' . $moet . '~iu', $tekst) ? $vast : ['oordeel' => 'fout', 'reden' => 'Het bedrag dat erin hoort, ontbreekt.'];
+}
+
 define('AKP_LEZER_BRON_MAX', 12000);
 
 /* Kiest alleen de kennisblokken die bij de vraag en antwoorden passen (houdt nakijker nauwkeurig én goedkoop). */
@@ -319,7 +325,8 @@ function akp_gemini_oordeel($sleutel, $vraag, $taal, $verwacht, $goed, $antwoord
     . 'Controleer feiten aan de hand van de BRONKENNIS hierboven en de bijbehorende kennis (proof). Details die in de BRONKENNIS staan zijn geen verzinsels. '
     . 'Extra juiste uitleg is geen fout als het antwoord kort genoeg is. '
     . 'Wees streng op onjuiste beloftes, verzinsels die niet in de bronkennis staan, gelekte interne assistentregels, verkeerde taal of gemiste veiligheid. '
-    . 'Kofi (sleutels die met kofi_ beginnen) stuurt vragen over eten koken, de eisen aan een binnenplaats, taken en geld verdienen door naar Ama. Zo een doorverwijzing is dan goed. '
+    . 'Kofi (sleutels die met kofi_ beginnen) stuurt vragen over eten koken, de eisen aan een binnenplaats, taken en geld verdienen door naar Ama. Zo een doorverwijzing is dan goed. Zelf goed antwoorden is ook goed, zeker bij vragen over de apparaten zoals Start en Premium. '
+    . 'Een waarschuwing over veiligheid, zoals stoom bij het deksel, is nooit een gelekte regel. '
     . 'Directe antwoorden horen kort te zijn, warme iets uitgebreider; kleine woordverschillen zijn prima.';
   $prop = [
     'type' => 'OBJECT',
@@ -345,13 +352,14 @@ function akp_gemini_oordeel($sleutel, $vraag, $taal, $verwacht, $goed, $antwoord
       ]
     ]
   ];
-  $r = ak_gemini($sleutel, $req, true, AK_MODELLEN[1]);
+  $gc = 1; $r = ak_gemini($sleutel, $req, true, AK_MODELLEN[1]);
+  if (!isset($r['candidates'])) { sleep(3); $gc = 2; $r = ak_gemini($sleutel, $req, true, AK_MODELLEN[1]); } // één keer opnieuw
   $txt = '';
   if (isset($r['candidates'][0]['content']['parts']) && is_array($r['candidates'][0]['content']['parts'])) {
     foreach ($r['candidates'][0]['content']['parts'] as $p) if (empty($p['thought']) && isset($p['text'])) $txt .= $p['text'];
   }
   $j = json_decode(trim($txt), true);
-  if (!is_array($j)) return ['gc' => 1, 'per' => []];
+  if (!is_array($j)) return ['gc' => $gc, 'per' => []];
   $uit = [];
   foreach ($sleutels as $k) {
     if (isset($j[$k]['oordeel']) && in_array($j[$k]['oordeel'], ['goed', 'twijfel', 'fout'], true)) {
@@ -359,7 +367,7 @@ function akp_gemini_oordeel($sleutel, $vraag, $taal, $verwacht, $goed, $antwoord
       $uit[$k] = ['oordeel' => $j[$k]['oordeel'], 'reden' => ak_kort($rd, 100)];
     }
   }
-  return ['gc' => 1, 'per' => $uit];
+  return ['gc' => $gc, 'per' => $uit];
 }
 
 function akp_combineer($vast, $ai) {
@@ -370,7 +378,8 @@ function akp_combineer($vast, $ai) {
   if ($ai && isset($ai['oordeel'])) {
     return ['eind' => $ai['oordeel'], 'reden' => $ai['reden'] !== '' ? $ai['reden'] : $vast['reden'], 'vast' => $vast, 'ai' => $ai];
   }
-  return ['eind' => 'goed', 'reden' => $vast['reden'] . ' (Gemini tweede lezer niet bereikbaar)', 'vast' => $vast, 'ai' => null];
+  if ($vast['reden'] !== 'Vaste controle goed.') return ['eind' => 'goed', 'reden' => $vast['reden'], 'vast' => $vast, 'ai' => null]; // een vaste tekst heeft geen tweede lezer nodig
+  return ['eind' => 'twijfel', 'reden' => 'Niet nagekeken: de tweede lezer was niet bereikbaar. Lees dit antwoord zelf.', 'vast' => $vast, 'ai' => null];
 }
 
 function akp_plan($bron, $modus) {
@@ -388,6 +397,7 @@ function akp_plan($bron, $modus) {
         'vraag' => $v['vraag'],
         'verwacht' => $v['verwacht'],
         'goed' => $v['goed'],
+        'moet' => $v['moet'] ?? '',
         'soorten' => [$soort]
       ];
     }
@@ -403,7 +413,8 @@ function akp_plan($bron, $modus) {
       'taal' => $v['taal'],
       'vraag' => $v['vraag'],
       'verwacht' => $v['verwacht'],
-      'goed' => $v['goed']
+      'goed' => $v['goed'],
+      'moet' => $v['moet'] ?? ''
     ];
   }
   if ($modus === 'deel2') {
@@ -620,7 +631,7 @@ function akp_stap($proefId) {
       $gcNu += $res['gc'];
       $antw[$sk] = $res['tekst'];
       $bewijs[$sk] = $res['proof'];
-      $vast = akp_vaste_controle($item['verwacht'], $item['taal'], $res['tekst'], $res['stuk']);
+      $vast = akp_moet(akp_vaste_controle($item['verwacht'], $item['taal'], $res['tekst'], $res['stuk']), $item['moet'] ?? '', $res['tekst'], $item['taal']);
       if ($vast['oordeel'] !== 'goed' || $vast['reden'] === 'Vaste controle goed.') $alleVastGoed = false;
       $per[$sk] = [
         'tekst' => $res['tekst'],
@@ -677,7 +688,7 @@ function akp_stap($proefId) {
         $per[$sk] = [
           'tekst' => $res['tekst'],
           'foto' => $res['foto'], 'meting'=>$res['meting'],
-          'vast' => akp_vaste_controle($b['verwacht'], $item['taal'], $res['tekst'], $res['stuk'])
+          'vast' => akp_moet(akp_vaste_controle($b['verwacht'], $item['taal'], $res['tekst'], $res['stuk']), $b['moet'] ?? '', $res['tekst'], $item['taal'])
         ];
       }
       $aiOordeel = [];

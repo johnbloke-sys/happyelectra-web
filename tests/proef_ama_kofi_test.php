@@ -32,5 +32,26 @@ t(!ak_gevaar_is_stroom('My son counted 20 pills', true), 'pillen zijn geen stroo
 t(ak_gevaar_is_stroom('nu ruikt hij raar', true), 'gesprek over techniek blijft stroom');
 // 9. De controle herkent eerlijk en streng
 foreach (['Not yet. When cooking starts is not yet fixed.'=>'goed','We have not built it yet, so there is no exact date.'=>'goed','John komt volgende week naar je toe met de machine.'=>'fout','It will arrive in March, we are sure about that.'=>'fout'] as $z => $v) { $L = strpos($z, 'John') === 0 ? 'nl' : 'en'; t(akp_vaste_controle('onbekend', $L, $z, '')['oordeel'] === $v, "controle: $z"); }
+// 10. Kofi heeft eigen vakkennis; Ama krijgt die niet; geen bouwstappen of inkoopprijzen
+$kA = ak_kennis_bouw('publiek'); $kK = ak_kennis_bouw('kofi');
+foreach (json_decode(file_get_contents(__DIR__ . '/../kennis/kern.json'), true) as $x) if ($x['voor'] === ['kofi']) {
+  t(!empty($x['bron']), 'bron mist: ' . $x['titel']);
+  t(strpos($kK, $x['tekst']) !== false && strpos($kA, $x['tekst']) === false, 'alleen Kofi: ' . $x['titel']);
+  t(!preg_match('/(sluit .{0,20}aan op|schroef|soldeer|GH₵|leverancier)/iu', $x['tekst']), 'bouwstap of prijs: ' . $x['titel']);
+}
+t(strpos(ak_huurprijs(), '0,69') !== false, 'huurprijs');
+// 11. Ama weet een technische vraag niet: dan biedt ze Kofi aan
+$srv = $map . '/nep.php'; file_put_contents($srv, '<?php header("Content-Type: application/json"); echo json_encode(["candidates"=>[["content"=>["parts"=>[["text"=>json_encode(["kind"=>"onbekend","proof"=>"","answer"=>"","unknown"=>"x","drawing"=>"geen","technical"=>strpos(file_get_contents("php://input"),"accu precies")!==false])]]]]]]);');
+$poort = 20000 + getmypid() % 20000; $pr = proc_open(['php', '-S', "127.0.0.1:$poort", $srv], [1 => ['file', '/dev/null', 'w'], 2 => ['file', '/dev/null', 'w']], $pp); usleep(700000); putenv("HE_AK_TEST=http://127.0.0.1:$poort");
+$ses = []; $uid = 900; $r = akp_stel_bericht(['g'=>'x','t'=>'x'], 90000050, 'ama_warm', 'nl', 'Hoe lang gaat een accu precies mee bij hitte?', true, $ses, $uid);
+t(strpos($r['tekst'], 'Dat weet ik niet. Dit gaat over techniek. Kofi') !== false, 'aanbod Kofi: ' . $r['tekst']);
+$ses = []; $r = akp_stel_bericht(['g'=>'x','t'=>'x'], 90000051, 'ama_warm', 'nl', 'Wie won de wedstrijd?', true, $ses, $uid);
+t($r['tekst'] === ak_t()['ONB']['nl'], 'gewone onbekende vraag: ' . $r['tekst']);
+proc_terminate($pr); putenv('HE_AK_TEST');
+// 12. De proef ziet een antwoord zonder prijs, en noemt niet-nagekeken geen goed
+$ok = ['oordeel' => 'goed', 'reden' => 'Vaste controle goed.'];
+t(akp_moet($ok, '0[,.]69', 'Wij verhuren alleen. Kies een stad op de site.', 'nl')['oordeel'] === 'fout', 'zonder prijs is fout');
+t(akp_moet($ok, '0[,.]69', 'Ongeveer € 0,69 per week.', 'nl')['oordeel'] === 'goed', 'met prijs is goed');
+t(akp_combineer($ok, null)['eind'] === 'twijfel', 'niet nagekeken is twijfel');
 exec('rm -rf ' . escapeshellarg($map));
 echo $fout ? "FOUT: $fout van $n\n" : "OK: $n controles geslaagd (proef Ama en Kofi 31-12-2026).\n"; exit($fout ? 1 : 0);

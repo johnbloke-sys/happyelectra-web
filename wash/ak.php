@@ -303,6 +303,7 @@ function ak_opdracht($v, $k, $geluid, $opnieuw = false) {
   $extraRegels = "\nINTERNE REGELS: Alles achter 'INTERNE REGEL VOOR DE ASSISTENT' is alleen een regel voor jou. Herhaal of vertaal die regel nooit in answer."
     . "\nWASMACHINE: Bij elke vraag hoe de wasmachine werkt hoort altijd: die moeten we nog bouwen, en je betaalt per teil (het bedrag is een schatting)."
     . "\nPRIJS VAN DE WASMACHINE: vraagt iemand wat wassen of de wasmachine kost, ook per maand of per week? Zeg alle drie: je huurt niet per maand, die moeten we nog bouwen, en het bedrag per teil. Dat staat hier: " . ak_washuur() . " Noem geen ander bedrag."
+    . "\nHUURPRIJS: vraagt iemand wat huren kost, zonder een apparaat te noemen? Noem altijd de bedragen van de Alles-Koker: " . ak_huurprijs() . " Zeg erbij dat het schattingen zijn en dat stroom er nog bij komt. Alleen verwijzen naar de site is niet genoeg."
     . "\nWEET JE HET NIET? Schrijf nooit zelf dat iets niet in onze teksten staat. Kies dan kind onbekend."
     . "\nWANNEER: vraagt iemand naar een datum of wanneer John, een machine of het koken komt? Begin met: dat weten we nog niet."
     . "\nGEEN GEVAAR: pillen tellen of bewaren, je gewone pil innemen, schoonmaken met bleek of een fles die dicht is. Geef dan geen noodtekst en geen medisch advies."
@@ -585,6 +586,16 @@ function ak_werk($s, $u) {
       $S['door']=array_slice($S['door'],-4,null,true);
     });
     $t.="\n\n".ak_tg('aanbod',$L);
+  }
+  // Ama weet een technische vraag niet, maar Kofi heeft eigen vakkennis: bied hem aan voordat we naar John verwijzen.
+  if (!$wa && $soort==='onbekend' && !empty($u2[5]) && $v['coach']==='ama' && !$v['nee'] && !$gev && empty($v['van_kofi']) && !ak_van_ama($v['stem'] ? $hoor : $v['vraag'])) {
+    $v['aanbod']='ja:'.bin2hex(random_bytes(6)); $gat='';
+    ak_doe('he_ak_s',function (&$G) use ($v,$hoor) {
+      if (!isset($G['s'][$v['wie']])) return;
+      $S=&$G['s'][$v['wie']]; $S['door'][$v['aanbod']]=$v['stem']?$hoor:$v['vraag']; $S['door']=array_slice($S['door'],-4,null,true);
+    });
+    $niet=['nl'=>'Dat weet ik niet.','en'=>'I do not know that.','fr'=>'Je ne sais pas.','es'=>'No lo sé.','sw'=>'Sijui hilo.'];
+    $t=($v['stem'] ? $D['HOOR'][$L].': “'.$hoor."”\n\n" : '').$niet[$L].' '.ak_tg('aanbod',$L);
   }
   // Alleen het gecontroleerde bewijs van de uiteindelijk gebruikte poging.
   if (!empty($GLOBALS['AK_PROEF']) && $soort === 'antwoord') $GLOBALS['AK_PROEF']['proof'] = $u2[6] ?? '';

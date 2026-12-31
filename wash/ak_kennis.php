@@ -335,6 +335,13 @@ function ak_kennis_kern($doel) {
   return $uit === '' ? '' : "KERNFEITEN\n" . $uit;
 }
 
+/* De huurprijs uit koken.json, zodat de regel voor de AI nooit een oud bedrag noemt. */
+function ak_huurprijs() {
+  $j = json_decode((string)@file_get_contents(dirname(__DIR__) . '/kennis/koken.json'), true);
+  foreach (is_array($j) ? $j : [] as $r) if (($r['Vraag'] ?? '') === 'Wat kost huren?') return (string)($r['Kort antwoord'] ?? '');
+  return '';
+}
+
 /* Koken van eten en de eisen aan een binnenplaats zijn voor Ama. Zonder AI, zodat Kofi nooit een kookadvies raadt. */
 function kofi_naar_ama($vraag) {
   $t = ak_plat($vraag);
