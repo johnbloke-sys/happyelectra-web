@@ -288,7 +288,7 @@ def prijsproef(browser, basis):
         try:
             p.locator('#rdgo').click()
             q = p.locator('#washwrap')
-            q.locator('.trow').filter(has=p.locator('.tcode', has_text='DC-T5b')).click()
+            q.locator('.trow').filter(has=p.locator('.tcode', has_text='DC-T5b')).first.click()
             q.locator('.tstart').click()
             rij = q.locator('[data-bom="ZT01.1"]')
             rij.locator('.dcrowhead').click()
@@ -457,6 +457,23 @@ def knoppen3d(browser, basis):
                 p.wait_for_timeout(300)
                 if knoppen.nth(i).get_attribute('aria-pressed') != 'true':
                     fout(label, f'knop {i+1} werkt niet')
+def rondje(browser, basis, snel):
+    for breed, taal, thema in itertools.product((320, 390), ['nl'] if snel else TALEN, ['light','dark']):
+        plek = f'Nieuw {breed} {taal} {thema}'
+        with pagina(browser, basis, (breed, taal, thema, False), [plek]) as p:
+            p.goto(f'{basis}/nieuw/index.html?lang={taal}')
+            aantal = p.evaluate('HE_NIEUW().length')
+            if not aantal:
+                fout(plek, 'Geen stappen')
+            for stap in range(aantal):
+                if stap:
+                    p.locator('#verder').click()
+                p.wait_for_function("i=>+sessionStorage.he_nieuw_stap===i", arg=stap)
+                frame = p.locator('iframe').element_handle().content_frame()
+                frame.wait_for_load_state('load')
+                for deel in (p, frame):
+                    if deel.evaluate('document.documentElement.scrollWidth>innerWidth+1'):
+                        fout(plek, f'Stap {stap+1} te breed')
 
 
 def main():
@@ -478,6 +495,7 @@ def main():
             args=['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1', '--disable-background-networking',
                   '--proxy-server=http://127.0.0.1:1', '--proxy-bypass-list=127.0.0.1'])
         prijsproef(browser, basis)
+        rondje(browser, basis, args.snel)
         handproef(browser, basis)
         if not args.snel:
             handproef(browser, basis, aan=True)

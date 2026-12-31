@@ -4861,7 +4861,6 @@ DC_SECS=DC_SECS.filter(function(sc){return sc[3]>0});
 DC_SECS.forEach(function(sc){if(sc[0]==='s1'){sc[1]='Staal, profielen & metaal-maakwerk';sc[2]='Steel, profiles & metal workshop tasks';}if(sc[0]==='s6'){sc[1]='Sloten, lagers, gaas, gereedschap & drukwerk';sc[2]='Locks, bearings, mesh, tools & print';}});
 
 function dcDoneMap(){ return lsGet('wash_dc_done')||{}; }
-(function(){ var MV={"ZT09.19": "ZT09.14", "ZT09.21": "ZT10.8.7", "ZT04.4.1": "ZT04.1", "ZT04.4.2": "ZT08.1", "ZT10.8.11": "ZT31.3.1.4", "KOOK-02": "KOOK-28", "ZT01.5.2": "ZT31.4.1"}; ['wash_mat_quotes','wash_dc_done'].forEach(function(key){ var o=lsGet(key); if(!o) return; var ch=0; Object.keys(MV).forEach(function(k){ if(o[k]){ if(!o[MV[k]]) o[MV[k]]=o[k]; delete o[k]; ch=1; } }); if(ch) lsSet(key,o); }); })(); /* 0.90: samengevoegde materialen houden hun prijs */
 function dcMarkDone(bom){ if(!bom) return; var d=dcDoneMap(); d[bom]=1; lsSet('wash_dc_done',d); }
 function dcSecCount(boms){ var d=dcDoneMap(), c=0; boms.forEach(function(b){ if(d[b]) c++; }); return c; }
 window.__dcRulesLi=function(nl,pay){ /* 0.124: native FR en ES (geen 'within 2 days' meer door het Frans/Spaans) */
@@ -5445,12 +5444,52 @@ window.openTaken=function(){
   if(t.locked||t.cur>=t.max) continue;
   const li=document.createElement('li');
   const naam=t.title.replace(/<[^>]*>/g,'');
-  li.textContent=(NL()||window.curUILang()==='tw'?naam:dcVertaal(naam))+' · '+HE_STEDEN.minuten(stad(),t.num)+' min · '+c.sym+' '+c.fee[t.num].toLocaleString(dcLoc());
+  li.textContent=(NL()||window.curUILang()==='tw'?naam:dcVertaal(naam))+' · '+(t.r?.min||HE_STEDEN.minuten(stad(),t.num))+' min · '+c.sym+' '+(t.r?.fee||c.fee[t.num]).toLocaleString(dcLoc());
   li.style.marginBottom='10px';
   lijst.append(li);
  }
  return lijst;
 };
+function prijsTaal(...woorden){return tx(veldTekst(...woorden))}
+function prijsKaarten(tickets,q){
+ const namen={
+  'DC-T3':['Winkels','Shops','Boutiques','Tiendas','Maduka'],
+  'DC-T4':['Bellen en WhatsApp','Calls and WhatsApp','Appels et WhatsApp','Llamadas y WhatsApp','Simu na WhatsApp'],
+  'DC-T6':['AliExpress','AliExpress','AliExpress','AliExpress','AliExpress']
+ };
+ return tickets.flatMap(t=>{
+  const rondes=HE_DC_RONDES.rondes(stad(),t.num);
+  if(!rondes.length)return [t];
+  const verzonden=new Set(q.filter(x=>x.hetzner&&x.rec?.stad===stad()&&x.rec.ticket===t.num&&x.rec.prijslijst===85)
+    .map(x=>x.rec.ronde+':'+x.rec.antwoorden[0].bom));
+  let wacht=false;
+  return rondes.map(r=>{
+   const cur=r.lijst.filter(m=>verzonden.has(r.n+':'+m.code)).length;
+   const naam=namen[t.num]?prijsTaal(...namen[t.num]):prijsTaal('Markt','Market','Marché','Mercado','Soko')+' '+('abcd'.indexOf(t.num.slice(-1))+1);
+   const unit=prijsTaal('prijzen','prices','prix','precios','bei');
+   const title=naam+' · '+prijsTaal('ronde','round','tour','ronda','awamu')+' '+r.n;
+   const kort=title+' · '+r.lijst.length+' '+unit+' · '+r.min+' min';
+   const kaart={...t,r,cur,max:r.lijst.length,unit,title,kort,amt:dcN(r.fee),
+    key:t.num+(r.n===1?'':'r'+r.n),wacht:wacht&&!t.locked,locked:t.locked||wacht,
+    desc:prijsTaal('Vraag alleen prijzen. Koop niets.','Only ask for prices. Buy nothing.','Demandez seulement les prix. N’achetez rien.','Solo pide precios. No compres nada.','Uliza bei tu. Usinunue chochote.')};
+   wacht=wacht||cur<r.lijst.length;
+   return kaart;
+  });
+ });
+}
+function belkaart(){
+ return prijsTaal(
+ 'Hallo, ik ben [naam] van Happy Electra. We vergelijken lokale prijzen en offertes. We bestellen niets en beloven geen aankoop. Wat kost [artikel en maat] per eenheid? Is het op voorraad en welke dikte of specificatie heeft het? Bedankt en een fijne dag.',
+ 'Hello, my name is [Name] and I am calling for Happy Electra. We are only comparing local prices for materials and workshop quotes. We are not placing an order today and cannot promise a purchase. Could you please share the current price and unit for [item and size]? Please let us know if it is in stock and what thickness or rating it has. Thank you very much for your time and have a good day.',
+ 'Bonjour, je m’appelle [Nom] et j’appelle pour Happy Electra. Nous comparons uniquement les prix locaux des matériaux et des devis d’atelier. Nous ne passons pas de commande aujourd’hui et ne promettons aucun achat. Pouvez-vous me donner le prix actuel et l’unité pour [article et taille] ? Pouvez-vous préciser si c’est en stock et quelle est l’épaisseur ou la norme ? Merci beaucoup pour votre temps et bonne journée.',
+ 'Hola, soy [nombre] de Happy Electra. Comparamos precios locales y presupuestos. No hacemos pedidos ni prometemos comprar. ¿Cuánto cuesta [artículo y medida] por unidad? ¿Hay existencias y qué grosor o especificación tiene? Gracias y buen día.',
+ 'Habari, mimi ni [jina] wa Happy Electra. Tunalinganisha bei za vifaa na kazi za karakana. Hatuagizi wala kuahidi kununua. Bei ya [kifaa na ukubwa] kwa kila kipimo ni gani? Je, kipo na kina unene au kiwango gani? Asante sana na siku njema.');
+}
+function beiEenheid(e){
+ const woorden={'taak':['job','travail','trabajo','kazi'],'stuk':['piece','pièce','pieza','kipande'],'keuring':['inspection','contrôle','inspección','ukaguzi'],'kruiwagen':['wheelbarrow','brouette','carretilla','toroli'],'rol':['roll','rouleau','rollo','roli'],'dag':['day','jour','día','siku'],'staaf van 6 meter':['6 m bar','barre de 6 m','barra de 6 m','fimbo ya m 6'],'potje':['jar','pot','frasco','kopo'],'blik':['tin','bidon','lata','kopo'],'vel':['sheet','feuille','hoja','karatasi'],'emmer':['bucket','seau','cubo','ndoo'],'zak':['bag','sac','saco','mfuko'],'meter':['metre','mètre','metro','mita'],'set':['set','lot','juego','seti']};
+ return e.replace(/^per /,'').replace(/^[^(]+/,s=>{const k=s.trim();return woorden[k]?s.replace(k,prijsTaal(k,...woorden[k])):s});
+}
+
 function dcTicketBoard(preview=false){
  var nl=NL(), box=el('div','tboard');
  var quotes=lsGet('wash_mat_quotes')||{};
@@ -5560,6 +5599,7 @@ function dcTicketBoard(preview=false){
  if(window.dcTaalTickets) tickets=tickets.concat(window.dcTaalTickets(stad(),nl,dcS().pay,dcFee)); /* 0.359: taken voor taal, alleen Dakar en Kigali */
  if(window.HE_KAART) tickets=window.HE_KAART(tickets,{pay:dcS().pay,dS:dcN(dcS().dS),dL:dcN(dcS().dL),tr:dcN(dcS().tr),vv:dcS().vv,m:dcS().markt,m1:dcS().markt1,n:impTot},tipsPast.map(function(x){return x.code+(x.wijk?' ('+x.wijk+')':'')}).join(', ')); /* 0.370 */
  tickets.forEach(function(t){ t.nslot=(t.num==='DC-T1d'||t.num==='DC-T5d'||t.num==='DC-T2b'); t.locked=t.nslot?!dcAteliers().length:(slot&&!t.taal&&t.num!=='DC-T0'&&t.num!=='DC-T0b'&&t.num!=='DC-T2'); }); /* 0.300: naai-taken gaan open na een eigen atelier-tip die past */
+ tickets=prijsKaarten(tickets,qAll);
  tickets=tickets.filter(function(t){return !t.locked}).concat(tickets.filter(function(t){return t.locked&&t.nslot}),tickets.filter(function(t){return t.locked&&!t.nslot})); /* open tickets eerst */
  if(preview) return tickets;
  var erfBox=el('div','rbox');
@@ -5582,11 +5622,12 @@ function dcTicketBoard(preview=false){
  tickets.forEach(function(tk){
   if(tk.taal&&!taalKop){ taalKop=true; var lk=el('p','note'); lk.textContent=window.dcTaalKop(nl); lk.style.cssText='margin:12px 0 4px;font-weight:700'; box.appendChild(lk); }
   if(tk.locked&&tk.nslot&&!naaiKop){ naaiKop=true; var nk=el('p','note'); nk.innerHTML='<span class="hico hico-slot" aria-hidden="true"></span>'+(nl?'Deze naai-taken gaan open na een atelier-tip die past:':'These sewing tasks open after a workshop tip that fits:'); nk.style.cssText='margin:12px 0 4px;font-weight:700'; box.appendChild(nk); }
+  if(!tk.wacht)
   if(tk.locked&&!tk.nslot&&!slotKop){ slotKop=true; var sk=el('p','note'); sk.innerHTML='<span class="hico hico-slot" aria-hidden="true"></span>'+(nl?'Deze taken kun je al bekijken. Beginnen kan zodra er 3 binnenplaatsen gekozen zijn:':(/^(tw|su)$/.test(window.curUILang?window.curUILang():'')?'These tasks open once 3 compounds have been chosen:':'You can already look at these tasks. You can start once 3 compounds have been chosen:')); sk.style.cssText='margin:12px 0 4px;font-weight:700'; box.appendChild(sk); }
   var isDone=tk.cur>=tk.max;
   var pct=Math.round((tk.cur/tk.max)*100);
   var card=el('div','tticket tcompact'+(isDone?' done':'')+(tk.cls?' '+tk.cls:'')+(tk.locked?' tlocked':''));
-  var isOpen=(dcOpenTk===tk.num);
+  var isOpen=(dcOpenTk===(tk.key||tk.num));
   card.innerHTML=
    '<button type="button" class="trow" aria-expanded="'+isOpen+'"><span class="trtitle">'+(tk.kort||tk.title)+' <small class="tcode">· '+tk.num+'</small></span><span class="trright"><b>'+tk.amt+'</b><small>'+(isDone?(nl?'✓ Gedaan':'✓ Done'):(tk.cur+'/'+tk.max))+'</small></span><span class="trarr">'+(isOpen?'▴':'▾')+'</span></button>'+
    (isOpen?('<div class="tbody"><div class="ttitle">'+tk.title+'</div><div class="tmeta" style="margin:2px 0 6px">'+tk.meta+'</div><div class="tdesc">'+tk.desc+'</div>'+
@@ -5608,10 +5649,14 @@ function dcTicketBoard(preview=false){
     'Beba simu. Nenda mchana na uende na mtu mahali usipopajua. Usiguse nyaya. Omba ruhusa kabla ya kupiga picha. Andika kilichokosekana. Malipo ni yale yale ukichagua “Haikupatikana”. Kamilisha hatua na utume majibu. Malipo ndani ya siku mbili baada ya idhini.'
    ))));
   }
+  if(tk.wacht&&isOpen) card.querySelector('.tbody .note:last-child').textContent=prijsTaal('Verstuur eerst de vorige ronde.','Send the previous round first.','Envoyez d’abord le tour précédent.','Envía primero la ronda anterior.','Tuma awamu iliyopita kwanza.');
+  if(!tk.r)
   if(window.HE_LABEL) window.HE_LABEL.kaart(card,tk.num,box); if(isOpen&&window.HE_TEAM) HE_TEAM.taak(card.querySelector(".tbody"),tk.num);
-  card.querySelector('.trow').onclick=function(){ dcOpenTk=(dcOpenTk===tk.num)?'':tk.num; if(dcOpenTk) taakStap('open',tk.num); render(); setTimeout(function(){ var c=document.querySelector('#washwrap .tcompact .trow[aria-expanded="true"]'); if(c) c.scrollIntoView({behavior:'smooth',block:'nearest'}); },60); };
+  card.querySelector('.trow').onclick=function(){ dcOpenTk=isOpen?'':(tk.key||tk.num); if(dcOpenTk) taakStap('open',tk.num); render(); setTimeout(function(){ var c=document.querySelector('#washwrap .tcompact .trow[aria-expanded="true"]'); if(c) c.scrollIntoView({behavior:'smooth',block:'nearest'}); },60); };
   if(!isOpen||tk.locked){ box.appendChild(card); return; }
   card.querySelector('.tstart').onclick=function(){ dcOpenTk='';
+   st.prijsRonde=tk.r?.n;
+   if(tk.r)dcListState={loc:tk.locFilter||'IMPORT',q:'',sec:'ALL',openBom:'',waOnlyOpen:true};
    if(tk.taal){ var fr=window.curUILang&&window.curUILang()==='fr', sc=String(lsGet('wash_scoutcode')||'').trim(); window.dcTaalKlaar(tk.num); window.open('https://wa.me/'+WA_NUMMER+'?text='+encodeURIComponent((nl?'Hoi John, dit is mijn werk voor ticket ':fr?'Bonjour John, voici mon travail pour le ticket ':'Hi John, this is my work for ticket ')+tk.num+' ('+stN+').'+(sc?(nl?' Mijn code: ':fr?' Mon code : ':' My code: ')+sc:'')),'_blank','noopener'); render(); return; }
    if(tk.openTip){ dcStartTip(); return; }
    if(tk.openAtelier){ dcStartAtelier(); return; }
@@ -5996,7 +6041,7 @@ function dcBuildWaMsg(secLblEn,items){
  var maxN=Math.min(items.length,25);
  for(var i=0;i<maxN;i++){
   var m=items[i];
-  lines.push((i+1)+'. '+dcKumasiEn(m[1],m[2],m[3],m[4]));
+  lines.push((i+1)+'. '+(m[9]?m[9].naam[1]+' — '+m[9].maat[1]:dcKumasiEn(m[1],m[2],m[3],m[4])));
  }
  if(items.length>maxN) lines.push('... (+'+(items.length-maxN)+' more items — send in a second message)');
  lines.push('');
@@ -6024,8 +6069,16 @@ function dcPriceListPanel(curQ){
  var nl=NL();
  var box=el('div','');
  var focusBom=dcListState.openBom||''; /* 0.91 (verzoek John): een geopend materiaal staat alleen op het scherm */
+ const ronde=HE_DC_RONDES.rondes(stad(),st.fromDC||'').find(r=>r.n===(st.prijsRonde||1));
+ const sleutel=['wash_prijs85',stad(),bezoekersCode(),st.fromDC,ronde?.n].join(':');
+ const catalogus=ronde?ronde.lijst.map(r=>{
+  const oud=MAT155.find(m=>m[1]===r.code);
+  return [oud?.[0]||90000+Array.from(HE_DC_RONDES.perCode.keys()).indexOf(r.code),r.code,prijsTaal(...r.naam),'1',r.eenheid,0,oud?.[6]||'',st.fromDC==='DC-T6'?'IMPORT':'WIJK',null,r];
+ }):MAT155;
+ if(ronde&&st.fromDC==='DC-T4')box.appendChild(el('p','notr',belkaart()));
+ if(ronde&&st.fromDC==='DC-T6')dcListState.loc='IMPORT';
  var bn=(dcListState.loc==='IMPORT'||focusBom)?null:dcDoneBanner('mat'); if(bn) box.appendChild(bn); /* 0.90: bij AliExpress geen winkel-tip */
- var quotes=lsGet('wash_mat_quotes')||{};
+ var quotes=lsGet(ronde?sleutel:'wash_mat_quotes')||{};
  var pricedCnt=Object.keys(quotes).length;
 
  // Autocomplete datalist of previously entered shop names (saves typing!)
@@ -6040,9 +6093,9 @@ function dcPriceListPanel(curQ){
  Object.keys(shopSet).sort().forEach(function(sn){ var op=document.createElement('option'); op.value=sn; dl.appendChild(op); });
  box.appendChild(dl);
 
- var localCnt=MAT155.filter(function(m){return dcLocType(m)==='WIJK'}).length;
- var marketCnt=MAT155.filter(function(m){return dcLocType(m)==='MARKT'}).length;
- var importCnt=MAT155.filter(function(m){return dcLocType(m)==='IMPORT'}).length;
+ var localCnt=catalogus.filter(function(m){return dcLocType(m)==='WIJK'}).length;
+ var marketCnt=catalogus.filter(function(m){return dcLocType(m)==='MARKT'}).length;
+ var importCnt=catalogus.filter(function(m){return dcLocType(m)==='IMPORT'}).length;
 
  // Sticky search bar + clean location toggle + shop-type dropdown (no overcrowded row of 12 buttons!)
  var sbar=el('div','dcshopbar');
@@ -6051,7 +6104,7 @@ function dcPriceListPanel(curQ){
  srch.placeholder=nl?'Zoek materiaal (bijv. M8, accu, motor, hoekstaal, ton)…':'Search material (e.g. M8, battery, motor, angle iron, drum)…';
  srch.oninput=function(){ dcListState.q=srch.value; drawList(); };
  sRow2.appendChild(srch);
- var cntBadge=el('span','dcbadge',nl?(pricedCnt+' / '+MAT155.length+' gemeten'):(pricedCnt+' / '+MAT155.length+' priced'));
+ var cntBadge=el('span','dcbadge',nl?(pricedCnt+' / '+catalogus.length+' gemeten'):(pricedCnt+' / '+catalogus.length+' priced'));
  sRow2.appendChild(cntBadge);
  var backBtn=el('button','btn',nl?'◀ Terug naar de taken':'◀ Back to the tasks'); backBtn.type='button'; backBtn.style.minHeight='44px';
  backBtn.onclick=function(){ delete st.a[244]; delete st.skip[244]; persist(); render(); };
@@ -6066,14 +6119,15 @@ function dcPriceListPanel(curQ){
   locRow.appendChild(b);
  }
  addLoc('WIJK',nl?('In de wijk ('+localCnt+')'):('In neighbourhood ('+localCnt+')'));
- var mACnt=MAT155.filter(function(m){return dcMarktPart(m)==='MARKT_A'}).length, mBCnt=MAT155.filter(function(m){return dcMarktPart(m)==='MARKT_B'}).length, mCCnt=MAT155.filter(function(m){return dcMarktPart(m)==='MARKT_C'}).length;
+ var mACnt=catalogus.filter(function(m){return dcMarktPart(m)==='MARKT_A'}).length, mBCnt=catalogus.filter(function(m){return dcMarktPart(m)==='MARKT_B'}).length, mCCnt=catalogus.filter(function(m){return dcMarktPart(m)==='MARKT_C'}).length;
  addLoc('MARKT_A',(nl?'Markt 1: staal':'Market 1: steel')+' ('+mACnt+')');
  addLoc('MARKT_B',(nl?'Markt 2: zon en elektra':'Market 2: solar and electrical')+' ('+mBCnt+')');
  addLoc('MARKT_C',(nl?'Markt 3: overig':'Market 3: other')+' ('+mCCnt+')');
  addLoc('MARKT',dcS().markt+' ('+marketCnt+')');
- addLoc('NAAI',(nl?'Naaien':'Sewing')+' ('+MAT155.filter(function(m){return dcLocType(m)==='NAAI'}).length+')');
+ addLoc('NAAI',(nl?'Naaien':'Sewing')+' ('+catalogus.filter(function(m){return dcLocType(m)==='NAAI'}).length+')');
  addLoc('IMPORT',nl?('Online / AliExpress ('+importCnt+')'):('Online / AliExpress ('+importCnt+')'));
- addLoc('ALL',nl?('Alle ('+MAT155.length+')'):('All ('+MAT155.length+')'));
+ addLoc('ALL',nl?('Alle ('+catalogus.length+')'):('All ('+catalogus.length+')'));
+ if(!ronde)
  sbar.appendChild(locRow);
 
  // Row 2: Status pills + clean shop-type dropdown
@@ -6084,14 +6138,14 @@ function dcPriceListPanel(curQ){
   b.onclick=onClick||function(){ dcListState.sec=id; render(); };
   pills.appendChild(b);
  }
- addPill('OPEN',nl?('Nog open ('+(MAT155.length-pricedCnt)+')'):('Still open ('+(MAT155.length-pricedCnt)+')'));
+ addPill('OPEN',nl?('Nog open ('+(catalogus.length-pricedCnt)+')'):('Still open ('+(catalogus.length-pricedCnt)+')'));
  addPill('DONE',nl?('Gemeten ('+pricedCnt+')'):('Priced ('+pricedCnt+')'));
  addPill('HK',nl?'Houtskool & gas ▶':'Charcoal & gas ▶',function(){ noteer(curQ,0); });
  fRow.appendChild(pills);
 
  var sel=document.createElement('select');
  sel.style.cssText='min-height:40px;padding:6px 10px;border-radius:10px;border:1.5px solid #94a3b8;background:#fff;font-size:14px;font-weight:600;flex:1;min-width:200px';
- var optAll=document.createElement('option'); optAll.value='ALL'; optAll.textContent=nl?'Alle winkeltypes ('+MAT155.length+')':'All shop types ('+MAT155.length+')';
+ var optAll=document.createElement('option'); optAll.value='ALL'; optAll.textContent=nl?'Alle winkeltypes ('+catalogus.length+')':'All shop types ('+catalogus.length+')';
  sel.appendChild(optAll);
  DC_SECS.forEach(function(s){
   var o=document.createElement('option'); o.value=s[0];
@@ -6100,6 +6154,7 @@ function dcPriceListPanel(curQ){
  });
  sel.value=(dcListState.sec==='OPEN'||dcListState.sec==='DONE')?'ALL':dcListState.sec;
  sel.onchange=function(){ dcListState.sec=sel.value; render(); };
+ if(!ronde)
  fRow.appendChild(sel);
  sbar.appendChild(fRow);
  if(!focusBom) box.appendChild(sbar);
@@ -6126,7 +6181,7 @@ function dcPriceListPanel(curQ){
   var txt=waImpTa.value.trim(), sName=waImpShop.value.trim()||(nl?'WhatsApp-winkel':'WhatsApp shop'), sWa=waImpNr.value.trim();
   if(!txt){ waImpMsg.textContent=nl?'Plak eerst het WhatsApp-antwoord hierboven.':'Paste the WhatsApp reply above first.'; return; }
   lsSet('wash_last_wa',{shop:sName,wa:sWa});
-  var sentBoms=lsGet('wash_last_wa_boms')||MAT155.slice(0,25).map(function(m){return m[1]});
+  var sentBoms=lsGet(ronde?sleutel+':wa':'wash_last_wa_boms')||(ronde?[]:catalogus.slice(0,25).map(function(m){return m[1]}));
   var lines=txt.split(/\r?\n/), filled=0, now=Date.now(), tIso=new Date().toISOString(), q2=queue();
   lines.forEach(function(ln){
    var mIdx=ln.match(/^\s*(\d{1,2})\s*[\.\)\:\-]\s*(.+)$/);
@@ -6134,7 +6189,7 @@ function dcPriceListPanel(curQ){
    var idx=parseInt(mIdx[1],10)-1; if(idx<0||idx>=sentBoms.length) return;
    var pMatch=mIdx[2].replace(/,/g,'').match(/(\d+(?:\.\d+)?)/); if(!pMatch) return;
    var pValStr=String(Math.round(parseFloat(pMatch[1])*100)/100);
-   var bomCode=sentBoms[idx], matObj=MAT155.filter(function(x){return x[1]===bomCode})[0];
+   var bomCode=sentBoms[idx], matObj=catalogus.filter(function(x){return x[1]===bomCode})[0];
    if(!matObj||!dcCheck(bomCode,Number(pValStr),1,dcMatTitle(matObj[2],nl)+' / '+dcUnit(matObj[4],nl)))return;
    var prev=quotes[bomCode]||null;
    var use2=!!(prev&&prev.prijs&&prev.winkel!==sName&&!prev.prijs2);
@@ -6143,10 +6198,10 @@ function dcPriceListPanel(curQ){
    if(use2){ entry.prijs2=pValStr; entry.winkel2=sName; } else { entry.prijs=pValStr; entry.winkel=sName; }
    quotes[bomCode]=entry; dcMarkDone(bomCode);
    var recCode=bezoekersCode();
-   var rec={id:'W-'+recCode+'-'+String(now+filled).slice(-5),versie:'wash-v2',blok:'scout',rol:'scout',ticket:st.fromDC||'DC-T4',onderdeel:'prijsmeting-lijst',wijk:entry.wijk||undefined,winkel:entry.winkel||undefined,bron:'whatsapp',winkelWa:entry.winkelWa,scoutcode:lsGet('wash_scoutcode')||undefined,code:recCode,stad:stad(),munt:dcS().sym,taal:nl?'Nederlands':'English',start:tIso,einde:tIso,status:'nieuw',antwoorden:[{rij:matObj[0],bom:bomCode,sectie:matObj[6],eenheid:matObj[4],prijs:entry.prijs,prijs2:entry.prijs2,winkel2:entry.winkel2,verpakking:entry.verpakking,bron:'whatsapp',winkelWa:entry.winkelWa,winkel:entry.winkel,tijd:tIso}]};
+   var rec={id:'W-'+recCode+'-'+String(now+filled).slice(-5),versie:'wash-v2',blok:'scout',rol:'scout',ticket:st.fromDC||'DC-T4',prijslijst:ronde?85:undefined,ronde:ronde?.n,onderdeel:'prijsmeting-lijst',wijk:entry.wijk||undefined,winkel:entry.winkel||undefined,bron:'whatsapp',winkelWa:entry.winkelWa,scoutcode:lsGet('wash_scoutcode')||undefined,code:recCode,stad:stad(),munt:dcS().sym,taal:nl?'Nederlands':'English',start:tIso,einde:tIso,status:'nieuw',antwoorden:[{rij:matObj[0],bom:bomCode,sectie:matObj[6],eenheid:matObj[4],prijs:entry.prijs,prijs2:entry.prijs2,winkel2:entry.winkel2,verpakking:entry.verpakking,bron:'whatsapp',winkelWa:entry.winkelWa,winkel:entry.winkel,tijd:tIso}]};
    taakStap('af',taakVan(rec)); q2.push({rec:rec,synced:false}); filled++;
   });
-  if(filled>0){ if(!dcBewaar(q2))return; lsSet('wash_mat_quotes',quotes); verstuur(); sync(); render(); }
+  if(filled>0){ if(!dcBewaar(q2))return; lsSet(ronde?sleutel:'wash_mat_quotes',quotes); verstuur(); sync(); render(); }
   else { waImpMsg.innerHTML=nl?'Geen genummerde prijzen gevonden.<br><b>Zet op elke regel een nummer en een prijs</b>, bijvoorbeeld "1. 750".':'No numbered prices found.<br><b>Put a number and a price on each line</b>, for example "1. 750".'; }
  };
  waImpBody.appendChild(waImpShop); waImpBody.appendChild(waImpNr); waImpBody.appendChild(waImpTa); waImpBody.appendChild(waImpBtn); waImpBody.appendChild(waImpMsg);
@@ -6166,14 +6221,14 @@ function dcPriceListPanel(curQ){
   var qStr=dcListState.q.trim().toLowerCase();
   function dcBackList(){ var b=dcListState.openBom; dcListState.openBom=''; dcListState.lastBom=b; render(); setTimeout(function(){ var r=document.querySelector('#washwrap .dcrow[data-bom="'+b+'"]'); if(r) r.scrollIntoView({block:'center'}); },60); }
   if(focusBom){ var bkTop=el('button','btn primary',nl?'◀ Terug naar de lijst':'◀ Back to the list'); bkTop.type='button'; bkTop.style.cssText='min-height:48px;margin:4px 0 8px'; bkTop.onclick=dcBackList; listWrap.appendChild(bkTop); }
-  var items=focusBom?MAT155.filter(function(m){ return m[1]===focusBom; }):MAT155.filter(function(m){
+  var items=focusBom?catalogus.filter(function(m){ return m[1]===focusBom; }):catalogus.filter(function(m){
    var bom=m[1], naam=String(m[2]).toLowerCase(), sid=m[6], isDone=!!quotes[bom];
    var ltype=dcLocType(m);
-   if(dcListState.loc==='WIJK' && ltype!=='WIJK') return false;
-   if(dcListState.loc==='MARKT' && ltype!=='MARKT') return false;
-  if((dcListState.loc==='MARKT_A'||dcListState.loc==='MARKT_B'||dcListState.loc==='MARKT_C') && dcMarktPart(m)!==dcListState.loc) return false;
-   if(dcListState.loc==='IMPORT' && ltype!=='IMPORT') return false;
-   if(dcListState.loc==='NAAI' && ltype!=='NAAI') return false;
+   if(!ronde&&dcListState.loc==='WIJK' && ltype!=='WIJK') return false;
+   if(!ronde&&dcListState.loc==='MARKT' && ltype!=='MARKT') return false;
+  if(!ronde&&(dcListState.loc==='MARKT_A'||dcListState.loc==='MARKT_B'||dcListState.loc==='MARKT_C') && dcMarktPart(m)!==dcListState.loc) return false;
+   if(!ronde&&dcListState.loc==='IMPORT' && ltype!=='IMPORT') return false;
+   if(!ronde&&dcListState.loc==='NAAI' && ltype!=='NAAI') return false;
    if(dcListState.sec==='OPEN'&&isDone) return false;
    if(dcListState.sec==='DONE'&&!isDone) return false;
    if(dcListState.sec!=='ALL'&&dcListState.sec!=='OPEN'&&dcListState.sec!=='DONE'&&sid!==dcListState.sec) return false;
@@ -6205,7 +6260,7 @@ function dcPriceListPanel(curQ){
    var wBtns=el('div',''); wBtns.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:center';
    var secEn=curSecObj?curSecObj[2]:'';
    var waText=dcBuildWaMsg(secEn,useItems);
-   var saveWaBoms=function(){ lsSet('wash_last_wa_boms',useItems.slice(0,25).map(function(m){return m[1]})); };
+   var saveWaBoms=function(){ lsSet(ronde?sleutel+':wa':'wash_last_wa_boms',useItems.slice(0,25).map(function(m){return m[1]})); };
    var cpBtn=el('button','btn'); cpBtn.innerHTML='<span class="hico hico-plakken" aria-hidden="true"></span>'+(nl?('Kopieer lijst ('+Math.min(useItems.length,25)+')'):('Copy list ('+Math.min(useItems.length,25)+')'));
    cpBtn.type='button'; cpBtn.style.cssText='min-height:42px;background:#fff;border:1.5px solid #059669;color:#065f46;font-weight:700';
    cpBtn.onclick=function(){
@@ -6241,16 +6296,16 @@ function dcPriceListPanel(curQ){
   }
   items.forEach(function(m){
    var nr=m[0], bom=m[1], naam=m[2], aant=m[3], eenh=m[4], gr=m[5], sid=m[6];
-   var needFoto=bom==="KOOK-12"||!!DC_FOTO_BOMS[bom];
+   var needFoto=ronde?m[9].foto:bom==="KOOK-12"||!!DC_FOTO_BOMS[bom];
    var savedQ=quotes[bom]||null;
    var row=el('div','dcrow'+(savedQ?' done':'')); row.dataset.bom=bom;
    var head=el('div','dcrowhead');
    var left=el('div','');
-   var rtEl=el('div','dcrowtitle',dcMatTitle(naam,nl)); if(needFoto){ var rtI=document.createElement('span'); rtI.className='hico hico-camera'; rtI.style.marginLeft='6px'; rtI.setAttribute('aria-label',nl?'foto':'photo'); rtEl.appendChild(rtI); } left.appendChild(rtEl);
+   var rtEl=el('div','dcrowtitle',ronde?naam:dcMatTitle(naam,nl)); if(needFoto){ var rtI=document.createElement('span'); rtI.className='hico hico-camera'; rtI.style.marginLeft='6px'; rtI.setAttribute('aria-label',nl?'foto':'photo'); rtEl.appendChild(rtI); } left.appendChild(rtEl);
    var bronIco='', bronK=savedQ&&savedQ.bron==='whatsapp'?'ballon':(savedQ&&savedQ.bron==='winkel'?'winkel':'');
    var lt=dcLocType(m);
    var locTag=lt==='IMPORT'?(nl?'AliExpress / Import':'AliExpress / Import'):(lt==='WIJK'?(nl?'In de wijk':'Near you'):dcS().markt);
-   var eenhT=dcUnit(eenh,nl);
+   var eenhT=ronde?beiEenheid(eenh):dcUnit(eenh,nl);
    var subTxt=locTag+' · '+(nl?'Prijs voor 1 ':'Price for 1 ')+eenhT+(savedQ&&savedQ.winkel?' · '+savedQ.winkel+bronIco:bronIco); /* 0.91 (besluit John): geen aantal */
    var subEl=el('div','dcrowsub',subTxt); if(bronK){ var bI=document.createElement('span'); bI.className='hico hico-'+bronK; bI.style.cssText='width:16px;height:16px;margin:0 0 0 6px'; subEl.appendChild(bI); } left.appendChild(subEl);
    head.appendChild(left);
@@ -6263,10 +6318,14 @@ function dcPriceListPanel(curQ){
 
    if(dcListState.openBom===bom){
     var dr=el('div','dcdrawer');
-    var draftKey=['wash_dc_draft',stad(),bezoekersCode(),st.fromDC,bom].join(':');
+    var draftKey=[ronde?sleutel:'wash_dc_draft',stad(),bezoekersCode(),st.fromDC,bom].join(':');
     savedQ=lsGet(draftKey)||savedQ;
     var leesStekker=bom==='KOOK-12'?stekkerVraag(dr,savedQ||{}):null;
-    var reqTxt=dcReqNote(bom,naam,nl);
+    var reqTxt=ronde?'':dcReqNote(bom,naam,nl);
+    if(ronde){
+     dr.appendChild(el('p','notr',prijsTaal(...m[9].maat)));
+     if(m[9].zoek)dr.appendChild(el('p','notr',prijsTaal('Zoek','Search','Rechercher','Buscar','Tafuta')+' · '+m[9].zoek));
+    }
     if(reqTxt){ var rq=el('div',''); rq.style.cssText='padding:7px 10px;border-radius:7px;background:#fef3c7;border:1px solid #f59e0b;color:#78350f;font-size:13.5px;line-height:1.35'; rq.innerHTML=(nl?'<b>Let op:</b> ':'<b>Note:</b> ')+reqTxt; dr.appendChild(rq); }
     var pVal=savedQ&&savedQ.prijs?savedQ.prijs:'';
     var wVal=savedQ&&savedQ.winkel?savedQ.winkel:'';
@@ -6362,7 +6421,7 @@ function dcPriceListPanel(curQ){
      if(!dcBewaar(q2))return false;
      localStorage.removeItem(draftKey);
      quotes[bom]=entry;
-     lsSet('wash_mat_quotes',quotes);
+     lsSet(ronde?sleutel:'wash_mat_quotes',quotes);
      dcMarkDone(bom);
      taakStap('af',taakVan(rec)); verstuur(rec); sync();
      return true;
@@ -6382,7 +6441,7 @@ function dcPriceListPanel(curQ){
      lsSet('wash_last_wa',{shop:s1,wa:wNr});
      var now=Date.now(), recCode=bezoekersCode(), tIso=new Date().toISOString();
      var entry={bom:bom,sectie:sid,naam:naam,eenheid:eenh,prijs:inpNorm.value.trim()||'via WhatsApp',winkel:s1,prijs2:inpNorm2.value.trim()||undefined,winkel2:inpShop2.value.trim()||undefined,bron:'whatsapp',waFwd:true,verpakking:verpakVal,winkelWa:wNr||undefined,opm:inpNote.value.trim(),wijk:String(lsGet('wash_wijk')||''),tijd:tIso};
-     var rec={id:'W-'+recCode+'-'+String(now).slice(-5),versie:'wash-v2',blok:'scout',rol:'scout',ticket:st.fromDC||'DC-T4',onderdeel:'prijsmeting-lijst',wijk:entry.wijk||undefined,winkel:entry.winkel,bron:'whatsapp',winkelWa:entry.winkelWa,scoutcode:lsGet('wash_scoutcode')||undefined,code:recCode,stad:stad(),munt:dcS().sym,taal:nl?'Nederlands':'English',start:tIso,einde:tIso,status:'nieuw',antwoorden:[{rij:nr,bom:bom,sectie:sid,eenheid:eenh,prijs:entry.prijs,prijs2:entry.prijs2,winkel2:entry.winkel2,verpakking:entry.verpakking,bron:'whatsapp',waFwd:true,winkelWa:entry.winkelWa,winkel:entry.winkel,tijd:tIso}]};
+     var rec={id:'W-'+recCode+'-'+String(now).slice(-5),versie:'wash-v2',blok:'scout',rol:'scout',ticket:st.fromDC||'DC-T4',prijslijst:ronde?85:undefined,ronde:ronde?.n,onderdeel:'prijsmeting-lijst',wijk:entry.wijk||undefined,winkel:entry.winkel,bron:'whatsapp',winkelWa:entry.winkelWa,scoutcode:lsGet('wash_scoutcode')||undefined,code:recCode,stad:stad(),munt:dcS().sym,taal:nl?'Nederlands':'English',start:tIso,einde:tIso,status:'nieuw',antwoorden:[{rij:nr,bom:bom,sectie:sid,eenheid:eenh,prijs:entry.prijs,prijs2:entry.prijs2,winkel2:entry.winkel2,verpakking:entry.verpakking,bron:'whatsapp',waFwd:true,winkelWa:entry.winkelWa,winkel:entry.winkel,tijd:tIso}]};
      if(!bewaarPrijs(rec,entry))return;
      dcBackList();
     };
@@ -6441,7 +6500,7 @@ function dcPriceListPanel(curQ){
       if(geenPlug){entry.prijs2=undefined;if(plug.voorraad==='nee')entry.foto=undefined}
      }
      var now=Date.now(), recCode=bezoekersCode();
-     var rec={id:'W-'+recCode+'-'+String(now).slice(-5),versie:'wash-v2',blok:'scout',rol:'scout',ticket:st.fromDC||undefined,onderdeel:'prijsmeting-lijst',wijk:entry.wijk||undefined,winkel:entry.winkel||undefined,bron:entry.bron,winkelWa:entry.winkelWa,scoutcode:lsGet('wash_scoutcode')||undefined,code:recCode,stad:stad(),munt:dcS().sym,taal:nl?'Nederlands':'English',start:entry.tijd,einde:entry.tijd,status:'nieuw',antwoorden:[{rij:nr,bom:bom,ook:((MAT155.filter(function(x){return x[1]===bom})[0]||[])[8]||undefined),sectie:sid,eenheid:eenh,prijs:pExact,prijs2:entry.prijs2,winkel2:entry.winkel2,verpakking:entry.verpakking,aantalInDoos:entry.aantalInDoos,losTeKoop:entry.losTeKoop,bron:entry.bron,winkelWa:entry.winkelWa,maat:entry.maat||undefined,maatGroter:entry.maatGroter,maatKleiner:entry.maatKleiner,opmerking:entry.opm||undefined,winkel:entry.winkel||undefined,gratis:entry.gratis||undefined,foto:entry.foto||undefined,tijd:entry.tijd}]};
+     var rec={id:'W-'+recCode+'-'+String(now).slice(-5),versie:'wash-v2',blok:'scout',rol:'scout',ticket:st.fromDC||undefined,prijslijst:ronde?85:undefined,ronde:ronde?.n,onderdeel:'prijsmeting-lijst',wijk:entry.wijk||undefined,winkel:entry.winkel||undefined,bron:entry.bron,winkelWa:entry.winkelWa,scoutcode:lsGet('wash_scoutcode')||undefined,code:recCode,stad:stad(),munt:dcS().sym,taal:nl?'Nederlands':'English',start:entry.tijd,einde:entry.tijd,status:'nieuw',antwoorden:[{rij:nr,bom:bom,ook:((catalogus.filter(function(x){return x[1]===bom})[0]||[])[8]||undefined),sectie:sid,eenheid:eenh,prijs:pExact,prijs2:entry.prijs2,winkel2:entry.winkel2,verpakking:entry.verpakking,aantalInDoos:entry.aantalInDoos,losTeKoop:entry.losTeKoop,bron:entry.bron,winkelWa:entry.winkelWa,maat:entry.maat||undefined,maatGroter:entry.maatGroter,maatKleiner:entry.maatKleiner,opmerking:entry.opm||undefined,winkel:entry.winkel||undefined,gratis:entry.gratis||undefined,foto:entry.foto||undefined,tijd:entry.tijd}]};
      if(plug){
       var antwoord=rec.antwoorden[0];
       Object.assign(antwoord,plug);
