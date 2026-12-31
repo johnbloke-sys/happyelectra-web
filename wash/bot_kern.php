@@ -161,6 +161,11 @@ function bot_stad_ok($stad) {
   return is_string($stad) && isset($d['steden'][$stad]);
 }
 
+function bot_marktreis($s) {
+  $uur = max($s['uur']['vraag'], $s['uur']['minimum']);
+  return (int)(ceil(($uur + $s['vervoer']) / $s['rond'] - 1e-9) * $s['rond']);
+}
+
 function bot_taak_info($stad, $code) {
   $d = bot_steden();
   if (!isset($d['steden'][$stad])) return null;
@@ -184,6 +189,10 @@ function bot_taak_info($stad, $code) {
   $dataType = isset($t[2]) ? (float)$t[2] : 0.0;
   $heeftVervoer = !empty($t[3]);
   $isMotor = !empty($t[4]);
+  if (preg_match('/^DC-T5[a-d]$/D', $code)) {
+    $gewMin -= 60; // Heen en terug staan apart als dagreis.
+    $heeftVervoer = false;
+  }
 
   $dataKost = $dataType == 2.0 ? $s['data'][1] : $s['data'][0] * $dataType;
   $raw = ($vakMin * ($isMotor ? $motor : $a) + $gewMin * $v) / 60.0 + $dataKost + ($heeftVervoer ? $s['vervoer'] : 0.0);
