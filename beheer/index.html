@@ -628,6 +628,13 @@ function zuriVak(){var z=S.o&&S.o.zuri;if(!z)return el("div",{cls:"wit"},p("Zuri
    return el("li",null,el("span",null,[el("b",null,tk+": "+(it.totaal||0)),delen?el("small",null,delen):null]));
   })));
  }
+  o.push(el("h3",{style:"margin-top:14px"},"Open voor bezoekers (proeftaak, standaard uit)"));
+  var bt=z.bezoekers_totalen||{};
+  o.push(p(z.bezoekers_aan?"Open voor bezoekers staat aan. Bezoekers van 18+ kunnen zonder uitnodiging een proeftaak in 3 stappen doen (alleen vaste antwoorden, nooit AI, geen foto's of namen).":"Open voor bezoekers staat uit. Alleen genodigden kunnen met Zuri praten."));
+  o.push(p("Totalen bezoekers (nooit personen): "+(bt.gestart||0)+" gestart · "+(bt.stap2||0)+" bij stap 2 · "+(bt.klaar||0)+" klaar · "+(bt.actief_30d||0)+" actief (30 dagen) · vandaag "+(bt.vandaag_berichten||0)+"/"+(bt.dag_max||500)+" berichten (max "+(bt.persoon_dag_max||30)+"/dag per persoon).","klein"));
+  o.push(el("div",{cls:"tact"},[
+   z.bezoekers_aan?btn("Open voor bezoekers uit",zuriDoe({wat:"bezoekers_uit"}),"rood"):btn("Open voor bezoekers aan",zuriDoe({wat:"bezoekers_aan"}),"geel")
+  ]));
   o.push(el("h3",{style:"margin-top:14px"},"AI van Zuri (standaard uit)"));
   var zk=z.ai_kosten||{};
   o.push(p(z.ai_aan?"AI van Zuri staat aan ("+(z.ai_model||"gemini-3.5-flash-lite")+", max "+(z.ai_dag_max||20)+"/dag per persoon). Gevaar en vaste antwoorden gaan altijd eerst zonder AI. AI kiest alleen een vast antwoord.":"AI van Zuri staat uit. Zuri gebruikt alleen vaste antwoorden en knoppen."));

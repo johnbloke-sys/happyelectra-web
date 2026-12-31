@@ -10,6 +10,7 @@ require_once __DIR__ . '/zuri_tekst.php';
 require_once __DIR__ . '/zuri_vragen.php';
 require_once __DIR__ . '/ak_veilig.php';
 require_once __DIR__ . '/zuri_ai.php';
+require_once __DIR__ . '/zuri_bezoek.php';
 
 const ZURI_CONFIG = 'he_zuri';
 const ZURI_STAAT = 'he_zuri_s';
@@ -418,6 +419,9 @@ function zuri_verwerk($u, $geheim = '', $nu = null) {
   $rol = bot_mensen_zuri_rol($chat);
   $mens = $rol !== '' ? bot_mensen_vind($chat) : null;
   if ($rol === '' || $mens === null) {
+    if (zuri_bezoekers_aan()) {
+      return zuri_bezoek_verwerk($chat, $cb, $m, $L, $geheim, $nu);
+    }
     $ruwV = !$cb && isset($m['text']) && is_string($m['text']) ? trim($m['text']) : '';
     $metVangnet = !$cb && !preg_match('/^\/start\b/', $ruwV);
     $v = zuri_vreemde_antwoord($L, 'vreemde', $metVangnet);

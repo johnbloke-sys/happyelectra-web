@@ -785,7 +785,82 @@ eis($ok30 === 30, "Opdracht 99: alle 30 vragen (15 NL + 15 EN) van tweede agent 
 
 unset($GLOBALS['ZURI_AI_VANG']);
 
-echo "OK: $passed controles geslaagd (Zuri fase 1 + vangnet 78 + opdracht 86 + opdracht 88 + opdracht 91 + opdracht 93 AI + opdracht 94 + opdracht 99).\n";
+/* ============================================================================
+ * OPDRACHT 105: Zuri openstellen voor bezoekers, met een proeftaak
+ * ============================================================================ */
+eis(zuri_bezoekers_aan() === false, 'Opdracht 105: open voor bezoekers staat standaard UIT');
+
+// Met bezoekers UIT krijgt een onbekende nog steeds het oude vreemde-antwoord
+$u105_uit = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '99105', 'type' => 'private'], 'from' => ['id' => '99105', 'language_code' => 'nl'], 'text' => '/start']], $geheim, $nu + 100);
+eis(stripos((string)($u105_uit['tekst'] ?? ''), 'uitnodiging') !== false, 'Opdracht 105: met bezoekers UIT krijgt onbekende het standaard vreemde-antwoord');
+
+// Zet open voor bezoekers AAN
+bot_bestand(ZURI_CONFIG, function (&$x) { $x['bezoekers_aan'] = 1; return true; });
+eis(zuri_bezoekers_aan() === true, 'Opdracht 105: open voor bezoekers kan aangezet worden');
+
+// 1. Eerste bericht vraagt 18+ en bewaart nog niets
+$b1 = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '99106', 'type' => 'private'], 'from' => ['id' => '99106', 'language_code' => 'nl'], 'text' => '/start']], $geheim, $nu + 200);
+eis(stripos((string)$b1['tekst'], '18 jaar of ouder') !== false && stripos((string)$b1['tekst'], 'geen vergoeding') !== false, 'Opdracht 105: bezoeker krijgt eerst 18+-vraag en duidelijke oefenmelding');
+$dbB1 = bot_lees(ZURI_BEZOEK_BESTAND);
+eis(empty($dbB1['bezoekers']), 'Opdracht 105: voor 18+-keuze wordt nog geen bezoeker bewaard');
+
+// 2. Nee op 18+ -> vriendelijk stoppen en niets bewaren
+$bNee = zuri_verwerk(['update_id' => ++$uid86, 'callback_query' => ['id' => 'cb105_nee', 'from' => ['id' => '99106', 'language_code' => 'nl'], 'message' => ['chat' => ['id' => '99106', 'type' => 'private']], 'data' => 'zb:nee18']], $geheim, $nu + 201);
+eis(stripos((string)$bNee['tekst'], 'bewaren niets') !== false, 'Opdracht 105: bij nee op 18+ stopt het vriendelijk');
+$dbBNee = bot_lees(ZURI_BEZOEK_BESTAND);
+eis(empty($dbBNee['bezoekers']), 'Opdracht 105: bij nee op 18+ wordt niets bewaard');
+
+// 3. Ja op 18+ -> 3 stappen proeftaak doorlopen
+$bJa = zuri_verwerk(['update_id' => ++$uid86, 'callback_query' => ['id' => 'cb105_ja', 'from' => ['id' => '99107', 'language_code' => 'nl'], 'message' => ['chat' => ['id' => '99107', 'type' => 'private']], 'data' => 'zb:ja18']], $geheim, $nu + 202);
+eis(stripos((string)$bJa['tekst'], 'Stap 1 van 3') !== false && stripos((string)$bJa['tekst'], 'geen vergoeding') !== false, 'Opdracht 105: stap 1 toont film-opdracht en geen vergoeding');
+
+// Foto wordt geweigerd
+$bFoto = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '99107', 'type' => 'private'], 'from' => ['id' => '99107', 'language_code' => 'nl'], 'photo' => [['file_id' => 'abc']]]], $geheim, $nu + 203);
+eis(stripos((string)$bFoto['tekst'], 'geen foto') !== false, 'Opdracht 105: foto van bezoeker wordt geweigerd');
+
+$bS2 = zuri_verwerk(['update_id' => ++$uid86, 'callback_query' => ['id' => 'cb105_s2', 'from' => ['id' => '99107', 'language_code' => 'nl'], 'message' => ['chat' => ['id' => '99107', 'type' => 'private']], 'data' => 'zb:stap2']], $geheim, $nu + 204);
+eis(stripos((string)$bS2['tekst'], 'Stap 2 van 3') !== false, 'Opdracht 105: stap 2 vraagt wat een goede binnenplaats is');
+
+$bS3 = zuri_verwerk(['update_id' => ++$uid86, 'callback_query' => ['id' => 'cb105_s3', 'from' => ['id' => '99107', 'language_code' => 'nl'], 'message' => ['chat' => ['id' => '99107', 'type' => 'private']], 'data' => 'zb:stap3:a']], $geheim, $nu + 205);
+eis(stripos((string)$bS3['tekst'], 'Stap 3 van 3') !== false, 'Opdracht 105: stap 3 vraagt wat onduidelijk was');
+
+$bKlaar = zuri_verwerk(['update_id' => ++$uid86, 'callback_query' => ['id' => 'cb105_kl', 'from' => ['id' => '99107', 'language_code' => 'nl'], 'message' => ['chat' => ['id' => '99107', 'type' => 'private']], 'data' => 'zb:klaar:geen']], $geheim, $nu + 206);
+$kJson = json_encode($bKlaar['markup']);
+eis(stripos((string)$bKlaar['tekst'], 'proeftaak') !== false && strpos($kJson, '#i-am-data-collector') !== false, 'Opdracht 105: afronding toont knop naar Data Collector worden');
+
+// 4. Privacy: alleen onleesbare code, taal en voortgang; geen raw chat-id in bestand
+$dbB = bot_lees(ZURI_BEZOEK_BESTAND);
+eis(strpos(json_encode($dbB), '99107') === false, 'Opdracht 105: chat-id van bezoeker staat niet leesbaar in opslag');
+$tot = zuri_bezoek_totalen($nu + 206);
+eis($tot['gestart'] === 1 && $tot['stap2'] === 1 && $tot['klaar'] === 1 && $tot['actief_30d'] === 1, 'Opdracht 105: werkplaats-totalen kloppen zonder personen');
+eis(zuri_bezoek_totalen($nu + 206 + 31 * 86400)['actief_30d'] === 0, 'Opdracht 105: bezoekersgegevens vervallen na 30 dagen');
+
+// 5. Gevaar gaat altijd voor bij bezoekers
+$bGevaar = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '99107', 'type' => 'private'], 'from' => ['id' => '99107', 'language_code' => 'nl'], 'text' => 'ik heb een brandwond door kokend water']], $geheim, $nu + 207);
+eis(!empty($bGevaar['spoed']), 'Opdracht 105: gevaar/brandwond gaat bij bezoekers altijd voor');
+
+// 6. Bezoeker kan NOOIT bij een echte taak komen en triggert NOOIT AI
+$aiAangeroepen = false;
+$GLOBALS['ZURI_AI_VANG'] = function () use (&$aiAangeroepen) { $aiAangeroepen = true; return ['code' => 200, 'candidates' => []]; };
+$bEcht = zuri_verwerk(['update_id' => ++$uid86, 'callback_query' => ['id' => 'cb105_echt', 'from' => ['id' => '99107', 'language_code' => 'nl'], 'message' => ['chat' => ['id' => '99107', 'type' => 'private']], 'data' => 'z:taak']], $geheim, $nu + 208);
+eis(stripos((string)$bEcht['tekst'], 'Jouw taak') === false && !$aiAangeroepen, 'Opdracht 105: bezoeker komt nooit bij een echte taak en roept nooit AI aan');
+$bVrij = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '99107', 'type' => 'private'], 'from' => ['id' => '99107', 'language_code' => 'nl'], 'text' => 'hoeveel kost een wasmachine precies?']], $geheim, $nu + 209);
+eis(!$aiAangeroepen, 'Opdracht 105: vrije tekst van bezoeker roept nooit AI aan');
+unset($GLOBALS['ZURI_AI_VANG']);
+
+// 7. Genodigde houdt precies hetzelfde als nu
+$genodigde = zuri_verwerk(['update_id' => ++$uid86, 'callback_query' => ['id' => 'cb105_gen', 'from' => ['id' => '4010', 'language_code' => 'nl'], 'message' => ['chat' => ['id' => '4010', 'type' => 'private']], 'data' => 'z:taak']], $geheim, $nu + 210);
+eis(stripos((string)$genodigde['tekst'], 'Erf-bezoek') !== false || stripos((string)$genodigde['tekst'], 'KUM') !== false || stripos((string)$genodigde['tekst'], 'taak') !== false, 'Opdracht 105: genodigde behoudt toegang tot echte taak');
+
+// 8. Rem: hooguit 30 berichten per persoon per dag
+for ($i = 0; $i < 32; $i++) {
+  $bRem = zuri_verwerk(['update_id' => ++$uid86, 'message' => ['chat' => ['id' => '99107', 'type' => 'private'], 'from' => ['id' => '99107', 'language_code' => 'nl'], 'text' => 'test ' . $i]], $geheim, $nu + 220 + $i);
+}
+eis(stripos((string)$bRem['tekst'], '30 berichten') !== false, 'Opdracht 105: rem van 30 berichten per persoon per dag werkt');
+
+bot_bestand(ZURI_CONFIG, function (&$x) { $x['bezoekers_aan'] = 0; return true; });
+
+echo "OK: $passed controles geslaagd (Zuri fase 1 + vangnet 78 + opdracht 86 + opdracht 88 + opdracht 91 + opdracht 93 AI + opdracht 94 + opdracht 99 + opdracht 105).\n";
 
 
 
