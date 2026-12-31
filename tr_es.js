@@ -185,3 +185,28 @@ Object.assign(window.__TRL.es,{
   "Sending…": "Enviando…",
   "Not sent. Try again.": "No se envió. Vuelve a intentarlo."
 });
+
+Object.assign(window.__TRL.es, {
+  "This amount is for an older, more expensive design. We are recalculating it.": "Este importe corresponde a un diseño anterior más caro. Lo estamos calculando de nuevo.",
+  "A #-litre drum turns in a low welded frame. One #-volt motor drives it. The solar panel goes on an existing roof by the compound.": "Un tambor de # litros gira en un bastidor bajo soldado. Lo mueve un solo motor de # voltios. El panel solar irá en un techo existente junto al patio.",
+  "# Wp solar panel on the roof": "Panel solar de # Wp en el techo",
+  "The roof owner must agree. We secure the panel with roof brackets.": "El propietario del techo debe dar permiso. Fijamos el panel con soportes para techo.",
+  "Low welded frame": "Bastidor bajo soldado",
+  "We weld square steel tubes of # × # × # mm together. We bolt the frame to a concrete floor. A specialist still needs to check its strength.": "Soldamos tubos de acero de # × # × # mm. Atornillamos el bastidor al suelo de hormigón. Un especialista debe comprobar su resistencia.",
+  "One #-volt motor": "Un solo motor de # voltios",
+  "We start with one windscreen wiper motor. We can add a second if the test shows we need it.": "Empezamos con un motor de limpiaparabrisas. Podemos añadir otro si la prueba indica que hace falta.",
+  "Four support wheels carry the drum.": "Cuatro ruedas sostienen el tambor.",
+  "The locked power box stays indoors at Mama’s home in a dry place.": "La caja eléctrica cerrada con llave se guarda en un lugar seco en casa de mamá.",
+  "Fill the drum from a bucket or container next to the machine. A hose also works if the water pressure is high enough.": "Llena el tambor con un cubo o bidón junto a la máquina. También puedes usar una manguera si hay suficiente presión.",
+  "Water passes through a lint filter into an existing drain.": "El agua pasa por un filtro de pelusa y llega a una canaleta existente.",
+  "Drain with lint filter": "Canaleta con filtro de pelusa",
+  "You work in pairs on the low welded frame, the drum, the Wet Clothes Press and the wiring. You learn to work with solar power.": "Trabajas en pareja en el bastidor bajo soldado, el tambor, la prensa de ropa mojada y el cableado. Aprendes a usar la energía solar.",
+  "We still need to build the washing machine. First we try the Wet Clothes Press. If that goes well, we build the washing machine.": "Aún tenemos que construir la lavadora. Primero probamos la prensa de ropa mojada. Si funciona bien, construiremos la lavadora.",
+  "Build in pairs on the low welded frame, drum, press and wiring — step by step per approved ticket. The Solar Sewing Hub needs builders too: panel on the roof, battery box and motors on sewing machines. That amount follows after the price checks.": "Construye en pareja el bastidor bajo soldado, el tambor, la prensa y el cableado — paso a paso por tarea aprobada. El Hub de Costura Solar (diseño) también necesita constructores: panel en el techo, caja de batería y motores en máquinas de coser. Ese importe se fijará tras medir los precios.",
+  "Tap to turn it in #D (~# MB).": "Toca para girar la máquina en #D (~# MB).",
+  "Weld the low frame and bolt it to the concrete floor": "Soldar el bastidor bajo y atornillarlo al suelo de hormigón",
+  "Fit the drum, four support wheels, one motor and the guard": "Montar el tambor, las cuatro ruedas, un motor y la cubierta protectora",
+  "Fit the panel on an existing roof with the owner’s permission": "Colocar el panel en un techo existente con permiso del propietario",
+  "Water": "Agua",
+  "Safety. You hold the key of the machine; nobody else starts it. Children keep away: all moving parts are behind a guard. In danger you press the red emergency stop. Remove the key. Wait for the drum to stop and secure it before draining.": "<b>Seguridad.</b> Tú guardas la llave. Mantén a los niños alejados. Una cubierta protege las piezas móviles. En caso de peligro pulsa el botón rojo de emergencia. Retira la llave. Espera a que se pare el tambor y bloquéalo antes de vaciarlo."
+});
