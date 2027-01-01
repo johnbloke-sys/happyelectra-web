@@ -55,5 +55,22 @@ $ok = ['oordeel' => 'goed', 'reden' => 'Vaste controle goed.'];
 t(akp_moet($ok, '0[,.]69', 'Wij verhuren alleen. Kies een stad op de site.', 'nl')['oordeel'] === 'fout', 'zonder prijs is fout');
 t(akp_moet($ok, '0[,.]69', 'Ongeveer € 0,69 per week.', 'nl')['oordeel'] === 'goed', 'met prijs is goed');
 t(akp_combineer($ok, null)['eind'] === 'twijfel', 'niet nagekeken is twijfel');
+// 13. Opdracht 130: vangnet-teller tijdens proef en duidelijke proefknoppen op het dashboard
+$GLOBALS['AK_PROEF'] = ['vangnet' => 0];
+ak_tel_route('vangnet');
+ak_tel_route('vangnet');
+t(($GLOBALS['AK_PROEF']['vangnet'] ?? 0) === 2, 'vangnet telt mee in AK_PROEF');
+$GLOBALS['AK_PROEF'] = null;
+$beh = file_get_contents(__DIR__ . '/../beheer/index.html');
+t(strpos($beh, 'S.akpAuto') === false, 'proef start nooit vanzelf verder');
+t(strpos($beh, 'Je vorige proef is niet klaar: ') !== false && strpos($beh, 'Ga verder') !== false && strpos($beh, 'Nieuwe proef') !== false, 'melding onafgemaakte proef met Ga verder en Nieuwe proef');
+t(strpos($beh, 'zuinige manier') !== false && strpos($beh, 'oude manier') !== false, 'oude of zuinige manier vermeld');
+t(strpos($beh, 'eerst stoppen of wachten') !== false, 'melding eerst stoppen of wachten bij lopende proef');
+t(strpos($beh, 'Stap 1 · Kies de manier') !== false && strpos($beh, 'Stap 2 · Kies de proef') !== false && strpos($beh, 'Stap 3 · Kopieer de uitslag') !== false, 'volgorde in drie stappen');
+t(strpos($beh, 'vouw("akpuitleg"') !== false, 'lange uitleg in uitklapblok');
+foreach (['"Manier: "', '"Model: "', '"Datum: "', '"Uitslag: "', '"Kosten: "', '"Vangnet nodig: "'] as $veld) {
+  t(strpos($beh, $veld) !== false, 'gekopieerde uitslag mist ' . $veld);
+}
+t(strpos($beh, '"Ama en Kofi testen"') !== false && strpos($beh, 'id:"ak-proef-blok"') !== false, 'snelknop Ama en Kofi testen op beginscherm');
 exec('rm -rf ' . escapeshellarg($map));
 echo $fout ? "FOUT: $fout van $n\n" : "OK: $n controles geslaagd (proef Ama en Kofi 31-12-2026).\n"; exit($fout ? 1 : 0);

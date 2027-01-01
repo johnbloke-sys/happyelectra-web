@@ -65,7 +65,11 @@ function ak_tel_kosten(&$boek, $dag, $u, $model, $bron='gesprek') {
 }
 
 function ak_tel_route($soort) {
-  if (!empty($GLOBALS['AK_PROEF']) || !in_array($soort, ['zonder_ai', 'met_ai', 'vangnet'], true)) return;
+  if (!in_array($soort, ['zonder_ai', 'met_ai', 'vangnet'], true)) return;
+  if (!empty($GLOBALS['AK_PROEF'])) {
+    if ($soort === 'vangnet') $GLOBALS['AK_PROEF']['vangnet'] = (int)($GLOBALS['AK_PROEF']['vangnet'] ?? 0) + 1;
+    return;
+  }
   ak_bestand('he_ak_kosten', function (&$boek) use ($soort) {
     $dag = ak_vandaag();
     $boek['dagen'][$dag]['route'][$soort] = (int)($boek['dagen'][$dag]['route'][$soort] ?? 0) + 1;

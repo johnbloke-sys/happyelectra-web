@@ -69,7 +69,7 @@ function akp_soorten() {
 }
 
 function akp_stel_bericht($s, $chatId, $soort, $taal, $tekst, $nieuwGesprek, &$sessie, &$uid) {
-  $GLOBALS['AK_PROEF'] = ['model'=>$s['proefmodel'] ?? AK_MODELLEN[0], 'zuinig'=>!empty($s['proefzuinig']), 's' => &$sessie, 'uit' => [], 'gc' => 0, 'stuk' => ''];
+  $GLOBALS['AK_PROEF'] = ['model'=>$s['proefmodel'] ?? AK_MODELLEN[0], 'zuinig'=>!empty($s['proefzuinig']), 's' => &$sessie, 'uit' => [], 'gc' => 0, 'vangnet' => 0, 'stuk' => ''];
   try {
     if ($nieuwGesprek) {
       // Zet een schone Telegram-chat klaar in de gewenste taal, coach en toon (0 Google-calls)
@@ -112,6 +112,7 @@ function akp_stel_bericht($s, $chatId, $soort, $taal, $tekst, $nieuwGesprek, &$s
       }
       $GLOBALS['AK_PROEF']['uit'] = [];
       $GLOBALS['AK_PROEF']['gc'] = 0;
+      $GLOBALS['AK_PROEF']['vangnet'] = 0;
       $GLOBALS['AK_PROEF']['stuk'] = '';
     }
 
@@ -134,6 +135,7 @@ function akp_stel_bericht($s, $chatId, $soort, $taal, $tekst, $nieuwGesprek, &$s
     $proof = $GLOBALS['AK_PROEF']['proof'] ?? '';
     $uit = $GLOBALS['AK_PROEF']['uit'];
     $gc = (int)$GLOBALS['AK_PROEF']['gc'];
+    $vangnet = (int)($GLOBALS['AK_PROEF']['vangnet'] ?? 0);
     $stuk = (string)$GLOBALS['AK_PROEF']['stuk'];
   } finally {
     $GLOBALS['AK_PROEF'] = null;
@@ -159,6 +161,7 @@ function akp_stel_bericht($s, $chatId, $soort, $taal, $tekst, $nieuwGesprek, &$s
     'tekst' => implode("\n\n", $teksten),
     'foto' => implode(' | ', $fotos),
     'gc' => $gc,
+    'vangnet' => $vangnet,
     'stuk' => $stuk
   ];
 }
@@ -559,6 +562,7 @@ function akp_start($modus, $model, $zuinig = false) {
     'totaal' => count($items),
     'nu' => 0,
     'gc' => 0,
+    'vangnet' => 0,
     'max_gc' => min(AKP_MAX_GOOGLE, akp_maximum($items)),
     'plan' => $items,
     'uitslag' => []
@@ -628,6 +632,7 @@ function akp_stap($proefId) {
   $soorten = isset($item['soorten']) && is_array($item['soorten']) ? $item['soorten'] : array_keys(akp_soorten());
   $uid = ($idx + 1) * 1000;
   $gcNu = (int)$pr['gc'];
+  $vangnetNu = (int)($pr['vangnet'] ?? 0);
   $maxGc = (int)$pr['max_gc'];
   $nieuweRijen = [];
 
@@ -645,6 +650,7 @@ function akp_stap($proefId) {
       $chatId = 90000000 + $idx * 10 + $si;
       $res = akp_stel_bericht($s, $chatId, $sk, $item['taal'], $item['vraag'], true, $sessie, $uid);
       $gcNu += $res['gc'];
+      $vangnetNu += (int)($res['vangnet'] ?? 0);
       $antw[$sk] = $res['tekst'];
       $bewijs[$sk] = $res['proof'];
       $vast = akp_moet(akp_vaste_controle($item['verwacht'], $item['taal'], $res['tekst'], $res['stuk']), $item['moet'] ?? '', $res['tekst'], $item['taal']);
@@ -699,6 +705,7 @@ function akp_stap($proefId) {
         $chatId = 95000000 + $idx * 10 + $si;
         $res = akp_stel_bericht($s, $chatId, $sk, $item['taal'], $b['vraag'], $bi === 0, $sessies[$sk], $uid);
         $gcNu += $res['gc'];
+        $vangnetNu += (int)($res['vangnet'] ?? 0);
         $antw[$sk] = $res['tekst'];
         $bewijs[$sk] = $res['proof'];
         $per[$sk] = [
@@ -746,6 +753,7 @@ function akp_stap($proefId) {
     foreach ($nieuweRijen as $rij) $op['proef']['uitslag'][] = $rij;
     $op['proef']['nu'] = $idx + 1;
     $op['proef']['gc'] = $gcNu;
+    $op['proef']['vangnet'] = $vangnetNu;
   }
   $op['proef']['bezig_idx'] = -1;
   $op['proef']['bezig_tot'] = 0;
