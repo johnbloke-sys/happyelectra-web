@@ -361,6 +361,42 @@ button,.btn,.r2btn,.bbtn,.role,.chip,summary{touch-action:manipulation;-webkit-u
 :root[data-hoeveel="vol"][data-waar="thuis"] body header .tools #themaseg{align-items:center;padding-top:3px!important;padding-bottom:3px!important}
 :root[data-hoeveel="vol"][data-waar="thuis"] body header .tools #themaseg button{min-height:44px!important;height:auto!important}
 @media(min-width:900px){:root[data-deel="site"][data-waar="thuis"] body:not(.hf):not(.focuson) .book>#start3,:root[data-deel="site"][data-waar="thuis"] body:not(.hf):not(.focuson) .book>section.part{margin:20px 0 0!important}:root[data-deel="site"][data-waar="thuis"] body:not(.hf):not(.focuson) #pagefoot{margin-top:0!important}:root[data-deel="site"][data-waar="thuis"] body:not(.hf):not(.focuson) #hecontact .he-contact-card{margin-top:20px!important}}
+/* Ruimte voor tekst in de informatievakken en bij de scheidingslijnen. */
+#wshort>.rbox,#hecontact details.hecwie[open],#washwrap .wcardfoot,.rbox.fase1,.don-kas,
+#escape-board .esb-grid,.notr.hestand,.notr.hestandb{
+ padding:12px!important;box-sizing:border-box;max-width:100%;
+}
+body #panelfocus,body #sitekaart{padding-top:12px}
+body.hf .book #hfbar{padding:12px}
+/* Start op een breed scherm. De kaart vult de ruimte onder de film. */
+@media(min-width:900px){
+ html[data-deel="site"][data-waar="thuis"] body:not(.hf):not(.focuson):not(.wpon) main.book{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  --leesbreedte:820px;
+  & > :is(#voorjou,#stijlkaart,#pasaan,#intro){order:0}
+  & > :is(#voorjou,#stijlkaart,#pasaan,#intro,#hep-meer1,#heposts,#pagefoot),
+  & #pagefoot #hecontact,& #hecontact .he-contact-card{
+   grid-column:1/-1!important;width:100%!important;max-width:var(--leesbreedte)!important;
+   margin-inline:auto!important;box-sizing:border-box;min-width:0;
+  }
+  & > #heposts{order:1}
+  & > #pagefoot{order:2}
+  & #pagefoot button#changelogbtn{
+   flex:0 1 auto!important;margin:0!important;min-height:44px!important;
+   border:0!important;background:transparent!important;box-shadow:none!important;padding:6px!important;
+  }
+  & #pagefoot #hesite{margin:0;padding:0;font-size:14px}
+  & #pagefoot #he-priv-foot{margin:0!important}
+  & #pagefoot .voetregel{flex:1 0 100%;gap:8px!important;justify-content:center!important}
+ }
+ html[data-deel="site"][data-waar="thuis"] body.r2af:not(.hf):not(.focuson):not(.wpon) main.book{
+  & > section.part{display:contents!important}
+  & > #start3,& > section.part>.cityrow{grid-column:1!important;grid-row:span 1!important;order:-1;min-width:0}
+  & > section.part>:is(#regio2step,#rolegroups){grid-column:2!important;order:-1;min-width:0}
+  & > section.part>#regio2step{margin-top:20px!important}
+  & > section.part>#rolegroups{margin-top:12px}
+ }
+}
 /* Opdracht 49 & 52 (gedeelde kader- en knopregels, stijlgids H9 / 12.5): geen kader in kader, min 14-16 px binnenruimte, min 8 px tussen knoppen, min 44 px knophoogte */
 #themaseg{gap:8px!important}
 #themaseg button{min-height:44px!important}
@@ -1084,7 +1120,7 @@ function heTekst(v){
   }).observe(b,{attributes:true,attributeFilter:['class']});
 })();
 </script>
-<div id="pagefoot" class="tools" style="background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important"><div id="hecontact"></div><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;width:100%"><button type="button" id="changelogbtn" class="btn" aria-expanded="false" style="min-height:44px;border-radius:14px;padding:10px 18px;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:10px;width:auto!important;max-width:100%;flex-wrap:wrap;text-align:center"><span class="hico hico-document" aria-hidden="true" style="margin:0;flex:0 0 auto;width:30px;height:30px;background:var(--sun)"></span><span id="modelstamp"></span></button><a id="he-priv-foot" class="btn" href="privacy/?lang=nl" style="min-height:44px;border-radius:14px;padding:10px 16px;font-size:14px;display:inline-flex;align-items:center;justify-content:center;width:auto!important;text-decoration:none">Privacy</a></div><div id="changelogbox" class="rbox kblauw" hidden style="max-width:720px;margin:12px auto 0;text-align:left"></div></div>
+<div id="pagefoot" class="tools" style="background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important"><div id="hecontact"></div><div class="voetregel" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;width:100%"><button type="button" id="changelogbtn" class="btn" aria-expanded="false" style="min-height:44px;border-radius:14px;padding:10px 18px;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:10px;width:auto!important;max-width:100%;flex-wrap:wrap;text-align:center"><span class="hico hico-document" aria-hidden="true" style="margin:0;flex:0 0 auto;width:30px;height:30px;background:var(--sun)"></span><span id="modelstamp"></span></button><a id="he-priv-foot" class="btn" href="privacy/?lang=nl" style="min-height:44px;border-radius:14px;padding:10px 16px;font-size:14px;display:inline-flex;align-items:center;justify-content:center;width:auto!important;text-decoration:none">Privacy</a></div><div id="changelogbox" class="rbox kblauw" hidden style="max-width:720px;margin:12px auto 0;text-align:left"></div></div>
 <script>
 (function(){var c=document.createElement('style');c.textContent='#hecontact .heci{width:68px!important;height:60px;min-height:60px;padding:0!important;display:inline-flex;align-items:center;justify-content:center;color:var(--sun,#e0a019);text-decoration:none}#hecontact .heci svg,#hecontact .heci .hico{width:34px!important;height:34px!important;margin:0!important;flex:none;background-color:transparent}#hecontact .heci .hico{background:var(--sun,#e0a019)!important}';document.head.appendChild(c);})();
 /* 0.226 (verzoek John 13-12): contactgegevens makkelijk vindbaar: knop 'Contact' bovenaan + blok onder 'Begin opnieuw' */
@@ -4635,7 +4671,7 @@ var ROLES2=[
  {id:'mama_was',after:'wiewast',icon:HIC.mens,nl:'Ik ben de Mama: wassen op onze binnenplaats',en:'I am the Mama: washing on our compound',start:109,blok:'mama'},
  {id:'helper',after:'mama',icon:HIC.tel,nl:'Ik help de Mama met de telefoon',en:'I help the Mama with the phone',start:139,blok:'helper'},
  {id:'aanmeld',after:'hh_charcoal',first:true,icon:HIC.scout,nl:'Ik wil Data Collector zijn',en:'I want to be a Data Collector',fr:'Je veux devenir Enquêteur / Enquêtrice',es:'Quiero ser Data Collector',sw:'Nataka kuwa Data Collector',tw:'Mepɛ sɛ meyɛ Data Collector',su:'N waxi findife Data Collector ra',start:14,blok:'aanmeld'},
- {id:'scout',after:'giver_gh',icon:HIC.scout,nl:'Ik ben Data Collector',en:'I am a Data Collector',fr:'Je suis Enquêteur / Enquêtrice',es:'Soy Data Collector',sw:'Mimi ni Data Collector',tw:'Meyɛ Data Collector',su:'N tan Data Collector nan a ra',start:function(){return lsGet('wash_wijk')?244:245},blok:'scout'}];
+ {id:'scout',after:'giver_gh',icon:HIC.lijst,nl:'Ik ben Data Collector',en:'I am a Data Collector',fr:'Je suis Enquêteur / Enquêtrice',es:'Soy Data Collector',sw:'Mimi ni Data Collector',tw:'Meyɛ Data Collector',su:'N tan Data Collector nan a ra',start:function(){return lsGet('wash_wijk')?244:245},blok:'scout'}];
 var INTERCEPT={kennis:{id:'kennis',start:400,blok:'kennis'},jong_nl:{id:'jong_nl',start:238,blok:'jongnl'},ondernemer:{id:'ondernemer',start:203,blok:'ond'},jong_gh:{id:'jong_gh',start:87,blok:'jong'},wasvrouw:{id:'wasvrouw',start:159,blok:'wassen'},hh_charcoal:{id:'hh_charcoal',start:23.9,blok:'koken'},mama:{id:'mama',start:97,blok:'mamak'}};
 var T={
  kennisKnop:['Leer John kennen','Get to know John','Conoce mejor a John','Mieux connaître John','John kolon fanyi','Mjue John vizuri zaidi','Hu John yie'], /* 0.190 (toets B4): in alle talen ook Hi Happy Electra */
@@ -10743,8 +10779,15 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
 (function(){
   var OV='#tryout-overlay,#d3ov,#bouwspel-overlay,#bdm-overlay,#sdr-overlay,#kfk-overlay,#ls-overlay,#hl-overlay,#fh-overlay,#groove-overlay,#film-overlay';
   function vis(e){ if(!e||!e.offsetParent) return false; var r=e.getBoundingClientRect(); return r.width>0&&r.height>0; }
+  var adres=document.getElementById('hesite'), anker=adres.nextSibling;
+  var breed=matchMedia('(min-width:900px)');
+  breed.addEventListener('change',soon);
   function fix(){
-    var hs=document.getElementById('hesite');
+    var hs=adres;
+    var rij=document.querySelector('#pagefoot .voetregel');
+    if(breed.matches && document.documentElement.dataset.waar==='thuis' && rij){
+      if(hs.parentNode!==rij) rij.appendChild(hs);
+    }else if(hs.parentNode!==anker.parentNode) anker.before(hs);
     var urls=[].slice.call(document.querySelectorAll('.he-foot-url')).filter(function(e){ e.style.removeProperty('display'); return vis(e); });
     for(var i=0;i<urls.length-1;i++) urls[i].style.setProperty('display','none','important');
     if(hs){ if(urls.length||document.querySelector(OV)) hs.style.setProperty('display','none','important'); else hs.style.removeProperty('display'); }
@@ -11549,7 +11592,7 @@ body.hf #hfbar{position:sticky;top:0;z-index:6;background:var(--bg,#fffdf7);padd
 .figr .figk{flex:none}
 #intro{width:100%;max-width:560px;margin:18px auto;box-sizing:border-box;padding:0;border:0;background:none}
 #figbtn{width:100%;min-height:84px;padding:12px 14px;border:2px solid #1d2433;border-radius:16px;background:#fdf0c3;color:#1d2433!important;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:inherit;cursor:pointer;touch-action:manipulation}
-#penbtn{box-sizing:border-box;width:100%;min-height:64px;margin:12px 0 0;padding:10px 12px;border:2px solid #1d2433;border-radius:16px;background:#e7f1e4;color:#1d2433!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;text-decoration:none}#penbtn a{display:flex;align-items:center;min-height:44px}#penbtn b{font:700 clamp(15.5px,4.3vw,18px)/1.25 var(--f-display,inherit)}#penbtn small{font-size:14px;font-weight:500;line-height:1.3}#penbtn:focus-visible{outline:3px solid var(--sun,#f5b800);outline-offset:3px}body[data-hf] #penbtn{display:none}
+#penbtn{box-sizing:border-box;width:100%;min-height:64px;margin:12px 0 0;padding:12px;border:2px solid #1d2433;border-radius:16px;background:#e7f1e4;color:#1d2433!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;text-decoration:none}#penbtn a{display:flex;align-items:center;min-height:44px}#penbtn b{font:700 clamp(15.5px,4.3vw,18px)/1.25 var(--f-display,inherit)}#penbtn small{font-size:14px;font-weight:500;line-height:1.3}#penbtn:focus-visible{outline:3px solid var(--sun,#f5b800);outline-offset:3px}body[data-hf] #penbtn{display:none}
 #figbtn .figrij{display:flex;gap:18px}#figbtn svg.avatar{width:38px!important;height:38px!important;opacity:1!important;transform:none!important}
 #figbtn b{font:700 clamp(15.5px,4.3vw,18px)/1.25 var(--f-display,inherit)}#figbtn:active{transform:scale(.985)}#figbtn:focus-visible{outline:3px solid var(--sun,#f5b800);outline-offset:3px}
 :root[data-theme="dark"] .figlijst,:root[data-theme="dark"] .figlijst *{color:inherit}
