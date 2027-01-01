@@ -75,6 +75,8 @@ foreach ($normaal as $n) {
 
 /* 3. Wasmachine-tekst bevat altijd: nog bouwen + per teil + schatting */
 $was = ak_washuur();
+eis(!ak_lekt_interne_regel($was), 'Geen interne regel in de prijskennis');
+eis(!str_contains(ak_kennis_steden_zuinig(''), 'vraag de bezoeker'), 'Geen instructie in het stedenoverzicht');
 eis(stripos($was, 'nog bouwen') !== false && stripos($was, 'per teil') !== false && stripos($was, 'schatting') !== false,
   'ak_washuur bevat nog bouwen, per teil en schatting');
 

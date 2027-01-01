@@ -2,7 +2,7 @@
 /**
  * Test voor de zuinige modus van Ama en Kofi (opdracht 127):
  * - Alle 30 vaste vragen in 5 talen (geen interne regels, geen Nederlands in andere talen, geen beloftes, geen 'ontwerp').
- * - 15 vragen die juist naar de AI moeten (null uit ak_vast_antwoord).
+ * - Vragen die juist naar de AI moeten (null uit ak_vast_antwoord).
  * - Kennisselectie (ideale binnenplaats, stomen, soep, en alle vragen uit ak_testvragen.json).
  */
 require_once dirname(__DIR__) . '/wash/ak.php';
@@ -72,8 +72,60 @@ foreach ($vasteVragen as $nr => $talen) {
   }
 }
 
-// 15 vragen die juist naar de AI moeten (null)
+// Tien formuleringen per taal, voor beide coaches.
+$maand = [
+  'nl' => ['En wasmachine, wat kost die per maand?', 'Wat kost de wasmachine per maand?', 'Hoeveel kost een wasmachine maandelijks?',
+    'Wat is de prijs van de wasmachine per maand?', 'Huurprijs van de wasmachine per maand?', 'Wat betaal ik voor de wasmachine per maand?',
+    'Hoeveel kost het huren van de wasmachine per maand?', 'En de wasmachine, wat kost hij in de maand?',
+    'Wat kost wassen per maand?', 'De wasmachine, hoeveel kost die per maand?'],
+  'en' => ['How much is the washing machine per month?', 'And how much is a washing machine a month?', 'How much does the washing machine cost monthly?',
+    'What is the monthly price of the washing machine?', 'Monthly cost of a washing machine?', 'How much is washing per month?',
+    'How much does it cost to rent a washing machine per month?', 'The washing machine, how much is it a month?',
+    'What’s the rental price of the washing machine per month?', 'And how much does a washing machine cost per month?'],
+  'fr' => ['Combien coûte la machine à laver par mois ?', 'Et la machine à laver, ça coûte combien par mois ?', 'Prix mensuel de la machine à laver ?',
+    'Combien coûte un lave-linge par mois ?', 'Quel est le prix de la machine à laver au mois ?', 'Combien pour la machine à laver par mois ?',
+    'Et combien coûte une machine à laver chaque mois ?', 'La machine à laver, combien ça coûte par mois ?',
+    'La machine à laver, c’est combien au mois ?', 'Et le lave-linge, ça coûte combien par mois ?'],
+  'es' => ['¿Cuánto cuesta la lavadora al mes?', '¿Y la lavadora, cuánto vale por mes?', '¿Cuánto cuesta alquilar la lavadora al mes?',
+    '¿Cuál es el precio mensual de la lavadora?', '¿Cuánto vale una lavadora cada mes?', '¿Precio de la lavadora por mes?',
+    '¿La lavadora cuánto cuesta al mes?', '¿Y cuánto cuesta una lavadora por mes?', '¿Cuánto vale la lavadora al mes?', '¿Precio mensual de la lavadora?'],
+  'sw' => ['Bei ya mashine ya kufulia kwa mwezi?', 'Na mashine ya kufulia ni bei gani kwa mwezi?', 'Mashine ya kufulia inagharimu kiasi gani kwa mwezi?',
+    'Mashine ya kufua ni shilingi ngapi kwa mwezi?', 'Gharama ya mashine ya kufulia kwa mwezi?', 'Bei ya kukodisha mashine ya kufulia kwa mwezi?',
+    'Mashine ya kufulia kwa mwezi ni bei gani?', 'Na mashine ya kufulia ni ngapi kila mwezi?',
+    'Gharama ya kukodisha mashine ya kufua ni shilingi ngapi kwa mwezi?', 'Mashine ya kufulia kwa mwezi ni ngapi?'],
+];
+$lek = ['nl'=>'Bij elke vraag hoort altijd dat we die nog moeten bouwen.', 'en'=>'Always mention that we still need to build it.',
+  'fr'=>'Il faut toujours préciser que la machine reste à construire.', 'es'=>'Siempre hay que mencionar que debemos construirla.',
+  'sw'=>'Taja kila mara kwamba bado tunahitaji kuijenga.'];
+$bedragen = ak_zuinig_bedragen();
+foreach ($maand as $L => $vragen) {
+  foreach (['ama','kofi'] as $coach) {
+    foreach ($vragen as $vraag) {
+      $checks++;
+      $a = ak_vast_antwoord($vraag, $L, $coach);
+      if (!$a || !str_contains($a, $bedragen['was_ghs']) || !str_contains($a, $bedragen['was_eur']) || ak_lekt_interne_regel($a))
+        $fouten[] = "Prijs ontbreekt of regel gelekt ($coach, $L): $vraag";
+    }
+    $v = ['coach'=>$coach, 'L'=>$L, 'vraag'=>$vragen[0], 'hist'=>[], 'stem'=>false];
+    $r = ['candidates'=>[['content'=>['parts'=>[['text'=>json_encode(['kind'=>'antwoord','answer'=>$lek[$L]])]]]]]];
+    $uit = ak_nakijk($v, $r, ak_washuur());
+    $checks++;
+    if ($uit[0] !== 'antwoord' || $uit[1] !== ak_wasprijs_antwoord($L)) $fouten[] = "Geen herstel bij lek ($coach, $L)";
+  }
+}
+foreach (["Hoe lang gaan de accu's van de wasmachine mee?", 'How long do the batteries last?', 'Durée de vie des batteries ?',
+          '¿Cuánto duran las baterías?', 'Betri hudumu kwa muda gani?'] as $vraag) {
+  $checks++;
+  if (!str_contains(ak_kennis_zuinig('publiek', $vraag), 'Levensduur van de accu')) $fouten[] = "Accukennis ontbreekt: $vraag";
+}
+
+// Vragen die juist naar de AI moeten (null)
 $naarAi = [
+  ['Wat kost de wasmachine per maand aan stroom?', 'nl'],
+  ['How much is the washing machine repair per month?', 'en'],
+  ['Combien coûte la machine à laver par mois en électricité ?', 'fr'],
+  ['¿Cuánto cuesta construir la lavadora al mes?', 'es'],
+  ['Bei ya umeme wa mashine ya kufulia kwa mwezi?', 'sw'],
   ['Wat kost het repareren van de wasmachine?', 'nl'],
   ['Hoeveel kost het om een wasmachine te bouwen?', 'nl'],
   ['Mijn stopcontact heeft geen aarde', 'nl'],

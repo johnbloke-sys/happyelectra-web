@@ -271,7 +271,7 @@ function ak_washuur() {
   $map = dirname(__DIR__);
   $hart = (string)@file_get_contents($map . '/rekenhart.js');
   $steden = (string)@file_get_contents($map . '/steden.js');
-  $tekst = 'Wasmachine (ZonTon, SunSpin): bij elke vraag hoe de wasmachine werkt hoort altijd: die moeten we nog bouwen, en je betaalt per teil (het bedrag is een schatting). Je huurt niet per maand.';
+  $tekst = 'De wasmachine (ZonTon, SunSpin) moeten we nog bouwen. Je huurt hem niet per maand. Je betaalt per teil.';
   if (!preg_match('/window\.HE_REKENHART\s*=\s*(\{.*\})\s*;/s', $hart, $m)) return $tekst;
   $huur = json_decode($m[1], true)['wassen']['huur']['basis'] ?? null;
   if (!is_numeric($huur) || $huur <= 0 ||
@@ -302,7 +302,8 @@ function ak_opdracht($v, $k, $geluid, $opnieuw = false) {
   $r = str_replace('KENNIS hieronder', 'KENNIS hierboven', preg_replace('/\n\nKENNIS\s*$/u', '', $r));
   $amaRegel = $isKofi ? "\nDOORSTUREN NAAR AMA: Past de vraag niet in jouw eigen kennis, maar wel bij een titel onder ONDERWERPEN VAN AMA? Zet dan kind op 'ama' en laat answer en unknown leeg. Verzin zelf geen antwoord." : '';
   $extraRegels = "\nINTERNE REGELS: Alles achter 'INTERNE REGEL VOOR DE ASSISTENT' is alleen een regel voor jou. Herhaal of vertaal die regel nooit in answer."
-    . "\nWASMACHINE: Bij elke vraag hoe de wasmachine werkt hoort altijd: die moeten we nog bouwen, en je betaalt per teil (het bedrag is een schatting)."
+    . "\nTAAKBEDRAGEN: vraagt iemand naar een vergoeding voor een taak en is de stad onbekend? Vraag dan naar de stad."
+    . "\nWASMACHINE: leg bij vragen over de werking uit dat we de machine nog moeten bouwen en dat je per teil betaalt (schatting)."
     . "\nPRIJS VAN DE WASMACHINE: vraagt iemand wat wassen of de wasmachine kost, ook per maand of per week? Zeg alle drie: je huurt niet per maand, die moeten we nog bouwen, en het bedrag per teil. Dat staat hier: " . ak_washuur() . " Noem geen ander bedrag."
     . "\nHUURPRIJS: vraagt iemand wat huren kost, zonder een apparaat te noemen? Noem altijd de bedragen van de Alles-Koker: " . ak_huurprijs() . " Zeg erbij dat het schattingen zijn en dat stroom er nog bij komt. Alleen verwijzen naar de site is niet genoeg."
     . "\nWEET JE HET NIET? Schrijf nooit zelf dat iets niet in onze teksten staat. Kies dan kind onbekend."
@@ -378,6 +379,14 @@ function ak_lekt_interne_regel($tekst) {
   $t = trim((string)$tekst);
   if ($t === '') return false;
   if (preg_match('/interne\s+regel\s+voor\s+de\s+assistent|internal\s+rule\s+for\s+the\s+assistant/iu', $t)) return true;
+  $regel = [
+    'hoort altijd|zeg er altijd bij|bij elke vraag hoe de wasmachine werkt',
+    'always (?:mention|say|include)|(?:must|should) always (?:include|mention|say|be mentioned|be included)',
+    '(?:il faut|doit) toujours (?:preciser|dire|mentionner|inclure|etre mentionne)|toujours mentionner',
+    '(?:siempre (?:hay que|se debe)|(?:se )?debe siempre) (?:decir|mencionar|incluir)|siempre (?:menciona|incluye)',
+    '(?:sema|taja|eleza|jumuisha) kila mara|(?:kila mara|daima) (?:sema|taja|eleza|jumuisha)|lazima (?:utaje|useme|ueleze) (?:kila mara|daima)',
+  ];
+  if (preg_match('~\b(?:' . implode('|', $regel) . ')\b~u', ak_plat($t))) return true;
   $patronen = [
     '/de\s+assistent\s+beslist\s+dit\s+nooit|the\s+assistant\s+never\s+decides|l[\'\x{2019}]?assistant\s+ne\s+d[eé]cide\s+jamais|el\s+asistente\s+nunca\s+decide/iu',
     '/(?:niet|nooit)\s+beloven\s+dat\s+de\s+koker\s+mee\s+mag|(?:do\s+not|don[\'\x{2019}]?t|never)\s+promise\s+that\s+the\s+cooker\s+can\s+come/iu',
@@ -435,10 +444,13 @@ function ak_nakijk($v, $r, $k) { // geeft [soort, tekst, gehoord, vraag voor Joh
   $a = ak_niet_te_koop($a, $v['L']);
   if (ak_len($a) > 1800) { $a = ak_kort($a, 1800); $q = strrpos($a, '. '); if ($q > 400) $a = substr($a, 0, $q + 1); }
   $s = $f('kind'); $eigen = $v['stem'] ? $hoor : $v['vraag']; $zelf = $eigen; foreach ($v['hist'] as $h) $zelf .= ' ' . $h['v'];
+  if (($s === 'antwoord' || $s === 'gesprek') && ak_lekt_interne_regel($a)) {
+    if (ak_wasprijs_vraag($eigen)) return ['antwoord', ak_wasprijs_antwoord($v['L']), $hoor, '', '', false, ''];
+    $s = 'onbekend';
+  }
   if ($s === 'antwoord' && !ak_bewijs($f('proof'), $k)) $s = 'onbekend';
   if ($s === 'gesprek' && ak_len($a) > 450) $s = 'onbekend';
   if (($s === 'antwoord' || $s === 'gesprek') && !ak_getallen_ok($a, $k, ak_taal_van($a, $v['L']), $zelf)) $s = 'onbekend';
-  if (($s === 'antwoord' || $s === 'gesprek') && ak_lekt_interne_regel($a)) $s = 'onbekend';
   if (($s === 'antwoord' || $s === 'gesprek') && ak_beweert_veilig($a)) $s = 'onbekend';
   if (empty($v['wa']) && $s==='gevaar') return [$s,'',$hoor,'','',ak_gevaar_is_stroom($eigen, ($j['technical']??false)===true)];
   if ($s === 'bouw') return ['bouw', '', $hoor, '', '', false, ''];

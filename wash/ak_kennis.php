@@ -326,10 +326,15 @@ function ak_kennis_steden_blok($metTaken = true) {
 }
 
 /* Korte kernfeiten die beide assistenten moeten kennen (proef van 31-12-2026). Alles stond al op de site. */
-function ak_kennis_kern($doel) {
+function ak_kennis_kern($doel, $vraag = '') {
   $j = json_decode((string)@file_get_contents(dirname(__DIR__) . '/kennis/kern.json'), true);
   $uit = '';
   foreach (is_array($j) ? $j : [] as $x) {
+    // Deel alleen de levensduur met Ama. De overige technische feiten blijven bij Kofi.
+    if ($doel === 'publiek' && ($x['titel'] ?? '') === 'Hoe lang gaat een accu mee'
+        && preg_match('~\b(?:accus?|batterij(?:en)?|batter(?:y|ie|ies)|baterias?|betri)\b~u', ak_plat($vraag))) {
+      $x['voor'][] = 'publiek';
+    }
     if (isset($x['tekst'], $x['voor']) && is_array($x['voor']) && in_array($doel, $x['voor'], true)) $uit .= $x['tekst'] . "\n\n";
   }
   return $uit === '' ? '' : "KERNFEITEN\n" . $uit;

@@ -206,7 +206,7 @@ function ak_kennis_steden_zuinig($zoekTekst, $metTaken = true) {
       }
     }
   } else {
-    $regels[] = '8 STEDEN (samenvatting uit steden.js; vraag de bezoeker om de stad voor precieze taakbedragen)';
+    $regels[] = '8 STEDEN (samenvatting uit steden.js; taakbedragen verschillen per stad)';
     foreach ($steden as $key => $s) {
       $regels[] = '- ' . $s['naam'] . ' (' . $s['land'] . '): munt ' . $s['munt'] . ', betalen via ' . $s['geld'] . ', bord https://happyelectra.africa/#data-collector/' . $key;
     }
@@ -306,7 +306,7 @@ function ak_kennis_zuinig($doelLabel, $vraag, $hist = [], $hulp = false, $opt = 
 
   usort($kandidaten, function ($a, $b) { return $b['score'] <=> $a['score']; });
 
-  $vast = ak_kennis_kern($doelLabel) . "\n" . ak_kennis_steden_zuinig($zoekTekst, $doelLabel === 'publiek');
+  $vast = ak_kennis_kern($doelLabel, $zoekTekst) . "\n" . ak_kennis_steden_zuinig($zoekTekst, $doelLabel === 'publiek');
 
   if ($doelLabel === 'kofi') {
     $amaTitels = ak_kennis_ama_titels($opt);
@@ -336,6 +336,34 @@ function ak_kennis_zuinig($doelLabel, $vraag, $hist = [], $hulp = false, $opt = 
   return $vast . "\n\nPASSENDE STUKKEN KENNIS\n" . implode("\n\n", $gekozen);
 }
 
+// Alleen hele prijsvragen. Extra woorden over stroom, bouw of reparatie passen niet.
+function ak_wasprijs_vraag($vraag) {
+  $q = trim(ak_plat($vraag));
+  if (strlen($q) > 120 || substr_count($vraag, '?') > 1) return false;
+  $patronen = [
+    '(?:en )?(?:(?:wat|hoeveel) kost (?:het huren van )?(?:(?:de |een )?wasmachine|wassen)|(?:wat is de )?(?:huur)?prijs van de wasmachine|(?:de |een )?wasmachine (?:wat|hoeveel) kost (?:die|dat|hij)|(?:wat|hoeveel) betaal ik voor de wasmachine)(?: per maand| in de maand| maandelijks)?',
+    '(?:and )?(?:how much (?:is (?:washing|(?:the |a )?washing machine)|does (?:the |a )?washing machine cost|does it cost to rent (?:the |a )?washing machine)|(?:what is the |whats the )?(?:monthly )?(?:rental )?(?:price|cost) of (?:the |a )?washing machine|(?:the )?washing machine how much (?:is it|does it cost))(?: per month| a month| monthly)?',
+    '(?:et )?(?:combien (?:coute (?:la |une |un |le )?(?:machine a laver|lave linge)|pour la machine a laver)|(?:quel est le )?prix (?:mensuel )?de la machine a laver|(?:la machine a laver|le lave linge) (?:ca coute combien|cest combien|combien ca coute))(?: par mois| au mois| chaque mois)?',
+    '(?:y )?(?:cuanto (?:cuesta|vale) (?:alquilar )?(?:la |una )?lavadora|(?:cual es el )?precio (?:mensual )?de la lavadora|la lavadora cuanto (?:cuesta|vale))(?: al mes| por mes| cada mes)?',
+    '(?:na )?(?:(?:bei|gharama) ya (?:kukodisha )?mashine ya kufu(?:lia|a)(?: ni (?:shilingi )?ngapi)?|(?:kukodisha )?mashine ya kufu(?:lia|a) (?:inagharimu kiasi gani|ni bei gani|ni (?:shilingi )?ngapi)|mashine ya kufu(?:lia|a) kwa mwezi ni (?:bei gani|ngapi))(?: kwa mwezi| kila mwezi)?',
+  ];
+  foreach ($patronen as $patroon) if (preg_match('~^' . $patroon . '$~u', $q)) return true;
+  return false;
+}
+
+function ak_wasprijs_antwoord($L) {
+  $b = ak_zuinig_bedragen();
+  $wG = $b['was_ghs']; $wE = $b['was_eur'];
+  $antwoorden = [
+    'nl' => "Je huurt de wasmachine niet per maand en die moeten we nog bouwen. Je betaalt achteraf per teil. Schatting in Kumasi: $wG per teil (ongeveer $wE).",
+    'en' => "You do not rent the washing machine per month and we still need to build it. You pay afterwards per tub. Estimate in Kumasi: $wG per tub (about $wE).",
+    'fr' => "Tu ne loues pas la machine à laver au mois et nous devons encore la construire. Tu paies après usage par bassine. Estimation à Kumasi : $wG par bassine (environ $wE).",
+    'es' => "No alquilas la lavadora por mes y aún tenemos que construirla. Pagas después por barreño. Estimación en Kumasi: $wG por barreño (unos $wE).",
+    'sw' => "Hukodishi mashine ya kufulia kwa mwezi na bado tunahitaji kuijenga. Unalipa baadaye kwa beseni. Makadirio Kumasi: $wG kwa beseni (karibu $wE)."
+  ];
+  return $antwoorden[$L] ?? $antwoorden['en'];
+}
+
 /* 30 vaste antwoorden zonder AI. Past alleen op de hele vraag; bij twijfel null (naar AI). */
 function ak_vast_antwoord($vraag, $L, $coach = 'ama') {
   $q = trim(ak_plat($vraag));
@@ -345,19 +373,12 @@ function ak_vast_antwoord($vraag, $L, $coach = 'ama') {
   if (preg_match('~\b(?:aarde|aardlek|schok|earth|ground|shock|terre|tierra|reparer|reparatie|repair|bouwen|build|construire|construir|kujenga|ukarabati)\b~u', $q)) return null;
 
   $L = in_array($L, ['nl','en','fr','es','sw'], true) ? $L : 'en';
+  if (ak_wasprijs_vraag($vraag)) return ak_wasprijs_antwoord($L);
   $b = ak_zuinig_bedragen();
   $wG = $b['was_ghs']; $wE = $b['was_eur'];
   $aG = $b['ak_ghs'];  $aE = $b['ak_eur'];
 
   $regels = [
-    // 1. Wasmachine huurprijs / per maand
-    ['~^(?:wat kost de wasmachine|hoeveel kost de wasmachine|wat kost wassen|wat is de prijs van de wasmachine|prijs van de wasmachine|hoeveel kost het huren van de wasmachine|how much does the washing machine cost|what is the price of the washing machine|how much is washing|combien coute la machine a laver|prix de la machine a laver|cuanto cuesta la lavadora|precio de la lavadora|bei ya mashine ya kufulia|gharama ya mashine ya kufulia)\??$~u', [
-      'nl' => "Je huurt de wasmachine niet per maand en die moeten we nog bouwen. Je betaalt achteraf per teil. Schatting in Kumasi: $wG per teil (ongeveer $wE).",
-      'en' => "You do not rent the washing machine per month and we still need to build it. You pay afterwards per tub. Estimate in Kumasi: $wG per tub (about $wE).",
-      'fr' => "Tu ne loues pas la machine à laver au mois et nous devons encore la construire. Tu paies après usage par bassine. Estimation à Kumasi : $wG par bassine (environ $wE).",
-      'es' => "No alquilas la lavadora por mes y aún tenemos que construirla. Pagas después por barreño. Estimación en Kumasi: $wG por barreño (unos $wE).",
-      'sw' => "Hukodishi mashine ya kufulia kwa mwezi na bado tunahitaji kuijenga. Unalipa baadaye kwa beseni. Makadirio Kumasi: $wG kwa beseni (karibu $wE)."
-    ]],
     // 2. Huurprijs algemeen
     ['~^(?:hoeveel kost het huren|wat kost huren|wat kost het huren|wat kost een abonnement|how much does renting cost|what does renting cost|combien coute la location|cuanto cuesta alquilar|kukodisha ni bei gani)\??$~u', [
       'nl' => "Voor de Alles-Koker is de schatting in Kumasi $aG per week ($aE, stroom komt er nog bij). Voor de wasmachine (die moeten we nog bouwen) betaal je per teil: schatting $wG ($wE).",
