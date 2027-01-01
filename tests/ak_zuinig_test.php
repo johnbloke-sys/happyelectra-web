@@ -133,6 +133,221 @@ if (is_array($tv) && !empty($tv['vragen'])) {
   }
 }
 
+// Opdracht 131.1: 10 gemengde zinnen per taal (50 totaal) met vaste namen/termen (PayGo, pay as you go, All-Cooker, Cook, Warm, MoMo, M-Pesa, WhatsApp)
+$gemengd = [
+  'nl' => [
+    'Is dit een PayGo systeem of pay as you go?',
+    'Hoe werkt pay as you use met MoMo?',
+    'Kan ik betalen via M-Pesa of WhatsApp?',
+    'Wanneer springt de Alles-Koker van Cook naar Warm?',
+    'Werkt de All-Cooker op stroom uit het stopcontact?',
+    'Is dit een PayGo systeem voor wassen?',
+    'Stuur ik mijn vraag via WhatsApp of hier?',
+    'Wat kost de All-Cooker met pay as you use?',
+    'Moet de schakelaar op Cook of Warm staan?',
+    'Betaal ik mijn huur via MoMo of M-Pesa?'
+  ],
+  'en' => [
+    'Do you use pay go or PayGo for the All-Cooker?',
+    'Can I pay with MoMo or M-Pesa via WhatsApp?',
+    'When does the Alles-Koker switch from Cook to Warm?',
+    'Is this a pay as you go or pay as you use plan?',
+    'How much does the Alles-Koker cost per week?',
+    'Do I need WhatsApp to pay with MoMo?',
+    'Should the button stay on Cook or Warm?',
+    'Why do you not call it PayGo?',
+    'Can my family rent an All-Cooker using M-Pesa?',
+    'Does the All-Cooker work without pay go?'
+  ],
+  'fr' => [
+    'Est-ce un système PayGo ou pay as you go ?',
+    'Puis-je payer avec MoMo ou M-Pesa par WhatsApp ?',
+    'Comment fonctionne le All-Cooker entre Cook et Warm ?',
+    'Pourquoi vous ne dites pas PayGo mais pay as you use ?',
+    'Combien coûte la location du Alles-Koker par semaine ?',
+    'Faut-il laisser le bouton sur Cook ou Warm ?',
+    'Le paiement se fait par MoMo ou par M-Pesa ?',
+    'Peut-on poser une question sur WhatsApp ?',
+    'Est-ce que vous utilisez pay go pour laver ?',
+    'Quand le All-Cooker passe-t-il sur Warm ?'
+  ],
+  'es' => [
+    '¿Es esto un sistema PayGo o pay as you go?',
+    '¿Puedo pagar con MoMo o M-Pesa por WhatsApp?',
+    '¿Cómo funciona el All-Cooker entre Cook y Warm?',
+    '¿Por qué dicen pay as you use y no PayGo?',
+    '¿Cuánto cuesta alquilar el Alles-Koker cada semana?',
+    '¿Debo dejar el botón en Cook o en Warm?',
+    '¿Se paga con MoMo o con M-Pesa después?',
+    '¿Tienen ayuda por WhatsApp para tareas?',
+    '¿Usan pay go o alquiler normal?',
+    '¿Cuándo cambia el All-Cooker de Cook a Warm?'
+  ],
+  'sw' => [
+    'Je, hii ni PayGo au pay as you go?',
+    'Naweza kulipa kwa MoMo au M-Pesa kupitia WhatsApp?',
+    'All-Cooker inafanya kazi vipi kati ya Cook na Warm?',
+    'Kwa nini hamsemi PayGo bali pay as you use?',
+    'Kukodi Alles-Koker ni bei gani kwa wiki?',
+    'Je, swichi ibaki kwenye Cook au Warm?',
+    'Unalipa kwa MoMo au M-Pesa baada ya kutumia?',
+    'Naweza kutuma ujumbe kwenye WhatsApp kwa msaada?',
+    'Je, mnatumia pay go kwa mashine ya kufulia?',
+    'All-Cooker inabadilika lini kutoka Cook kwenda Warm?'
+  ]
+];
+foreach ($gemengd as $L => $zinnen) {
+  foreach ($zinnen as $z) {
+    $checks++;
+    $got = ak_tg_taal($z, $L);
+    if ($got !== $L) {
+      $fouten[] = "ak_tg_taal wisselde onterecht ($L -> $got): $z";
+    }
+  }
+}
+// Gevaarzinnen in een andere taal moeten de gevaartaal behouden
+$gevaarAnder = [
+  ['smoke is coming out of the plug', 'nl', 'en'],
+  ['il y a des etincelles sur la prise', 'nl', 'fr'],
+  ['sale humo del enchufe', 'nl', 'es'],
+  ['moshi unatoka kwenye soketi', 'nl', 'sw'],
+  ['er komt rook uit het stopcontact', 'en', 'nl']
+];
+foreach ($gevaarAnder as [$z, $chatL, $verwachtL]) {
+  $checks++;
+  $gt = ''; $gif = false;
+  $g = ak_gevaar($z, $gt, $gif);
+  $gl = ak_tg_taal($z, $gt ?: $chatL);
+  if ($g === '' || $gl !== $verwachtL) {
+    $fouten[] = "Gevaarzin andere taal fout ($chatL, verwacht $verwachtL, kreeg g='$g' gl='$gl'): $z";
+  }
+}
+
+// Opdracht 131.2: alle kookvragen in 5 talen -> het goede stuk uit koken.json staat bij de eerste drie
+$kookVragen = [
+  'Hoe kook ik rijst?' => [
+    'nl' => 'Hoe kook ik rijst in de Alles-Koker?',
+    'en' => 'How do I cook rice in the All-Cooker?',
+    'fr' => 'Comment cuire le riz dans le All-Cooker ?',
+    'es' => '¿Cómo cocino arroz en el All-Cooker?',
+    'sw' => 'Ninapikaje wali kwenye All-Cooker?'
+  ],
+  'Hoe maak ik soep, saus of stoofpot?' => [
+    'nl' => 'Hoe maak ik soep of saus in de Alles-Koker?',
+    'en' => 'How do I make soup or stew in the All-Cooker?',
+    'fr' => 'Comment faire une soupe ou une sauce dans le All-Cooker ?',
+    'es' => '¿Cómo hago sopa o guiso en el All-Cooker?',
+    'sw' => 'Ninapikaje supu au mchuzi kwenye All-Cooker?'
+  ],
+  'Kan ik erin bakken?' => [
+    'nl' => 'Kan ik bakken in olie in de Alles-Koker?',
+    'en' => 'Can I fry in oil in the All-Cooker?',
+    'fr' => 'Puis-je frire dans l huile avec le All-Cooker ?',
+    'es' => '¿Puedo freír en aceite en el All-Cooker?',
+    'sw' => 'Naweza kukaanga kwa mafuta kwenye All-Cooker?'
+  ],
+  'Kan ik ermee stomen?' => [
+    'nl' => 'Kan ik eten stomen met de Alles-Koker?',
+    'en' => 'Can I steam food with the All-Cooker?',
+    'fr' => 'Puis-je cuire à la vapeur avec le All-Cooker ?',
+    'es' => '¿Puedo cocinar al vapor con el All-Cooker?',
+    'sw' => 'Naweza kupika kwa mvuke kwenye All-Cooker?'
+  ],
+  'Hoe kook ik bonen?' => [
+    'nl' => 'Hoe kook ik bonen in de Alles-Koker?',
+    'en' => 'How do I cook beans in the All-Cooker?',
+    'fr' => 'Comment cuire des haricots dans le All-Cooker ?',
+    'es' => '¿Cómo cocino frijoles en el All-Cooker?',
+    'sw' => 'Ninapikaje maharagwe kwenye All-Cooker?'
+  ],
+  'Kan ik banku, fufu of ugali maken?' => [
+    'nl' => 'Kan ik banku of fufu maken in de Alles-Koker?',
+    'en' => 'Can I make banku, fufu or ugali in the All-Cooker?',
+    'fr' => 'Puis-je faire du banku ou du fufu dans le All-Cooker ?',
+    'es' => '¿Puedo hacer banku o ugali en el All-Cooker?',
+    'sw' => 'Naweza kupika ugali au fufu kwenye All-Cooker?'
+  ],
+  'Kan ik het deksel openen tijdens het koken?' => [
+    'nl' => 'Mag ik het deksel openen tijdens het koken?',
+    'en' => 'Can I open the lid while cooking?',
+    'fr' => 'Puis-je ouvrir le couvercle pendant la cuisson ?',
+    'es' => '¿Puedo abrir la tapa mientras cocino?',
+    'sw' => 'Naweza kufungua mfuniko wakati wa kupika?'
+  ],
+  'Welke lepel gebruik ik?' => [
+    'nl' => 'Welke lepel gebruik ik in de pan?',
+    'en' => 'Which wooden spoon should I use?',
+    'fr' => 'Quelle cuillère en bois utiliser ?',
+    'es' => '¿Qué cuchara de madera uso?',
+    'sw' => 'Nitumie kijiko gani cha mti?'
+  ],
+  'Krijg ik recepten?' => [
+    'nl' => 'Krijg ik recepten bij de Alles-Koker?',
+    'en' => 'Do I get recipes with the All-Cooker?',
+    'fr' => 'Est-ce que je reçois des recettes ?',
+    'es' => '¿Recibo recetas con el All-Cooker?',
+    'sw' => 'Je, nitapata mapishi?'
+  ],
+  'Moet ik stoppen met houtskool of gas?' => [
+    'nl' => 'Moet ik stoppen met houtskool of gas?',
+    'en' => 'Do I have to stop using charcoal or gas?',
+    'fr' => 'Dois-je arrêter le charbon ou le gaz ?',
+    'es' => '¿Debo dejar el carbón o el gas?',
+    'sw' => 'Je, niache kutumia mkaa au gesi?'
+  ],
+  'Smaakt het eten anders?' => [
+    'nl' => 'Smaakt het eten anders uit de Alles-Koker?',
+    'en' => 'Does the food taste different in the All-Cooker?',
+    'fr' => 'Le goût de la nourriture est-il différent ?',
+    'es' => '¿Tiene otro sabor la comida?',
+    'sw' => 'Je, ladha ya chakula ni tofauti?'
+  ],
+  'Hoe maak ik hem schoon?' => [
+    'nl' => 'Hoe maak ik de Alles-Koker schoon?',
+    'en' => 'How do I clean the All-Cooker?',
+    'fr' => 'Comment nettoyer le All-Cooker ?',
+    'es' => '¿Cómo limpio el All-Cooker?',
+    'sw' => 'Ninasafishaje All-Cooker?'
+  ]
+];
+foreach ($kookVragen as $verwachtTitel => $perTaal) {
+  foreach ($perTaal as $L => $vraag) {
+    $checks++;
+    $k = ak_kennis_zuinig('publiek', $vraag);
+    preg_match_all('/^(?:VRAAG: |### ).*/m', $k, $m);
+    $top3 = array_slice($m[0] ?? [], 0, 3);
+    if (!in_array('VRAAG: ' . $verwachtTitel, $top3, true)) {
+      $fouten[] = "Kookvraag ($L) mist '$verwachtTitel' in top 3 (kreeg: " . implode(' | ', $top3) . "): $vraag";
+    }
+  }
+}
+
+// Opdracht 131.5: PayGo-varianten passen op het vaste antwoord en noemen alle 3 redenen
+$paygoVarianten = [
+  ['Is dit een PayGo systeem', 'nl', ['aanbetaling', 'huurt', 'op afstand uit']],
+  ['Is dit een PayGo systeem of pay as you go?', 'nl', ['aanbetaling', 'huurt', 'op afstand uit']],
+  ['Do you use pay go or PayGo?', 'en', ['deposit', 'rent', 'switched off from a distance']],
+  ['Is this a PayGo system?', 'en', ['deposit', 'rent', 'switched off from a distance']],
+  ['Est-ce un système PayGo ?', 'fr', ['acompte', 'loues', 'distance']],
+  ['¿Es un sistema PayGo?', 'es', ['pago inicial', 'alquilas', 'distancia']],
+  ['Je, mnatumia PayGo?', 'sw', ['amana', 'unakodisha', 'mbali']]
+];
+foreach ($paygoVarianten as [$v, $L, $eisen]) {
+  foreach (['ama', 'kofi'] as $coach) {
+    $checks++;
+    $antw = ak_vast_antwoord($v, $L, $coach);
+    if ($antw === null) {
+      $fouten[] = "PayGo-variant ($L, $coach) gaf null: $v";
+      continue;
+    }
+    foreach ($eisen as $eis) {
+      if (stripos($antw, $eis) === false) {
+        $fouten[] = "PayGo-antwoord ($L, $coach) mist '$eis': $antw";
+      }
+    }
+  }
+}
+
 $gem = count($lengtes) ? round(array_sum($lengtes) / count($lengtes)) : 0;
 $max = count($lengtes) ? max($lengtes) : 0;
 

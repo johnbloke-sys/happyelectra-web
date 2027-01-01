@@ -43,9 +43,9 @@ function ak_zuinig_stopwoorden() {
   if ($stop !== null) return $stop;
   $lijst = [
     // NL
-    'de','het','een','en','of','is','zijn','was','ben','ik','je','jij','we','wij','u','ze','zij','hij','dit','dat','die','wat','hoe','wie','waar','op','in','te','van','voor','met','aan','bij','uit','om','er','al','ook','nog','niet','geen','kan','kun','mag','moet','wil','heeft','heb','hebben','als','dan','maar','wel','naar','over','tot','per','wordt','worden','doen','doet','gaat','gaan','mijn','jouw','ons','onze','hun',
+    'de','het','een','en','of','is','zijn','was','ben','ik','je','jij','we','wij','u','ze','zij','hij','dit','dat','die','wat','hoe','wie','waar','op','in','te','van','voor','met','aan','bij','uit','om','er','al','ook','nog','niet','geen','kan','kun','mag','moet','wil','heeft','heb','hebben','als','dan','maar','wel','naar','over','tot','per','wordt','worden','doen','doet','gaat','gaan','mijn','jouw','ons','onze','hun','alles',
     // EN
-    'the','a','an','and','or','is','are','was','were','be','am','i','you','we','they','he','she','it','this','that','these','those','what','how','who','where','on','in','to','of','for','with','at','by','from','about','as','if','then','but','not','no','can','could','may','must','will','would','do','does','did','have','has','had','my','your','our','their','per','get','make','use',
+    'the','a','an','and','or','is','are','was','were','be','am','i','you','we','they','he','she','it','this','that','these','those','what','how','who','where','on','in','to','of','for','with','at','by','from','about','as','if','then','but','not','no','can','could','may','must','will','would','do','does','did','have','has','had','my','your','our','their','per','get','make','use','all',
     // FR
     'le','la','les','un','une','des','du','de','et','ou','est','sont','je','tu','il','elle','nous','vous','ils','ce','cet','cette','ces','que','qui','quoi','comment','ou','sur','dans','pour','avec','par','en','au','aux','ne','pas','plus','peut','puis','faut','fait','faire','mon','ma','mes','ton','ta','tes','son','sa','ses','notre','nos',
     // ES
@@ -61,10 +61,26 @@ function ak_zuinig_synoniemen() {
   return [
     'binnenplaats' => ['binnenplaats','erf','compound','courtyard','cour','patio','kiwanja','ideale','ideal','geschikt','suitable'],
     'wasmachine'   => ['wasmachine','wassen','teil','wasvrouw','washing','wash','tub','washerwoman','laver','bassine','lavadora','lavar','barreno','kufua','beseni','mashine'],
-    'stomen'       => ['stomen','stoom','steam','steaming','vapeur','vapor','mvuke'],
+    'stomen'       => ['stomen','stoom','stoommandje','steam','steaming','steamer','vapeur','vapor','mvuke'],
     'soep'         => ['soep','saus','stoofpot','stoof','soup','stew','sauce','soupe','ragout','sopa','guiso','supu','mchuzi'],
-    'rijst'        => ['rijst','bonen','pap','rice','beans','porridge','riz','haricots','arroz','frijoles','wali','mchele','maharage','maharagwe','uji'],
-    'koken'        => ['koken','koker','alleskoker','rijstkoker','premium','start','beschermer','cook','cooker','cuire','cuisiner','cocinar','kupika'],
+    'rijst'        => ['rijst','rice','riz','arroz','wali','mchele'],
+    'bonen'        => ['bonen','beans','haricots','frijoles','maharage','maharagwe'],
+    'pap'          => ['pap','porridge','bouillie','gachas','uji'],
+    'bakken'       => ['bakken','bak','olie','fry','frying','oil','frire','huile','freir','aceite','kukaanga','mafuta'],
+    'banku'        => ['banku','fufu','ugali'],
+    'deksel'       => ['deksel','openen','lid','open','couvercle','ouvrir','tapa','abrir','mfuniko','kufungua'],
+    'lepel'        => ['lepel','houten','spoon','wooden','cuillere','bois','cuchara','madera','kijiko','mti'],
+    'recepten'     => ['recept','recepten','recipe','recipes','recette','recettes','receta','recetas','mapishi'],
+    'houtskool'    => ['houtskool','gas','charcoal','charbon','carbon','mkaa','gesi'],
+    'smaak'        => ['smaak','smaakt','proef','taste','tastes','gout','sabor','ladha'],
+    'schoon'       => ['schoon','schoonmaken','afwassen','clean','cleaning','nettoyer','limpiar','limpio','limpia','kusafisha','safisha','ninasafishaje','unasafishaje'],
+    'pan'          => ['binnenpan','stalen','staal','zwarte','laag','steel','inner','coating','acier','acero','chuma','sufuria'],
+    'hoeveel_eten' => ['hoeveel','past','liter','porties','food','fits','litres','combien','cuanto','kiasi','chakula'],
+    'draaiknop'    => ['draaiknop','knop','stand','dial','knob','setting','bouton','perilla','kitufe'],
+    'koken'        => ['koken','kook','gekookt','cook','cooking','cuire','cuisiner','cocinar','kupika','pika'],
+    'koker'        => ['koker','alleskoker','rijstkoker','cooker','cuiseur','arrocera','jiko'],
+    'premium'      => ['premium','start','verschil','difference','diferencia','tofauti'],
+    'beschermer'   => ['beschermer','protector','protecteur','kinga'],
     'huur'         => ['huur','huren','kost','kosten','prijs','maand','week','tarief','rent','cost','price','month','louer','prix','alquilar','precio','kodi','bei','kukodisha'],
     'paygo'        => ['paygo','pay','betaal','betalen','borg','aanbetaling','lenen','schuld','deposit','loan','debt','acompte','caution','fianza','amana','mkopo'],
     'naaien'       => ['naai','naaien','naaimachine','kleermaker','strijkijzer','hub','sewing','tailor','iron','coudre','couture','tailleur','fer','coser','sastre','plancha','kushona','fundi','pasi'],
@@ -79,26 +95,39 @@ function ak_zuinig_synoniemen() {
   ];
 }
 
-function ak_zuinig_tokens($tekst) {
+function ak_zuinig_concepten($tekst) {
   $p = ak_plat($tekst);
   $woorden = preg_split('/\s+/u', trim($p), -1, PREG_SPLIT_NO_EMPTY);
   $stop = ak_zuinig_stopwoorden();
   $syn = ak_zuinig_synoniemen();
-  $set = [];
+  $concepten = [];
   foreach ($woorden as $w) {
     if (strlen($w) < 3 || isset($stop[$w])) continue;
-    $set[$w] = true;
+    $gevonden = false;
     foreach ($syn as $kern => $lijst) {
       foreach ($lijst as $term) {
         if ($w === $term || (strlen($term) >= 4 && strpos($w, $term) === 0)) {
-          $set[$kern] = true;
+          $termen = [$kern => true];
           foreach ($lijst as $t2) {
-            if (!isset($stop[$t2])) $set[$t2] = true;
+            if (!isset($stop[$t2])) $termen[$t2] = true;
           }
+          $concepten[$kern] = array_keys($termen);
+          $gevonden = true;
           break;
         }
       }
     }
+    if (!$gevonden) {
+      $concepten['w:' . $w] = [$w];
+    }
+  }
+  return $concepten;
+}
+
+function ak_zuinig_tokens($tekst) {
+  $set = [];
+  foreach (ak_zuinig_concepten($tekst) as $termen) {
+    foreach ($termen as $t) $set[$t] = true;
   }
   return array_keys($set);
 }
@@ -202,7 +231,7 @@ function ak_kennis_zuinig($doelLabel, $vraag, $hist = [], $hulp = false, $opt = 
     $vorige = end($hist);
     if (is_array($vorige) && !empty($vorige['v'])) $zoekTekst .= ' ' . $vorige['v'];
   }
-  $tokens = ak_zuinig_tokens($zoekTekst);
+  $concepten = ak_zuinig_concepten($zoekTekst);
   $geldig = $lbl['geldig'];
   $kandidaten = [];
 
@@ -229,25 +258,47 @@ function ak_kennis_zuinig($doelLabel, $vraag, $hist = [], $hulp = false, $opt = 
     }
   }
 
-  // Bereken documentfrequentie per token zodat zeldzame woorden zwaarder wegen (IDF)
+  // Bereken documentfrequentie per concept zodat zeldzame begrippen zwaarder wegen (IDF) zonder synoniem-opblazing.
   $nKand = max(1, count($kandidaten));
   $df = [];
   foreach ($kandidaten as $idx => $c) {
-    $kandidaten[$idx]['tPlat'] = ' ' . ak_plat($c['titel']) . ' ';
-    $kandidaten[$idx]['xPlat'] = ' ' . ak_plat($c['tekst']) . ' ';
-    foreach ($tokens as $tok) {
-      if (strpos($kandidaten[$idx]['xPlat'], ' ' . $tok) !== false || strpos($kandidaten[$idx]['tPlat'], ' ' . $tok) !== false) {
-        $df[$tok] = ($df[$tok] ?? 0) + 1;
+    $tPlat = ' ' . ak_plat($c['titel']) . ' ';
+    $xPlat = ' ' . ak_plat($c['tekst']) . ' ';
+    $kandidaten[$idx]['tPlat'] = $tPlat;
+    $kandidaten[$idx]['xPlat'] = $xPlat;
+    $tHits = [];
+    $xHits = [];
+    foreach ($concepten as $ck => $termen) {
+      $inT = false;
+      $inX = false;
+      foreach ($termen as $tok) {
+        if (!$inT && strpos($tPlat, ' ' . $tok . ' ') !== false) $inT = true;
+        if (!$inX && strpos($xPlat, ' ' . $tok . ' ') !== false) $inX = true;
+        if ($inT && $inX) break;
+      }
+      if ($inT || $inX) {
+        $df[$ck] = ($df[$ck] ?? 0) + 1;
+        if ($inT) $tHits[$ck] = true;
+        elseif ($inX) $xHits[$ck] = true;
       }
     }
+    $kandidaten[$idx]['tHits'] = $tHits;
+    $kandidaten[$idx]['xHits'] = $xHits;
   }
 
   foreach ($kandidaten as &$c) {
     $score = 0.0;
-    foreach ($tokens as $tok) {
-      $idf = log(($nKand + 1.0) / (($df[$tok] ?? 0) + 1.0)) + 1.0;
-      if (strpos($c['tPlat'], ' ' . $tok) !== false) $score += 6.0 * $idf;
-      elseif (strpos($c['xPlat'], ' ' . $tok) !== false) $score += 1.5 * $idf;
+    $isKoken = $c['soort'] === 'koken';
+    $wTitel = $isKoken ? 8.0 : 5.0;
+    $wTekst = $isKoken ? 1.8 : 1.0;
+    foreach ($concepten as $ck => $termen) {
+      $idf = log(($nKand + 1.0) / (($df[$ck] ?? 0) + 1.0)) + 1.0;
+      if (!empty($c['tHits'][$ck])) $score += $wTitel * $idf;
+      elseif (!empty($c['xHits'][$ck])) $score += $wTekst * $idf;
+    }
+    if ($isKoken && !empty($c['tHits'])) {
+      $tWoorden = count(preg_split('/\s+/u', trim($c['tPlat']), -1, PREG_SPLIT_NO_EMPTY) ?: []);
+      $score += 2.5 * (count($c['tHits']) / max(1, $tWoorden));
     }
     $c['score'] = $score;
   }
@@ -332,7 +383,7 @@ function ak_vast_antwoord($vraag, $L, $coach = 'ama') {
       'sw' => "Tunakodisha tu. Hununui mashine na huchukui deni. Matengenezo na ukarabati vimo ndani ya kodi."
     ]],
     // 5. PayGo / betaal wat je gebruikt
-    ['~^(?:is dit paygo|waarom geen paygo|waarom zeggen jullie niet paygo|do you use paygo|is this pay as you go|why not paygo|pourquoi pas paygo|por que no paygo|kwa nini si paygo)\??$~u', [
+    ['~^(?:(?:is dit (?:een )?|werken jullie met |gebruiken jullie |doen jullie (?:aan )?|hebben jullie |waarom (?:geen|zeggen jullie (?:niet|geen)) |is this (?:a )?|do you (?:use|have|do) |are you |why not |why no |est ce (?:que c est )?(?:un systeme |du )?|c est (?:un systeme |du )?|utilisez vous (?:le )?|faites vous (?:du )?|pourquoi pas (?:le )?|es (?:esto )?(?:un sistema )?|usan |utilizan |por que no |je (?:hii ni |mnatumia |mna )?|hii ni |mnatumia |kwa nini si )?(?:pay ?go|pay as you (?:go|use))(?: ?systeem| system)?(?: (?:of|or|ou|o|au) (?:pay ?go|pay as you (?:go|use))(?: ?systeem| system)?)?)\??$~u', [
       'nl' => "Wij zeggen: betaal wat je gebruikt (in het Engels: pay as you use), niet PayGo. Bij ons is er geen aanbetaling of borg, je huurt met onderhoud erin, en niets gaat op afstand uit. Wassen betaal je per teil, koken per week, allebei achteraf.",
       'en' => "We say: pay as you use, not PayGo. With us there is no deposit, you rent with maintenance included, and nothing is switched off from a distance. Washing is paid per tub and cooking per week, both afterwards.",
       'fr' => "Nous disons : tu paies ce que tu utilises, pas PayGo. Chez nous, il n’y a ni acompte ni caution, tu loues avec entretien compris, et rien ne se coupe à distance. Lavage par bassine, cuisine par semaine, après usage.",

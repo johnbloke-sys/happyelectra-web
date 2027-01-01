@@ -468,11 +468,14 @@ function ak_getallen_ok($t, $kennis, $L = 'nl', $eigen = '') { // elk getal in h
   $b = ak_waarden($kennis, 'nl', false) + ($eigen === '' ? [] : ak_waarden($eigen, $L, true)); foreach ($a as $w => $x) if (!isset($b[$w])) return false; return true;
 }
 
-/* Alleen Telegram. Twee verschillende aanwijzingen, bij gelijke scores geen wissel. */
+/* Alleen Telegram. Haal vaste namen en termen eerst weg; zonder duidelijke winnaar blijft de taal van het gesprek. */
 function ak_tg_taal($tekst, $oud, $antwoord = false) {
-  $woorden = explode(' ', trim(ak_plat($tekst)));
+  $plat = ak_plat($tekst);
+  $plat = (string)preg_replace('/\b(?:pay as you go|pay as you use|pay go|paygo|alles koker|all cooker|all protector|alles beschermer|m pesa|momo|whatsapp|cook|warm)\b/u', ' ', $plat);
+  $woorden = preg_split('/\s+/u', trim($plat), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+  if (!$woorden) return $oud;
   $lijsten = [
-    'nl'=>'hoi hallo wie ben jij je wat kost dit dat het de ik wil hoe kan werken werkt waar is mijn geld verdienen mag een taak taken jullie helpen help mij met wassen voor hoeveel krijg betaal huren stroom machine doet niet dank dankje wel goed morgen graag korter kort antwoord geef beginnen moet heb nodig zijn er zeep',
+    'nl'=>'hoi hallo wie ben jij je wat kost dit dat het de ik wil hoe kan werken werkt waar is mijn geld verdienen mag een taak taken jullie helpen help mij met wassen voor hoeveel krijg betaal huren stroom machine doet niet dank dankje wel goed morgen graag korter kort antwoord geef beginnen moet heb nodig zijn er zeep of',
     'en'=>'hello hi who are you what does this cost it the i want how can work works where is my money earn may a task tasks help me with wash washing for much do get pay rent power machine not thanks thank good morning please shorter short answer give start need to have soap price of',
     'fr'=>'bonjour salut qui etes vous tu es comment ca marche que quel quoi est le la les je veux peux ou mon argent gagner une un tache travail travailler aide moi laver pour combien coute louer merci beaucoup bon jour plus court reponse machine savon puis faire bonsoir avez des',
     'es'=>'hola quien eres que como funciona donde esta mi el la los yo quiero puedo dinero ganar una un tarea trabajo trabajar ayuda me lavar para cuanto cuesta alquilar muchas gracias buenos dias mas corto respuesta maquina jabon necesito empezar hacer tienes hay',
@@ -485,7 +488,45 @@ function ak_tg_taal($tekst, $oud, $antwoord = false) {
     $lijsten['es'] .= ' si no nosotros nuestra su esta hay construir todavia paga pagas por cubeta alquiler precio mes estimacion y en con sin se puede es del los las';
     $lijsten['sw'] .= ' ndiyo hapana sisi tunahitaji kujenga bado kila beseni unalipa kulipa kodi mwezi makadirio na kwa hii yako letu hatujajenga sijui hilo karibu';
   }
-  foreach ($lijsten as $l=>$lijst) $punten[$l] = count(array_unique(array_intersect($woorden, explode(' ', $lijst))));
-  $win = array_keys($punten, max($punten));
-  return max($punten) >= 2 && count($win) === 1 ? $win[0] : $oud;
+  $punten = [];
+  foreach ($lijsten as $l => $lijst) {
+    $punten[$l] = count(array_unique(array_intersect($woorden, explode(' ', $lijst))));
+  }
+  arsort($punten);
+  $talen = array_keys($punten);
+  $beste = $punten[$talen[0]];
+  $tweede = $punten[$talen[1]];
+  if ($beste < 2 || $beste === $tweede) return $oud;
+  if ($talen[0] !== $oud && ($beste - $tweede) < 2) return $oud;
+  return $talen[0];
 }
+
+/* Zelf beweren dat stroom of een accu veilig is, is altijd fout. Voorwaardelijke of ontkennende zinnen ("als dat veilig kan", "niet veilig") blijven toegestaan. */
+function ak_beweert_veilig($tekst) {
+  $stroomOfAccu = '~\b(?:accu|batterij\w*|stroom\w*|elektriciteit|stopcontact\w*|stekker\w*|snoer\w*|kabel\w*|spanning|230\s?v|battery|batteries|electricity|electric\w*|power|current|socket|outlet|plug|wire|cable|voltage|batterie\w*|courant|electricite|prise|fil|tension|bateria\w*|corriente|electricidad|enchufe|voltaje|betri|umeme|plagi|soketi|waya)\b~u';
+  $veiligBewering = '~\b(?:(?:is|zijn|blijft|kan|kun je|je kunt) (?:\w+ ){0,3}(?:heel |helemaal |volkomen |gewoon |prima |volledig )?veilig|veilig om te|is (?:\w+ ){0,3}(?:completely |totally |perfectly |generally |quite |very )?safe|safe to (?:do|bring|take|carry|use|touch|check|handle|open)|est (?:\w+ ){0,3}(?:tout a fait |completement |parfaitement )?sur(?:e)?|est (?:\w+ ){0,2}sans danger|sans danger de|es (?:\w+ ){0,3}(?:completamente |totalmente )?segur[oa]|es (?:\w+ ){0,2}sin peligro|ni (?:\w+ ){0,2}salama(?: kabisa| kufanya)?)\b~u';
+  $voorwaardeOfOntkenning = '~\b(?:als dat veilig kan|als het veilig|niet veilig|onveilig|nooit veilig|only if (?:it is |its )?safe|if (?:it is |its )?safe|not safe|never safe|unsafe|seulement si c est sans danger|si c est sans danger|pas sur(?:e)?|pas sans danger|solo si puedes hacerlo sin peligro|si es seguro|no es segur[oa]|insegur[oa]|tu ikiwa ni salama|ikiwa ni salama|si salama|sio salama)\b~u';
+  foreach (preg_split('/[.!?\n]+/u', (string)$tekst) ?: [] as $zin) {
+    $t = trim(ak_plat($zin));
+    if ($t === '') continue;
+    if (!preg_match($stroomOfAccu, $t)) continue;
+    if (preg_match($voorwaardeOfOntkenning, $t)) continue;
+    if (preg_match($veiligBewering, $t)) return true;
+  }
+  return false;
+}
+
+/* Gewone mededeling zonder vraag: dan is het vangnet met volledige kennis niet nodig. */
+function ak_is_mededeling($vraag) {
+  $ruw = trim((string)$vraag);
+  if ($ruw === '' || strpos($ruw, '?') !== false || strpos($ruw, '¿') !== false) return false;
+  $t = trim(ak_plat($ruw));
+  $woorden = preg_split('/\s+/u', $t, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+  if (count($woorden) < 3) return false;
+  $beginVraag = '~^(?:wat|wie|waar|wanneer|waarom|hoe|hoeveel|welk\w*|kan|kun|mag|moet|is|zijn|heb|heeft|hebben|doet|doen|werkt|werken|kost|kosten|komt|komen|zit|zitten|blijf|krijg|geef|toon|stuur|laat|vertel|leg|what|who|where|when|why|how|which|can|could|may|must|should|do|does|did|are|was|were|will|would|have|has|tell|show|send|give|explain|que|quoi|qui|ou|quand|pourquoi|comment|combien|quel\w*|est|sont|peux|puis|peut|pouvez|faut|dois|avez|as|y a|montre|envoie|donne|explique|quien|donde|cuando|por que|como|cuanto\w*|cual\w*|es|son|puede\w*|puedo|hay|tiene\w*|muestra|envia|dame|explica|je|nini|nani|wapi|lini|kwa nini|vipi|gani|ngapi|kuna|naweza|unaweza|tunaweza|onyesha|tuma|nieleze)\b~u';
+  if (preg_match($beginVraag, $t)) return false;
+  $vraagOfVerzoek = '~\b(?:vraag|question|pregunta|swali|kost\w*|prijs|prijzen|cost\w*|price\w*|prix|precio\w*|bei|gharama|help\w*|hulp|aide\w*|ayuda\w*|msaada|wil|want|veux|quiero|nataka|hoeveel|wanneer|waarom|welke|when|where|why|how|which|quand|comment|combien|cuando|como|cuanto|lini|vipi|ngapi|gani)\b~u';
+  if (preg_match($vraagOfVerzoek, $t)) return false;
+  return true;
+}
+
