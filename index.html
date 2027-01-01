@@ -11420,7 +11420,7 @@ html body:not(.hf-meer) .book>#tourbtn,html body:not(.hf-meer) .book>#story7btn,
  var T={
   titel:{nl:'Filmavond op de binnenplaats',en:'Film night in the compound',fr:'Soirée cinéma dans la cour',es:'Noche de cine en el patio',sw:'Usiku wa filamu uani',tw:'Sini anadwo wɔ fie adiwo',su:'Filimu kɔɛ tandɛ kui'},
   kijk:{nl:'Wat doen wij?',en:'What do we do?',fr:'Que faisons-nous ?',es:'¿Qué hacemos?',sw:'Tunafanya nini?',tw:'Hwɛ sini no',su:'Filimu mato'},
-  sub0:{nl:'Film · 27 sec · met geluid',en:'Film · 27 sec · with sound',fr:'27 s · dessiné · en anglais, texte en français',es:'27 s · dibujado · en inglés, texto en español',sw:'Sekunde 27 · imechorwa · kwa Kiingereza, maandishi ya Kiswahili',tw:'Sekunde 27 · nne ka ho · wɔ Borɔfo mu',su:'27 s · nun xui · Angle xui'},
+  sub:{nl:'Film · 27 sec · met geluid',en:'Film · 27 sec · with sound',fr:'27 s · dessiné · en anglais, texte en français',es:'27 s · dibujado · en inglés, texto en español',sw:'Sekunde 27 · imechorwa · kwa Kiingereza, maandishi ya Kiswahili',tw:'Sekunde 27 · nne ka ho · wɔ Borɔfo mu',su:'27 s · nun xui · Angle xui'},
   sub2:{nl:'Film · 52 sec · straatgeluid',en:'Film · 52 sec · street sound',fr:'52 s · son de la rue · texte en français',es:'52 s · sonido de calle · texto en español',sw:'Sekunde 52 · sauti ya mtaa · Kiswahili',tw:'Sekunde 52 · abɔnten nne',su:'52 s · kira xui'},
   geld:{nl:'Betaalde taken',en:'Paid tasks',fr:'Tâches payées',es:'Tareas pagadas',sw:'Kazi zenye malipo',tw:'Nya sika',su:'Kɔbiri sɔtɔ'},
   geef:{nl:'Doneren',en:'Donate',fr:'Faire un don',es:'Donar',sw:'Changia',tw:'Ma akyɛdeɛ',su:'Kɔbiri fi'},
@@ -11446,7 +11446,7 @@ html body:not(.hf-meer) .book>#tourbtn,html body:not(.hf-meer) .book>#story7btn,
   var kb=b===1?(avond?415:840):b===2?685:347;
   var eenheid={nl:'kB',fr:'ko',es:'kB'}[l]||'kB';
   return {pad:['film/eerste-indruk.html','film/index.html','film/straat.html'][b],
-          sub:b===2?t('sub2'):t('sub0').replace('27',duur),grootte:kb+' '+eenheid};
+          sub:b===2?t('sub2'):t('sub').replace('27',duur),grootte:kb+' '+eenheid};
  }
  var ST=[['kumasi','Kumasi (Ghana)','Kumasi (Ghana)'],['kitale','Kitale (Kenia)','Kitale (Kenya)'],['conakry','Conakry (Guinee)','Conakry (Guinea)'],['dakar','Dakar (Senegal)','Dakar (Senegal)'],['lagos','Lagos (Nigeria)','Lagos (Nigeria)'],['nairobi','Nairobi (Kenia)','Nairobi (Kenya)'],['kampala','Kampala (Oeganda)','Kampala (Uganda)'],['kigali','Kigali (Rwanda)','Kigali (Rwanda)']];
  function weet(){ var r='',ok=false; try{ r=sessionStorage.getItem('he_regio2')||''; ok=sessionStorage.getItem('he_stad_gekozen')==='1'; }catch(e){} if(r==='nl') return 'nl'; var b=document.querySelector('#cityseg button[aria-pressed="true"]'); return r==='af'&&ok&&b?(b.dataset.c||''):''; }
@@ -11510,9 +11510,10 @@ html body:not(.hf-meer) .book>#tourbtn,html body:not(.hf-meer) .book>#story7btn,
   var ld=!!(window.HE_PROFIEL&&window.HE_PROFIEL.weinig&&window.HE_PROFIEL.weinig());
   var beurt=filmBeurt(), info=filmInfo(beurt);
   var k=L()+nl+gez+ld+beurt+info.grootte+info.sub; if(k===vorig&&h.firstChild) return; vorig=k;
-  var grootte=' (~'+info.grootte+')';
-  h.innerHTML='<button type="button" id="filmbtn"><span class="fdoek" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z" fill="#e0a019" stroke="#1d2433" stroke-width="1.5" stroke-linejoin="round"/></svg></span><span><b>'+t('kijk')+'</b><small>'+info.sub+grootte+'</small></span>'+(ld?'':'<img class="fbeeld" src="film/kaart/wat-beeld.webp?v=0.452" alt="" width="165" height="165">')+(gez?'<i class="fgez" aria-hidden="true"></i>':'')+'</button>'
+  var mb=' (~'+info.grootte+')';
+  h.innerHTML='<button type="button" id="filmbtn"><span class="fdoek" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z" fill="#e0a019" stroke="#1d2433" stroke-width="1.5" stroke-linejoin="round"/></svg></span><span><b>'+t('kijk')+'</b><small>'+t('sub')+mb+'</small></span>'+(ld?'':'<img class="fbeeld" src="film/kaart/wat-beeld.webp?v=0.452" alt="" width="165" height="165">')+(gez?'<i class="fgez" aria-hidden="true"></i>':'')+'</button>'
    +'<div class="rij"><button type="button" class="s3 geld" data-s3="'+(nl?'geef':'geld')+'">'+IC[nl?'geef':'geld']+'<span>'+t(nl?'geef':'geld')+'</span></button><button type="button" class="s3" data-s3="rond">'+IC.rond+'<span>'+t('rond')+'</span></button></div><button type="button" class="s3 klein" data-s3="spel">'+IC.spel+'<span>'+t('spel')+'</span></button>'; /* 0.405 (John 27-12): spel niet naast geld */
+  h.querySelector('#filmbtn small').textContent=info.sub+mb;
   h.querySelector('#filmbtn').onclick=function(){ window.__filmOp=true; if(R()&&!R().busy()) R().push('film'); window.__openFilm(true); window.__filmOp=false; };
   h.querySelectorAll('[data-s3]').forEach(function(b){ b.onclick=function(){ var d=b.getAttribute('data-s3'); if(d==='rond'){ window.__hfOpen('meer'); return; } if(d==='geef'){ R().push('donate'); R().apply('donate'); return; } var x=document.getElementById(d==='spel'?'escapebtn':'r2werk'); if(x) x.click(); }; });
  }
