@@ -57,13 +57,13 @@ window.HE_POSTS = [
     soort: 'film',
     svg: 'film',
     cat: 'john',
-    kop: { nl: 'Wat doen wij? In 1 minuut', en: 'What do we do? In 1 minute' },
+    kop: { nl: 'Wat doen wij?', en: 'What do we do?' },
     tekst: function(d, l) {
       return l === 'nl'
         ? 'Ik ben John. Ik wil samen met mensen in ' + d.stedenAantal + ' steden machines op zonnestroom bouwen. Kijk je even mee?'
         : 'I am John. I want to build solar-powered machines together with people in ' + d.stedenAantal + ' cities. Will you have a look?';
     },
-    knop: { nl: 'Start de film (~1,2 MB)', en: 'Start the film (~1.2 MB)' },
+    knop: { nl: 'Start de film', en: 'Start the film' },
     naar: '#film'
   },
   {

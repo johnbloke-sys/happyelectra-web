@@ -381,7 +381,7 @@
           + '</svg>';
 
       case 'film':
-        return '<svg viewBox="0 0 480 260" role="img" aria-label="1 minute film">'
+        return '<svg viewBox="0 0 480 260" role="img" aria-label="Film">'
           + bgNavy
           + '<rect x="0" y="182" width="480" height="78" fill="#8a5a3a"/>'
           + '<circle cx="390" cy="64" r="34" fill="#e0a019"/>'
@@ -391,8 +391,6 @@
           + '<path d="M308 124l67-30 67 30z" fill="#2a78d6" stroke="#1d2433" stroke-width="3"/>'
           + '<circle cx="240" cy="126" r="46" fill="#e0a019" stroke="#ffffff" stroke-width="5"/>'
           + '<path d="M228 104l38 22-38 22z" fill="#1b2350"/>'
-          + '<rect x="168" y="198" width="144" height="32" rx="16" fill="#1b2350" stroke="#ffd34d" stroke-width="2"/>'
-          + '<text x="240" y="219" text-anchor="middle" fill="#ffd34d" font-family="system-ui,sans-serif" font-weight="800" font-size="15">' + esc(pl === 'nl' ? '1 minuut' : '1 minute') + '</text>'
           + '</svg>';
 
       case 'naaien':
