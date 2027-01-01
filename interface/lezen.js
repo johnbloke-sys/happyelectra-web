@@ -88,6 +88,7 @@ window.HE_WAS={B:B,K:K,P:P,calc:calc};
 const BASE=calc(Object.assign({},ST));
 
 function amt(keys){ keys=[].concat(keys); const b=keys.reduce((s,k)=>s+bw(k),0), lo=keys.every(k=>bwL(k)!=null)?keys.reduce((s,k)=>s+bwL(k),0):null, hi=keys.every(k=>bwH(k)!=null)?keys.reduce((s,k)=>s+bwH(k),0):null;
+  if(!b && !lo && !hi) return null;
   return eur(b/K)+((lo!=null&&hi!=null)?' ('+eur(lo/K)+' '+adT('tot','to')+' '+eur(hi/K)+')':''); }
 function bars(rows,unit){ const mx=Math.max(...rows.map(r=>Math.abs(r[1])))||1;
   return '<div class="adbars" role="img" aria-label="'+rows.map(r=>r[0]+": "+(unit?unit(r[1]):r[1])).join("; ")+'">'+rows.map((r,i)=>'<div class="adbr"><span class="adbl">'+r[0]+'</span><span class="adbt"><span class="adbf" style="width:'+Math.max(2,Math.round(Math.abs(r[1])/mx*100))+'%;background:var(--s'+((i%7)+1)+')"></span></span><span class="adbv">'+(unit?unit(r[1]):r[1])+'</span></div>').join("")+'</div>'; }
@@ -252,7 +253,7 @@ function oordeel(R){
     '<small>'+adT("Het model blijft alleen bestaan als de binnenplaats, de families en de partners er alle drie op vooruitgaan, en de financiering klopt. Draai aan een knop in de hoofdstukken hieronder, dan zie je hier een andere uitkomst.","The model only keeps going if the compound, the families and the partners all benefit, and the funding works. Move a slider in the chapters below and this verdict changes with it.")+'</small></details>'; }
 
 function html(){ const R=calc(ST);
-  function grpMeer(titel,items){ return '<details class="adgrp"><summary>'+titel+' ('+items.length+')</summary><div class="admeerb">'+items.map(it=>'<div class="adrow"><b>'+it[0]+'</b>'+(it[2]?' <span class="adamt">'+it[2]+'</span>':'')+'<br>'+it[1]+(it[3]?'<br><small>'+adT("Zekerheid: ","Certainty: ")+it[3]+'</small>':'')+'</div>').join("")+'</div></details>'; }
+  function grpMeer(titel,items){ items=items.filter(it=>it[2]!==null); return '<details class="adgrp"><summary>'+titel+' ('+items.length+')</summary><div class="admeerb">'+items.map(it=>'<div class="adrow"><b>'+it[0]+'</b>'+(it[2]?' <span class="adamt">'+it[2]+'</span>':'')+'<br>'+it[1]+(it[3]?'<br><small>'+adT("Zekerheid: ","Certainty: ")+it[3]+'</small>':'')+'</div>').join("")+'</div></details>'; }
   const b1=blok(1,
     adT("Het begint klein: een Natte Kleding Pers","It starts small: a Wet Clothes Press"),
     adT("Op een binnenplaats in Kumasi wringen twee wasvrouwen de was met de hand. Met een Natte Kleding Pers moet dat lichter worden, en dan droogt de was ook sneller.","In a compound in Kumasi two washerwomen wring laundry by hand. A Wet Clothes Press should make that lighter, and then the laundry also dries faster."),
@@ -299,7 +300,7 @@ grpMeer(adT("2. Zon en stroom","2. Sun and power"),[
 [adT("Laadregelaar, relais en dioden","Charge controller, relay and diodes"),adT("Laadt de accu's en schakelt de motor veilig, met USB-lader en lamp. Werkt met een "+term("relais","relais")+" en een "+term("diode","diode")+".","Charges the batteries and switches the motor safely, with USB charger and lamp. Uses a "+term("relais","relay")+" and a "+term("diode","diode")+"."),amt("laadregelaar"),adT("prijs gemeten","measured price")],
 [adT("Elektra en veiligheid","Electrics and safety"),adT("Hoofdschakelaar, sleutel, noodstop, zekering, tijdklok, thermostaat, gebruikerskaart met plaatjes en sloten voor paneel en accu's.","Main switch, key, emergency stop, fuse, timer, thermostat, picture user card and locks for panel and batteries."),amt(["veiligheid","thermostaten"]),adT("prijs gemeten; veiligheid aanname","price measured; safety assumption")],
 [adT("Voedingskast met slot","Lockable power box"),adT("De stroomkast met slot staat binnen bij de mama, op een droge plek.", "The locked power box stays indoors at Mama’s home in a dry place."),amt("voedingskast"),adT("aanname; prijs nog navragen","assumption; price still to check")],
-[adT("Tellers en laadstroombegrenzer","Counters and charge current limiter"),adT("Tellers meten hoeveel er is gewassen; de "+term("begrenzer","laadstroombegrenzer")+" beschermt de accu tegen te hoge laadstroom.","Counters measure how much was washed; the "+term("begrenzer","charge current limiter")+" protects the battery from too high a charging current."),amt(["tellers","begrenzer"]),adT("prijs gemeten","measured price")]
+[adT("Laadstroombegrenzer","Charge current limiter"),adT("De "+term("begrenzer","laadstroombegrenzer")+" beschermt de accu tegen te hoge laadstroom.","The "+term("begrenzer","charge current limiter")+" protects the battery from too high a charging current."),amt("begrenzer"),adT("prijs gemeten","measured price")]
 ])+
 grpMeer(adT("3. Ton, frame en aandrijving","3. Drum, frame and drive"),[
 [adT("Laag, gelast frame", "Low welded frame"),adT("We lassen vierkante stalen buizen van 30 × 30 × 2 mm aan elkaar. We zetten het frame met bouten vast in een betonvloer. Een vakman moet de sterkte nog controleren.", "We weld square steel tubes of 30 × 30 × 2 mm together. We bolt the frame to a concrete floor. A specialist still needs to check its strength."),amt("frame"),adT("prijzen van leverancier, nog te controleren","supplier prices, still to check")],

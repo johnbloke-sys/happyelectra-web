@@ -221,3 +221,9 @@ Object.assign(window.__TRL.sw, {
   "Read why": "Soma kwa nini",
   "We design machines for washing, sewing and cooking. We want young adults to rent them out in their own neighbourhoods. First we look for suitable places and test the machines. We say: pay as you use (not PayGo).": "Tunabuni mashine za kufulia, kushona na kupika. Tunataka vijana wazikodishe katika mitaa yao. Kwanza tunatafuta maeneo yanayofaa na kujaribu mashine. Sisi tunasema: unalipa unachotumia (si PayGo)."
 });
+
+Object.assign(window.__TRL.sw, {
+  "Is a family having a hard time? We want to think of a safety net together with the Mama. It does not exist yet.": "Je, familia inapitia wakati mgumu? Tunataka kufikiria wavu wa usalama pamoja na Mama. Bado haupo.",
+  "The washing machine has a new target price of # euros. That is our goal, not proven yet.": "Mashine ya kufua ina bei mpya ya lengo ya euro #. Hilo ni lengo letu, bado halijathibitishwa.",
+  "The charge current limiter protects the battery from too high a charging current.": "Kidhibiti cha mkondo wa kuchaji hulinda betri dhidi ya mkondo wa kuchaji ulio juu sana."
+});

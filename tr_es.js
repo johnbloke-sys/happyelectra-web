@@ -220,3 +220,9 @@ Object.assign(window.__TRL.es, {
   "Read why": "Leer por qué",
   "We design machines for washing, sewing and cooking. We want young adults to rent them out in their own neighbourhoods. First we look for suitable places and test the machines. We say: pay as you use (not PayGo).": "Diseñamos máquinas para lavar, coser y cocinar. Queremos que jóvenes adultos las alquilen en sus propios barrios. Primero buscamos lugares adecuados y probamos las máquinas. Nosotros decimos: pagas lo que usas (no PayGo)."
 });
+
+Object.assign(window.__TRL.es, {
+  "Is a family having a hard time? We want to think of a safety net together with the Mama. It does not exist yet.": "¿Una familia está pasando un mal momento? Queremos pensar en una red de seguridad junto con la Mama. Todavía no existe.",
+  "The washing machine has a new target price of # euros. That is our goal, not proven yet.": "La lavadora tiene un nuevo precio objetivo de # euros. Es nuestro objetivo, aún no demostrado.",
+  "The charge current limiter protects the battery from too high a charging current.": "El limitador de corriente de carga protege la batería contra una corriente de carga demasiado alta."
+});
