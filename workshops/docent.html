@@ -69,15 +69,15 @@ if(steden && (stad==='nl'||Object.hasOwn(steden,stad)) && stad!=='kumasi'){
  const bedrag=v=>prijs(v).toLocaleString(['nl','en','fr','sw','es'].includes(l)?l:'en');
  const bereik=c.naam+' · '+c.munt+' '+bedrag(10)+'–'+bedrag(50);
  const kosten=document.querySelectorAll('.kosten');
- const en=' per lesson. Estimate converted from Ghana. Not tested yet. Tell us what you really paid.';
+ const en=' per lesson. Estimate. Not tested yet. Tell us what you really paid.';
  const uitleg={
-   fr:' par leçon. Estimation convertie à partir des prix du Ghana. Pas encore testée. Indiquez-nous le prix payé.',
-   es:' por clase. Estimación convertida a partir de los precios de Ghana. Aún sin probar. Cuéntanos cuánto pagaste.',
-   sw:' kwa somo. Makadirio yamebadilishwa kutoka bei za Ghana. Bado hatujajaribu. Tuambie ulilipa kiasi gani.'
+   fr:' par leçon. Estimation. Pas encore testée. Indiquez-nous le prix payé.',
+   es:' por clase. Estimación. Aún sin probar. Cuéntanos cuánto pagaste.',
+   sw:' kwa somo. Haya ni makadirio. Bado hatujajaribu. Tuambie ulilipa kiasi gani.'
  };
  kosten[0].textContent=bereik+(Object.hasOwn(uitleg,l)?uitleg[l]:en);
  document.querySelector('[data-l="en"]').addEventListener('click',()=>{kosten[0].textContent=bereik+en;});
- kosten[1].textContent=bereik+' per les. Schatting, omgerekend vanuit Ghana. Nog niet getest. Vertel ons wat je echt betaalde.';
+ kosten[1].textContent=bereik+' per les. Schatting. Nog niet getest. Vertel ons wat je echt betaalde.';
 }
 var q=new URLSearchParams(location.search).get('lang')||'';if(!q)try{q=localStorage.getItem('he_lang')||''}catch(e){}z(q==='nl'?'nl':'en');
 document.querySelectorAll('[data-l]').forEach(function(b){b.onclick=function(){z(b.dataset.l)}});document.getElementById('pr').onclick=function(){print()}})();
