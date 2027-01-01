@@ -13,9 +13,9 @@ function litres(D,L,A,deg) {
 function model(short,k){
   const pick=(a,b,c)=>[a,b,c][k];
   // 02.34 rows 7–14. Tolerances are scenarios, not measurements.
-  const D=(short?.57:.48)+(k-1)*.005, L=(short?.52:.75)+(k-1)*.005;
-  const A=(short?.40:.34)-(k-1)*.005, wall=short?pick(4,5,6):pick(3,4,5);
-  const B=D+.002*wall, empty=short?pick(5,6,7):pick(4,4.5,5);
+  const D=(short ? 0.57:.48)+(k-1)*.005, L=(short ? 0.52:.75)+(k-1)*.005;
+  const A=(short ? 0.40:.34)-(k-1)*.005, wall=short ? pick(4,5,6):pick(3,4,5);
+  const B=D+.002*wall, empty=short ? pick(5,6,7):pick(4,4.5,5);
   const water={};
   for(const angle of [10,15,20,25,30])water[angle+'°']=litres(D,L,A,angle);
   const theta=Math.PI/9, c=Math.cos(theta), s=Math.sin(theta), g=9.81;
@@ -28,7 +28,7 @@ function model(short,k){
   const start=F+m*v/pick(4,3,2), grip=pick(.15,.3,.45)*150;
   const eta=pick(.75,.65,.55), P=F*v, peak=start*v;
   const Wh=P/eta*pick(20,30,45)/60, solar=200*pick(4,5,6)*.7;
-  const span=short?.69:.59, base=short?.45:.67;
+  const span=short ? 0.69:.59, base=short ? 0.45:.67;
   const beam=normal/2, W=(30**4-26**4)/180;
   const steel=2*(span+base+.2885+.445)+8*.003;
   // Illustrative free ring: opposed point forces, small deflections, mm and N.
@@ -36,7 +36,7 @@ function model(short,k){
   const oval=(Math.PI/4-.5)*normal/4*R**3/(pick(1200,900,600)*I);
   const pitch=pick(120,100,80);
   const work=.579484153742414+1.2643290627107215+4.804450438300742+.9658069229040235;
-  const drum=12.811867835468645, freight=4.615384615384615, stock=pick(5.5,7.5,10);
+  const drum=short ? pick(33000,37000,45000)/1483 : 12.811867835468645, freight=4.615384615384615, stock=pick(5.5,7.5,10);
   return {D:D*1000,B:B*1000,A:A*1000,L:L*1000,wall,empty,wet,fill,m,
     volume:Math.PI*D*D*L*250,...water,wheel,ratio,rpm,v,critical,
     fraction:rpm/critical*100,roll,F,start,grip,margin:grip-start,
@@ -44,10 +44,10 @@ function model(short,k){
     Wh,battery:Math.floor(24*9*.5/Wh),solar,cycles:Math.floor(solar/Wh),
     roller:normal/4,beam,stress:beam*span*1000/4/W,axial,slide:axial/normal,
     tip:m*g*Math.min(base,span+.06)/2/.9,steel,total:steel+1+.5+6*.003,
-    oval:short?oval:null,bolts:short?Math.ceil(Math.PI*D*1000/pitch):null,
+    oval:short ? oval:null,bolts:short ? Math.ceil(Math.PI*D*1000/pitch):null,
     drop:100*(L*s+(D-A)*c/2),reach:100*Math.hypot(L,(D-A)/2),
-    work,drum:short?null:drum,stock,freight:short?null:freight,
-    subtotal:short?null:work+drum+stock+freight};
+    work,drum,stock,freight:short ? null:freight,
+    subtotal:work+drum+stock+(short ? 0:freight)};
 }
 const drums=[false,true].map(short=>[0,1,2].map(k=>model(short,k)));
 if(typeof module!=='undefined'){

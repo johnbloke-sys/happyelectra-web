@@ -66,6 +66,8 @@ function toon() {
  kop.focus({preventScroll:true});
  window.scrollTo(0,0);
  if (!stap) {
+  const link = voeg(artikel,'a',['Vergelijk de twee wastonnen','Compare the two washing drums','Comparer les deux tambours','Compara los dos tambores','Linganisha mapipa mawili ya kufulia'][i],'model');
+  link.href = 'ton.html?lang='+lang;
   const groep = voeg(artikel,'div','','keuzes');
   vragen.forEach((v,n) => {
    const b = knop(groep,'',()=>openVraag(n));
@@ -140,12 +142,7 @@ async function zend(rol,melding) {
  knoppen.forEach(b=>b.disabled=true);
  id ||= Array.from(crypto.getRandomValues(new Uint8Array(8)),v=>v.toString(16).padStart(2,'0')).join('');
  try {
-  if (!navigator.onLine) throw Error();
-  const r = await fetch('../wash/feedback.php',{
-   method:'POST', headers:{'Content-Type':'application/json'}, signal:AbortSignal.timeout(15000),
-   body:JSON.stringify({id,app:'experts',soort:'expert',scherm:'keuze-'+(nr+1),taal:lang,antwoord,rol,tekst})
-  });
-  if (!r.ok || !(await r.json()).ok) throw Error();
+  await stuurAdvies(id,{scherm:'keuze-'+(nr+1),antwoord,rol,tekst});
   tekst = '';
   stap = 9;
   toon();
@@ -154,4 +151,12 @@ async function zend(rol,melding) {
   knoppen.forEach(b=>b.disabled=false);
  } finally { bezig=false; }
 }
-lijst();
+async function stuurAdvies(id,gegevens) {
+  if (!navigator.onLine) throw Error();
+  const r = await fetch('../wash/feedback.php',{
+   method:'POST', headers:{'Content-Type':'application/json'}, signal:AbortSignal.timeout(15000),
+   body:JSON.stringify({id,app:'experts',soort:'expert',taal:lang,...gegevens})
+  });
+  if (!r.ok || !(await r.json()).ok) throw Error();
+}
+if (!document.querySelector('#ton')) lijst();
