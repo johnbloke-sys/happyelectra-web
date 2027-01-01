@@ -49,11 +49,33 @@ function openTeam(l,code){
       document.querySelectorAll('.he-contact-card a.heci').forEach(a=>info.append(a.cloneNode(true)));
       return;
     }
-    info.append(maak('p',naam+(nl?' is een computer, geen mens. Typen of inspreken mag. Het is gratis, je gebruikt alleen je internet. Je naam bewaren wij niet. Je hebt Telegram nodig.':' is a computer, not a person. Type or record your question. It’s free apart from internet use. We don’t keep your name. You need Telegram.')));
+    const eerste=maak('p',naam+(nl?' is een computer, geen mens.':' is a computer, not a person.'));
+    const lijst=maak('ul');
+    const regels=nl?[
+      'Meer mogelijk: typen, inspreken, knoppen en tekeningen.',
+      'Gratis: je gebruikt alleen je internet.',
+      'Je nummer blijft van jou: '+naam+' ziet je telefoonnummer niet. Je naam bewaren wij niet.',
+      'Let op: stuur nooit een wachtwoord, pincode of code.'
+    ]:[
+      'You can do more: type, speak, use buttons and get drawings.',
+      'Free: you only use your internet.',
+      'Your number stays yours: '+naam+' can’t see your phone number. We don’t keep your name.',
+      'Careful: never send a password, PIN or code.'
+    ];
+    regels.forEach(regel=>lijst.append(maak('li',regel)));
+    info.append(eerste,maak('strong',nl?'Waarom Telegram?':'Why Telegram?'),lijst);
     const link=maak('a','Open '+naam+' in Telegram');
     link.href='https://t.me/'+bot+'?start='+(naam==='Kofi'?'1-'+l+'-geen-kofi-0':code);
     link.target='_blank'; link.rel='noopener'; link.className='btn primary';
-    info.append(link);
+    const app=maak('a','telegram.org');
+    app.href='https://telegram.org/apps';
+    app.target='_blank'; app.rel='noopener noreferrer';
+    const hulp=maak('small',nl?'Nog geen Telegram? Haal de app gratis op ':'No Telegram yet? Get the free app at ');
+    hulp.append(app,'.');
+    info.append(link,hulp);
+    if(link.getBoundingClientRect().bottom>d.getBoundingClientRect().bottom-d.clientTop){
+      eerste.after(link,hulp);
+    }
   }
   const groep=maak('div');
   groep.className='teamleden';
@@ -71,8 +93,8 @@ function openTeam(l,code){
     };
     groep.append(b);
   });
-  d.append(groep,info); toon('Ama');
-  document.body.append(d); d.showModal();
+  d.append(groep,info);
+  document.body.append(d); d.showModal(); toon('Ama');
 }
 window.HE_TEAM={bot,knop,taak};
 document.addEventListener('DOMContentLoaded',()=>{
@@ -96,6 +118,9 @@ document.addEventListener('DOMContentLoaded',()=>{
     .teamleden small{font-weight:bold;font-size:15px}
 
     #powerteam section{clear:both;line-height:1.45}
+    #powerteam section small{display:block}
+    #powerteam section small a{font-size:inherit;color:inherit}
+    #powerteam ul{padding-left:1.3em;margin:6px 0}
     #powerteam a{display:inline-flex;align-items:center;justify-content:center}
     @media(max-width:620px){
       #powerteam{width:96vw;max-height:96dvh;padding:9px;font-size:15px}

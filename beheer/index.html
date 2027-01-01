@@ -207,6 +207,13 @@ function teken(stil){if(S.bk&&S.sc==="ok"&&S.tab==="ber"){schrijf();return}var y
  nav.hidden=S.sc!=="ok";nav.textContent="";if(S.sc==="ok"){var al=alarmen().filter(function(x){return x.c==="rood"}).length,mt=S.o.taken.filter(function(x){return x.s<2&&!x.f&&x.p===2&&(x.w==="john"||x.w==="samen")}).length,mm=S.o.meld.filter(function(x){return!x.s}).length+(S.o.feedback||[]).filter(function(x){return!x.g}).length+(S.o.verhaal?S.o.verhaal.z:[]).filter(function(x){return!x.g}).length+(S.o.posts?S.o.posts.r:[]).filter(function(x){return x.s==="wacht"}).length+S.o.antw.lijst.filter(function(x){return!x.gezien}).length;
   nav.appendChild(el("div",null,[["nu","zon","Vandaag",al],["taken","taak","Taken",mt],["meld","bel","Binnen",mm],["ber","brief","Berichten",0],["site","site","Website",0]].map(function(n){return el("button",{type:"button","aria-current":S.tab===n[0]&&!S.form?"page":null,on:function(){ga(n[0])}},[ico(n[1]),n[2],n[3]>0&&el("span",{cls:"bol","aria-label":n[3]+" open"},n[3]>99?"99+":n[3])])})))}
  window.scrollTo(0,stil?y:0)}
+function gaNaarSiteVak(id){
+ ga("site");
+ const vak=document.getElementById(id);
+ if(!vak)return;
+ vak.focus({preventScroll:true});
+ vak.scrollIntoView({behavior:"instant",block:"start"})
+}
 function ga(t){S.nk=null;S.wk="";S.kr=false;S.krz="";S.tab=t;S.open="";S.form=null;S.plak=false;S.melding="";teken()}
 function kaart(id,c,num,t,sub,k,links){var o=S.open===id;return el("article",{cls:"tticket "+c},[el("div",{style:"display:flex;align-items:stretch"},[links&&el("div",{cls:"vrij"},links),el("button",{type:"button",cls:"trow","aria-expanded":String(o),on:function(){S.open=o?"":id;if(k.open&&!o)k.open();teken(true)}},[num&&el("span",{cls:"tnum"},num),el("span",{cls:"ti"},[t,sub&&el("small",null,sub)]),el("span",{"aria-hidden":"true"},o?"▲":"▼")])]),o&&el("div",{cls:"tbody"},typeof k==="function"?k():k)])}
 var NIV=["Laag","Middel","Hoog"];
@@ -224,7 +231,7 @@ function nuScherm(){var o=S.o,u=new Date().getHours(),al=alarmen(),d=new Date(),
   el("h2",null,[ico("taak"),"Jouw map met Claude"]),el("div",{cls:"wkk"},[["taken","Open taken",wkOpen().length+" open"],["vgl","Oud en nieuw",vgOpen().length?vgOpen().length+" te bekijken":"Klaar"],["per","Regelmatig doen",perAan().length?perAan().length+" aan de beurt":"Alles gedaan"],["crit","Regels","Afgesproken"]].map(function(x){return el("button",{type:"button",on:function(){wkGa(x[0])}},[el("b",null,x[1]),el("span",null,x[2])])})),
   el("h2",null,[ico("taak"),"Eerst doen"]),mijn.length?el("div",{cls:"tboard"},mijn.slice(0,3).map(taakKaart)):p("Je hebt geen open taken."),
   el("div",{cls:"tact"},[btn("Nieuwe taak",nieuw,"geel","plus"),mijn.length>3&&btn("Alle "+mijn.length+" taken",function(){ga("taken")})]),
-  el("h2",null,"Samen beter"),el("div",{cls:"tact"},[btn("Teksten nakijken · "+(nkOpen().length||"klaar"),function(){S.nk=nkEerste();S.nka=false;S.melding="";teken()},nkOpen().length?"geel":"","taak"),btn("De kring"+(krOpen()?" · "+krOpen():""),function(){S.kr=true;S.open="";S.melding="";teken()}),btn("Bots en kosten",function(){ga("site");const vak=document.getElementById("botkosten");if(vak){vak.focus();vak.scrollIntoView({block:"start"})}}),btn("Ama en Kofi testen",function(){ga("site");setTimeout(function(){var kop=document.getElementById("ak-proef-blok");if(kop){kop.scrollIntoView({behavior:"smooth",block:"start"});kop.focus&&kop.focus()}},50)},null,"taak"),el("a",{cls:"btn",href:"kaartjes.html"},"Kaartjes printen")]),
+  el("h2",null,"Samen beter"),el("div",{cls:"tact"},[btn("Teksten nakijken · "+(nkOpen().length||"klaar"),function(){S.nk=nkEerste();S.nka=false;S.melding="";teken()},nkOpen().length?"geel":"","taak"),btn("De kring"+(krOpen()?" · "+krOpen():""),function(){S.kr=true;S.open="";S.melding="";teken()}),btn("Bots en kosten",function(){gaNaarSiteVak("botkosten")}),btn("Ama en Kofi testen",function(){gaNaarSiteVak("ak-proef-blok")},null,"taak"),el("a",{cls:"btn",href:"kaartjes.html"},"Kaartjes printen")]),
   el("h2",null,"In het kort"),el("div",{cls:"som"},[[b,"keer geopend vandaag","site"],[o.antw.week,"antwoorden in 7 dagen","meld"],[o.lopers.n,"hardlopers deze week","meld"],[mijn.length,"open taken voor jou","taken"]].map(function(x){return el("button",{type:"button",on:function(){ga(x[2])}},[el("b",null,x[0]),el("span",null,x[1])])})),
   orj.length?vouw("let",tel(orj,"Punt om op te letten","Punten om op te letten"),namen(orj),rij(orj),"","slot"):!ro.length&&p("Alles is rustig. Er zijn geen alarmen of meldingen.")]}
 function sorteer(l){return l.slice().sort(function(a,b){return(b.f?0:b.p)-(a.f?0:a.p)||(a.r||999)-(b.r||999)||(b.s===1)-(a.s===1)||a.m-b.m})}
@@ -719,13 +726,12 @@ function akProefVak(){var d=S.o.akp;if(!d)return p("Nu niet te lezen.");var pr=d
  }
  o.push(el("h3",{id:"akp-stap1",style:"margin:4px 0 6px;font-size:16px"},"Stap 1 · Kies de manier"));
  o.push(el("div",null,[
-  p("Manier voor deze proef (bezoekers merken hier niets van):","klein"),
   el("div",{cls:"tact"},[
-   btn((!pz?"✓ ":"")+"Proef: oude manier",function(){S.proefzuinig=false;teken(true)},!pz?"geel":null,null,loopt),
-   btn((pz?"✓ ":"")+"Proef: zuinige manier",function(){S.proefzuinig=true;teken(true)},pz?"geel":null,null,loopt)
+   btn((!pz?"✓ ":"")+"Oude manier",function(){S.proefzuinig=false;teken(true)},!pz?"geel":null,null,loopt),
+   btn((pz?"✓ ":"")+"Zuinige manier",function(){S.proefzuinig=true;teken(true)},pz?"geel":null,null,loopt)
   ])
  ]));
- o.push(akModelKies(true));
+
  o.push(el("h3",{style:"margin:14px 0 6px;font-size:16px"},"Stap 2 · Kies de proef"));
  if(loopt)o.push(p("Er loopt nu een proef: eerst stoppen of wachten.","klein"));
  o.push(el("div",{cls:"tact"},[
@@ -735,6 +741,7 @@ function akProefVak(){var d=S.o.akp;if(!d)return p("Nu niet te lezen.");var pr=d
   d.kennis_vragen>0&&btn("Kennisproef",function(){akpStart("kennis")},null,null,loopt),
   loopt&&btn("Stop",akpStop,"rood")
  ]));
+ o.push(vouw("akpmodel","Model voor deze proef",gekozenModel,[akModelKies(true)]));
  o.push(el("h3",{style:"margin:14px 0 6px;font-size:16px"},"Stap 3 · Kopieer de uitslag"));
  o.push(el("div",{cls:"tact"},[
   btn("Kopieer uitslag",function(){akpKopieer(pr)},pr&&pr.uitslag&&pr.uitslag.length>0?"geel":null,null,!(pr&&pr.uitslag&&pr.uitslag.length>0))

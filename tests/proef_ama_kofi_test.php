@@ -82,6 +82,10 @@ foreach (['"Manier: "', '"Model: "', '"Datum: "', '"Uitslag: "', '"Kosten: "', '
   t(strpos($beh, $veld) !== false, 'gekopieerde uitslag mist ' . $veld);
 }
 t(strpos($beh, '"Ama en Kofi testen"') !== false && strpos($beh, 'id:"ak-proef-blok"') !== false, 'snelknop Ama en Kofi testen op beginscherm');
+foreach (['botkosten','ak-proef-blok'] as $vak) {
+  t(str_contains($beh, 'gaNaarSiteVak("' . $vak . '")'), 'direct naar ' . $vak);
+}
+t(strpos($beh, 'btn("Snelle proef"') < strpos($beh, 'vouw("akpmodel"'), 'model onder de proefknoppen');
 // 98. De twee verwijzingen naar Ama hierboven waren proefantwoorden zonder AI.
 $grafiek = ak_kosten()['grafiek'];
 $nu = end($grafiek)['delen']['testen'];
