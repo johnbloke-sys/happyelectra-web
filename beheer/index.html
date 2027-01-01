@@ -486,22 +486,28 @@ function waarde(w){w=String(w);var f=/^https:\/\/happyelectra\.africa\/wash\/fot
 function inhoud(d){var l=[];Object.keys(d).forEach(function(k){if(k==="antwoorden"||d[k]===""||d[k]===null||typeof d[k]==="object"||/^(id|versie|start|einde|status)$/.test(k))return;l.push([k,d[k]])});(Array.isArray(d.antwoorden)?d.antwoorden:[]).forEach(function(a){if(a&&typeof a==="object")l.push([a.rij?"Vraag "+a.rij:"Antwoord",a.antwoord===null||a.antwoord===undefined?"":typeof a.antwoord==="object"?JSON.stringify(a.antwoord):a.antwoord])});return el("ul",{cls:"lijst"},l.map(function(x){return el("li",null,[el("span",{cls:"klein",style:"flex:0 0 32%"},x[0]),el("span",{style:"flex:1"},waarde(x[1]))])}))}
 /* ---------- Ama en Kofi automatisch testen (opdracht 67, aparte opslag, één voor één) ---------- */
 var AKPS=[["ama_warm","Ama warm"],["ama_direct","Ama direct"],["kofi_warm","Kofi warm"],["kofi_direct","Kofi direct"]];
-function akpStart(modus){if(S.akpLoop)return;S.akpLoop=true;S.akpStop=false;S.akpFout="";S.akpMsg="";teken(true);
- api({act:"ak_proef",wat:"start",modus:modus,model:S.proefmodel||S.o.ak.model},function(r){if(!r.ok){S.akpLoop=false;S.akpFout=ft(r);teken(true);return}
+var akpWake=null;
+function akpWakeAan(){try{if(navigator.wakeLock&&navigator.wakeLock.request&&!akpWake){navigator.wakeLock.request("screen").then(function(w){akpWake=w;w.addEventListener("release",function(){akpWake=null})},function(){})}}catch(e){}}
+function akpWakeUit(){try{if(akpWake){akpWake.release();akpWake=null}}catch(e){}}
+function akpOpenProef(pr){return!!(pr&&!pr.klaar&&pr.nu<pr.totaal&&pr.gc<pr.max_gc)}
+function akpVerder(id){if(S.akpLoop)return;S.akpLoop=true;S.akpStop=false;S.akpFout="";S.akpMsg="";akpWakeAan();teken(true);akpVolgende(id)}
+function akpStart(modus){if(S.akpLoop)return;S.akpLoop=true;S.akpStop=false;S.akpFout="";S.akpMsg="";akpWakeAan();teken(true);
+ api({act:"ak_proef",wat:"start",modus:modus,model:S.proefmodel||S.o.ak.model},function(r){if(!r.ok){S.akpLoop=false;akpWakeUit();S.akpFout=ft(r);teken(true);return}
   if(!S.o.akp)S.o.akp={};S.o.akp.proef=r.proef;teken(true);akpVolgende(r.proef.id)})}
 /* 0.428: een stap stelt 5 vragen na elkaar aan Google. Duurt dat langer dan de browser wacht, dan werkt de server door. Kijk dan elke 5 seconden of de stap klaar is, hooguit 4 minuten. */
 function akpStap(id,cb){var P=S.o&&S.o.akp&&S.o.akp.proef,oud=P&&P.id===id?P.nu:0,tot=Date.now()+240000;
  function kijk(){setTimeout(function(){api({act:"ak_proef",wat:"status"},function(r){var q=r.ok&&r.akp&&r.akp.proef;
   if(q&&q.id!==id)return cb({ok:false,fout:"weg"});if(q&&(q.nu>oud||q.klaar||q.gestopt))return cb({ok:true,proef:q});
   if(Date.now()>tot)return cb({ok:false,fout:"net"});kijk()})},5000)}
- api({act:"ak_proef",wat:"stap",id:id},function(r){if(!r.ok&&(r.fout==="net"||r.fout==="storing"))kijk();else cb(r)})}
-function akpVolgende(id){if(!S.akpLoop||S.akpStop){api({act:"ak_proef",wat:"stop"},function(r){S.akpLoop=false;S.akpStop=false;if(r.ok&&S.o&&S.o.akp)S.o.akp.proef=r.proef;teken(true)});return}
- akpStap(id,function(r){if(!r.ok){S.akpLoop=false;S.akpFout=ft(r);teken(true);return}
+ api({act:"ak_proef",wat:"stap",id:id},function(r){if((!r.ok&&(r.fout==="net"||r.fout==="storing"))||(r.ok&&r.bezig))kijk();else cb(r)})}
+function akpVolgende(id){if(!S.akpLoop||S.akpStop){api({act:"ak_proef",wat:"stop"},function(r){S.akpLoop=false;S.akpStop=false;akpWakeUit();if(r.ok&&S.o&&S.o.akp)S.o.akp.proef=r.proef;teken(true)});return}
+ akpStap(id,function(r){if(!r.ok){S.akpLoop=false;akpWakeUit();S.akpFout=ft(r);teken(true);return}
   if(S.o&&S.o.akp)S.o.akp.proef=r.proef;
-  if(r.proef&&!r.proef.klaar&&!S.akpStop){teken(true);setTimeout(function(){akpVolgende(id)},150)}
-  else if(S.akpStop){api({act:"ak_proef",wat:"stop"},function(r2){S.akpLoop=false;S.akpStop=false;if(r2.ok&&S.o&&S.o.akp)S.o.akp.proef=r2.proef;teken(true)})}
-  else{S.akpLoop=false;teken(true)}})}
+  if(r.proef&&!r.proef.klaar&&!r.proef.gestopt&&!S.akpStop){teken(true);setTimeout(function(){akpVolgende(id)},150)}
+  else if(S.akpStop){api({act:"ak_proef",wat:"stop"},function(r2){S.akpLoop=false;S.akpStop=false;akpWakeUit();if(r2.ok&&S.o&&S.o.akp)S.o.akp.proef=r2.proef;teken(true)})}
+  else{S.akpLoop=false;akpWakeUit();teken(true)}})}
 function akpStop(){if(!S.akpLoop)return;S.akpStop=true;S.akpMsg="Stopt na deze vraag…";teken(true)}
+document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible")return;if(S.akpLoop){akpWakeAan();return}var pr=S.o&&S.o.akp&&S.o.akp.proef;if(akpOpenProef(pr)&&!pr.gestopt&&!S.akpStop)akpVerder(pr.id)});
 function akpDrie(id,soort){if(S.akpDrieB)return;S.akpDrieB=true;S.akpFout="";S.akpMsg="";teken(true);
  api({act:"ak_proef",wat:"drie",id:id,soort:soort||"ama_warm"},function(r){S.akpDrieB=false;if(!r.ok)S.akpFout=ft(r);else if(S.o&&S.o.akp)S.o.akp.drie=r.drie;teken(true)})}
 function akpNaam(pr){return ({deel1:"Hele proef deel 1",deel2:"Hele proef deel 2",heel:"Hele proef",kennis:"Kennisproef"})[pr.modus]||"Snelle proef"}
@@ -549,8 +555,10 @@ function akProefVak(){var d=S.o.akp;if(!d)return p("Nu niet te lezen.");var pr=d
  if(d.kennis_vragen)o.push(p("Kennisproef (100 vragen uit opdracht 70): "+d.kennis_vragen+" vragen, maximaal "+d.kennis_google_max+" vragen aan Google (rest wordt direct op eigen woordenlijst gevangen). Geschatte kosten met "+gekozenModel+": ongeveer "+kPrijs+" (schatting, inclusief tweede lezer).","klein"));
  if(!S.akpLoop)o.push(akModelKies(true));
  o.push(p("De tweede lezer gebruikt altijd "+S.o.ak.modellen[1]+".","klein"));
+ if(akpOpenProef(pr)&&!pr.gestopt&&!S.akpLoop&&!S.akpStop&&S.akpAuto!==pr.id){S.akpAuto=pr.id;setTimeout(function(){akpVerder(pr.id)},100)}
  o.push(el("div",{cls:"tact"},[
-  !S.akpLoop&&btn("Snelle proef",function(){akpStart("snel")},"geel"),
+  !S.akpLoop&&akpOpenProef(pr)&&btn("Ga verder",function(){akpVerder(pr.id)},"geel"),
+  !S.akpLoop&&btn("Snelle proef",function(){akpStart("snel")},akpOpenProef(pr)?null:"geel"),
   !S.akpLoop&&btn("Deel 1 · Losse vragen",function(){akpStart("deel1")}),
   !S.akpLoop&&btn("Deel 2 · Gesprekken",function(){akpStart("deel2")}),
   !S.akpLoop&&d.kennis_vragen>0&&btn("Kennisproef",function(){akpStart("kennis")}),
@@ -562,7 +570,8 @@ function akProefVak(){var d=S.o.akp;if(!d)return p("Nu niet te lezen.");var pr=d
   var u=pr.uitslag||[],fout=[],goed=[];
   u.forEach(function(r){if(akpRijStatus(r)==="goed")goed.push(r);else fout.push(r)});
   o.push(p(akSamenvatting(pr)));
-  o.push(p(akpNaam(pr)+" · "+(S.akpLoop?"Bezig: stap "+pr.nu+" van "+pr.totaal+"… ":pr.gestopt?"Gestopt bij stap "+pr.nu+" van "+pr.totaal+". ":"Klaar: "+pr.nu+" van "+pr.totaal+" stappen. ")+pr.gc+" van hooguit "+pr.max_gc+" vragen aan Google. Fout/twijfel: "+fout.length+", goed: "+goed.length+".","klein"));
+  var stTxt=S.akpLoop?"Bezig: stap "+pr.nu+" van "+pr.totaal+"… ":pr.klaar?"Klaar: "+pr.nu+" van "+pr.totaal+" stappen. ":pr.gestopt?"Gestopt · Nog niet klaar, "+pr.nu+" van "+pr.totaal+" stappen. ":"Nog niet klaar, "+pr.nu+" van "+pr.totaal+" stappen. ";
+  o.push(p(akpNaam(pr)+" · "+stTxt+pr.gc+" van hooguit "+pr.max_gc+" vragen aan Google. Fout/twijfel: "+fout.length+", goed: "+goed.length+".","klein"));
   if(fout.length){o.push(el("h2",{style:"margin-top:10px"},"Eerst bekijken: fout en twijfel ("+fout.length+")"));o.push(el("div",{cls:"tboard"},fout.map(akpKaart)))}
   else if(u.length)o.push(p("Geen fouten of twijfelgevallen gevonden."));
   if(goed.length)o.push(vouw("akpgoed","Goede antwoorden ("+goed.length+")","Eerst staan fout en twijfel bovenaan",el("div",{cls:"tboard"},goed.map(akpKaart))));
