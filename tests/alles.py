@@ -154,9 +154,9 @@ def meet(p, plek, woorden):
 
 
 @contextmanager
-def pagina(browser, basis, geval, plaats, taak=False):
+def pagina(browser, basis, geval, plaats, taak=False, touch=False):
     breed, taal, thema, terug = geval
-    ctx = browser.new_context(viewport={'width': breed, 'height': 844}, locale=taal,
+    ctx = browser.new_context(viewport={'width': breed, 'height': 844}, locale=taal, has_touch=touch,
                               color_scheme=thema, service_workers='block')
     ctx.set_default_timeout(3500)
     ctx.set_default_navigation_timeout(10000)  # Alleen laden krijgt extra tijd.
@@ -227,6 +227,59 @@ def schermen(browser, basis, geval, woorden, fotos):
                     p.screenshot(path=fotos / (label+'.png'))
             except Error as e:
                 fout(plek[0], f'{selector} {e}')
+
+
+def aanmelden(browser, basis):
+    plek = 'Aanmelden met een eerder ingevuld antwoord'
+    with pagina(browser, basis, (390, 'nl', 'light', True), [plek], touch=True) as p:
+        p.goto(basis+'/?lang=nl#data-collector/kumasi')
+        p.locator('#rdgo').tap()
+        q = p.locator('#washwrap')
+        # Simuleer een hervatte aanmelding met een bewaard telefoonantwoord.
+        p.evaluate('window.__wash.state().a[22]=0')
+        for nummer, rij in enumerate([14, 21, 22, 23], 1):
+            k = q.locator(f'.knob[data-rij="{rij}"]')
+            k.wait_for()
+            if q.locator('.wprogtop').inner_text().strip() != f'Vraag {nummer}':
+                fout(plek, f'Verwacht vraag {nummer}')
+            if rij == 22:
+                q.locator('.qnavrow button').last.tap()
+            elif rij != 23:
+                k.locator('.opts [aria-pressed]').first.tap()
+
+
+def erftip(browser, basis, breed, hoog, taal):
+    plek = f'Erf-tip {breed}×{hoog} {taal}'
+    with pagina(browser, basis, (breed, taal, 'light', True), [plek], taak=True, touch=True) as p:
+        p.set_viewport_size(dict(width=breed, height=hoog))
+        p.goto(f'{basis}/?lang={taal}#i-am-data-collector/kumasi')
+        p.locator('#rdgo').tap()
+        q = p.locator('#washwrap')
+        def taak(code):
+            q.locator('.trow').filter(has=p.locator('.tcode', has_text=re.compile(code+'$'))).tap()
+        taak('DC-T2')
+        if q.locator('.tstart').count():
+            fout(plek, 'Erf-bezoek open zonder passende tip')
+        taak('DC-T0')
+        omlaag = "window.scrollTo({top:document.body.scrollHeight,behavior:'instant'})"
+        p.evaluate(omlaag)
+        q.locator('.tstart').tap()
+        for rij in [300,301,302,303,304,305,306,307,307.1,307.5,307.6,307.8,308]:
+            k = q.locator(f'.knob[data-rij="{rij}"]')
+            k.wait_for()
+            p.evaluate('new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok())))')
+            maten = k.evaluate("""e=>{
+                const rect=s=>document.querySelector('#washwrap '+s)?.getBoundingClientRect();
+                return [rect('.focusbar').bottom,e.querySelector('.kintro,.ql').getBoundingClientRect().top,
+                    e.querySelector('.ql').getBoundingClientRect().bottom,
+                    Math.min(innerHeight,rect('.qnavrow button')?.top ?? innerHeight)];
+            }""")
+            balk, begin, einde, knop = maten
+            if begin < balk or einde > knop:
+                fout(plek, f'Vraag {rij} buiten beeld {maten}')
+            if rij != 308:
+                p.evaluate(omlaag)
+                k.locator('.opts [aria-pressed]').nth(2 if rij in (303,304,307) else 0).tap()
 
 
 def bezoek(p, stad, foto, woorden, plek):
@@ -557,6 +610,15 @@ def main():
             args=['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1', '--disable-background-networking',
                   '--proxy-server=http://127.0.0.1:1', '--proxy-bypass-list=127.0.0.1'])
         prijsproef(browser, basis)
+        try:
+            aanmelden(browser, basis)
+        except Error as e:
+            fout('Aanmelden', str(e))
+        for breed, hoog, taal in [(360,640,'nl'), (390,844,'en'), (412,915,'fr'), (360,640,'sw'), (390,844,'es')]:
+            try:
+                erftip(browser, basis, breed, hoog, taal)
+            except Error as e:
+                fout(f'Erf-tip {breed} {taal}', str(e))
         rondje(browser, basis, args.snel)
         handproef(browser, basis)
         if not args.snel:
@@ -571,6 +633,8 @@ def main():
             plek = stad + (' met foto' if foto else ' zonder foto')
             with pagina(browser, basis, (390,'nl','light',True), [plek], taak=True) as p:
                 try:
+                    tips = json.dumps([dict(stad=stad, oordeel='past', code='TEST')])
+                    p.add_init_script('localStorage.wash_erftips='+json.dumps(tips))
                     p.goto(f'{basis}/?lang=nl#i-am-data-collector/{stad}')
                     bezoek(p, stad, foto, woorden, plek)
                 except Error as e:
