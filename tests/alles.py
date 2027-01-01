@@ -121,6 +121,28 @@ METING = """() => {
        fouten.push('buiten rand ' + naam(e));
    }
  }
+ if (breedte===1460 && document.querySelector('#start3')?.offsetWidth && !location.hash) {
+   const vakken = document.querySelectorAll('#voorjou,#stijlkaart,#pasaan,#intro,#hep-meer1,#hecontact,.he-contact-card,#heposts,.hep-kaart,.voetregel');
+   for (const e of [...vakken].filter(zichtbaar)) {
+     const r=e.getBoundingClientRect();
+     if (Math.abs(r.left+r.width/2-breedte/2)>2) fouten.push('uit het midden: '+naam(e));
+   }
+   if ([...document.querySelectorAll('a[href*="privacy/"]')].filter(zichtbaar).length!==1)
+     fouten.push('Privacy niet precies één keer zichtbaar');
+   for (const e of document.querySelectorAll('.book :is(div,section,article,details,aside,p)')) {
+     if (!zichtbaar(e) || e.closest('button,a,[role=button]')) continue;
+     const s=getComputedStyle(e);
+     if (s.backgroundColor==='rgba(0, 0, 0, 0)' && !parseFloat(s.borderLeftWidth)) continue;
+     const r=e.getBoundingClientRect(), tekst=document.createRange(), boom=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);
+     for (let n=boom.nextNode(); n; n=boom.nextNode()) {
+       if (!n.data.trim() || n.parentElement.closest('button,a,svg,[role=button]') || !n.parentElement.checkVisibility()) continue;
+       tekst.selectNodeContents(n);
+       if ([...tekst.getClientRects()].some(t=>t.width && Math.min(t.left-r.left,r.right-t.right,t.top-r.top,r.bottom-t.bottom)<12)) {
+         fouten.push('tekst tegen rand: '+naam(e)); break;
+       }
+     }
+   }
+ }
  return [fouten,paneel.innerText,[...paneel.querySelectorAll('a[href]')].filter(zichtbaar).map(a=>a.href)];
 }"""
 
@@ -176,7 +198,7 @@ def pagina(browser, basis, geval, plaats, taak=False, touch=False):
     data = {'electraTheme': thema}
     if terug:
         data.update(wash_visitor_code='"TST1"', he_prof_v1=json.dumps(
-            dict(a=1, n=15, l=2, c=dict(earn=6, prices=4, wash=3, rules=2))))
+            dict(a=1, n=15, l=2, k=dict(prijs=6, lopen=4, eten=3, drie=2))))
     if taak:
         data.update(wash_scoutcode='"TST1"', wash_wijk='"Test"')
     ctx.add_init_script('Object.assign(localStorage,' + json.dumps(data) + ')')
@@ -223,6 +245,15 @@ def schermen(browser, basis, geval, woorden, fotos):
                 meet(p, plek[0], woorden)
                 if naam == 'start' and p.locator('[href*="scenarios"],[data-route*="scenarios"]').count():
                     fout(plek[0], 'ontwerpen staan buiten Wassen op start')
+                if naam == 'start' and breed == 1460:
+                    if terug:
+                        p.locator('#voorjou').wait_for()
+                    meer = p.locator('#hep-meer1')
+                    if meer.is_visible():
+                        meer.click()
+                        p.locator('.he-contact-card').wait_for()
+                        meet(p, plek[0] + '/meer', woorden)
+                        meer.click()
                 if fotos and naam == 'start':
                     p.screenshot(path=fotos / (label+'.png'))
             except Error as e:
