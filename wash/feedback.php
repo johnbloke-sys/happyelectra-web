@@ -43,13 +43,13 @@ $lock = @fopen($dir . '/he_feedback.lock', 'c'); if (!$lock || !flock($lock, LOC
 $db = is_file($file) ? json_decode((string)@file_get_contents($file), true) : ['f' => [], 'r' => []];
 if (!is_array($db) || !isset($db['f']) || !is_array($db['f'])) hf_uit(['ok' => false], 503); // kapot bestand nooit overschrijven
 foreach ($db['f'] as $x) if ($x['i'] === $id) hf_uit(['ok' => true]); // al binnen
-// rem: hooguit 6 per uur per adres en 300 per dag samen; van het adres staat hier alleen een onleesbare code, die na een uur bij het volgende bericht verdwijnt
+// rem: 20 vakadviezen en 6 overige per uur per adres en 300 per dag samen; van het adres staat hier alleen een onleesbare code, die na een uur bij het volgende bericht verdwijnt
 $ip = isset($_SERVER['REMOTE_ADDR']) ? (string)$_SERVER['REMOTE_ADDR'] : ''; if (preg_match('/^(10\.|127\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|::1$|f[cd])/i', $ip) && !empty($_SERVER['HTTP_X_FORWARDED_FOR'])) { $q = array_map('trim', explode(',', (string)$_SERVER['HTTP_X_FORWARDED_FOR'])); $ip = (string)end($q); }
 $nu = time(); $zout = isset($db['z']) && is_string($db['z']) ? $db['z'] : bin2hex(random_bytes(16)); $db['z'] = $zout; $h = hash('sha256', $zout . $ip);
 $db['r'] = array_values(array_filter(isset($db['r']) && is_array($db['r']) ? $db['r'] : [], function ($x) use ($nu) { return $x[0] > $nu - 3600; }));
-$van = 0; foreach ($db['r'] as $x) if ($x[1] === $h) $van++; $dag = 0; foreach ($db['f'] as $x) if ($x['t'] > $nu - 86400) $dag++;
-if ($van >= 6 || $dag >= 300) hf_uit(['ok' => false], 429);
-$db['r'][] = [$nu, $h];
+$van = 0; foreach ($db['r'] as $x) if ($x[1] === $h && ($x[2] ?? false) === $expert) $van++; $dag = 0; foreach ($db['f'] as $x) if ($x['t'] > $nu - 86400) $dag++;
+if ($van >= ($expert ? 20 : 6) || $dag >= 300) hf_uit(['ok' => false], 429);
+$db['r'][] = [$nu, $h, $expert];
 $db['f'] = array_values(array_filter($db['f'], function ($x) use ($nu) { return $x['t'] > $nu - 365 * 86400; }));
 $db['f'][] = ['i' => $id, 't' => $nu, 'a' => $app, 's' => $soort, 'x' => $t, 'w' => (string)$k('scherm', '/^[a-z0-9-]{1,24}$/D'), 'l' => (string)$k('taal', '/^[a-z]{2}$/D'), 'v' => (string)$k('v', '/^[0-9.]{1,8}$/D'), 'g' => 0];
 if ($taak) {

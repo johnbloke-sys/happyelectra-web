@@ -80,11 +80,11 @@ def php():
 
 
 @contextmanager
-def server():
+def server(root=ROOT):
     with socket.socket() as s:
         s.bind(('127.0.0.1', 0))
         adres = '127.0.0.1:' + str(s.getsockname()[1])
-    with subprocess.Popen(['php', '-S', adres], cwd=ROOT, stderr=subprocess.DEVNULL,
+    with subprocess.Popen(['php', '-S', adres], cwd=root, stderr=subprocess.DEVNULL,
                           preexec_fn=lambda: geen_verbind(server=True)) as proc:
         try:
             for _ in range(100):
@@ -513,6 +513,30 @@ def rondje(browser, basis, snel):
                         fout(plek, f'Stap {stap+1} te breed')
 
 
+def feedbacklimiet():
+    # Alleen een lokale kopie met tijdelijke opslag en zonder alarm.
+    from tempfile import TemporaryDirectory
+    from http.client import HTTPConnection
+    with TemporaryDirectory() as tmp:
+        shutil.copy(ROOT/'wash/feedback.php', tmp)
+        (Path(tmp)/'alarm.php').write_text(
+            '<?php function he_al_map($naam){return __DIR__;} function he_alarm(...$args){}')
+        with server(tmp) as url:
+            for n in range(1, 22):
+                for expert, grens in [(True, 20), (False, 6)]:
+                    if n > grens + 1:
+                        continue
+                    data = dict(id=f'{2*n+expert:016x}', app='hardlopen', soort='idee', tekst='test')
+                    if expert:
+                        data.update(app='experts', soort='expert', scherm='keuze-4', taal='nl', antwoord=4, rol=1)
+                    conn = HTTPConnection(urlsplit(url).netloc, timeout=5)
+                    conn.request('POST', '/feedback.php', json.dumps(data))
+                    status = conn.getresponse().status
+                    conn.close()
+                    if status != (200 if n <= grens else 429):
+                        fout('feedback', f"{data['app']} bericht {n} gaf {status}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--snel', action='store_true')
@@ -521,6 +545,7 @@ def main():
     start = time.monotonic()
     regel9()
     php()
+    feedbacklimiet()
     lijst = re.search(r'Schrijf nooit: ([^.]+)', (ROOT/'AGENTS.md').read_text())[1]
     woorden = re.compile(r'\b(?:'+'|'.join(map(re.escape, lijst.split(', ')))+r')\b', re.I)
     gevallen = list(itertools.product([320, 390, 1300, 1460], TALEN, ['light','dark'], [False, True]))

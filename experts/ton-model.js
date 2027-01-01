@@ -37,11 +37,23 @@ function model(short,k){
   const pitch=pick(120,100,80);
   const work=.579484153742414+1.2643290627107215+4.804450438300742+.9658069229040235;
   const drum=short ? pick(33000,37000,45000)/1483 : 12.811867835468645, freight=4.615384615384615, stock=pick(5.5,7.5,10);
-  return {D:D*1000,B:B*1000,A:A*1000,L:L*1000,wall,empty,wet,fill,m,
+  const wash=pick(20,30,45), minutes=5+wash+5;
+  const timeLimit=Math.floor(480/minutes), energyLimit=Math.floor(solar/Wh);
+  const fixed=roll+m*v/pick(4,3,2), offsetForce=wet*g*c*D/B;
+  const slip=100*(grip-fixed)/offsetForce;
+  const spring=p=>Math.ceil((fixed+p*offsetForce)/(grip/150));
+  const fullWater=short?36:57, full=empty+20+fullWater;
+  const fullNormal=full*g*c, fullAxial=full*g*s;
+  return {slip,spring10:spring(.1),spring20:spring(.2),spring30:spring(.3),
+    spring40:spring(.4),spring50:spring(.5),drag:.2*axial,fullDrag:.2*fullAxial,
+    fullWater,full,fullRoller:fullNormal/4,fullBeam:fullNormal/2,
+    fullStress:fullNormal*span*1000/(8*W),fullAxial,
+    fullTip:full*Math.min(base,span+.06)/1.8,tipKg:m*Math.min(base,span+.06)/1.8,
+    wash,minutes,timeLimit,energyLimit,D:D*1000,B:B*1000,A:A*1000,L:L*1000,wall,empty,wet,fill,m,
     volume:Math.PI*D*D*L*250,...water,wheel,ratio,rpm,v,critical,
     fraction:rpm/critical*100,roll,F,start,grip,margin:grip-start,
     torque:F*.075,launch:start*.075,P,peak,current:P/eta/24,surge:peak/eta/24,
-    Wh,battery:Math.floor(24*9*.5/Wh),solar,cycles:Math.floor(solar/Wh),
+    Wh,battery:Math.floor(24*9*.5/Wh),solar,cycles:Math.min(timeLimit,energyLimit),
     roller:normal/4,beam,stress:beam*span*1000/4/W,axial,slide:axial/normal,
     tip:m*g*Math.min(base,span+.06)/2/.9,steel,total:steel+1+.5+6*.003,
     oval:short ? oval:null,bolts:short ? Math.ceil(Math.PI*D*1000/pitch):null,
