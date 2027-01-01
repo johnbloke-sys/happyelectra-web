@@ -1,8 +1,10 @@
 <?php
 // Draai met php tests/proef_ama_kofi_test.php. De fouten uit de proef van 31-12-2026. Geen netwerk, geen Google.
 if (PHP_SAPI !== 'cli') exit;
-$map = sys_get_temp_dir() . '/he_proef_' . getmypid(); mkdir($map, 0700); putenv('TMPDIR=' . $map);
+// Stel TMPDIR in vóór de eerste sys_get_temp_dir(), want PHP onthoudt het pad.
+$map = (getenv('TMPDIR') ?: '/tmp') . '/he_proef_' . getmypid(); mkdir($map, 0700); putenv('TMPDIR=' . $map);
 require __DIR__ . '/../wash/ak_proef.php';
+if (he_al_map('he_beheer') !== $map . '/he_beheer') throw new RuntimeException('Geen aparte testmap voor de kosten.');
 $n = 0; $fout = 0;
 function t($ok, $wat) { global $n, $fout; $n++; if (!$ok) { $fout++; echo "FOUT: $wat\n"; } }
 function gv($z) { $t = ''; $g = false; $r = ak_gevaar($z, $t, $g); return $g ? "gif-$t" : ($r === '' ? '' : "$r-$t"); }
