@@ -714,12 +714,17 @@ def zoeken(browser, basis, snel):
             }""",groep)
             for melding in fouten:
                 fout('Zoeken '+taal,str(melding))
+            # Hergebruik het geopende scherm in de snelle test. De volledige
+            # test klikt elke bestemming één keer aan, ook op losse pagina’s.
+            steekproef = ('bi-prijs', 'ama', 'veilig', 'worktoggle', 'ls')[i]
+            opnieuw = False
             for doel,rij in groep.items():
-                if snel and doel in geklikt:
+                if doel in geklikt or (snel and doel != steekproef):
                     continue
                 try:
-                    if geklikt:
+                    if opnieuw:
                         open_zoek()
+                    opnieuw = True
                     p.fill('#skin',rij.split('|')[0])
                     p.locator('.skuit button').first.click()
                     if doel in doelen or doel.startswith('d3-'):
