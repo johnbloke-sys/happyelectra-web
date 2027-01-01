@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hi Happy Electra — Eerste indruk</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#171d29;font:600 16px system-ui;color:white}
+main{position:relative;margin:auto;width:min(100%,63dvh);height:100dvh;background:#bf9067;overflow:hidden}
+canvas{width:100%;height:100%;display:block}
+nav,#balk,#einde,#startOver{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:8px;padding:10px}
+nav{top:0;justify-content:space-between}
+button{font:inherit;border:0;border-radius:24px;padding:9px 16px;min-height:44px;background:#1a2539ed;color:white;cursor:pointer}
+#balk{bottom:2%;margin:0 10px;border-radius:14px;background:#151e30ed;text-align:center;font-size:clamp(17px,2.65dvh,23px);text-wrap:balance}
+#startOver{bottom:20%}
+.hoofd,#startBtn{background:#ffcf61;color:#221c18}
+#einde{bottom:0;max-height:80%;overflow:auto;display:block;background:linear-gradient(#101824bd,#101824 24%);padding:22px 14px 10px}
+#einde button{display:block;width:100%;margin-top:5px;background:#fff7e7;color:#17233b}
+#einde .hoofd{background:#ffcf61}
+#einde #maanBtn,#einde #opnieuwBtn{background:transparent;color:white;font-size:14px;text-decoration:underline;margin:0}
+[data-theme=dark] #eindKnoppen button:not(.hoofd){background:#344258;color:white}
+[hidden]{display:none!important}
+</style></head>
+<body><main>
+<canvas id="cv" role="img"></canvas>
+<div id="balk" aria-live="polite"><span id="zinTekst"></span></div>
+<div id="startOver"><button id="startBtn"></button></div>
+<nav><button id="stopBtn" hidden></button><button id="skipBtn"></button></nav>
+<section id="einde" hidden>
+<div id="eindTitel" style="text-align:center"></div><div id="eindKnoppen"></div><button id="maanBtn"></button><button id="opnieuwBtn"></button>
+</section>
+</main>
+<script src="stad.js"></script>
+<script src="rustig.js"></script>
+<script src="eerste-markt.js"></script>
+<script src="eerste-regels.js"></script>
+<script>
+(function(){
+  var F = window.HE_EERSTE_FILM;
+  var qs = new URLSearchParams(location.search);
+  var rawLang = (qs.get("lang") || "nl").toLowerCase();
+  var L = ({nl:"nl",en:"en",fr:"fr",es:"es",sw:"sw",tw:"en",su:"fr"})[rawLang] || "en";
+  var stemLang = (L === "nl") ? "nl" : "en";
+  var isNL = (qs.get("v") === "nl") || (L === "nl");
+  var theme = qs.get("theme");
+  if (theme === "dark" || theme === "light") document.documentElement.setAttribute("data-theme", theme);
+  document.documentElement.lang = L;
+
+  var UI = F.ui[L] || F.ui.en;
+  document.title=UI.titel;
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var cv = document.getElementById("cv");
+  var ctx = cv.getContext("2d");
+  var startOver = document.getElementById("startOver");
+  var startBtn = document.getElementById("startBtn");
+  var stopBtn = document.getElementById("stopBtn");
+  var skipBtn = document.getElementById("skipBtn");
+  var balk = document.getElementById("balk");
+  var zinTekst = document.getElementById("zinTekst");
+  var einde = document.getElementById("einde");
+  var eindKnoppen = document.getElementById("eindKnoppen");
+  var maanBtn = document.getElementById("maanBtn");
+  var opnieuwBtn = document.getElementById("opnieuwBtn");
+
+  document.getElementById("eindTitel").textContent=F.zinnen[8][L].t;
+  startBtn.textContent = UI.start;
+  stopBtn.textContent = UI.pauze;
+  skipBtn.textContent = UI.overslaan;
+  maanBtn.textContent = UI.maan;
+  opnieuwBtn.textContent = UI.opnieuw;
+
+  var knoppenDef = [
+    { naar: "earn", tekst: UI.geld, hoofd: true },
+    { naar: "look-around", tekst: UI.rond, hoofd: false },
+    { naar: "donate", tekst: UI.geef, hoofd: false }
+  ];
+  knoppenDef.forEach(function(k){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = k.tekst;
+    if (k.hoofd) b.className = "hoofd";
+    b.onclick = function(){
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: "he-film-kies", naar: k.naar }, location.origin);
+      } else {
+        location.href = "../#" + k.naar;
+      }
+    };
+    eindKnoppen.appendChild(b);
+  });
+
+  maanBtn.onclick = function(){
+    stopStem();
+    var u = "index.html?lang=" + encodeURIComponent(rawLang) + (isNL ? "&v=nl" : "") + "&start=1";
+    try { localStorage.setItem("he_film_beurt","2"); } catch(e){}
+    location.replace(u);
+  };
+
+  var ac = null, buf = null, laadP = null, bronnen = [];
+  var pos = 0, speelt = false, raf = 0, t0 = 0;
+
+  function getAC(){
+    if (!ac) {
+      try { ac = (window.parent && window.parent.__filmAC) || null; } catch(e){}
+      if (!ac || ac.state === "closed") {
+        var K = window.AudioContext || window.webkitAudioContext;
+        if (K) ac = new K();
+      }
+    }
+    if (ac && ac.state === "suspended") { try { ac.resume(); } catch(e){} }
+    return ac;
+  }
+
+  function laadAudio(){
+    if (laadP) return laadP;
+    var a = getAC();
+    if (!a) return Promise.resolve(null);
+    laadP = fetch("stem-nieuw-" + stemLang + ".mp3")
+      .then(function(r){ if (!r.ok) throw 0; return r.arrayBuffer(); })
+      .then(function(b){ return new Promise(function(ok, nee){ a.decodeAudioData(b, ok, nee); }); })
+      .then(function(d){ buf = d; return d; })
+      .catch(function(){ buf = null; return null; });
+    return laadP;
+  }
+
+  function stopStem(){
+    for(const bron of bronnen) bron.stop();
+    bronnen=[];
+  }
+
+  // Plan de volledige stem vooraf zodat een trage tekenronde geen lettergreep afsnijdt.
+  function verder(){
+    speelt=true;
+    stopBtn.textContent=UI.pauze;
+    laadAudio().then(function(){
+      if(!speelt || raf) return;
+      if(buf && ac && ac.state==="running"){
+        const begin=ac.currentTime-pos;
+        for(const z of F.zinnen){
+          const clip=z[stemLang];
+          const offset=Math.max(0,pos-z.start);
+          if(!clip.d || offset>=clip.d) continue;
+          const bron=ac.createBufferSource();
+          bron.buffer=buf;
+          bron.connect(ac.destination);
+          bron.start(begin+z.start+offset,clip.o+offset,clip.d-offset);
+          bronnen.push(bron);
+        }
+      }
+      t0=performance.now()-pos*1000;
+      raf=requestAnimationFrame(lus);
+    });
+  }
+
+  function actieveZin(t){
+    for (var i = 0; i < F.zinnen.length; i++) {
+      var z = F.zinnen[i];
+      if (t >= z.start && t <= z.eind) return z;
+    }
+    for (var j = F.zinnen.length - 1; j >= 0; j--) {
+      if (t >= F.zinnen[j].start) return F.zinnen[j];
+    }
+    return F.zinnen[0];
+  }
+
+
+  const beeld = document.createElement("canvas");
+  beeld.width=720;
+  beeld.height=1280;
+  const pen=beeld.getContext("2d");
+  const taak={nl:"Taak",en:"Task",fr:"Tâche",es:"Tarea",sw:"Kazi"};
+  let laatste=0;
+  function teken(t){
+    const zin=actieveZin(t), n=zin.nr;
+    if(reduceMotion && laatste===n) return;
+    if(laatste!==n){
+      zinTekst.textContent=zin[L].t;
+      cv.setAttribute("aria-label",zin[L].t);
+    }
+    laatste=n;
+    if(reduceMotion) t=[0,1,4.4,7,10.45,13,16,19.65,23,26][n];
+    const markt=n===4||n===5, nederland=n===6||n===7;
+    if(markt){
+      pen.save();
+      pen.setTransform(2,0,0,2,0,0);
+      tekenMarkt(pen,t,taak[L]);
+      pen.restore();
+    }else{
+      // Gebruik dezelfde scènes en gebaren als de maanfilm, met kortere aanlooptijden.
+      const scene=nederland?4:n===8?10:9;
+      const tijden={9:[-3,0,n===9?50:3.6],4:[0,14.9],10:[19.45,21.15]};
+      HE_RUSTIG(pen,beeld,t+4,{
+        modus:"film",V:nederland?"nl":"x",SC:[{n:scene}],zonderLabels:true,
+        lijn(sc,i){
+          const s=tijden[sc][i]+4;
+          return {s,e:s+(sc===4?4.6:2)};
+        }
+      });
+    }
+    const stap=u=>{u=Math.min(1,Math.max(0,u));return u*u*(3-2*u)};
+    const zoom=n<=3?stap((t-2.85)/1.45)*(1-stap((t-4.9)/1.55)):0;
+    const w=cv.width,h=cv.height;
+    const schaal=w/720*(1+.94*zoom);
+    const extra=h-1280*schaal;
+    const y=nederland?Math.max(0,(h-950*schaal)*.25):
+      markt?Math.min(extra*.55,h-1230*schaal):n===9?Math.max(-24,extra*.57-100):extra*.57-zoom*32;
+    ctx.drawImage(beeld,w-720*schaal,y,720*schaal,1280*schaal);
+    // Verleng lucht en grond op lange telefoons zonder de mensen uit te rekken.
+    if(y>0) ctx.drawImage(beeld,0,0,720,10,0,0,w,Math.ceil(y));
+    const bodem=y+1280*schaal;
+    if(bodem<h) ctx.drawImage(beeld,0,1244,720,36,0,bodem-1,w,h-bodem+1);
+  }
+  function maat(){
+    cv.width=720;
+    cv.height=Math.round(720*cv.clientHeight/cv.clientWidth)||1280;
+    laatste=0;
+    teken(pos);
+  }
+  window.addEventListener("resize",maat);
+  function bediening(eind){
+    startOver.hidden=true;
+    einde.hidden=!eind;
+    balk.hidden=skipBtn.hidden=stopBtn.hidden=eind;
+  }
+  function klaar(){
+    speelt = false;
+    stopStem();
+    cancelAnimationFrame(raf); raf=0;
+    pos = F.duur;
+    teken(F.duur);
+    bediening(true);
+    try { localStorage.setItem("he_intro_gezien", "1"); } catch(e){}
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: "he-film-klaar" }, location.origin);
+    }
+  }
+
+  function lus(nu){
+    if (!speelt) return;
+    pos = (nu - t0) / 1000;
+    if (pos >= F.duur) { klaar(); return; }
+    var z = actieveZin(pos);
+    if(z.nr===9){
+      einde.hidden=false;
+      balk.hidden=true;
+    }
+    teken(pos);
+    raf = requestAnimationFrame(lus);
+  }
+
+  function start(){
+    bediening(false);
+    stopStem();
+    cancelAnimationFrame(raf);
+    raf=0;
+    pos=0;
+    teken(0);
+    verder();
+  }
+
+  window.addEventListener("pagehide",function(){speelt=false;stopStem();});
+  startBtn.onclick = start;
+  opnieuwBtn.onclick = start;
+  skipBtn.onclick = klaar;
+  stopBtn.onclick = function(){
+    if (speelt) {
+      speelt = false;
+      stopStem();
+      cancelAnimationFrame(raf); raf=0;
+      stopBtn.textContent = UI.verder;
+    } else if (pos < F.duur) {
+      verder();
+    } else {
+      start();
+    }
+  };
+
+  /* Eerste beeld staat er direct (binnen 1 seconde, nog voor de tik) */
+  maat();
+  if (qs.get("start") === "1") start();
+
+  window.__FILM_EERSTE = {
+    zinnen: F.zinnen,
+    duur: F.duur,
+    zet: function(t){
+      speelt = false; stopStem(); cancelAnimationFrame(raf); raf=0;
+      bediening(t>=F.duur);
+      if(actieveZin(t).nr===9){einde.hidden=false;balk.hidden=true;}
+      pos = t; teken(t);
+    }
+  };
+})();
+</script>
+</body>
+</html>
