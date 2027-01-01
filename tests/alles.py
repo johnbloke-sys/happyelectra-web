@@ -253,17 +253,17 @@ def erftip(browser, basis, breed, hoog, taal, stad='kumasi', poging=0):
     with pagina(browser, basis, (breed, taal, 'light', True), [plek], taak=True, touch=True) as p:
         p.set_viewport_size(dict(width=breed, height=hoog))
         p.goto(f'{basis}/?lang={taal}#i-am-data-collector/{stad}')
-        p.locator('#rdgo').tap()
+        p.locator('#rdgo').tap(timeout=10000)
         q = p.locator('#washwrap')
         def taak(code):
-            q.locator('.trow').filter(has=p.locator('.tcode', has_text=re.compile(code+'$'))).tap()
+            q.locator('.trow').filter(has=p.locator('.tcode', has_text=re.compile(code+'$'))).tap(timeout=10000)
         taak('DC-T2')
         if q.locator('.tstart').count():
             fout(plek, 'Erf-bezoek open zonder passende tip')
         taak('DC-T0')
         omlaag = "window.scrollTo({top:document.body.scrollHeight,behavior:'instant'})"
         p.evaluate(omlaag)
-        q.locator('.tstart').tap()
+        q.locator('.tstart').tap(timeout=10000)
         for rij in [300,301,302,303,304,305,306,307,307.1,307.5,307.6,307.8,308]:
             k = q.locator(f'.knob[data-rij="{rij}"]')
             k.wait_for()
@@ -283,7 +283,7 @@ def erftip(browser, basis, breed, hoog, taal, stad='kumasi', poging=0):
                 return
             if rij != 308:
                 p.evaluate(omlaag)
-                k.locator('.opts [aria-pressed]').nth(2 if rij in (303,304,307) else 0).tap()
+                k.locator('.opts [aria-pressed]').nth(2 if rij in (303,304,307) else 0).tap(timeout=10000)
 
 
 def bezoek(p, stad, foto, woorden, plek):
