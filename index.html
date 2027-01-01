@@ -249,7 +249,7 @@ body.rdon .book > :not(#roledia){display:none!important}
 body.touron .book > :not(#tour){display:none!important}body.s7on .book > :not(#story7){display:none!important}
 #tour .focusbar,#story7 .focusbar{position:sticky!important;top:0;z-index:5}body.rdon #roledia{margin-top:4px!important}
 body.r2af .he-relatief{display:none!important}
-#washwrap[data-vraag]{overflow-anchor:none}
+html:has(#washwrap[data-vraag]),#washwrap[data-vraag]{overflow-anchor:none}
 body.kfocus .book > :not(#main){display:none!important}
 #roledia .focusbar,#kfocusbar{flex-wrap:wrap;display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;padding:6px 10px;border-radius:8px;background:#eef2ff;border:1px solid #cfd6e6;font-size:13px;color:#1d2433}
 #kfocusbar{display:none!important}body.kfocus #main > #kfocusbar{display:flex!important;position:sticky;top:0;z-index:5}
@@ -6329,14 +6329,40 @@ function syncFocus(){
 }
 window.__onLangRefresh=function(){ try{ syncFocus(); if(st&&st.role) render(); }catch(e){} };
 // Meet na het toevoegen van de knoppen en het kruimelpad.
+var stopVraagVolgen;
 function vraagInBeeld(blok){
+ if(stopVraagVolgen) stopVraagVolgen();
+ var kaart=blok.closest('.qcard');
+ var actief=true, waarnemer;
+ function stop(){
+  actief=false;
+  if(waarnemer) waarnemer.disconnect();
+  acties.forEach(function(a){ window.removeEventListener(a,stop,true); });
+  stopVraagVolgen=null;
+ }
+ var acties=['pointerdown','touchstart','wheel','keydown','input'];
+ stopVraagVolgen=stop;
+ acties.forEach(function(a){ window.addEventListener(a,stop,{capture:true,passive:true}); });
+ function plaats(){
+  if(!actief) return;
+  if(!blok.isConnected||!blok.offsetHeight) return stop();
+  var begin=blok.querySelector('.kintro,.ql')||blok;
+  var balk=wrap.querySelector('.focusbar');
+  if(balk) window.scrollBy({top:begin.getBoundingClientRect().top-balk.getBoundingClientRect().bottom-8,behavior:'instant'});
+ }
  requestAnimationFrame(function(){
+  if(!actief||!blok.isConnected) return;
+  // De veldbalk en hulp komen anders pas na de MutationObserver.
+  if(kaart&&window.HE_OPPAD) window.HE_OPPAD.kijk();
   requestAnimationFrame(function(){
-   if(!blok.isConnected||!blok.offsetHeight) return;
+   if(!actief) return;
    if(window.__kruimel) window.__kruimel();
-   var begin=blok.querySelector('.kintro,.ql')||blok;
-   var balk=wrap.querySelector('.focusbar');
-   window.scrollBy({top:begin.getBoundingClientRect().top-balk.offsetHeight-8,behavior:'instant'});
+   plaats();
+   // Bij langzaam laden kan oppad.js pas na het eerste beeld beschikbaar zijn.
+   if(actief&&kaart&&window.ResizeObserver){
+    waarnemer=new ResizeObserver(plaats);
+    waarnemer.observe(kaart);
+   }
   });
  });
 }
@@ -6772,7 +6798,7 @@ function taakVan(rec){return rec.ticket||(rec.rol==='aanmeld'?'aanmeld':'');}
 function vraag(q){
  taakStap('start',st.fromDC||st.tTicket||(st.role==='aanmeld'?'aanmeld':''));
  var o=O(q),d=el('div','knob');d.dataset.rij=q[0];
- if(o.i) d.appendChild(el('p','kintro',tx(o.i)));
+ if(o.i&&q[0]!==307.5) d.appendChild(el('p','kintro',tx(o.i)));
  if(o.v) d.appendChild(el('p','note',tx(V)));
  var qTxt=vul(qt(q));
  if(qTxt.indexOf('\n')>=0){
@@ -6796,6 +6822,7 @@ function vraag(q){
  } else {
   d.appendChild(el('span','ql',qTxt));
  }
+ if(o.i&&q[0]===307.5) d.appendChild(el('p','kintro',tx(o.i)));
  if(o.voor) o.voor(d); if(o.img) d.appendChild(teller());
  var g=el('div','opts');g.setAttribute('role','group');
  var ans=q[4].map(function(p,k){return {p:p,k:k}});

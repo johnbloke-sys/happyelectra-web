@@ -248,11 +248,11 @@ def aanmelden(browser, basis):
                 k.locator('.opts [aria-pressed]').first.tap()
 
 
-def erftip(browser, basis, breed, hoog, taal):
-    plek = f'Erf-tip {breed}×{hoog} {taal}'
+def erftip(browser, basis, breed, hoog, taal, stad='kumasi', poging=0):
+    plek = f'Erf-tip {stad} {poging} {breed}×{hoog} {taal}'
     with pagina(browser, basis, (breed, taal, 'light', True), [plek], taak=True, touch=True) as p:
         p.set_viewport_size(dict(width=breed, height=hoog))
-        p.goto(f'{basis}/?lang={taal}#i-am-data-collector/kumasi')
+        p.goto(f'{basis}/?lang={taal}#i-am-data-collector/{stad}')
         p.locator('#rdgo').tap()
         q = p.locator('#washwrap')
         def taak(code):
@@ -267,6 +267,8 @@ def erftip(browser, basis, breed, hoog, taal):
         for rij in [300,301,302,303,304,305,306,307,307.1,307.5,307.6,307.8,308]:
             k = q.locator(f'.knob[data-rij="{rij}"]')
             k.wait_for()
+            if poging:
+                p.wait_for_timeout(1500)
             p.evaluate('new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok())))')
             maten = k.evaluate("""e=>{
                 const rect=s=>document.querySelector('#washwrap '+s)?.getBoundingClientRect();
@@ -277,6 +279,8 @@ def erftip(browser, basis, breed, hoog, taal):
             balk, begin, einde, knop = maten
             if begin < balk or einde > knop:
                 fout(plek, f'Vraag {rij} buiten beeld {maten}')
+            if poging:
+                return
             if rij != 308:
                 p.evaluate(omlaag)
                 k.locator('.opts [aria-pressed]').nth(2 if rij in (303,304,307) else 0).tap()
@@ -619,6 +623,13 @@ def main():
                 erftip(browser, basis, breed, hoog, taal)
             except Error as e:
                 fout(f'Erf-tip {breed} {taal}', str(e))
+        for (breed, hoog), (stad, taal), poging in itertools.product(
+                [(360,640), (390,844), (390,915), (412,915), (430,932)],
+                [('lagos','en'), ('dakar','fr')], range(1,4)):
+            try:
+                erftip(browser, basis, breed, hoog, taal, stad, poging)
+            except Error as e:
+                fout(f'Erf-tip {stad} {breed}×{hoog} {poging}', str(e))
         rondje(browser, basis, args.snel)
         handproef(browser, basis)
         if not args.snel:
