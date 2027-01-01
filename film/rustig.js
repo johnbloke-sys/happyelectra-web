@@ -121,7 +121,7 @@ function sDrie(t){var a=L(9,0),b=L(9,1),c=L(9,2),z=.62,d=deel(t,c.s+(c.e-c.s)*.4
  x.save();x.globalAlpha=dm(1);zit(150,g+4,s,false,Object.assign({},W2,{lean:12,arm:44+sin(t*5)*2,elb:34,hoofd:14,schoen:"#2a1d18"}),t,2);x.restore();naaim(202,g+4,t,w(1)*(1-d));if(d>0)naaim(202,g+4,t,w(1)*d,1);
  x.save();x.globalAlpha=w(2);staploper(262,g+2,s,0,0,false,AMA,{a1:[50+sin(t*2.2)*7,24+sin(t*2.2+1)*6,1],a2:[8,16,1],kop:9,leun:4,ding:null});koker(312,g+4,t);x.restore();
  var k=deel(t,c.s+.1,c.s+1);if(k>0){streep(function(){x.arc(296,g-86,60,-PI/2,-PI/2+TAU*k)},"#fffaf0",0,2.2);x.save();x.globalAlpha=k;ci(338,g-128,13,"#5f7d45");streep(function(){x.moveTo(332,g-128);x.lineTo(336.500,g-123);x.lineTo(345,g-133)},"#fffaf0",0,3);x.restore()}
- if(d>0){x.save();x.globalAlpha=d;x.fillStyle="rgba(28,22,20,.62)";[68,180].forEach(function(p){x.beginPath();x.roundRect(p-36,g-258,72,24,12);x.fill()});[68,180].forEach(function(p){tekst(T("ontwerp","design"),p,g-245.500,14,"#fffaf0")});x.restore()}
+ if(!E.zonderLabels&&d>0){x.save();x.globalAlpha=d;x.fillStyle="rgba(28,22,20,.62)";[68,180].forEach(function(p){x.beginPath();x.roundRect(p-36,g-258,72,24,12);x.fill()});[68,180].forEach(function(p){tekst(T("ontwerp","design"),p,g-245.500,14,"#fffaf0")});x.restore()}
  rand(.34)}
 
 /* ---- een taak: het bedrag staat er eerst ---- */
@@ -138,7 +138,7 @@ function sDoen(t){var a=L(4,1),d=(a.e-a.s)/3,rij=function(i){return deel(t,a.s-.
   if(i===1){rug(y-8,14,"#c4966a",.013,2);x.fillStyle="#a87049";x.fillRect(-120,y-4,W+240,60);acacia(326,y,.7,"#8a6550",t);[[150,0,NLD],[228,.35,{huid:"#3b241b",huid2:"#2b1914",shirt:"#b5533c",shirt2:"#8e3f2d",broek:"#26303a",broek2:"#1b232b",kort:1,haar:"vlecht"}]].forEach(function(p){loper(p[0],y+8,.7,t*1.38+p[1],true,Object.assign({},p[2],{kort:1}),[1.4,-1,"#ffe3ad"])})}
   if(i===2){x.fillStyle="#7d4c36";x.fillRect(-120,y-2,W+240,80);var g=deel(t,a.s+d*2,a.s+d*2+1);staploper(158,y+6,.78,0,0,false,NLD,{a1:[mix(20,66,g),mix(20,16,g),1],a2:[mix(8,58,g),22,1],kop:5});staploper(268,y+6,.78,0,0,true,AMA,{a1:[mix(20,66,g),mix(20,16,g),1],a2:[mix(8,58,g),22,1],kop:5});vul(rood(213,y-84,46,[[0,"rgba(255,232,180,"+.8*g+")"],[1,"rgba(255,232,180,0)"]]));ci(213,y-84,6*g,"#fff3d6")}
   x.fillStyle="rgba(24,30,38,"+(1-u)*.82+")";x.fillRect(-120,-420,W+240,1200);x.restore();
-  if(u>.3){x.save();x.globalAlpha=(u-.16)/.84;var n=[T("Meedenken","Think along"),T("Meelopen","Run along"),T("Geven","Give")][i],yy=[24,180,336][i];x.font="800 17px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";var w=x.measureText(n).width+24;x.fillStyle="rgba(28,22,20,.66)";x.beginPath();x.roundRect(14,yy-15,w,30,15);x.fill();tekst(n,14+w/2,yy+1,17,"#fffaf0",800);x.restore()}});
+  if(!E.zonderLabels&&u>.3){x.save();x.globalAlpha=(u-.16)/.84;var n=[T("Meedenken","Think along"),T("Meelopen","Run along"),T("Geven","Give")][i],yy=[24,180,336][i];x.font="800 17px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";var w=x.measureText(n).width+24;x.fillStyle="rgba(28,22,20,.66)";x.beginPath();x.roundRect(14,yy-15,w,30,15);x.fill();tekst(n,14+w/2,yy+1,17,"#fffaf0",800);x.restore()}});
  x.fillStyle="#1d2530";x.fillRect(-120,152,W+240,6);x.fillRect(-120,308,W+240,6);x.fillStyle=lijnv(474,640,[[0,"#7d4c36"],[1,"#4a2c20"]]);x.fillRect(-120,474,W+240,260)}
 
 /* ---- een gift gaat één kant op ---- */
