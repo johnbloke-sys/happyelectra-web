@@ -576,6 +576,53 @@ def knoppen3d(browser, basis, snel=True):
                   water.click();
                 }
               }
+              // Meet de gemonteerde machine en de hele rechte inschuifweg.
+              const win=doc.defaultView, {Box3,Vector3}=win.THREE, u=win.__UL;
+              const box=p=>new Box3().setFromObject(p);
+              for(const i of [0,1]){
+                knoppen[i].click();
+                u.open("werk"); u.pauze(); u.zet(9,1);
+                for(const knop of doc.querySelectorAll("#framekeuze button")){
+                  knop.click();
+                  if(u.huidig()!==9||u.n()!==14) fouten.push("stap na framewissel");
+                  const delen=win.__PARTS(), zoek=n=>delen.find(p=>p.userData.nm.startsWith(n));
+                  const scene=delen[0].parent.parent, ton=zoek("Ton 120"), as=new Vector3(0,1,0).applyQuaternion(ton.quaternion);
+                  const afstand=(a,b)=>a.distanceToPoint(b.clampPoint(a.getCenter(new Vector3()),new Vector3()));
+                  const wielen=delen.filter(p=>p.userData.nm==="aandrijving");
+                  if(wielen.length!==i+1||delen.filter(p=>p.userData.nm==="motor").length!==i+1) fouten.push("aantal motoren");
+                  for(const w of wielen){
+                    const v=w.position.clone().sub(ton.position), s=v.dot(as);
+                    if(Math.abs(s)+w.userData.ly/2>ton.userData.ly/2 ||
+                       Math.abs(v.addScaledVector(as,-s).length()-(ton.userData.lx+w.userData.lx)/2)>1e-6)
+                      fouten.push("aandrijfwiel mist de ton");
+                    // Evenwijdige cilinders kunnen elkaar raken als hun loopvlakken te dicht bij elkaar liggen.
+                    for(const p of delen){
+                      if(p===w||!/^(aandrijving|wiel$|PVC-rib|motor$)/.test(p.userData.nm)) continue;
+                      const delta=p.position.clone().sub(w.position), langs=delta.dot(as);
+                      if(Math.abs(langs)<=(p.userData.ly+w.userData.ly)/2 &&
+                         delta.addScaledVector(as,-langs).length()<=(p.userData.lx+w.userData.lx)/2)
+                        fouten.push("aandrijfwiel raakt "+p.userData.nm);
+                    }
+                  }
+                  for(const naam of ["trechter","afvoerbuis"]){
+                    const onderdeel=scene.getObjectByName(naam), a=box(onderdeel);
+                    a.min.x-=onderdeel.userData.inschuiven;
+                    for(const p of delen){
+                      const n=p.userData.nm;
+                      if(/^(Ton 120|PVC-rib|Deksel|Klemring)/.test(n)) continue;
+                      const b=box(p);
+                      if(a.intersectsBox(b)||(/^(motor$|aandrijving|snoer)/.test(n)&&afstand(a,b)<100))
+                        fouten.push(knop.textContent+" "+naam+" bij "+n);
+                    }
+                  }
+                  if(delen.filter(p=>p.userData.nm==="wiel").length!==4) fouten.push("steunwielen");
+                  const mast=box(zoek("mast"));
+                  if(!mast.intersectsBox(box(zoek("bedien").children[0]))||
+                     !delen.some(p=>p.userData.nm==="koker"&&mast.intersectsBox(box(p))))
+                    fouten.push("kastje los");
+                }
+                u.sluit(true);
+              }
               return fouten;
             }""")
             for melding in fouten:
