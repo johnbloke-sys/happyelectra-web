@@ -616,6 +616,31 @@ def knoppen3d(browser, basis, snel=True):
                     }
                   }
                   if(delen.filter(p=>p.userData.nm==="wiel").length!==4) fouten.push("steunwielen");
+                  // De kast is om de y-as gedraaid. De hand komt van de +x-kant.
+                  const kast=zoek("bedien"), {rood,ring,klep,sl}=kast.knoppen;
+                  const fase=(u,a,b)=>Math.max(0,Math.min(1,(u-a)/(b-a)));
+                  for(const [stap,t,open] of [[3,0,false],[3,.14,true],[3,.29,true],
+                         [4,.7,true],[4,1,false],[6,0,false],[6,1,false],[7,.5,true],[7,1,false]]){
+                    kast.stand(stap,t,fase);
+                    kast.updateMatrixWorld(true);
+                    const knopBox=box(rood), voor=knopBox.max.x;
+                    if((klep.rotation.x<0)!==open || stap===3&&sl.rotation.z!==0)
+                      fouten.push("klep of sleutel in stap "+stap);
+                    if(voor-box(ring).max.x<10) fouten.push("noodstop te laag");
+                    const hand=knopBox.clone().expandByScalar(30);
+                    hand.min.x=voor+.01; hand.max.x=voor+200;
+                    kast.traverseVisible(obj=>{
+                      if(!obj.isMesh||obj===rood) return;
+                      const grens=box(obj);
+                      if(grens.max.x>=voor||grens.intersectsBox(hand))
+                        fouten.push("voor de noodstop in stap "+stap);
+                      if(!obj.parent.userData.kastNaam||!obj.parent.userData.kastMaat)
+                        fouten.push("naam of maat ontbreekt");
+                    });
+                    for(const p of delen) if(p!==kast&&box(p).intersectsBox(hand))
+                      fouten.push("hand raakt "+p.userData.nm);
+                  }
+                  kast.herstel();
                   const mast=box(zoek("mast"));
                   if(!mast.intersectsBox(box(zoek("bedien").children[0]))||
                      !delen.some(p=>p.userData.nm==="koker"&&mast.intersectsBox(box(p))))
