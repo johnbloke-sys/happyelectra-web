@@ -574,7 +574,7 @@ function akp_stop() {
   $op = akp_lees();
   if (is_array($op['proef'])) {
     $op['proef']['gestopt'] = true;
-    $op['proef']['klaar'] = true;
+    $op['proef']['klaar'] = ((int)($op['proef']['nu'] ?? 0) >= count($op['proef']['plan'] ?? []) || (int)($op['proef']['gc'] ?? 0) >= (int)($op['proef']['max_gc'] ?? 0));
     $op['proef']['eind'] = time();
     akp_schrijf($op);
   }
@@ -586,28 +586,42 @@ function akp_stop() {
 function akp_stap($proefId) {
   $s = ak_stand();
   if (empty($s['g'])) return ['ok' => false, 'fout' => 'weg'];
+  $l = akp_slot();
+  if (!$l) return ['ok' => false, 'fout' => 'opslag'];
   $op = akp_lees();
   $pr = $op['proef'];
-  if (!is_array($pr) || $pr['id'] !== $proefId) return ['ok' => false, 'fout' => 'weg'];
-  if (!empty($pr['klaar']) || !empty($pr['gestopt'])) return ['ok' => true, 'proef' => akp_publiek($pr)];
-  $s['proefmodel'] = $pr['model'] ?? AK_MODELLEN[0];
+  if (!is_array($pr) || $pr['id'] !== $proefId) {
+    flock($l, LOCK_UN);
+    fclose($l);
+    return ['ok' => false, 'fout' => 'weg'];
+  }
   $idx = (int)$pr['nu'];
-  if ($idx >= count($pr['plan']) || (int)$pr['gc'] >= (int)$pr['max_gc']) {
-    $l = akp_slot();
-    if ($l) {
-      $op = akp_lees();
-      if (is_array($op['proef']) && $op['proef']['id'] === $proefId) {
-        $op['proef']['klaar'] = true;
-        $op['proef']['eind'] = time();
-        akp_schrijf($op);
-        $pr = $op['proef'];
-      }
-      flock($l, LOCK_UN);
-      fclose($l);
+  if (!empty($pr['klaar']) || $idx >= count($pr['plan']) || (int)$pr['gc'] >= (int)$pr['max_gc']) {
+    if (empty($pr['klaar'])) {
+      $op['proef']['klaar'] = true;
+      $op['proef']['eind'] = time();
+      akp_schrijf($op);
+      $pr = $op['proef'];
     }
+    flock($l, LOCK_UN);
+    fclose($l);
     return ['ok' => true, 'proef' => akp_publiek($pr)];
   }
+  if (!empty($pr['bezig_tot']) && (int)$pr['bezig_tot'] > time() && (int)($pr['bezig_idx'] ?? -1) === $idx) {
+    flock($l, LOCK_UN);
+    fclose($l);
+    return ['ok' => true, 'bezig' => true, 'proef' => akp_publiek($pr)];
+  }
+  $op['proef']['gestopt'] = false;
+  $op['proef']['klaar'] = false;
+  $op['proef']['bezig_idx'] = $idx;
+  $op['proef']['bezig_tot'] = time() + 240;
+  akp_schrijf($op);
+  $pr = $op['proef'];
+  flock($l, LOCK_UN);
+  fclose($l);
 
+  $s['proefmodel'] = $pr['model'] ?? AK_MODELLEN[0];
   $item = $pr['plan'][$idx];
   $soorten = isset($item['soorten']) && is_array($item['soorten']) ? $item['soorten'] : array_keys(akp_soorten());
   $uid = ($idx + 1) * 1000;
@@ -726,10 +740,14 @@ function akp_stap($proefId) {
     fclose($l);
     return ['ok' => false, 'fout' => 'weg'];
   }
-  foreach ($nieuweRijen as $rij) $op['proef']['uitslag'][] = $rij;
-  $op['proef']['nu'] = $idx + 1;
-  $op['proef']['gc'] = $gcNu;
-  if ($op['proef']['nu'] >= count($op['proef']['plan']) || $gcNu >= $maxGc) {
+  if ((int)$op['proef']['nu'] === $idx) {
+    foreach ($nieuweRijen as $rij) $op['proef']['uitslag'][] = $rij;
+    $op['proef']['nu'] = $idx + 1;
+    $op['proef']['gc'] = $gcNu;
+  }
+  $op['proef']['bezig_idx'] = -1;
+  $op['proef']['bezig_tot'] = 0;
+  if ($op['proef']['nu'] >= count($op['proef']['plan']) || $op['proef']['gc'] >= $maxGc) {
     $op['proef']['klaar'] = true;
     $op['proef']['eind'] = time();
   }
