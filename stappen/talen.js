@@ -71,11 +71,11 @@ window.STAPPEN_TALEN = {
     'Usafiri na maandalizi'
   ],
   schattingLagos: [
-    'Schatting met prijzen uit Lagos (ontwerp 1). Bedragen zijn afgerond; vergoedingen voor mensen niet.',
-    'Estimate using prices from Lagos (design 1). Costs are rounded; allowances for people are not.',
-    'Estimation avec des prix de Lagos (modèle 1). Les coûts sont arrondis ; les indemnités pour les personnes ne le sont pas.',
-    'Estimación con precios de Lagos (diseño 1). Los costos están redondeados; las compensaciones para personas no.',
-    'Makadirio kwa bei za Lagos (muundo 1). Gharama zimekadiriwa; posho za watu hazijakadiriwa.'
+    'Richtprijs met prijzen uit Lagos (ontwerp 1). Dit is ons doel, nog niet bewezen; 10 prijzen ontbreken nog. Kosten zijn afgerond; vergoedingen voor mensen niet.',
+    'Target price using prices from Lagos (design 1). This is our goal, not proven yet; 10 prices are still missing. Costs are rounded; allowances for people are not.',
+    'Prix cible avec des prix de Lagos (modèle 1). C’est notre objectif, pas encore prouvé ; 10 prix manquent encore. Les coûts sont arrondis ; les indemnités pour les personnes ne le sont pas.',
+    'Precio objetivo con precios de Lagos (diseño 1). Es nuestra meta, aún no probada; todavía faltan 10 precios. Los costos están redondeados; las compensaciones para personas no.',
+    'Bei lengwa kwa bei za Lagos (muundo 1). Hili ni lengo letu, bado halijathibitishwa; bei 10 bado hazijapatikana. Gharama zimekadiriwa; posho za watu hazijakadiriwa.'
   ],
   totaalKop: [
     'Hele wasmachine (ontwerp 1)',
@@ -85,11 +85,11 @@ window.STAPPEN_TALEN = {
     'Mashine kamili ya kufulia (muundo 1)'
   ],
   totaalRij: [
-    'Geschat totaal (7 stappen)',
-    'Estimated total (7 steps)',
-    'Total estimé (7 étapes)',
-    'Total estimado (7 pasos)',
-    'Jumla ya makadirio (hatua 7)'
+    'Richtprijs totaal (7 stappen, doel)',
+    'Target total (7 steps, goal)',
+    'Total cible (7 étapes, objectif)',
+    'Total objetivo (7 pasos, meta)',
+    'Jumla lengwa (hatua 7, lengo)'
   ],
   openRij: [
     'Prijzen die nog ontbreken',
