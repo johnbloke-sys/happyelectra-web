@@ -672,6 +672,70 @@ def feedbacklimiet():
                         fout('feedback', f"{data['app']} bericht {n} gaf {status}")
 
 
+def zoeken(browser, basis, snel):
+    woorden = json.loads((ROOT/'tests/zoekwoorden.json').read_text())
+    doelen = {'worktoggle':'#workov','r2werk':'#earncity','ama':'#powerteam[open]',
+              'contact':'#hecontact','bi-spel':'#panelfocus #bp-spel','geven':'#roledia','posts':'#heposts > *','app':'#workwrap .opscherm',
+              'escape':'#escapebox','paygo':'[data-faq-id=paygo][open]','veilig':'#schokhulp',
+              'instellingen':'#snelvak','bi-faq':'#panelfocus #bp-faq','bi-workshops':'#wsov',
+              'bi-prijs':'#panelfocus #bp-prijs','handleiding':'#d3ov iframe'}
+    geklikt = set()
+    for i,(taal,groep) in enumerate(woorden.items()):
+        geval = ((320,390,1460,1300,320)[i], taal, ('light','dark')[i%2], False)
+        with pagina(browser,basis,geval,['Zoeken '+taal]) as p:
+            def open_zoek():
+                p.goto(basis+'/?lang='+taal+'&test='+str(time.monotonic()), wait_until='domcontentloaded')
+                p.wait_for_function('!!document.querySelector("#zoekknop").onclick')
+                p.evaluate('document.querySelector("#zoekknop").click()')
+                p.wait_for_function('!!window.HE_ZOEK && !!document.querySelector("#skin")')
+            if taal=='nl':
+                p.add_init_script("localStorage.setItem('he_stad','kumasi')")
+                p.goto(basis+'/privacy/?lang=nl')
+                p.click('#he-zoek')
+                p.wait_for_function('!!window.HE_ZOEK')
+                p.fill('#skin','lagos')
+                if 'lagos' in p.locator('.skuit').inner_text().lower():
+                    fout('Zoeken','Andere stad gevonden')
+            else:
+                open_zoek()
+            fouten = p.evaluate("""groep=>{
+              const inp=document.querySelector('#skin'), fouten=[];
+              function zoek(w){
+                inp.value=w; inp.dispatchEvent(new Event('input'));
+                return Array.from(document.querySelectorAll('.skuit button'),b=>b.dataset.resultaat);
+              }
+              for(const [doel,rij] of Object.entries(groep)) for(const w of rij.split('|')){
+                const hits=zoek(w);
+                if(hits[0]!==doel||hits.includes('beheer')||w==='pers'&&hits.includes('hl')||
+                   w==='werkplaats'&&hits[1]!=='bi-workshops') fouten.push([w,doel,hits]);
+              }
+              if(zoek('zxqvzx').join()!=='ama,contact,overzicht') fouten.push('geen resultaat');
+              return fouten;
+            }""",groep)
+            for melding in fouten:
+                fout('Zoeken '+taal,str(melding))
+            for doel,rij in groep.items():
+                if snel and doel in geklikt:
+                    continue
+                try:
+                    if geklikt:
+                        open_zoek()
+                    p.fill('#skin',rij.split('|')[0])
+                    p.locator('.skuit button').first.click()
+                    if doel in doelen or doel.startswith('d3-'):
+                        p.locator(doelen.get(doel,'#d3ov iframe')).first.wait_for()
+                        if doel=='contact':
+                            p.wait_for_function('document.querySelector("#hecontact").getBoundingClientRect().top<innerHeight')
+                    else:
+                        pad={'docent':'workshops/docent.html','ls':'lifestyle/','hl':'runners/'}.get(doel,doel+'/')
+                        p.wait_for_url(basis+'/'+pad+'**',wait_until='domcontentloaded',timeout=3500)
+                    geklikt.add(doel)
+                except Error as e:
+                    fout('Klik '+taal+' '+doel,str(e)[:160])
+    print('Zoeken',sum(len(r.split('|')) for g in woorden.values() for r in g.values()),
+          'woorden,',len(geklikt),'bestemmingen',flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--snel', action='store_true')
@@ -691,6 +755,7 @@ def main():
         browser = pw.chromium.launch(executable_path=shutil.which('chromium'),
             args=['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1', '--disable-background-networking',
                   '--proxy-server=http://127.0.0.1:1', '--proxy-bypass-list=127.0.0.1'])
+        zoeken(browser, basis, args.snel)
         prijsproef(browser, basis)
         try:
             aanmelden(browser, basis)
