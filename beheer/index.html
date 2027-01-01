@@ -585,14 +585,10 @@ function akKosten(k){
   if(invoer.reportValidity())akDoe({wat:"kostengrens",m:invoer.valueAsNumber},function(){S.akg="De grens is bewaard."})()
  })
  bewaar.style.minHeight="44px"
- var dagLijst=Array.isArray(k.dagen)&&k.dagen.length?el("ul",{cls:"lijst"},k.dagen.map(function(d){
-  return el("li",null,[el("span",null,d.dag),el("b",null,"zonder AI: "+d.zonder_ai+" · met AI: "+d.met_ai+" · vangnet: "+d.vangnet+" · € "+bedrag(d.euro))])
- })):null
  return el("div",null,[el("h3",null,"Kosten van Ama en Kofi"),
   p(k.vragen?"Schatting deze maand vanaf de eerste meting: € "+bedrag(k.euro)+" voor "+k.vragen+" vragen aan Google. Gemiddeld "+bedrag(k.cent)+" eurocent per vraag.":"Deze maand zijn nog geen kosten gemeten."),
   k.laatste&&p("Laatste antwoord van Ama of Kofi deze maand · "+k.laatste),
   k.vragen>0&&p("Korting op "+k.korting.toLocaleString("nl-NL")+" van "+k.in.toLocaleString("nl-NL")+" ingevoerde tokens. "+Object.keys(k.modellen).map(function(m){return m+" × "+k.modellen[m]}).join(" · ")),
-  dagLijst,
   k.modellen.onbekend&&p("Model onbekend. Voor die antwoorden rekenen we met het hoogste tarief.","klein"),
   p("Proeven, de tweede lezer en de keuring van reacties tellen mee. De schatting gebruikt een vaste wisselkoers.","klein"),
   p("Je krijgt één keer per maand een bericht via Telegram zodra de schatting boven € "+bedrag(k.grens)+" komt. Dit is alleen een waarschuwing."),
