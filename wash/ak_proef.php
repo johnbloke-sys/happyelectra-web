@@ -515,11 +515,12 @@ function akp_status() {
   $heelG = $bron ? count($bron['gesprekken']) : 0;
   $kennisItems = $kBron ? akp_plan($bron, 'kennis') : [];
   $kennisKosten = [];
-  foreach (AK_MODELLEN as $m) {
+  foreach (AK_PROEF_MODELLEN as $m) {
     $kennisKosten[$m] = $kennisItems ? akp_kosten_schatting($kennisItems, $m) : 0.0;
   }
   return [
     'klaar_ai' => !empty($s['g']),
+    'proef_modellen' => AK_PROEF_MODELLEN,
     'max_google' => AKP_MAX_GOOGLE,
     'snel_vragen' => $snelN,
     'snel_google_max' => $bron ? min(AKP_MAX_GOOGLE, akp_maximum(akp_plan($bron, 'snel'))) : 0,
@@ -537,7 +538,7 @@ function akp_status() {
 }
 
 function akp_start($modus, $model) {
-  if (!in_array($model, AK_MODELLEN, true)) return ['ok'=>false,'fout'=>'weg'];
+  if (!in_array($model, AK_PROEF_MODELLEN, true)) return ['ok'=>false,'fout'=>'weg'];
   $bron = akp_vragen_bron();
   if (!$bron && $modus !== 'kennis') return ['ok' => false, 'fout' => 'opslag'];
   $s = ak_stand();

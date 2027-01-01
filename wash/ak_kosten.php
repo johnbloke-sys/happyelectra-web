@@ -2,10 +2,13 @@
 // Standaardtarieven voor tekst, USD per miljoen tokens vanaf onze eerste meting.
 // https://aistudio.google.com/docs/pricing (nagekeken 28-12-2026).
 const AK_MODELLEN = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
+const AK_PROEF_MODELLEN = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite'];
 const AK_TARIEVEN = [
   '2026-12-28' => [
     AK_MODELLEN[0] => ['in'=>0.30,'korting'=>0.03,'uit'=>2.50],
-    AK_MODELLEN[1] => ['in'=>0.75,'korting'=>0.075,'uit'=>3.75]
+    AK_MODELLEN[1] => ['in'=>0.75,'korting'=>0.075,'uit'=>3.75],
+    'gemini-3.1-flash-lite' => ['in'=>0.25,'korting'=>0.025,'uit'=>1.50],
+    'gemini-2.5-flash-lite' => ['in'=>0.10,'korting'=>0.01,'uit'=>0.40]
   ],
   '2027-01-01' => [
     AK_MODELLEN[1] => ['in'=>1.50,'korting'=>0.15,'uit'=>7.50]
@@ -61,9 +64,18 @@ function ak_tel_kosten(&$boek, $dag, $u, $model, $bron='gesprek') {
   return $euro;
 }
 
+function ak_tel_route($soort) {
+  if (!empty($GLOBALS['AK_PROEF']) || !in_array($soort, ['zonder_ai', 'met_ai', 'vangnet'], true)) return;
+  ak_bestand('he_ak_kosten', function (&$boek) use ($soort) {
+    $dag = ak_vandaag();
+    $boek['dagen'][$dag]['route'][$soort] = (int)($boek['dagen'][$dag]['route'][$soort] ?? 0) + 1;
+    return true;
+  });
+}
+
 function ak_boek_antwoord($j, $bron) {
   $model = $j['modelVersion'] ?? '';
-  if (!in_array($model, AK_MODELLEN, true)) $model = 'onbekend';
+  if (!in_array($model, AK_PROEF_MODELLEN, true)) $model = 'onbekend';
   $u = $j['usageMetadata'] ?? null;
   $euro = null;
   if (is_array($u)) {
@@ -78,20 +90,29 @@ function ak_boek_antwoord($j, $bron) {
 }
 
 function ak_maand($boek, $maand) {
-  $n = 0; $euro = 0; $in = 0; $korting = 0; $modellen = []; $laatste = [];
+  $n = 0; $euro = 0; $in = 0; $korting = 0; $modellen = []; $laatste = []; $dagen = [];
 
   foreach ($boek['dagen'] ?? [] as $dag=>$d) {
     if (substr($dag,0,7) !== $maand) continue;
     if (isset($d['laatste'])) $laatste[$dag] = $d['laatste'];
     foreach ($d['modellen'] ?? [] as $m=>$aantal) $modellen[$m] = ($modellen[$m] ?? 0) + $aantal;
-    $in += $d['in'];
-    $korting += $d['korting'];
-    $n += $d['vragen'];
-    $euro += $d['euro'];
+    $in += (int)($d['in'] ?? 0);
+    $korting += (int)($d['korting'] ?? 0);
+    $n += (int)($d['vragen'] ?? 0);
+    $euro += (float)($d['euro'] ?? 0);
+    $rt = is_array($d['route'] ?? null) ? $d['route'] : [];
+    $dagen[$dag] = [
+      'dag' => $dag,
+      'zonder_ai' => (int)($rt['zonder_ai'] ?? 0),
+      'met_ai' => (int)($rt['met_ai'] ?? 0),
+      'vangnet' => (int)($rt['vangnet'] ?? 0),
+      'euro' => (float)($d['euro'] ?? 0)
+    ];
   }
   ksort($laatste);
+  krsort($dagen);
   return ['in'=>$in,'korting'=>$korting,'laatste'=>end($laatste) ?: null,'modellen'=>$modellen,'maand'=>$maand, 'vragen'=>$n, 'euro'=>$euro, 'cent'=>$n ? 100*$euro/$n : null,
-          'grens'=>$boek['grens'] ?? 15];
+          'grens'=>$boek['grens'] ?? 15, 'dagen'=>array_values(array_slice($dagen, 0, 7))];
 }
 
 function ak_kosten() {
