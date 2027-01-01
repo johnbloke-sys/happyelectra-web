@@ -37,10 +37,13 @@ function drawing(d,front,label){
       art+=rect(X-15,Y,30,1080-Y);
     }
     art+=`<g transform="${rot}">`+rect(0,-r,L,2*r,'var(--blauw)')+
+      circle(-30,95,30)+txt(-95,110,6)+
+      rect(-20,r-55,25,42,'var(--zon)')+txt(-55,r+12,7)+
       rect(L-12,-r,20,r-a)+rect(L-12,a,20,r-a)+
       `<path d="M0 ${-r-30}v-70 35h${L}v35-70M-35 0H${L+60}" stroke-dasharray="22 8"/>`+
       txt(L/2,-r-85,L)+txt(L+60,-r+48,4)+txt(L/2,-36,'Ø '+d.D)+
-      wheel(L*.21,roller,1)+wheel(L*.79,roller,1)+wheel(L/2,r+75,2)+
+      `<path d="M${L*.21-88} ${roller}v95 H${L*.79+88}v-95" stroke-width="14" stroke-dasharray="24 8"/>`+
+      txt(L*.79+122,roller+110,8)+wheel(L*.21,roller,1)+wheel(L*.79,roller,1)+wheel(L/2,r+75,2)+
       rect(L/2-95,r+150,190,88)+txt(L/2,r+212,3)+'</g>';
     art+=`<clipPath id="${id}"><rect transform="${rot}" width="${L}" y="${-d.D/2}" height="${d.D}"/></clipPath>`+water(id,h);
     art+=`<path d="M${x} ${y}h370m-215 0a155 155 0 0 0 -9.35 -53" stroke-dasharray="12 6"/>`+txt(x+236,y-19,'20°');
