@@ -147,6 +147,12 @@ body.bouwspel #tonkeuze{font-size:12px;padding:2px}
  <div><button id="water" type="button"></button><strong id="bron"></strong><div id="druk"></div></div>
  <div id="tonoud" hidden></div><div id="tonput"></div><a id="tonterug"></a> <a id="tonexpert" style="color:inherit;display:inline-flex;align-items:center;min-height:44px" target="_top"></a>
 </section>
+<style>
+#framekeuze{text-align:center;font-size:14px;line-height:1.35;padding:4px 10px}
+#framekeuze button{min-height:44px;height:auto;padding:6px 10px;margin:2px;white-space:normal;max-width:100%}
+#framekeuze button[aria-pressed=true]{background:#263974;color:white}
+</style>
+<section id="framekeuze" hidden><span></span><button type="button"></button><button type="button"></button><div></div></section>
 <section id="uitleg" hidden aria-live="polite"><div id="ul-kop"><b id="ul-titel"></b><span id="ul-tel"></span></div><p id="ul-tekst"></p><label id="ul-schuif"><span id="ul-schuiflbl"></span><input type="range" id="ul-e" min="0" max="100" value="100"></label><div id="ul-voort" aria-hidden="true"><i></i></div><div id="ul-knoppen"><button type="button" id="ul-vorige"></button><button type="button" id="ul-auto"></button><button type="button" id="ul-volgende"></button></div><div id="ul-onder"><button type="button" id="ul-stem"></button><button type="button" id="ul-opnieuw"></button><button type="button" id="ul-echt" aria-pressed="false"></button><button type="button" id="ul-sluit"></button></div></section>
 <div id="bs-bubble" hidden>Top! Nu vliegt de was erdoorheen.</div>
 <div id="bs-panel" hidden><div id="bs-inner"><div id="bs-soundhint"></div><div id="bs-step"></div><div id="bs-cluerow"><div id="bs-pic" hidden></div><div id="bs-clue"></div></div><div id="bs-slots" aria-live="polite"></div><div id="bs-letters"></div><div id="bs-cards" hidden></div><div id="bs-status" aria-live="polite"></div><div id="bs-actions"><button type="button" class="bs-act" id="bs-hint">Tip</button><button type="button" class="bs-act" id="bs-clear">Wis</button><button type="button" class="bs-act primary" id="bs-replay" hidden>Opnieuw bouwen</button><button type="button" class="bs-act" id="bs-ander" hidden>Ander spel spelen</button></div></div></div>
@@ -12408,12 +12414,56 @@ function bedienKast(){
  g.knoppen={sl,kn,rood};
  return g;
 }
+let gebout=Q.get("frame")==="bouten";
+const keuze=document.getElementById("framekeuze"), opties=keuze.querySelectorAll("button");
+keuze.firstElementChild.textContent=tonTaal("Frame","Frame","Cadre","Bastidor","Fremu")+": ";
+opties[0].textContent=tonTaal("Gelast","Welded","Soudé","Soldado","Iliyochomelewa");
+opties[1].textContent=tonTaal("Met bouten","Bolted","Boulonné","Atornillado","Yenye bolti");
+function toonFrame(){
+ keuze.hidden=!laag||!!SHOT;
+ opties.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===+gebout)));
+ keuze.lastElementChild.textContent=gebout
+ ?tonTaal("Je bouwt dit frame zonder lassen, met meer onderdelen. Hiervoor hebben we nog geen prijs uitgerekend.","You assemble this frame without welding, using more parts. We have not calculated its cost yet.","Ce cadre se monte sans soudure, avec plus de pièces. Nous n’avons pas encore calculé son coût.","Este bastidor se monta sin soldar, con más piezas. Aún no hemos calculado su coste.","Unaunganisha fremu hii bila kulehemu, kwa vipande zaidi. Bado hatujahesabu gharama yake.")
+ :tonTaal("Een lasser maakt dit frame in de werkplaats. Een vakman moet de sterkte nog controleren.","A welder makes this frame in the workshop. A specialist still needs to check its strength.","Un soudeur fabrique ce cadre à l’atelier. Un spécialiste doit encore vérifier sa résistance.","Un soldador fabrica este bastidor en el taller. Un especialista aún debe comprobar su resistencia.","Fundi wa kulehemu hutengeneza fremu hii karakanani. Mtaalamu bado anahitaji kukagua uimara wake.");
+}
+opties.forEach((b,i)=>b.onclick=()=>{
+ if(!laag||i===+gebout)return;
+ const u=window.__UL, modus=u.modus(), stap=u.huidig(), auto=u.auto(), schuif=document.getElementById("ul-e"), stand=schuif.value;
+ u.sluit(true);
+ gebout=!!i;
+ if(gebout)Q.set("frame","bouten"); else Q.delete("frame");
+ try{history.replaceState(null,"","?"+Q+"#was");}catch(_){}
+ load("was");
+ if(modus)u.open(modus);
+ if(modus==="werk"){u.stap(stap); if(!auto)u.pauze();}
+ if(modus==="expl"){schuif.value=stand; schuif.dispatchEvent(new Event("input"));}
+});
+Object.assign(namenLaag,{
+ rail:tonTaal("Schuine ligger","Inclined rail","Longeron incliné","Larguero inclinado","Boriti iliyoinama"),
+ stijl:tonTaal("Staander","Upright","Montant","Poste","Nguzo"),
+ dwars:tonTaal("Wieldrager","Wheel crossbar","Traverse des roues","Travesaño de ruedas","Boriti ya magurudumu"),
+ las:tonTaal("Lasnaad","Weld seam","Cordon de soudure","Cordón de soldadura","Mshono wa kulehemu"),
+ rol:tonTaal("Drukrol tegen de bodem","Base roller","Galet de fond","Rodillo de fondo","Gurudumu la chini")+" Ø 60 × 25 mm",
+ stop:tonTaal("Aanslag bij de opening","Rim stop","Butée du bord","Tope del borde","Kizuizi cha ukingo")+" 60 × 60 × 25 mm",
+ motor:tonTaal("Motor","Motor","Moteur","Motor","Mota")+" 24 V, Ø 100 × 200 mm",
+ aandrijving:tonTaal("Aandrijfwiel","Drive wheel","Roue motrice","Rueda motriz","Gurudumu la kuendesha")+" Ø 150 × 50 mm",
+ plaat:tonTaal("Motorplaat","Motor plate","Plaque moteur","Placa del motor","Bamba la mota")+" 200 × 140 × 3 mm",
+ kap:tonTaal("Spatkap","Splash guard","Pare-éclaboussures","Cubierta antisalpicaduras","Kinga ya matone")+" 204 × 136 × 2 mm",
+ bevestiging:tonTaal("Bout","Bolt","Boulon","Perno","Bolti"),
+ asbout:tonTaal("Wielas","Wheel axle","Axe de roue","Eje de rueda","Ekseli ya gurudumu")+" M12 × 110 mm",
+ kaprand:tonTaal("Rand van de spatkap","Splash guard edge","Bord du pare-éclaboussures","Borde de la cubierta","Ukingo wa kinga"),
+ rolsteun:tonTaal("Steun van de drukrol","Base roller bracket","Support du galet","Soporte del rodillo","Kishikio cha gurudumu la chini"),
+ aandrijfas:tonTaal("Aandrijfas","Drive shaft","Arbre moteur","Eje motriz","Ekseli ya mota"),
+ motorsteun:tonTaal("Motorsteun","Motor support","Support moteur","Soporte del motor","Kishikio cha mota")
+});
+for(const k of ["rail","stijl","dwars","mast"])namenLaag[k]=namenLaag[k].split(" 30 ×")[0]+" 30 × 30 × 2 mm";
+namenLaag.wiel+=" Ø 150 × 40 mm";
 function laagFrame(c){
  const delen=vasteRijen.filter(r=>{
-  if(!/^(Ton 120|Deksel van de ton|Klemring|PVC-rib|Vlakke schroefdop|Wiegarm|Steunwiel)/.test(r.nm))return false;
-  return !c||!(/drukrol|tweede mot|motorhanger|motorbalk voor/.test(r.nm)||
-   (/motorplaat|veerbout|drukveer/.test(r.nm)&&r.x>600));
- }).map(r=>c&&r.nm.startsWith("Steunwiel Ø")?{...r,nm:"wiel"}:r);
+  if(/^(Ton 120|Deksel van de ton|Klemring|PVC-rib|Vlakke schroefdop|Steunwiel Ø)/.test(r.nm))return true;
+  if(!gebout||!/^(Wiegarm|Steunwiel as)/.test(r.nm))return false;
+  return !/motor|veerbout|drukveer|drukrolsteun|vulplaatje/.test(r.nm);
+ }).map(r=>r.nm.startsWith("Steunwiel Ø")?{...r,nm:"wiel"}:r);
  function blok(nm,kleur,x,y,z,lx,ly,lz,rz=0,vorm="balk"){
   delen.push({m:"was",nm,kleur,x,y,z:z-10000,lx,ly,lz,rx:0,ry:0,rz,vorm});
  }
@@ -12422,24 +12472,79 @@ function laagFrame(c){
   P.forEach((p,i)=>{ if(i&&i<P.length-1) for(const o of [P[i-1],P[i+1]]){ const l=Math.hypot(...p.map((v,k)=>o[k]-v)), f=Math.min(.45,30/l); pts.push(p.map((v,k)=>v+(o[k]-v)*f)); } else pts.push(p); });
   delen.push({m:"was",nm,kleur:"oranje",x:0,y:0,z:0,lx:dik,ly:0,lz:dik,rx:0,ry:0,rz:0,vorm:"kabel",pts:pts.map(p=>[p[0],p[1],p[2]-10000].join(",")).join(";")});
  }
+ // s langs de tonas, d loodrecht omlaag vanaf die as, z vanaf het midden.
+ const punt=(s,d,z)=>[639+s*cosTon+d*sinTon,722.5+s*sinTon-d*cosTon,z];
+ function schuin(n,s,d,z,l,h,b,k="staal",hoek=0,v="balk"){
+  blok(n,k,...punt(s,d,z),l,h,b,TONHOEK+hoek,v);
+ }
+ const wielD=Math.sqrt(315**2-150**2), railD=gebout?317:wielD+30;
  for(const z of [-310,310]){
-  blok("koker","staal",715,15,z,670,30,30);
+  blok("koker","staal",740,15,z,720,30,30);
   for(const x of [500,930]){
-   const h=447+(x-798)*Math.tan(rad)-20;
-   blok("koker","staal",x,(30+h)/2,z,30,h-30,30);
+   const h=722.5+(x-639)*Math.tan(rad)-(railD+(gebout?20:15))/cosTon;
+   blok("stijl","staal",x,(30+h)/2,z,30,h-30,30);
    if(c)blok("bout","grijs",x===500?420:1010,0,z,23,92,23,0,"cil");
    else blok("gewicht","grijs",x,60,Math.sign(z)*420,230,120,190);
+   if(!gebout)for(const y of [30,h])blok("las","zink",x,y,z+Math.sign(z)*15,32,5,5);
+  }
+  if(!gebout){
+   schuin("rail",0,railD,z,840,30,30);
+   schuin("koker",-405,(railD+70)/2,z,30,railD-100,30);
   }
  }
- for(const x of [500,930])blok("koker","staal",x,15,0,30,30,590);
+ for(const x of [565,930])blok("koker","staal",x,15,0,30,30,590);
+ if(!gebout){
+  for(const s of [-217,217]){
+   for(const kant of [-1,1]){
+    schuin("dwars",s+kant*36,wielD,0,30,30,650);
+    for(const z of [-310,310])schuin("las",s+kant*36,wielD+15,z,32,5,5,"zink");
+    schuin("asbout",s,wielD,kant*150,12,110,12,"zink",-90,"cil");
+   }
+  }
+  schuin("koker",390,railD,0,30,30,590);
+  schuin("koker",-405,70,0,30,30,650);
+  for(const kant of [-1,1]){
+   schuin("koker",390,(railD+215)/2,kant*100,30,railD-245,30);
+   schuin("stop",390.5,185,kant*100,25,60,60,"wit");
+   for(const z of [122,178])schuin("rolsteun",-405,28,kant*z,30,54,30);
+   for(const as of [false,true]){
+    schuin(as?"bevestiging":"rol",-405,15,kant*150,as?8:60,as?90:25,as?8:60,as?"zink":"grijs",0,"cil");
+    delen.at(-1).rx=90; delen.at(-1).rz=0;
+   }
+  }
+ }else{
+  // De drukrollen blijven aan de achterste dwarsbalk, weg van de trechter.
+  for(const z of [-175,-125,125,175])schuin("rolsteun",-426,16,z,62,30,20);
+ }
  if(c)blok("vloer","beton",715,-55,0,1250,110,980);
  blok(c?"binnen":"kast","wit",400,1100,-1010,360,440,160);
  const paneel=origineel.find(r=>r.nm.startsWith("Zonnepaneel 200"));
- /* 0.459 (John 1-1-2027): de knoppen zitten op de machine, de accu blijft binnen en droog. Het snoer loopt achter de machine, aan de hoge kant, weg van de afvoer. */
- blok("mast","staal",1080,620,-352,30,1240,30);
+ blok("koker","staal",1085,15,-352.5,30,30,55);
+ blok("mast","staal",1085,635,-365,30,1210,30);
+ for(const y of [1100,1230])blok("bevestiging","zink",1094,y,-365,8,66,8,90,"cil");
  snoer("snoer1",24,[[500,880,-1010],[500,300,-1010],[1110,300,-985],[1110,300,-860],[1110,40,-830],[1110,40,-352],[1110,1030,-352],[1130,1075,-400]]);
- snoer("snoer2",24,[[1130,1075,-430],[1110,1020,-385],[1110,640,-385],[830,478,-345],[600,345,-345],[575,325,-310],[575,325,-90],[540,300,-62],[455,262,-45]]);
- if(!c)snoer("snoer2",24,[[830,478,-345],[800,420,-300],[793,410,-60]]);
+ // Bij B liggen de wielen naast elkaar. De afstand tot de tonas is steeds 240 + 75 mm.
+ const posities=c?[0]:[-74,74], d=Math.sqrt(315**2-posities[0]**2);
+ for(const s of [0,140]){
+  schuin("motorsteun",s,d+68,0,30,30,650);
+  for(const z of [-310,310]){
+   schuin("motorsteun",s,(railD+d+68)/2,z,30,d+68-railD-30,30);
+   if(gebout)schuin("bevestiging",s,d+32,z,8,120,8,"zink",0,"cil");
+  }
+ }
+ snoer("snoer2",18,[[1130,1075,-430],[1110,1020,-405],[1110,640,-405],punt(100,330,-390),punt(85,405,-350),punt(85,416,-200)]);
+ for(const z of posities){
+  schuin("aandrijving",-60,d,z,150,50,150,"grijs",-90,"cil");
+  schuin("aandrijfas",-32.5,d,z,12,15,12,"zink",-90,"cil");
+  schuin("motor",70,d,z,100,200,100,"gietijzer",-90,"cil");
+  schuin("plaat",70,d+51.5,z,200,3,140);
+  schuin("kap",70,d-57,z,204,2,136,"zink");
+  for(const kant of [-1,1]){
+   schuin("kaprand",70,d-45,z+kant*67,204,22,2,"zink");
+   for(const s of [0,140])schuin("bevestiging",s,d+15,z+kant*60,8,150,8,"zink",0,"cil");
+  }
+  snoer("snoer2",18,[punt(85,416,-200),punt(85,420,z),punt(110,454,z),punt(185,450,z),punt(188,360,z),punt(170,d,z)]);
+ }
  snoer("snoer3",20,[[560,1880,-1230],[400,1800,-1100],[400,1300,-1010]]);
  blok("snoerbuis","grijs",1110,40,-610,50,400,50,0,"cil"); delen[delen.length-1].rx=90;
  const h=74+paneel.ly/2;
@@ -12464,6 +12569,7 @@ function toonTon(k){
  tonPaneel.hidden=k!=="was"||!!SHOT;
  kantelbaar=k==="was"&&ontwerp==="D";
  laag=k==="was"&&(ontwerp==="B"||ontwerp==="C");
+ toonFrame();
  document.getElementById("tonplan").textContent=rang+" "+plan+(kantelbaar?"":" "+schets);
  document.getElementById("tonput").hidden=laag;
  if(laag)document.getElementById("tonplan").textContent+=" "+(ontwerp==="B"
@@ -12650,7 +12756,7 @@ if(!BOUW && !SHOT) (function(){
  $("ul-auto").onclick=()=>{ if(!W) return; if(W.auto){ pauze(); return; } const af=klaarMet(); door(); W.auto=true; if(af) zetStap(W.i<W.ST.length-1?W.i+1:0); else zeg(stapTekst()); autoUI(); };
  window.addEventListener("message",e=>{ if(e&&e.data&&e.data.type==="he-stop-audio") pauze(); }); document.addEventListener("visibilitychange",()=>{ if(document.hidden) pauze(); });
  function autoTik(){ if(!W) return; const s=W.ST[W.i], el=nuT()-W.t0; $("ul-voort").firstChild.style.width=((W.i+Math.min(1,el/s.d/1000))/W.ST.length*100).toFixed(1)+"%"; if(!W.auto||W.vast!=null) return; if(el<Math.max(s.d*1000+900,s.tx.split(" ").length*(stem?230:330)+900)) return; let sp=false; try{ sp=stem&&speechSynthesis.speaking; }catch(_){} if(sp&&el<s.d*1000+25000) return; if(W.i<W.ST.length-1) zetStap(W.i+1); else { W.auto=false; autoUI(); } }
- window.__UL={laden:k=>{ if(modus){ zeg(""); door(); meld(false); oud=null; [EX,W].forEach(x=>{ if(x&&x.g) scene.remove(x.g); }); EX=W=null; document.body.classList.remove("uitleg","expl","werk"); modus=null; $("uitleg").hidden=true; } machine=k; films(k); knopTekst(); }, hlUit, hlAan, modus:()=>modus, laag:()=>EX?Math.min(0,...EX.it.map(x=>new THREE.Box3().setFromObject(x.p).min.y-(x.p.position.y-x.b.y)+x.o.y)):0, stap:i=>zetStap(i), open, sluit, n:()=>W?W.ST.length:STAP.length, auto:()=>W&&W.auto, zet:(i,u)=>{ zetStap(i); W.vast=u; }};
+ window.__UL={huidig:()=>W&&W.i,pauze,laden:k=>{ if(modus){ zeg(""); door(); meld(false); oud=null; [EX,W].forEach(x=>{ if(x&&x.g) scene.remove(x.g); }); EX=W=null; document.body.classList.remove("uitleg","expl","werk"); modus=null; $("uitleg").hidden=true; } machine=k; films(k); knopTekst(); }, hlUit, hlAan, modus:()=>modus, laag:()=>EX?Math.min(0,...EX.it.map(x=>new THREE.Box3().setFromObject(x.p).min.y-(x.p.position.y-x.b.y)+x.o.y)):0, stap:i=>zetStap(i), open, sluit, n:()=>W?W.ST.length:STAP.length, auto:()=>W&&W.auto, zet:(i,u)=>{ zetStap(i); W.vast=u; }};
  function films(k){ $("wasbar").hidden=false; $("ue-btn").hidden=!/^(was|pers|naai)$/.test(k); } films(machine);
 
  /* ---------- uit elkaar ---------- */
@@ -12864,10 +12970,10 @@ if(!BOUW && !SHOT) (function(){
  const NX=592, WY=970, WZ=120, PY=894, PZ=84, WR=61, MR=17, KANT=36*D2R, LIG=42.1*D2R;
  /* Simpele wasmachine (laag frame): dezelfde stappen, met de ton, de was en de kast van dit ontwerp. */
  function maakWerkL(){ const g=new THREE.Group(); scene.add(g); const as=new V3(Math.cos(Math.PI/6),.5,0), mid=new V3(639,722.5,-10000), q=new THREE.Quaternion(), kl=[0xc0392b,0x2e86c1,0xf1c40f,0xffffff,0x27ae60,0x8e44ad,0xe67e22];
-  const ton=PARTS.filter(p=>/^(Ton 120|PVC-rib|Deksel van de ton|Klemring)/.test(nm(p))).map(p=>[p,p.position.clone(),p.quaternion.clone()]), wiel=PARTS.filter(p=>/^(wiel$|Steunwiel Ø|Wiegarm: frictiewiel)/.test(nm(p))).map(p=>[p,p.quaternion.clone()]);
+  const ton=PARTS.filter(p=>/^(Ton 120|PVC-rib|Deksel van de ton|Klemring)/.test(nm(p))).map(p=>[p,p.position.clone(),p.quaternion.clone()]), wiel=PARTS.filter(p=>/^(wiel$|aandrijving$|Steunwiel Ø|Wiegarm: frictiewiel)/.test(nm(p))).map(p=>[p,p.quaternion.clone()]);
   const was=kl.map((c,i)=>{ const m=new THREE.Mesh(new THREE.SphereGeometry(62,10,8),new THREE.MeshLambertMaterial({color:c})); m.scale.set(1.15,.5,.9); m.rotation.set(i,i*2,i*3); g.add(m); return m; });
   const straal=new THREE.Mesh(new THREE.CylinderGeometry(16,16,1,12),new THREE.MeshLambertMaterial({color:0x5dade2,transparent:true,opacity:.8})); g.add(straal);
-  const C={0:[900,780,-10040,2500,1,1.05],1:kraan?[900,860,-9900,2400,1.1,1.05]:[1080,590,-9920,3000,1.05,1.1],2:[900,820,-9900,2100,1.1,1],3:[1120,1110,-10380,950,1.2,1.35],4:[1120,1150,-10400,1000,1.2,1.35],5:[680,700,-10000,2300,.9,1.1],6:[1000,1000,-10250,1700,1.15,1.25],7:[1120,1150,-10400,1000,1.2,1.35],8:[680,520,-10000,2000,.2,1.3],9:[470,300,-10000,1150,-.9,1.4],10:[450,320,-10000,900,-.9,1.45],11:[480,280,-10000,1250,-.9,1.4],12:[980,800,-10000,2500,.7,1.1],13:[960,810,-10000,2300,.7,1.1]};
+  const C={0:[900,780,-10040,2500,1,1.05],1:kraan?[900,860,-9900,2400,1.1,1.05]:[1080,590,-9920,3000,1.05,1.1],2:[900,820,-9900,2100,1.1,1],3:[1120,1110,-10380,950,1.2,1.35],4:[1120,1150,-10400,1000,1.2,1.35],5:[680,700,-10000,2300,.9,1.1],6:[1000,1000,-10250,1700,1.15,1.25],7:[1120,1150,-10400,1000,1.2,1.35],8:[680,520,-10000,2000,.2,1.3],9:[530,270,-10000,1250,-.87,1.79],10:[515,300,-10000,1050,-.87,1.79],11:[500,260,-10000,1250,-.87,1.79],12:[980,800,-10000,2500,.7,1.1],13:[960,810,-10000,2300,.7,1.1]};
   const HL={8:/^wiel$/,9:/^Vlakke schroefdop/,10:/^Vlakke schroefdop/};
   /* de knoppen zitten op de machine zelf */
   const lam=c=>new THREE.MeshLambertMaterial({color:c}), {sl,kn,rood}=vind(/^bedien$/)[0].knoppen;
@@ -12879,7 +12985,8 @@ if(!BOUW && !SHOT) (function(){
   const LIT=[10,10,10,5], emmers=LIT.map((l,n)=>{ const e=new THREE.Group(); e.rust=new V3(1390,132,-10330+n*330); g.add(e); const wand=new THREE.Mesh(new THREE.CylinderGeometry(140,105,260,32,1,true),new THREE.MeshLambertMaterial({color:0xf2c200,side:THREE.DoubleSide})); e.add(wand); const bo=new THREE.Mesh(new THREE.CircleGeometry(105,32),new THREE.MeshLambertMaterial({color:0xf2c200,side:THREE.DoubleSide})); bo.rotation.x=Math.PI/2; bo.position.y=-129; e.add(bo); const h=l===10?95:-20, w=new THREE.Mesh(new THREE.CircleGeometry(l===10?133:118,32),new THREE.MeshLambertMaterial({color:0x3fa7e0})); w.rotation.x=-Math.PI/2; w.position.y=h; e.add(w); e.water=w; e.h=h;
    const beugel=new THREE.Mesh(new THREE.TorusGeometry(140,6,8,24,Math.PI),lam(0x666b73)); beugel.position.y=125; beugel.rotation.y=Math.PI/2; beugel.rotation.order="YXZ"; beugel.rotation.x=1.15; e.add(beugel); const nr=label(l===10?String(n+1):"½",e.rust.x,e.rust.y+330,e.rust.z,1.5); g.add(nr); e.nr=nr; return e; });
   const golf=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new V3(1112,985,-10000),new V3(1040,985,-10000),new V3(960,880,-10000),new V3(915,700,-10000),new V3(900,600,-10000)]),24,20,10),new THREE.MeshLambertMaterial({color:0x3fa7e0,transparent:true,opacity:.85})); g.add(golf);
-  const dop=vind(/^Vlakke schroefdop/).map(p=>[p,p.position.clone()]), tr=new THREE.Mesh(new THREE.CylinderGeometry(95,22,110,24,1,true),new THREE.MeshLambertMaterial({color:0xf39c12,side:THREE.DoubleSide})); tr.position.set(425,215,-10000); g.add(tr); const buis=new THREE.Mesh(new THREE.CylinderGeometry(20,20,160,16),lam(0x7f8c8d)); buis.position.set(425,85,-10000); g.add(buis);
+  const dop=vind(/^Vlakke schroefdop/).map(p=>[p,p.position.clone()]), tr=new THREE.Mesh(new THREE.CylinderGeometry(78,22,110,24,1,true),new THREE.MeshLambertMaterial({color:0xf39c12,side:THREE.DoubleSide})); tr.position.set(vasteDop.x,205,-10000); g.add(tr); const buis=new THREE.Mesh(new THREE.CylinderGeometry(20,20,144,16),lam(0x7f8c8d)); buis.position.set(vasteDop.x,78,-10000); g.add(buis); tr.name="trechter"; buis.name="afvoerbuis";
+  tr.userData.inschuiven=buis.userData.inschuiven=260;
   const gieten=tonTaal("Giet met een emmer van 10 liter: 3 volle emmers en 1 halve. Dat is 35 liter. Te zwaar? Vul de emmer dan halfvol en loop vaker.","Use a 10-litre bucket: 3 full buckets and 1 half. That is 35 litres. Too heavy? Fill the bucket halfway and walk more often.","Versez avec un seau de 10 litres : 3 seaux pleins et 1 demi-seau. Cela fait 35 litres. Trop lourd ? Remplissez le seau à moitié et faites plus de trajets.","Usa un cubo de 10 litros: 3 cubos llenos y 1 medio. Son 35 litros. ¿Pesa mucho? Llena el cubo a la mitad y haz más viajes.","Tumia ndoo ya lita 10: ndoo 3 zilizojaa na nusu ndoo 1. Hizo ni lita 35. Ni nzito? Jaza ndoo nusu na rudi mara zaidi.");
   const ontw=tonTaal("Dit is een ontwerp. We moeten de machine nog bouwen.","This is a design. We still need to build the machine.","C’est un projet. Nous devons encore construire la machine.","Es un diseño. Aún tenemos que construir la máquina.","Huu ni muundo. Bado tunahitaji kuijenga mashine."), binnen=tonTaal("Kijk eerst naar het snoer. Is het kapot? Begin dan niet. De knoppen zitten op de machine, de accu hangt binnen en droog.","First check the cord. Is it damaged? Then do not start. The controls are on the machine, the battery is indoors and dry.","Regardez d’abord le cordon. Il est abîmé ? Alors ne commencez pas. Les commandes sont sur la machine, la batterie est à l’intérieur, au sec.","Mira primero el cable. ¿Está dañado? Entonces no empieces. Los mandos están en la máquina, la batería está dentro, en seco.","Angalia waya kwanza. Umeharibika? Basi usianze. Vitufe viko kwenye mashine, betri iko ndani, mahali pakavu."); const ST=STAP.map((x,i)=>({t:x.t,tx:i===1&&!kraan?gieten:i===0?x.tx+" "+ontw:i===3?binnen+" "+x.tx:x.tx,d:i===1&&!kraan?14:x.d,c:C[i]||x.c,hl:HL[i],v:{i:i},a:(S,u)=>{ S.u=u; }}));
   const DOEL=new V3(1190,1160,-10000); let hoek=0, vorig=nuT();
@@ -12888,13 +12995,13 @@ if(!BOUW && !SHOT) (function(){
    const onder=i>=9&&i<=11; if(erf) erf.visible=!onder;
    let V=i===0?0:i<11?35:i===11?35*(1-u):0; const giet=i===1&&!kraan; golf.visible=false; emmers.forEach((e,n)=>{ e.visible=e.nr.visible=giet; if(!giet) return; const f=Math.min(1,Math.max(0,u*4.3-n)), op=deel(f,.02,.3)-deel(f,.8,.98), kiep=deel(f,.3,.46)-deel(f,.72,.82), leeg=deel(f,.42,.72);
     e.position.lerpVectors(e.rust,DOEL,op); e.position.y+=Math.sin(Math.PI*op)*130; e.rotation.z=kiep*1.9; e.water.visible=f<.42; e.nr.visible=f<.05||f>.95; if(e.nr.material) e.nr.material.opacity=f>.95?.35:1; if(f>.44&&f<.72) golf.visible=true; V=n===0?LIT[0]*leeg:V+LIT[n]*leeg; });
-   if(i===1&&kraan) V=35*deel(u,.1,.9); wat.visible=opp.visible=V>.4; if(V>.4){ const Y=mid.y+waterHoogtes[Math.min(MN-1,Math.floor(V/VT*MN))]; vlak.constant=Y; waterVlakZet(spiegel,Y,mid); } tr.visible=buis.visible=onder; if(onder&&i===9){ const o=(1-deel(u,0,.6))*-260; tr.position.x=425+o; buis.position.x=425+o; } else { tr.position.x=buis.position.x=425; }
+   if(i===1&&kraan) V=35*deel(u,.1,.9); wat.visible=opp.visible=V>.4; if(V>.4){ const Y=mid.y+waterHoogtes[Math.min(MN-1,Math.floor(V/VT*MN))]; vlak.constant=Y; waterVlakZet(spiegel,Y,mid); } tr.visible=buis.visible=onder; if(onder&&i===9){ const o=(deel(u,0,.6)-1)*tr.userData.inschuiven; tr.position.x=vasteDop.x+o; buis.position.x=vasteDop.x+o; } else { tr.position.x=buis.position.x=vasteDop.x; }
    const key=i===3?deel(u,.3,.65):i===4||i===6?1:i===7?1-deel(u,.2,.45):0; sl.rotation.z=-key*Math.PI/2; sl.position.z=14+(i===7?deel(u,.55,.9)*160:0); kn.rotation.z=-(i===4?.8*deel(u,.25,.7):i===6?.5:0)*2*Math.PI*.83; rood.position.z=33-(i===6?deel(u,.35,.45)*20:0);
    const los=i===10?deel(u,.1,.95):i>10?1:0; dop.forEach(x=>{ x[0].position.copy(x[1]).addScaledVector(as,-los*130); x[0].visible=!(i===11||i>11); });
    was.forEach((m,n)=>{ const in1=i===0?deel(u,n*.11,n*.11+.3):1, uit=i===12?(n===6?0:deel(u,n*.13,n*.13+.28)):i===13?(n===6?deel(u,.35,1):1):0, k=in1*(1-uit);
     const r=130, a=sp>0?hoek*.8+n*.9:-Math.PI/2+(n-3)*.3, bin=new V3(440+n*62,0,0), rad1=Math.sin(a)*r; const x=bin.x-Math.sin(Math.PI/6)*rad1, y=mid.y+(bin.x-mid.x)*Math.tan(Math.PI/6)+Math.cos(Math.PI/6)*rad1, z=-10000+Math.cos(a)*r;
     m.position.set(lerp(1330,x,k),lerp(820+n*12,y,k)+Math.sin(k*Math.PI)*190,lerp(-9700+n*45,z,k)); m.visible=!(i===0&&in1<=0&&u<.02&&n>0)||i===0; });
-   straal.visible=(i===1&&kraan&&u>.1&&u<.92)||(i===11&&u<.95); if(i===1){ straal.scale.y=330; straal.position.set(930,1000,-10000); } else if(i===11){ straal.scale.y=130; straal.position.set(440,285,-10000); } }};
+   straal.visible=(i===1&&kraan&&u>.1&&u<.92)||(i===11&&u<.95); if(i===1){ straal.scale.y=330; straal.position.set(930,1000,-10000); } else if(i===11){ straal.scale.y=130; straal.position.set(vasteDop.x,285,-10000); } }};
   zetStap(0); }
  function maakWerkN(){ const g=new THREE.Group(); scene.add(g); W={g,i:0,t0:0,last:nuT(),vast:null,ST:SN,naai:1,hoek:0};
   const L=(c,o)=>new THREE.MeshLambertMaterial(Object.assign({color:c},o||{})), box=(x,y,z,c,o)=>{ const m=new THREE.Mesh(new THREE.BoxGeometry(x,y,z),L(c)); (o||g).add(m); return m; };
