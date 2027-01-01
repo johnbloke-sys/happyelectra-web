@@ -1,8 +1,10 @@
 <?php
 // Draai met php tests/proef_ama_kofi_test.php. De fouten uit de proef van 31-12-2026. Geen netwerk, geen Google.
 if (PHP_SAPI !== 'cli') exit;
-$map = sys_get_temp_dir() . '/he_proef_' . getmypid(); mkdir($map, 0700); putenv('TMPDIR=' . $map);
+// Stel TMPDIR in vóór de eerste sys_get_temp_dir(), want PHP onthoudt het pad.
+$map = (getenv('TMPDIR') ?: '/tmp') . '/he_proef_' . getmypid(); mkdir($map, 0700); putenv('TMPDIR=' . $map);
 require __DIR__ . '/../wash/ak_proef.php';
+if (he_al_map('he_beheer') !== $map . '/he_beheer') throw new RuntimeException('Geen aparte testmap voor de kosten.');
 $n = 0; $fout = 0;
 function t($ok, $wat) { global $n, $fout; $n++; if (!$ok) { $fout++; echo "FOUT: $wat\n"; } }
 function gv($z) { $t = ''; $g = false; $r = ak_gevaar($z, $t, $g); return $g ? "gif-$t" : ($r === '' ? '' : "$r-$t"); }
@@ -49,6 +51,14 @@ $ses = []; $uid = 900; $r = akp_stel_bericht(['g'=>'x','t'=>'x'], 90000050, 'ama
 t(strpos($r['tekst'], 'Dat weet ik niet. Dit gaat over techniek. Kofi') !== false, 'aanbod Kofi: ' . $r['tekst']);
 $ses = []; $r = akp_stel_bericht(['g'=>'x','t'=>'x'], 90000051, 'ama_warm', 'nl', 'Wie won de wedstrijd?', true, $ses, $uid);
 t($r['tekst'] === ak_t()['ONB']['nl'], 'gewone onbekende vraag: ' . $r['tekst']);
+$voor = ak_kosten()['grafiek'];
+$ses = [];
+$r = akp_stel_bericht(['g'=>'x','t'=>'x','proefzuinig'=>true], 90000052, 'ama_warm', 'nl', 'Hoe lang gaat een accu precies mee bij hitte?', true, $ses, $uid);
+$na = ak_kosten()['grafiek'];
+$eerder = end($voor)['delen']['testen'];
+$later = end($na)['delen']['testen'];
+t($r['gc'] === 2 && $r['vangnet'] === 1 && $later['met_ai'] === $eerder['met_ai']+1
+  && $later['vangnet'] === $eerder['vangnet']+1, 'volledige proef met vangnet telt eenmaal');
 unset($GLOBALS['AK_TEST_AI']);
 // 12. De proef ziet een antwoord zonder prijs, en noemt niet-nagekeken geen goed
 $ok = ['oordeel' => 'goed', 'reden' => 'Vaste controle goed.'];
@@ -72,6 +82,43 @@ foreach (['"Manier: "', '"Model: "', '"Datum: "', '"Uitslag: "', '"Kosten: "', '
   t(strpos($beh, $veld) !== false, 'gekopieerde uitslag mist ' . $veld);
 }
 t(strpos($beh, '"Ama en Kofi testen"') !== false && strpos($beh, 'id:"ak-proef-blok"') !== false, 'snelknop Ama en Kofi testen op beginscherm');
+// 98. De twee verwijzingen naar Ama hierboven waren proefantwoorden zonder AI.
+$grafiek = ak_kosten()['grafiek'];
+$nu = end($grafiek)['delen']['testen'];
+t($nu['zonder_ai'] >= 2 && $nu['kofi'] >= 2, 'proef zonder Google telt mee');
+ak_bestand('he_ak_s', function (&$x) {
+  return ['direct'=>false,'coach'=>'kofi','wa'=>['wie'=>'test'],'vraag'=>'Hoe werkt de motor?'];
+});
+ak_tel_route('met_ai');
+ak_tel_route('vangnet');
+$grafiek = ak_kosten()['grafiek'];
+$bezoek = end($grafiek)['delen']['bezoekers'];
+t($bezoek['whatsapp'] === 1 && $bezoek['kofi'] === 1 && $bezoek['met_ai'] === 1 && $bezoek['vangnet'] === 1, 'bezoekersroute bewaart kanaal en coach eenmaal');
+t(strpos(json_encode($grafiek), 'motor') === false, 'geen vraag in de grafiek');
+$boek = ['dagen'=>['2026-12-30'=>['vragen'=>9,'euro'=>1.25,'route'=>['met_ai'=>3]], '2026-12-31'=>['euro'=>0.2]]];
+$dag = '2027-01-01';
+$d = &$boek['dagen'][$dag];
+foreach (['bezoekers','testen'] as $groep) {
+  ak_tel_antwoord($d, $groep, 'zonder_ai', 'telegram', 'ama');
+  ak_tel_antwoord($d, $groep, 'met_ai', 'whatsapp', 'kofi', 1);
+}
+foreach (['gesprek','gesprek','proef','proef','lezer','zuri','reactie'] as $bron) {
+  ak_tel_kosten($boek, $dag, ['promptTokenCount'=>1000], AK_MODELLEN[0], $bron);
+}
+foreach (['bezoekers','testen'] as $groep) {
+  $deel = $d['delen'][$groep];
+  t($deel['met_ai'] === 1 && $deel['zonder_ai'] === 1 && $deel['vangnet'] === 1 && $deel['aanroepen'] === 2, "$groep vangnet blijft één antwoord");
+  t($deel['telegram'] === 1 && $deel['whatsapp'] === 1 && $deel['ama'] === 1 && $deel['kofi'] === 1, "$groep kanaal en coach");
+}
+t($d['delen']['lezer']['aanroepen'] === 1 && $d['delen']['overig']['aanroepen'] === 2, 'lezer en overige aanroepen apart');
+t(abs(array_sum(array_column($d['delen'],'euro')) - $d['euro']) < 1e-12 && $d['vragen'] === 7, 'som van de delen klopt');
+ak_tel_kosten($boek,'2026-12-31',['promptTokenCount'=>1000],AK_MODELLEN[0],'proef');
+$rijen = ak_grafiek($boek, $dag);
+t(count($rijen) === 30 && $rijen[27]['oud'] === 1.25 && !$rijen[27]['delen'], 'oude dag blijft ongesplitst over de jaargrens');
+t($rijen[28]['oud'] === 0.2 && $rijen[28]['oud'] + $rijen[28]['delen']['testen']['euro'] === $rijen[28]['euro'], 'overgangsdag bewaart beide delen');
+t(count(ak_grafiek([], '2027-01-31')) === 31 && !$rijen[0]['gemeten'], 'hele maand en lege dag');
+unset($d);
+
 // 14. Opdracht 131: accu/stroom veilig noemen is altijd fout; mededeling zonder vraag gebruikt geen vangnet
 foreach ([
   ['en', 'Bringing a battery to an electrician is safe to do.'],

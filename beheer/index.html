@@ -74,6 +74,38 @@ details.vouw{background:#fffdf7;border:1.5px solid #1e293b;border-radius:10px;ma
 .akpc b{display:block;font-size:13px;margin-bottom:4px}.akpc p{margin:0 0 6px;white-space:pre-line}
 details.vouw>summary>span{min-width:0;overflow-wrap:anywhere}
 select{min-height:44px;width:100%;min-width:0;max-width:360px;font:inherit;padding:6px 10px;border-radius:10px}
+#botkosten{--bezoekers:#006e72;--testen:#5946bd;--lezer:#b7540c;--overig:#ad3264;--oud:#747d89;
+ background:#fff;color:var(--ink);border:1px solid var(--lijn);padding:14px;border-radius:12px;margin:14px 0;scroll-margin-top:12px;font-size:14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#botkosten h3{margin:0 0 12px;font-size:21px;color:inherit}
+#botkosten a{color:var(--testen);text-decoration:underline}
+#botkosten button{background:transparent;color:inherit;border:1px solid var(--lijn);min-height:44px;padding:4px 14px;border-radius:24px;font-weight:700}
+#botkosten button[aria-pressed=true]{color:white;background:#283270;border-color:#283270}
+#botkosten .cijfers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+#botkosten .cijfers div,#botkosten .daginfo{background:#f0f4f9;border-radius:9px;padding:10px}
+#botkosten .cijfers b{display:block;font-size:20px;line-height:1.35}
+#botkosten .legenda{display:flex;gap:4px 13px;flex-wrap:wrap;margin:12px 0}
+#botkosten i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}
+#botkosten .as{display:flex;justify-content:space-between;gap:4px}
+#botkosten .plot{display:flex;border-block:1px solid var(--lijn);margin:5px 0;background:linear-gradient(transparent 49.5%,var(--lijn) 49.5% 50.5%,transparent 50.5%)}
+#botkosten .plot button{border:0;border-radius:3px;padding:0;flex:1;min-width:0;height:108px;position:relative}
+#botkosten .plot button:is(:hover,[aria-current=true]){background:#8294b52b;box-shadow:inset 0 -3px currentColor}
+#botkosten svg{width:72%;max-width:48px;height:100%;display:block;margin:auto}
+#botkosten .daginfo{margin:12px 0;line-height:1.65}
+#botkosten summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:bold}
+#botkosten table{width:100%;border-collapse:collapse;font-size:13px}
+#botkosten :is(td,th){border-bottom:1px solid var(--lijn);padding:6px 2px;text-align:left;vertical-align:top}
+#botkosten p:last-child{margin:0}
+@media(max-width:540px){
+ #botkosten{padding:10px}
+ #botkosten .cijfers{grid-template-columns:1fr 1fr}
+ #botkosten .cijfers div:last-child{grid-column:span 2}
+ #botkosten .cijfers b{font-size:18px}
+}
+@media(prefers-color-scheme:dark){
+ #botkosten{background:#141e32;color:#f4f7ff;--lijn:#4c5c75;--bezoekers:#46d4c3;--testen:#b0a1ff;--lezer:#ffb362;--overig:#ff92bf;--oud:#9ba6b7}
+ #botkosten .cijfers div,#botkosten .daginfo{background:#25334b}
+ #botkosten button[aria-pressed=true]{background:#e2e8ff;color:#141e32}
+}
 </style><script>try{if(localStorage.getItem("he_beheer_lk")!=="0"&&screen.width<760)document.documentElement.classList.add("lk")}catch(e){}</script>
 </head>
 <body>
@@ -192,7 +224,7 @@ function nuScherm(){var o=S.o,u=new Date().getHours(),al=alarmen(),d=new Date(),
   el("h2",null,[ico("taak"),"Jouw map met Claude"]),el("div",{cls:"wkk"},[["taken","Open taken",wkOpen().length+" open"],["vgl","Oud en nieuw",vgOpen().length?vgOpen().length+" te bekijken":"Klaar"],["per","Regelmatig doen",perAan().length?perAan().length+" aan de beurt":"Alles gedaan"],["crit","Regels","Afgesproken"]].map(function(x){return el("button",{type:"button",on:function(){wkGa(x[0])}},[el("b",null,x[1]),el("span",null,x[2])])})),
   el("h2",null,[ico("taak"),"Eerst doen"]),mijn.length?el("div",{cls:"tboard"},mijn.slice(0,3).map(taakKaart)):p("Je hebt geen open taken."),
   el("div",{cls:"tact"},[btn("Nieuwe taak",nieuw,"geel","plus"),mijn.length>3&&btn("Alle "+mijn.length+" taken",function(){ga("taken")})]),
-  el("h2",null,"Samen beter"),el("div",{cls:"tact"},[btn("Teksten nakijken · "+(nkOpen().length||"klaar"),function(){S.nk=nkEerste();S.nka=false;S.melding="";teken()},nkOpen().length?"geel":"","taak"),btn("De kring"+(krOpen()?" · "+krOpen():""),function(){S.kr=true;S.open="";S.melding="";teken()}),btn("Ama en Kofi testen",function(){ga("site");setTimeout(function(){var kop=document.getElementById("ak-proef-blok");if(kop){kop.scrollIntoView({behavior:"smooth",block:"start"});kop.focus&&kop.focus()}},50)},null,"taak"),el("a",{cls:"btn",href:"kaartjes.html"},"Kaartjes printen")]),
+  el("h2",null,"Samen beter"),el("div",{cls:"tact"},[btn("Teksten nakijken · "+(nkOpen().length||"klaar"),function(){S.nk=nkEerste();S.nka=false;S.melding="";teken()},nkOpen().length?"geel":"","taak"),btn("De kring"+(krOpen()?" · "+krOpen():""),function(){S.kr=true;S.open="";S.melding="";teken()}),btn("Bots en kosten",function(){ga("site");const vak=document.getElementById("botkosten");if(vak){vak.focus();vak.scrollIntoView({block:"start"})}}),btn("Ama en Kofi testen",function(){ga("site");setTimeout(function(){var kop=document.getElementById("ak-proef-blok");if(kop){kop.scrollIntoView({behavior:"smooth",block:"start"});kop.focus&&kop.focus()}},50)},null,"taak"),el("a",{cls:"btn",href:"kaartjes.html"},"Kaartjes printen")]),
   el("h2",null,"In het kort"),el("div",{cls:"som"},[[b,"keer geopend vandaag","site"],[o.antw.week,"antwoorden in 7 dagen","meld"],[o.lopers.n,"hardlopers deze week","meld"],[mijn.length,"open taken voor jou","taken"]].map(function(x){return el("button",{type:"button",on:function(){ga(x[2])}},[el("b",null,x[0]),el("span",null,x[1])])})),
   orj.length?vouw("let",tel(orj,"Punt om op te letten","Punten om op te letten"),namen(orj),rij(orj),"","slot"):!ro.length&&p("Alles is rustig. Er zijn geen alarmen of meldingen.")]}
 function sorteer(l){return l.slice().sort(function(a,b){return(b.f?0:b.p)-(a.f?0:a.p)||(a.r||999)-(b.r||999)||(b.s===1)-(a.s===1)||a.m-b.m})}
@@ -455,6 +487,96 @@ function akZuinigKies(g){
    btn((aan?"✓ ":"")+"Zuinige manier",akDoe({wat:"zuinig",aan:true},function(){S.akg="Zuinige manier staat aan."}),aan?"geel":null)
   ])])
 }
+function botKosten(k){
+ const vak=el("section",{id:"botkosten",tabindex:"-1","aria-label":"Bots en kosten"})
+ const kop=el("h3",null,"Bots en kosten")
+ const uitleg=el("p",null,["De kosten zijn een schatting. Bekijk de ",el("a",{href:"https://aistudio.google.com/spend",target:"_blank",rel:"noopener noreferrer"},"echte rekening bij Google"),". Google laat kosten soms pas een dag later zien."])
+ const reeks=k&&k.grafiek
+ if(!reeks||!reeks.some(d=>d.gemeten)){
+  vak.append(kop,p(reeks?"Er is nog niets gemeten.":"De metingen zijn nu niet te lezen."),uitleg)
+  return vak
+ }
+ const namen={bezoekers:"Bezoekers",testen:"Testen",lezer:"Tweede lezer",overig:"Andere bots en reacties",oud:"nog niet gesplitst"}
+ const groepen=Object.keys(namen)
+ const euro=x=>x>0&&x<0.0001?"< € 0,0001":x.toLocaleString("nl-NL",{style:"currency",currency:"EUR",maximumFractionDigits:x<0.1?4:2})
+ const datum=d=>new Date(d.dag+"T12:00:00").toLocaleDateString("nl-NL",{day:"numeric",month:"short"})
+ const deel=(d,g)=>d.delen[g]||{}
+ const aantal=(d,g)=>(deel(d,g).met_ai||0)+(deel(d,g).zonder_ai||0)
+ const kosten=(d,g)=>g==="oud"?d.oud||0:deel(d,g).euro||0
+ const maand=reeks.filter(d=>d.dag.startsWith(k.maand))
+ const som=f=>maand.reduce((a,d)=>a+f(d),0)
+ const bezoekers=som(d=>aantal(d,"bezoekers"))
+ const totaal=bezoekers+som(d=>aantal(d,"testen"))
+ const oud=maand.some(d=>d.oud!=null)
+ const bekend=som(d=>groepen.slice(0,4).reduce((a,g)=>a+kosten(d,g),0))
+ const proef=som(d=>kosten(d,"testen")+kosten(d,"lezer"))
+ const cijfers=el("div",{cls:"cijfers"},[
+  [oud?(totaal?"Minstens "+totaal:"Onbekend"):totaal,"Antwoorden deze maand"],
+  [euro(k.euro),"Kosten deze maand"],
+  [bezoekers?euro(som(d=>kosten(d,"bezoekers"))/bezoekers):"–","Gemiddeld per antwoord aan een bezoeker"]
+ ].map(([n,s])=>el("div",null,[el("b",null,n),s])))
+ vak.append(kop,cijfers)
+ if(bekend)vak.append(p("Deze maand ging "+Math.round(100*proef/bekend)+" procent van de "+(oud?"gesplitste ":"")+"kosten naar testen, inclusief de tweede lezer."))
+ if(oud)vak.append(p("Een deel van deze maand is nog niet gesplitst. Alleen de bekende antwoorden tellen mee voor het aantal en het gemiddelde."))
+ const inhoud=el("div"),keuze=el("div",{cls:"tact"})
+ vak.append(keuze,inhoud,uitleg)
+ function toon(n){
+  const dagen=reeks.slice(-n)
+  Array.from(keuze.children).forEach(b=>b.setAttribute("aria-pressed",String(b.value===String(n))))
+  inhoud.replaceChildren()
+  if(!dagen.some(d=>d.gemeten)){inhoud.append(p("In deze periode is nog niets gemeten."));return}
+  const zichtbaar=groepen.filter(g=>dagen.some(d=>g==="oud"?d.oud!=null:!!d.delen[g]))
+  inhoud.append(el("div",{cls:"legenda"},zichtbaar.map(g=>el("span",null,[el("i",{style:"background:var(--"+g+")"}),namen[g]]))))
+  const info=el("div",{cls:"daginfo","aria-live":"polite"})
+  function regels(d){
+   if(!d.gemeten)return ["Geen meting"]
+   return zichtbaar.filter(g=>g==="oud"?d.oud!=null:!!d.delen[g]).map(g=>{
+    const v=deel(d,g)
+    if(g==="oud")return "Antwoorden onbekend · nog niet gesplitst · "+euro(d.oud)
+    if(g==="lezer"||g==="overig")return namen[g]+" · "+(v.aanroepen||0)+"× · "+euro(v.euro||0)
+    return namen[g]+" · "+(v.met_ai||0)+" met AI, "+(v.zonder_ai||0)+" zonder AI · "+euro(v.euro||0)
+      +" · vangnet "+(v.vangnet||0)+" · Telegram "+(v.telegram||0)+", WhatsApp "+(v.whatsapp||0)+" · Ama "+(v.ama||0)+", Kofi "+(v.kofi||0)
+   })
+  }
+  function kies(d){
+   inhoud.querySelectorAll("[data-dag]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.dag===d.dag)))
+   info.replaceChildren(el("b",null,datum(d)+(d.gemeten?" · "+euro(d.euro):"")), ...regels(d).map(s=>el("div",null,s)))
+  }
+  function grafiek(titel,velden,waarde,formaat){
+   const max=Math.max(...dagen.map(d=>velden.reduce((a,g)=>a+waarde(d,g),0)))
+   const plot=el("div",{cls:"plot",role:"group","aria-label":titel})
+   inhoud.append(el("div",{cls:"as"},[el("b",null,titel),formaat(max)]))
+   if(!max){inhoud.append(p(waarde===aantal?"Geen gesplitste antwoorden in deze periode.":"Geen kosten in deze periode."));return}
+   dagen.forEach(d=>{
+    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg")
+    svg.setAttribute("aria-hidden","true")
+    let y=100
+    velden.forEach(g=>{
+     const h=100*waarde(d,g)/max
+     if(!h)return
+     y-=h
+     const r=document.createElementNS(svg.namespaceURI,"rect")
+     r.setAttribute("width","100%");r.setAttribute("height",h+"%");r.setAttribute("y",y+"%")
+     r.setAttribute("fill","var(--"+g+")");svg.append(r)
+    })
+    const b=el("button",{type:"button","data-dag":d.dag,"aria-label":datum(d)+" · "+regels(d).join(". "),on:()=>kies(d)},svg)
+    if(waarde===aantal&&d.oud!=null)b.style.backgroundImage="repeating-linear-gradient(135deg,transparent 0 6px,var(--oud) 6px 7px)"
+    plot.append(b)
+   })
+   inhoud.append(plot,el("div",{cls:"as",style:"margin-bottom:12px"},[0,Math.floor(n/2),n-1].map(i=>el("span",null,datum(dagen[i])))))
+  }
+  grafiek("Antwoorden per dag",groepen.slice(0,2),aantal,String)
+  grafiek("Kosten per dag in euro",groepen,kosten,euro)
+  inhoud.append(p("Tik op een staaf om die dag te bekijken."),info)
+  const tabel=el("table",null,[el("thead",null,el("tr",null,[el("th",null,"Dag"),el("th",null,"Antwoorden en kosten")])),
+   el("tbody",null,dagen.slice().reverse().map(d=>el("tr",null,[el("th",{scope:"row"},datum(d)),el("td",null,[regels(d).map(s=>el("div",null,s)),d.gemeten&&el("b",null,"Totaal "+euro(d.euro))])])) )])
+  inhoud.append(el("details",null,[el("summary",null,"Alle dagen in een tabel"),tabel]))
+  kies(dagen.filter(d=>d.gemeten).pop())
+ }
+ ;[7,30].forEach(n=>keuze.append(el("button",{type:"button",value:n,on:()=>toon(n)},n+" dagen")))
+ toon(reeks.slice(-7).some(d=>d.gemeten)?7:30)
+ return vak
+}
 function akKosten(k){
  if(!k)return p("De kosten zijn nu niet te lezen.")
  function bedrag(x){return x.toFixed(2).replace(".",",")}
@@ -482,11 +604,11 @@ function akVak(){var g=S.o.ak,o=[],zet=function(id,wat){return function(){var t=
  else if(!g.ai)o=[p("Stap 2 van 3. De bot @"+g.naam+" is gevonden. Nu de AI van Google."),el("ol",null,[el("li",null,"Tik op Open Google AI Studio en maak een nieuwe sleutel. Google noemt dat een API key."),el("li",null,"Kies een project met betaling aan. Bij het gratis pakket mag Google de vragen gebruiken om zijn AI te verbeteren."),el("li",null,"Plak de sleutel hieronder. Stuur hem naar niemand, ook niet naar Claude.")]),el("div",{cls:"tact"},el("a",{cls:"btn",style:"text-decoration:none",target:"_blank",rel:"noopener noreferrer",href:"https://aistudio.google.com/apikey"},"Open Google AI Studio"))].concat(akVeld("akg2","Sleutel van Google",true),[el("div",{cls:"tact"},[btn("Verder",zet("akg2","ai"),"geel"),btn("Begin opnieuw",akDoe({wat:"wis"}),"rood")])]);
  else{o=[p(g.aan?"Ama en Kofi staan aan, als @"+g.naam+".":"Stap 3 van 3. Stel eerst hieronder een proefvraag. Klopt het antwoord? Zet Ama en Kofi dan aan."),g.aan&&T.length>0&&p("Laatste 7 dagen: "+a+(a===1?" antwoord":" antwoorden")+", en "+b+" keer: dat weet ik niet.","klein"),g.mis&&p("Laatste storing, "+dat(g.mis[0],true)+": "+g.mis[1],"klein"),
    el("div",{cls:"tact"},[g.aan?btn("Zet uit",akDoe({wat:"uit"}),"rood"):btn("Zet aan",akDoe({wat:"aan"}),"geel"),S.zeker==="akwis"?btn("Ja, wis de sleutels",akDoe({wat:"wis"}),"rood"):btn("Wis de sleutels",function(){S.zeker="akwis";teken(true)})])].concat(akVeld("akp","Proefvraag, alleen voor jou"),[el("div",{cls:"tact"},[["ama","Vraag het Ama"],["kofi","Vraag het Kofi"]].map(function(x){return btn(x[1],function(){var q=(S.akp||"").trim();if(q)akDoe({wat:"proef",v:q,c:x[0]},function(r){S.akg=r.tekst})()})}))])}
- o.unshift(akModelKies(false),akZuinigKies(g),akKosten(g.kosten));if(g.ai)o.push(akLeer());if(S.akb&&!S.akw)o.push(p("Even bezig…"));if(S.akf&&!S.akw)o.push(el("p",{cls:"fout",role:"alert"},S.akf));if(S.akg)o.push(el("p",{role:"status",style:"margin-top:10px;white-space:pre-wrap"},S.akg));return el("div",{cls:"wit"},o)}
+ o.unshift(akModelKies(false),akZuinigKies(g),botKosten(g.kosten),akKosten(g.kosten));if(g.ai)o.push(akLeer());if(S.akb&&!S.akw)o.push(p("Even bezig…"));if(S.akf&&!S.akw)o.push(el("p",{cls:"fout",role:"alert"},S.akf));if(S.akg)o.push(el("p",{role:"status",style:"margin-top:10px;white-space:pre-wrap"},S.akg));return el("div",{cls:"wit"},o)}
 /* ---------- Ama en Kofi op WhatsApp (John 27-12-2026): vier gegevens van Meta, aan en uit, en een grens per maand ---------- */
 function waVak(){var g=S.o.ak,w=g&&g.wa,o;if(!w)return p("Nu niet te lezen.");
  if(!g.ai)o=[p("Stap 1 van 3. Eerst de AI van Google. Die gebruiken Telegram en WhatsApp samen."),el("div",{cls:"tact"},el("a",{cls:"btn",style:"text-decoration:none",target:"_blank",rel:"noopener noreferrer",href:"https://aistudio.google.com/apikey"},"Open Google AI Studio"))].concat(akVeld("wag","Sleutel van Google, uit een project met betaling aan",true),[el("div",{cls:"tact"},btn("Verder",function(){var t=(S.wag||"").trim();S.wag="";akDoe({wat:"ai",t:t,wa:1})()},"geel"))]);
- else if(!w.klaar)o=[p("Stap 2 van 3. Je WhatsApp-nummer bij Meta."),el("ol",null,[el("li",null,"Neem een nieuw nummer, alleen voor Ama en Kofi. Gebruik nooit je eigen WhatsApp-nummer: dan werkt je eigen WhatsApp niet meer."),el("li",null,"Tik op Open Meta. Maak een app voor WhatsApp en voeg het nummer toe."),el("li",null,"Maak bij Bedrijfsinstellingen een systeemgebruiker. Geef hem de app en het WhatsApp-account. Maak een sleutel zonder einddatum, met whatsapp_business_messaging en whatsapp_business_management."),el("li",null,"Plak de vier gegevens hieronder. Stuur ze naar niemand, ook niet naar Claude.")]),el("div",{cls:"tact"},el("a",{cls:"btn",style:"text-decoration:none",target:"_blank",rel:"noopener noreferrer",href:"https://developers.facebook.com/apps/"},"Open Meta"))].concat(akVeld("wat1","Toegangssleutel (access token)",true),akVeld("wat2","ID van het telefoonnummer (Phone number ID)"),akVeld("wat3","ID van het WhatsApp-account (WhatsApp Business Account ID)"),akVeld("wat4","App-geheim (App secret)",true),[el("div",{cls:"tact"},btn("Kijk na en bewaar",function(){var v=function(k){return(S[k]||"").trim()};akDoe({wat:"wa",t:v("wat1"),p:v("wat2"),b:v("wat3"),a:v("wat4")},function(){S.wat1=S.wat2=S.wat3=S.wat4=""})()},"geel"))]);
+ else if(!w.klaar)o=[p("Stap 2 van 3. Je WhatsApp-nummer bij Meta."),el("ol",{style:"overflow-wrap:anywhere"},[el("li",null,"Neem een nieuw nummer, alleen voor Ama en Kofi. Gebruik nooit het nummer dat op de site bij Contact staat. Staat er al WhatsApp Business op die nieuwe sim? Verwijder dan eerst het account in de app via Instellingen, Account, Account verwijderen. Alleen de app weghalen is niet genoeg. Wacht een paar minuten. Gebruik nooit je eigen WhatsApp-nummer: dan werkt je eigen WhatsApp niet meer."),el("li",null,"Tik op Open Meta. Maak een app voor WhatsApp en voeg het nummer toe."),el("li",null,"Maak bij Bedrijfsinstellingen een systeemgebruiker. Geef hem de app en het WhatsApp-account. Maak een sleutel zonder einddatum, met whatsapp_business_messaging en whatsapp_business_management."),el("li",null,"Plak de vier gegevens hieronder. Stuur ze naar niemand, ook niet naar Claude.")]),el("div",{cls:"tact"},el("a",{cls:"btn",style:"text-decoration:none",target:"_blank",rel:"noopener noreferrer",href:"https://developers.facebook.com/apps/"},"Open Meta"))].concat(akVeld("wat1","Toegangssleutel (access token)",true),akVeld("wat2","ID van het telefoonnummer (Phone number ID)"),akVeld("wat3","ID van het WhatsApp-account (WhatsApp Business Account ID)"),akVeld("wat4","App-geheim (App secret)",true),[el("div",{cls:"tact"},btn("Kijk na en bewaar",function(){var v=function(k){return(S[k]||"").trim()};akDoe({wat:"wa",t:v("wat1"),p:v("wat2"),b:v("wat3"),a:v("wat4")},function(){S.wat1=S.wat2=S.wat3=S.wat4=""})()},"geel"))]);
  else o=[p(w.aan?"Ama en Kofi staan aan op WhatsApp: "+w.naam+", "+w.nr+".":"Stap 3 van 3. Het nummer "+w.nr+" klopt. Zet Ama en Kofi aan op WhatsApp."),p("Deze maand verstuurd: "+w.n+" van hooguit "+w.max+" berichten. Daarna stoppen ze vanzelf tot de volgende maand.","klein"),
    el("div",{cls:"tact"},[w.aan?btn("Zet uit",akDoe({wat:"wauit"}),"rood"):btn("Zet aan",akDoe({wat:"waan"}),"geel"),S.zeker==="wawis"?btn("Ja, wis de gegevens",akDoe({wat:"wawis"}),"rood"):btn("Wis de gegevens",function(){S.zeker="wawis";teken(true)})]),
    p("Hoeveel berichten per maand mogen ze sturen? De eerste 1000 zijn gratis. Daarboven betaal je per bericht aan Meta."),el("div",{cls:"tact"},[500,1000,2000,5000].map(function(m){return btn((m===w.max?"✓ ":"")+m,akDoe({wat:"wamax",m:m}),m===w.max?"geel":null)})),
