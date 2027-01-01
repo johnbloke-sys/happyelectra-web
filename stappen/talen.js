@@ -75,7 +75,7 @@ window.STAPPEN_TALEN = {
     'Target price using prices from Lagos (design 1). This is our goal, not proven yet; 10 prices are still missing. Costs are rounded; allowances for people are not.',
     'Prix cible avec des prix de Lagos (modèle 1). C’est notre objectif, pas encore prouvé ; 10 prix manquent encore. Les coûts sont arrondis ; les indemnités pour les personnes ne le sont pas.',
     'Precio objetivo con precios de Lagos (diseño 1). Es nuestra meta, aún no probada; todavía faltan 10 precios. Los costos están redondeados; las compensaciones para personas no.',
-    'Bei lengwa kwa bei za Lagos (muundo 1). Hili ni lengo letu, bado halijathibitishwa; bei 10 bado hazijapatikana. Gharama zimekadiriwa; posho za watu hazijakadiriwa.'
+    'Bei lengwa kwa bei za Lagos (muundo 1). Hili ni lengo letu, bado halijathibitishwa; bei 10 bado hazijapatikana. Gharama zimeviringishwa; posho za watu hazijaviringishwa.'
   ],
   totaalKop: [
     'Hele wasmachine (ontwerp 1)',

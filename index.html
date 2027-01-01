@@ -6,8 +6,8 @@ function contactTaal(en,fr,es,sw){
  return ({fr,es,sw,su:fr})[l]||en;
 }
 function oudBedrag(){
- const en="This amount is for an older, more expensive design. We are recalculating it.";
- return window.curUILang?.()==="nl"?"Dit bedrag hoort bij een ouder, duurder ontwerp. We rekenen het opnieuw uit.":(window.TRX?.(en,window.curUILang?.())||en);
+ const en="Target price: this is our goal, not proven yet, and 10 prices are missing.";
+ return window.curUILang?.()==="nl"?"Richtprijs: dit is ons doel, nog niet bewezen, en 10 prijzen ontbreken.":(window.TRX?.(en,window.curUILang?.())||en);
 }
 function wasOntwerp(){
  const en="A 120-litre drum turns in a low welded frame. One 24-volt motor drives it. The solar panel goes on an existing roof by the compound.";
@@ -294,7 +294,7 @@ details summary{min-height:44px;display:list-item;padding-top:10px;padding-botto
 window.RKB=function(b,k,d){ try{ var x=window.HE_REKENHART[b][k]||window.HE_REKENHART.heet[k]; return (x&&typeof x.basis==="number"&&isFinite(x.basis))?x.basis:d; }catch(e){ return d; } };
 window.RKK=function(){ try{ var s=window.HE_STEDEN.lijst.kumasi.koers; if(s>0) return s; }catch(e){} try{ var k=window.HE_REKENHART.algemeen.koers.basis; if(k>0) return k; }catch(e){} try{ var k2=window.HE_REKENHART.koers; if(k2>0) return k2; }catch(e){} return 13; };
 /* 0.370: bedragen in euro voor doneren en vragen, altijd uit het Rekenhart */
-window.HE_ROND=function(v){ var a=Math.abs(v), x=a>=100?Math.round(a/10)*10:a>=20?Math.round(a/5)*5:Math.round(a); return v<0?-x:x; }; /* 0.407 (John 27-12): kosten logisch afronden, onze getallen zijn niet preciezer */ window.HE_P=function(k){ var r=window.RKK(), H=window.HE_REKENHART||{}, B=H.bouwen||{}, E=H.pers||{}, q=function(x,d){ return x&&x.basis>0?x.basis/r:d; }; return window.HE_ROND(k==="pers"?q(E.materiaal,45)+q(E.vergoeding,3):k==="pakket"?q(B.pakket_erf,157):k==="plaats"?q(B.extra_erf,1177):q(B.machine,1020)); };
+window.HE_ROND=function(v){ var a=Math.abs(v), x=a>=100?Math.round(a/10)*10:a>=20?Math.round(a/5)*5:Math.round(a); return v<0?-x:x; }; /* 0.407 (John 27-12): kosten logisch afronden, onze getallen zijn niet preciezer */ window.HE_P=function(k){ var r=window.RKK(), H=window.HE_REKENHART||{}, B=H.bouwen||{}, E=H.pers||{}, q=function(x,d){ return x&&x.basis>0?x.basis/r:d; }; return window.HE_ROND(k==="pers"?q(E.materiaal,45)+q(E.vergoeding,3):k==="pakket"?q(B.pakket_erf,157):k==="plaats"?q(B.extra_erf,696):q(B.machine,539)); };
 window.HE_PT=function(k,nl){ return "€ "+String(window.HE_P(k)).replace(/\B(?=(\d{3})+(?!\d))/g,nl?".":","); };
 // Bedragen voor dezelfde voorbeelden in de uitleg, prijslijst en vragen.
 window.HE_NAAIPRIJS=function(soort){
@@ -3606,7 +3606,7 @@ const FAQ_GROUPS = () => NL() ? [
     ["Wat als er tijdens het bouwen een fout gebeurt?", "Eerlijk melden wordt beloond, niet gestraft. Wie iets bouwt maakt soms een fout; door het direct te melden lossen we het samen veilig op."]
   ]},
   {t:"Donateur, organisatie of fonds", qs:[
-    ["Waar gaat mijn gift precies heen?", "Elke gift gaat naar het bouwen van een Natte Kleding Pers (los "+window.HE_PT("pers",1)+") en een zonne-wasmachine ("+window.HE_PT("machine",1)+") voor een binnenplaats. Ongeveer een kwart gaat als directe vergoeding naar lokale bouwers en helpers. <span>"+oudBedrag()+"</span>"],
+    ["Waar gaat mijn gift precies heen?", "Elke gift gaat naar het bouwen van een Natte Kleding Pers (los "+window.HE_PT("pers",1)+") en een zonne-wasmachine ("+window.HE_PT("machine",1)+") voor een binnenplaats. Ongeveer een zesde gaat als directe vergoeding naar lokale bouwers en helpers. <span>"+oudBedrag()+"</span>"],
     ["Blijf ik anoniem als ik doneer?", "Ja, op de website blijf je altijd anoniem. Je kunt een grote of kleine gift doen; neem gerust contact op met John."],
     ["Hoe zorgen jullie dat het project eerlijk en controleerbaar is?", "Alle 3D-tekeningen, onderdelenlijsten, aannames en risico's staan openbaar op deze pagina. We tonen pas resultaten als ze echt gemeten zijn."],
     ["Kunnen we als school, gemeente, organisatie of fonds samenwerken?", "Ja, heel graag — zowel in onze 8 steden als met Nederlandse scholen en jongerengroepen (3D-tekenen, meten en techniek). Gebruik de knop 'Organisatie, school of fonds?' of stuur John een bericht."],
@@ -3659,7 +3659,7 @@ const FAQ_GROUPS = () => NL() ? [
     ["What if a mistake happens while building?", "Honest reporting is rewarded, not punished. Anyone who builds makes mistakes sometimes; reporting it straight away lets us fix it safely together."]
   ]},
   {t:"Donor, organisation or fund", qs:[
-    ["Where does my gift go?", "Every gift goes toward building a Wet Clothes Press ("+window.HE_PT("pers")+" standalone) and a solar washing machine ("+window.HE_PT("machine")+") for a compound. About a quarter goes directly as fees to local builders and helpers. <span>"+oudBedrag()+"</span>"],
+    ["Where does my gift go?", "Every gift goes toward building a Wet Clothes Press ("+window.HE_PT("pers")+" standalone) and a solar washing machine ("+window.HE_PT("machine")+") for a compound. About a sixth goes directly as fees to local builders and helpers. <span>"+oudBedrag()+"</span>"],
     ["Do I stay anonymous if I donate?", "Yes, on the website you always stay anonymous. You can give a big or small gift; feel free to contact John."],
     ["How do you keep the project honest and verifiable?", "All 3D drawings, parts lists, assumptions and risks are public on this page. We only publish results once they are genuinely measured."],
     ["Can we cooperate as a school, municipality, organisation or fund?", "Yes, warmly welcomed — both in our 8 cities and with Dutch schools and youth groups (3D drawing, measuring and engineering). Use the 'Organisation, school or fund?' button or message John."],
