@@ -156,6 +156,13 @@ function akp_stel_bericht($s, $chatId, $soort, $taal, $tekst, $nieuwGesprek, &$s
   if (count($teksten) > 1 && ($teksten[0] === $hoiNl || $teksten[0] === $hoiEn)) {
     array_shift($teksten);
   }
+  // Na de voorbereiding, ook bij een vaste tekst of doorverwijzing.
+  if ($teksten || $fotos) {
+    $coach = akp_soorten()[$soort]['coach'];
+    ak_bestand('he_ak_kosten', function (&$boek) use ($gc, $coach, $vangnet) {
+      ak_tel_antwoord($boek['dagen'][ak_vandaag()], 'testen', $gc ? 'met_ai' : 'zonder_ai', 'telegram', $coach, $vangnet);
+    });
+  }
   return [
     'proof'=>$proof, 'meting'=>$meting,
     'tekst' => implode("\n\n", $teksten),
@@ -355,8 +362,13 @@ function akp_gemini_oordeel($sleutel, $vraag, $taal, $verwacht, $goed, $antwoord
       ]
     ]
   ];
-  $gc = 1; $r = ak_gemini($sleutel, $req, true, AK_MODELLEN[1]);
-  if (!isset($r['candidates'])) { sleep(3); $gc = 2; $r = ak_gemini($sleutel, $req, true, AK_MODELLEN[1]); } // één keer opnieuw
+  for ($gc = 1; $gc <= 2; $gc++) {
+    $r = ak_gemini($sleutel, $req, true, AK_MODELLEN[1]);
+    // Bij een HTTP-fout boekt ak_gemini zelf niets. Tel de poging zonder kosten.
+    if (isset($r['code']) && !ak_test('HE_AK_TEST')) ak_boek_antwoord([], 'lezer');
+    if (isset($r['candidates']) || $gc === 2) break;
+    sleep(3);
+  }
   $txt = '';
   if (isset($r['candidates'][0]['content']['parts']) && is_array($r['candidates'][0]['content']['parts'])) {
     foreach ($r['candidates'][0]['content']['parts'] as $p) if (empty($p['thought']) && isset($p['text'])) $txt .= $p['text'];

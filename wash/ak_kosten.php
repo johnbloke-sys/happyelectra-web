@@ -37,20 +37,54 @@ function ak_bestand($naam, $doe) {
   $x = is_file($p) ? json_decode((string)@file_get_contents($p), true) : []; if (!is_array($x)) { flock($l, LOCK_UN); return null; }
   $oud = json_encode($x); $r = $doe($x); $js = json_encode($x, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
   if ($js !== $oud) { $t = $p . '.nieuw'; if (@file_put_contents($t, $js) !== strlen($js) || !@chmod($t, 0600) || !@rename($t, $p)) { @unlink($t); $r = null; } }
-  flock($l, LOCK_UN); fclose($l); return $r;
+  flock($l, LOCK_UN); fclose($l);
+  // Alleen het resultaat van een nieuwe chat, na het vrijgeven van het slot.
+  if ($naam === 'he_ak_s' && isset($r['direct'])) {
+    $wa = isset($r['wa']);
+    $coach = $r['coach'] ?? $x['s'][$r['wa']['wie'] ?? '']['c'] ?? 'ama';
+    $GLOBALS['AK_ROUTE'] = [$wa ? 'whatsapp' : 'telegram', $coach === 'kofi' ? 'kofi' : 'ama'];
+    // Directe teksten en de doorverwijzing van Kofi gaan buiten ak_tel_route om.
+    $door = !$r['direct'] && $coach === 'kofi' && empty($r['stem']) && empty($r['gevaar'])
+      && kofi_naar_ama($r['vraag'] ?? '');
+    if (($door || ($r['direct'] && empty($r['menu']) && !empty($r['tekst'])))
+        && (!$wa || ak_wa_teller() < ak_wa_max(ak_stand()))) ak_tel_route('zonder_ai');
+  }
+  return $r;
 }
 function ak_vandaag() {
   return (new DateTimeImmutable('now', new DateTimeZone('Europe/Amsterdam')))->format('Y-m-d');
+}
+
+// Eén bedrag per Google-aanroep, één telling per antwoord. Bewaar bij
+// ingebruikname ook het onbekende deel van een al begonnen dag.
+function ak_splits(&$d) {
+  if (isset($d['delen'])) return;
+  if ($d) $d['oud'] = (float)($d['euro'] ?? 0);
+  $d['delen'] = [];
+}
+
+function ak_tel_antwoord(&$d, $groep, $soort, $kanaal, $coach, $vangnet=0) {
+  ak_splits($d);
+  $deel = &$d['delen'][$groep];
+  foreach ([$soort, $kanaal === 'whatsapp' ? 'whatsapp' : 'telegram', $coach === 'kofi' ? 'kofi' : 'ama'] as $veld) {
+    $deel[$veld] = ($deel[$veld] ?? 0) + 1;
+  }
+  $deel['vangnet'] = ($deel['vangnet'] ?? 0) + $vangnet;
 }
 
 function ak_tel_kosten(&$boek, $dag, $u, $model, $bron='gesprek') {
   $in = max(0, (int)($u['promptTokenCount'] ?? 0));
   $korting = min($in, max(0, (int)($u['cachedContentTokenCount'] ?? 0)));
   $uit = max(0,(int)($u['candidatesTokenCount'] ?? 0)) + max(0,(int)($u['thoughtsTokenCount'] ?? 0));
+  $d = &$boek['dagen'][$dag];
+  ak_splits($d);
+  $groep = ['gesprek'=>'bezoekers','proef'=>'testen','lezer'=>'lezer'][$bron] ?? 'overig';
+  $deel = &$d['delen'][$groep];
+  $deel['aanroepen'] = ($deel['aanroepen'] ?? 0) + 1;
   if (!$in && !$uit) return;
   $p = ak_prijs($dag, $model);
   $euro = (($in-$korting)*$p['in'] + $korting*$p['korting'] + $uit*$p['uit'])*AK_EURO_PER_DOLLAR/1000000;
-  $d = &$boek['dagen'][$dag];
+  $deel['euro'] = ($deel['euro'] ?? 0) + $euro;
   if ($bron === 'gesprek') $d['laatste'] = $model;
   $d['modellen'][$model] = ($d['modellen'][$model] ?? 0) + 1;
   foreach (['vragen'=>1,'in'=>$in,'korting'=>$korting,'uit'=>$uit,'euro'=>$euro] as $veld=>$aantal) {
@@ -72,6 +106,14 @@ function ak_tel_route($soort) {
   }
   ak_bestand('he_ak_kosten', function (&$boek) use ($soort) {
     $dag = ak_vandaag();
+    $d = &$boek['dagen'][$dag];
+    if ($soort === 'vangnet') {
+      ak_splits($d);
+      $d['delen']['bezoekers']['vangnet'] = ($d['delen']['bezoekers']['vangnet'] ?? 0) + 1;
+    } else {
+      [$kanaal, $coach] = $GLOBALS['AK_ROUTE'] ?? ['telegram','ama'];
+      ak_tel_antwoord($d, 'bezoekers', $soort, $kanaal, $coach);
+    }
     $boek['dagen'][$dag]['route'][$soort] = (int)($boek['dagen'][$dag]['route'][$soort] ?? 0) + 1;
     return true;
   });
@@ -80,7 +122,7 @@ function ak_tel_route($soort) {
 function ak_boek_antwoord($j, $bron) {
   $model = $j['modelVersion'] ?? '';
   if (!in_array($model, AK_PROEF_MODELLEN, true)) $model = 'onbekend';
-  $u = $j['usageMetadata'] ?? null;
+  $u = $j['usageMetadata'] ?? [];
   $euro = null;
   if (is_array($u)) {
     $kosten = ak_bestand('he_ak_kosten', function (&$boek) use ($u,$model,$bron,&$euro) {
@@ -119,10 +161,26 @@ function ak_maand($boek, $maand) {
           'grens'=>$boek['grens'] ?? 15, 'dagen'=>array_values(array_slice($dagen, 0, 7))];
 }
 
+function ak_grafiek($boek, $vandaag) {
+  $eind = new DateTimeImmutable($vandaag);
+  $rijen = [];
+  // Op de 31e is ook de eerste dag nodig voor het maandtotaal.
+  for ($i=max(29, (int)$eind->format('j')-1); $i>=0; $i--) {
+    $dag = $eind->modify("-$i days")->format('Y-m-d');
+    $d = $boek['dagen'][$dag] ?? [];
+    $rijen[] = ['dag'=>$dag, 'gemeten'=>!empty($d), 'delen'=>$d['delen'] ?? [],
+      'oud'=>isset($d['delen']) ? ($d['oud'] ?? null) : ($d ? ($d['euro'] ?? 0) : null),
+      'euro'=>$d['euro'] ?? 0];
+  }
+  return $rijen;
+}
+
 function ak_kosten() {
   $pad = he_al_map('he_beheer').'/he_ak_kosten.json';
   $boek = is_file($pad) ? json_decode((string)@file_get_contents($pad), true) : [];
-  return is_array($boek) ? ak_maand($boek, substr(ak_vandaag(),0,7)) : null;
+  if (!is_array($boek)) return null;
+  $dag = ak_vandaag();
+  return ak_maand($boek, substr($dag,0,7)) + ['grafiek'=>ak_grafiek($boek, $dag)];
 }
 
 function zuri_kosten() {
