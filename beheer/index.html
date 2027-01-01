@@ -611,7 +611,16 @@ function akVak(){var g=S.o.ak,o=[],zet=function(id,wat){return function(){var t=
 /* ---------- Ama en Kofi op WhatsApp (John 27-12-2026): vier gegevens van Meta, aan en uit, en een grens per maand ---------- */
 function waVak(){var g=S.o.ak,w=g&&g.wa,o;if(!w)return p("Nu niet te lezen.");
  if(!g.ai)o=[p("Stap 1 van 3. Eerst de AI van Google. Die gebruiken Telegram en WhatsApp samen."),el("div",{cls:"tact"},el("a",{cls:"btn",style:"text-decoration:none",target:"_blank",rel:"noopener noreferrer",href:"https://aistudio.google.com/apikey"},"Open Google AI Studio"))].concat(akVeld("wag","Sleutel van Google, uit een project met betaling aan",true),[el("div",{cls:"tact"},btn("Verder",function(){var t=(S.wag||"").trim();S.wag="";akDoe({wat:"ai",t:t,wa:1})()},"geel"))]);
- else if(!w.klaar)o=[p("Stap 2 van 3. Je WhatsApp-nummer bij Meta."),el("ol",{style:"overflow-wrap:anywhere"},[el("li",null,"Neem een nieuw nummer, alleen voor Ama en Kofi. Gebruik nooit het nummer dat op de site bij Contact staat. Staat er al WhatsApp Business op die nieuwe sim? Verwijder dan eerst het account in de app via Instellingen, Account, Account verwijderen. Alleen de app weghalen is niet genoeg. Wacht een paar minuten. Gebruik nooit je eigen WhatsApp-nummer: dan werkt je eigen WhatsApp niet meer."),el("li",null,"Tik op Open Meta. Maak een app voor WhatsApp en voeg het nummer toe."),el("li",null,"Maak bij Bedrijfsinstellingen een systeemgebruiker. Geef hem de app en het WhatsApp-account. Maak een sleutel zonder einddatum, met whatsapp_business_messaging en whatsapp_business_management."),el("li",null,"Plak de vier gegevens hieronder. Stuur ze naar niemand, ook niet naar Claude.")]),el("div",{cls:"tact"},el("a",{cls:"btn",style:"text-decoration:none",target:"_blank",rel:"noopener noreferrer",href:"https://developers.facebook.com/apps/"},"Open Meta"))].concat(akVeld("wat1","Toegangssleutel (access token)",true),akVeld("wat2","ID van het telefoonnummer (Phone number ID)"),akVeld("wat3","ID van het WhatsApp-account (WhatsApp Business Account ID)"),akVeld("wat4","App-geheim (App secret)",true),[el("div",{cls:"tact"},btn("Kijk na en bewaar",function(){var v=function(k){return(S[k]||"").trim()};akDoe({wat:"wa",t:v("wat1"),p:v("wat2"),b:v("wat3"),a:v("wat4")},function(){S.wat1=S.wat2=S.wat3=S.wat4=""})()},"geel"))]);
+ else if(!w.klaar)o=[p("Stap 2 van 3. Je WhatsApp-nummer bij Meta."),el("ol",{style:"padding-left:24px;overflow-wrap:anywhere;display:grid;gap:10px"},[
+  el("li",{cls:"wit"},[p("Tik op Open Meta, daarna op Create app. Kies Connect with customers through WhatsApp."),
+   el("a",{cls:"btn",style:"text-decoration:none",target:"_blank",rel:"noopener noreferrer",href:"https://developers.facebook.com/apps/"},"Open Meta")]),
+  el("li",{cls:"wit"},"Tik op Start using the API. Koppel bij API Setup je berichtenaccount. Meta maakt een gratis testnummer voor je. Daarmee kun je eerst proberen. Je eigen nummer voeg je later toe."),
+  el("li",{cls:"wit"},[p("Neem voor Ama en Kofi een apart nummer. Gebruik nooit je persoonlijke nummer of het nummer van Contact op de site."),
+   el("strong",null,"Zet je een bestaand nummer over, dan ben je de oude gesprekken kwijt. Maak eerst een reservekopie."),
+   p("Staat er al WhatsApp Business op de nieuwe sim? Verwijder dan eerst het account in de app via Instellingen, Account, Account verwijderen. Alleen de app weghalen is niet genoeg. Wacht een paar minuten.")]),
+  el("li",{cls:"wit"},"Maak bij Bedrijfsinstellingen een systeemgebruiker. Geef die via Assign Assets volledige rechten (Full control) op de app én op het WhatsApp-account. Maak een sleutel zonder einddatum met whatsapp_business_messaging en whatsapp_business_management."),
+  el("li",{cls:"wit"},"Plak de vier gegevens hieronder. Stuur ze naar niemand, ook niet naar Claude.")
+ ])].concat(akVeld("wat1","Toegangssleutel (access token)",true),akVeld("wat2","ID van het telefoonnummer (Phone number ID)"),akVeld("wat3","ID van het berichtenaccount (Messaging account ID, vroeger WhatsApp Business Account ID). Het getal is hetzelfde gebleven."),akVeld("wat4","App-geheim (App secret)",true),[el("div",{cls:"tact"},btn("Kijk na en bewaar",function(){var v=function(k){return(S[k]||"").trim()};akDoe({wat:"wa",t:v("wat1"),p:v("wat2"),b:v("wat3"),a:v("wat4")},function(){S.wat1=S.wat2=S.wat3=S.wat4=""})()},"geel"))]);
  else o=[p(w.aan?"Ama en Kofi staan aan op WhatsApp: "+w.naam+", "+w.nr+".":"Stap 3 van 3. Het nummer "+w.nr+" klopt. Zet Ama en Kofi aan op WhatsApp."),p("Deze maand verstuurd: "+w.n+" van hooguit "+w.max+" berichten. Daarna stoppen ze vanzelf tot de volgende maand.","klein"),
    el("div",{cls:"tact"},[w.aan?btn("Zet uit",akDoe({wat:"wauit"}),"rood"):btn("Zet aan",akDoe({wat:"waan"}),"geel"),S.zeker==="wawis"?btn("Ja, wis de gegevens",akDoe({wat:"wawis"}),"rood"):btn("Wis de gegevens",function(){S.zeker="wawis";teken(true)})]),
    p("Hoeveel berichten per maand mogen ze sturen? De eerste 1000 zijn gratis. Daarboven betaal je per bericht aan Meta."),el("div",{cls:"tact"},[500,1000,2000,5000].map(function(m){return btn((m===w.max?"✓ ":"")+m,akDoe({wat:"wamax",m:m}),m===w.max?"geel":null)})),
@@ -741,13 +750,21 @@ function akProefVak(){var d=S.o.akp;if(!d)return p("Nu niet te lezen.");var pr=d
   d.kennis_vragen>0&&btn("Kennisproef",function(){akpStart("kennis")},null,null,loopt),
   loopt&&btn("Stop",akpStop,"rood")
  ]));
- o.push(vouw("akpmodel","Model voor deze proef",gekozenModel,[akModelKies(true)]));
- o.push(el("h3",{style:"margin:14px 0 6px;font-size:16px"},"Stap 3 · Kopieer de uitslag"));
- o.push(el("div",{cls:"tact"},[
-  btn("Kopieer uitslag",function(){akpKopieer(pr)},pr&&pr.uitslag&&pr.uitslag.length>0?"geel":null,null,!(pr&&pr.uitslag&&pr.uitslag.length>0))
- ]));
+ if(pr){
+  var telling=akpCijfers(pr).telling;
+  var status=pr.klaar?"Klaar":(loopt?"Bezig":pr.gestopt?"Gestopt":"Nog niet klaar")+": "+pr.nu+" van "+pr.totaal;
+  o.push(el("div",{cls:"wit",style:"margin-top:12px"},[
+   el("div",{role:"status"},[
+    el("strong",{style:"display:block;font-size:1.55rem;font-weight:800"},status),
+    !pr.klaar&&el("progress",{value:pr.nu,max:pr.totaal,"aria-label":akpNaam(pr),style:"width:100%;height:22px"}),
+    p(telling.goed+" goed, "+telling.twijfel+" twijfel, "+telling.fout+" fout")
+   ]),
+   pr.uitslag&&pr.uitslag.length>0&&btn("Kopieer uitslag",function(){akpKopieer(pr)},pr.klaar?"geel":null)
+  ]));
+ }
  if(S.akpFout)o.push(el("p",{cls:"fout",role:"alert"},S.akpFout));
  if(S.akpMsg)o.push(el("p",{cls:"klein",role:"status",style:"margin-top:8px"},S.akpMsg));
+ o.push(vouw("akpmodel","Model voor deze proef",gekozenModel,[akModelKies(true)]));
  var uitleg=[
   p("Elke testvraag gaat als nagemaakt Telegram-bericht door precies dezelfde weg als een echt bericht (inclusief veiligheidsteksten). Niets gaat naar Telegram of WhatsApp, en echte gesprekken en alarmen blijven onveranderd. De kosten tellen wel mee.","klein"),
   p("Snelle proef met "+d.snel_vragen+" vragen (maximaal "+d.snel_google_max+" vragen aan Google). De hele proef gaat in twee delen. Deel 1 bevat "+d.heel_vragen+" losse vragen (maximaal "+d.deel1_max+"). Deel 2 bevat "+d.heel_gesprekken+" gesprekken (maximaal "+d.deel2_max+"). Kopieer de uitslag voor je een nieuw deel start. Bij een nieuwe proef verdwijnt de vorige uitslag.","klein"),
@@ -759,8 +776,7 @@ function akProefVak(){var d=S.o.akp;if(!d)return p("Nu niet te lezen.");var pr=d
   var u=pr.uitslag||[],fout=[],goed=[];
   u.forEach(function(r){if(akpRijStatus(r)==="goed")goed.push(r);else fout.push(r)});
   o.push(p(akSamenvatting(pr)));
-  var stTxt=loopt?"Bezig: stap "+pr.nu+" van "+pr.totaal+"… ":pr.klaar?"Klaar: "+pr.nu+" van "+pr.totaal+" stappen. ":pr.gestopt?"Gestopt · Nog niet klaar, "+pr.nu+" van "+pr.totaal+" stappen. ":"Nog niet klaar, "+pr.nu+" van "+pr.totaal+" stappen. ";
-  o.push(p(akpNaam(pr)+" · "+stTxt+pr.gc+" van hooguit "+pr.max_gc+" vragen aan Google. Fout/twijfel: "+fout.length+", goed: "+goed.length+".","klein"));
+  o.push(p(akpNaam(pr)+" · "+pr.nu+" van "+pr.totaal+" stappen. "+pr.gc+" van hooguit "+pr.max_gc+" vragen aan Google.","klein"));
   if(fout.length){o.push(el("h2",{style:"margin-top:10px"},"Eerst bekijken: fout en twijfel ("+fout.length+")"));o.push(el("div",{cls:"tboard"},fout.map(akpKaart)))}
   else if(u.length)o.push(p("Geen fouten of twijfelgevallen gevonden."));
   if(goed.length)o.push(vouw("akpgoed","Goede antwoorden ("+goed.length+")","Eerst staan fout en twijfel bovenaan",el("div",{cls:"tboard"},goed.map(akpKaart))));

@@ -76,7 +76,12 @@ t(strpos($beh, 'S.akpAuto') === false, 'proef start nooit vanzelf verder');
 t(strpos($beh, 'Je vorige proef is niet klaar: ') !== false && strpos($beh, 'Ga verder') !== false && strpos($beh, 'Nieuwe proef') !== false, 'melding onafgemaakte proef met Ga verder en Nieuwe proef');
 t(strpos($beh, 'zuinige manier') !== false && strpos($beh, 'oude manier') !== false, 'oude of zuinige manier vermeld');
 t(strpos($beh, 'eerst stoppen of wachten') !== false, 'melding eerst stoppen of wachten bij lopende proef');
-t(strpos($beh, 'Stap 1 · Kies de manier') !== false && strpos($beh, 'Stap 2 · Kies de proef') !== false && strpos($beh, 'Stap 3 · Kopieer de uitslag') !== false, 'volgorde in drie stappen');
+$positie = 0;
+foreach (['Stap 1 · Kies de manier', 'Stap 2 · Kies de proef', 'btn("Snelle proef"', 'el("progress"', 'telling.goed', 'btn("Kopieer uitslag"', 'vouw("akpmodel"'] as $deel) {
+  $volgende = strpos($beh, $deel, $positie);
+  t($volgende !== false, 'Proefknoppen, voortgang, telling en kopiëren in volgorde, mist ' . $deel);
+  if ($volgende !== false) $positie = $volgende + strlen($deel);
+}
 t(strpos($beh, 'vouw("akpuitleg"') !== false, 'lange uitleg in uitklapblok');
 foreach (['"Manier: "', '"Model: "', '"Datum: "', '"Uitslag: "', '"Kosten: "', '"Vangnet nodig: "'] as $veld) {
   t(strpos($beh, $veld) !== false, 'gekopieerde uitslag mist ' . $veld);
