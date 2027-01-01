@@ -10846,7 +10846,7 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
  document.head.appendChild(st);
  /* 0.333 (John 23-12: alles moet heel makkelijk te vinden zijn): zoeken in namen, gewone woorden en de tekst zelf. Alles gebeurt op de telefoon. */
  var Z={k:{nl:'Zoeken',en:'Search',fr:'Chercher',es:'Buscar',sw:'Tafuta'},v:{nl:'Wat zoek je?',en:'What are you looking for?',fr:'Que cherchez-vous ?',es:'¿Qué buscas?',sw:'Unatafuta nini?'},n:{nl:'Niets gevonden. Probeer een ander woord, of vraag het John.',en:'Nothing found. Try another word, or ask John.',fr:'Rien trouvé. Essayez un autre mot, ou demandez à John.',es:'No hay resultados. Prueba otra palabra o pregunta a John.',sw:'Hakuna kilichopatikana. Jaribu neno lingine, au muulize John.'},
-  s:{nl:['Verdienen','Prijs','Wassen','Koken','Veilig','Zonnestroom'],en:['Earn','Price','Washing','Cooking','Safe','Solar power'],fr:['Gagner','Prix','Laver','Cuisiner','Sécurité','Solaire'],es:['Ganar','Precio','Lavar','Cocinar','Seguro','Solar'],sw:['Kipato','Bei','Kufua','Kupika','Salama','Sola']}};
+  s:{nl:['Mijn werkplek','Betaalde taken','Prijzen','Wassen','Koken','Veilig'],en:['My workspace','Paid tasks','Prices','Washing','Cooking','Safe'],fr:['Mon espace de travail','Tâches payées','Prix','Laver','Cuisiner','Sécurité'],es:['Mi espacio de trabajo','Tareas pagadas','Precios','Lavar','Cocinar','Seguro'],sw:['Kazi zangu','Kazi zenye malipo','Bei','Kufua','Kupika','Salama']}};
  Object.keys(Z).forEach(function(k){ Z[k].tw=Z[k].en; Z[k].su=Z[k].fr; });
  /* gewone woorden bij elk onderdeel, in vijf talen */
  var ZW={geefdoor:'doorgeven delen doorsturen poster affiche infographic whatsapp instagram facebook vriend share pass on forward friend partager faire passer ami compartir amigo shiriki rafiki',ontwerp:'ontwerp plan idee klaar werkt al af gebouwd bestaat proberen testen uitvinden experiment modulair dynamisch design idea ready works prototype try invent modular projet idée prêt essayer inventer modulaire diseño idea listo probar inventar muundo wazo tayari kujaribu kubuni',reizen:'reis reizen reiziger vakantie zuid-afrika south africa rondreis foto foto\'s safari pensioen travel trip photos',milieu:'milieu klimaat co2 uitstoot duurzaam natuur bos hout houtskool ai stroom energie vliegen reizen afstand environment climate carbon footprint sustainable charcoal flying travel remote environnement climat charbon avion medio ambiente clima carbón volar mazingira hali ya hewa makaa','bi-pan':'rvs binnenpan stalen pan rijstkoker los pan kopen handelaar winkel antiaanbak teflon steel stainless inner pot rice cooker shop trader cuve acier inox cuiseur riz marmite olla acero arrocera tienda sufuria wali duka',film:'video film filmpje kijken wie wat doen watch regarder pelicula filamu',tour:'uitleg verhaal kort introductie short histoire historia hadithi',story7:'verhaal lezen boek story histoire historia hadithi','bi-doel':'doel waarom missie goal why objectif pourquoi objetivo lengo','bi-kennis':'verdienen geld inkomen vergoeding werk baan earn money income job gagner argent revenu ganar dinero kipato pesa kazi','bi-3d':'3d machine machines wasmachine naaimachine bekijken washing machine sewing lave-linge couture lavadora costura mashine maten size','bi-john':'details rekenen cijfers getallen model berekening winst risico numbers calculation profit risk chiffres calcul bénéfice cifras cálculo hesabu faida','bi-prijs':'prijs prijzen kosten kost kopen duur goedkoop bestellen geld price cost buy prix coût acheter precio coste comprar bei gharama nunua','bi-faq':'vraag vragen antwoord hulp uitleg faq question answer help aide ayuda swali msaada garantie reparatie stuk kapot repair broken panne','bi-part':'organisatie school gemeente fonds samenwerken partner organisation municipality fund commune fondo shirika donateur','bi-werk':'werken helpen vrijwilliger stage meehelpen vacature vertalen volunteer internship bénévole stage voluntario kujitolea','bi-workshops':'workshop les leren cursus bouwen training learn atelier apprendre taller aprender warsha jifunze','bi-spel':'regels afspraken veiligheid eerlijk privacy gegevens rules safety règles sécurité reglas seguridad sheria usalama',contact:'contact bellen whatsapp telegram mail e-mail john telefoon vraag call phone appeler llamar piga simu',whatsnew:'nieuw versie wijziging update new version nouveau nuevo mpya',fig:'verhaal meedoen figuranten film join participer participar shiriki',tryout:'festival muziek music musique música muziki',escape:'spelen spel spellen game games ontspannen jeu juego mchezo',worktoggle:'werkplek taken taak vinkje workspace tasks tâches tareas kazi','r2werk':'werk stappen uitleg',groove:'muziek ritme beat trommel music rhythm musique ritmo muziki',bouw:'bouwen bouwspel wasmachine build construire construir jenga',ls:'leefstijl eten voeding gezond water dagboek koken kcal calorieën lifestyle food health diet mode de vie manger santé estilo de vida comida salud chakula afya',hl:'hardlopen lopen rennen sport scorebord running run courir correr kukimbia',reg0:'afrika ghana kenia guinee africa afrique','reg1':'nederland europa netherlands europe pays-bas'};
@@ -10861,23 +10861,144 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
  function zoekAan(o,l){
   var hok=document.createElement('div'); hok.className='skzoek'; hok.innerHTML='<label for="skin">'+(Z.v[l]||Z.v.en)+'</label><input id="skin" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" enterkeyhint="search"><div class="sksn"></div><div class="skuit" role="region" aria-live="polite"></div>';
   o.querySelector('.rbox').after(hok); var inp=hok.querySelector('input'), uit=hok.querySelector('.skuit'), lijst=null;
-  (Z.s[l]||Z.s.en).slice(0,6).forEach(function(w){ var b=document.createElement('button'); b.type='button'; b.textContent=w; b.onclick=function(){ inp.value=w; zoek(); }; hok.querySelector('.sksn').appendChild(b); });
-  function maak(){ var al={}; lijst=[]; [].forEach.call(o.querySelectorAll('.sksec .skrow[data-go],.sksec .skrow[data-ch]'),function(b){ var k=b.dataset.go||'', c=b.dataset.ch||'', sl=k+'|'+c; if(al[sl]) return; al[sl]=1; var sp=b.querySelector('span:not(.ski):not(.skst)'); var n=(sp?sp.textContent:b.textContent).trim(); if(/^d3-/.test(k)) n+=' · 3D'; lijst.push({b:b,n:n,a:plat(n),w:plat(ZW[k]||''),t:tekstVan(k,c)}); });
-   lijst.push({f:function(){ go(function(){ window.__d3Hoe('was'); }); },n:HOE[l]||HOE.en,a:plat(HOE[l]||HOE.en),w:plat('gebruik gebruiken gebruiksaanwijzing instructie instructies handleiding uitleg bediening werkt simpel simpele eenvoudig model wasmachine wassen 3d stappen manual instructions how use works simple washing machine mode emploi notice laver instrucciones uso lavadora maelekezo kutumia kufua'),t:''});
-   var i=document.getElementById('snelset'); if(i&&window.__snelOpen) lijst.push({f:window.__snelOpen,n:i.textContent.trim(),a:plat(i.textContent),w:'instellingen knoppen letters groot donker licht kleur voorlezen stem settings dark light text size réglages sombre clair ajustes oscuro claro mipangilio taal language langue idioma lugha',t:''}); }
-  function zoek(){ if(!lijst||!lijst.length) maak(); var q=plat(inp.value).trim(), wd=q.split(/\s+/).filter(function(w){return w.length>1&&!STOP.test(w)}); o.classList.toggle('zoekt',!!wd.length); uit.textContent=''; if(!wd.length) return;
-   var hits=[]; lijst.forEach(function(x){ var p=0, tp=x.t?plat(x.t):''; for(var i=0;i<wd.length;i++){ var w=wd[i], kort=w.length>5?w.slice(0,-2):w; if((' '+x.a).indexOf(' '+w)>=0) p+=12; else if(x.a.indexOf(kort)>=0) p+=8; else if((' '+x.w).indexOf(' '+kort)>=0) p+=9; else if(begin(tp,w)>=0) p+=2+Math.min(4,(tp.split(w).length-1)/2); else return; } hits.push({x:x,p:p,tp:tp}); });
-   hits.sort(function(a,b){return b.p-a.p}); hits=hits.slice(0,8);
-   if(!hits.length){ var g=document.createElement('p'); g.className='skniets'; g.textContent=Z.n[l]||Z.n.en; uit.appendChild(g); var c=o.querySelector('.skrow[data-go="contact"]'); if(c){ var cb=c.cloneNode(true); cb.onclick=c.onclick; uit.appendChild(cb); } return; }
+  (Z.s[l]||Z.s.en).slice(0,6).forEach(function(w){ var b=document.createElement('button'); b.type='button'; b.textContent=w; b.onclick=function(){ inp.value=w; if(window.HE_ZOEK) zoek(); else laad(); }; hok.querySelector('.sksn').appendChild(b); });
+  var taal=Math.max(0,['nl','en','fr','es','sw'].indexOf(l==='su'?'fr':l==='tw'?'en':l));
+  function vertaal(s){ return s.split('|')[taal]; }
+  function sleutel(s){ return plat(s).replace(/[’' -]/g,''); }
+  function eenFout(a,b){
+   if(a.length<5||Math.abs(a.length-b.length)>1) return false;
+   var i=0;
+   while(i<a.length&&a[i]===b[i]) i++;
+   if(a.length!==b.length) return a.slice(i+(a.length>b.length))===b.slice(i+(b.length>a.length));
+   return a.slice(i+1)===b.slice(i+1) ||
+    (a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));
+  }
+  var andereSteden=[];
+  function maak(){
+   var data=window.HE_ZOEK, al=new Set();
+   var stad=document.querySelector('#cityseg button[aria-pressed="true"]')?.dataset.c||window.__workCity;
+   try{ stad=stad||localStorage.getItem('he_stad'); }catch(_){}
+   lijst=[];
+   function voeg(k,n,f,t=''){
+    if(al.has(k)||!n) return;
+    al.add(k);
+    var woorden=(data.woorden[k]||'').split('|').concat(n,(ZW[k]||'').split(' ')).filter(Boolean);
+    lijst.push({k,n,f,t,tp:plat(t),a:plat(n),woorden:woorden.map(sleutel),voorkeur:(data.woorden[k]||'').split('|').map(sleutel)});
+   }
+   var acties={
+    ama:()=>window.HE_TEAM.open(), paygo:()=>window.__openFaqId('paygo'),
+    veilig:()=>{
+     ACT['bi-spel']();
+     var tip=document.createElement('p');
+     tip.className='rbox'; tip.id='schokhulp'; tip.textContent=window.heMelding('apparaat',l);
+     document.getElementById('bp-spel').prepend(tip);
+    },
+    geven:()=>{location.hash='donate';},
+    posts:()=>window.__laadPosts(true),
+    app:()=>{
+     window.__workOpen();
+     document.querySelector('#workwrap .opscherm')?.scrollIntoView({block:'center'});
+    },
+    worktoggle:()=>window.__heRouter.ga('my-workspace'), r2werk:()=>window.__earnDC(), escape:ACT.escape
+   };
+   Object.entries(data.namen).forEach(([k,s])=>{
+    if(k==='ama'&&!window.HE_TEAM) return;
+    var pad=({docent:'workshops/docent.html',ls:'lifestyle/',hl:'runners/'})[k]||k+'/';
+    voeg(k,vertaal(s),()=>go(acties[k]||(()=>location.href=pad+'?lang='+encodeURIComponent(l))));
+   });
+   o.querySelectorAll('.sksec .skrow[data-go],.sksec .skrow[data-ch]').forEach(b=>{
+    var c=b.dataset.ch,k=b.dataset.go||'hoofdstuk-'+c;
+    if(k.startsWith('city:')&&stad&&k!=='city:'+stad){ andereSteden.push(k.slice(5)); return; }
+    var n=b.querySelector('span:not(.ski):not(.skst)').textContent.trim();
+    voeg(k,n+(k.startsWith('d3-')?' · 3D':''),()=>b.click(),tekstVan(k,c));
+   });
+   // Bij een directe link kan het startmenu nog bezig zijn met vertalen.
+   for(let [id,naam] of Object.entries(data.vroeg)){
+    if(!al.has(id)) voeg(id,vertaal(naam),()=>go(ACT[id]));
+   }
+   voeg('handleiding',HOE[l]||HOE.en,()=>go(()=>window.__d3Hoe('was')));
+   voeg('instellingen',document.getElementById('snelset').textContent.trim()||['Instellingen','Settings','Réglages','Ajustes','Mipangilio'][taal],()=>window.__snelOpen());
+  }
+  function score(x,q,wd){
+   if(q&&x.voorkeur.includes(q)) return 1000;
+   if((q==='werkplaats'||q==='docent')&&x.k==='bi-workshops'||q==='school'&&x.k==='docent') return 950;
+   if(q==='pers') return 0;
+   if(x.woorden.includes(q)) return 900;
+   if(x.woorden.some(w=>[w+'s',w+'en',w+'n'].includes(q)||[q+'s',q+'en',q+'n'].includes(w))) return 800;
+   var p=0;
+   for(var w of wd){
+    if(x.woorden.includes(w)) p+=12;
+    else if(begin(x.a,w)>=0||x.woorden.some(v=>v.startsWith(w))) p+=9;
+    else if(begin(x.tp,w)>=0) p+=2;
+    else return x.woorden.some(v=>eenFout(q,v))?1:0;
+   }
+   return p;
+  }
+  function zoek(){
+   var r=plat(inp.value).trim(),q=sleutel(r),wd=r.split(/\s+/).filter(w=>!STOP.test(w));
+   o.classList.toggle('zoekt',!!r); uit.textContent='';
+   if(!r) return;
+   if(!window.HE_ZOEK){ laad(); return; }
+   if(!lijst) maak();
+   var hits=andereSteden.some(c=>wd.includes(c))?[]:lijst.map(x=>({x,p:score(x,q,wd),tp:x.tp})).filter(h=>h.p).sort((a,b)=>b.p-a.p);
+   if(hits.some(h=>h.p>1)) hits=hits.filter(h=>h.p>1);
+   hits=hits.slice(0,8);
+   if(!hits.length){
+    var g=document.createElement('p'); g.className='skniets'; g.textContent=Z.n[l]||Z.n.en; uit.appendChild(g);
+    hits=lijst.filter(x=>['ama','contact'].includes(x.k)).map(x=>({x}));
+    hits.push({x:{n:TT[l]||TT.en,f:()=>{inp.value=''; zoek(); o.scrollTop=0;}}});
+   }
    var ul=document.createElement('ul'); hits.forEach(function(h){ var li=document.createElement('li'), b=document.createElement('button'); b.type='button'; b.className='skrow'; var sp=document.createElement('span'); sp.textContent=h.x.n; b.appendChild(sp);
-     if(h.p<8*wd.length&&h.x.t&&h.tp.length===h.x.t.length){ var i=begin(h.tp,wd[0]); if(i>=0){ var a=Math.max(0,i-36), sm=document.createElement('small'), mk=document.createElement('mark'); mk.textContent=h.x.t.substr(i,wd[0].length); sm.append((a?'… ':'')+h.x.t.slice(a,i),mk,h.x.t.substr(i+wd[0].length,46)+' …'); sp.appendChild(sm); } }
-     b.onclick=function(){ if(h.x.f){ h.x.f(); return; } h.x.b.onclick(); }; li.appendChild(b); ul.appendChild(li); }); uit.appendChild(ul); }
+     if(h.p<8*wd.length&&h.x.t&&h.tp.length===h.x.t.length&&!andereSteden.some(c=>h.tp.includes(c))){ var i=begin(h.tp,wd[0]); if(i>=0){ var a=Math.max(0,i-36), sm=document.createElement('small'), mk=document.createElement('mark'); mk.textContent=h.x.t.substr(i,wd[0].length); sm.append((a?'… ':'')+h.x.t.slice(a,i),mk,h.x.t.substr(i+wd[0].length,46)+' …'); sp.appendChild(sm); } }
+     b.dataset.resultaat=h.x.k||"overzicht"; b.onclick=h.x.f; li.appendChild(b); ul.appendChild(li); }); uit.appendChild(ul); }
+  function laad(){
+   if(window.HE_ZOEK) return;
+   if(!window.__zoekLaden){
+    window.__zoekLaden=new Promise((klaar,fout)=>{
+     var script=document.createElement('script'); script.src='zoeken.js';
+     script.onload=klaar; script.onerror=fout; document.head.append(script);
+    });
+   }
+   window.__zoekLaden.then(zoek,()=>{
+    window.__zoekLaden=null;
+    if(!inp.value) return;
+    uit.replaceChildren();
+    for(var k of ['ama','contact','overzicht']){
+     var knop=document.createElement('button'); knop.className='skrow'; knop.type='button';
+     knop.textContent=k==='ama'?['Vraag het Ama','Ask Ama','Demandez à Ama','Pregunta a Ama','Muulize Ama'][taal]:k==='contact'?['Contact','Contact','Contact','Contacto','Mawasiliano'][taal]:TT[l]||TT.en;
+     knop.onclick=k==='ama'?()=>go(()=>window.HE_TEAM.open()):k==='contact'?()=>go(ACT.contact):()=>{inp.value=''; zoek();};
+     uit.append(knop);
+    }
+   });
+  }
+  inp.addEventListener('focus',laad);
   inp.addEventListener('input',zoek); inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); inp.blur(); } }); o.__zoekt=function(){ return document.activeElement===inp||!!inp.value; };
   if(wilZoek){ wilZoek=false; inp.focus({preventScroll:true}); }
  }
- var wilZoek=false;
+ var wilZoek=new URLSearchParams(location.search).has('zoeken');
+ window.__zoekBalk=function(bar){
+  if(!bar||bar.querySelector('.zoekmini')||bar.closest('#sitekaart,#escapebox')) return;
+  zoekLabel();
+  var a=document.createElement('a'); a.className='zoekmini'; a.href='#site-overview';
+  a.style.cssText='display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;color:inherit';
+  a.setAttribute('aria-label',Z.k[L()]||Z.k.en);
+  var svg=document.querySelector('#zoekknop svg').cloneNode(true);
+  svg.setAttribute('width',22); a.append(svg);
+  a.onclick=function(e){e.preventDefault(); wilZoek=true; window.__heRouter.ga('site-overview');};
+  bar.append(a);
+  if(bar.scrollWidth>bar.clientWidth+1) a.remove();
+ };
+
  function zoekLabel(){ var b=document.getElementById('zoekknop'), l=L(); if(!b||b.dataset.l===l) return; b.dataset.l=l; b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>'+(Z.k[l]||Z.k.en)+'</span>'; b.onclick=function(){ wilZoek=true; build(); }; }
  setInterval(zoekLabel,900);
+ document.addEventListener('DOMContentLoaded',()=>{
+  new MutationObserver(records=>{
+   for(var r of records) for(var n of r.addedNodes){
+    if(n.nodeType!==1||n.closest('#escapebox,#sitekaart,.film')) continue;
+    n.querySelectorAll('.focusbar,#kfocusbar').forEach(window.__zoekBalk);
+   }
+  }).observe(document.body,{childList:true,subtree:true});
+ });
  function stat(seen,done){ return '<span class="skst'+(seen||done?' seen':'')+(done?' done':'')+'" aria-hidden="true"></span>'; }
  function close(){ var o=document.getElementById('sitekaart'); if(o) o.remove(); document.body.classList.remove('pfon'); }
  function go(fn){ close(); setTimeout(function(){ try{ fn(); }catch(e){} },80); }
@@ -10916,7 +11037,17 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
   'fh':function(){ openEsc(function(){ var b=document.getElementById('fhbtn'); if(b) b.click(); }); },
   'hl':function(){ openEsc(function(){ var b=document.getElementById('hardlopersbtn'); if(b) b.click(); }); },
   'ls':function(){ openEsc(function(){ var b=document.getElementById('leefstijlbtn'); if(b) b.click(); }); },
-  'contact':function(){ var c=document.getElementById('hecontact'); if(c) c.scrollIntoView({behavior:'smooth',block:'center'}); },
+  'contact':function(){
+   // Berichten boven Contact kunnen na de eerste sprong nog binnenkomen.
+   var c=document.getElementById('hecontact'), posts=document.getElementById('heposts');
+   function toon(){ c.scrollIntoView({behavior:'instant',block:'center'}); }
+   toon();
+   if(posts&&!posts.children.length){
+    var obs=new MutationObserver(()=>{obs.disconnect(); requestAnimationFrame(toon);});
+    obs.observe(posts,{childList:true});
+    setTimeout(()=>obs.disconnect(),2500);
+   }
+  },
   'whatsnew':function(){ window.__hfOpen('nieuw'); }
  };
  ['was','pers','naai','besch','start','prem','kist','tap'].forEach(function(k){ ACT['d3-'+k]=function(){ window.__open3d(k); }; });
@@ -11128,6 +11259,7 @@ body.kfocus #watals,body.focuson #watals,body.s7on #watals,body.washon #watals,b
  },true);
  function syncStickyAndFoot(container, bar, backBtn){
   if(!container||!bar) return;
+  window.__zoekBalk(bar);
   var vh=window.innerHeight||800;
   var isLong=(container.scrollHeight > vh * 2);
   bar.classList.toggle('he-bar-sticky', isLong);

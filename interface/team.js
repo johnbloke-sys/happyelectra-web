@@ -96,7 +96,7 @@ function openTeam(l,code){
   d.append(groep,info);
   document.body.append(d); d.showModal(); toon('Ama');
 }
-window.HE_TEAM={bot,knop,taak};
+window.HE_TEAM={bot,knop,taak,open:()=>openTeam(taal(),'1-'+taal()+'-geen-start-0')};
 document.addEventListener('DOMContentLoaded',()=>{
   const stijl=maak('style',`
     .btn.vraag-ama,#powerteam button,#powerteam a{min-height:44px;max-width:100%;font-size:16px;line-height:1.3;cursor:pointer}
