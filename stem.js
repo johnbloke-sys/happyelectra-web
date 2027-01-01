@@ -1,12 +1,12 @@
 /* Module 'stemmen' (0.372, akkoord John 25-12): vier openingen op het startscherm, dezelfde feiten, elk voor een andere lezer.
    De stem volgt uit wat iemand zelf aantikt (waar woon je, wat wil je doen), nooit uit leeftijd. Zelf kiezen gaat altijd voor en blijft op dit toestel (he_stem).
    'Begin opnieuw' wist de keuze, want moeder en dochter gebruiken vaak dezelfde telefoon. Uit te zetten in modules.js.
-   In het Nederlands en Spaans: u/usted voor 'rust' en 'mama', je/tú voor 'jong' en 'vak'. */
+   In het Nederlands u voor 'mama', verder je. In het Spaans usted voor 'rust' en 'mama', verder tú. */
 (function(){
 "use strict";
 var L={
  nl:{mk:["Je mag er meer kiezen.", "Klaar", "Past ook bij jou:"],ik:"Ik ben John.",o:{
-   rust:"Wij werken aan wassen, naaien en koken op zonnestroom in Afrika. Onze kokers worden al gebruikt. De andere machines moeten we nog bouwen. Kijkt u rustig rond.",
+   rust:"Wij werken aan wassen, naaien en koken op zonnestroom in Afrika. Onze kokers worden al gebruikt. De andere machines moeten we nog bouwen. Kijk rustig rond.",
    jong:"Ken jij je buurt goed? Er zijn betaalde taken. Je ziet vooraf wat een taak oplevert.",
    mama:"U weet hoe een wasdag gaat. Samen met u en iemand uit uw familie willen we een wasmachine op zonnestroom maken. Wat moet die volgens u kunnen?",
    vak:"Bouw of repareer jij? Kijk mee naar ons ontwerp en zeg wat beter kan."},
