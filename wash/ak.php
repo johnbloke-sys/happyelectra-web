@@ -308,7 +308,8 @@ function ak_opdracht($v, $k, $geluid, $opnieuw = false) {
     . "\nWEET JE HET NIET? Schrijf nooit zelf dat iets niet in onze teksten staat. Kies dan kind onbekend."
     . "\nWANNEER: vraagt iemand naar een datum of wanneer John, een machine of het koken komt? Begin met: dat weten we nog niet."
     . "\nGEEN GEVAAR: pillen tellen of bewaren, je gewone pil innemen, schoonmaken met bleek of een fles die dicht is. Geef dan geen noodtekst en geen medisch advies."
-    . "\nMEDEDELING ZONDER VRAAG: vertelt iemand alleen iets (geen vraag en geen gevaar), bijvoorbeeld dat iemand ergens heen ging of iets deed? Kies kind gesprek, reageer kort en rustig, en vraag of je ergens mee kunt helpen. Begin nooit zelf over John of over huren."
+    . "\nMEDEDELING ZONDER VRAAG: vertelt iemand alleen iets gewoons zonder probleem, klacht of vraag (bijvoorbeeld dat iemand iets liet meten)? Kies kind gesprek, reageer kort en rustig, en vraag of je ergens mee kunt helpen. Begin nooit zelf over John of over huren. Gaat het over geld, betalen, borg, diefstal, oplichting, ruzie, letsel, of iets dat kapot is of niet werkt? Dan is het NOOIT een mededeling: help de persoon of kies kind onbekend zodat John het ziet."
+    . "\nBORG OF GELD VOORAF: meldt iemand dat een ander namens ons om borg, aanbetaling of geld vooraf vraagt? Zeg duidelijk dat wij nooit om borg of aanbetaling vragen, dat ze niets moeten betalen, en verwijs naar John."
     . "\nVEILIGHEID ACCU EN STROOM: zeg nooit dat iets met stroom of een accu veilig is (ook niet dat een accu meenemen of naar een elektricien brengen veilig is)."
     . "\nPAYGO: vraagt iemand naar PayGo of pay as you go? Zeg altijd: wij zeggen betaal wat je gebruikt (pay as you use), niet PayGo, en noem altijd minstens deze drie redenen: geen aanbetaling of borg, je huurt (met onderhoud erin), en niets gaat op afstand uit."
     . "\nGROET: feliciteer of prijs niemand voor iets gewoons. Begin een vervolgbericht zonder groet.";
@@ -517,6 +518,16 @@ function ak_werk($s, $u) {
   elseif ($wat === '' && $v['stem']) { $q = he_tg($s['t'], 'getFile', ['file_id' => $v['stem']['id']]); $pad = isset($q['result']['file_path']) ? (string)$q['result']['file_path'] : '';
     if (preg_match('~^[A-Za-z0-9_./-]{1,200}$~D', $pad) && strpos($pad, '..') === false) { $b = ak_web((ak_test('HE_TG_TEST') ?: 'https://api.telegram.org') . '/file/bot' . $s['t'] . '/' . $pad, [], null, 20, 4000000); if ($b[0] === 200 && strlen($b[1]) > 100) $geluid = base64_encode($b[1]); } if ($geluid === '') $wat = 'Een opname kon niet worden opgehaald.'; }
   $u2 = ['stuk', '', '', '', ''];
+  if ($wat === '' && !$v['stem'] && $gev === '' && ak_is_borg_oplichting($v['vraag'])) {
+    ak_tel_route('zonder_ai');
+    ak_bericht($s, ['vraagjohn' => true] + $v, ak_borg_oplichting_tekst($L));
+    $gat = trim((string)$v['vraag']);
+    if (strlen($gat) > 5) {
+      $nieuw = ak_doe('he_ak_v', function (&$x) use ($gat, $v) { if (!isset($x['v'])) $x['v'] = []; $n = ak_woorden($gat); $open = 0; foreach ($x['v'] as $q) { if (ak_woorden($q['v']) === $n) return false; if (empty($q['a'])) $open++; } if ($open >= 100) return false; $x['v'][] = ['i' => bin2hex(random_bytes(8)), 't' => time(), 'c' => $v['coach'], 'l' => $v['L'], 'v' => $gat, 'a' => '']; return true; });
+      if ($nieuw) ak_al_uit('akvraag', 'Er is een vraag waar Ama en Kofi geen antwoord op weten.', 86400);
+    }
+    return;
+  }
   if ($wat === '' && $v['coach'] === 'kofi' && !$v['stem'] && $gev === '' && kofi_naar_ama($v['vraag'])) $u2 = ['ama', '', '', '', '', false, '']; // eten en binnenplaats: altijd naar Ama, zonder AI
   elseif ($wat === '' && ak_is_zuinig()) {
     $vast = (!$v['stem'] && $gev === '') ? ak_vast_antwoord($v['vraag'], $L, $v['coach']) : null;

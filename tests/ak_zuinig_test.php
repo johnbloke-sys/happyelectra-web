@@ -348,6 +348,37 @@ foreach ($paygoVarianten as [$v, $L, $eisen]) {
   }
 }
 
+// Opdracht 132.2: alle vragen uit kennis/ak_testvragen.json met vijf begintalen (beter dan live 347/400, geen regressie)
+$tvData = json_decode((string)file_get_contents(__DIR__ . '/../kennis/ak_testvragen.json'), true);
+$alleTalen = ['nl', 'en', 'fr', 'es', 'sw'];
+$taalGoed = 0; $taalTot = 0;
+foreach ($tvData['vragen'] as $item) {
+  $verw = $item['taal'];
+  foreach ($alleTalen as $startL) {
+    $taalTot++;
+    if (ak_tg_taal($item['vraag'], $startL) === $verw) $taalGoed++;
+  }
+}
+$checks++;
+if ($taalGoed < 352) {
+  $fouten[] = "Taalherkenning op alle testvragen x 5 begintalen te laag: $taalGoed/$taalTot (moet >= 352, live is 347)";
+}
+foreach ($alleTalen as $startL) {
+  $checks++;
+  if (ak_tg_taal('Is dit een PayGo systeem of pay as you go?', $startL) !== 'nl') {
+    $fouten[] = "PayGo NL-vraag faalt met begintaal $startL";
+  }
+  $checks++;
+  if (ak_tg_taal('When is John flying to Nairobi?', $startL) !== 'en' && $startL !== 'en') {
+    // Check: 'When is John flying to Nairobi?' heeft 'is' (nl/en) en 'to' (en), dus EN wint met 2 vs 1 -> altijd 'en'
+    $fouten[] = "Nairobi EN-vraag faalt met begintaal $startL";
+  }
+  $checks++;
+  if (ak_tg_taal('wat is premium', $startL) !== 'nl') {
+    $fouten[] = "wat is premium NL-vraag faalt met begintaal $startL";
+  }
+}
+
 $gem = count($lengtes) ? round(array_sum($lengtes) / count($lengtes)) : 0;
 $max = count($lengtes) ? max($lengtes) : 0;
 
@@ -355,4 +386,4 @@ if ($fouten) {
   fwrite(STDERR, "FOUT (" . count($fouten) . " fouten op $checks checks):\n- " . implode("\n- ", $fouten) . "\n");
   exit(1);
 }
-echo "OK ak_zuinig_test: $checks checks geslaagd (proefvragen gem. $gem tekens, max $max tekens)\n";
+echo "OK ak_zuinig_test: $checks checks geslaagd (proefvragen gem. $gem tekens, max $max tekens; taal $taalGoed/$taalTot)\n";

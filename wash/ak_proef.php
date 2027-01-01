@@ -143,9 +143,11 @@ function akp_stel_bericht($s, $chatId, $soort, $taal, $tekst, $nieuwGesprek, &$s
 
   $teksten = [];
   $fotos = [];
+  $vraagJohn = false;
   $hoiNl = ak_tg('hoi', 'nl');
   $hoiEn = ak_tg('hoi', 'en');
   foreach ($uit as $m) {
+    if (!empty($m['v']['vraagjohn'])) $vraagJohn = true;
     if ($m['soort'] === 'foto') {
       $fotos[] = $m['tekst'];
       continue;
@@ -169,6 +171,7 @@ function akp_stel_bericht($s, $chatId, $soort, $taal, $tekst, $nieuwGesprek, &$s
     'foto' => implode(' | ', $fotos),
     'gc' => $gc,
     'vangnet' => $vangnet,
+    'vraagjohn' => $vraagJohn,
     'stuk' => $stuk
   ];
 }

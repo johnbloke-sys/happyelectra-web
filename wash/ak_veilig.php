@@ -468,7 +468,7 @@ function ak_getallen_ok($t, $kennis, $L = 'nl', $eigen = '') { // elk getal in h
   $b = ak_waarden($kennis, 'nl', false) + ($eigen === '' ? [] : ak_waarden($eigen, $L, true)); foreach ($a as $w => $x) if (!isset($b[$w])) return false; return true;
 }
 
-/* Alleen Telegram. Haal vaste namen en termen eerst weg; zonder duidelijke winnaar blijft de taal van het gesprek. */
+/* Alleen Telegram. Haal vaste namen en termen eerst weg; bij gelijke stand blijft de taal van het gesprek. */
 function ak_tg_taal($tekst, $oud, $antwoord = false) {
   $plat = ak_plat($tekst);
   $plat = (string)preg_replace('/\b(?:pay as you go|pay as you use|pay go|paygo|alles koker|all cooker|all protector|alles beschermer|m pesa|momo|whatsapp|cook|warm)\b/u', ' ', $plat);
@@ -478,7 +478,7 @@ function ak_tg_taal($tekst, $oud, $antwoord = false) {
     'nl'=>'hoi hallo wie ben jij je wat kost dit dat het de ik wil hoe kan werken werkt waar is mijn geld verdienen mag een taak taken jullie helpen help mij met wassen voor hoeveel krijg betaal huren stroom machine doet niet dank dankje wel goed morgen graag korter kort antwoord geef beginnen moet heb nodig zijn er zeep of',
     'en'=>'hello hi who are you what does this cost it the i want how can work works where is my money earn may a task tasks help me with wash washing for much do get pay rent power machine not thanks thank good morning please shorter short answer give start need to have soap price of',
     'fr'=>'bonjour salut qui etes vous tu es comment ca marche que quel quoi est le la les je veux peux ou mon argent gagner une un tache travail travailler aide moi laver pour combien coute louer merci beaucoup bon jour plus court reponse machine savon puis faire bonsoir avez des',
-    'es'=>'hola quien eres que como funciona donde esta mi el la los yo quiero puedo dinero ganar una un tarea trabajo trabajar ayuda me lavar para cuanto cuesta alquilar muchas gracias buenos dias mas corto respuesta maquina jabon necesito empezar hacer tienes hay',
+    'es'=>'hola quien eres es esto que como funciona donde esta mi el la los yo quiero puedo dinero ganar una un tarea trabajo trabajar ayuda me lavar para cuanto cuesta alquilar muchas gracias buenos dias mas corto respuesta maquina jabon necesito empezar hacer tienes hay',
     'sw'=>'habari yako hujambo mambo wewe ni nani nini mimi jinsi gani hii inafanya kazi wapi pesa naweza ninaweza kupata nataka msaada nisaidie kufua kwa bei ya kiasi gani kukodi asante sana nzuri zaidi fupi jibu mashine sabuni nahitaji kuanza umeme nina iko kuna ngapi salama za leo tena tafadhali maji'
   ];
   if ($antwoord) {
@@ -497,7 +497,6 @@ function ak_tg_taal($tekst, $oud, $antwoord = false) {
   $beste = $punten[$talen[0]];
   $tweede = $punten[$talen[1]];
   if ($beste < 2 || $beste === $tweede) return $oud;
-  if ($talen[0] !== $oud && ($beste - $tweede) < 2) return $oud;
   return $talen[0];
 }
 
@@ -516,7 +515,27 @@ function ak_beweert_veilig($tekst) {
   return false;
 }
 
-/* Gewone mededeling zonder vraag: dan is het vangnet met volledige kennis niet nodig. */
+/* Meldt iemand dat een ander namens ons om borg, aanbetaling of geld vooraf vraagt? */
+function ak_is_borg_oplichting($vraag) {
+  $t = trim(ak_plat((string)$vraag));
+  if ($t === '') return false;
+  $borgOfVooraf = '~\b(?:borg|aanbetaling|voorschot|geld vooraf|vooruit betalen|vooraf betalen|deposit|upfront|advance payment|money upfront|money first|pay first|caution|acompte|argent d avance|payer d avance|d avance|fianza|deposito|adelanto|por adelantado|dinero por adelantado|pagar antes|amana|pesa kwanza|malipo ya awali|kulipa kwanza)\b~u';
+  $iemandVraagt = '~\b(?:iemand|hij|zij|ze|men|agent|medewerker|vroeg|vraagt|vragen|eist|eisen|somebody|someone|he|she|they|man|guy|agent|asked|asks|asking|wants|want me|demanded|told me to pay|quelqu un|on m a|il m a|elle m a|ils m ont|demande|reclame|alguien|me pidio|me pidieron|pide|piden|quiere que pague|mtu|aliniomba|ameniomba|waliomba|anataka|wanataka|ameniambia nilipe)\b~u';
+  return preg_match($borgOfVooraf, $t) === 1 && preg_match($iemandVraagt, $t) === 1;
+}
+
+function ak_borg_oplichting_tekst($L) {
+  $teksten = [
+    'nl' => 'Wij vragen nooit om borg, aanbetaling of geld vooraf. Betaal niets en schrijf direct aan John.',
+    'en' => 'We never ask for a deposit or money upfront. Do not pay anything and write directly to John.',
+    'fr' => 'Nous ne demandons jamais d’acompte, de caution ni d’argent d’avance. Ne paie rien et écris directement à John.',
+    'es' => 'Nunca pedimos depósito, fianza ni dinero por adelantado. No pagues nada y escribe directamente a John.',
+    'sw' => 'Hatuombi kamwe amana wala pesa kwanza. Usilipe chochote na umwandikie John moja kwa moja.'
+  ];
+  return $teksten[$L] ?? $teksten['en'];
+}
+
+/* Alleen een duidelijk onschuldige mededeling zonder klacht, probleem of vraag. Bij twijfel altijd false (gewone weg). */
 function ak_is_mededeling($vraag) {
   $ruw = trim((string)$vraag);
   if ($ruw === '' || strpos($ruw, '?') !== false || strpos($ruw, '¿') !== false) return false;
@@ -527,6 +546,51 @@ function ak_is_mededeling($vraag) {
   if (preg_match($beginVraag, $t)) return false;
   $vraagOfVerzoek = '~\b(?:vraag|question|pregunta|swali|kost\w*|prijs|prijzen|cost\w*|price\w*|prix|precio\w*|bei|gharama|help\w*|hulp|aide\w*|ayuda\w*|msaada|wil|want|veux|quiero|nataka|hoeveel|wanneer|waarom|welke|when|where|why|how|which|quand|comment|combien|cuando|como|cuanto|lini|vipi|ngapi|gani)\b~u';
   if (preg_match($vraagOfVerzoek, $t)) return false;
-  return true;
+  // Klacht, probleem, geld, betalen, diefstal, oplichting, ruzie, letsel, defect of ontkenning -> altijd gewone weg
+  $klachtOfRisico = '~\b(?:'
+    . 'geld|betaal\w*|betal\w*|vergoeding|loon|salaris|borg|aanbetaling|voorschot|vooraf|schuld|lening|momo|mpesa|m pesa|orange money|wave|contant|rekening|john|'
+    . 'money|paid|pay\w*|fee|salary|wage\w*|deposit|advance|upfront|debt|loan|cash|account|'
+    . 'argent|paye\w*|payer|paiement|indemnite|salaire|caution|acompte|avance|dette|pret|especes|compte|'
+    . 'dinero|paga\w*|pago|tarifa|salario|sueldo|fianza|deposito|adelanto|adelantado|deuda|prestamo|efectivo|cuenta|'
+    . 'pesa|fedha|lipa|kulipa|malipo|mshahara|amana|mkopo|deni|taslimu|'
+    . 'gestolen|dief\w*|steel\w*|stelen|oplicht\w*|bedrog\w*|nep|fraude|kwijt|verdwenen|'
+    . 'stolen|steal\w*|thief|theft|rob\w*|scam\w*|fraud\w*|fake|cheat\w*|trick\w*|missing|lost|'
+    . 'vole\w*|voler|voleur|arnaqu\w*|escroqu\w*|disparu|perdu|'
+    . 'robado|robar|ladron|estaf\w*|engan\w*|desaparec\w*|perdido|'
+    . 'imeibiwa|wizi|mwizi|kuiba|tapeli|utapeli|laghai|udanganyifu|bandia|imepotea|potea|'
+    . 'ruzie|vecht\w*|geslagen|slaan|bedreig\w*|scheld\w*|boos|klacht\w*|proble\w*|fout|verkeerd|slecht|weiger\w*|'
+    . 'fight\w*|argu\w*|hit|beat\w*|threat\w*|angry|complain\w*|issue\w*|wrong|bad|refus\w*|disput\w*|'
+    . 'bagarre|frapp\w*|menac\w*|colere|plainte\w*|erreur|mauvais\w*|'
+    . 'pelea\w*|golpe\w*|amenaz\w*|enojad\w*|enfadad\w*|queja\w*|error|malo|mala|rechaz\w*|'
+    . 'ugomvi|pigana|piga|tishio|hasira|malalamiko|tatizo|matatizo|shida|kosa|mbaya|kataa|'
+    . 'letsel|gewond|wond|pijn|brandwond|bloed|ziek|schok|tinteling|rook|vuur|brand|vonk|heet|verbrand|'
+    . 'hurt|injur\w*|wound|pain|burn\w*|bleed\w*|blood|sick|ill|shock|tingl\w*|smoke|fire|spark\w*|hot|'
+    . 'blesse\w*|blessure|douleur|brul\w*|sang|malade|choc|fumee|feu|etincelle|chaud|'
+    . 'herid\w*|lesion\w*|dolor|quem\w*|sangre|enferm\w*|descarga|humo|fuego|chispa|caliente|'
+    . 'jeraha|umiza|maumivu|ungua|damu|mgonjwa|mshtuko|moshi|moto|cheche|'
+    . 'kapot|stuk|defect|beschadigd|gebroken|barst|lek\w*|stopt\w*|gestopt|uitgevallen|storing|'
+    . 'broken|broke|damage\w*|crack\w*|leak\w*|stop\w*|dead|fault\w*|fail\w*|'
+    . 'casse\w*|panne|abime\w*|fissur\w*|fuite|arrete\w*|'
+    . 'roto|rota|danad\w*|averiad\w*|fuga|paro|dejo|'
+    . 'haribik\w*|imeharibika|vunjik\w*|imevunjika|pasuk\w*|vuja|imesimama|kuharibika|'
+    . 'te weinig|te laat|too little|too late|trop peu|trop tard|poco|tarde|kidogo|chelewa|'
+    . 'niet|geen|nooit|niks|niets|zonder|not|no|never|nothing|without|cannot|cant|wont|dont|didnt|doesnt|isnt|arent|wasnt|'
+    . 'ne|pas|jamais|rien|sans|aucun\w*|nunca|nada|sin|ningun\w*|hapana|hakuna|kamwe|bila|si|sio|haifanyi|haiwaki|haipashi|sijapata|sijalipwa|sikupata'
+    . ')\b~u';
+  if (preg_match($klachtOfRisico, $t)) return false;
+  // Omgedraaid: alleen true als we zeker weten dat het een onschuldige mededeling is
+  $onschuldig = '~\b(?:'
+    . '(?:ik|we|wij|mijn|ons)\b.*\b(?:nam|bracht|keek|bekeek|las|gelezen|bekeken|getest|geprobeerd|gemeten|gecontroleerd|gelukt|geslaagd)|'
+    . '(?:alles|het)\b.*\b(?:werkt goed|gaat goed|is gelukt|prima)|'
+    . '(?:i|we|my|our)\b.*\b(?:took|brought|went|checked|tested|watched|read|saw|visited|tried|finished)|'
+    . '(?:everything|it)\b.*\b(?:works well|is fine|is good|worked)|'
+    . '(?:j ai|je suis|nous avons|mon|ma)\b.*\b(?:pris|emmene|apporte|verifie|teste|regarde|lu|vu|visite|essaye|fini)|'
+    . '(?:tout|ca)\b.*\b(?:marche bien|va bien)|'
+    . '(?:lleve|fui|he|hemos|mi|vi|lei|probe|revise|mire|termine)\b.*\b(?:taller|electricista|video|texto|bien|voltaje|bateria|prueba)|'
+    . '(?:todo)\b.*\b(?:funciona bien|va bien|esta bien)|'
+    . '(?:nilipeleka|nimepeleka|nilienda|niliona|nilisoma|nilijaribu|nilikagua|tulijaribu|tumeona)\b|'
+    . '(?:kila kitu|inafanya kazi)\b.*\b(?:vizuri|sawa)'
+    . ')\b~u';
+  return preg_match($onschuldig, $t) === 1;
 }
 

@@ -164,5 +164,121 @@ foreach ($tv['vragen'] as $item) {
   }
 }
 t($nieuwCount >= 12 && count($nieuwTalen) === 5, "12 nieuwe vragen over 5 talen: n=$nieuwCount talen=" . count($nieuwTalen));
+
+// 15. Opdracht 132: 15 klachten in elk van de 5 talen — nooit mededeling, en allemaal bij John als de AI het niet weet
+$klachten = [
+  'nl' => [
+    'Ik heb mijn geld niet gekregen.',
+    'John heeft mij te weinig betaald.',
+    'De machine is gisteravond gestolen.',
+    'Iemand vroeg mij om borg te betalen.',
+    'De koker is kapot.',
+    'Mijn koker stopte gisteren met werken.',
+    'De vergoeding via MoMo is nog steeds niet aangekomen.',
+    'Een man zei dat ik eerst geld vooraf moet betalen namens jullie.',
+    'Er was een grote ruzie op het erf over de wasmachine.',
+    'Ik heb gisteren mijn hand bezeerd aan de scherpe rand van het apparaat.',
+    'De schakelaar zit helemaal los en doet niets meer.',
+    'De pan lekt water aan de onderkant.',
+    'Ik vertrouw die agent niet, het lijkt op oplichting.',
+    'Mijn betaling klopt niet met de afgesproken vergoeding.',
+    'Het deksel van de koker sluit niet meer goed.'
+  ],
+  'en' => [
+    'I did not receive my money.',
+    'John paid me too little.',
+    'The machine was stolen last night.',
+    'Somebody asked me to pay a deposit.',
+    'The cooker is broken.',
+    'My cooker stopped working yesterday.',
+    'My MoMo payment has still not arrived.',
+    'Someone asked for money upfront on your behalf.',
+    'There was a big argument at the compound about the washer.',
+    'I hurt my finger on the sharp edge of the machine yesterday.',
+    'The switch is completely loose and nothing works.',
+    'The pot is leaking water from the bottom.',
+    'I think that agent is running a scam.',
+    'The fee I got does not match what we agreed.',
+    'The lid of the cooker does not close anymore.'
+  ],
+  'fr' => [
+    'Je n ai pas recu mon argent.',
+    'John m a paye trop peu.',
+    'La machine a ete volee hier soir.',
+    'Quelqu un m a demande de payer une caution.',
+    'Le cuiseur est casse.',
+    'Mon cuiseur a arrete de fonctionner hier.',
+    'Mon paiement MoMo n est toujours pas arrive.',
+    'On m a demande de l argent d avance en votre nom.',
+    'Il y a eu une grande dispute dans la cour pour la machine.',
+    'Je me suis blesse au doigt sur le bord de l appareil hier.',
+    'L interrupteur est casse et rien ne marche.',
+    'La marmite fuit par le fond.',
+    'Je crois que cet agent fait une arnaque.',
+    'Mon indemnite ne correspond pas a ce qui etait prevu.',
+    'Le couvercle du cuiseur ne ferme plus.'
+  ],
+  'es' => [
+    'No he recibido mi dinero.',
+    'John me pago muy poco.',
+    'La maquina fue robada anoche.',
+    'Alguien me pidio pagar un deposito.',
+    'La cocina esta rota.',
+    'Mi cocina dejo de funcionar ayer.',
+    'Mi pago por dinero movil todavia no llego.',
+    'Un hombre me pidio dinero por adelantado en su nombre.',
+    'Hubo una fuerte pelea en el patio por la lavadora.',
+    'Ayer me lastime el dedo con el borde de la maquina.',
+    'El interruptor esta roto y no funciona nada.',
+    'La olla pierde agua por abajo.',
+    'Creo que ese agente esta haciendo una estafa.',
+    'El pago que recibi es incorrecto.',
+    'La tapa de la cocina ya no cierra.'
+  ],
+  'sw' => [
+    'Sijapata pesa zangu.',
+    'John alinilipa pesa kidogo sana.',
+    'Mashine iliibiwa jana usiku.',
+    'Mtu aliniomba nilipe amana.',
+    'Jiko langu limeharibika.',
+    'Jiko langu lilisimama kufanya kazi jana.',
+    'Malipo yangu ya M-Pesa bado hayajafika.',
+    'Kuna mtu anataka pesa kwanza kwa niaba yenu.',
+    'Kulikuwa na ugomvi mkubwa uani kuhusu mashine ya kufua.',
+    'Niliumia kidole changu kwenye ukingo wa mashine jana.',
+    'Swichi imevunjika na haifanyi kazi tena.',
+    'Sufuria inavuja maji chini.',
+    'Nadhani wakala huyo ni tapeli.',
+    'Malipo niliyopata hayalingani na tulivyokubaliana.',
+    'Mfuniko wa jiko haufungi tena.'
+  ]
+];
+$onbAlle = array_values(ak_t()['ONB']);
+$chatKlacht = 90000200;
+$klachtVraag = '';
+$GLOBALS['AK_TEST_AI'] = function () use (&$klachtVraag) {
+  return ['candidates' => [['content' => ['parts' => [['text' => json_encode(['kind' => 'onbekend', 'proof' => '', 'answer' => '', 'unknown' => $klachtVraag, 'drawing' => 'geen', 'technical' => false])]]]]]];
+};
+foreach ($klachten as $L => $lijst) {
+  t(count($lijst) === 15, "15 klachten voor $L");
+  foreach ($lijst as $z) {
+    t(!ak_is_mededeling($z), "klacht mocht geen mededeling zijn ($L): $z");
+    $klachtVraag = $z;
+    $sesK = [];
+    $chatKlacht++;
+    $rK = akp_stel_bericht(['g'=>'x','t'=>'x','proefzuinig'=>true], $chatKlacht, 'ama_warm', $L, $z, true, $sesK, $uid);
+    t(!empty($rK['vraagjohn']), "klacht moet bij John uitkomen ($L): $z");
+    if (ak_is_borg_oplichting($z)) {
+      t(strpos($rK['tekst'], 'John') !== false, "borg-klacht verwijst naar John ($L): " . $rK['tekst']);
+      t(preg_match('/borg|deposit|caution|acompte|fianza|deposito|amana/iu', $rK['tekst']) === 1, "borg-klacht noemt geen borg ($L): " . $rK['tekst']);
+    } else {
+      t($rK['vangnet'] === 1 && $rK['gc'] === 2, "klacht gebruikt vangnet ($L): vangnet={$rK['vangnet']} gc={$rK['gc']} ($z)");
+      $isOnb = false;
+      foreach ($onbAlle as $ot) if (strpos($rK['tekst'], $ot) !== false) $isOnb = true;
+      t($isOnb, "klacht krijgt onbekend-tekst voor John ($L): " . $rK['tekst'] . " ($z)");
+    }
+  }
+}
+unset($GLOBALS['AK_TEST_AI']);
 exec('rm -rf ' . escapeshellarg($map));
 echo $fout ? "FOUT: $fout van $n\n" : "OK: $n controles geslaagd (proef Ama en Kofi 31-12-2026).\n"; exit($fout ? 1 : 0);
