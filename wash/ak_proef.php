@@ -69,7 +69,7 @@ function akp_soorten() {
 }
 
 function akp_stel_bericht($s, $chatId, $soort, $taal, $tekst, $nieuwGesprek, &$sessie, &$uid) {
-  $GLOBALS['AK_PROEF'] = ['model'=>$s['proefmodel'] ?? AK_MODELLEN[0], 's' => &$sessie, 'uit' => [], 'gc' => 0, 'stuk' => ''];
+  $GLOBALS['AK_PROEF'] = ['model'=>$s['proefmodel'] ?? AK_MODELLEN[0], 'zuinig'=>!empty($s['proefzuinig']), 's' => &$sessie, 'uit' => [], 'gc' => 0, 'stuk' => ''];
   try {
     if ($nieuwGesprek) {
       // Zet een schone Telegram-chat klaar in de gewenste taal, coach en toon (0 Google-calls)
@@ -537,7 +537,7 @@ function akp_status() {
   ];
 }
 
-function akp_start($modus, $model) {
+function akp_start($modus, $model, $zuinig = false) {
   if (!in_array($model, AK_PROEF_MODELLEN, true)) return ['ok'=>false,'fout'=>'weg'];
   $bron = akp_vragen_bron();
   if (!$bron && $modus !== 'kennis') return ['ok' => false, 'fout' => 'opslag'];
@@ -551,7 +551,7 @@ function akp_start($modus, $model) {
   $op = akp_lees();
   $op['proef'] = [
     'id' => bin2hex(random_bytes(6)),
-    'modus' => $modus, 'model'=>$model,
+    'modus' => $modus, 'model'=>$model, 'zuinig' => (bool)$zuinig,
     'start' => time(),
     'eind' => 0,
     'gestopt' => false,
@@ -592,6 +592,7 @@ function akp_stap($proefId) {
   if (!is_array($pr) || $pr['id'] !== $proefId) return ['ok' => false, 'fout' => 'weg'];
   if (!empty($pr['klaar']) || !empty($pr['gestopt'])) return ['ok' => true, 'proef' => akp_publiek($pr)];
   $s['proefmodel'] = $pr['model'] ?? AK_MODELLEN[0];
+  $s['proefzuinig'] = !empty($pr['zuinig']);
   $idx = (int)$pr['nu'];
   if ($idx >= count($pr['plan']) || (int)$pr['gc'] >= (int)$pr['max_gc']) {
     $l = akp_slot();

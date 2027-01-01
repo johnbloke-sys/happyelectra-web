@@ -501,7 +501,8 @@ function inhoud(d){var l=[];Object.keys(d).forEach(function(k){if(k==="antwoorde
 /* ---------- Ama en Kofi automatisch testen (opdracht 67, aparte opslag, één voor één) ---------- */
 var AKPS=[["ama_warm","Ama warm"],["ama_direct","Ama direct"],["kofi_warm","Kofi warm"],["kofi_direct","Kofi direct"]];
 function akpStart(modus){if(S.akpLoop)return;S.akpLoop=true;S.akpStop=false;S.akpFout="";S.akpMsg="";teken(true);
- api({act:"ak_proef",wat:"start",modus:modus,model:S.proefmodel||S.o.ak.model},function(r){if(!r.ok){S.akpLoop=false;S.akpFout=ft(r);teken(true);return}
+ var pz=S.proefzuinig===undefined?!!S.o.ak.zuinig:!!S.proefzuinig;
+ api({act:"ak_proef",wat:"start",modus:modus,model:S.proefmodel||S.o.ak.model,zuinig:pz},function(r){if(!r.ok){S.akpLoop=false;S.akpFout=ft(r);teken(true);return}
   if(!S.o.akp)S.o.akp={};S.o.akp.proef=r.proef;teken(true);akpVolgende(r.proef.id)})}
 /* 0.428: een stap stelt 5 vragen na elkaar aan Google. Duurt dat langer dan de browser wacht, dan werkt de server door. Kijk dan elke 5 seconden of de stap klaar is, hooguit 4 minuten. */
 function akpStap(id,cb){var P=S.o&&S.o.akp&&S.o.akp.proef,oud=P&&P.id===id?P.nu:0,tot=Date.now()+240000;
@@ -561,7 +562,17 @@ function akProefVak(){var d=S.o.akp;if(!d)return p("Nu niet te lezen.");var pr=d
  var kPrijs=kEuro==null?"onbekend":(kEuro<0.01?(kEuro*100).toFixed(2).replace(".",",")+" cent":"€ "+kEuro.toFixed(2).replace(".",","));
  o.push(p("Snelle proef met "+d.snel_vragen+" vragen (maximaal "+d.snel_google_max+" vragen aan Google). De hele proef gaat in twee delen. Deel 1 bevat "+d.heel_vragen+" losse vragen (maximaal "+d.deel1_max+"). Deel 2 bevat "+d.heel_gesprekken+" gesprekken (maximaal "+d.deel2_max+"). Kopieer de uitslag voor je een nieuw deel start. Bij een nieuwe proef verdwijnt de vorige uitslag.","klein"));
  if(d.kennis_vragen)o.push(p("Kennisproef (100 vragen uit opdracht 70): "+d.kennis_vragen+" vragen, maximaal "+d.kennis_google_max+" vragen aan Google (rest wordt direct op eigen woordenlijst gevangen). Geschatte kosten met "+gekozenModel+": ongeveer "+kPrijs+" (schatting, inclusief tweede lezer).","klein"));
- if(!S.akpLoop)o.push(akModelKies(true));
+ if(!S.akpLoop){
+  var pz=S.proefzuinig===undefined?!!S.o.ak.zuinig:!!S.proefzuinig;
+  o.push(akModelKies(true));
+  o.push(el("div",null,[
+   p("Manier voor deze proef (bezoekers merken hier niets van):","klein"),
+   el("div",{cls:"tact"},[
+    btn((!pz?"✓ ":"")+"Proef: oude manier",function(){S.proefzuinig=false;teken(true)},!pz?"geel":null),
+    btn((pz?"✓ ":"")+"Proef: zuinige manier",function(){S.proefzuinig=true;teken(true)},pz?"geel":null)
+   ])
+  ]));
+ }
  o.push(p("De tweede lezer gebruikt altijd "+S.o.ak.modellen[1]+".","klein"));
  o.push(el("div",{cls:"tact"},[
   !S.akpLoop&&btn("Snelle proef",function(){akpStart("snel")},"geel"),

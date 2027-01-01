@@ -1,8 +1,8 @@
 <?php
 /**
- * Zuinige modus voor Ama en Kofi (opdracht 122):
- * 1. 30 vaste antwoorden zonder AI (alleen bij duidelijke match; bedragen uit koken.json / rekenhart.js / steden.js).
- * 2. Alleen passende stukken kennis (kernfeiten + hooguit 8 best passende stukken, ~20.000 tekens, 5-talige zoekwoorden + vorige vraag).
+ * Zuinige modus voor Ama en Kofi (opdrachten 122 en 127):
+ * 1. 30 vaste antwoorden zonder AI (strikt op hele vraag, geen aarde/schokken, geen interne regels, geen Nederlands in andere talen, geen beloftes, geen 'ontwerp').
+ * 2. Alleen passende stukken kennis (kernfeiten + kort stedenblok + hooguit 8 best passende stukken met IDF-weging zonder stopwoorden en nooit midden in een stuk knippen).
  */
 
 function ak_is_zuinig() {
@@ -10,12 +10,61 @@ function ak_is_zuinig() {
   return !empty(ak_stand()['zuinig']);
 }
 
+/* Haalt alleen de getallen op uit rekenhart.js en steden.js (nooit interne regels of Nederlandse zinnen). */
+function ak_zuinig_bedragen() {
+  static $cache = null;
+  if ($cache !== null) return $cache;
+  $rh = ak_kennis_rekenhart();
+  $sd = bot_steden();
+  $kumasi = $sd['steden']['kumasi'] ?? [];
+  $koers = !empty($kumasi['koers']) ? (float)$kumasi['koers'] : (float)($rh['koers'] ?? 13.0);
+  $munt = !empty($kumasi['munt']) ? $kumasi['munt'] : 'GH₵';
+
+  $wasBasis = (float)($rh['wassen']['huur']['basis'] ?? 9);
+  $wasGhs = ak_kennis_munt_bedrag($wasBasis, 'kumasi', $munt);
+  $wasEur = ak_kennis_rond_eur($koers > 0 ? $wasBasis / $koers : 0.7);
+
+  $akLaag = (float)($rh['koken']['huur_alleskoker']['laag'] ?? 9) * 12 / 52;
+  $akHoog = (float)($rh['koken']['huur_alleskoker']['hoog'] ?? 15) * 12 / 52;
+  $akGhs = ak_kennis_munt_bedrag($akLaag, 'kumasi', $munt) . ' – ' . ak_kennis_munt_bedrag($akHoog, 'kumasi', $munt);
+  $akEur = ak_kennis_rond_eur($koers > 0 ? $akLaag / $koers : 0.69) . ' – ' . ak_kennis_rond_eur($koers > 0 ? $akHoog / $koers : 1.15);
+
+  return $cache = [
+    'was_ghs' => $wasGhs,
+    'was_eur' => $wasEur,
+    'ak_ghs'  => $akGhs,
+    'ak_eur'  => $akEur,
+  ];
+}
+
+/* Stopwoorden in 5 talen die niet mogen meetellen bij het kiezen van kennisstukken. */
+function ak_zuinig_stopwoorden() {
+  static $stop = null;
+  if ($stop !== null) return $stop;
+  $lijst = [
+    // NL
+    'de','het','een','en','of','is','zijn','was','ben','ik','je','jij','we','wij','u','ze','zij','hij','dit','dat','die','wat','hoe','wie','waar','op','in','te','van','voor','met','aan','bij','uit','om','er','al','ook','nog','niet','geen','kan','kun','mag','moet','wil','heeft','heb','hebben','als','dan','maar','wel','naar','over','tot','per','wordt','worden','doen','doet','gaat','gaan','mijn','jouw','ons','onze','hun',
+    // EN
+    'the','a','an','and','or','is','are','was','were','be','am','i','you','we','they','he','she','it','this','that','these','those','what','how','who','where','on','in','to','of','for','with','at','by','from','about','as','if','then','but','not','no','can','could','may','must','will','would','do','does','did','have','has','had','my','your','our','their','per','get','make','use',
+    // FR
+    'le','la','les','un','une','des','du','de','et','ou','est','sont','je','tu','il','elle','nous','vous','ils','ce','cet','cette','ces','que','qui','quoi','comment','ou','sur','dans','pour','avec','par','en','au','aux','ne','pas','plus','peut','puis','faut','fait','faire','mon','ma','mes','ton','ta','tes','son','sa','ses','notre','nos',
+    // ES
+    'el','la','los','las','un','una','unos','unas','de','del','y','o','es','son','yo','tu','el','ella','nosotros','ellos','esto','eso','que','como','quien','donde','en','por','para','con','sin','sobre','no','si','puede','puedo','hacer','hago','mi','mis','tu','tus','su','sus',
+    // SW
+    'na','ni','ya','wa','la','za','cha','vya','kwa','katika','au','je','kama','lakini','tu','pia','bila','sana','hii','hiyo','hizi','hizo','nini','vipi','nani','wapi','mimi','wewe','sisi','wao','yeye','ana','wana','ina','zina','kuwa','kuna','hakuna'
+  ];
+  return $stop = array_fill_keys($lijst, true);
+}
+
 /* 5-talige synoniemen zodat zoeken in NL-kennis ook werkt voor EN/FR/ES/SW vragen en vervolgvragen. */
 function ak_zuinig_synoniemen() {
   return [
-    'binnenplaats' => ['binnenplaats','erf','compound','courtyard','cour','patio','kiwanja','ideale','ideal','geschikt','suitable','water','mama'],
-    'wasmachine'   => ['wasmachine','wassen','teil','wasvrouw','washing','wash','tub','washerwoman','laver','machine','bassine','lavadora','lavar','barreno','kufua','beseni','mashine'],
-    'koken'        => ['koken','koker','alleskoker','rijstkoker','premium','start','beschermer','cook','cooker','rice','cuire','cuisiner','cocinar','kupika','wali'],
+    'binnenplaats' => ['binnenplaats','erf','compound','courtyard','cour','patio','kiwanja','ideale','ideal','geschikt','suitable'],
+    'wasmachine'   => ['wasmachine','wassen','teil','wasvrouw','washing','wash','tub','washerwoman','laver','bassine','lavadora','lavar','barreno','kufua','beseni','mashine'],
+    'stomen'       => ['stomen','stoom','steam','steaming','vapeur','vapor','mvuke'],
+    'soep'         => ['soep','saus','stoofpot','stoof','soup','stew','sauce','soupe','ragout','sopa','guiso','supu','mchuzi'],
+    'rijst'        => ['rijst','bonen','pap','rice','beans','porridge','riz','haricots','arroz','frijoles','wali','mchele','maharage','maharagwe','uji'],
+    'koken'        => ['koken','koker','alleskoker','rijstkoker','premium','start','beschermer','cook','cooker','cuire','cuisiner','cocinar','kupika'],
     'huur'         => ['huur','huren','kost','kosten','prijs','maand','week','tarief','rent','cost','price','month','louer','prix','alquilar','precio','kodi','bei','kukodisha'],
     'paygo'        => ['paygo','pay','betaal','betalen','borg','aanbetaling','lenen','schuld','deposit','loan','debt','acompte','caution','fianza','amana','mkopo'],
     'naaien'       => ['naai','naaien','naaimachine','kleermaker','strijkijzer','hub','sewing','tailor','iron','coudre','couture','tailleur','fer','coser','sastre','plancha','kushona','fundi','pasi'],
@@ -26,23 +75,26 @@ function ak_zuinig_synoniemen() {
     'privacy'      => ['privacy','anoniem','code','internet','offline','telefoon','anonymous','phone','anonyme','telephone','anonimo','telefono','faragha','simu'],
     'stoppen'      => ['stoppen','opzeggen','proberen','kapot','reparatie','onderhoud','stop','cancel','broken','repair','maintenance','arreter','panne','entretien','parar','reparacion','kuacha','ukarabati','matengenezo'],
     'wanneer'      => ['wanneer','datum','starten','beginnen','stad','steden','when','date','start','city','cities','quand','ville','cuando','ciudad','lini','mji','miji'],
-    'leeftijd'     => ['leeftijd','jaar','oud','kind','kinderen','age','old','child','children','age','enfant','edad','nino','umri','mtoto','watoto']
+    'leeftijd'     => ['leeftijd','jaar','oud','kind','kinderen','age','old','child','children','enfant','edad','nino','umri','mtoto','watoto']
   ];
 }
 
 function ak_zuinig_tokens($tekst) {
   $p = ak_plat($tekst);
   $woorden = preg_split('/\s+/u', trim($p), -1, PREG_SPLIT_NO_EMPTY);
+  $stop = ak_zuinig_stopwoorden();
   $syn = ak_zuinig_synoniemen();
   $set = [];
   foreach ($woorden as $w) {
-    if (strlen($w) < 2) continue;
+    if (strlen($w) < 3 || isset($stop[$w])) continue;
     $set[$w] = true;
     foreach ($syn as $kern => $lijst) {
       foreach ($lijst as $term) {
         if ($w === $term || (strlen($term) >= 4 && strpos($w, $term) === 0)) {
           $set[$kern] = true;
-          foreach ($lijst as $t2) $set[$t2] = true;
+          foreach ($lijst as $t2) {
+            if (!isset($stop[$t2])) $set[$t2] = true;
+          }
           break;
         }
       }
@@ -51,7 +103,90 @@ function ak_zuinig_tokens($tekst) {
   return array_keys($set);
 }
 
-/* Bouwt een zuinige kennis-string: altijd kernfeiten + hooguit 8 best passende stukken (~20.000 tekens). */
+/* Kort stedenblok: alleen de stad uit vraag/gesprek, anders korte samenvatting (~1.500 tekens i.p.v. 13.000). */
+function ak_kennis_steden_zuinig($zoekTekst, $metTaken = true) {
+  $rh = ak_kennis_rekenhart();
+  $sd = bot_steden();
+  $steden = $sd['steden'] ?? [];
+  $kumasi = $steden['kumasi'] ?? null;
+  $koers = ($kumasi && !empty($kumasi['koers'])) ? (float)$kumasi['koers'] : (float)($rh['koers'] ?? 13.0);
+  $munt = ($kumasi && !empty($kumasi['munt'])) ? $kumasi['munt'] : 'GH₵';
+
+  $regels = [];
+  $regels[] = 'PRIJZEN EN SCHATTINGEN (rechtstreeks uit rekenhart.js)';
+  $regels[] = 'Alle bedragen zijn schattingen. Wij verhuren alleen. Wij verkopen niets.';
+  $regels[] = ak_washuur();
+
+  $ak = $rh['koken']['huur_alleskoker'] ?? null;
+  if (is_array($ak) && !empty($ak['basis']) && $koers > 0) {
+    $regels[] = 'Alles-Koker huren (schatting Kumasi): ' . ak_kennis_munt_bedrag($ak['basis'], 'kumasi', $munt)
+      . ' per maand (laag ' . ak_kennis_munt_bedrag($ak['laag'], 'kumasi', $munt) . ', hoog ' . ak_kennis_munt_bedrag($ak['hoog'], 'kumasi', $munt)
+      . '; ongeveer ' . ak_kennis_rond_eur((float)$ak['basis'] / $koers) . ' per maand).';
+  }
+  $ps = $rh['pers']['bijdrage_week'] ?? null;
+  if (is_array($ps) && !empty($ps['basis'])) {
+    $regels[] = 'Natte Kleding Pers (schatting Kumasi): ' . ak_kennis_munt_bedrag($ps['basis'], 'kumasi', $munt) . ' per week.';
+  }
+  $na = $rh['naaien']['bijdrage_week_eur'] ?? null;
+  if (is_array($na) && !empty($na['basis'])) {
+    $regels[] = 'Naaien op zonnestroom (Solar Sewing Hub, ' . (int)($rh['naaien']['plekken'] ?? 4) . ' plekken): schatting ' . ak_kennis_rond_eur($na['basis']) . ' per week.';
+  }
+
+  $plat = ' ' . ak_plat($zoekTekst) . ' ';
+  $landMap = [
+    'kumasi' => ['kumasi','ghana'],
+    'kitale' => ['kitale','kenia','kenya'],
+    'conakry' => ['conakry','guinee','guinea'],
+    'dakar' => ['dakar','senegal'],
+    'lagos' => ['lagos','nigeria'],
+    'nairobi' => ['nairobi','kenia','kenya'],
+    'kampala' => ['kampala','oeganda','uganda'],
+    'kigali' => ['kigali','rwanda']
+  ];
+  $gevonden = [];
+  foreach ($steden as $key => $s) {
+    $termen = $landMap[$key] ?? [$key];
+    foreach ($termen as $term) {
+      if (strpos($plat, ' ' . $term) !== false) { $gevonden[$key] = $s; break; }
+    }
+  }
+
+  $regels[] = '';
+  if (count($gevonden) > 0) {
+    $regels[] = 'STAD IN DEZE VRAAG (rechtstreeks uit steden.js)';
+    $namen = ak_kennis_taak_namen();
+    $vasteCodes = ['DC-T0','DC-T0b','DC-T1a','DC-T1b','DC-T1c','DC-T1d','DC-T2b','DC-T5d','DC-T2','DC-T3','DC-T4','DC-T5a','DC-T5b','DC-T5c','DC-T6','DC-T7'];
+    foreach ($gevonden as $key => $s) {
+      $stroomTxt = $s['stroom'] > 0 ? ($s['munt'] . ' ' . ak_kennis_nl_getal($s['stroom'], 3) . ' per kWh') : 'onbekend';
+      $regels[] = 'Stad: ' . $s['naam'] . ($s['land'] !== '' ? ' (' . $s['land'] . ')' : '')
+        . '. Munt: ' . $s['munt'] . '. Betalen: ' . $s['geld'] . '. Stroomprijs (schatting): ' . $stroomTxt . '.';
+      $regels[] = 'Link: https://happyelectra.africa/#data-collector/' . $key;
+      if ($metTaken) {
+        $regels[] = 'Reis naar de markt (1x per dag): ' . $s['munt'] . ' ' . bot_marktreis($s);
+        $codes = $vasteCodes;
+        if (!empty($sd['taal'][$key])) {
+          foreach (array_keys($sd['taal'][$key]) as $lc) $codes[] = $lc;
+        }
+        foreach ($codes as $code) {
+          $info = bot_taak_info($key, $code);
+          if (!$info) continue;
+          $naam = $namen[$code] ?? $code;
+          $bedragNl = number_format($info['bedrag'], 0, ',', '.');
+          $regels[] = 'Taak ' . $s['naam'] . ': ' . $naam . ' | ' . $s['munt'] . ' ' . $bedragNl . ' (' . $info['minuten_tekst'] . ' min)';
+        }
+      }
+    }
+  } else {
+    $regels[] = '8 STEDEN (samenvatting uit steden.js; vraag de bezoeker om de stad voor precieze taakbedragen)';
+    foreach ($steden as $key => $s) {
+      $regels[] = '- ' . $s['naam'] . ' (' . $s['land'] . '): munt ' . $s['munt'] . ', betalen via ' . $s['geld'] . ', bord https://happyelectra.africa/#data-collector/' . $key;
+    }
+  }
+
+  return implode("\n", $regels);
+}
+
+/* Bouwt een zuinige kennis-string: altijd kernfeiten + kort stedenblok + hooguit 8 best passende stukken (zonder midden in een stuk te knippen). */
 function ak_kennis_zuinig($doelLabel, $vraag, $hist = [], $hulp = false, $opt = []) {
   $map = dirname(__DIR__) . '/kennis';
   $web = (string)@file_get_contents($opt['nl'] ?? ($map . '/nl.txt'));
@@ -94,13 +229,25 @@ function ak_kennis_zuinig($doelLabel, $vraag, $hist = [], $hulp = false, $opt = 
     }
   }
 
-  foreach ($kandidaten as &$c) {
-    $titelPlat = ' ' . ak_plat($c['titel']) . ' ';
-    $tekstPlat = ' ' . ak_plat($c['tekst']) . ' ';
-    $score = 0;
+  // Bereken documentfrequentie per token zodat zeldzame woorden zwaarder wegen (IDF)
+  $nKand = max(1, count($kandidaten));
+  $df = [];
+  foreach ($kandidaten as $idx => $c) {
+    $kandidaten[$idx]['tPlat'] = ' ' . ak_plat($c['titel']) . ' ';
+    $kandidaten[$idx]['xPlat'] = ' ' . ak_plat($c['tekst']) . ' ';
     foreach ($tokens as $tok) {
-      if (strpos($titelPlat, ' ' . $tok) !== false) $score += 5;
-      elseif (strpos($tekstPlat, ' ' . $tok) !== false) $score += 1;
+      if (strpos($kandidaten[$idx]['xPlat'], ' ' . $tok) !== false || strpos($kandidaten[$idx]['tPlat'], ' ' . $tok) !== false) {
+        $df[$tok] = ($df[$tok] ?? 0) + 1;
+      }
+    }
+  }
+
+  foreach ($kandidaten as &$c) {
+    $score = 0.0;
+    foreach ($tokens as $tok) {
+      $idf = log(($nKand + 1.0) / (($df[$tok] ?? 0) + 1.0)) + 1.0;
+      if (strpos($c['tPlat'], ' ' . $tok) !== false) $score += 6.0 * $idf;
+      elseif (strpos($c['xPlat'], ' ' . $tok) !== false) $score += 1.5 * $idf;
     }
     $c['score'] = $score;
   }
@@ -108,8 +255,7 @@ function ak_kennis_zuinig($doelLabel, $vraag, $hist = [], $hulp = false, $opt = 
 
   usort($kandidaten, function ($a, $b) { return $b['score'] <=> $a['score']; });
 
-  // Vast deel vooraan (altijd identiek voor prompt caching): kernfeiten + steden/bedragen
-  $vast = ak_kennis_kern($doelLabel) . "\n" . ak_kennis_steden_blok($doelLabel === 'publiek');
+  $vast = ak_kennis_kern($doelLabel) . "\n" . ak_kennis_steden_zuinig($zoekTekst, $doelLabel === 'publiek');
 
   if ($doelLabel === 'kofi') {
     $amaTitels = ak_kennis_ama_titels($opt);
@@ -123,19 +269,15 @@ function ak_kennis_zuinig($doelLabel, $vraag, $hist = [], $hulp = false, $opt = 
   }
   if ($john !== '') $vast .= "\n\nANTWOORDEN VAN JOHN\n" . $john;
 
-  // Hooguit 8 best passende stukken, tot ~20.000 tekens totaal
+  // Hooguit 8 best passende stukken, tot ~18.000 tekens totaal. Nooit midden in een stuk knippen!
   $gekozen = [];
   $totaalLen = strlen($vast);
-  $maxLen = 20000;
+  $maxLen = 18000;
   foreach ($kandidaten as $c) {
     if (count($gekozen) >= 8) break;
     if ($c['score'] <= 0 && count($gekozen) >= 3) break;
     $stuk = $c['tekst'];
-    if ($totaalLen + strlen($stuk) > $maxLen && count($gekozen) >= 2) {
-      $rest = $maxLen - $totaalLen;
-      if ($rest < 600) break;
-      $stuk = substr($stuk, 0, $rest);
-    }
+    if ($totaalLen + strlen($stuk) + 2 > $maxLen && count($gekozen) >= 1) continue;
     $gekozen[] = $stuk;
     $totaalLen += strlen($stuk) + 2;
   }
@@ -143,33 +285,35 @@ function ak_kennis_zuinig($doelLabel, $vraag, $hist = [], $hulp = false, $opt = 
   return $vast . "\n\nPASSENDE STUKKEN KENNIS\n" . implode("\n\n", $gekozen);
 }
 
-/* 30 vaste antwoorden zonder AI. Alleen als de vraag duidelijk en kort past; bij twijfel null (naar AI). */
+/* 30 vaste antwoorden zonder AI. Past alleen op de hele vraag; bij twijfel null (naar AI). */
 function ak_vast_antwoord($vraag, $L, $coach = 'ama') {
   $q = trim(ak_plat($vraag));
   if ($q === '' || strlen($q) > 120) return null;
-  // Bij samengestelde vragen met 'en' of twee vraagtekens: naar de AI
   if (substr_count($vraag, '?') > 1) return null;
-  $L = in_array($L, ['nl','en','fr','es','sw'], true) ? $L : 'en';
+  // Vragen over aarde, schokken, repareren of bouwen gaan altijd naar de AI met volledige kennis
+  if (preg_match('~\b(?:aarde|aardlek|schok|earth|ground|shock|terre|tierra|reparer|reparatie|repair|bouwen|build|construire|construir|kujenga|ukarabati)\b~u', $q)) return null;
 
-  $huur = ak_huurprijs();
-  $was = ak_washuur();
+  $L = in_array($L, ['nl','en','fr','es','sw'], true) ? $L : 'en';
+  $b = ak_zuinig_bedragen();
+  $wG = $b['was_ghs']; $wE = $b['was_eur'];
+  $aG = $b['ak_ghs'];  $aE = $b['ak_eur'];
 
   $regels = [
-    // 1. Wasmachine prijs / per maand
-    ['~^(?:wat kost|hoeveel kost|prijs|how much|what does|cost|combien|prix|cuanto|precio|bei ya|gharama).*(?:wasmachine|wassen|washing machine|machine a laver|lavadora|mashine ya kufulia)~u', [
-      'nl' => "Je huurt de wasmachine niet per maand en we moeten hem nog bouwen. Je betaalt achteraf per teil. Schatting: $was",
-      'en' => "You do not rent the washing machine per month and we still need to build it. You pay afterwards per tub. Estimate: $was",
-      'fr' => "Tu ne loues pas la machine à laver au mois et nous devons encore la construire. Tu paies après usage par bassine. Estimation : $was",
-      'es' => "No alquilas la lavadora por mes y aún tenemos que construirla. Pagas después por barreño. Estimación: $was",
-      'sw' => "Hukodishi mashine ya kufulia kwa mwezi na bado tunahitaji kuijenga. Unalipa baadaye kwa beseni. Makadirio: $was"
+    // 1. Wasmachine huurprijs / per maand
+    ['~^(?:wat kost de wasmachine|hoeveel kost de wasmachine|wat kost wassen|wat is de prijs van de wasmachine|prijs van de wasmachine|hoeveel kost het huren van de wasmachine|how much does the washing machine cost|what is the price of the washing machine|how much is washing|combien coute la machine a laver|prix de la machine a laver|cuanto cuesta la lavadora|precio de la lavadora|bei ya mashine ya kufulia|gharama ya mashine ya kufulia)\??$~u', [
+      'nl' => "Je huurt de wasmachine niet per maand en die moeten we nog bouwen. Je betaalt achteraf per teil. Schatting in Kumasi: $wG per teil (ongeveer $wE).",
+      'en' => "You do not rent the washing machine per month and we still need to build it. You pay afterwards per tub. Estimate in Kumasi: $wG per tub (about $wE).",
+      'fr' => "Tu ne loues pas la machine à laver au mois et nous devons encore la construire. Tu paies après usage par bassine. Estimation à Kumasi : $wG par bassine (environ $wE).",
+      'es' => "No alquilas la lavadora por mes y aún tenemos que construirla. Pagas después por barreño. Estimación en Kumasi: $wG por barreño (unos $wE).",
+      'sw' => "Hukodishi mashine ya kufulia kwa mwezi na bado tunahitaji kuijenga. Unalipa baadaye kwa beseni. Makadirio Kumasi: $wG kwa beseni (karibu $wE)."
     ]],
-    // 2. Huurprijs algemeen (zonder wasmachine)
+    // 2. Huurprijs algemeen
     ['~^(?:hoeveel kost het huren|wat kost huren|wat kost het huren|wat kost een abonnement|how much does renting cost|what does renting cost|combien coute la location|cuanto cuesta alquilar|kukodisha ni bei gani)\??$~u', [
-      'nl' => "Voor de Alles-Koker is dit een schatting per week (stroom komt er nog bij): $huur Voor de wasmachine (nog te bouwen) betaal je per teil: $was",
-      'en' => "For the All-Cooker this is a weekly estimate (electricity is extra): $huur For the washing machine (still to be built) you pay per tub: $was",
-      'fr' => "Pour l’All-Cooker, voici une estimation par semaine (électricité en plus) : $huur Pour la machine à laver (à construire), tu paies par bassine : $was",
-      'es' => "Para el All-Cooker es una estimación semanal (la electricidad va aparte): $huur Para la lavadora (aún por construir) pagas por barreño: $was",
-      'sw' => "Kwa All-Cooker haya ni makadirio ya wiki (umeme ni ziada): $huur Kwa mashine ya kufulia (bado kujengwa) unalipa kwa beseni: $was"
+      'nl' => "Voor de Alles-Koker is de schatting in Kumasi $aG per week ($aE, stroom komt er nog bij). Voor de wasmachine (die moeten we nog bouwen) betaal je per teil: schatting $wG ($wE).",
+      'en' => "For the All-Cooker the estimate in Kumasi is $aG per week ($aE, electricity is extra). For the washing machine (we still need to build it) you pay per tub: estimate $wG ($wE).",
+      'fr' => "Pour l’All-Cooker, l’estimation à Kumasi est de $aG par semaine ($aE, électricité en plus). Pour la machine à laver (à construire encore), tu paies par bassine : estimation $wG ($wE).",
+      'es' => "Para el All-Cooker la estimación en Kumasi es de $aG por semana ($aE, la electricidad va aparte). Para la lavadora (aún por construir) pagas por barreño: estimación $wG ($wE).",
+      'sw' => "Kwa All-Cooker makadirio Kumasi ni $aG kwa wiki ($aE, umeme ni ziada). Kwa mashine ya kufulia (bado tunahitaji kuijenga) unalipa kwa beseni: makadirio $wG ($wE)."
     ]],
     // 3. Wat is Premium
     ['~^(?:wat is premium|wat is de alles koker premium|what is premium|c est quoi premium|que es premium|premium ni nini)\??$~u', [
@@ -180,7 +324,7 @@ function ak_vast_antwoord($vraag, $L, $coach = 'ama') {
       'sw' => "All-Cooker Premium inaweza kupasha sufuria mbili kwa wakati mmoja. Start ni ya sufuria moja."
     ]],
     // 4. Kopen of huren
-    ['~^(?:kan ik.*kopen|is het te koop|kopen of huren|can i buy|is it for sale|buy or rent|puis je acheter|puedo comprar|naweza kununua)\??$~u', [
+    ['~^(?:kan ik een machine kopen|kan ik de wasmachine kopen|kan ik het kopen|is het te koop|kopen of huren|can i buy a machine|can i buy it|is it for sale|buy or rent|puis je acheter|puedo comprar|naweza kununua)\??$~u', [
       'nl' => "Wij verhuren alleen. Je koopt geen machine en gaat geen schuld aan. Onderhoud en reparatie zitten in de huur.",
       'en' => "We only rent out. You do not buy a machine and take on no debt. Maintenance and repairs are included in the rent.",
       'fr' => "Nous louons seulement. Tu n’achètes pas de machine et tu ne prends aucune dette. L’entretien et les réparations sont compris.",
@@ -219,13 +363,13 @@ function ak_vast_antwoord($vraag, $L, $coach = 'ama') {
       'es' => "No, nunca. No hay pago inicial, ni fianza ni préstamo. Solo pagas después.",
       'sw' => "Hapana, kamwe. Hakuna amana wala mkopo. Unalipa baadaye tu."
     ]],
-    // 9. Onderhoud / kapot
-    ['~^(?:wat als.*kapot|wie betaalt reparatie|zit onderhoud erin|what if.*breaks|is maintenance included|et si.*casse|y si se rompe|ikiwa itaharibika)\??$~u', [
-      'nl' => "Onderhoud en reparatie zitten in de huur inbegrepen. Lokale bouwers kunnen onderdelen snel vervangen.",
-      'en' => "Maintenance and repairs are included in the rent. Local builders can replace parts quickly.",
-      'fr' => "L’entretien et les réparations sont compris dans la location. Des constructeurs locaux peuvent remplacer les pièces rapidement.",
-      'es' => "El mantenimiento y las reparaciones están incluidos en el alquiler. Constructores locales pueden cambiar piezas rápido.",
-      'sw' => "Matengenezo na ukarabati vimo ndani ya kodi. Mafundi wa karibu wanaweza kubadilisha vipuri haraka."
+    // 9. Onderhoud / kapot (zonder belofte over snel vervangen)
+    ['~^(?:wat als het kapot gaat|wat als de machine kapot gaat|zit onderhoud erin|what if it breaks|is maintenance included|et si ca casse|y si se rompe|ikiwa itaharibika)\??$~u', [
+      'nl' => "Onderhoud en reparatie zitten in de huur inbegrepen. Meld een probleem meteen bij de Mama of de organisatie, dan lossen we het samen op.",
+      'en' => "Maintenance and repairs are included in the rent. Report a problem straight away to the Mama or the organisation, and we will solve it together.",
+      'fr' => "L’entretien et les réparations sont compris dans la location. Signale tout problème tout de suite à la Mama ou à l’organisation, et nous le résoudrons ensemble.",
+      'es' => "El mantenimiento y las reparaciones están incluidos en el alquiler. Avisa en seguida a la Mama o a la organización y lo resolvemos juntos.",
+      'sw' => "Matengenezo na ukarabati vimo ndani ya kodi. Ripoti tatizo mara moja kwa Mama au shirika, tutalitatua pamoja."
     ]],
     // 10. Wat is Hi Happy Electra
     ['~^(?:wat is hi happy electra|wat is happy electra|what is hi happy electra|what is happy electra|c est quoi happy electra|que es happy electra|happy electra ni nini)\??$~u', [
@@ -267,37 +411,37 @@ function ak_vast_antwoord($vraag, $L, $coach = 'ama') {
       'es' => "Un patio ideal tiene agua al menos 5 días a la semana, al menos 2 lavanderas con 40 barreños por semana juntas, una Mama casi cada día, un familiar de 18+ con smartphone y el acuerdo del dueño.",
       'sw' => "Kiwanja bora kina maji angalau siku 5 kwa wiki, wafuaji angalau 2 wenye mabeseni 40 kwa wiki pamoja, Mama anayekuwepo karibu kila siku, mwanafamilia wa 18+ mwenye simu janja, na kibali cha mwenye nyumba."
     ]],
-    // 15. Hoe werkt de wasmachine
+    // 15. Hoe werkt de wasmachine (zonder 'ontwerp')
     ['~^(?:hoe werkt de wasmachine|how does the washing machine work|comment marche la machine a laver|como funciona la lavadora|mashine ya kufulia inafanyaje kazi)\??$~u', [
-      'nl' => "We moeten de wasmachine nog bouwen. Eerst proberen we de Natte Kleding Pers uit. In het ontwerp draait een ton van 120 liter in een laag gelast frame op één 24V-motor met zonnepaneel, en betaal je per teil (schatting).",
-      'en' => "We still need to build the washing machine. First we try the Wet Clothes Press. In the design, a 120-litre drum turns in a low welded frame on one 24V motor with a solar panel, and you pay per tub (estimate).",
-      'fr' => "Nous devons encore construire la machine à laver. Nous essayons d’abord la presse à linge. Dans le modèle, un tambour de 120 L tourne sur un moteur 24V avec panneau solaire, et tu paies par bassine (estimation).",
-      'es' => "Aún tenemos que construir la lavadora. Primero probamos la prensa de ropa mojada. En el diseño, un tambor de 120 L gira con un motor de 24V y panel solar, y pagas por barreño (estimación).",
-      'sw' => "Bado tunahitaji kujenga mashine ya kufulia. Kwanza tunajaribu kifaa cha kukamua nguo. Katika muundo, pipa la lita 120 linazunguka kwa motor ya 24V na paneli ya jua, na unalipa kwa beseni (makadirio)."
+      'nl' => "Die moeten we nog bouwen. Eerst proberen we de Natte Kleding Pers uit. De wasmachine krijgt een ton van 120 liter in een laag gelast frame op één 24V-motor met zonnepaneel, en je betaalt per teil (schatting).",
+      'en' => "We still need to build it. First we try the Wet Clothes Press. The washing machine will have a 120-litre drum in a low welded frame on one 24V motor with a solar panel, and you pay per tub (estimate).",
+      'fr' => "Nous devons encore la construire. Nous essayons d’abord la presse à linge. La machine aura un tambour de 120 L sur un moteur 24V avec panneau solaire, et tu paies par bassine (estimation).",
+      'es' => "Aún tenemos que construirla. Primero probamos la prensa de ropa mojada. La lavadora tendrá un tambor de 120 L con un motor de 24V y panel solar, y pagas por barreño (estimación).",
+      'sw' => "Bado tunahitaji kuijenga. Kwanza tunajaribu kifaa cha kukamua nguo. Mashine itakuwa na pipa la lita 120 kwenye motor ya 24V na paneli ya jua, na unalipa kwa beseni (makadirio)."
     ]],
     // 16. Natte Kleding Pers
     ['~^(?:wat is de natte kleding pers|what is the wet clothes press|c est quoi la presse a linge|que es la prensa de ropa|kifaa cha kukamua nguo ni nini)\??$~u', [
-      'nl' => "De Natte Kleding Pers perst water uit natte kleding met de hand, zonder stroom. We moeten hem nog bouwen en testen voordat we de wasmachine bouwen.",
+      'nl' => "De Natte Kleding Pers perst water uit natte kleding met de hand, zonder stroom. Die moeten we nog bouwen en testen voordat we de wasmachine bouwen.",
       'en' => "The Wet Clothes Press presses water out of wet clothes by hand, without electricity. We still need to build and test it before building the washing machine.",
       'fr' => "La presse à linge humide presse l’eau hors du linge à la main, sans électricité. Nous devons encore la construire et la tester avant la machine à laver.",
-      'es' => "La prensa de ropa mojada exprime el agua de la ropa a mano, sin electricidad. Aún debemos construirla y probarla antes de la lavadora.",
+      'es' => "La prensa de ropa mojada exprime el agua de la ropa a mano, sin electricidad. Aún tenemos que construirla y probarla antes de la lavadora.",
       'sw' => "Kifaa cha kukamua nguo hukamua maji kutoka kwenye nguo kwa mkono, bila umeme. Bado tunahitaji kukijenga na kukijaribu kabla ya mashine ya kufulia."
     ]],
-    // 17. Solar Naai-Hub status
+    // 17. Solar Naai-Hub status (zonder 'ontwerp')
     ['~^(?:wat is de solar naai hub|what is the solar sewing hub|c est quoi le hub couture|que es el hub de costura|kituo cha ushonaji ni nini)\??$~u', [
-      'nl' => "De Solar Naai-Hub is een ontwerp (nog niet gebouwd): één gedeeld zonnepaneel en accu met 4 eigen 24V-aansluitingen voor 4 kleermakers.",
-      'en' => "The Solar Sewing Hub is a design (not built yet): one shared solar panel and battery with 4 separate 24V sockets for 4 tailors.",
-      'fr' => "Le Hub Couture Solaire est un modèle (pas encore construit) : un panneau solaire et une batterie partagés avec 4 prises 24V pour 4 tailleurs.",
-      'es' => "El Hub de Costura Solar es un diseño (aún no construido): un panel solar y batería compartidos con 4 tomas de 24V para 4 sastres.",
-      'sw' => "Kituo cha Ushonaji cha Jua ni muundo (bado hakijajengwa): paneli moja ya jua na betri yenye soketi 4 za 24V kwa mafundi 4."
+      'nl' => "De Solar Naai-Hub moeten we nog bouwen: één gedeeld zonnepaneel en accu met 4 eigen 24V-aansluitingen voor 4 kleermakers.",
+      'en' => "We still need to build the Solar Sewing Hub: one shared solar panel and battery with 4 separate 24V sockets for 4 tailors.",
+      'fr' => "Nous devons encore construire le Hub Couture Solaire : un panneau solaire et une batterie partagés avec 4 prises 24V pour 4 tailleurs.",
+      'es' => "Aún tenemos que construir el Hub de Costura Solar: un panel solar y batería compartidos con 4 tomas de 24V para 4 sastres.",
+      'sw' => "Bado tunahitaji kujenga Kituo cha Ushonaji cha Jua: paneli moja ya jua na betri yenye soketi 4 za 24V kwa mafundi 4."
     ]],
-    // 18. Strijkijzer op Naai-Hub
+    // 18. Strijkijzer op Naai-Hub (zonder 'ontwerp')
     ['~^(?:kan een strijkijzer op de naai hub|can i plug in an iron|puis je brancher un fer|puedo conectar una plancha|naweza kuchomeka pasi)\??$~u', [
-      'nl' => "Nee, een gewoon elektrisch strijkijzer (230V) gebruikt te veel stroom. Het ontwerp is 24V voor naaien, een werklamp en telefoon laden.",
-      'en' => "No, an ordinary electric iron (230V) uses too much power. The design is 24V for sewing, a work lamp and phone charging.",
-      'fr' => "Non, un fer à repasser électrique ordinaire (230V) consomme trop. Le modèle est en 24V pour coudre, une lampe et charger un téléphone.",
-      'es' => "No, una plancha eléctrica normal (230V) usa demasiada corriente. El diseño es de 24V para coser, una lámpara y cargar el teléfono.",
-      'sw' => "Hapana, pasi ya kawaida ya umeme (230V) inatumia umeme mwingi sana. Muundo ni 24V kwa kushona, taa na kuchaji simu."
+      'nl' => "Nee, een gewoon elektrisch strijkijzer (230V) gebruikt te veel stroom. De Naai-Hub (die moeten we nog bouwen) is 24V voor naaien, een werklamp en telefoon laden.",
+      'en' => "No, an ordinary electric iron (230V) uses too much power. The Sewing Hub (we still need to build it) is 24V for sewing, a work lamp and phone charging.",
+      'fr' => "Non, un fer à repasser électrique ordinaire (230V) consomme trop. Le Hub Couture (que nous devons encore construire) est en 24V pour coudre, une lampe et charger un téléphone.",
+      'es' => "No, una plancha eléctrica normal (230V) usa demasiada corriente. El Hub de Costura (que aún debemos construir) es de 24V para coser, una lámpara y cargar el teléfono.",
+      'sw' => "Hapana, pasi ya kawaida ya umeme (230V) inatumia umeme mwingi sana. Kituo cha Ushonaji (bado tunahitaji kukijenga) ni 24V kwa kushona, taa na kuchaji simu."
     ]],
     // 19. Stoppen / opzeggen
     ['~^(?:kan ik stoppen|mag ik stoppen|can i stop|puis je arreter|puedo parar|naweza kuacha)\??$~u', [
@@ -323,13 +467,13 @@ function ak_vast_antwoord($vraag, $L, $coach = 'ama') {
       'es' => "En la lavadora, dos baterías cubren una parte; para cocinar, tu propia cocina de gas o carbón sigue sirviendo de respaldo.",
       'sw' => "Kwa mashine ya kufulia, betri mbili husaidia sehemu; kwa kupika, jiko lako la gesi au mkaa linaendelea kutumika kama akiba."
     ]],
-    // 22. Stopcontact zonder aarde
-    ['~^(?:mijn stopcontact heeft geen aarde|geen aarde|no earth|no ground|pas de terre|sin tierra|hakuna earth)\??$~u', [
-      'nl' => "Een elektricien kijkt het stopcontact eerst na. Is er geen aarde, dan werkt een aardlekstekker ook, maar je kunt eerst een korte schok voelen. Is aarde verplicht, dan eerst aarde.",
-      'en' => "An electrician checks the socket first. Without earth, an RCD plug also works, though you can feel a brief shock first. If earth is required, earth comes first.",
-      'fr' => "Un électricien vérifie d’abord la prise. Sans terre, une prise différentielle fonctionne aussi, mais on peut sentir une brève secousse. Si la terre est obligatoire, on l’installe d’abord.",
-      'es' => "Un electricista revisa primero el enchufe. Sin tierra, un enchufe diferencial también funciona, aunque puedes sentir una descarga breve. Si la tierra es obligatoria, va primero.",
-      'sw' => "Fundi umeme anakagua soketi kwanza. Bila earth, plagi ya RCD pia inafanya kazi, lakini unaweza kuhisi mshtuko mfupi kwanza. Ikiwa earth inahitajika, iwekwe kwanza."
+    // 22. Alles-Beschermer (vervangt 'geen aarde' dat bij de AI blijft)
+    ['~^(?:wat is de alles beschermer|what is the all protector|c est quoi l all protector|que es el all protector|all protector ni nini)\??$~u', [
+      'nl' => "De Alles-Beschermer is een vermogensregelaar met een draaiknop voor je eigen elektrische waterkoker op netstroom. Altijd maar één apparaat op één regelaar.",
+      'en' => "The All-Protector is a power regulator with a knob for your own electric kettle on grid power. Always only one appliance on one regulator.",
+      'fr' => "L’All-Protector est un régulateur de puissance avec un bouton pour ta propre bouilloire électrique sur secteur. Toujours un seul appareil par régulateur.",
+      'es' => "El All-Protector es un regulador de potencia con perilla para tu propio hervidor eléctrico en la red. Siempre solo un aparato por regulador.",
+      'sw' => "All-Protector ni kidhibiti cha nguvu chenye kitufe kwa birika lako la umeme la mtandao. Kifaa kimoja tu kwenye kidhibiti kimoja."
     ]],
     // 23. Zonder internet
     ['~^(?:werkt de site zonder internet|werkt dit offline|does it work offline|without internet|sans internet|sin internet|bila intaneti)\??$~u', [
@@ -371,13 +515,13 @@ function ak_vast_antwoord($vraag, $L, $coach = 'ama') {
       'es' => "El All-Cooker es una arrocera eléctrica con perilla para fuego alto y bajo. Start y Premium ya están en uso.",
       'sw' => "All-Cooker ni jiko la umeme la wali lenye kidhibiti cha moto mkali na mdogo. Start na Premium tayari zinatumika."
     ]],
-    // 28. ZonTap en ZonKist
-    ['~^(?:wat is de zontap|wat is de zonkist|what is suntap|what is sun cooker|c est quoi suntap|que es suntap)\??$~u', [
-      'nl' => "De ZonTap (heet water uit een kraan) en ZonKist (koken in een warme kist) zijn ontwerpen op zonnestroom. We moeten ze nog bouwen.",
-      'en' => "The SunTap (hot water from a tap) and Sun-Cooker (cooking in an insulated box) are solar designs. We still need to build them.",
-      'fr' => "Le SunTap (eau chaude au robinet) et le Sun-Cooker (cuisson en boîte isolée) sont des modèles solaires. Nous devons encore les construire.",
-      'es' => "El SunTap (agua caliente de grifo) y el Sun-Cooker (cocinar en caja térmica) son diseños solares. Aún debemos construirlos.",
-      'sw' => "SunTap (maji ya moto kutoka bombani) na Sun-Cooker (kupika kwenye sanduku la joto) ni miundo ya jua. Bado tunahitaji kuijenga."
+    // 28. ZonTap en ZonKist (zonder 'ontwerp')
+    ['~^(?:wat is de zontap|wat is de zonkist|what is suntap|what is sun cooker|c est quoi suntap|que es suntap|suntap ni nini)\??$~u', [
+      'nl' => "De ZonTap (heet water uit een kraan) en ZonKist (koken in een warme kist) werken op zonnestroom. Die moeten we nog bouwen.",
+      'en' => "The SunTap (hot water from a tap) and Sun-Cooker (cooking in an insulated box) run on solar power. We still need to build them.",
+      'fr' => "Le SunTap (eau chaude au robinet) et le Sun-Cooker (cuisson en boîte isolée) fonctionnent à l’énergie solaire. Nous devons encore les construire.",
+      'es' => "El SunTap (agua caliente de grifo) y el Sun-Cooker (cocinar en caja térmica) funcionan con energía solar. Aún tenemos que construirlos.",
+      'sw' => "SunTap (maji ya moto kutoka bombani) na Sun-Cooker (kupika kwenye sanduku la joto) zinatumia nishati ya jua. Bado tunahitaji kuijenga."
     ]],
     // 29. Hoe snel uitbetaald
     ['~^(?:hoe snel word ik uitbetaald|wanneer krijg ik betaald|how fast do i get paid|quand suis je paye|cuando me pagan|nitalipwa lini)\??$~u', [

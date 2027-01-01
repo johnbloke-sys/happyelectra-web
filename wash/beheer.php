@@ -611,7 +611,8 @@ if ($act === 'ak_proef') { // automatische proef voor Ama en Kofi (alleen na inl
   if ($wat === 'status') hb_uit(['ok' => true, 'akp' => akp_status()]);
   if ($wat === 'start') {
     $m = $in['modus'] ?? 'snel';
-    $r = akp_start($m, $in['model'] ?? ak_model());
+    $z = array_key_exists('zuinig', $in) ? !empty($in['zuinig']) : !empty(ak_stand()['zuinig']);
+    $r = akp_start($m, $in['model'] ?? ak_model(), $z);
     hb_uit($r, !empty($r['ok']) ? 200 : 422);
   }
   if ($wat === 'stap') {
