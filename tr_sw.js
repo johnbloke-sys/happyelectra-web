@@ -209,5 +209,15 @@ Object.assign(window.__TRL.sw, {
   "Fit the drum, four support wheels, one motor and the guard": "Funga pipa, magurudumu manne, motor moja na kifuniko cha usalama",
   "Fit the panel on an existing roof with the owner’s permission": "Weka paneli juu ya paa lililopo kwa ruhusa ya mwenye paa",
   "Water": "Maji",
-  "Safety. You hold the key of the machine; nobody else starts it. Children keep away: all moving parts are behind a guard. In danger you press the red emergency stop. Remove the key. Wait for the drum to stop and secure it before draining.": "<b>Usalama.</b> Weka ufunguo wa mashine kwako. Watoto wakae mbali. Sehemu zinazosogea zina kifuniko. Kukitokea hatari, bonyeza kitufe chekundu cha dharura. Ondoa ufunguo. Subiri pipa lisimame na ulizuie lisizunguke kabla ya kulimwaga."
+  "Safety. You hold the key of the machine; nobody else starts it. Children keep away: all moving parts are behind a guard. In danger you press the red emergency stop. Remove the key. Wait for the drum to stop and secure it before draining.": "<b>Usalama.</b> Weka ufunguo wa mashine kwako. Watoto wakae mbali. Sehemu zinazosogea zina kifuniko. Kukitokea hatari, bonyeza kitufe chekundu cha dharura. Ondoa ufunguo. Subiri pipa lisimame na ulizuie lisizunguke kabla ya kulimwaga.",
+  "Why do you not say PayGo?": "Kwa nini hamsemi PayGo?",
+  "PayGo is a well-known word, but it often means something different from what we do. We say: pay as you use.": "PayGo ni neno linalojulikana, lakini mara nyingi lina maana tofauti na tunachofanya. Sisi tunasema: unalipa unachotumia.",
+  "- Deposit: with PayGo you often pay an amount first. With us you do not. There is no deposit.": "- Malipo ya awali: kwenye PayGo mara nyingi unalipa kiasi kwanza. Kwetu hakuna. Hakuna amana wala malipo ya awali.",
+  "- Ownership: with many PayGo companies you become the owner later. With us you rent. Maintenance and repairs are included.": "- Umiliki: kwenye kampuni nyingi za PayGo baadaye unakuwa mmiliki. Kwetu unakodisha. Matengenezo na ukarabati vimo ndani.",
+  "- Switch-off: many PayGo systems switch off from a distance if someone does not pay. With us nothing is switched off from a distance.": "- Kuzima kwa mbali: mifumo mingi ya PayGo huzimwa kwa mbali mtu asipolipa. Kwetu hakuna kinachozimwa kwa mbali.",
+  "- How you pay with us: washing per tub, cooking per week. Both afterwards.": "- Hivi ndivyo unavyolipa kwetu: kufua kwa beseni, kupika kwa wiki. Vyote baadaye.",
+  "Not every PayGo company works the same way. Always ask.": "Si kila kampuni ya PayGo inafanya kazi sawa. Uliza kila wakati.",
+  "We say: pay as you use (not PayGo).": "Sisi tunasema: unalipa unachotumia (si PayGo).",
+  "Read why": "Soma kwa nini",
+  "We design machines for washing, sewing and cooking. We want young adults to rent them out in their own neighbourhoods. First we look for suitable places and test the machines. We say: pay as you use (not PayGo).": "Tunabuni mashine za kufulia, kushona na kupika. Tunataka vijana wazikodishe katika mitaa yao. Kwanza tunatafuta maeneo yanayofaa na kujaribu mashine. Sisi tunasema: unalipa unachotumia (si PayGo)."
 });

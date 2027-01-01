@@ -174,5 +174,15 @@ Object.assign(window.__TRL.su, {
   "Fit the drum, four support wheels, one motor and the guard": "Monter le tambour, les quatre roues, un moteur et le capot de protection",
   "Fit the panel on an existing roof with the owner’s permission": "Installer le panneau sur un toit existant avec l’accord du propriétaire",
   "Water": "Eau",
-  "Safety. You hold the key of the machine; nobody else starts it. Children keep away: all moving parts are behind a guard. In danger you press the red emergency stop. Remove the key. Wait for the drum to stop and secure it before draining.": "<b>Sécurité.</b> Tu gardes la clé de la machine. Éloigne les enfants. Un capot protège les pièces mobiles. En cas de danger, appuie sur le bouton rouge d’arrêt d’urgence. Retire la clé. Attends que le tambour s’arrête et bloque-le avant de le vider."
+  "Safety. You hold the key of the machine; nobody else starts it. Children keep away: all moving parts are behind a guard. In danger you press the red emergency stop. Remove the key. Wait for the drum to stop and secure it before draining.": "<b>Sécurité.</b> Tu gardes la clé de la machine. Éloigne les enfants. Un capot protège les pièces mobiles. En cas de danger, appuie sur le bouton rouge d’arrêt d’urgence. Retire la clé. Attends que le tambour s’arrête et bloque-le avant de le vider.",
+  "Why do you not say PayGo?": "Pourquoi ne dites-vous pas PayGo ?",
+  "PayGo is a well-known word, but it often means something different from what we do. We say: pay as you use.": "PayGo est un mot connu, mais il veut souvent dire autre chose que ce que nous faisons. Nous disons : tu paies ce que tu utilises.",
+  "- Deposit: with PayGo you often pay an amount first. With us you do not. There is no deposit.": "- Acompte : avec PayGo, on paie souvent une somme au départ. Pas chez nous. Il n’y a ni caution ni acompte.",
+  "- Ownership: with many PayGo companies you become the owner later. With us you rent. Maintenance and repairs are included.": "- Propriété : avec beaucoup d’entreprises PayGo, on devient propriétaire plus tard. Chez nous, tu loues. L’entretien et les réparations sont compris.",
+  "- Switch-off: many PayGo systems switch off from a distance if someone does not pay. With us nothing is switched off from a distance.": "- Coupure à distance : beaucoup de systèmes PayGo se coupent à distance si quelqu’un ne paie pas. Chez nous, rien ne se coupe à distance.",
+  "- How you pay with us: washing per tub, cooking per week. Both afterwards.": "- Comment tu paies chez nous : le lavage par bassine, la cuisine par semaine. Les deux après usage.",
+  "Not every PayGo company works the same way. Always ask.": "Toutes les entreprises PayGo ne fonctionnent pas pareil. Demande toujours.",
+  "We say: pay as you use (not PayGo).": "Nous disons : tu paies ce que tu utilises (pas PayGo).",
+  "Read why": "Lire pourquoi",
+  "We design machines for washing, sewing and cooking. We want young adults to rent them out in their own neighbourhoods. First we look for suitable places and test the machines. We say: pay as you use (not PayGo).": "Nous concevons des machines pour laver, coudre et cuisiner. Nous voulons que de jeunes adultes les louent dans leur propre quartier. D’abord, nous cherchons des endroits adaptés et nous testons les machines. Nous disons : tu paies ce que tu utilises (pas PayGo)."
 });

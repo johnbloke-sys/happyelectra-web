@@ -208,5 +208,15 @@ Object.assign(window.__TRL.es, {
   "Fit the drum, four support wheels, one motor and the guard": "Montar el tambor, las cuatro ruedas, un motor y la cubierta protectora",
   "Fit the panel on an existing roof with the owner’s permission": "Colocar el panel en un techo existente con permiso del propietario",
   "Water": "Agua",
-  "Safety. You hold the key of the machine; nobody else starts it. Children keep away: all moving parts are behind a guard. In danger you press the red emergency stop. Remove the key. Wait for the drum to stop and secure it before draining.": "<b>Seguridad.</b> Tú guardas la llave. Mantén a los niños alejados. Una cubierta protege las piezas móviles. En caso de peligro pulsa el botón rojo de emergencia. Retira la llave. Espera a que se pare el tambor y bloquéalo antes de vaciarlo."
+  "Safety. You hold the key of the machine; nobody else starts it. Children keep away: all moving parts are behind a guard. In danger you press the red emergency stop. Remove the key. Wait for the drum to stop and secure it before draining.": "<b>Seguridad.</b> Tú guardas la llave. Mantén a los niños alejados. Una cubierta protege las piezas móviles. En caso de peligro pulsa el botón rojo de emergencia. Retira la llave. Espera a que se pare el tambor y bloquéalo antes de vaciarlo.",
+  "Why do you not say PayGo?": "¿Por qué no dicen PayGo?",
+  "PayGo is a well-known word, but it often means something different from what we do. We say: pay as you use.": "PayGo es una palabra conocida, pero suele significar algo distinto de lo que hacemos. Nosotros decimos: pagas lo que usas.",
+  "- Deposit: with PayGo you often pay an amount first. With us you do not. There is no deposit.": "- Pago inicial: con PayGo a menudo pagas una cantidad al principio. Con nosotros no. No hay fianza ni pago inicial.",
+  "- Ownership: with many PayGo companies you become the owner later. With us you rent. Maintenance and repairs are included.": "- Propiedad: con muchas empresas PayGo luego pasas a ser dueño. Con nosotros alquilas. El mantenimiento y las reparaciones están incluidos.",
+  "- Switch-off: many PayGo systems switch off from a distance if someone does not pay. With us nothing is switched off from a distance.": "- Corte a distancia: muchos sistemas PayGo se apagan a distancia si alguien no paga. Con nosotros nada se apaga a distancia.",
+  "- How you pay with us: washing per tub, cooking per week. Both afterwards.": "- Así pagas con nosotros: lavar por barreño, cocinar por semana. Los dos después.",
+  "Not every PayGo company works the same way. Always ask.": "No todas las empresas PayGo funcionan igual. Pregunta siempre.",
+  "We say: pay as you use (not PayGo).": "Nosotros decimos: pagas lo que usas (no PayGo).",
+  "Read why": "Leer por qué",
+  "We design machines for washing, sewing and cooking. We want young adults to rent them out in their own neighbourhoods. First we look for suitable places and test the machines. We say: pay as you use (not PayGo).": "Diseñamos máquinas para lavar, coser y cocinar. Queremos que jóvenes adultos las alquilen en sus propios barrios. Primero buscamos lugares adecuados y probamos las máquinas. Nosotros decimos: pagas lo que usas (no PayGo)."
 });
