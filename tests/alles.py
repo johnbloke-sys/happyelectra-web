@@ -595,6 +595,14 @@ def knoppen3d(browser, basis, snel=True):
                     if(Math.abs(s)+w.userData.ly/2>ton.userData.ly/2 ||
                        Math.abs(v.addScaledVector(as,-s).length()-(ton.userData.lx+w.userData.lx)/2)>1e-6)
                       fouten.push("aandrijfwiel mist de ton");
+                    // Evenwijdige cilinders kunnen elkaar raken als hun loopvlakken te dicht bij elkaar liggen.
+                    for(const p of delen){
+                      if(p===w||!/^(aandrijving|wiel$|PVC-rib|motor$)/.test(p.userData.nm)) continue;
+                      const delta=p.position.clone().sub(w.position), langs=delta.dot(as);
+                      if(Math.abs(langs)<=(p.userData.ly+w.userData.ly)/2 &&
+                         delta.addScaledVector(as,-langs).length()<=(p.userData.lx+w.userData.lx)/2)
+                        fouten.push("aandrijfwiel raakt "+p.userData.nm);
+                    }
                   }
                   for(const naam of ["trechter","afvoerbuis"]){
                     const onderdeel=scene.getObjectByName(naam), a=box(onderdeel);
