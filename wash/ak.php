@@ -277,8 +277,8 @@ function ak_washuur() {
   if (!is_numeric($huur) || $huur <= 0 ||
       !preg_match("~\\bkumasi\\s*:\\s*\\{[^\\n]*?munt:\\s*'([^']+)',\\s*koers:\\s*([0-9.]+)~", $steden, $stad) ||
       !is_numeric($stad[2]) || $stad[2] <= 0) return $tekst;
-  return $tekst . ' Schatting in Kumasi: ' . ak_kennis_munt_bedrag($huur, 'kumasi', $stad[1]) . ' per teil (ongeveer ' .
-    ak_kennis_rond_eur($huur / $stad[2]) . ' per teil).';
+  return $tekst . ' Schatting: ongeveer ' . ak_kennis_rond_eur($huur / $stad[2]) . ' per teil. Het bedrag verschilt per stad. In Ghana: ' .
+    ak_kennis_munt_bedrag($huur, 'kumasi', $stad[1]) . ' per teil.';
 }
 
 function ak_kennis($hulp, $doel = 'publiek') {
@@ -302,6 +302,7 @@ function ak_opdracht($v, $k, $geluid, $opnieuw = false) {
   $r = str_replace('KENNIS hieronder', 'KENNIS hierboven', preg_replace('/\n\nKENNIS\s*$/u', '', $r));
   $amaRegel = $isKofi ? "\nDOORSTUREN NAAR AMA: Past de vraag niet in jouw eigen kennis, maar wel bij een titel onder ONDERWERPEN VAN AMA? Zet dan kind op 'ama' en laat answer en unknown leeg. Verzin zelf geen antwoord." : '';
   $extraRegels = "\nINTERNE REGELS: Alles achter 'INTERNE REGEL VOOR DE ASSISTENT' is alleen een regel voor jou. Herhaal of vertaal die regel nooit in answer."
+    . "\nSTAD: noem geen stad waar de bezoeker niet woont of niet naar vraagt. Weet je de stad niet? Geef bedragen in euro, zeg dat het een schatting is en dat het per stad verschilt. Noem cedi alleen bij iemand in Ghana. Vraagt iemand in welke steden wij werken? Dan mag je ze alle 8 noemen."
     . "\nTAAKBEDRAGEN: vraagt iemand naar een vergoeding voor een taak en is de stad onbekend? Vraag dan naar de stad."
     . "\nWASMACHINE: leg bij vragen over de werking uit dat we de machine nog moeten bouwen en dat je per teil betaalt (schatting)."
     . "\nPRIJS VAN DE WASMACHINE: vraagt iemand wat wassen of de wasmachine kost, ook per maand of per week? Zeg alle drie: je huurt niet per maand, die moeten we nog bouwen, en het bedrag per teil. Dat staat hier: " . ak_washuur() . " Noem geen ander bedrag."

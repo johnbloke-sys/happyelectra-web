@@ -268,18 +268,18 @@ function ak_kennis_steden_blok($metTaken = true) {
   // Alles-Koker en Zonkist (zelfde afronding als de site: ghsRound voor GH₵, rnd voor EUR)
   $ak = $rh['koken']['huur_alleskoker'] ?? null;
   if (is_array($ak) && !empty($ak['basis']) && $koers > 0) {
-    $regels[] = 'Alles-Koker huren (schatting Kumasi): ' . ak_kennis_munt_bedrag($ak['basis'], 'kumasi', $munt)
+    $regels[] = 'Alles-Koker huren (schatting, verschilt per stad; cedi geldt alleen in Ghana): ' . ak_kennis_munt_bedrag($ak['basis'], 'kumasi', $munt)
       . ' per maand (laag ' . ak_kennis_munt_bedrag($ak['laag'], 'kumasi', $munt) . ', hoog ' . ak_kennis_munt_bedrag($ak['hoog'], 'kumasi', $munt)
       . '; ongeveer ' . ak_kennis_rond_eur((float)$ak['basis'] / $koers) . ' per maand).';
   }
   $zk = $rh['koken']['abon_zonkist'] ?? null;
   if (is_array($zk) && !empty($zk['basis'])) {
-    $regels[] = 'Zonkist koken op zon (schatting Kumasi): ' . ak_kennis_munt_bedrag($zk['basis'], 'kumasi', $munt)
+    $regels[] = 'Zonkist koken op zon (schatting, verschilt per stad; cedi geldt alleen in Ghana): ' . ak_kennis_munt_bedrag($zk['basis'], 'kumasi', $munt)
       . ' per maand (laag ' . ak_kennis_munt_bedrag($zk['laag'], 'kumasi', $munt) . ', hoog ' . ak_kennis_munt_bedrag($zk['hoog'], 'kumasi', $munt) . ').';
   }
   $ps = $rh['pers']['bijdrage_week'] ?? null;
   if (is_array($ps) && !empty($ps['basis'])) {
-    $regels[] = 'Natte Kleding Pers (schatting Kumasi): ' . ak_kennis_munt_bedrag($ps['basis'], 'kumasi', $munt)
+    $regels[] = 'Natte Kleding Pers (schatting, verschilt per stad; cedi geldt alleen in Ghana): ' . ak_kennis_munt_bedrag($ps['basis'], 'kumasi', $munt)
       . ' per week (laag ' . ak_kennis_munt_bedrag($ps['laag'], 'kumasi', $munt) . ', hoog ' . ak_kennis_munt_bedrag($ps['hoog'], 'kumasi', $munt) . ').';
   }
   $na = $rh['naaien']['bijdrage_week_eur'] ?? null;
@@ -289,7 +289,7 @@ function ak_kennis_steden_blok($metTaken = true) {
   }
   $ht = $rh['heet']['heet_maand'] ?? null;
   if (is_array($ht) && !empty($ht['basis'])) {
-    $regels[] = 'ZonTap heet water (schatting Kumasi): ' . ak_kennis_munt_bedrag($ht['basis'], 'kumasi', $munt)
+    $regels[] = 'ZonTap heet water (schatting, verschilt per stad; cedi geldt alleen in Ghana): ' . ak_kennis_munt_bedrag($ht['basis'], 'kumasi', $munt)
       . ' per maand (laag ' . ak_kennis_munt_bedrag($ht['laag'], 'kumasi', $munt) . ', hoog ' . ak_kennis_munt_bedrag($ht['hoog'], 'kumasi', $munt) . ').';
   }
 

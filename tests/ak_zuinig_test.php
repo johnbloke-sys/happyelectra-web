@@ -43,7 +43,7 @@ $vasteVragen = [
   30 => ['nl'=>'Kunnen we samenwerken?','en'=>'Can we partner?','fr'=>'Pouvons nous collaborer?','es'=>'Podemos colaborar?','sw'=>'Tunaweza kushirikiana?'],
 ];
 
-$nlLekken = ['Schatting in Kumasi', 'per teil', 'ongeveer ', 'Wasmachine (ZonTon', 'bij elke vraag', 'INTERNE REGEL', 'die moeten we nog bouwen'];
+$nlLekken = ['Schatting: ongeveer', 'per teil', 'ongeveer ', 'Wasmachine (ZonTon', 'bij elke vraag', 'INTERNE REGEL', 'die moeten we nog bouwen'];
 
 foreach ($vasteVragen as $nr => $talen) {
   foreach ($talen as $L => $vraag) {
@@ -103,7 +103,7 @@ foreach ($maand as $L => $vragen) {
     foreach ($vragen as $vraag) {
       $checks++;
       $a = ak_vast_antwoord($vraag, $L, $coach);
-      if (!$a || !str_contains($a, $bedragen['was_ghs']) || !str_contains($a, $bedragen['was_eur']) || ak_lekt_interne_regel($a))
+      if (!$a || str_contains($a, 'Kumasi') || !str_contains($a, $bedragen['was_eur']) || ak_lekt_interne_regel($a))
         $fouten[] = "Prijs ontbreekt of regel gelekt ($coach, $L): $vraag";
     }
     $v = ['coach'=>$coach, 'L'=>$L, 'vraag'=>$vragen[0], 'hist'=>[], 'stem'=>false];

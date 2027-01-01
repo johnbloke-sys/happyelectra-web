@@ -417,12 +417,12 @@ $siteJson = shell_exec($nodeCmd);
 $site = json_decode((string)$siteJson, true);
 eis(is_array($site) && !empty($site['steden']), 'Site-afronding uit index.html + steden.js + rekenhart.js opgehaald');
 $stedenBlok = ak_kennis_steden_blok(true);
-eis(strpos($stedenBlok, $site['was_ghs'] . ' per teil (ongeveer ' . $site['was_eur']) !== false, 'Wasmachine-bedrag gelijk aan site');
-eis(strpos($stedenBlok, 'Alles-Koker huren (schatting Kumasi): ' . $site['ak_basis'] . ' per maand (laag ' . $site['ak_laag'] . ', hoog ' . $site['ak_hoog'] . '; ongeveer ' . $site['ak_eur']) !== false, 'Alles-Koker bedragen gelijk aan site');
-eis(strpos($stedenBlok, 'Zonkist koken op zon (schatting Kumasi): ' . $site['zk_basis'] . ' per maand (laag ' . $site['zk_laag'] . ', hoog ' . $site['zk_hoog'] . ')') !== false, 'Zonkist bedragen gelijk aan site');
-eis(strpos($stedenBlok, 'Natte Kleding Pers (schatting Kumasi): ' . $site['pers_basis'] . ' per week (laag ' . $site['pers_laag'] . ', hoog ' . $site['pers_hoog'] . ')') !== false, 'Pers bedragen gelijk aan site');
+eis(strpos($stedenBlok, 'ongeveer ' . $site['was_eur']) !== false, 'Wasmachine-bedrag gelijk aan site');
+eis(strpos($stedenBlok, 'Alles-Koker huren (schatting, verschilt per stad; cedi geldt alleen in Ghana): ' . $site['ak_basis'] . ' per maand (laag ' . $site['ak_laag'] . ', hoog ' . $site['ak_hoog'] . '; ongeveer ' . $site['ak_eur']) !== false, 'Alles-Koker bedragen gelijk aan site');
+eis(strpos($stedenBlok, 'Zonkist koken op zon (schatting, verschilt per stad; cedi geldt alleen in Ghana): ' . $site['zk_basis'] . ' per maand (laag ' . $site['zk_laag'] . ', hoog ' . $site['zk_hoog'] . ')') !== false, 'Zonkist bedragen gelijk aan site');
+eis(strpos($stedenBlok, 'Natte Kleding Pers (schatting, verschilt per stad; cedi geldt alleen in Ghana): ' . $site['pers_basis'] . ' per week (laag ' . $site['pers_laag'] . ', hoog ' . $site['pers_hoog'] . ')') !== false, 'Pers bedragen gelijk aan site');
 eis(strpos($stedenBlok, 'schatting ' . $site['naai_basis'] . ' per week (laag ' . $site['naai_laag'] . ', hoog ' . $site['naai_hoog'] . ')') !== false, 'Naaien bedragen gelijk aan site');
-eis(strpos($stedenBlok, 'ZonTap heet water (schatting Kumasi): ' . $site['heet_basis'] . ' per maand (laag ' . $site['heet_laag'] . ', hoog ' . $site['heet_hoog'] . ')') !== false, 'ZonTap bedragen gelijk aan site');
+eis(strpos($stedenBlok, 'ZonTap heet water (schatting, verschilt per stad; cedi geldt alleen in Ghana): ' . $site['heet_basis'] . ' per maand (laag ' . $site['heet_laag'] . ', hoog ' . $site['heet_hoog'] . ')') !== false, 'ZonTap bedragen gelijk aan site');
 $sdAll = bot_steden()['steden'];
 $taakNamen = ak_kennis_taak_namen();
 foreach ($site['steden'] as $stadKey => $fees) {

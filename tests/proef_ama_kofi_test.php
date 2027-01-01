@@ -24,7 +24,7 @@ foreach (['Welke stand voor rijst koken?','Hoe sluit ik alles aan?','Kan ik koke
 // 5. De hele weg: Kofi geeft zonder AI geen kookadvies
 foreach (['kofi_warm', 'kofi_direct'] as $i => $soort) { $ses = []; $uid = 100 + 100 * $i; $r = akp_stel_bericht(['g'=>'x','t'=>'x'], 90000001 + $i, $soort, 'nl', 'Hoe kook ik bonen in de Alles-Koker?', true, $ses, $uid); t($r['gc'] === 0 && $r['tekst'] === ak_ama_door_tekst('nl'), "$soort bonen: " . $r['tekst']); }
 // 6. Beide assistenten kennen de kernfeiten, en het kennisblok blijft elke keer gelijk
-foreach (['publiek', 'kofi'] as $d) { $k = ak_kennis_bouw($d); foreach (['drie pijlers','minstens 3 kleermakers','Klim niet op het dak','weten we niet','per teil (ongeveer'] as $w) t(strpos($k, $w) !== false, "$d mist $w"); t($k === ak_kennis_bouw($d), "$d niet gelijk"); t(strpos($k, 'niets is te koop') === false, "$d te koop"); }
+foreach (['publiek', 'kofi'] as $d) { $k = ak_kennis_bouw($d); foreach (['drie pijlers','minstens 3 kleermakers','Klim niet op het dak','weten we niet','Het bedrag verschilt per stad'] as $w) t(strpos($k, $w) !== false, "$d mist $w"); t($k === ak_kennis_bouw($d), "$d niet gelijk"); t(strpos($k, 'niets is te koop') === false, "$d te koop"); }
 // 7. Kofi niet aanbieden bij koken of huren, wel bij techniek
 foreach (['How do I cook rice in the All-Cooker?','Can I steam food with the All-Cooker?','wat is premium','Wat is het verschil tussen Start en Premium?'] as $z) t(ak_van_ama($z), "geen aanbod: $z");
 foreach (['Moet een elektricien eerst meten of het stopcontact aarde heeft?','How do I connect the All-Cooker safely?','Welke accu zit erin?'] as $z) t(!ak_van_ama($z), "wel aanbod: $z");

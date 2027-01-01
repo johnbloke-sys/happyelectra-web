@@ -49,7 +49,7 @@ const EX0={persw:bv2(PW,"bijdrage_week",5),persn:bv2(PW,"wasvrouwen",2),prijs:1,
 const exLab=k=>({
   persw:adT("Bijdrage pers per wasvrouw per week (GH₵)","Press contribution per washerwoman per week (GH₵)"),
   persn:adT("Wasvrouwen die de pers gebruiken","Washerwomen using the press"),
-  prijs:adT("Prijzen in Kumasi (0 laag, 1 basis, 2 hoog)","Prices in Kumasi (0 low, 1 base, 2 high)"),
+  prijs:adT("Prijzen (0 laag, 1 basis, 2 hoog)","Prices (0 low, 1 base, 2 high)"),
   hand:adT("Minuten per teil met de hand","Minutes per tub by hand"),
   mmin:adT("Minuten per teil met de machine","Minutes per tub with the machine"),
   comp:adT("Aantal binnenplaatsen","Number of compounds"),
@@ -256,7 +256,7 @@ function html(){ const R=calc(ST);
   function grpMeer(titel,items){ items=items.filter(it=>it[2]!==null); return '<details class="adgrp"><summary>'+titel+' ('+items.length+')</summary><div class="admeerb">'+items.map(it=>'<div class="adrow"><b>'+it[0]+'</b>'+(it[2]?' <span class="adamt">'+it[2]+'</span>':'')+'<br>'+it[1]+(it[3]?'<br><small>'+adT("Zekerheid: ","Certainty: ")+it[3]+'</small>':'')+'</div>').join("")+'</div></details>'; }
   const b1=blok(1,
     adT("Het begint klein: een Natte Kleding Pers","It starts small: a Wet Clothes Press"),
-    adT("Op een binnenplaats in Kumasi wringen twee wasvrouwen de was met de hand. Met een Natte Kleding Pers moet dat lichter worden, en dan droogt de was ook sneller.","In a compound in Kumasi two washerwomen wring laundry by hand. A Wet Clothes Press should make that lighter, and then the laundry also dries faster."),
+    adT("Op een binnenplaats wringen twee wasvrouwen de was met de hand. Met een Natte Kleding Pers moet dat lichter worden, en dan droogt de was ook sneller.","In a compound two washerwomen wring laundry by hand. A Wet Clothes Press should make that lighter, and then the laundry also dries faster."),
     hand(adT("We beginnen klein. De Natte Kleding Pers kost weinig, en we leren er samen mee werken, betalen en onderhouden.","We start small. The Wet Clothes Press costs little, and we learn to work, pay and maintain it together."),
          adT("Lees wie de pers gebruikt, hoe hij zich terugverdient en wat hij kost.","Read who uses the press, how it pays for itself and what it costs."))+
     fig("pers",adT("De Natte Kleding Pers: een lage pers op de grond","The Wet Clothes Press: a low press on the ground"))+
@@ -281,8 +281,9 @@ function html(){ const R=calc(ST);
     hand(adT("Dit is de grootste uitgave per binnenplaats; hier zie je waar elke euro heen gaat.","This is the largest expense per compound; here you see where every euro goes."),
          adT("Open een van de 4 groepen hieronder voor elk onderdeel met prijs, marge en zekerheid. Tik op een blauw woord voor uitleg.","Open one of the 4 groups below for each part with price, margin and certainty. Tap a blue word for an explanation."))+
     fig("was",window.wasOntwerp())+
+    '<p style="text-align:center"><button type="button" class="advbtn" data-d3hoe="was">'+adT("▶ Zo gebruik je de wasmachine","▶ How to use the washing machine")+'</button></p>'+
     '<p class="adtxt">'+adT("Alle kosten van de wasmachine, eerst het werk van de mensen per persoon, staan in het diagram in hoofdstuk 6.","All costs of the washing machine, starting with people's work per person, are in the chart in chapter 6.")+'</p>'+
-    knob("prijs",adT("Prijzen in Kumasi: laag, basis of hoog","Prices in Kumasi: low, base or high"),0,2,1,EX.prijs,v=>[adT("laag","low"),adT("basis","base"),adT("hoog","high")][v])+
+    knob("prijs",adT("Prijzen: laag, basis of hoog","Prices: low, base or high"),0,2,1,EX.prijs,v=>[adT("laag","low"),adT("basis","base"),adT("hoog","high")][v])+
     window.heRelatief('details')+
     '<div id="ad2res" aria-live="polite"></div>'+oudePrijs()+zo(2)+
     ul([
@@ -290,9 +291,9 @@ function html(){ const R=calc(ST);
       adT("Grootste onzekerheid: de tweedehands motor en de accu's. Die meten we eerst.","Biggest uncertainty: the second-hand motor and the batteries. We measure those first.")
     ])+
     grpMeer(adT("1. Werk, gereedschap en vervoer","1. Work, tools and transport"),[
-[adT("Vergoedingen in Kumasi","Fees in Kumasi"),adT("Twee bouwers uit de buurt bouwen de machine in ongeveer 7 weken (per taak betaald). Ook keurders, iemand uit de familie van de mama en test-wasvrouwen krijgen een vergoeding. Tarieven in hoofdstuk 11.","Two local builders build the machine in about 7 weeks (paid per task). Inspectors, the Mama's family helper and test washerwomen also receive a fee. Rates in chapter 11."),amt("vergoedingen"),adT("rekensom uit de taken","calculated from tasks")],
+[adT("Vergoedingen voor mensen","Fees for people"),adT("Twee bouwers uit de buurt bouwen de machine in ongeveer 7 weken (per taak betaald). Ook keurders, iemand uit de familie van de mama en test-wasvrouwen krijgen een vergoeding. Tarieven in hoofdstuk 11.","Two local builders build the machine in about 7 weeks (paid per task). Inspectors, the Mama's family helper and test washerwomen also receive a fee. Rates in chapter 11."),amt("vergoedingen"),adT("rekensom uit de taken","calculated from tasks")],
 [adT("Huur gereedschap en opslag","Tool rental and storage"),adT("Huur van boormachine, handgereedschap en opslag, met boortjes voor staal.","Rental of drill, hand tools and storage, with steel drill bits."),amt("gereedschap"),adT("prijs gemeten","measured price")],
-[adT("Vervoer","Transport"),adT("Vervoer van ton, paneel en onderdelen in Kumasi (bakkie).","Transport of drum, panel and parts in Kumasi (pickup)."),amt("vervoer"),adT("prijs gemeten","measured price")]
+[adT("Vervoer","Transport"),adT("Vervoer van ton, paneel en onderdelen in de stad (bakkie).","Transport of drum, panel and parts in the city (pickup)."),amt("vervoer"),adT("prijs gemeten","measured price")]
 ])+
 grpMeer(adT("2. Zon en stroom","2. Sun and power"),[
 [adT("Zonnepaneel 200 Wp op het dak", "200 Wp solar panel on the roof"),adT("De eigenaar van het dak moet ja zeggen. We zetten het paneel vast met dakbeugels.", "The roof owner must agree. We secure the panel with roof brackets."),amt("paneel"),adT("prijs van leverancier","supplier price")],
@@ -309,7 +310,7 @@ grpMeer(adT("3. Ton, frame en aandrijving","3. Drum, frame and drive"),[
 [adT("Aandrijving zonder riem","Beltless drive"),adT("Vier steunwielen dragen de ton.", "Four support wheels carry the drum."),amt("aandrijving"),adT("prijs gemeten; slijtage gok","price measured; wear estimate")]
 ])+
 grpMeer(adT("4. Water en afvalwater","4. Water and wastewater"),[
-[adT("Water", "Water"),adT("Je vult de ton uit een emmer of watercontainer naast de machine. Een slang kan ook als er genoeg waterdruk is.", "Fill the drum from a bucket or container next to the machine. A hose also works if the water pressure is high enough."),amt("waterleiding"),adT("aanname; Data Collectors meten de prijs in Kumasi","assumption; Data Collectors measure the price in Kumasi")],
+[adT("Water", "Water"),adT("Je vult de ton uit een emmer of watercontainer naast de machine. Een slang kan ook als er genoeg waterdruk is.", "Fill the drum from a bucket or container next to the machine. A hose also works if the water pressure is high enough."),amt("waterleiding"),adT("aanname; Data Collectors meten de prijs","assumption; Data Collectors measure the price")],
 [adT("Afvalwater","Wastewater"),adT("Het water gaat door een zeef voor pluis naar een bestaande goot.", "Water passes through a lint filter into an existing drain."),amt("afvoerput"),STAT("schat")]
 ]));
 
@@ -386,7 +387,7 @@ grpMeer(adT("4. Water en afvalwater","4. Water and wastewater"),[
     '<div id="ad6pies"></div>'+
     '<div id="ad6res" aria-live="polite"></div>'+oudePrijs()+zo(6)+
     kookPlan()+aardeUitleg()+kookVeilig()+
-    '<p class="adtxt"><small>'+adT("De Alles-Beschermer komt uit een nieuwe schatting, die we nog nameten in Kumasi. De andere kookapparaten komen nog uit de oude stuklijst en worden bijgewerkt.","The All-Protector comes from a new estimate that we still measure in Kumasi. The other cooking devices still come from the older parts list and are being updated.")+'</small></p>'+
+    '<p class="adtxt"><small>'+adT("De Alles-Beschermer komt uit een nieuwe schatting, die we nog nameten. De andere kookapparaten komen nog uit de oude stuklijst en worden bijgewerkt.","The All-Protector comes from a new estimate that we still measure. The other cooking devices still come from the older parts list and are being updated.")+'</small></p>'+
     ul([
       adT("De wasmachine is het duurst: het werk van de mensen, het frame en het zonnepaneel.","The washing machine costs the most: people's work, the frame and the solar panel."),
       adT("De ZonTap en de ZonKist zijn het duurst van e-koken: zij hebben een eigen zonnepaneel.","The SunTap and Sun-Cooker cost the most for electric cooking: they have their own solar panel."),
@@ -402,7 +403,7 @@ grpMeer(adT("4. Water en afvalwater","4. Water and wastewater"),[
     knob("mach",adT("Aantal machines","Number of machines"),3,20,1,ST.mach,v=>v)+
     '<div id="ad7res" aria-live="polite"></div>'+oudePrijs()+zo(7)+
     ul([
-      adT("Ongeveer een kwart van de kosten van een machine gaat als vergoeding naar mensen in Kumasi.","About a quarter of the cost of a machine goes as fees to people in Kumasi."),
+      adT("Ongeveer een zesde van de kosten van een machine gaat als vergoeding naar mensen in de stad zelf.","About a sixth of the cost of a machine goes as fees to people in the city itself."),
       adT("Het is een gift: je krijgt het niet terug. Elke gift gaat naar het bouwen van een pers en een wasmachine voor een volgende binnenplaats. We beloven alleen wat bewezen is.","It is a gift: you do not get it back. Every gift goes to building a press and a washing machine for a next compound. We only promise what is proven."),
       adT("Geld dat elk jaar nog geen bestemming heeft: nog niet berekend.","Money without a set purpose each year: not yet calculated.")
     ]));
@@ -426,7 +427,7 @@ grpMeer(adT("4. Water en afvalwater","4. Water and wastewater"),[
     ].map(x=>'<li>'+x+'</li>').join("")+'</ol>'+
     ul([
       adT("We werken op afstand, zonder dure reizen. Data Collectors meten in hun eigen stad en John helpt via de telefoon.","We work remotely, without expensive travel. Data Collectors measure in their own city and John helps by phone."),
-      adT("Bijna alles wordt in Kumasi gekocht, niets in Nederland.","Almost everything is bought in Kumasi, nothing in the Netherlands."),
+      adT("Bijna alles wordt in de stad zelf gekocht, niets in Nederland.","Almost everything is bought in the city itself, nothing in the Netherlands."),
       adT("Elke volgende machine pas na 4 weken succes van de vorige, één tegelijk.","Each next machine only after 4 weeks of success with the previous one, one at a time.")
     ]));
 
@@ -477,7 +478,7 @@ grpMeer(adT("4. Water en afvalwater","4. Water and wastewater"),[
       adT("Alle datums zijn richtdatums: een doel waar we naartoe werken, geen harde afspraak. Loopt iets anders, dan schuift de datum mee.","All dates are target dates: a goal we work towards, not a hard promise. If something changes, the date shifts along."),
       adT("Elke dinsdagavond is er een open web-avond; tussendoor kun je John een bericht sturen.","Every Tuesday evening there is an open web evening; in between, you can send John a message.")
     ])+
-    '<h4>'+adT("Vergoedingen per uur in Kumasi","Hourly fees in Kumasi")+'</h4><table class="adtab fit"><thead><tr><th>'+adT("Werk","Work")+'</th><th>'+adT("Per uur","Per hour")+'</th></tr></thead><tbody>'+
+    '<h4>'+adT("Vergoedingen per uur","Hourly fees")+'</h4><table class="adtab fit"><thead><tr><th>'+adT("Werk","Work")+'</th><th>'+adT("Per uur","Per hour")+'</th></tr></thead><tbody>'+
     VAKKEN_BASE.map((r,i)=>'<tr><td>'+vakName(i)+'</td><td>'+eur(r[2]/K,2)+'</td></tr>').join('')+
     '</tbody></table><p class="adtxt">'+adT("Elke taak heeft een vaste tijd: de tijd die een vakman ervoor nodig heeft. De vergoeding is die tijd maal het uurtarief. Een taak van een half uur voor een metselaar is dus "+eur(VAKKEN_BASE[1][2]/K/2,2)+". De tarieven liggen ruim boven de wettelijke minimumvergoeding in Ghana: voor een bouwhulp bijna 4 keer, voor een metselaar ruim 6 keer. Wie nog leert, doet er langer over; daar plannen we extra tijd voor, maar de vergoeding per taak blijft gelijk.","Every task has a fixed time: the time a craftsperson needs for it. The fee is that time times the hourly rate. A half-hour task for a mason is therefore "+eur(VAKKEN_BASE[1][2]/K/2,2)+". The rates are well above the legal minimum in Ghana: for a builder helper almost 4 times, for a mason over 6 times. Someone still learning takes longer; we plan extra time for that, while the fee per task stays the same.")+'</p>');
 
@@ -522,6 +523,9 @@ function syncAdPaneH(root){
   wrap.style.setProperty("--ad-pane-h",h+"px");
 }
 window.addEventListener("resize",()=>{ syncAdPaneH(); });
+/* Een hoofdstuk staat los naast de lijst. Groeit het (plaatje, vak open, grotere letters), dan moet de pagina meegroeien. */
+if(window.ResizeObserver){ const ro=new ResizeObserver(()=>requestAnimationFrame(()=>syncAdPaneH())); const kijk=()=>{ ro.disconnect(); document.querySelectorAll("#adNL details.adblok[open] > .grp-body").forEach(b=>{ ro.observe(b); [...b.children].forEach(k=>ro.observe(k)); }); syncAdPaneH(); };
+  document.addEventListener("toggle",e=>{ if(e.target.closest&&e.target.closest("#adNL")) kijk(); },true); new MutationObserver(kijk).observe(document.documentElement,{attributes:true,attributeFilter:["lang","style","class"]}); setInterval(()=>{ if(document.querySelector("#adNL details.adblok[open]")) syncAdPaneH(); },1000); }
 
 function changes(){ const L=[], lab={tpw:adT("Teilen per week","Tubs per week"),niet:adT("Klanten die later betalen (van de 100)","Customers who pay later (out of 100)"),accu:adT("Levensduur accu's (jaar)","Battery lifespan (years)"),zon:adT("Zonnestroom bij bewolking","Solar power on cloudy days"),mach:adT("Aantal machines","Number of machines")}, b={tpw:B.T0,niet:B.NIET,accu:B.ACCUL,zon:B.ZON,mach:B.MACH,jaren:B.JAREN,rend:B.REND};
   Object.keys(lab).forEach(k=>{ if(Math.abs(ST[k]-b[k])>1e-9) L.push(lab[k]+": "+adT("was ","was ")+n1(b[k])+" → "+adT("wordt ","becomes ")+n1(ST[k])); }); Object.keys(EX0).forEach(k=>{ if(EX[k]!==EX0[k]) L.push(exLab(k)+": "+adT("was ","was ")+n1(EX0[k])+" → "+adT("wordt ","becomes ")+n1(EX[k])); }); return L; }
@@ -547,7 +551,7 @@ function update(){ const R=calc(ST);
   { const tw=ST.tpw/2, uur=Math.max(0,(EX.hand-EX.mmin)*tw/60); set("adv-hand",EX.hand+" min"); set("adv-mmin",EX.mmin+" min");
     set("ad4res",'<p>'+adT("Als het zo uitkomt, wint een wasvrouw ongeveer "+n1(uur)+" uur per week (bij "+n1(tw)+" teilen per week per wasvrouw). Dit is een eerste schatting; we meten het in week 0 tot en met 8.","If it works out this way, a washerwoman saves about "+n1(uur)+" hours per week (at "+n1(tw)+" tubs per week per washerwoman). This is a first estimate; we measure it in weeks 0 to 8.")+'</p>'); }
   { const pc=PAK_EUR+MACH_EUR, ek=(3*window.heBouwPrijs(bv2(((HR&&HR.koken)||{}),"bouw_beschermer",607.23))+2*window.heBouwPrijs(bv2(((HR&&HR.koken)||{}),"bouw_ak_start",1067.04))+2*window.heBouwPrijs(bv2(((HR&&HR.koken)||{}),"bouw_ak_premium",1580.54)))/K;
-    set("ad6res",'<p>'+adT("Per binnenplaats: pers en wasmachine "+eur(pc)+". Elektrisch koken (3 Alles-Beschermers, 2 Alles-Koker Start en 2 Premium): "+eur(ek)+".","Per compound: press and washing machine "+eur(pc)+". Electric cooking (3 All-Protectors, 2 All-Cooker Start and 2 Premium): "+eur(ek)+".")+'</p><p>'+adT("Dit zijn schattingen voor Kumasi. Het bedrag verschilt per stad. Data Collectors vragen daar de prijzen.","These are estimates for Kumasi. The amount differs per city. Data Collectors ask the prices there.")+'</p>'); }
+    set("ad6res",'<p>'+adT("Per binnenplaats: pers en wasmachine "+eur(pc)+". Elektrisch koken (3 Alles-Beschermers, 2 Alles-Koker Start en 2 Premium): "+eur(ek)+".","Per compound: press and washing machine "+eur(pc)+". Electric cooking (3 All-Protectors, 2 All-Cooker Start and 2 Premium): "+eur(ek)+".")+'</p><p>'+adT("Dit zijn schattingen. Het bedrag verschilt per stad. Data Collectors vragen daar de prijzen.","These are estimates. The amount differs per city. Data Collectors ask the prices there.")+'</p>'); }
   { const d=[
       adT("Dan draait de eerste wasmachine rond half maart 2027 3 weken goed. Het blijft een richtdatum, geen deadline.","Then the first washing machine runs well for 3 weeks around mid March 2027. It remains a target date, not a deadline."),
       adT("Dan draait de eerste wasmachine rond eind maart 2027 3 weken goed. Het blijft een richtdatum, geen deadline.","Then the first washing machine runs well for 3 weeks around the end of March 2027. It remains a target date, not a deadline."),

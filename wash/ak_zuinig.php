@@ -148,13 +148,13 @@ function ak_kennis_steden_zuinig($zoekTekst, $metTaken = true) {
 
   $ak = $rh['koken']['huur_alleskoker'] ?? null;
   if (is_array($ak) && !empty($ak['basis']) && $koers > 0) {
-    $regels[] = 'Alles-Koker huren (schatting Kumasi): ' . ak_kennis_munt_bedrag($ak['basis'], 'kumasi', $munt)
+    $regels[] = 'Alles-Koker huren (schatting, verschilt per stad; cedi geldt alleen in Ghana): ' . ak_kennis_munt_bedrag($ak['basis'], 'kumasi', $munt)
       . ' per maand (laag ' . ak_kennis_munt_bedrag($ak['laag'], 'kumasi', $munt) . ', hoog ' . ak_kennis_munt_bedrag($ak['hoog'], 'kumasi', $munt)
       . '; ongeveer ' . ak_kennis_rond_eur((float)$ak['basis'] / $koers) . ' per maand).';
   }
   $ps = $rh['pers']['bijdrage_week'] ?? null;
   if (is_array($ps) && !empty($ps['basis'])) {
-    $regels[] = 'Natte Kleding Pers (schatting Kumasi): ' . ak_kennis_munt_bedrag($ps['basis'], 'kumasi', $munt) . ' per week.';
+    $regels[] = 'Natte Kleding Pers (schatting, verschilt per stad; cedi geldt alleen in Ghana): ' . ak_kennis_munt_bedrag($ps['basis'], 'kumasi', $munt) . ' per week.';
   }
   $na = $rh['naaien']['bijdrage_week_eur'] ?? null;
   if (is_array($na) && !empty($na['basis'])) {
@@ -355,11 +355,11 @@ function ak_wasprijs_antwoord($L) {
   $b = ak_zuinig_bedragen();
   $wG = $b['was_ghs']; $wE = $b['was_eur'];
   $antwoorden = [
-    'nl' => "Je huurt de wasmachine niet per maand en die moeten we nog bouwen. Je betaalt achteraf per teil. Schatting in Kumasi: $wG per teil (ongeveer $wE).",
-    'en' => "You do not rent the washing machine per month and we still need to build it. You pay afterwards per tub. Estimate in Kumasi: $wG per tub (about $wE).",
-    'fr' => "Tu ne loues pas la machine à laver au mois et nous devons encore la construire. Tu paies après usage par bassine. Estimation à Kumasi : $wG par bassine (environ $wE).",
-    'es' => "No alquilas la lavadora por mes y aún tenemos que construirla. Pagas después por barreño. Estimación en Kumasi: $wG por barreño (unos $wE).",
-    'sw' => "Hukodishi mashine ya kufulia kwa mwezi na bado tunahitaji kuijenga. Unalipa baadaye kwa beseni. Makadirio Kumasi: $wG kwa beseni (karibu $wE)."
+    'nl' => "Je huurt de wasmachine niet per maand en die moeten we nog bouwen. Je betaalt achteraf per teil. Schatting: ongeveer $wE per teil. Het bedrag verschilt per stad.",
+    'en' => "You do not rent the washing machine per month and we still need to build it. You pay afterwards per tub. Estimate: about $wE per tub. The amount differs per city.",
+    'fr' => "Tu ne loues pas la machine à laver au mois et nous devons encore la construire. Tu paies après usage par bassine. Estimation : environ $wE par bassine. Le montant varie selon la ville.",
+    'es' => "No alquilas la lavadora por mes y aún tenemos que construirla. Pagas después por barreño. Estimación: unos $wE por barreño. El importe cambia según la ciudad.",
+    'sw' => "Hukodishi mashine ya kufulia kwa mwezi na bado tunahitaji kuijenga. Unalipa baadaye kwa beseni. Makadirio: karibu $wE kwa beseni. Kiasi kinatofautiana kwa kila jiji."
   ];
   return $antwoorden[$L] ?? $antwoorden['en'];
 }
@@ -381,11 +381,11 @@ function ak_vast_antwoord($vraag, $L, $coach = 'ama') {
   $regels = [
     // 2. Huurprijs algemeen
     ['~^(?:hoeveel kost het huren|wat kost huren|wat kost het huren|wat kost een abonnement|how much does renting cost|what does renting cost|combien coute la location|cuanto cuesta alquilar|kukodisha ni bei gani)\??$~u', [
-      'nl' => "Voor de Alles-Koker is de schatting in Kumasi $aG per week ($aE, stroom komt er nog bij). Voor de wasmachine (die moeten we nog bouwen) betaal je per teil: schatting $wG ($wE).",
-      'en' => "For the All-Cooker the estimate in Kumasi is $aG per week ($aE, electricity is extra). For the washing machine (we still need to build it) you pay per tub: estimate $wG ($wE).",
-      'fr' => "Pour l’All-Cooker, l’estimation à Kumasi est de $aG par semaine ($aE, électricité en plus). Pour la machine à laver (à construire encore), tu paies par bassine : estimation $wG ($wE).",
-      'es' => "Para el All-Cooker la estimación en Kumasi es de $aG por semana ($aE, la electricidad va aparte). Para la lavadora (aún por construir) pagas por barreño: estimación $wG ($wE).",
-      'sw' => "Kwa All-Cooker makadirio Kumasi ni $aG kwa wiki ($aE, umeme ni ziada). Kwa mashine ya kufulia (bado tunahitaji kuijenga) unalipa kwa beseni: makadirio $wG ($wE)."
+      'nl' => "Voor de Alles-Koker is de schatting $aE per week, stroom komt er nog bij. Voor de wasmachine (die moeten we nog bouwen) betaal je per teil: schatting $wE. De bedragen verschillen per stad.",
+      'en' => "For the All-Cooker the estimate is $aE per week, electricity is extra. For the washing machine (we still need to build it) you pay per tub: estimate $wE. The amounts differ per city.",
+      'fr' => "Pour l’All-Cooker, l’estimation est de $aE par semaine, électricité en plus. Pour la machine à laver (à construire encore), tu paies par bassine : estimation $wE. Les montants varient selon la ville.",
+      'es' => "Para el All-Cooker la estimación es de $aE por semana, la electricidad va aparte. Para la lavadora (aún por construir) pagas por barreño: estimación $wE. Los importes cambian según la ciudad.",
+      'sw' => "Kwa All-Cooker makadirio ni $aE kwa wiki, umeme ni ziada. Kwa mashine ya kufulia (bado tunahitaji kuijenga) unalipa kwa beseni: makadirio $wE. Viwango vinatofautiana kwa kila jiji."
     ]],
     // 3. Wat is Premium
     ['~^(?:wat is premium|wat is de alles koker premium|what is premium|c est quoi premium|que es premium|premium ni nini)\??$~u', [
