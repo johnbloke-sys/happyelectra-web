@@ -435,7 +435,8 @@ function akDoe(b,na){return function(){if(S.akb)return;S.akb=true;S.akw=!!b.wa||
 function akVeld(id,l,pw,groot){var i=el(groot?"textarea":"input",{id:id,type:groot?null:pw?"password":"text",autocomplete:"off",autocapitalize:pw?"off":null,spellcheck:"false",rows:groot?4:null});i.value=S[id]||"";i.addEventListener("input",function(){S[id]=i.value});return[el("label",{"for":id},l),i]}
 function akModelKies(proef){
  var g=S.o.ak,id=proef?"akproefmodel":"akmodel",huidig=proef&&S.proefmodel||g.model
- var lijst=el("select",{id:id,style:"width:100%;max-width:22em;min-height:44px;font:inherit"},g.modellen.map(function(m){
+ var opties=(proef&&S.o.akp&&S.o.akp.proef_modellen)?S.o.akp.proef_modellen:g.modellen
+ var lijst=el("select",{id:id,style:"width:100%;max-width:22em;min-height:44px;font:inherit"},opties.map(function(m){
   return el("option",{value:m,selected:m===huidig},m)
  }))
  lijst.onchange=function(){if(proef){S.proefmodel=lijst.value;teken(true)}}
@@ -445,6 +446,15 @@ function akModelKies(proef){
  if(opslaan)opslaan.style.minHeight="44px"
  return el("div",null,[el("label",{"for":id},proef?"Model voor deze proef":"Model voor Ama en Kofi"),el("div",{cls:"tact"},[lijst,opslaan])])
 }
+function akZuinigKies(g){
+ var aan=!!g.zuinig
+ return el("div",null,[el("h3",null,"Manier van antwoorden"),
+  p(aan?"Nu actief: zuinige manier (vaste antwoorden zonder AI, alleen passende stukken, met vangnet).":"Nu actief: oude manier (alle kennis mee bij elke vraag).","klein"),
+  el("div",{cls:"tact"},[
+   btn((!aan?"✓ ":"")+"Oude manier",akDoe({wat:"zuinig",aan:false},function(){S.akg="Oude manier staat aan."}),!aan?"geel":null),
+   btn((aan?"✓ ":"")+"Zuinige manier",akDoe({wat:"zuinig",aan:true},function(){S.akg="Zuinige manier staat aan."}),aan?"geel":null)
+  ])])
+}
 function akKosten(k){
  if(!k)return p("De kosten zijn nu niet te lezen.")
  function bedrag(x){return x.toFixed(2).replace(".",",")}
@@ -453,10 +463,14 @@ function akKosten(k){
   if(invoer.reportValidity())akDoe({wat:"kostengrens",m:invoer.valueAsNumber},function(){S.akg="De grens is bewaard."})()
  })
  bewaar.style.minHeight="44px"
+ var dagLijst=Array.isArray(k.dagen)&&k.dagen.length?el("ul",{cls:"lijst"},k.dagen.map(function(d){
+  return el("li",null,[el("span",null,d.dag),el("b",null,"zonder AI: "+d.zonder_ai+" · met AI: "+d.met_ai+" · vangnet: "+d.vangnet+" · € "+bedrag(d.euro))])
+ })):null
  return el("div",null,[el("h3",null,"Kosten van Ama en Kofi"),
   p(k.vragen?"Schatting deze maand vanaf de eerste meting: € "+bedrag(k.euro)+" voor "+k.vragen+" vragen aan Google. Gemiddeld "+bedrag(k.cent)+" eurocent per vraag.":"Deze maand zijn nog geen kosten gemeten."),
   k.laatste&&p("Laatste antwoord van Ama of Kofi deze maand · "+k.laatste),
   k.vragen>0&&p("Korting op "+k.korting.toLocaleString("nl-NL")+" van "+k.in.toLocaleString("nl-NL")+" ingevoerde tokens. "+Object.keys(k.modellen).map(function(m){return m+" × "+k.modellen[m]}).join(" · ")),
+  dagLijst,
   k.modellen.onbekend&&p("Model onbekend. Voor die antwoorden rekenen we met het hoogste tarief.","klein"),
   p("Proeven, de tweede lezer en de keuring van reacties tellen mee. De schatting gebruikt een vaste wisselkoers.","klein"),
   p("Je krijgt één keer per maand een bericht via Telegram zodra de schatting boven € "+bedrag(k.grens)+" komt. Dit is alleen een waarschuwing."),
@@ -468,7 +482,7 @@ function akVak(){var g=S.o.ak,o=[],zet=function(id,wat){return function(){var t=
  else if(!g.ai)o=[p("Stap 2 van 3. De bot @"+g.naam+" is gevonden. Nu de AI van Google."),el("ol",null,[el("li",null,"Tik op Open Google AI Studio en maak een nieuwe sleutel. Google noemt dat een API key."),el("li",null,"Kies een project met betaling aan. Bij het gratis pakket mag Google de vragen gebruiken om zijn AI te verbeteren."),el("li",null,"Plak de sleutel hieronder. Stuur hem naar niemand, ook niet naar Claude.")]),el("div",{cls:"tact"},el("a",{cls:"btn",style:"text-decoration:none",target:"_blank",rel:"noopener noreferrer",href:"https://aistudio.google.com/apikey"},"Open Google AI Studio"))].concat(akVeld("akg2","Sleutel van Google",true),[el("div",{cls:"tact"},[btn("Verder",zet("akg2","ai"),"geel"),btn("Begin opnieuw",akDoe({wat:"wis"}),"rood")])]);
  else{o=[p(g.aan?"Ama en Kofi staan aan, als @"+g.naam+".":"Stap 3 van 3. Stel eerst hieronder een proefvraag. Klopt het antwoord? Zet Ama en Kofi dan aan."),g.aan&&T.length>0&&p("Laatste 7 dagen: "+a+(a===1?" antwoord":" antwoorden")+", en "+b+" keer: dat weet ik niet.","klein"),g.mis&&p("Laatste storing, "+dat(g.mis[0],true)+": "+g.mis[1],"klein"),
    el("div",{cls:"tact"},[g.aan?btn("Zet uit",akDoe({wat:"uit"}),"rood"):btn("Zet aan",akDoe({wat:"aan"}),"geel"),S.zeker==="akwis"?btn("Ja, wis de sleutels",akDoe({wat:"wis"}),"rood"):btn("Wis de sleutels",function(){S.zeker="akwis";teken(true)})])].concat(akVeld("akp","Proefvraag, alleen voor jou"),[el("div",{cls:"tact"},[["ama","Vraag het Ama"],["kofi","Vraag het Kofi"]].map(function(x){return btn(x[1],function(){var q=(S.akp||"").trim();if(q)akDoe({wat:"proef",v:q,c:x[0]},function(r){S.akg=r.tekst})()})}))])}
- o.unshift(akModelKies(false),akKosten(g.kosten));if(g.ai)o.push(akLeer());if(S.akb&&!S.akw)o.push(p("Even bezig…"));if(S.akf&&!S.akw)o.push(el("p",{cls:"fout",role:"alert"},S.akf));if(S.akg)o.push(el("p",{role:"status",style:"margin-top:10px;white-space:pre-wrap"},S.akg));return el("div",{cls:"wit"},o)}
+ o.unshift(akModelKies(false),akZuinigKies(g),akKosten(g.kosten));if(g.ai)o.push(akLeer());if(S.akb&&!S.akw)o.push(p("Even bezig…"));if(S.akf&&!S.akw)o.push(el("p",{cls:"fout",role:"alert"},S.akf));if(S.akg)o.push(el("p",{role:"status",style:"margin-top:10px;white-space:pre-wrap"},S.akg));return el("div",{cls:"wit"},o)}
 /* ---------- Ama en Kofi op WhatsApp (John 27-12-2026): vier gegevens van Meta, aan en uit, en een grens per maand ---------- */
 function waVak(){var g=S.o.ak,w=g&&g.wa,o;if(!w)return p("Nu niet te lezen.");
  if(!g.ai)o=[p("Stap 1 van 3. Eerst de AI van Google. Die gebruiken Telegram en WhatsApp samen."),el("div",{cls:"tact"},el("a",{cls:"btn",style:"text-decoration:none",target:"_blank",rel:"noopener noreferrer",href:"https://aistudio.google.com/apikey"},"Open Google AI Studio"))].concat(akVeld("wag","Sleutel van Google, uit een project met betaling aan",true),[el("div",{cls:"tact"},btn("Verder",function(){var t=(S.wag||"").trim();S.wag="";akDoe({wat:"ai",t:t,wa:1})()},"geel"))]);
@@ -492,7 +506,8 @@ function akpWakeUit(){try{if(akpWake){akpWake.release();akpWake=null}}catch(e){}
 function akpOpenProef(pr){return!!(pr&&!pr.klaar&&pr.nu<pr.totaal&&pr.gc<pr.max_gc)}
 function akpVerder(id){if(S.akpLoop)return;S.akpLoop=true;S.akpStop=false;S.akpFout="";S.akpMsg="";akpWakeAan();teken(true);akpVolgende(id)}
 function akpStart(modus){if(S.akpLoop)return;S.akpLoop=true;S.akpStop=false;S.akpFout="";S.akpMsg="";akpWakeAan();teken(true);
- api({act:"ak_proef",wat:"start",modus:modus,model:S.proefmodel||S.o.ak.model},function(r){if(!r.ok){S.akpLoop=false;akpWakeUit();S.akpFout=ft(r);teken(true);return}
+ var pz=S.proefzuinig===undefined?!!S.o.ak.zuinig:!!S.proefzuinig;
+ api({act:"ak_proef",wat:"start",modus:modus,model:S.proefmodel||S.o.ak.model,zuinig:pz},function(r){if(!r.ok){S.akpLoop=false;akpWakeUit();S.akpFout=ft(r);teken(true);return}
   if(!S.o.akp)S.o.akp={};S.o.akp.proef=r.proef;teken(true);akpVolgende(r.proef.id)})}
 /* 0.428: een stap stelt 5 vragen na elkaar aan Google. Duurt dat langer dan de browser wacht, dan werkt de server door. Kijk dan elke 5 seconden of de stap klaar is, hooguit 4 minuten. */
 function akpStap(id,cb){var P=S.o&&S.o.akp&&S.o.akp.proef,oud=P&&P.id===id?P.nu:0,tot=Date.now()+240000;
@@ -553,7 +568,17 @@ function akProefVak(){var d=S.o.akp;if(!d)return p("Nu niet te lezen.");var pr=d
  var kPrijs=kEuro==null?"onbekend":(kEuro<0.01?(kEuro*100).toFixed(2).replace(".",",")+" cent":"€ "+kEuro.toFixed(2).replace(".",","));
  o.push(p("Snelle proef met "+d.snel_vragen+" vragen (maximaal "+d.snel_google_max+" vragen aan Google). De hele proef gaat in twee delen. Deel 1 bevat "+d.heel_vragen+" losse vragen (maximaal "+d.deel1_max+"). Deel 2 bevat "+d.heel_gesprekken+" gesprekken (maximaal "+d.deel2_max+"). Kopieer de uitslag voor je een nieuw deel start. Bij een nieuwe proef verdwijnt de vorige uitslag.","klein"));
  if(d.kennis_vragen)o.push(p("Kennisproef (100 vragen uit opdracht 70): "+d.kennis_vragen+" vragen, maximaal "+d.kennis_google_max+" vragen aan Google (rest wordt direct op eigen woordenlijst gevangen). Geschatte kosten met "+gekozenModel+": ongeveer "+kPrijs+" (schatting, inclusief tweede lezer).","klein"));
- if(!S.akpLoop)o.push(akModelKies(true));
+ if(!S.akpLoop){
+  var pz=S.proefzuinig===undefined?!!S.o.ak.zuinig:!!S.proefzuinig;
+  o.push(akModelKies(true));
+  o.push(el("div",null,[
+   p("Manier voor deze proef (bezoekers merken hier niets van):","klein"),
+   el("div",{cls:"tact"},[
+    btn((!pz?"✓ ":"")+"Proef: oude manier",function(){S.proefzuinig=false;teken(true)},!pz?"geel":null),
+    btn((pz?"✓ ":"")+"Proef: zuinige manier",function(){S.proefzuinig=true;teken(true)},pz?"geel":null)
+   ])
+  ]));
+ }
  o.push(p("De tweede lezer gebruikt altijd "+S.o.ak.modellen[1]+".","klein"));
  if(akpOpenProef(pr)&&!pr.gestopt&&!S.akpLoop&&!S.akpStop&&S.akpAuto!==pr.id){S.akpAuto=pr.id;setTimeout(function(){akpVerder(pr.id)},100)}
  o.push(el("div",{cls:"tact"},[

@@ -16,6 +16,7 @@ require_once __DIR__ . '/ak_start.php';
 require_once __DIR__ . '/ak_veilig.php';
 require_once __DIR__ . '/kofi_rollen.php';
 require_once __DIR__ . '/ak_kennis.php';
+require_once __DIR__ . '/ak_zuinig.php';
 function ak_doe($naam, $doe) { // lezen, veranderen en bewaren onder een slot; een kapot bestand overschrijven we nooit
   if (!empty($GLOBALS['AK_PROEF'])) { if ($naam !== 'he_ak_s') return false; return $doe($GLOBALS['AK_PROEF']['s']); }
   return ak_bestand($naam, $doe);
@@ -454,7 +455,8 @@ function ak_web($url, $kop, $lichaam, $tijd, $max = 6000000) { // geeft [code, t
 function ak_test($n) { $b = (string)getenv($n); return strpos($b, 'http://127.0.0.1:') === 0 ? $b : ''; } // alleen op onze eigen computer
 function ak_gemini($sleutel, $p, $proef = false, $model = null) {
   $model = $model ?? $GLOBALS['AK_PROEF']['model'] ?? ak_model();
-  if (!in_array($model, AK_MODELLEN, true)) return ['code'=>400];
+  $toegestaan = ($proef || !empty($GLOBALS['AK_PROEF'])) ? AK_PROEF_MODELLEN : AK_MODELLEN;
+  if (!in_array($model, $toegestaan, true)) return ['code'=>400];
   if (!empty($GLOBALS['AK_PROEF'])) $GLOBALS['AK_PROEF']['gc'] = (int)($GLOBALS['AK_PROEF']['gc'] ?? 0) + 1;
   if (PHP_SAPI === 'cli' && !empty($GLOBALS['AK_TEST_AI']) && is_callable($GLOBALS['AK_TEST_AI'])) return ($GLOBALS['AK_TEST_AI'])($p, $model);
   $b = ak_test('HE_AK_TEST') ?: 'https://generativelanguage.googleapis.com'; $js = json_encode($p, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
@@ -512,7 +514,27 @@ function ak_werk($s, $u) {
     if (preg_match('~^[A-Za-z0-9_./-]{1,200}$~D', $pad) && strpos($pad, '..') === false) { $b = ak_web((ak_test('HE_TG_TEST') ?: 'https://api.telegram.org') . '/file/bot' . $s['t'] . '/' . $pad, [], null, 20, 4000000); if ($b[0] === 200 && strlen($b[1]) > 100) $geluid = base64_encode($b[1]); } if ($geluid === '') $wat = 'Een opname kon niet worden opgehaald.'; }
   $u2 = ['stuk', '', '', '', ''];
   if ($wat === '' && $v['coach'] === 'kofi' && !$v['stem'] && $gev === '' && kofi_naar_ama($v['vraag'])) $u2 = ['ama', '', '', '', '', false, '']; // eten en binnenplaats: altijd naar Ama, zonder AI
-  elseif ($wat === '') { $r = ak_gemini($s['g'], ak_opdracht($v, $k, $geluid)); $u2 = ak_nakijk($v, $r, $k); if ($u2[0] === 'stuk') $wat = 'De AI van Google gaf geen goed antwoord' . (isset($r['code']) ? ' (melding ' . (int)$r['code'] . ')' : '') . '.'; }
+  elseif ($wat === '' && ak_is_zuinig()) {
+    $vast = (!$v['stem'] && $gev === '') ? ak_vast_antwoord($v['vraag'], $L, $v['coach']) : null;
+    if ($vast !== null) {
+      ak_tel_route('zonder_ai');
+      $u2 = ['antwoord', $vast, '', '', '', false, ''];
+    } else {
+      $doelZ = $v['coach'] === 'kofi' ? 'kofi' : 'publiek';
+      $kZ = ak_kennis_zuinig($doelZ, $v['vraag'], $v['hist'], ak_hulp($v));
+      if ($kZ === '') $kZ = $k;
+      ak_tel_route('met_ai');
+      $r = ak_gemini($s['g'], ak_opdracht($v, $kZ, $geluid));
+      $u2 = ak_nakijk($v, $r, $kZ);
+      if ($u2[0] === 'onbekend' && $kZ !== $k) {
+        ak_tel_route('vangnet');
+        $r2 = ak_gemini($s['g'], ak_opdracht($v, $k, $geluid));
+        $u2 = ak_nakijk($v, $r2, $k);
+      }
+      if ($u2[0] === 'stuk') $wat = 'De AI van Google gaf geen goed antwoord' . (isset($r['code']) ? ' (melding ' . (int)$r['code'] . ')' : '') . '.';
+    }
+  }
+  elseif ($wat === '') { ak_tel_route('met_ai'); $r = ak_gemini($s['g'], ak_opdracht($v, $k, $geluid)); $u2 = ak_nakijk($v, $r, $k); if ($u2[0] === 'stuk') $wat = 'De AI van Google gaf geen goed antwoord' . (isset($r['code']) ? ' (melding ' . (int)$r['code'] . ')' : '') . '.'; }
   list($soort, $a, $hoor, $gat, $tek) = $u2;
   if ($v['stem'] && $hoor!=='') {
     $L = $v['L'] = ak_tg_taal($hoor, $L);

@@ -69,7 +69,7 @@ function akp_soorten() {
 }
 
 function akp_stel_bericht($s, $chatId, $soort, $taal, $tekst, $nieuwGesprek, &$sessie, &$uid) {
-  $GLOBALS['AK_PROEF'] = ['model'=>$s['proefmodel'] ?? AK_MODELLEN[0], 's' => &$sessie, 'uit' => [], 'gc' => 0, 'stuk' => ''];
+  $GLOBALS['AK_PROEF'] = ['model'=>$s['proefmodel'] ?? AK_MODELLEN[0], 'zuinig'=>!empty($s['proefzuinig']), 's' => &$sessie, 'uit' => [], 'gc' => 0, 'stuk' => ''];
   try {
     if ($nieuwGesprek) {
       // Zet een schone Telegram-chat klaar in de gewenste taal, coach en toon (0 Google-calls)
@@ -515,11 +515,12 @@ function akp_status() {
   $heelG = $bron ? count($bron['gesprekken']) : 0;
   $kennisItems = $kBron ? akp_plan($bron, 'kennis') : [];
   $kennisKosten = [];
-  foreach (AK_MODELLEN as $m) {
+  foreach (AK_PROEF_MODELLEN as $m) {
     $kennisKosten[$m] = $kennisItems ? akp_kosten_schatting($kennisItems, $m) : 0.0;
   }
   return [
     'klaar_ai' => !empty($s['g']),
+    'proef_modellen' => AK_PROEF_MODELLEN,
     'max_google' => AKP_MAX_GOOGLE,
     'snel_vragen' => $snelN,
     'snel_google_max' => $bron ? min(AKP_MAX_GOOGLE, akp_maximum(akp_plan($bron, 'snel'))) : 0,
@@ -536,8 +537,8 @@ function akp_status() {
   ];
 }
 
-function akp_start($modus, $model) {
-  if (!in_array($model, AK_MODELLEN, true)) return ['ok'=>false,'fout'=>'weg'];
+function akp_start($modus, $model, $zuinig = false) {
+  if (!in_array($model, AK_PROEF_MODELLEN, true)) return ['ok'=>false,'fout'=>'weg'];
   $bron = akp_vragen_bron();
   if (!$bron && $modus !== 'kennis') return ['ok' => false, 'fout' => 'opslag'];
   $s = ak_stand();
@@ -550,7 +551,7 @@ function akp_start($modus, $model) {
   $op = akp_lees();
   $op['proef'] = [
     'id' => bin2hex(random_bytes(6)),
-    'modus' => $modus, 'model'=>$model,
+    'modus' => $modus, 'model'=>$model, 'zuinig' => (bool)$zuinig,
     'start' => time(),
     'eind' => 0,
     'gestopt' => false,
@@ -622,6 +623,7 @@ function akp_stap($proefId) {
   fclose($l);
 
   $s['proefmodel'] = $pr['model'] ?? AK_MODELLEN[0];
+  $s['proefzuinig'] = !empty($pr['zuinig']);
   $item = $pr['plan'][$idx];
   $soorten = isset($item['soorten']) && is_array($item['soorten']) ? $item['soorten'] : array_keys(akp_soorten());
   $uid = ($idx + 1) * 1000;
