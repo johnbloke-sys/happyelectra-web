@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8">
-<script src="interface/profiel.js?v=0.467"></script><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="interface/profiel.js?v=0.468"></script><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Onze machines in 3D</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font:15.5px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d2433;background:#f6f3ec}
@@ -169,7 +169,7 @@ body.bouwspel #tonkeuze{font-size:12px;padding:2px}
 <h2 id="titel" hidden></h2><p id="tekst" hidden></p>
 <div id="controle" hidden></div>
 <p class="sm" hidden>Alle maten komen uit één maatlijst (stand 21-11-2026). De pers en de wasmachine volgen de zaaglijsten; bij de kookapparaten zijn veel maten nog een aanname. Eenvoudige tekeningen om het idee te zien, geen bouwtekeningen.</p>
-<script src="modules.js?v=0.467"></script><script src="stand.js?v=0.467"></script><script src="games/ander.js?v=0.467"></script><script>const MATEN=[
+<script src="modules.js?v=0.468"></script><script src="stand.js?v=0.468"></script><script src="games/ander.js?v=0.468"></script><script>const MATEN=[
  {
   "m": "pers",
   "nm": "Staander van de pers (lang, buitenkant) = paal van de waslijn: buis 50,8 mm (2 inch), wand 2,0 mm, staal",
@@ -12873,7 +12873,7 @@ if(!BOUW && !SHOT) (function(){
  window.addEventListener("message",e=>{ if(e&&e.data&&e.data.type==="he-stop-audio") pauze(); }); document.addEventListener("visibilitychange",()=>{ if(document.hidden) pauze(); });
  function autoTik(){ if(!W) return; const s=W.ST[W.i], el=nuT()-W.t0; $("ul-voort").firstChild.style.width=((W.i+Math.min(1,el/s.d/1000))/W.ST.length*100).toFixed(1)+"%"; if(!W.auto||W.vast!=null) return; if(el<Math.max(s.d*1000+900,s.tx.split(" ").length*(stem?230:330)+900)) return; let sp=false; try{ sp=stem&&speechSynthesis.speaking; }catch(_){} if(sp&&el<s.d*1000+25000) return; if(W.i<W.ST.length-1) zetStap(W.i+1); else { W.auto=false; autoUI(); } }
  window.__UL={huidig:()=>W&&W.i,pauze,laden:k=>{ if(modus){ zeg(""); door(); meld(false); oud=null; [EX,W].forEach(x=>{ if(x&&x.g) scene.remove(x.g); }); EX=W=null; document.body.classList.remove("uitleg","expl","werk"); modus=null; $("uitleg").hidden=true; } machine=k; films(k); knopTekst(); }, hlUit, hlAan, modus:()=>modus, laag:()=>EX?Math.min(0,...EX.it.map(x=>new THREE.Box3().setFromObject(x.p).min.y-(x.p.position.y-x.b.y)+x.o.y)):0, stap:i=>zetStap(i), open, sluit, n:()=>W?W.ST.length:STAP.length, auto:()=>W&&W.auto, zet:(i,u)=>{ zetStap(i); W.vast=u; }};
- function films(k){ $("wasbar").hidden=false; $("wf-btn").hidden=(k!=="was"); $("ue-btn").hidden=!/^(was|pers|naai)$/.test(k); } films(machine);
+ function films(k){ $("wasbar").hidden=false; $("wf-btn").hidden=true; /* film wacht op de laatste verbetering: motor, buis en put goed in beeld */ $("ue-btn").hidden=!/^(was|pers|naai)$/.test(k); } films(machine);
 
  /* ---------- uit elkaar ---------- */
  const C0=new V3(590,1000,-10000), WG=new V3(700,480,-10000);
@@ -14257,6 +14257,6 @@ document.body.classList.add("d3klaar"); window.dispatchEvent(new Event("resize")
  function go(){ tree(document.body); mo.observe(document.body,{childList:true,subtree:true,characterData:true}); }
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go(); })();
 </script>
-<script src="teller.js?v=0.467"></script>
-<script src="startknop.js?v=0.467" defer></script>
+<script src="teller.js?v=0.468"></script>
+<script src="startknop.js?v=0.468" defer></script>
 </body></html>
