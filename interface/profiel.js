@@ -353,10 +353,15 @@ window.HE_PROFIEL={ deel:DEEL, binnen:BINNEN, stijlen:Object.keys(STIJL), basis:
  foto:function(){ return {p:{h:P.h,l:P.l,c:P.c,k:P.k,d:P.d},z:lees('he_lees_v1')}; },
  link:function(){ var s=stijlNu(); return 'https://happyelectra.africa/?stijl='+(s||'z-'+P.h+'-'+P.l+'-'+P.c); } };
 if(D.readyState==='loading') D.addEventListener('DOMContentLoaded',function(){ spaarBeeld(D); }); else spaarBeeld(D);
-/* de standen werken alleen in een taal waarvan de teksten klaar zijn (nu Nederlands, Engels en Frans). In de andere talen blijft het scherm zoals het was */
+/* scherm.js bevat ook Spaans en Swahili. Gebruik die standen op de tablet
+   en voor de vier knoppen na Eerst rondkijken. */
+var tablet=window.matchMedia('(min-width:600px) and (max-width:1400px)');
+if(DEEL==='site'&&tablet.addEventListener) tablet.addEventListener('change',function(){
+ if(window.HE_SCHERM && window.HE_SCHERM.bij) window.HE_SCHERM.bij();
+});
 var TALEN=['nl','en','fr'], stuk=false;
 function plek(){ var h=location.hash.replace(/^#\/?/,''); return h===''?'thuis':h==='look-around'?'rond':'anders'; }
-function gate(l){ if(window.HE_SCHERM) stuk=false; var a=DEEL==='site'&&!BINNEN&&!stuk&&TALEN.indexOf(l)>=0; if(a) H.setAttribute('data-scherm','1'); else H.removeAttribute('data-scherm'); return a; }
+function gate(l){ if(window.HE_SCHERM) stuk=false; var a=DEEL==='site'&&!BINNEN&&!stuk&&(TALEN.indexOf(l)>=0||((l==='es'||l==='sw')&&(tablet.matches||location.hash==='#more'))); if(a) H.setAttribute('data-scherm','1'); else H.removeAttribute('data-scherm'); return a; }
 function werk(){ var q=lees('wash_q'); if((Array.isArray(q)&&q.length)||tekst('wash_visitor_code')) H.setAttribute('data-werk','1'); }
 if(DEEL==='site'){ H.setAttribute('data-waar',plek()); werk(); var _l=''; try{ _l=new URLSearchParams(location.search).get('lang')||''; }catch(e){} _l=_l||tekst('he_lang'); if(!_l) try{ /* eerste keer: dezelfde keuze als de site, de taal van de telefoon */ _l=[].slice.call(navigator.languages||[navigator.language]).map(function(x){ x=String(x).slice(0,2).toLowerCase(); return x==='ak'?'tw':x; }).filter(function(x){ return /^(en|es|fr|nl|su|sw|tw)$/.test(x); })[0]||'en'; }catch(e){ _l='en'; } gate(_l); }
 HE_PROFIEL.gate=gate; HE_PROFIEL.talen=TALEN; HE_PROFIEL.plek=plek; HE_PROFIEL.werk=werk;

@@ -274,9 +274,9 @@ def schermen(browser, basis, geval, woorden, fotos):
                     }"""):
                         fout(label, 'bovenste knoppen na Eerst rondkijken')
                     p.locator('#regio2step .r2btn').first.click()
-                    p.locator('#hep-meer1').wait_for()
                     for w,h in [(600,960),(800,1280),(1280,800),(1340,800)]:
                         p.set_viewport_size(dict(width=w, height=h))
+                        p.locator('#hep-meer1').wait_for()
                         if not p.evaluate("""() => {
                             const [start,vraag,...rest]=['#start3','#regio2step','#filmbtn','#start3 .rij',
                                 '#hep-meer1','#heposts'].map(s=>document.querySelector(s).getBoundingClientRect());
