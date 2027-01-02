@@ -214,6 +214,40 @@ def pagina(browser, basis, geval, plaats, taak=False, touch=False):
         ctx.close()
 
 
+def tablet(browser, basis, fotos):
+    for taal in TALEN:
+        plek = ['Tablet ' + taal]
+        with pagina(browser, basis, (1040, taal, 'light', False), plek) as p:
+            p.add_init_script("speechSynthesis.getVoices=()=>['nl','en','fr','es','sw'].map(lang=>({lang}))")
+            p.goto(f'{basis}/?lang={taal}', wait_until='domcontentloaded')
+            p.locator('#eerst').click()
+            p.locator('.tts-start .tts-btn').wait_for()
+            for w in (600, 800, 1040, 1280, 1340):
+                plek[0] = f'Tablet {taal} {w}'
+                p.set_viewport_size(dict(width=w, height=960))
+                for melding in p.evaluate(r"""() => {
+                    const fouten=[], grootte=s=>getComputedStyle(document.querySelector(s)).fontSize;
+                    if(grootte('.hsrij a')!==grootte('#hskies')) fouten.push('ongelijke letters');
+                    if(!document.querySelector('.tts-start .tts-btn .hico').offsetWidth) fouten.push('geen luidspreker');
+                    for(const b of document.querySelectorAll('button,.hsrij a')){
+                        if(!b.offsetWidth) continue;
+                        const walker=document.createTreeWalker(b,NodeFilter.SHOW_TEXT), r=new Range();
+                        for(let n; n=walker.nextNode();){
+                            if(parseFloat(getComputedStyle(n.parentElement).fontSize)===0) continue;
+                            for(const m of n.data.matchAll(/[\p{L}\p{M}]+/gu)){
+                                r.setStart(n,m.index); r.setEnd(n,m.index+m[0].length);
+                                if(new Set([...r.getClientRects()].filter(x=>x.width).map(x=>x.top)).size>1)
+                                    fouten.push('afgebroken woord '+m[0]);
+                            }
+                        }
+                    }
+                    return fouten;
+                }"""):
+                    fout(plek[0], melding)
+                if fotos and taal=='nl' and w==1040:
+                    p.screenshot(path=fotos/'tablet.png')
+
+
 def schermen(browser, basis, geval, woorden, fotos):
     breed, taal, thema, terug = geval
     label = f'{breed}-{taal}-{thema}-' + ('terug' if terug else 'nieuw')
@@ -901,6 +935,7 @@ def main():
         browser = pw.chromium.launch(executable_path=shutil.which('chromium'),
             args=['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1', '--disable-background-networking',
                   '--proxy-server=http://127.0.0.1:1', '--proxy-bypass-list=127.0.0.1'])
+        tablet(browser, basis, args.fotos)
         eerste_film_stem(browser, basis)
         for adres, doel in [('earn','#earncity'), ('donate','#roledia'), ('film','#film-frame'),
                             ('rules','#panelfocus #bp-spel'), ('contact','#hecontact .he-contact-card')]:
