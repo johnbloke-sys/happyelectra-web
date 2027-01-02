@@ -787,6 +787,51 @@ def zoeken(browser, basis, snel):
           'woorden,',len(geklikt),'bestemmingen',flush=True)
 
 
+def eerste_film_stem(browser, basis):
+    with pagina(browser, basis, (390,'nl','light',False), ['Eerste film stem']) as p:
+        p.goto(f'{basis}/film/eerste-indruk.html?lang=nl', wait_until='domcontentloaded')
+        res = p.evaluate("""async () => {
+            const F = window.HE_EERSTE_FILM;
+            if (!F || !Array.isArray(F.zinnen) || !F.zinnen.length) return ['geen HE_EERSTE_FILM'];
+            const fouten = [];
+            for (const taal of ['nl', 'en']) {
+                const resp = await fetch('stem-nieuw-' + taal + '.mp3');
+                if (!resp.ok) { fouten.push(taal + ' mp3 status ' + resp.status); continue; }
+                const arr = await resp.arrayBuffer();
+                const ac = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 44100, 44100);
+                const buf = await ac.decodeAudioData(arr);
+                const ch = buf.getChannelData(0);
+                for (let i = 0; i < F.zinnen.length; i++) {
+                    const z = F.zinnen[i], c = z[taal];
+                    if (!c || typeof c.o !== 'number' || !(c.d > 0)) {
+                        fouten.push(taal + ' zin ' + z.nr + ' mist stem');
+                        continue;
+                    }
+                    if (c.o + c.d > buf.duration + 0.05) fouten.push(taal + ' zin ' + z.nr + ' buiten mp3');
+                    if (z.start + c.d > z.eind + 0.02) fouten.push(taal + ' zin ' + z.nr + ' langer dan vak');
+                    if (z.eind > F.duur + 0.02) fouten.push(taal + ' zin ' + z.nr + ' na duur');
+                    const s0 = Math.max(0, Math.floor(c.o * buf.sampleRate));
+                    const s1 = Math.min(ch.length, Math.floor((c.o + c.d) * buf.sampleRate));
+                    let sum = 0;
+                    for (let k = s0; k < s1; k++) sum += ch[k] * ch[k];
+                    const rms = Math.sqrt(sum / Math.max(1, s1 - s0));
+                    if (rms < 0.005) fouten.push(taal + ' zin ' + z.nr + ' klinkt stil (' + rms.toFixed(4) + ')');
+                    if (i > 0) {
+                        const prev = F.zinnen[i - 1], pc = prev[taal];
+                        if (pc && pc.d > 0) {
+                            const stilte = z.start - (prev.start + pc.d);
+                            if (stilte < -0.02) fouten.push(taal + ' overlap tussen zin ' + prev.nr + ' en ' + z.nr);
+                            if (stilte > 1.001) fouten.push(taal + ' stilte ' + stilte.toFixed(2) + 's tussen zin ' + prev.nr + ' en ' + z.nr);
+                        }
+                    }
+                }
+            }
+            return fouten;
+        }""")
+        for f in res:
+            fout('Eerste film stem', f)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--snel', action='store_true')
@@ -806,6 +851,7 @@ def main():
         browser = pw.chromium.launch(executable_path=shutil.which('chromium'),
             args=['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1', '--disable-background-networking',
                   '--proxy-server=http://127.0.0.1:1', '--proxy-bypass-list=127.0.0.1'])
+        eerste_film_stem(browser, basis)
         for adres, doel in [('earn','#earncity'), ('donate','#roledia'), ('film','#film-frame'),
                             ('rules','#panelfocus #bp-spel'), ('contact','#hecontact .he-contact-card')]:
             with pagina(browser, basis, (390,'nl','light',False), [adres]) as p:
