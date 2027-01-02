@@ -160,3 +160,25 @@ async function stuurAdvies(id,gegevens) {
   if (!r.ok || !(await r.json()).ok) throw Error();
 }
 if (!document.querySelector('#ton')) lijst();
+
+// De 3D-pagina leest ook de oude adressen met ontwerp en frame.
+const modellen = document.getElementById('ontwerpen');
+modellen.querySelector('summary').textContent = ['Ontwerpen in 3D','3D designs','Modèles 3D','Diseños en 3D','Miundo ya 3D'][i];
+modellen.open = location.hash === '#ontwerpen';
+const lassen = ['Gelast','Welded','Soudé','Soldado','Iliyochomelewa'][i];
+const bouten = ['Met bouten','Bolted','Boulonné','Atornillado','Yenye bolti'][i];
+for (const [ontwerp, namen] of [
+ ['C',['Laag frame met één motor','Low frame with one motor','Cadre bas à un moteur','Bastidor bajo con un motor','Fremu fupi yenye mota moja']],
+ ['B',['Laag frame met twee motoren','Low frame with two motors','Cadre bas à deux moteurs','Bastidor bajo con dos motores','Fremu fupi yenye mota mbili']],
+ ['A',['Hoog frame','High frame','Cadre haut','Bastidor alto','Fremu ndefu']],
+ ['D',['Kantelbare ton','Tilting drum','Tambour basculant','Tambor basculante','Pipa linaloinama']]
+]) {
+ const rij = voeg(modellen,'p','');
+ const laag = ontwerp === 'C' || ontwerp === 'B';
+ if (laag) voeg(rij,'strong',namen[i]+' · ');
+ for (const frame of laag ? ['gelast','bouten'] : ['']) {
+  const adres = new URLSearchParams({lang,ontwerp});
+  if (frame) adres.set('frame',frame);
+  voeg(rij,'a',laag ? (frame==='bouten' ? bouten : lassen) : namen[i]).href = '../3d.html?'+adres+'#was';
+ }
+}

@@ -582,7 +582,7 @@ def ontwerpen(browser, basis, woorden, fotos, snel):
 
 
 def knoppen3d(browser, basis, snel=True):
-    """Ontwerpknoppen, los en in het scherm boven de startpagina (srcdoc)."""
+    """Ontwerplinks en vrije ruimte, los en in het scherm boven de startpagina (srcdoc)."""
     gevallen = [(390,'nl','light')] if snel else itertools.product((320,390,1300,1460), TALEN, ('light','dark'))
     for los,(breed,taal,thema) in itertools.product((True,False),gevallen):
         label = '3D-knoppen ' + ('los' if los else 'vanaf start')
@@ -598,36 +598,68 @@ def knoppen3d(browser, basis, snel=True):
                 p.wait_for_function('!!window.__open3d')
                 p.evaluate("window.__open3d('was',true)")
                 f = p.frame_locator('#d3ov iframe')
-            knoppen = f.locator('#tonkeuze > button')
-            knoppen.first.wait_for(timeout=60000)
-            fouten = knoppen.evaluate_all("""knoppen=>{
-              const doc=knoppen[0].ownerDocument, water=doc.getElementById('water');
-              const fouten=[], aan=b=>b.getAttribute('aria-pressed')==='true';
-              if(!aan(knoppen[0])) fouten.push('verkeerd eerste ontwerp');
-              for(const i of [1,2,3,0]){
-                knoppen[i].click();
-                if(!aan(knoppen[i])) fouten.push('ontwerp '+(i+1));
-                for(const verwacht of [false,true]){
-                  if(aan(water)!==verwacht) fouten.push('water '+(i+1));
-                  const delen=doc.defaultView.__PARTS();
-                  if(delen.some(p=>p.visible && p.userData.nm.startsWith('Kraan:'))!==verwacht)
-                    fouten.push('kraan '+(i+1));
-                  if(!verwacht && doc.documentElement.scrollWidth>doc.defaultView.innerWidth+1)
-                    fouten.push('te breed '+(i+1));
-                  water.click();
-                }
-              }
-              // Meet de gemonteerde machine en de hele rechte inschuifweg.
-              const win=doc.defaultView, {Box3,Vector3}=win.THREE, u=win.__UL;
-              const box=p=>new Box3().setFromObject(p);
-              for(const i of [0,1]){
-                knoppen[i].click();
-                u.open("werk"); u.pauze(); u.zet(9,1);
-                for(const knop of doc.querySelectorAll("#framekeuze button")){
-                  knop.click();
-                  if(u.huidig()!==9||u.n()!==14) fouten.push("stap na framewissel");
+            f.locator('#tonexpert').wait_for()
+            adressen = []
+            if los:
+                p.goto(f.locator('#tonexpert').evaluate('e=>e.href'))
+                p.locator('#ontwerpen a').first.wait_for()
+                adressen = p.locator('#ontwerpen a').evaluate_all('a=>a.map(e=>e.href)')
+                if len(adressen) != 6:
+                    fout(label, 'ontwerpen en frames bij vakmensen')
+                p.goto(f'{basis}/3d.html?lang={taal}#was')
+            for adres in [None, *adressen]:
+                if adres:
+                    p.goto(adres)
+                f.locator('#water').wait_for()
+                fouten = f.locator('#water').evaluate("""async water=>{
+                  const doc=water.ownerDocument, win=doc.defaultView, {Box3,Vector3}=win.THREE, u=win.__UL;
+                  const fouten=[], box=p=>new Box3().setFromObject(p);
+                  const ontwerp=new URLSearchParams(win.location.search).get("ontwerp")||"C";
+                  const i="CBAD".indexOf(ontwerp);
+                  if(doc.querySelector("#framekeuze,#tonkeuze>button:not(#erfbeeld)")) fouten.push("ontwerpkeuze op 3D");
+                  for(const verwacht of [false,true]){
+                    if((water.getAttribute('aria-pressed')==='true')!==verwacht) fouten.push('water '+ontwerp);
+                    const delen=win.__PARTS();
+                    if(delen.some(p=>p.visible && p.userData.nm.startsWith('Kraan:'))!==verwacht)
+                      fouten.push('kraan '+ontwerp);
+                    if(doc.documentElement.scrollWidth>win.innerWidth+1) fouten.push('te breed '+ontwerp);
+                    water.click();
+                  }
+                  if(i>1) return fouten;
                   const delen=win.__PARTS(), zoek=n=>delen.find(p=>p.userData.nm.startsWith(n));
                   const scene=delen[0].parent.parent, ton=zoek("Ton 120"), as=new Vector3(0,1,0).applyQuaternion(ton.quaternion);
+                  u.open("werk"); u.pauze();
+                  if(u.n()!==14) fouten.push("aantal stappen");
+                  if(i===0){
+                    const meet=n=>box(scene.getObjectByName(n)), pad=meet("deurpad"), deur=meet("voordeur");
+                    const put=meet("gruisput"), buis=meet("gesloten-afvoer"), vloer=box(zoek("vloer"));
+                    if(deur.max.x-deur.min.x<1000||pad.max.x-pad.min.x<1000) fouten.push("doorgang te smal");
+                    pad.max.y=deur.max.y;
+                    if(put.min.z-vloer.max.z<5000||put.max.y>=vloer.max.y) fouten.push("afstand of hoogte put");
+                    const water=[];
+                    scene.traverse(m=>{if(m.name==="watervoorraad") water.push(box(m))});
+                    for(const b of [...delen.map(box),...water,put,buis]){
+                      if(b.intersectsBox(pad)||b.intersectsBox(deur)) fouten.push("deur of pad bezet");
+                    }
+                    for(const p of delen.filter(p=>/^snoer[123]/.test(p.userData.nm))){
+                      if([buis,put].some(b=>b.intersectsBox(box(p)))) fouten.push("snoer bij afvoer");
+                      // Meet per driehoek. Eén doos rond alle bochten omvat ook de ruimte ertussen.
+                      const g=p.geometry, positie=g.attributes.position;
+                      for(let j=0;j<g.index.count;j+=3){
+                        const deel=new Box3();
+                        for(let k=j;k<j+3;k++) deel.expandByPoint(
+                          new Vector3().fromBufferAttribute(positie,g.index.getX(k)).applyMatrix4(p.matrixWorld));
+                        if(water.some(b=>b.intersectsBox(deel))){fouten.push("snoer bij voorraad");break;}
+                      }
+                    }
+                    for(let stap=0;stap<14;stap++){
+                      u.zet(stap,.65);
+                      await new Promise(r=>win.requestAnimationFrame(r));
+                      if(u.huidig()!==stap||!doc.getElementById("ul-tekst").textContent) fouten.push("stap "+stap);
+                    }
+                  }
+                  u.zet(9,1);
+                  await new Promise(r=>win.requestAnimationFrame(r));
                   const afstand=(a,b)=>a.distanceToPoint(b.clampPoint(a.getCenter(new Vector3()),new Vector3()));
                   const wielen=delen.filter(p=>p.userData.nm==="aandrijving");
                   if(wielen.length!==i+1||delen.filter(p=>p.userData.nm==="motor").length!==i+1) fouten.push("aantal motoren");
@@ -653,7 +685,7 @@ def knoppen3d(browser, basis, snel=True):
                       if(/^(Ton 120|PVC-rib|Deksel|Klemring)/.test(n)) continue;
                       const b=box(p);
                       if(a.intersectsBox(b)||(/^(motor$|aandrijving|snoer)/.test(n)&&afstand(a,b)<100))
-                        fouten.push(knop.textContent+" "+naam+" bij "+n);
+                        fouten.push(ontwerp+" "+naam+" bij "+n);
                     }
                   }
                   if(delen.filter(p=>p.userData.nm==="wiel").length!==4) fouten.push("steunwielen");
@@ -686,13 +718,11 @@ def knoppen3d(browser, basis, snel=True):
                   if(!mast.intersectsBox(box(zoek("bedien").children[0]))||
                      !delen.some(p=>p.userData.nm==="koker"&&mast.intersectsBox(box(p))))
                     fouten.push("kastje los");
-                }
-                u.sluit(true);
-              }
-              return fouten;
-            }""")
-            for melding in fouten:
-                fout(label, melding)
+                  u.sluit(true);
+                  return fouten;
+                }""")
+                for melding in fouten:
+                    fout(label + ' ' + str(adres), melding)
 
 
 def rondje(browser, basis, snel):
