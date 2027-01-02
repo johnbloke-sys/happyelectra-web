@@ -207,6 +207,22 @@ if ($act === 'ak') {
       $boek['grens'] = (float)$m;
       return true;
     });
+  } elseif ($wat === 'google_bedrag') {
+    $m = $in['m'] ?? null;
+    $maand = substr(ak_vandaag(), 0, 7);
+    if ($m === '' || $m === null) {
+      $r = ak_doe('he_ak_kosten', function (&$boek) use ($maand) {
+        unset($boek['google'][$maand]);
+        return true;
+      });
+    } else {
+      if (!is_numeric($m) || $m < 0 || $m > 100000 || round((float)$m, 2) != $m) hb_uit(['ok' => false], 400);
+      $r = ak_doe('he_ak_kosten', function (&$boek) use ($maand, $m) {
+        if (!isset($boek['google']) || !is_array($boek['google'])) $boek['google'] = [];
+        $boek['google'][$maand] = (float)$m;
+        return true;
+      });
+    }
   } elseif ($wat === 'wamax') { $m = isset($in['m']) ? $in['m'] : 0; if (!in_array($m, [500, 1000, 2000, 5000], true)) hb_uit(['ok' => false], 400); $r = ak_doe('he_ak', function (&$x) use ($m) { if (isset($x['wa'])) $x['wa']['m'] = $m; return true; });
   } elseif ($wat === 'proef') { // John stelt hier zelf een vraag; niets gaat naar Telegram en niets wordt bewaard
     $s = ak_stand(); $vr = hb_tekst(isset($in['v']) ? $in['v'] : '', 600); if (empty($s['g']) || $vr === '') hb_uit(['ok' => false, 'fout' => 'weg'], 404); flock($lock, LOCK_UN); @set_time_limit(120);

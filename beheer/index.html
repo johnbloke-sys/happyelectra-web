@@ -586,17 +586,30 @@ function botKosten(k){
 }
 function akKosten(k){
  if(!k)return p("De kosten zijn nu niet te lezen.")
- function bedrag(x){return x.toFixed(2).replace(".",",")}
+ function bedrag(x){return Number(x).toFixed(2).replace(".",",")}
  var invoer=el("input",{id:"akgrens",type:"number",min:"0.01",max:"10000",step:"0.01",required:true,inputmode:"decimal",value:k.grens,style:"min-height:44px;width:100%;max-width:12em"})
  var bewaar=btn("Bewaar grens",function(){
   if(invoer.reportValidity())akDoe({wat:"kostengrens",m:invoer.valueAsNumber},function(){S.akg="De grens is bewaard."})()
  })
  bewaar.style.minHeight="44px"
+ var gInvoer=el("input",{id:"akgoogle",type:"number",min:"0",max:"100000",step:"0.01",inputmode:"decimal",value:k.google!=null?k.google:"",placeholder:"0,00",style:"min-height:44px;width:100%;max-width:12em"})
+ var gBewaar=btn("Bewaar bedrag",function(){
+  var val=gInvoer.value.trim()
+  if(val===""){akDoe({wat:"google_bedrag",m:""},function(){S.akg="Het bedrag van Google is gewist."})();return}
+  if(gInvoer.reportValidity())akDoe({wat:"google_bedrag",m:gInvoer.valueAsNumber},function(){S.akg="Het bedrag van Google is bewaard."})()
+ })
+ gBewaar.style.minHeight="44px"
+ var heeftG=k.google!=null&&!isNaN(k.google)
+ var verschil=heeftG?Number(k.google)-Number(k.euro||0):null
+ var s1000=k.schatting_1000
  return el("div",null,[el("h3",null,"Kosten van Ama en Kofi"),
   p(k.vragen?"Schatting deze maand vanaf de eerste meting: € "+bedrag(k.euro)+" voor "+k.vragen+" vragen aan Google. Gemiddeld "+bedrag(k.cent)+" eurocent per vraag.":"Deze maand zijn nog geen kosten gemeten."),
   k.laatste&&p("Laatste antwoord van Ama of Kofi deze maand · "+k.laatste),
   k.vragen>0&&p("Korting op "+k.korting.toLocaleString("nl-NL")+" van "+k.in.toLocaleString("nl-NL")+" ingevoerde tokens. "+Object.keys(k.modellen).map(function(m){return m+" × "+k.modellen[m]}).join(" · ")),
   k.modellen.onbekend&&p("Model onbekend. Voor die antwoorden rekenen we met het hoogste tarief.","klein"),
+  s1000&&p("Schatting kosten van Google voor 1000 antwoorden ("+s1000.model+"): laag € "+bedrag(s1000.laag)+" (zuinig) · hoog € "+bedrag(s1000.hoog)+" (volledige tekst, zonder korting)."),
+  el("label",{"for":"akgoogle"},"Bedrag van Google deze maand (euro)"),gInvoer,el("div",{cls:"tact"},gBewaar),
+  p("Onze teller: € "+bedrag(k.euro||0)+" · Bedrag van Google: "+(heeftG?"€ "+bedrag(k.google):"nog niet ingevuld")+(heeftG?" · Verschil: "+(verschil>=0?"+":"-")+"€ "+bedrag(Math.abs(verschil)):"")),
   p("Proeven, de tweede lezer en de keuring van reacties tellen mee. De schatting gebruikt een vaste wisselkoers.","klein"),
   p("Je krijgt één keer per maand een bericht via Telegram zodra de schatting boven € "+bedrag(k.grens)+" komt. Dit is alleen een waarschuwing."),
   el("label",{"for":"akgrens"},"Waarschuw boven dit bedrag in euro’s"),invoer,el("div",{cls:"tact"},bewaar)])
@@ -612,18 +625,20 @@ function akVak(){var g=S.o.ak,o=[],zet=function(id,wat){return function(){var t=
 function waVak(){var g=S.o.ak,w=g&&g.wa,o;if(!w)return p("Nu niet te lezen.");
  if(!g.ai)o=[p("Stap 1 van 3. Eerst de AI van Google. Die gebruiken Telegram en WhatsApp samen."),el("div",{cls:"tact"},el("a",{cls:"btn",style:"text-decoration:none",target:"_blank",rel:"noopener noreferrer",href:"https://aistudio.google.com/apikey"},"Open Google AI Studio"))].concat(akVeld("wag","Sleutel van Google, uit een project met betaling aan",true),[el("div",{cls:"tact"},btn("Verder",function(){var t=(S.wag||"").trim();S.wag="";akDoe({wat:"ai",t:t,wa:1})()},"geel"))]);
  else if(!w.klaar)o=[p("Stap 2 van 3. Je WhatsApp-nummer bij Meta."),el("ol",{style:"padding-left:24px;overflow-wrap:anywhere;display:grid;gap:10px"},[
-  el("li",{cls:"wit"},[p("Tik op Open Meta, daarna op Create app. Kies Connect with customers through WhatsApp."),
-   el("a",{cls:"btn",style:"text-decoration:none",target:"_blank",rel:"noopener noreferrer",href:"https://developers.facebook.com/apps/"},"Open Meta")]),
+  el("li",{cls:"wit"},[p("Tik op Open Meta en maak een nieuwe app (Create app). Kies Connect with customers through WhatsApp."),
+   el("strong",null,"Er is al een oude app bij Meta voor de oude bot. Gebruik die niet: als je de oude app gebruikt, stopt de oude bot, want ons adres komt daarvoor in de plaats."),
+   el("div",{cls:"tact"},el("a",{cls:"btn",style:"text-decoration:none",target:"_blank",rel:"noopener noreferrer",href:"https://developers.facebook.com/apps/"},"Open Meta"))]),
   el("li",{cls:"wit"},"Tik op Start using the API. Koppel bij API Setup je berichtenaccount. Meta maakt een gratis testnummer voor je. Daarmee kun je eerst proberen. Je eigen nummer voeg je later toe."),
-  el("li",{cls:"wit"},[p("Neem voor Ama en Kofi een apart nummer. Gebruik nooit je persoonlijke nummer of het nummer van Contact op de site."),
+  el("li",{cls:"wit"},[p("Neem voor Ama en Kofi een apart nummer. Gebruik nooit je persoonlijke nummer of het nummer van Contact op de site. Gebruik geen sim met alleen data: de sim moet sms of een telefoontje kunnen ontvangen."),
    el("strong",null,"Zet je een bestaand nummer over, dan ben je de oude gesprekken kwijt. Maak eerst een reservekopie."),
    p("Staat er al WhatsApp Business op de nieuwe sim? Verwijder dan eerst het account in de app via Instellingen, Account, Account verwijderen. Alleen de app weghalen is niet genoeg. Wacht een paar minuten.")]),
+  el("li",{cls:"wit"},"Kosten bij Meta: sinds 1-10-2026 rekent Meta ook antwoorden. De eerste 1000 berichten per maand per nummer zijn gratis. Meta vraagt misschien om een betaalwijze: vul die alleen bij Meta zelf in, nooit op deze site. Onze site stopt vanzelf bij 1000 berichten per maand (ook voor plaatjes, lijsten en knoppen), tenzij je hier een andere grens kiest."),
   el("li",{cls:"wit"},"Maak bij Bedrijfsinstellingen een systeemgebruiker. Geef die via Assign Assets volledige rechten (Full control) op de app én op het WhatsApp-account. Maak een sleutel zonder einddatum met whatsapp_business_messaging en whatsapp_business_management."),
   el("li",{cls:"wit"},"Plak de vier gegevens hieronder. Stuur ze naar niemand, ook niet naar Claude.")
  ])].concat(akVeld("wat1","Toegangssleutel (access token)",true),akVeld("wat2","ID van het telefoonnummer (Phone number ID)"),akVeld("wat3","ID van het berichtenaccount (Messaging account ID, vroeger WhatsApp Business Account ID). Het getal is hetzelfde gebleven."),akVeld("wat4","App-geheim (App secret)",true),[el("div",{cls:"tact"},btn("Kijk na en bewaar",function(){var v=function(k){return(S[k]||"").trim()};akDoe({wat:"wa",t:v("wat1"),p:v("wat2"),b:v("wat3"),a:v("wat4")},function(){S.wat1=S.wat2=S.wat3=S.wat4=""})()},"geel"))]);
- else o=[p(w.aan?"Ama en Kofi staan aan op WhatsApp: "+w.naam+", "+w.nr+".":"Stap 3 van 3. Het nummer "+w.nr+" klopt. Zet Ama en Kofi aan op WhatsApp."),p("Deze maand verstuurd: "+w.n+" van hooguit "+w.max+" berichten. Daarna stoppen ze vanzelf tot de volgende maand.","klein"),
+ else o=[p(w.aan?"Ama en Kofi staan aan op WhatsApp: "+w.naam+", "+w.nr+".":"Stap 3 van 3. Het nummer "+w.nr+" klopt. Zet Ama en Kofi aan op WhatsApp."),p("Deze maand verstuurd: "+w.n+" van hooguit "+w.max+" berichten (inclusief plaatjes, lijsten en knoppen). Daarna stoppen ze vanzelf tot de volgende maand.","klein"),
    el("div",{cls:"tact"},[w.aan?btn("Zet uit",akDoe({wat:"wauit"}),"rood"):btn("Zet aan",akDoe({wat:"waan"}),"geel"),S.zeker==="wawis"?btn("Ja, wis de gegevens",akDoe({wat:"wawis"}),"rood"):btn("Wis de gegevens",function(){S.zeker="wawis";teken(true)})]),
-   p("Hoeveel berichten per maand mogen ze sturen? De eerste 1000 zijn gratis. Daarboven betaal je per bericht aan Meta."),el("div",{cls:"tact"},[500,1000,2000,5000].map(function(m){return btn((m===w.max?"✓ ":"")+m,akDoe({wat:"wamax",m:m}),m===w.max?"geel":null)})),
+   p("Hoeveel berichten per maand mogen ze sturen? Sinds 1-10-2026 rekent Meta ook antwoorden; de eerste 1000 per maand per nummer zijn gratis. Meta vraagt misschien om een betaalwijze (vul die alleen bij Meta zelf in). Zonder andere keuze stopt de site bij 1000 berichten."),el("div",{cls:"tact"},[500,1000,2000,5000].map(function(m){return btn((m===w.max?"✓ ":"")+m,akDoe({wat:"wamax",m:m}),m===w.max?"geel":null)})),
    el("details",null,[el("summary",null,"Koppelen lukt niet vanzelf?"),p("Open bij Meta je app, dan WhatsApp, dan Configuratie. Vul dit in bij Webhook en zet messages aan. Tik daarna hier nog eens op Zet aan."),p("Adres: https://happyelectra.africa/wash/ak_wa.php"),p("Controlecode: "+w.v)])];
  if(S.akb&&S.akw)o.push(p("Even bezig…"));if(S.akf&&S.akw)o.push(el("p",{cls:"fout",role:"alert"},S.akf));return el("div",{cls:"wit"},o)}
 function akLeer(){return S.akn?el("div",null,[].concat(akVeld("akv","De vraag"),akVeld("aka","Jouw antwoord",false,true),[el("div",{cls:"tact"},[btn("Bewaar",function(){akDoe({wat:"antw",i:"",v:S.akv||"",a:S.aka||""},function(){S.akn=false;S.akv=S.aka="";S.akg="Bewaard. Ama en Kofi weten dit nu. Je vindt het terug bij Binnengekomen, onder Bekeken."})()},"geel"),btn("Laat maar",function(){S.akn=false;teken(true)})])])):el("div",{cls:"tact"},btn("Leer Ama en Kofi iets nieuws",function(){S.akn=true;S.akv=S.aka="";S.akg="";teken(true)}))}
