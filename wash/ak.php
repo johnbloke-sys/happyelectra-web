@@ -466,6 +466,7 @@ function ak_nakijk($v, $r, $k) { // geeft [soort, tekst, gehoord, vraag voor Joh
 
 /* ---------- buiten: Telegram en Google ---------- */
 function ak_web($url, $kop, $lichaam, $tijd, $max = 6000000) { // geeft [code, tekst]
+  if (PHP_SAPI === 'cli' && isset($GLOBALS['AK_WEB_TEST']) && is_callable($GLOBALS['AK_WEB_TEST'])) return $GLOBALS['AK_WEB_TEST']($url, $kop, $lichaam, $tijd, $max);
   $o = ['http' => ['method' => $lichaam === null ? 'GET' : 'POST', 'header' => implode("\r\n", $kop), 'timeout' => $tijd, 'ignore_errors' => true, 'follow_location' => 0]]; if ($lichaam !== null) $o['http']['content'] = $lichaam;
   if (function_exists('curl_init')) { $c = curl_init($url); $p = [CURLOPT_HTTPHEADER => $kop, CURLOPT_RETURNTRANSFER => true, CURLOPT_CONNECTTIMEOUT => 6, CURLOPT_TIMEOUT => $tijd, CURLOPT_FOLLOWLOCATION => false]; if ($lichaam !== null) $p += [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $lichaam]; curl_setopt_array($c, $p); $r = curl_exec($c); $n = (int)curl_getinfo($c, CURLINFO_RESPONSE_CODE); return $r === false || strlen($r) > $max ? [0, ''] : [$n, $r]; }
   $r = @file_get_contents($url, false, stream_context_create($o), 0, $max); $n = isset($http_response_header[0]) && preg_match('/\s(\d{3})\s/', $http_response_header[0] . ' ', $m) ? (int)$m[1] : 0; return $r === false ? [0, ''] : [$n, $r];

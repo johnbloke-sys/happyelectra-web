@@ -8,10 +8,12 @@ const AK_TARIEVEN = [
     AK_MODELLEN[0] => ['in'=>0.30,'korting'=>0.03,'uit'=>2.50],
     AK_MODELLEN[1] => ['in'=>0.75,'korting'=>0.075,'uit'=>3.75],
     'gemini-3.1-flash-lite' => ['in'=>0.25,'korting'=>0.025,'uit'=>1.50],
-    'gemini-2.5-flash-lite' => ['in'=>0.10,'korting'=>0.01,'uit'=>0.40]
+    'gemini-2.5-flash-lite' => ['in'=>0.10,'korting'=>0.01,'uit'=>0.40],
+    'gemini-3.8-flash-lite-tts' => ['in'=>0.50,'korting'=>0.05,'uit'=>6.00]
   ],
   '2027-01-01' => [
-    AK_MODELLEN[1] => ['in'=>1.50,'korting'=>0.15,'uit'=>7.50]
+    AK_MODELLEN[1] => ['in'=>1.50,'korting'=>0.15,'uit'=>7.50],
+    'gemini-3.8-flash-lite-tts' => ['in'=>1.00,'korting'=>0.10,'uit'=>12.00]
   ]
 ];
 const AK_EURO_PER_DOLLAR = 0.90;
@@ -78,7 +80,7 @@ function ak_tel_kosten(&$boek, $dag, $u, $model, $bron='gesprek') {
   $uit = max(0,(int)($u['candidatesTokenCount'] ?? 0)) + max(0,(int)($u['thoughtsTokenCount'] ?? 0));
   $d = &$boek['dagen'][$dag];
   ak_splits($d);
-  $groep = ['gesprek'=>'bezoekers','proef'=>'testen','lezer'=>'lezer'][$bron] ?? 'overig';
+  $groep = ['gesprek'=>'bezoekers','proef'=>'testen','lezer'=>'lezer','film_stem'=>'film_stem'][$bron] ?? 'overig';
   $deel = &$d['delen'][$groep];
   $deel['aanroepen'] = ($deel['aanroepen'] ?? 0) + 1;
   if (!$in && !$uit) return;
@@ -94,6 +96,10 @@ function ak_tel_kosten(&$boek, $dag, $u, $model, $bron='gesprek') {
     foreach (['vragen'=>1,'in'=>$in,'korting'=>$korting,'uit'=>$uit,'euro'=>$euro] as $veld=>$aantal) {
       $boek['zuri'][$dag][$veld] = ($boek['zuri'][$dag][$veld] ?? 0) + $aantal;
     }
+  }
+  if ($bron === 'film_stem') {
+    $maand = substr($dag, 0, 7);
+    $boek['film_stem'][$maand] = ($boek['film_stem'][$maand] ?? 0.0) + $euro;
   }
   return $euro;
 }

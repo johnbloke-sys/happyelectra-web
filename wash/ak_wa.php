@@ -25,6 +25,48 @@ function ak_wa_tekst($k, $L) { static $W = [
   'john' => ['Je gaat nu naar John zelf. Hij leest je bericht en ziet je nummer.', 'You now go to John himself. He reads your message and sees your number.', 'Vous allez maintenant chez John lui-même. Il lit votre message et voit votre numéro.', 'Ahora vas a John en persona. Él lee tu mensaje y ve tu número.', 'Sasa unaenda kwa John mwenyewe. Atasoma ujumbe wako na kuona namba yako.']];
   $i = array_search($L, ['nl', 'en', 'fr', 'es', 'sw'], true); return $W[$k][$i === false ? 1 : $i]; }
 function ak_wa_naar($v) { return $v['wa']['bs'] ? ['recipient' => $v['wa']['naar']] : ['to' => $v['wa']['naar']]; }
+function ak_wa_fout_code($r, $standaard = 'waweg') {
+  $http = isset($r[0]) ? (int)$r[0] : 0;
+  if ($http === 0 || $http >= 500) return 'waweg';
+  if ($http === 429) return 'wateveel';
+  $err = isset($r[1]['error']) && is_array($r[1]['error']) ? $r[1]['error'] : [];
+  $c = isset($err['code']) ? (int)$err['code'] : 0;
+  $sub = isset($err['error_subcode']) ? (int)$err['error_subcode'] : 0;
+  $msg = strtolower((string)(isset($err['message']) ? $err['message'] : '') . ' ' . (isset($err['error_data']['details']) ? $err['error_data']['details'] : ''));
+  if ($c === 190) {
+    if ($sub === 463 || $sub === 467 || strpos($msg, 'expired') !== false) return 'waverlopen';
+    if (strpos($msg, 'appsecret_proof') !== false) return 'wageheim';
+    return 'wasleutel';
+  }
+  if ($c === 100 && strpos($msg, 'appsecret_proof') !== false) return 'wageheim';
+  if ($c === 133005) return 'wapin';
+  if ($c === 133010) return 'wanietklaar';
+  if (in_array($c, [136024, 2494064, 133006, 133000], true) || strpos($msg, 'already registered') !== false || strpos($msg, 'existing whatsapp') !== false) return 'wagewonewa';
+  if ($c === 131042) return 'wabetaal';
+  if ($c === 131030 || strpos($msg, 'development mode') !== false || strpos($msg, 'not live') !== false || strpos($msg, 'unpublished') !== false) return 'wanietlive';
+  if ($c === 136025 || (strpos($msg, 'display name') !== false && (strpos($msg, 'declined') !== false || strpos($msg, 'rejected') !== false || strpos($msg, 'not approved') !== false))) return 'wanaamaf';
+  if (in_array($c, [130429, 131056, 131048, 80007, 4], true)) return 'wateveel';
+  if (in_array($c, [10, 200, 131005], true) || ($c === 100 && $sub === 33) || strpos($msg, 'different app') !== false || strpos($msg, 'permission') !== false || strpos($msg, 'not authorized') !== false) return 'waandereapp';
+  if (in_array($c, [1, 2, 131000, 131016, 133004], true)) return 'waweg';
+  return $standaard;
+}
+function ak_wa_fout_tekst($fout) { static $T = [
+  'wasleutel'   => 'Deze toegangssleutel werkt niet. Ga in Meta Bedrijfsinstellingen naar System users, kies de systeemgebruiker en tik op Generate token. Kopieer de nieuwe vaste sleutel.',
+  'waverlopen'  => 'Deze toegangssleutel is verlopen of was een tijdelijke sleutel. Ga in Meta Bedrijfsinstellingen naar System users, kies de systeemgebruiker en tik op Generate token voor een nieuwe vaste sleutel.',
+  'waandereapp' => 'Deze sleutel hoort bij een andere app of mist rechten op dit WhatsApp-account. Ga in Meta Bedrijfsinstellingen naar System users, tik op Assign Assets en geef Full control op de juiste app en het WhatsApp-account.',
+  'wageheim'    => 'Dit app-geheim hoort niet bij deze toegangssleutel. Open bij Meta de juiste app, ga naar App settings → Basic, tik op Show bij App secret en kopieer dat geheim.',
+  'wanummer'    => 'Het telefoonnummer-ID en het berichtenaccount-ID horen niet bij elkaar of bij deze sleutel. Open bij Meta WhatsApp → Production setup (of API Setup) en kopieer beide nummers opnieuw.',
+  'wanietklaar' => 'Dit telefoonnummer is bij Meta nog niet aangemeld. Open bij Meta WhatsApp → Production setup, tik op Add phone number en rond de sms- of belcode af.',
+  'wagewonewa'  => 'Dit nummer staat nog op gewone WhatsApp of WhatsApp Business. Open WhatsApp op die telefoon, ga naar Instellingen → Account → Account verwijderen, wacht vijf minuten en tik bij Meta opnieuw op Add phone number.',
+  'wapin'       => 'De pincode van 6 cijfers klopt niet met de pincode die al bij Meta op dit nummer staat. Open WhatsApp Manager → Phone numbers → Settings → Two-step verification, tik op Turn off two-step verification en tik hier opnieuw op Zet aan.',
+  'wabetaal'    => 'Er staat nog geen geldige betaalwijze bij dit WhatsApp-account. Open Meta Business Suite → Billing & payments (of WhatsApp Manager → Add payment method), voeg een betaalwijze toe en probeer het opnieuw.',
+  'wanietlive'  => 'De app bij Meta is nog niet gepubliceerd en staat nog in de teststand. Open je app bij Meta, ga naar Publish (of zet de schakelaar bovenaan van Development naar Live) en tik op Publish.',
+  'wanaamaf'    => 'Meta heeft de weergavenaam van dit nummer afgekeurd. Open WhatsApp Manager → Phone numbers, tik naast de naam op Edit display name, kies een naam die bij Happy Electra past en wacht op goedkeuring.',
+  'wateveel'    => 'Meta krijgt tijdelijk te veel berichten tegelijk of te snel naar hetzelfde nummer. Wacht een paar minuten; bij een volgend bericht gaat het vanzelf weer. Kijk bij aanhouden in WhatsApp Manager → Phone numbers.',
+  'waweg'       => 'Meta (WhatsApp) antwoordt nu niet of heeft een tijdelijke storing. Wacht een paar minuten en probeer het opnieuw.',
+  'waaanmeld'   => 'Meta wil dit nummer nog niet aanmelden. Open bij Meta WhatsApp → Production setup, controleer of het nummer is bevestigd en tik daarna hier opnieuw op Zet aan.',
+  'wakoppel'    => 'Koppelen lukte niet vanzelf. Open bij Meta je app → WhatsApp → Configuration, tik op Edit bij Webhook, vul het adres en de controlecode hieronder in en zet messages aan.'
+]; return isset($T[$fout]) ? $T[$fout] : $T['waweg']; }
 function ak_wa_stuur($s, $v, $p) { // telt elk bericht; boven de grens gaat er niets weg
   $max = ak_wa_max($s); $wie = $v['wa']['wie']; $mag = ak_doe('he_ak_s', function (&$G) use ($max, $wie) { $d = gmdate('Y-m'); if (!isset($G['wam']['d']) || $G['wam']['d'] !== $d) $G['wam'] = ['d' => $d, 'n' => 0];
     if ($G['wam']['n'] >= $max) return ['vol', 0]; $dag = gmdate('Y-m-d'); $x = isset($G['tl'][$wie]) && $G['tl'][$wie]['d'] === $dag ? $G['tl'][$wie] : ['d' => $dag, 'n' => 0, 'w' => 0]; if ($x['w'] >= 80) return ['stil', 0]; $x['w']++; $G['tl'][$wie] = $x;
@@ -34,8 +76,8 @@ function ak_wa_stuur($s, $v, $p) { // telt elk bericht; boven de grens gaat er n
   $r = ak_wa_vraag($s['wa']['t'], $s['wa']['p'] . '/messages', ['messaging_product' => 'whatsapp', 'recipient_type' => 'individual'] + ak_wa_naar($v) + $p);
   if ($r[0] === 200) return true;
   ak_doe('he_ak_s', function (&$G) { if (isset($G['wam']['n']) && $G['wam']['n'] > 0) $G['wam']['n']--; return true; }); // niet verstuurd is niet geteld
-  $c = isset($r[1]['error']['code']) ? (int)$r[1]['error']['code'] : $r[0]; $wat = 'WhatsApp nam een bericht niet aan (melding ' . $c . ')' . ($c === 190 ? '. De sleutel van WhatsApp werkt niet meer' : '') . '.';
-  ak_doe('he_ak', function (&$x) use ($wat) { $x['mis'] = [time(), $wat]; return true; }); he_alarm('akwastuk', 'Ama en Kofi hebben een storing. ' . $wat); return false;
+  $fout = ak_wa_fout_code($r, 'waweg'); $wat = ak_wa_fout_tekst($fout);
+  ak_doe('he_ak', function (&$x) use ($wat) { $x['mis'] = [time(), $wat]; return true; }); he_alarm('akwastuk', 'Ama en Kofi op WhatsApp: ' . $wat); return false;
 }
 function ak_wa_knip($t, $n) { $t = trim((string)$t); return ak_len($t) > $n ? rtrim(ak_kort($t, $n - 1)) . '…' : $t; }
 function ak_wa_knoppen($v) { // geeft [lijst?, [[tekst, code], ..]]
@@ -112,18 +154,41 @@ function ak_wa_lees($u, &$G, $nu) {
 
 /* ---------- aan- en uitzetten, vanaf het dashboard ---------- */
 function ak_wa_proef($t, $p, $b, $a) { // kloppen de vier gegevens? geeft [fout, naam, nummer]
-  if (!preg_match('/^[A-Za-z0-9]{50,600}$/D', $t)) return ['wasleutel', '', '']; if (!preg_match('/^\d{8,25}$/D', $p) || !preg_match('/^\d{8,25}$/D', $b) || $p === $b) return ['wanummer', '', '']; if (!preg_match('/^[0-9a-f]{32}$/D', $a)) return ['wageheim', '', ''];
-  $q = ak_wa_vraag($t, $p . '?fields=display_phone_number,verified_name'); if ($q[0] === 0) return ['waweg', '', '']; $c = isset($q[1]['error']['code']) ? (int)$q[1]['error']['code'] : 0; if ($c === 190) return ['wasleutel', '', '']; if ($q[0] !== 200 || empty($q[1]['display_phone_number'])) return ['wanummer', '', ''];
-  $z = ak_wa_vraag($t, $p . '?fields=id&appsecret_proof=' . hash_hmac('sha256', $t, $a)); if ($z[0] !== 200) return ['wageheim', '', '']; // hoort het geheim bij dezelfde app?
-  $w = ak_wa_vraag($t, $b . '/phone_numbers?fields=id'); $in = false; foreach (isset($w[1]['data']) && is_array($w[1]['data']) ? $w[1]['data'] : [] as $x) if (isset($x['id']) && (string)$x['id'] === $p) $in = true; if (!$in) return ['wanummer', '', ''];
+  if (!preg_match('/^[A-Za-z0-9]{50,600}$/D', $t)) return ['wasleutel', '', ''];
+  if (!preg_match('/^\d{8,25}$/D', $p) || !preg_match('/^\d{8,25}$/D', $b) || $p === $b) return ['wanummer', '', ''];
+  if (!preg_match('/^[0-9a-f]{32}$/D', $a)) return ['wageheim', '', ''];
+  $q = ak_wa_vraag($t, $p . '?fields=display_phone_number,verified_name,name_status,code_verification_status,platform_type');
+  if ($q[0] !== 200) return [ak_wa_fout_code($q, 'wanummer'), '', ''];
+  if (empty($q[1]['display_phone_number'])) return ['wanummer', '', ''];
+  if (isset($q[1]['name_status']) && strtoupper((string)$q[1]['name_status']) === 'DECLINED') return ['wanaamaf', '', ''];
+  if (isset($q[1]['code_verification_status']) && in_array(strtoupper((string)$q[1]['code_verification_status']), ['NOT_VERIFIED', 'EXPIRED'], true)) return ['wanietklaar', '', ''];
+  $z = ak_wa_vraag($t, $p . '?fields=id&appsecret_proof=' . hash_hmac('sha256', $t, $a));
+  if ($z[0] !== 200) { $zf = ak_wa_fout_code($z, 'wageheim'); return [$zf === 'wasleutel' ? 'wageheim' : $zf, '', '']; } // hoort het geheim bij dezelfde app?
+  $w = ak_wa_vraag($t, $b . '/phone_numbers?fields=id');
+  if ($w[0] !== 200) return [ak_wa_fout_code($w, 'waandereapp'), '', ''];
+  $in = false; foreach (isset($w[1]['data']) && is_array($w[1]['data']) ? $w[1]['data'] : [] as $x) if (isset($x['id']) && (string)$x['id'] === $p) $in = true;
+  if (!$in) return ['wanummer', '', ''];
   return ['', ak_kort(isset($q[1]['verified_name']) ? (string)$q[1]['verified_name'] : '', 60), ak_kort((string)$q[1]['display_phone_number'], 25)];
 }
 function ak_wa_aan($s) { // geeft '' of een fout; Meta klopt hierbij meteen aan om te zien of dit adres van ons is
-  $w = $s['wa']; $q = ak_wa_vraag($w['t'], $w['p'] . '?fields=platform_type');
-  if (isset($q[1]['platform_type']) && $q[1]['platform_type'] !== 'CLOUD_API' && empty($w['pin'])) { $pin = str_pad((string)random_int(0, 999999), 6, '0', STR_PAD_LEFT); $r = ak_wa_vraag($w['t'], $w['p'] . '/register', ['messaging_product' => 'whatsapp', 'pin' => $pin], 25); if ($r[0] !== 200) return 'waaanmeld'; ak_doe('he_ak', function (&$x) use ($pin) { $x['wa']['pin'] = $pin; return true; }); }
-  $q = ak_wa_vraag($w['t'], 'app?fields=id'); $app = isset($q[1]['id']) ? (string)$q[1]['id'] : ''; if (!preg_match('/^\d{5,25}$/D', $app)) return 'wakoppel';
-  $r = ak_wa_vraag($app . '|' . $w['a'], $app . '/subscriptions', ['object' => 'whatsapp_business_account', 'callback_url' => 'https://happyelectra.africa/wash/ak_wa.php', 'fields' => 'messages', 'verify_token' => $w['v']], 30); if ($r[0] !== 200 || empty($r[1]['success'])) return 'wakoppel';
-  $r = ak_wa_vraag($w['t'], $w['b'] . '/subscribed_apps', new stdClass, 20); return $r[0] === 200 && !empty($r[1]['success']) ? '' : 'wakoppel';
+  $w = $s['wa']; $q = ak_wa_vraag($w['t'], $w['p'] . '?fields=platform_type,name_status,code_verification_status');
+  if ($q[0] !== 200) return ak_wa_fout_code($q, 'waweg');
+  if (isset($q[1]['name_status']) && strtoupper((string)$q[1]['name_status']) === 'DECLINED') return 'wanaamaf';
+  if (isset($q[1]['code_verification_status']) && in_array(strtoupper((string)$q[1]['code_verification_status']), ['NOT_VERIFIED', 'EXPIRED'], true)) return 'wanietklaar';
+  if (isset($q[1]['platform_type']) && $q[1]['platform_type'] !== 'CLOUD_API' && empty($w['pin'])) {
+    $pin = str_pad((string)random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+    $r = ak_wa_vraag($w['t'], $w['p'] . '/register', ['messaging_product' => 'whatsapp', 'pin' => $pin], 25);
+    if ($r[0] !== 200) return ak_wa_fout_code($r, 'waaanmeld');
+    ak_doe('he_ak', function (&$x) use ($pin) { $x['wa']['pin'] = $pin; return true; });
+  }
+  $q = ak_wa_vraag($w['t'], 'app?fields=id,is_live');
+  if ($q[0] !== 200) return ak_wa_fout_code($q, 'wakoppel');
+  if (isset($q[1]['is_live']) && $q[1]['is_live'] === false) return 'wanietlive';
+  $app = isset($q[1]['id']) ? (string)$q[1]['id'] : ''; if (!preg_match('/^\d{5,25}$/D', $app)) return 'wakoppel';
+  $r = ak_wa_vraag($app . '|' . $w['a'], $app . '/subscriptions', ['object' => 'whatsapp_business_account', 'callback_url' => 'https://happyelectra.africa/wash/ak_wa.php', 'fields' => 'messages', 'verify_token' => $w['v']], 30);
+  if ($r[0] !== 200 || empty($r[1]['success'])) return ak_wa_fout_code($r, 'wakoppel');
+  $r = ak_wa_vraag($w['t'], $w['b'] . '/subscribed_apps', new stdClass, 20);
+  return $r[0] === 200 && !empty($r[1]['success']) ? '' : ak_wa_fout_code($r, 'wakoppel');
 }
 
 /* ---------- hier klopt WhatsApp aan ---------- */
