@@ -388,6 +388,9 @@ def erftip(browser, basis, breed, hoog, taal, stad='kumasi', poging=0):
         if q.locator('.tstart').count():
             fout(plek, 'Erf-bezoek open zonder passende tip')
         taak('DC-T0')
+        # De juiste kaart moet direct na de tik open zijn, vóór scrollen of wachten.
+        if q.locator('.tcompact').filter(has=p.locator('.tcode', has_text=re.compile('DC-T0$'))).locator('.tstart').count() != 1:
+            fout(plek, 'Start ontbreekt direct na de tik op Erf-tip')
         omlaag = "window.scrollTo({top:document.body.scrollHeight,behavior:'instant'})"
         p.evaluate(omlaag)
         q.locator('.tstart').tap(timeout=10000)
