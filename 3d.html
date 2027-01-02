@@ -135,6 +135,7 @@ body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!imp
 #tonkeuze button{min-height:44px;font-size:13px;padding:6px 10px;margin:2px;max-width:100%;white-space:normal}
 #tonkeuze button[aria-pressed=true]{background:#263974;color:white}
 #tonoud{font-weight:bold}
+#tonexpert{border:1px solid currentColor;border-radius:12px;padding:0 12px;text-decoration:none;margin:4px}
 #tonterug:not([hidden]){display:inline-flex;align-items:center;min-height:44px;color:inherit}
 body.bouwspel #tonexpert,body.bouwspel #tonterug{display:none!important}
 #tonkeuze button{height:auto;line-height:1.25}
@@ -143,16 +144,10 @@ body.bouwspel #tonkeuze{font-size:12px;padding:2px}
 </style>
 <section id="tonkeuze" hidden>
  <div id="tonplan"></div>
- <button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button>
+ <button id="erfbeeld" type="button"></button>
  <div><button id="water" type="button"></button><strong id="bron"></strong><div id="druk"></div></div>
  <div id="tonoud" hidden></div><div id="tonput"></div><a id="tonterug"></a> <a id="tonexpert" style="color:inherit;display:inline-flex;align-items:center;min-height:44px" target="_top"></a>
 </section>
-<style>
-#framekeuze{text-align:center;font-size:14px;line-height:1.35;padding:4px 10px}
-#framekeuze button{min-height:44px;height:auto;padding:6px 10px;margin:2px;white-space:normal;max-width:100%}
-#framekeuze button[aria-pressed=true]{background:#263974;color:white}
-</style>
-<section id="framekeuze" hidden><span></span><button type="button"></button><button type="button"></button><div></div></section>
 <section id="uitleg" hidden aria-live="polite"><div id="ul-kop"><b id="ul-titel"></b><span id="ul-tel"></span></div><p id="ul-tekst"></p><label id="ul-schuif"><span id="ul-schuiflbl"></span><input type="range" id="ul-e" min="0" max="100" value="100"></label><div id="ul-voort" aria-hidden="true"><i></i></div><div id="ul-knoppen"><button type="button" id="ul-vorige"></button><button type="button" id="ul-auto"></button><button type="button" id="ul-volgende"></button></div><div id="ul-onder"><button type="button" id="ul-stem"></button><button type="button" id="ul-opnieuw"></button><button type="button" id="ul-echt" aria-pressed="false"></button><button type="button" id="ul-sluit"></button></div></section>
 <div id="bs-bubble" hidden>Top! Nu vliegt de was erdoorheen.</div>
 <div id="bs-panel" hidden><div id="bs-inner"><div id="bs-soundhint"></div><div id="bs-step"></div><div id="bs-cluerow"><div id="bs-pic" hidden></div><div id="bs-clue"></div></div><div id="bs-slots" aria-live="polite"></div><div id="bs-letters"></div><div id="bs-cards" hidden></div><div id="bs-status" aria-live="polite"></div><div id="bs-actions"><button type="button" class="bs-act" id="bs-hint">Tip</button><button type="button" class="bs-act" id="bs-clear">Wis</button><button type="button" class="bs-act primary" id="bs-replay" hidden>Opnieuw bouwen</button><button type="button" class="bs-act" id="bs-ander" hidden>Ander spel spelen</button></div></div></div>
@@ -12270,7 +12265,6 @@ const tonPaneel=document.getElementById("tonkeuze");
 const steuntxt=tonTaal("Vaste steun","Fixed support","Support fixe","Soporte fijo","Nguzo thabiti");
 const doptxt=tonTaal("Vlakke schroefdop","Flat screw cap","Bouchon plat à vis","Tapón plano de rosca","Kifuniko bapa cha skrubu");
 let ontwerp=Q.get("mode")==="bouwspel"?"A":(["A","B","C","D"].includes(Q.get("ontwerp"))?Q.get("ontwerp"):"C");
-const VOLGORDE="CBAD"; // van goedkoop en simpel naar duur en ingewikkeld (02.32)
 let kantelbaar=false, laag=false;
 const origineel=MATEN.filter(r=>r.m==="was"&&!/^Afvoerput/.test(r.nm));
 // Plaats het loopvlak tangentieel aan de ton, ook met afgeronde broncoördinaten.
@@ -12353,6 +12347,7 @@ water.onclick=()=>{
  load("was");
 };
 const helling=Math.atan(.25);
+const huisX=-3400, huisZ=1650;
 function omgeving(){
  erf=new THREE.Group();
  G.add(erf);
@@ -12374,8 +12369,8 @@ function omgeving(){
   const p=muur.geometry.attributes.position;
   for(let i=0;i<p.count;i++)if(p.getY(i)>0)p.setY(i,1000-p.getZ(i)*.25);
  }
- blok("hout2",40,825,-850,660,1650,40);
- blok("geel",300,800,-815,45,45,30);
+ blok("hout2",40,850,-850,1100,1700,40).name="voordeur";
+ blok("geel",500,800,-815,45,45,30);
  blok("hout",1200,1140,-850,860,820,40);
  for(const x of [1000,1400])for(const y of [950,1330])blok("teil2",x,y,-823,360,340,14);
  // Alle hoogtes loodrecht op het dak, vanaf de onderzijde.
@@ -12386,7 +12381,34 @@ function omgeving(){
  for(let x=-560;x<=1960;x+=90)dak("staal",x,27,24,14,1800);
  if(laag)for(const x of [250,1150])dak("zwart",x,54,50,40,850);
  if(!laag)for(const m of erf.children)m.position.z-=1250;
+ if(ontwerp==="C"){
+  // Maten in mm, de ton blijft de oorsprong voor de stappen en de camera.
+  for(const m of erf.children){m.position.x+=huisX;m.position.z+=huisZ;}
+  const pad=blok("beton",huisX+40,-30,3520,1200,60,5500);
+  pad.name="deurpad";
+  const x=vasteDop.x, z=6100;
+  // Open doorsnede langs de buis. De bovenrand van de grond ligt op y=0.
+  const bodem=blok("hout",x,-340,z/2,640,680,z);
+  bodem.material=new THREE.MeshLambertMaterial({color:0xb98d61,transparent:true,opacity:.18,depthWrite:false});
+  const punten=[[x,6,0],[x,-125,0],[x,-205,85],[x,-430,z]].map(([a,b,c])=>new THREE.Vector3(a,b,c));
+  const leiding=new THREE.CurvePath();
+  for(let i=1;i<punten.length;i++)leiding.add(new THREE.LineCurve3(punten[i-1],punten[i]));
+  const buis=vorm(new THREE.TubeGeometry(leiding,180,40,16), "teil2",0,0,0);
+  buis.name="gesloten-afvoer";
+  buis.material=new THREE.MeshLambertMaterial({color:0x087888});
+  const put=rond("beton",x,-510,z,960,940);
+  put.name="gruisput";
+  put.material=bodem.material;
+  const steen=new THREE.IcosahedronGeometry(1,0);
+  for(let i=0;i<100;i++){
+   const a=i*2.4,r=380*Math.sqrt((i%33)/33);
+   const m=vorm(steen,["grijs","beton","staal"][i%3],x+r*Math.cos(a),-885+Math.floor(i/33)*155,z+r*Math.sin(a));
+   m.scale.set(74+i%4*10,82,92);
+   m.rotation.z=a;
+  }
+ }
  if(kraan)return;
+ const vanaf=erf.children.length;
  // Afgesloten voorbeelden, geen productspecificaties.
  rond("beton",-960,100,-280,860,200);
  rond("zwart",-960,800,-280,800,1200);
@@ -12401,6 +12423,12 @@ function omgeving(){
  for(const x of [-270,-140])blok("geel",x,440,850,30,60,45);
  blok("geel",-205,480,850,160,20,45);
  rond("rood",-80,430,850,50,40);
+ if(ontwerp==="C")for(const m of erf.children.slice(vanaf)){
+  m.name="watervoorraad";
+  if(m.position.x===-960){m.position.x+=60;m.position.z-=220;}
+  else if(m.position.x===-530){m.position.x-=120;m.position.z-=130;}
+  else m.position.x-=220;
+ }
 }
 /* Het kastje met sleutel, tijdklok en noodstop, vast op de machine, naast de opening. */
 function bedienKast(){
@@ -12516,30 +12544,7 @@ function bedienKast(){
  g.traverse(o=>{if(o.weg)o.rust=o.position.clone();});
  return g;
 }
-let gebout=Q.get("frame")==="bouten";
-const keuze=document.getElementById("framekeuze"), opties=keuze.querySelectorAll("button");
-keuze.firstElementChild.textContent=tonTaal("Frame","Frame","Cadre","Bastidor","Fremu")+": ";
-opties[0].textContent=tonTaal("Gelast","Welded","Soudé","Soldado","Iliyochomelewa");
-opties[1].textContent=tonTaal("Met bouten","Bolted","Boulonné","Atornillado","Yenye bolti");
-function toonFrame(){
- keuze.hidden=!laag||!!SHOT;
- opties.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===+gebout)));
- keuze.lastElementChild.textContent=gebout
- ?tonTaal("Je bouwt dit frame zonder lassen, met meer onderdelen. Hiervoor hebben we nog geen prijs uitgerekend.","You assemble this frame without welding, using more parts. We have not calculated its cost yet.","Ce cadre se monte sans soudure, avec plus de pièces. Nous n’avons pas encore calculé son coût.","Este bastidor se monta sin soldar, con más piezas. Aún no hemos calculado su coste.","Unaunganisha fremu hii bila kulehemu, kwa vipande zaidi. Bado hatujahesabu gharama yake.")
- :tonTaal("Een lasser maakt dit frame in de werkplaats. Een vakman moet de sterkte nog controleren.","A welder makes this frame in the workshop. A specialist still needs to check its strength.","Un soudeur fabrique ce cadre à l’atelier. Un spécialiste doit encore vérifier sa résistance.","Un soldador fabrica este bastidor en el taller. Un especialista aún debe comprobar su resistencia.","Fundi wa kulehemu hutengeneza fremu hii karakanani. Mtaalamu bado anahitaji kukagua uimara wake.");
-}
-opties.forEach((b,i)=>b.onclick=()=>{
- if(!laag||i===+gebout)return;
- const u=window.__UL, modus=u.modus(), stap=u.huidig(), auto=u.auto(), schuif=document.getElementById("ul-e"), stand=schuif.value;
- u.sluit(true);
- gebout=!!i;
- if(gebout)Q.set("frame","bouten"); else Q.delete("frame");
- try{history.replaceState(null,"","?"+Q+"#was");}catch(_){}
- load("was");
- if(modus)u.open(modus);
- if(modus==="werk"){u.stap(stap); if(!auto)u.pauze();}
- if(modus==="expl"){schuif.value=stand; schuif.dispatchEvent(new Event("input"));}
-});
+const gebout=Q.get("frame")==="bouten";
 Object.assign(namenLaag,{
  rail:tonTaal("Schuine ligger","Inclined rail","Longeron incliné","Larguero inclinado","Boriti iliyoinama"),
  stijl:tonTaal("Staander","Upright","Montant","Poste","Nguzo"),
@@ -12619,12 +12624,14 @@ function laagFrame(c){
   for(const z of [-175,-125,125,175])schuin("rolsteun",-426,16,z,62,30,20);
  }
  if(c)blok("vloer","beton",715,-55,0,1250,110,980);
- blok(c?"binnen":"kast","wit",400,1100,-1010,360,440,160);
+ blok(c?"binnen":"kast","wit",c?-1710:400,1100,c?-560:-1010,360,440,160);
  const paneel=origineel.find(r=>r.nm.startsWith("Zonnepaneel 200"));
  blok("koker","staal",1085,15,-352.5,30,30,55);
  blok("mast","staal",1085,635,-365,30,1210,30);
  for(const y of [1100,1230])blok("bevestiging","zink",1094,y,-365,8,66,8,90,"cil");
- snoer("snoer1",24,[[500,880,-1010],[500,300,-1010],[1110,300,-985],[1110,300,-860],[1110,40,-830],[1110,40,-352],[1110,966,-352],[1130,1000,-400],[1130,1087,-400]]);
+ const voeding=c?[[-1600,880,-560],[-1600,30,-560],[-1600,30,-1350],[1110,30,-1350]]
+                :[[500,880,-1010],[500,300,-1010],[1110,300,-985]];
+ snoer("snoer1",24,[...voeding,[1110,c?30:300,-860],[1110,40,-830],[1110,40,-352],[1110,966,-352],[1130,1000,-400],[1130,1087,-400]]);
  // Bij B liggen de wielen naast elkaar. De afstand tot de tonas is steeds 240 + 75 mm.
  const posities=c?[0]:[-80,80], d=Math.sqrt(315**2-posities[0]**2);
  for(const s of [0,140]){
@@ -12647,61 +12654,58 @@ function laagFrame(c){
   }
   snoer("snoer2",18,[punt(85,416,-200),punt(85,420,z),punt(110,454,z),punt(185,450,z),punt(188,360,z),punt(170,d,z)]);
  }
- snoer("snoer3",20,[[560,1880,-1230],[400,1800,-1100],[400,1300,-1010]]);
+ snoer("snoer3",20,c?[[-2840,2050,0],[-2840,1800,-560],[-1710,1300,-560]]:[[560,1880,-1230],[400,1800,-1100],[400,1300,-1010]]);
  blok("snoerbuis","grijs",1110,40,-610,50,400,50,0,"cil"); delen[delen.length-1].rx=90;
  const h=74+paneel.ly/2;
- delen.push({...paneel,x:700,y:2000+h*Math.cos(helling),z:-11650+h*Math.sin(helling),rx:helling/D2R,rz:0});
+ delen.push({...paneel,x:700+(c?huisX:0),y:2000+h*Math.cos(helling),z:-11650+(c?huisZ:0)+h*Math.sin(helling),rx:helling/D2R,rz:0});
  if(kraan)delen.push(...origineel.filter(kraanDeel));
  return delen;
 }
-const tonKnoppen=tonPaneel.querySelectorAll(":scope > button");
 const ontwerpen=[
  tonTaal("Hoog frame","High frame","Cadre haut","Bastidor alto","Fremu ndefu"),
  tonTaal("Laag frame met twee motoren","Low frame with two motors","Cadre bas à deux moteurs","Bastidor bajo con dos motores","Fremu fupi yenye mota mbili"),
  tonTaal("Laag frame met één motor","Low frame with one motor","Cadre bas à un moteur","Bastidor bajo con un motor","Fremu fupi yenye mota moja"),
  tonTaal("Kantelbare ton","Tilting drum","Tambour basculant","Tambor basculante","Pipa linaloinama")
 ];
-tonKnoppen.forEach((b,i)=>b.textContent=(i+1)+" · "+ontwerpen["ABCD".indexOf(VOLGORDE[i])]);
 const plan=tonTaal("Dit moeten we nog bouwen.","We still need to build this.","Il reste à construire cette machine.","Aún tenemos que construirla.","Bado tunahitaji kujenga mashine hii.");
 const schets=tonTaal("Dit is nog geen bouwtekening.","This is not yet a construction drawing.","Ce dessin ne permet pas encore de construire la machine.","Este dibujo aún no es un plano de construcción.","Huu bado si mchoro wa ujenzi.");
 document.getElementById("tonoud").textContent=tonTaal("Eerst het water aftappen. Een vakman moet rem en borging keuren.","Drain the water first. A specialist must inspect the brake and locking device.","Videz d’abord l’eau. Un spécialiste doit vérifier le frein et le verrouillage.","Primero vacía el agua. Un especialista debe revisar el freno y el bloqueo.","Ondoa maji kwanza. Fundi lazima akague breki na kifaa cha kufunga.");
 document.getElementById("tonput").textContent="→ "+tonTaal("naar de put, minstens 5 meter","to the pit, at least 5 metres","vers le puisard, au moins 5 mètres","al pozo, al menos 5 metros","kuelekea shimoni, angalau mita 5");
-const rang=tonTaal("Van goedkoop en simpel naar duur en ingewikkeld. Wij beginnen met 1.","From cheap and simple to costly and complex. We start with 1.","Du moins cher et plus simple au plus cher et plus complexe. Nous commençons par le 1.","Del más barato y sencillo al más caro y complejo. Empezamos con el 1.","Kuanzia rahisi na nafuu hadi ghali na tata. Tunaanza na 1.");
+const erfbeeld=document.getElementById("erfbeeld");
+erfbeeld.textContent=tonTaal("Bekijk de afvoer onder de grond","See the underground drain","Voir l’évacuation souterraine","Ver el desagüe subterráneo","Angalia bomba la maji taka chini ya ardhi");
+erfbeeld.onclick=()=>{
+ window.__UL.sluit(true);
+ heleMachine();
+ toonErf();
+ view.scrollIntoView({block:"center"});
+};
 function toonTon(k){
  tonPaneel.hidden=k!=="was"||!!SHOT;
  kantelbaar=k==="was"&&ontwerp==="D";
  laag=k==="was"&&(ontwerp==="B"||ontwerp==="C");
- toonFrame();
- document.getElementById("tonplan").textContent=rang+" "+plan+(kantelbaar?"":" "+schets);
- document.getElementById("tonput").hidden=laag;
- if(laag)document.getElementById("tonplan").textContent+=" "+(ontwerp==="B"
-  ?tonTaal("Zes wielen en gewichten onderaan. De knoppen zitten op de machine, de accu staat binnen bij mama.","Six wheels and weights at the base. The controls are on the machine, the battery is inside Mama’s home.","Six roues et des poids à la base. Les commandes sont sur la machine, la batterie est chez maman.","Seis ruedas y pesas en la base. Los mandos están en la máquina, la batería dentro de la casa de mamá.","Magurudumu sita na uzito chini. Vitufe viko kwenye mashine, betri iko ndani ya nyumba ya mama.")
-  :tonTaal("Vier gelagerde steunwielen. Keilbouten in de betonvloer. De knoppen zitten op de machine, de accu staat binnen bij mama.","Four support wheels with bearings. Anchor bolts in the concrete floor. The controls are on the machine, the battery is inside Mama’s home.","Quatre roues sur roulements. Des goujons dans le sol en béton. Les commandes sont sur la machine, la batterie est chez maman.","Cuatro ruedas con rodamientos. Pernos en el suelo de hormigón. Los mandos están en la máquina, la batería dentro de la casa de mamá.","Magurudumu manne yenye fani. Bolti za nanga kwenye sakafu ya zege. Vitufe viko kwenye mashine, betri iko ndani ya nyumba ya mama."));
+ const simpel=ontwerp==="C";
+ erfbeeld.hidden=!simpel;
+ document.getElementById("tonput").hidden=ontwerp==="B";
+ document.getElementById("tonplan").textContent=simpel?tonTaal(
+  "Dit is een tekening. De plek verschilt per erf. Een vakman kijkt het na.",
+  "This is a drawing. The location depends on the yard. A specialist checks it.",
+  "C’est un dessin. L’emplacement dépend de la cour. Un spécialiste le vérifie.",
+  "Es un dibujo. La ubicación depende del terreno. Un especialista la revisa.",
+  "Huu ni mchoro. Mahali hutegemea eneo la nyumba. Fundi anakagua."):
+  ontwerpen["ABCD".indexOf(ontwerp)]+". "+plan+" "+schets;
  const expert=document.getElementById("tonexpert");
- expert.textContent=tonTaal("Help ons kiezen (voor vakmensen)", "Help us choose (for specialists)", "Aidez-nous à choisir (professionnels)", "Ayúdanos a elegir (profesionales)", "Tusaidie kuchagua (kwa wataalamu)");
- expert.href="experts/?lang="+encodeURIComponent(LG3());
+ expert.textContent=tonTaal("Meer ontwerpen, voor vakmensen","More designs for specialists","Autres modèles pour les professionnels","Más diseños para profesionales","Miundo mingine kwa wataalamu");
+ expert.href="experts/?lang="+encodeURIComponent(LG3())+"#ontwerpen";
  const link=document.getElementById("tonterug");
  link.textContent=tonTaal("Bekijk dit ontwerp en de kosten","View this design and its costs","Voir ce modèle et son coût","Ver este diseño y su coste","Angalia muundo huu na gharama zake");
  link.href="scenarios/?"+new URLSearchParams({lang:LG3(),ontwerp,stad:Q.get("stad")||""});
  document.getElementById("tonoud").hidden=!kantelbaar;
- tonKnoppen.forEach((b,i)=>b.setAttribute("aria-pressed",String(VOLGORDE[i]===ontwerp)));
  document.getElementById("uw-btn").hidden=kantelbaar; waterTekst();
 }
-tonKnoppen.forEach((b,i)=>b.onclick=()=>{
- if(!window.__UL||ontwerp===VOLGORDE[i])return;
- const modus=window.__UL.modus();
- window.__UL.sluit(true);
- kraan=false; ontwerp=VOLGORDE[i];
- Q.set("ontwerp",ontwerp);
- try{ history.replaceState(null,"","?"+Q+"#was"); }catch(_){} // binnen het startscherm mag het adres niet veranderen
- load("was");
- if(modus==="expl")window.__UL.open("expl");
- else view.scrollIntoView({block:"start"});
-});
 function load(k){ toonTon(k); try{ var ds=document.getElementById("d3stand"); if(ds){ var dh=window.HE_STAND?window.HE_STAND.label(k):""; ds.innerHTML=dh; ds.hidden=!dh; } }catch(e){} /* 0.372 */ setTimeout(()=>{ if(window.__wp4) window.__wp4(k); },0); if(G) scene.remove(G); if(LAB) scene.remove(LAB); PARTS=[]; ANIM=null; G=new THREE.Group(); LAB=new THREE.Group(); scene.add(G); scene.add(LAB);
  erf=null; const rows=k==="was"?(kantelbaar?origineel:laag?laagFrame(ontwerp==="C"):vasteRijen):MATEN.filter(r=>r.m===k); rows.forEach(r=>{ const o=maak(r); pasHoekAan(o,r); G.add(o); PARTS.push(o); }); if(laag){ const b=bedienKast(); G.add(b); PARTS.push(b); }
  BOX.setFromObject(G); const c=BOX.getCenter(new THREE.Vector3()), s=BOX.getSize(new THREE.Vector3()); /* V75 (30-11-2026): open ingezoomd op de machine zelf; huis, dak, waslijn, kleding, vrouw en (bij de wasmachine) de pers tellen niet mee voor het eerste beeld */ const CTX=/^(Woning|Dak van golfplaat|Dakbalk|Dakpaal|Gevel|Strook|Kabelclip op het dak|Kabelclip op de muur|Montagerail|Zonnepaneel 410|Aansluitdoos|Zonnekabel van het dak|Paal voor de waslijn|Beton rond de buis|Hoekprofiel|Bout M10|Bout M8 × 80 door het hoekprofiel|Bout M8 × 90 klasse 8.8 door de schoor|Waslijn|Ghanese jurk|Wasknijper|T-shirt|Mouw|Schoor van de waslijnpaal|Beton rond de voet van de schoor|Vrouw|Eigen wasteil)/; const CTXW=/^(Staander van de pers|Beton rond de twee buizen|Afstandsbus tussen|Bout vork|Scharnierpen|Opvangbak|Emmer met gaatjes|Natte was|Persschijf|Losse ronde kop|Tussenblok|Stamper|Schuine kop|Persarm|Handgreep|Afvoerput|Waterpunt|Kraan|Slang|Voorweekbak|Deksel$|Emmer 10 L|Pluiszeefje)/; const FB=new THREE.Box3(); rows.forEach((r,i)=>{ const nm=String(r.nm||''); if(CTX.test(nm)||r.wp||nm.indexOf('Atelier-muur')===0||nm.indexOf('Uitgangskabel poort')===0) return; if(k==='was'&&CTXW.test(nm)) return; FB.expandByObject(PARTS[i]); }); if(k==='naai'){ FB.expandByPoint(new THREE.Vector3(-1370,0,-520)); FB.expandByPoint(new THREE.Vector3(130,2300,-400)); } if(!/^(pers|was|naai|kist|tap)$/.test(k)) FB.makeEmpty(); const fc=FB.isEmpty()?c:FB.getCenter(new THREE.Vector3()), fs=FB.isEmpty()?s:FB.getSize(new THREE.Vector3()), big=Math.max(fs.x,fs.y*1.3,fs.z);
- if(k==="was"&&!BOUW){omgeving();fc.set(400,900,-10500); } if(k==='naai'){ fc.x-=110; fc.y+=20; } tgt.copy(fc); window.__c0=fc.clone(); R=FB.isEmpty()?big*1.35:big*({pers:1.45,was:1.3,naai:2.2,kist:2.3,tap:2.3}[k]||1.35); if(erf)R=Math.max(7350,7200/cam.aspect); window.__R0=R; th=(k==='kist'?-0.4:(k==='naai'?0.14:-0.85)); ph=(k==='naai'?1.24:1.08); if(erf){th=-0.28;ph=1.14;} window.__th0=th; window.__ph0=ph; { const vis=grid.visible; scene.remove(grid); const gx=Math.ceil((s.x+300)/200)*200, gz=Math.ceil((s.z+300)/200)*200; grid=mkGrid(gx,gz); grid.visible=vis; scene.add(grid); } grid.position.set(c.x,laag?-2:0,c.z); const lk=big/2600;
+ if(k==="was"&&!BOUW){omgeving();if(ontwerp==="C")fc.set(-1150,920,-10000);else fc.set(400,900,-10500); } if(k==='naai'){ fc.x-=110; fc.y+=20; } tgt.copy(fc); window.__c0=fc.clone(); R=FB.isEmpty()?big*1.35:big*({pers:1.45,was:1.3,naai:2.2,kist:2.3,tap:2.3}[k]||1.35); if(erf)R=ontwerp==="C"?Math.max(8000,11200/cam.aspect):Math.max(7350,7200/cam.aspect); window.__R0=R; th=(k==='kist'?-0.4:(k==='naai'?0.14:-0.85)); ph=(k==='naai'?1.24:1.08); if(erf){th=ontwerp==="C"?.46:-.28;ph=1.14;} window.__th0=th; window.__ph0=ph; { const vis=grid.visible; scene.remove(grid); const gx=Math.ceil((s.x+300)/200)*200, gz=Math.ceil((s.z+300)/200)*200; grid=mkGrid(gx,gz); grid.visible=vis; scene.add(grid); } grid.position.set(c.x,laag?-2:0,c.z); const lk=big/2600;
  let li=0; const LM=new THREE.LineBasicMaterial({color:0x2a3a8f,depthTest:false}); /* 1.00: labels ruim buiten de machine plaatsen zodat ze geen onderdelen afdekken */
  const topY=(k==='naai'?1680:(FB.isEmpty()?BOX.max.y:FB.max.y));
  const outR=Math.max(fs.x,fs.z)*0.62+180*Math.max(.45,lk);
@@ -13101,7 +13105,7 @@ if(!BOUW && !SHOT) (function(){
   const DOEL=new V3(1190,1160,-10000); let hoek=0, vorig=nuT();
   W={g,i:0,t0:0,last:nuT(),vast:null,ST,kook:1,b:{i:0,u:0},zet:(S)=>{ const nu=nuT(), dt=Math.min(.06,(nu-vorig)/1000); vorig=nu; const i=S.i,u=S.u, sp=i===4?deel(u,.75,1):i===5?1:i===6?1-deel(u,.42,.9):0; hoek+=sp*dt*4.9;
    q.setFromAxisAngle(as,hoek); ton.forEach(t=>{ t[0].position.copy(t[1]).sub(mid).applyQuaternion(q).add(mid); t[0].quaternion.copy(q).multiply(t[2]); }); const qw=new THREE.Quaternion().setFromAxisAngle(as,-hoek*3.2); wiel.forEach(w=>w[0].quaternion.copy(qw).multiply(w[1]));
-   const onder=i>=9&&i<=11; if(erf) erf.visible=!onder;
+   const onder=i>=9&&i<=11; if(erf) erf.visible=ontwerp==="C"||!onder;
    let V=i===0?0:i<11?35:i===11?35*(1-u):0; const giet=i===1&&!kraan; golf.visible=false; emmers.forEach((e,n)=>{ e.visible=e.nr.visible=giet; if(!giet) return; const f=Math.min(1,Math.max(0,u*4.3-n)), op=deel(f,.02,.3)-deel(f,.8,.98), kiep=deel(f,.3,.46)-deel(f,.72,.82), leeg=deel(f,.42,.72);
     e.position.lerpVectors(e.rust,DOEL,op); e.position.y+=Math.sin(Math.PI*op)*130; e.rotation.z=kiep*1.9; e.water.visible=f<.42; e.nr.visible=f<.05||f>.95; if(e.nr.material) e.nr.material.opacity=f>.95?.35:1; if(f>.44&&f<.72) golf.visible=true; V=n===0?LIT[0]*leeg:V+LIT[n]*leeg; });
    if(i===1&&kraan) V=35*deel(u,.1,.9); wat.visible=opp.visible=V>.4; if(V>.4){ const Y=mid.y+waterHoogtes[Math.min(MN-1,Math.floor(V/VT*MN))]; vlak.constant=Y; waterVlakZet(spiegel,Y,mid); } tr.visible=buis.visible=onder; if(onder&&i===9){ const o=(deel(u,0,.6)-1)*tr.userData.inschuiven; tr.position.x=vasteDop.x+o; buis.position.x=vasteDop.x+o; } else { tr.position.x=buis.position.x=vasteDop.x; }
@@ -13870,7 +13874,18 @@ if(BOUW && !SHOT){
  resetBoard(); startRound(); toonStart();
  window.__BS={game:()=>game,icon:()=>GAMES[game].icons[curStep],step:()=>curStep,total:()=>STEPS.length,word:()=>curStep<STEPS.length?BS_WORDS[curStep][0]:"",inst:()=>INSTS[instIdx],womanShown:()=>womanShown,skipToEnd:()=>{ anim=null; STEPS.forEach(st=>st.items.forEach(it=>{ it.o.visible=true; it.o.position.copy(it.origPos); it.o.rotation.copy(it.origRot); it.o.scale.copy(it.origScale); })); curStep=STEPS.length; startRound(); }};
 }
-if(SHOT){ LAB.visible=Q.get("lab")==="1"; grid.visible=false; const v=Q.get("v"); if(v==="zij"){th=0;ph=Math.PI/2;} else if(v==="boven"){th=0;ph=0.06;} else if(v==="voor"){th=-Math.PI/2;ph=Math.PI/2;} }
+function toonErf(){
+ tgt.set(-1200,450,-7550); R=Math.max(14600,17300/cam.aspect);
+ th=1.06; ph=1.02;
+}
+if(SHOT){
+ const v=Q.get("v"), buiten=ontwerp==="C"&&SHOT==="was";
+ if(buiten&&v)toonErf();
+ LAB.visible=Q.get("lab")==="1"; grid.visible=false;
+ if(v==="zij"){th=buiten?Math.PI/2:0;ph=buiten?1.38:Math.PI/2;}
+ else if(v==="boven"){th=0;ph=0.06;}
+ else if(v==="voor"){th=buiten?0:-Math.PI/2;ph=buiten?1.36:Math.PI/2;}
+}
 /* 0.298: Namen tonen op telefoon en tablet: elk naamkaartje blijft binnen beeld en leesbaar; bovenste onderdelen boven, onderste onder */
 const _lv=new THREE.Vector3();
 function namenSmal(){
