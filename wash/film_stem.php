@@ -103,7 +103,7 @@ function film_stem_status($film = 'wasmachine') {
 
 function film_stem_pcm_naar_mp3($pcm, $sampleRate = 24000) {
   // Gebruik ffmpeg als het op de server staat: 24 kbps mono mp3 + 0,4 s rustige pauze aan het eind.
-  $ffmpeg = trim((string)@shell_exec('command -v ffmpeg 2>/dev/null'));
+  $ffmpeg = function_exists('shell_exec') ? trim((string)@shell_exec('command -v ffmpeg 2>/dev/null')) : '';
   if ($ffmpeg !== '' && function_exists('proc_open')) {
     $cmd = sprintf('%s -hide_banner -loglevel error -f s16le -ar %d -ac 1 -i pipe:0 -af apad=pad_dur=0.4 -codec:a libmp3lame -b:a 24k -f mp3 pipe:1', escapeshellarg($ffmpeg), (int)$sampleRate);
     $proc = @proc_open($cmd, [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
