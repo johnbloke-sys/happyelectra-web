@@ -82,6 +82,9 @@ body.uitleg #view{height:50vh;min-height:300px}body.uitleg.expl #view{height:60v
 body.bouwspel header,body.bouwspel #navwrap,body.bouwspel #d3stand,body.bouwspel #info,body.bouwspel .bar,body.bouwspel #partlistwrap,body.bouwspel #titel,body.bouwspel #tekst,body.bouwspel #controle,body.bouwspel .sm{display:none!important}
 body.bouwspel{position:relative}
 body.bouwspel #view{flex:1 1 auto!important;width:100%!important;height:auto!important;min-height:200px!important;margin:0!important;border:0!important;border-radius:0!important;grid-column:auto!important;grid-row:auto!important;position:relative}
+body.wasfilm header,body.wasfilm #navwrap,body.wasfilm #d3stand,body.wasfilm #info,body.wasfilm #wasbar,body.wasfilm .bar,body.wasfilm #partlistwrap,body.wasfilm #uitleg,body.wasfilm #persbar,body.wasfilm #tonkeuze,body.wasfilm #controle,body.wasfilm .sm,body.wasfilm #d3crumb{display:none!important}
+body.wasfilm,body.wasfilm html{overflow:hidden!important;background:transparent!important}
+body.wasfilm #view{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;margin:0!important;border:0!important;border-radius:0!important}
 #bs-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:6px 10px;background:#eef3fc;border-bottom:2px solid #2a78d6;flex:0 0 auto}
 #bs-top .bs-title{font-weight:800;font-size:15.5px;color:#1d2433;display:flex;align-items:center;gap:8px}
 #bs-prog{font-size:13.5px;font-weight:700;color:#2a78d6;background:#fff;border:1.5px solid #2a78d6;border-radius:999px;padding:3px 10px;white-space:nowrap}
@@ -12870,7 +12873,7 @@ if(!BOUW && !SHOT) (function(){
  window.addEventListener("message",e=>{ if(e&&e.data&&e.data.type==="he-stop-audio") pauze(); }); document.addEventListener("visibilitychange",()=>{ if(document.hidden) pauze(); });
  function autoTik(){ if(!W) return; const s=W.ST[W.i], el=nuT()-W.t0; $("ul-voort").firstChild.style.width=((W.i+Math.min(1,el/s.d/1000))/W.ST.length*100).toFixed(1)+"%"; if(!W.auto||W.vast!=null) return; if(el<Math.max(s.d*1000+900,s.tx.split(" ").length*(stem?230:330)+900)) return; let sp=false; try{ sp=stem&&speechSynthesis.speaking; }catch(_){} if(sp&&el<s.d*1000+25000) return; if(W.i<W.ST.length-1) zetStap(W.i+1); else { W.auto=false; autoUI(); } }
  window.__UL={huidig:()=>W&&W.i,pauze,laden:k=>{ if(modus){ zeg(""); door(); meld(false); oud=null; [EX,W].forEach(x=>{ if(x&&x.g) scene.remove(x.g); }); EX=W=null; document.body.classList.remove("uitleg","expl","werk"); modus=null; $("uitleg").hidden=true; } machine=k; films(k); knopTekst(); }, hlUit, hlAan, modus:()=>modus, laag:()=>EX?Math.min(0,...EX.it.map(x=>new THREE.Box3().setFromObject(x.p).min.y-(x.p.position.y-x.b.y)+x.o.y)):0, stap:i=>zetStap(i), open, sluit, n:()=>W?W.ST.length:STAP.length, auto:()=>W&&W.auto, zet:(i,u)=>{ zetStap(i); W.vast=u; }};
- function films(k){ $("wasbar").hidden=false; $("wf-btn").hidden=true; /* film wacht op verbetering: kast vast aan de machine en echte 3D */ $("ue-btn").hidden=!/^(was|pers|naai)$/.test(k); } films(machine);
+ function films(k){ $("wasbar").hidden=false; $("wf-btn").hidden=(k!=="was"); $("ue-btn").hidden=!/^(was|pers|naai)$/.test(k); } films(machine);
 
  /* ---------- uit elkaar ---------- */
  const C0=new V3(590,1000,-10000), WG=new V3(700,480,-10000);
@@ -13123,6 +13126,244 @@ if(!BOUW && !SHOT) (function(){
     m.position.set(lerp(1330,x,k),lerp(820+n*12,y,k)+Math.sin(k*Math.PI)*190,lerp(-9700+n*45,z,k)); m.visible=!(i===0&&in1<=0&&u<.02&&n>0)||i===0; });
    straal.visible=(i===1&&kraan&&u>.1&&u<.92)||(i===11&&u<.95); if(i===1){ straal.scale.y=330; straal.position.set(930,1000,-10000); } else if(i===11){ straal.scale.y=130; straal.position.set(vasteDop.x,285,-10000); } }};
   zetStap(0); }
+
+ /* ---------- 149: Echte 3D-film van de wasmachine (?wasfilm=1), op hetzelfde 3D-model met kast vast aan de machine en rustige mensen ---------- */
+ if(new URLSearchParams(location.search).get("wasfilm")==="1"){
+  document.body.classList.add("wasfilm");
+  const thP=new URLSearchParams(location.search).get("theme");
+  if(thP==="dark") scene.background=new THREE.Color(0x1b2434);
+  if(LAB) LAB.visible=false; if(grid) grid.visible=false;
+  const fg=new THREE.Group(); scene.add(fg);
+  const lam=(c,o)=>new THREE.MeshLambertMaterial(Object.assign({color:c},o||{})), as=new V3(Math.cos(Math.PI/6),.5,0), mid=new V3(639,722.5,-10000), q=new THREE.Quaternion();
+  const kast=vind(/^bedien$/)[0], motor=vind(/^(aandrijving|motor|spatkap)/)[0];
+  const tonP=PARTS.filter(p=>/^(Ton 120|PVC-rib|Deksel van de ton|Klemring)/.test(nm(p))).map(p=>[p,p.position.clone(),p.quaternion.clone()]);
+  const wielP=PARTS.filter(p=>/^(wiel$|aandrijving$|Steunwiel Ø|Wiegarm: frictiewiel)/.test(nm(p))).map(p=>[p,p.quaternion.clone()]);
+  const dopP=vind(/^Vlakke schroefdop/).map(p=>[p,p.position.clone()]);
+  const tonMesh=vind(/^Ton 120/), tonOrigMat=tonMesh.map(p=>p.material);
+  const tonGlas=new THREE.MeshLambertMaterial({color:0x2b6cb8,transparent:true,opacity:.36,side:THREE.DoubleSide,depthWrite:false});
+
+  // Rustige volwassen 3D-mens (stijl van de andere films)
+  function maakMens(shirt,broek,huid,lasbril){
+   const m=new THREE.Group(), sh=lam(shirt), br=lam(broek), hd=lam(huid||0x6d4c3d), hr=lam(0x1f1b18);
+   const add=(geo,mat,x,y,z,rx,ry,rz)=>{ const o=new THREE.Mesh(geo,mat); o.position.set(x,y,z); if(rx)o.rotation.x=rx; if(ry)o.rotation.y=ry; if(rz)o.rotation.z=rz; m.add(o); return o; };
+   add(new THREE.CylinderGeometry(72,62,760,12),br,-85,380,0); add(new THREE.CylinderGeometry(72,62,760,12),br,85,380,0);
+   add(new THREE.CylinderGeometry(165,140,560,14),sh,0,1040,0);
+   add(new THREE.SphereGeometry(118,16,12),hd,0,1470,0);
+   add(new THREE.SphereGeometry(121,14,10,0,Math.PI*2,0,Math.PI*.55),hr,0,1485,-8);
+   const armL=add(new THREE.CylinderGeometry(48,42,460,10),sh,-205,1030,50,.35,0,.18);
+   const armR=add(new THREE.CylinderGeometry(48,42,460,10),sh,205,1030,50,.35,0,-.18);
+   if(lasbril){ add(new THREE.BoxGeometry(190,150,45),lam(0x1d232a),0,1470,115); add(new THREE.BoxGeometry(120,42,10),lam(0x2d6a4f),0,1485,140); }
+   m.armL=armL; m.armR=armR; fg.add(m); return m;
+  }
+  const mens1=maakMens(0x2a6f97,0x2d3748,0x7c5540,false);
+  const mens2=maakMens(0xc8553d,0x2b2d42,0x634133,false);
+  const lasser=maakMens(0x3a506b,0x1c2541,0x6d4c3d,true);
+
+  // Handwas-teil (zin 1 & 5)
+  const teil=new THREE.Group();
+  const tw=new THREE.Mesh(new THREE.CylinderGeometry(270,210,220,24,1,true),lam(0xc94b3b,{side:THREE.DoubleSide})); tw.position.y=110; teil.add(tw);
+  const tb=new THREE.Mesh(new THREE.CircleGeometry(210,24),lam(0xc94b3b,{side:THREE.DoubleSide})); tb.rotation.x=Math.PI/2; tb.position.y=2; teil.add(tb);
+  const twat=new THREE.Mesh(new THREE.CircleGeometry(250,24),lam(0x3fa7e0)); twat.rotation.x=-Math.PI/2; twat.position.y=170; teil.add(twat);
+  fg.add(teil);
+
+  // Werkbank + stalen buis + zaag (zin 7)
+  const werkbank=new THREE.Group();
+  const wb=new THREE.Mesh(new THREE.BoxGeometry(1300,70,580),lam(0x8c6239)); wb.position.set(650,820,-9950); werkbank.add(wb);
+  [[80,400,-9720],[1220,400,-9720],[80,400,-10180],[1220,400,-10180]].forEach(p=>{ const l=new THREE.Mesh(new THREE.BoxGeometry(70,800,70),lam(0x6c4a2a)); l.position.set(...p); werkbank.add(l); });
+  const buisStaal=new THREE.Mesh(new THREE.BoxGeometry(1050,36,36),lam(0x707b8a)); buisStaal.position.set(650,873,-9950); werkbank.add(buisStaal);
+  const zaag=new THREE.Group();
+  const zBlad=new THREE.Mesh(new THREE.BoxGeometry(360,36,6),lam(0xcbd3dc)); zaag.add(zBlad);
+  const zGreep=new THREE.Mesh(new THREE.BoxGeometry(90,90,26),lam(0xe9b949)); zGreep.position.set(215,10,0); zaag.add(zGreep);
+  zaag.position.set(700,920,-9920); werkbank.add(zaag); fg.add(werkbank);
+
+  // Lasvonken (zin 8)
+  const vonken=new THREE.Group();
+  for(let i=0;i<14;i++){ const v=new THREE.Mesh(new THREE.SphereGeometry(12,6,6),new THREE.MeshBasicMaterial({color:i%2?0xfff3a1:0xff9f1c})); vonken.add(v); }
+  fg.add(vonken);
+
+  // Water + schuim STRIKT IN DE TON (met clipping plane)
+  ren.localClippingEnabled=true;
+  const vlak=new THREE.Plane(new V3(0,-1,0),0);
+  const wat=new THREE.Mesh(new THREE.CylinderGeometry(RT-4,RT-4,HT-20,36),new THREE.MeshLambertMaterial({color:0x3fa7e0,transparent:true,opacity:.55,side:THREE.DoubleSide,clippingPlanes:[vlak],depthWrite:false}));
+  wat.position.copy(mid); wat.rotation.z=rad-Math.PI/2; fg.add(wat);
+  const spiegel=waterVlakGeom(), opp=new THREE.Mesh(spiegel,new THREE.MeshBasicMaterial({color:0x8fd0f2,transparent:true,opacity:.72,side:THREE.DoubleSide,depthWrite:false})); opp.frustumCulled=false; fg.add(opp);
+  const schuim=new THREE.Group();
+  for(let i=0;i<14;i++){ const b=new THREE.Mesh(new THREE.SphereGeometry(24+(i%3)*7,10,8),lam(0xf8fbff)); schuim.add(b); }
+  fg.add(schuim);
+
+  // Wasgoed in de ton
+  const wasKl=[0xc0392b,0x2e86c1,0xf1c40f,0xffffff,0x27ae60,0x8e44ad,0xe67e22];
+  const was=wasKl.map((c,i)=>{ const m=new THREE.Mesh(new THREE.SphereGeometry(56,10,8),lam(c)); m.scale.set(1.15,.5,.9); fg.add(m); return m; });
+
+  // Emmer aan de +Z-kant (nooit voor het kastje bedien op z=-10400!)
+  const emmer=new THREE.Group();
+  const ew=new THREE.Mesh(new THREE.CylinderGeometry(135,102,250,24,1,true),lam(0xf2c200,{side:THREE.DoubleSide})); emmer.add(ew);
+  const eb=new THREE.Mesh(new THREE.CircleGeometry(102,24),lam(0xf2c200,{side:THREE.DoubleSide})); eb.rotation.x=Math.PI/2; eb.position.y=-124; emmer.add(eb);
+  const straal=new THREE.Mesh(new THREE.CylinderGeometry(15,15,240,10),lam(0x5dade2,{transparent:true,opacity:.85})); fg.add(straal);
+  fg.add(emmer);
+
+  // Trechter + afvoerbuis onder de vlakke schroefdop (vasteDop.x, ver weg van de motor)
+  const tr=new THREE.Mesh(new THREE.CylinderGeometry(78,22,110,24,1,true),lam(0xf39c12,{side:THREE.DoubleSide}));
+  tr.position.set(vasteDop.x,205,-10000); fg.add(tr);
+  const buis=new THREE.Mesh(new THREE.CylinderGeometry(20,20,144,16),lam(0x7f8c8d));
+  buis.position.set(vasteDop.x,78,-10000); fg.add(buis);
+
+  // Blokkeerwig bij stilstaande ton (zin 19-21)
+  const blokWig=new THREE.Mesh(new THREE.BoxGeometry(90,55,140),lam(0xe9b949));
+  blokWig.position.set(340,260,-10000); fg.add(blokWig);
+
+  // Lange grijper vanaf +Z-zijde (z=-9760) naar de ton-opening (nooit door bedien op z=-10400!)
+  const grijper=new THREE.Group();
+  const gSteel=new THREE.Mesh(new THREE.CylinderGeometry(10,10,640,10),lam(0x7f8c8d)); gSteel.rotation.z=Math.PI/2; grijper.add(gSteel);
+  const gSok=new THREE.Mesh(new THREE.SphereGeometry(36,10,8),lam(0xe76f51)); gSok.position.set(-325,0,0); grijper.add(gSok);
+  fg.add(grijper);
+
+  // 21 verschillende camerastanden voor elke zin (x,y,z,R,th,ph)
+  const CAMS=[
+   [1500,820,-9400,3500,0.45,1.18],  // 1: John + handwas-teil op het erf
+   [760,760,-10020,2350,0.82,1.15],  // 2: Close 3/4 heldenbeeld wasmachine
+   [1100,820,-9600,4800,0.55,1.02],  // 3: Hoog totaaloverzicht erf + huis (ontwerp)
+   [720,460,-10020,1650,1.25,1.28],  // 4: Close-up gelast/gebout frame + watercontainers
+   [1150,820,-9820,3300,0.72,1.14],  // 5: Ondernemer bij kastje + klant met teil
+   [920,620,-8200,6200,0.32,1.08],   // 6: Breed overzicht huis, machine, afvoer naar put
+   [680,920,-9850,2750,0.55,1.16],   // 7: Werkbank + buizen zagen + bouwer
+   [720,620,-10050,2950,0.62,1.16],  // 8: Lasser met lasbril + lasvonken op frame
+   [680,540,-10000,2050,1.08,1.22],  // 9: Frame + 4 steunwielen + rollen/aanslagen
+   [620,940,-10000,1450,0.45,1.12],  // 10: Close-up motor hoog langs de ton + spatkap
+   [660,740,-10000,2050,0.62,1.16],  // 11: Blauwe ton doorzichtig + 3 ribben + vlakke dop
+   [1140,1165,-10380,980,1.22,1.42], // 12: Close-up kastje vast aan machine + vrije noodstop
+   [120,1080,-9900,4200,0.45,1.08],  // 13: Zonnepaneel op dak + accu binnen + snoer
+   [760,420,-7400,5600,0.22,1.14],   // 14: Dichte buis onder de grond naar put met gruis
+   [1060,820,-9860,2850,0.78,1.15],  // 15: Max 5 kg was + 35 L water met emmer (niet voor kast)
+   [1100,1120,-10320,1350,1.18,1.35],// 16: Zeep + klep open + sleutel omdraaien
+   [780,780,-10000,2550,0.75,1.16],  // 17: Tijdklok 12 min + ton draait + water/schuim IN ton
+   [1140,1150,-10380,950,1.25,1.42], // 18: Rode noodstop ingedrukt -> ton stopt direct
+   [1020,860,-10180,2250,0.92,1.22], // 19: Eerst sleutel uit/eruit -> stil -> blokkeren
+   [530,300,-10000,1450,0.65,1.36],  // 20: Trechter onder vlakke dop (weg van motor) + afvoer
+   [1120,860,-9850,2450,0.72,1.18]   // 21: Was in kleine delen + grijper (niet door kast)
+  ];
+
+  function zetParts(idx){
+   const isFrame=n=>/^(rail|stijl|dwars|mast|bout|plaat|hoek|knoop)/i.test(n);
+   const isWiel=n=>/^(wiel|Steunwiel|rol|aanslag)/i.test(n);
+   const isMotor=n=>/^(aandrijving|motor|spatkap)/i.test(n);
+   const isTon=n=>/^(Ton 120|PVC-rib|Deksel van de ton|Klemring|Vlakke schroefdop)/i.test(n);
+   const isKast=n=>/^(bedien|snoer|binnen|kast)/i.test(n);
+   PARTS.forEach(p=>{
+    const n=nm(p);
+    if(idx===0||idx===6){ p.visible=false; return; }
+    if(idx===7){ p.visible=isFrame(n); return; }
+    if(idx===8){ p.visible=isFrame(n)||isWiel(n); return; }
+    if(idx===9){ p.visible=isFrame(n)||isWiel(n)||isMotor(n)||isTon(n); return; }
+    if(idx===10){ p.visible=isFrame(n)||isWiel(n)||isMotor(n)||isTon(n); return; }
+    p.visible=true;
+   });
+   if(erf) erf.visible=(idx!==6&&idx!==7&&idx!==8&&idx!==9&&idx!==10&&idx!==11&&idx!==19);
+  }
+
+  let curIdx=0, curU=0.5;
+  function zetScene(idx,u){
+   curIdx=Math.max(0,Math.min(20,idx|0)); curU=Math.max(0,Math.min(1,+u||0));
+   zetParts(curIdx);
+   const c=CAMS[curIdx];
+   tgt.set(c[0],c[1],c[2]); R=c[3]*(cam.aspect<1?Math.min(1.75,0.95/cam.aspect):1); th=c[4]; ph=c[5]; camG=null;
+
+   // Doorzichtige ton bij ribben/water/schuim (zin 11, 15, 16, 17, 18, 19, 20)
+   const doorzichtig=(curIdx===10||(curIdx>=14&&curIdx<=19));
+   tonMesh.forEach((p,k)=>{ p.material=doorzichtig?tonGlas:tonOrigMat[k]; });
+
+   // Draaihoek ton + wielen
+   const hoek=(curIdx===1||curIdx===4||curIdx===10)?curU*2.4:(curIdx===16)?curU*6.5:0;
+   q.setFromAxisAngle(as,hoek);
+   tonP.forEach(t=>{ t[0].position.copy(t[1]).sub(mid).applyQuaternion(q).add(mid); t[0].quaternion.copy(q).multiply(t[2]); });
+   const qw=new THREE.Quaternion().setFromAxisAngle(as,-hoek*3.2);
+   wielP.forEach(w=>w[0].quaternion.copy(qw).multiply(w[1]));
+
+   // Kastje stand (sleutel/klep/noodstop)
+   if(kast&&kast.stand){
+    if(curIdx===11) kast.stand(3,curU,deel);
+    else if(curIdx===15) kast.stand(3,curU,deel);
+    else if(curIdx===16) kast.stand(4,curU,deel);
+    else if(curIdx===17) kast.stand(6,curU,deel);
+    else if(curIdx===18) kast.stand(7,curU,deel);
+    else kast.stand(0,0,deel);
+   }
+
+   // Mensen (nooit voor de camera of in de teil!)
+   mens1.visible=mens2.visible=lasser.visible=false;
+   if(curIdx===0){ mens1.visible=true; mens1.position.set(1920,0,-9650); mens1.rotation.y=-0.6; mens2.visible=true; mens2.position.set(1050,0,-9650); mens2.rotation.y=0.6; }
+   else if(curIdx===4){ mens1.visible=true; mens1.position.set(1520,0,-10450); mens1.rotation.y=-1.4; mens2.visible=true; mens2.position.set(1920,0,-9650); mens2.rotation.y=-2.2; }
+   else if(curIdx===6){ mens1.visible=true; mens1.position.set(700,0,-10380); mens1.rotation.y=0; mens1.armR.rotation.x=0.6+Math.sin(curU*14)*0.3; }
+   else if(curIdx===7){ lasser.visible=true; lasser.position.set(960,0,-10480); lasser.rotation.y=0.2; }
+   else if(curIdx===12){ mens1.visible=true; mens1.position.set(1620,0,-10200); mens1.rotation.y=-1.6; }
+   else if(curIdx>=14&&curIdx<=20){ mens1.visible=true; mens1.position.set(1750,0,-9720); mens1.rotation.y=-1.8; }
+
+   // Teil (voor de mensen, niet onder hun voeten)
+   teil.visible=(curIdx===0||curIdx===4);
+   teil.position.set(curIdx===0?1480:1660,0,curIdx===0?-9200:-9380);
+
+   // Werkbank & zaag
+   werkbank.visible=(curIdx===6);
+   if(werkbank.visible) zaag.position.x=640+Math.sin(curU*16)*75;
+
+   // Lasvonken
+   vonken.visible=(curIdx===7);
+   if(vonken.visible) vonken.children.forEach((v,i)=>{ const a=curU*12+i*.5, r=30+((curU*240+i*19)%140); v.position.set(820+Math.cos(a)*r,420+Math.sin(a)*r,-9840+Math.sin(i)*40); });
+
+   // Water & schuim STRIKT IN DE TON
+   const V=curIdx===14?35*curU:(curIdx>=15&&curIdx<=18)?35:(curIdx===19)?35*(1-curU*.85):0;
+   wat.visible=opp.visible=V>1;
+   if(wat.visible){ const Y=mid.y+waterHoogtes[Math.min(MN-1,Math.floor(V/VT*MN))]; vlak.constant=Y; waterVlakZet(spiegel,Y,mid); }
+   schuim.visible=(curIdx===15||curIdx===16||curIdx===17||curIdx===18);
+   if(schuim.visible){
+    const Ys=mid.y+waterHoogtes[Math.min(MN-1,Math.floor(35/VT*MN))]+10;
+    schuim.children.forEach((b,i)=>{ const ang=hoek*1.2+i*.46, rr=50+(i%4)*32; b.position.set(mid.x-40+(i%5-2)*55,Ys+Math.sin(ang)*14,mid.z+Math.cos(ang)*rr); });
+   }
+
+   // Wasgoed in ton
+   const toonWas=(curIdx>=14&&curIdx<=20);
+   was.forEach((m,n)=>{ m.visible=toonWas&&(curIdx<20||n===6);
+    const a=hoek*.8+n*.9, r=105, binX=470+n*52;
+    m.position.set(binX,mid.y+(binX-mid.x)*Math.tan(Math.PI/6)+Math.cos(Math.PI/6)*Math.sin(a)*r*0.5,mid.z+Math.cos(a)*r*0.7);
+   });
+
+   // Emmer aan +Z-kant (z=-9620), ver van bedien (z=-10400)
+   emmer.visible=(curIdx===14); straal.visible=(curIdx===14&&curU>.25)||(curIdx===19&&curU<.85);
+   if(emmer.visible){ emmer.position.set(1260,1040,-9660); emmer.rotation.z=0.85; straal.position.set(1040,940,-9860); straal.scale.y=1; }
+   else if(curIdx===19){ straal.position.set(vasteDop.x,290,-10000); straal.scale.y=0.55; }
+
+   // Trechter + buis + vlakke dop (zin 20)
+   tr.visible=buis.visible=(curIdx===19);
+   dopP.forEach(x=>{ x[0].position.copy(x[1]).addScaledVector(as,curIdx===19?-110*curU:0); x[0].visible=(curIdx!==19||curU<0.85); });
+
+   // Blokkeerwig (zin 19-21)
+   blokWig.visible=(curIdx>=18&&curIdx<=20);
+
+   // Lange grijper vanaf +Z-kant (z=-9740) -> NOOIT door bedien (z=-10400)!
+   grijper.visible=(curIdx===20);
+   if(grijper.visible){ grijper.position.set(1320-curU*90,900,-9740); grijper.rotation.y=0.22; }
+  }
+
+  window.__WASFILM3D={
+   set:zetScene,
+   box3Check:()=>{
+    scene.updateMatrixWorld(true);
+    const B=o=>o&&o.visible?new THREE.Box3().setFromObject(o):null;
+    const paren=[
+     ["trechter","motor",B(tr),B(motor)],
+     ["emmer","kastje",B(emmer),B(kast)],
+     ["grijper","kastje",B(grijper),B(kast)],
+     ["mens1","kastje",B(mens1),B(kast)],
+     ["mens1","ton",B(mens1),B(tonMesh[0])]
+    ];
+    const bots=[];
+    paren.forEach(([a,b,ba,bb])=>{ if(ba&&bb&&ba.intersectsBox(bb)) bots.push(a+"×"+b); });
+    return bots;
+   }
+  };
+  window.addEventListener("message",e=>{ if(e&&e.data&&e.data.type==="he-wasfilm-zin") zetScene(e.data.idx,e.data.u); });
+  setTimeout(()=>{ if(window.__echt&&!document.getElementById("echt-btn").getAttribute("aria-pressed").includes("true")) document.getElementById("echt-btn").click(); zetScene(0,0.5); },120);
+ }
  function maakWerkN(){ const g=new THREE.Group(); scene.add(g); W={g,i:0,t0:0,last:nuT(),vast:null,ST:SN,naai:1,hoek:0};
   const L=(c,o)=>new THREE.MeshLambertMaterial(Object.assign({color:c},o||{})), box=(x,y,z,c,o)=>{ const m=new THREE.Mesh(new THREE.BoxGeometry(x,y,z),L(c)); (o||g).add(m); return m; };
   PARTS.forEach(p=>{ const n=nm(p); if(kopie(p)||/^(Uitgangskabel|Kabelclip|V-snaar|Pijl|Motorkabel|Pedaalkabel|Dak|Montageframe|Zonnepaneel|Aansluitdoos|Kabeldoorvoer|PV-kabel)/.test(n)) p.visible=false; });
