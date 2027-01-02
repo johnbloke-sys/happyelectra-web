@@ -892,6 +892,50 @@ def zoeken(browser, basis, snel):
           'woorden,',len(geklikt),'bestemmingen',flush=True)
 
 
+def taalproef(browser, basis, snel):
+    schermen_lijst = [('start', '/index.html?lang={L}'), ('3d_was', '/3d.html?lang={L}#was'), ('wasfilm', '/wasfilm.html?lang={L}')]
+    if not snel:
+        schermen_lijst += [('contact', '/index.html?lang={L}#contact'), ('help', '/index.html?lang={L}#help')]
+    vast = {
+        'English', 'Español', 'Français', 'Nederlands', 'Susu', 'Swahili', 'Twi',
+        'WhatsApp', 'Telegram', 'E-mail', 'Email', 'Contact', 'Normal', 'Letters',
+        'Happy Electra', 'Hi Happy Electra', 'https://happyelectra.africa/', 'Fit & Fun',
+        'John Loke', 'PayGo', 'Motor 24 V, Ø 100 × 200 mm',
+    }
+    js = r"""() => {
+        const out = [], seen = new Set();
+        const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        for (let n; n = w.nextNode();) {
+            const el = n.parentElement;
+            if (!el || el.closest('#snelkeur,.snelkeur,details.sk,script,style,noscript')) continue;
+            const s = getComputedStyle(el);
+            if (s.display === 'none' || s.visibility === 'hidden' || el.offsetParent === null) continue;
+            const t = n.nodeValue.trim().replace(/\s+/g, ' ');
+            if (t.length < 6 || /^[0-9€$£.,:%+\-–—·•|▶▼▲◀✕✓→←()\[\]\/\s]+$/.test(t)) continue;
+            if (/^Version\s+\d/.test(t) || /^\((Kenya|Guinea|Uganda|Ghana|Senegal|Nigeria|Rwanda)\)$/.test(t)) continue;
+            if (!seen.has(t)) { seen.add(t); out.push(t); }
+        }
+        return out;
+    }"""
+    verzameld = {naam: {} for naam, _ in schermen_lijst}
+    for taal in ('nl', 'en', 'fr', 'es', 'sw'):
+        with pagina(browser, basis, (390, taal, 'light', False), ['Taal ' + taal]) as p:
+            for naam, pad in schermen_lijst:
+                try:
+                    p.goto(basis + pad.format(L=taal), wait_until='domcontentloaded')
+                    p.wait_for_timeout(350)
+                    verzameld[naam][taal] = p.evaluate(js)
+                except Error as e:
+                    fout(f'Taal {taal} {naam}', str(e)[:120])
+    for naam, per_taal in verzameld.items():
+        nl_set = set(per_taal.get('nl', []))
+        for taal in ('en', 'fr', 'es', 'sw'):
+            for zin in per_taal.get(taal, []):
+                if zin in nl_set and zin not in vast and 'Snel keuren' not in zin:
+                    fout(f'Taal {taal} {naam}', f'onvertaald: {zin[:70]}')
+    print('Talen', len(schermen_lijst), 'schermen, 4 talen', flush=True)
+
+
 def eerste_film_stem(browser, basis):
     with pagina(browser, basis, (390,'nl','light',False), ['Eerste film stem']) as p:
         p.goto(f'{basis}/film/eerste-indruk.html?lang=nl', wait_until='domcontentloaded')
@@ -989,6 +1033,7 @@ def main():
                 except Error as e:
                     fout(adres, str(e))
         zoeken(browser, basis, args.snel)
+        taalproef(browser, basis, args.snel)
         prijsproef(browser, basis)
         try:
             aanmelden(browser, basis)
