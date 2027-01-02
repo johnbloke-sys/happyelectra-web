@@ -1025,19 +1025,39 @@ html:not([data-werk]) body[data-start]:not(.wpon) #workwrap,body[data-start] #he
 body[data-deelstart="more"] main.book>#startterug{order:-2;margin-bottom:12px}
 #filmwerkt[hidden]{display:none!important}
 body[data-deelstart] #startterug{display:block;margin:0 auto;min-height:44px}
-body:is([data-deelstart="help"],[data-deelstart="contact"]):not(.rdon):not(.washon) main.book{
+body[data-deelstart="contact"]:not(.rdon):not(.washon) main.book{
  & > :not(#startterug,section.part,#pagefoot), & #regio2step, & #pagefoot>:not(#hecontact){display:none!important}
  & > section.part{max-width:560px;margin:12px auto}
 }
-body[data-deelstart="help"] main.book>#pagefoot,body[data-deelstart="contact"] main.book>section.part{display:none!important}
+body[data-deelstart="contact"] main.book>section.part{display:none!important}
 body.r2af #start3 .rij{order:-1}
+#welkom small,#subkort small{display:block;font:400 15px/1.35 var(--f-display);margin-top:5px}
+#keuzes{display:none}
+body[data-start=menu] main.book{
+ & > :not(header,#welkom,#voorjou,#workwrap), & > header > :not(.tools,h1), & #themaseg,
+ & #welkom>:not(#keuzes){display:none!important}
+ & > #welkom{display:grid;grid-column:1/-1!important}
+ & > header h1{display:none!important}
+ & #keuzes{display:grid;gap:10px;overflow-wrap:anywhere}
+ & #keuzes h2{margin:4px 0 8px;text-align:center}
+ & #keuzes .actie{min-height:60px;padding:12px 16px;font-size:clamp(18px,3vw,21px);text-decoration:none}
+ & #keuzes :is([data-keuze=startup],[data-keuze=begin]){background:var(--sun);color:#1d2433}
+ & #keuzes ol{text-align:left;padding-left:1.6em;margin:0;font-size:18px;line-height:1.45}
+ & #keuzes li{margin-bottom:10px}
+ & #keuzes strong{text-align:center}
+ & .stadkeuze{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+ & .stadkeuze button{min-height:54px;background:var(--panel);color:var(--ink);border:2px solid;border-radius:14px;font:bold 18px var(--f-display)}
+}
+html[data-waar] body[data-start=menu]:has(.stadkeuze) main.book>:is(header,#voorjou,#workwrap){display:none!important}
+
 </style>
 <div id="welkom" class="notr">
- <p></p>
+ <p><span></span><small></small></p>
+ <div id="keuzes"></div>
  <button type="button" class="actie" id="kijken"><span aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z" fill="currentColor"/></svg></span><span></span></button>
  <button type="button" class="actie" id="helpen"><span aria-hidden="true" class="hico hico-samen"></span><span></span></button>
  <button type="button" class="actie" id="schrijf"><span aria-hidden="true" class="hico hico-ballon"></span><span></span></button>
- <a class="actie" id="oudere" href="ouderen/"><span aria-hidden="true" class="hico hico-boek"></span><span></span></a>
+ <a class="actie" id="oudere" href="#older"><span aria-hidden="true" class="hico hico-boek"></span><span></span></a>
  <button type="button" class="startlink" id="allesmeer"></button>
  <button type="button" class="startlink" id="plek"></button>
 </div>
@@ -1045,7 +1065,7 @@ body.r2af #start3 .rij{order:-1}
 <script>
 document.getElementById('naarInhoud').onclick=function(e){
  e.preventDefault();
- var doel=document.querySelector('body[data-start=vraag] #regio2step,body[data-start=nl] #kijken')||document.getElementById('start3');
+ var doel=document.querySelector('body[data-start=vraag] #regio2step,body[data-start=nl] #kijken,body[data-start=menu] #keuzes')||document.getElementById('start3');
  if(!doel.getClientRects().length) doel=document.querySelector('main.book');
  doel.tabIndex=-1;
  doel.focus();
@@ -3851,7 +3871,7 @@ let faqAllOpen = false;
 function renderFAQBox(target, force){
   if(!target) return;
   const nl=NL();
-  const key=(nl?'nl':'en')+'|'+(faqAllOpen?'1':'0');
+  const key=uiLang+'|'+startZin('intro')+'|'+(faqAllOpen?'1':'0');
   if(!force && target.dataset.faqKey===key && target.innerHTML) return;
   target.dataset.faqKey=key;
   const groups=FAQ_GROUPS();
@@ -4083,7 +4103,7 @@ function metaForm(q,a,box,upd){
     const zl=document.createElement("p"); zl.className="ql"; zl.textContent=T("Zakmaat","Sack size"); box.appendChild(zl);
     const g=document.createElement("div"); g.className="opts"; ["50 kg","10 kg","2 kg","Olonka"].forEach(z=>{ const b=document.createElement("button"); b.type="button"; b.textContent=z; b.setAttribute("aria-pressed",String(v.zakmaat===z)); b.onclick=()=>{ v.zakmaat=(v.zakmaat===z?undefined:z); persist(); render(); }; g.appendChild(b); }); box.appendChild(g);
     field(box,T("Gewicht (kg)","Weight (kg)"),"number",v.gewicht,x=>{ v.gewicht=x; upd(); },{min:"0",step:"any",inputmode:"decimal"});
-    var _cs=(window.__cur&&window.__cur()==='eur')?'€':(((window.__DCSTAD&&window.__DCSTAD[(document.querySelector('#cityseg button[aria-pressed="true"]')&&document.querySelector('#cityseg button[aria-pressed="true"]').dataset.c)||'kumasi'])||{}).sym||'GH₵');
+    var _cs=(window.__cur&&window.__cur()==='eur')?'€':(((window.__DCSTAD&&window.__DCSTAD[(document.querySelector('#cityseg button[aria-pressed="true"]')&&document.querySelector('#cityseg button[aria-pressed="true"]').dataset.c)||''])||{}).sym||'GH₵');
     field(box,T("Prijs ("+_cs+")","Price ("+_cs+")"),"number",v.prijs,x=>{ v.prijs=x; upd(); },{min:"0",step:"any",inputmode:"decimal"});
     const fi=document.createElement("input"); fi.type="file"; fi.accept="image/*"; fi.setAttribute("capture","environment"); fi.className="iv73in"; fi.onchange=()=>{ const f=fi.files&&fi.files[0]; v.foto=f?f.name:""; upd(); }; box.appendChild(fi);
   }
@@ -4874,7 +4894,7 @@ setInterval(function(){verstuur()},60000);
 function NL(){var b=document.getElementById('lang-nl');return !!b&&b.getAttribute('aria-pressed')==='true'}
 /* Munt: bedragen in de tab staan in euro; de pagina toont ze in de munt van de gekozen stad (koersen uit Marktdata 17-11: GH₵ 13, GNF 9.850, KSh 144,6 per euro) en slaat de getoonde tekst op. */
 var MUNT={euro:{sym:'€',rate:1,r:function(v){return Math.round(v*100)/100}},kumasi:{sym:HE_STEDEN.lijst.kumasi.munt,rate:HE_STEDEN.lijst.kumasi.koers,r:function(v){return Math.ceil(v-1e-9)}},conakry:{sym:HE_STEDEN.lijst.conakry.munt,rate:HE_STEDEN.lijst.conakry.koers,r:function(v){v-=1e-9;return v<10000?Math.ceil(v/100)*100:Math.ceil(v/500)*500}},kitale:{sym:HE_STEDEN.lijst.kitale.munt,rate:HE_STEDEN.lijst.kitale.koers,r:function(v){v-=1e-9;return v<100?Math.ceil(v):Math.ceil(v/5)*5}},dakar:{sym:HE_STEDEN.lijst.dakar.munt,rate:HE_STEDEN.lijst.dakar.koers,r:function(v){v-=1e-9;return v<1000?Math.ceil(v/50)*50:Math.ceil(v/100)*100}},lagos:{sym:HE_STEDEN.lijst.lagos.munt,rate:HE_STEDEN.lijst.lagos.koers,r:function(v){return Math.ceil((v-1e-9)/100)*100}},nairobi:{sym:HE_STEDEN.lijst.nairobi.munt,rate:HE_STEDEN.lijst.nairobi.koers,r:function(v){v-=1e-9;return v<100?Math.ceil(v):Math.ceil(v/5)*5}},kampala:{sym:HE_STEDEN.lijst.kampala.munt,rate:HE_STEDEN.lijst.kampala.koers,r:function(v){return Math.ceil((v-1e-9)/500)*500}},kigali:{sym:HE_STEDEN.lijst.kigali.munt,rate:HE_STEDEN.lijst.kigali.koers,r:function(v){return Math.ceil((v-1e-9)/100)*100}}} /* 0.165: alle munten naar boven afgerond (besluit John 11-12) */;
-function stad(){var b=document.querySelector('#cityseg button[aria-pressed="true"]');return (b&&b.dataset.c)||'kumasi'}
+function stad(){return stadNu()}
 /* 0.86 (besluit John 01-12): Kitale en Conakry doen volwaardig mee. Vergoeding voor het werk volgt het minimumloon in de stad (DC Vergoedingen rij 53-74: Kitale 20,40 KSh en Conakry 730 GNF per GH₵ werk); telefoondata en vervoer tegen lokale prijzen; Kumasi ongewijzigd. */
 /* 0.396 (besluit John 26-12-2026): Dakar enquêteur FCFA 900 per uur, Conakry bouwhulp GNF 9.375 per uur (vakwerk is het dubbele). */
 /* 0.390 (besluit John 26-12-2026): LEIDEND is tabblad 03.24. Bedrag = minuten (met lopen en reizen) x uurbedrag van het soort werk in die stad, plus data en vervoer; nooit onder het wettelijke minimum. Enquêteur in Kumasi GH₵ 14 per uur. DC-T5 = de drie marktdelen op drie losse dagen. De twee opmerkingen hieronder zijn geschiedenis. */
@@ -4930,7 +4950,7 @@ function marktUitleg(kaart,tk,q){
 var DCSTAD=HE_STEDEN.map(function(s,k){var t=veldTaken(s,k);return {reis:t.reis,sym:s.munt,pay:s.kort||s.geld,markt:s.markt,markt1:s.markt1||s.markt,vv:s.vv,fac:s.fac,ex:s.koers,dS:s.data[0],dL:s.data[1],tr:s.vervoer,txt:s.txt,tot:t.tot,fee:t.fee,doos:s.doos,stuk:s.stuk}}); /* 0.397: uit steden.js; de vergoeding per taak wordt daar uitgerekend */
 /* 0.361 (John 24-12): DC-T1d + 15 minuten (5 x 3) en DC-T2b + 2 minuten, door de vragen over strijken; uurtarief GH₵ 18,75 en 25, naar boven afgerond */
 window.__DCSTAD=DCSTAD;
-function dcS(){return DCSTAD[stad()]||DCSTAD.kumasi}
+function dcS(){return DCSTAD[stad()]}
 function dcLoc(){var l=(window.curUILang&&window.curUILang())||'';return NL()?'nl-NL':l==='fr'||l==='su'?'fr-FR':l==='es'?'es-ES':'en-GB'} /* 0.370 */
 function dcN(v){var c=dcS(),eu=euroKeuze();if(eu){var ev=Math.round((Number(v)/c.ex)*100)/100;return '€ '+ev.toLocaleString(dcLoc(),{minimumFractionDigits:2,maximumFractionDigits:2});}return c.sym+' '+Number(v).toLocaleString(dcLoc(),{useGrouping:'always'})}
 function dcPrijsEenheid(e){
@@ -4977,9 +4997,9 @@ function dcCheck(code,prijs,aantal,eenheid,eu){
 function dcFee(k){return dcN(dcS().fee[k])}
 function dcPH(t){var c=dcS();return t.replace('{reis}',reisRegel).replace(/\{b:zin\}/g,function(){return window.HE_BUNDEL?window.HE_BUNDEL.zin(c.fee,dcN):''}).replace(/\{f:([A-Za-z0-9-]+)\}/g,function(_,k){return dcFee(k)}).replace(/\{dS\}/g,dcN(c.dS)).replace(/\{dL\}/g,dcN(c.dL)).replace(/\{tr\}/g,dcN(c.tr)).replace(/\{tot\}/g,dcN(c.tot)+' '+tx(veldTekst('zonder dagreizen','excluding daily trips','hors trajets quotidiens','sin viajes diarios','bila safari za kila siku'))).replace(/\{sym\}/g,euroKeuze()?'€':c.sym).replace(/\{pay\}/g,c.pay).replace(/\{markt\}/g,c.markt).replace(/\{markt1\}/g,c.markt1).replace(/\{vv\}/g,c.vv).replace(/\{stadnaam\}/g,HE_STEDEN.naam(stad()))}
 function euroKeuze(){try{return NL()||(window.__cur&&window.__cur()==='eur')}catch(e){return NL()}}
-function munt(){return euroKeuze()?MUNT.euro:(MUNT[stad()]||MUNT.kumasi)}
+function munt(){return euroKeuze()?MUNT.euro:(MUNT[stad()]||MUNT.euro)}
 /* 0.99 (Neon): Data Collector-taken altijd in de munt van de stad */
-function muntV(){try{if(euroKeuze())return MUNT.euro;if(st&&(st.blok==='scout'||st.fromDC))return MUNT[stad()]||MUNT.kumasi}catch(e){}return munt()}
+function muntV(){try{if(euroKeuze())return MUNT.euro;if(st&&(st.blok==='scout'||st.fromDC))return MUNT[stad()]||MUNT.euro}catch(e){}return munt()}
 function muntBySym(sy){for(var k in MUNT)if(MUNT[k].sym===sy)return MUNT[k];return null}
 /* bedragen die de bezoeker zelf typde blijven kloppen als de munt wisselt (GH₵ naar euro en terug) */
 function herreken(){var m=munt();st.omu=st.omu||{};st.open=st.open||{};Object.keys(st.omu).forEach(function(r){var o=muntBySym(st.omu[r]);if(!o||o.sym===m.sym)return;var v=parseFloat(String(st.open[r]||'').replace(',','.'));if(isFinite(v)&&String(st.open[r]||'').trim()!==''){var e=v/o.rate,n=e*m.rate;st.open[r]=String(m.sym==='€'?Math.round(n*100)/100:(n<20?Math.round(n*2)/2:Math.round(n)))}st.omu[r]=m.sym});}
@@ -6561,6 +6581,11 @@ function vraagInBeeld(blok){
 }
 function render(){
  ensureWrap(); placeWrap();
+ // Oud werk kan nog geen stad bevatten. Bewaar de antwoorden tot de bezoeker kiest.
+ if((st.fromDC||st.role==='scout'||st.role==='aanmeld')&&!stad()){
+   if(!location.hash && window.__kiesStart) window.__kiesStart('af');
+   return;
+ }
  var vorigeVraag=wrap.dataset.vraag;
  delete wrap.dataset.vraag;
  function toonVraag(id,blok){
@@ -6855,7 +6880,7 @@ function render(){
   if(st.blok==='jongnl'){T.jongnlTxt.forEach(function(x){box.appendChild(el('p',null,tx(x)))});var wj=el('a','btn primary',tx(T.waJong));wj.href='https://wa.me/'+WA_NUMMER+'?text='+encodeURIComponent(leesbaar());wj.target='_blank';wj.rel='noopener';box.appendChild(wj)}
   if(st.blok==='kennis'){if(!st.kBoven){st.kBoven=1;persist();naBoven()}var pf=profiel();box.appendChild(el('p','yh',tx(T.profielKop)));box.appendChild(el('p',null,tx(T.profielTxt).replace('{t}',pf.techno===null?'-':String(pf.techno).replace('.',NL()?',':'.')).replace('{s}',pf.sociaal===null?'-':String(pf.sociaal).replace('.',NL()?',':'.'))))}
   if(st.blok==='ond'){var ob=el('button','advbtn',tx(T.ondPlan));ob.type='button';ob.onclick=adviesOnd;box.appendChild(ob)}
-  if(st.blok==='jong'){var sb0=document.querySelector('#cityseg button[aria-pressed="true"]'),sn=sb0?sb0.textContent.split(' (')[0]:'Kumasi';T.jongTxt.forEach(function(x){box.appendChild(el('p',null,tx(x).replace('{stad}',sn)))})}
+  if(st.blok==='jong'){var sb0=document.querySelector('#cityseg button[aria-pressed="true"]'),sn=sb0?sb0.textContent.split(' (')[0]:'';T.jongTxt.forEach(function(x){box.appendChild(el('p',null,tx(x).replace('{stad}',sn)))})}
   if(st.blok==='mamak'&&A(97)!==1){var mb=el('button','advbtn',tx(T.mamaVerhaal));mb.type='button';mb.onclick=adviesMama;box.appendChild(mb)}
   var mist=tipMist();
   if(mist){
@@ -7264,12 +7289,116 @@ window.__johnJump=function(mode){
     window.scrollTo(0,0);
   }
   window.__kiesStart=kiesStart;
+  // De bestaande stadsknoppen blijven de bron voor de vragenlijsten en de munt.
+  function stadNu(){return document.querySelector('#cityseg [aria-pressed=true]')?.dataset.c||'';}
+  function kiesStad(c){
+    const knop=document.querySelector('#cityseg [data-c="'+c+'"]');
+    if(knop && c!==stadNu()) knop.click();
+    try{sessionStorage.setItem('he_stad_gekozen','1');}catch(e){}
+  }
+  function anderGebied(){
+    const stad=document.querySelector('#cityseg [aria-pressed=true]');
+    if(stad) stad.click();
+    try{sessionStorage.removeItem('he_stad_gekozen');}catch(e){}
+    vaker=false;
+    kiesStart(null);
+    if(location.hash) window.__heRouter.goHome();
+  }
+  function menu(route){
+    const d=document.body.dataset, [pagina,stad]=route.split('/');
+    const scherm=document.getElementById('keuzes');
+    const land=window.curUILang?.()||'en', taal='?lang='+encodeURIComponent(land);
+    const doel=window.__heRouter?.stadDoel(route);
+    const paginaKeuze=['help','older','missing','machines','ask','startup'].includes(pagina);
+    if(!doel && !paginaKeuze && (route||gekozen!=='af')) return;
+    const c=Object.hasOwn(HE_STEDEN.lijst,stad)?stad:stadNu();
+    const steden=doel||(!route&&!c);
+    const thuis=!route;
+    d.start='menu';
+    if(route) d.deelstart=pagina;
+    scherm.replaceChildren();
+    function voeg(soort,tekst,ouder=scherm){
+      const el=document.createElement(soort);
+      el.textContent=tekst;
+      ouder.appendChild(el);
+      return el;
+    }
+    function knop(id,tekst,icoon,actie,hint){
+      const b=voeg(typeof actie==='string'?'a':'button','');
+      b.dataset.keuze=id;
+      b.className=icoon?'actie':'startlink';
+      if(icoon){
+        const i=voeg('span','',b);
+        i.className='hico hico-'+icoon;
+        i.setAttribute('aria-hidden','true');
+      }
+      const label=voeg('span',tekst,b);
+      if(hint) voeg('small',hint,label);
+      if(typeof actie==='string') b.href=actie;
+      else b.onclick=actie;
+      return b;
+    }
+    function terug(){
+      knop('back',document.getElementById('startterug').textContent.replace('◀','←'),null,()=>window.__heRouter.back());
+    }
+    if(steden){
+      voeg('h2',startZin('city'));
+      const lijst=voeg('div','');
+      lijst.className='stadkeuze';
+      for(const [id,s] of Object.entries(HE_STEDEN.lijst)){
+        const b=voeg('button',s.naam,lijst);
+        b.dataset.stad=id;
+        b.onclick=()=>{
+          kiesStad(id);
+          if(doel) openStart(doel+'/'+id);
+          else kiesStart('af');
+        };
+      }
+      knop('missing',startZin('missing'),null,()=>openStart('missing'));
+      return;
+    }
+    if(!thuis) terug();
+    if(pagina==='missing'){
+      knop('write',startZin('write'),'envelop',()=>openStart('contact'));
+      knop('browse',startZin('browse'),'vraag',()=>openStart('more'));
+    }else if(pagina==='older'){
+      knop('opinion',startZin('opinion'),'ballon','ouderen/'+taal);
+      knop('calm',startZin('calm'),'samen','meedoen/'+taal);
+      knop('gift',startZin('gift'),'doel',()=>openStart('give-nl'));
+    }else if(pagina==='help'){
+      for(const [rol,pad,tip] of [['giver','give-nl','give'],['gh_nl','african-nl','family'],['jong_nl','build-nl','join']]){
+        const b=document.querySelector('#rolegroups [data-r="'+rol+'"]');
+        knop(rol,b?.textContent.trim()||RN.en[rol],'samen',()=>openStart(pad),startZin(tip));
+      }
+      knop('expert',startZin('expert'),'document','experts/'+taal,startZin('review'));
+    }else if(pagina==='startup'){
+      voeg('h2',startZin('startup'));
+      const lijst=voeg('ol','');
+      startStappen().forEach(stap=>voeg('li',stap,lijst));
+      voeg('strong',startZin('now'));
+      knop('begin',startZin('begin'),'plant',()=>openStart('data-collector/'+c));
+      knop('enterprise',startZin('enterprise'),null,()=>openStart('enterprise/'+c));
+    }else if(pagina==='machines'){
+      for(const id of ['wash','sewing','cooking']) knop(id,startZin(id),'zon',()=>openStart(id+'/'+c));
+    }else if(pagina==='ask'){
+      knop('ama',startZin('ama'),'ballon',()=>window.HE_TEAM.open());
+      knop('contact',startZin('contact'),'envelop',()=>openStart('contact'));
+    }else{
+      voeg('h2',HE_STEDEN.lijst[c].naam+' · '+startZin('question'));
+      knop('startup',startZin('startup'),'plant',()=>openStart('startup/'+c));
+      knop('paid',startZin('paid'),'doel',()=>openStart('data-collector/'+c));
+      knop('build',startZin('build'),'samen','bedrijven/'+taal+'&stad='+c,startZin('trade'));
+      knop('machines',startZin('machines'),'zon',()=>openStart('machines/'+c));
+      knop('film',document.getElementById('kijken').textContent,'camera',()=>document.getElementById('kijken').click());
+      knop('ask',startZin('ask'),'ballon',()=>openStart('ask'));
+      knop('more',document.getElementById('allesmeer').textContent,null,()=>openStart('more'));
+      knop('place',document.getElementById('plek').textContent,null,anderGebied);
+    }
+  }
   window.__startTekst=function(){
     var taal=window.curUILang();
     function zin(nl,en){return taal==='nl'?nl:window.TRX(en,taal==='tw'?'en':taal)||en;}
     var tekst={
-      kort:zin("We werken samen aan wassen, naaien en koken op zonnestroom.","We work together on washing, sewing and cooking with solar power."),
-      john:zin("Ik ben John. Samen met mensen in Afrika werk ik aan wassen, naaien en koken op zonnestroom.","I’m John. I work with people in Africa on washing, sewing and cooking with solar power."),
       eerst:zin("Eerst rondkijken","Look around first"),
       kijken:zin("Kijk wat we doen","See what we do"),
       oudere:zin('Voor ouderen: rustig en met grote letters','For older people: a calm page with large print'),
@@ -7278,22 +7407,24 @@ window.__johnJump=function(mode){
       plek:zin("Andere plek kiezen","Choose another location"),
       werkt:zin("Wat werkt al?","What works already?")
     };
-    document.querySelector('#welkom p').textContent=gekozen==='nl'?tekst.john:tekst.kort;
-    document.getElementById('oudere').href='ouderen/?lang='+encodeURIComponent(taal);
+    document.querySelector('#welkom p span').textContent=startZin('intro');
+    document.querySelector('#welkom p small').textContent=startZin('status');
     ['kijken','helpen','schrijf','oudere'].forEach(function(id){document.querySelector('#'+id+' span:last-child').textContent=tekst[id];});
     ['eerst','plek'].forEach(function(id){document.getElementById(id).textContent=tekst[id];});
     document.getElementById('allesmeer').textContent=window.__filmT('meer');
     document.getElementById('startterug').textContent=({nl:'◀ Terug',fr:'◀ Retour',su:'◀ Retour',es:'◀ Volver',sw:'◀ Rudi'}[taal]||'◀ Back');
+    if(window.__heRouter && document.body.dataset.start==='menu') menu(location.hash.slice(1));
     return tekst;
   };
   window.__startScherm=function(route){
     var d=document.body.dataset;
     delete d.deelstart;
-    if(['more','help','contact'].includes(route)) d.deelstart=route;
+    if(['more','contact'].includes(route)) d.deelstart=route;
     if(!route && reg!==gekozen) setReg(gekozen);
     if(!route && !new URLSearchParams(location.search).has('post') && (gekozen==='nl'||(!gekozen&&!vaker))){
       d.start=gekozen||'vraag';
     }else delete d.start;
+    if(window.__heRouter && !new URLSearchParams(location.search).has('post')) menu(route);
   };
   function openStart(k){window.__heRouter.push(k);window.__heRouter.apply(k);}
   document.getElementById('eerst').onclick=function(){openStart('more');};
@@ -7301,7 +7432,8 @@ window.__johnJump=function(mode){
   document.getElementById('helpen').onclick=function(){openStart('help');};
   document.getElementById('schrijf').onclick=function(){openStart('contact');};
   document.getElementById('kijken').onclick=function(){window.__heRouter.push('film');window.__openFilm(true,true);};
-  document.getElementById('plek').onclick=function(){vaker=false;kiesStart(null);};
+  document.getElementById('plek').onclick=anderGebied;
+  document.getElementById('oudere').onclick=e=>{e.preventDefault();openStart('older');};
   document.getElementById('startterug').onclick=function(){window.__heRouter.back();};
   window.__startScherm(location.hash.slice(1));
   function isNL(){ var b=document.getElementById("lang-nl"); return !!b && b.getAttribute("aria-pressed")==="true"; }
@@ -7368,6 +7500,16 @@ window.__johnJump=function(mode){
       ov.querySelector('.ecopts').replaceWith(window.__afKies('data-earncity','',function(c){ try{ sessionStorage.setItem('he_stad_gekozen','1'); }catch(e){} window.__earnDC(c); var _t0=Date.now(); (function _w(){ var bc=document.body.classList; if(bc.contains('rdon')||bc.contains('focuson')||Date.now()-_t0>1800){ shut(); return; } requestAnimationFrame(_w); })(); /* 0.256: het keuzescherm blijft staan tot het volgende scherm er is */ }));
     },120);
   };
+  // Bij terugkeer uit bijvoorbeeld Bedrijven geldt de keuze van deze sessie.
+  window.addEventListener('DOMContentLoaded',()=>{
+    if(gekozen!=='af'||location.hash||stadNu()) return;
+    let c;
+    try{if(sessionStorage.getItem('he_stad_gekozen')==='1') c=localStorage.getItem('he_stad');}catch(e){}
+    if(Object.hasOwn(HE_STEDEN.lijst,c)){
+      kiesStad(c);
+      window.__startScherm('');
+    }
+  });
   function kiesRegio(e,r){
     if(!e.isTrusted){setReg(r);return;}
     kiesStart(r);
@@ -7506,7 +7648,7 @@ const NAAI_LAND={kumasi:"Ghana",lagos:"Nigeria",kitale:"Kenia",nairobi:"Kenia",k
 function naaiCalc(k,land){ const N=(window.HE_REKENHART||{}).naaien; if(!N) return null; const hub=(N.hub_eur[land]||N.hub_eur.Ghana)+((N.extra_onderdelen_eur||{})[k]||0), plek=N.bezet[k], wk=N.bijdrage_week_eur[k], wkn=N.weken[k], bruto=plek*wk*wkn, beh=bruto*N.beheerder_deel, ond=N.onderhoud_jaar_eur[k], ver=N.vervanging_jaar_eur[k], over=bruto-beh-ond-ver; return {hub,plek,wk,wkn,bruto,beh,ond,ver,over,jaren:over>0?hub/over:Infinity}; }
 function naaiDuur(j,nl){ if(!isFinite(j)||j>25) return nl?"langer dan 25 jaar":"longer than 25 years"; const m=Math.round(j*12), y=Math.floor(m/12), r=m%12; return nl?(y?y+" jaar"+(r?" en "+r+(r===1?" maand":" maanden"):""):r+" maanden"):(y?y+(y===1?" year":" years")+(r?" and "+r+(r===1?" month":" months"):""):r+" months"); }
 window.naaiCalc=naaiCalc; window.NAAI_LAND=NAAI_LAND; window.naaiDuur=naaiDuur;
-function naaiExtra(nl){ const _cs=document.querySelector('#cityseg button[aria-pressed="true"]'), land=NAAI_LAND[(_cs&&_cs.dataset.c)||"kumasi"], c=naaiCalc("basis",land); if(!c) return ""; const g=v=>(window.__loc||(x=>x))("€ "+v);
+function naaiExtra(nl){ const _cs=document.querySelector('#cityseg button[aria-pressed="true"]'); if(!_cs) return ""; const land=NAAI_LAND[_cs.dataset.c], c=naaiCalc("basis",land); if(!c) return ""; const g=v=>(window.__loc||(x=>x))("€ "+v);
  const li=(h,x)=>"<li><b>"+h+"</b> "+x+"</li>", dt=(t,b)=>'<details class="naaidt"><summary><b>'+t+'</b></summary>'+b+'</details>';
  return dt(nl?"Zo werkt het":"How it works","<ol>"+(nl?["<b>Het zonnepaneel</b> op het dak laadt overdag de accu.","<b>De accu</b> staat in een stalen kast die op slot gaat.","<b>4 Aansluitingen</b> lopen uit de kast, één voor elke kleermaker. Valt er één uit, dan werken de andere door.","<b>Een kleine motor</b> draait het wiel van je eigen machine. Je machine gaat niet open.","<b>Met het voetpedaal</b> kies je zelf hoe snel je naait.","<b>Doet de motor het niet?</b> Dan leg je de riem van je trapper terug. Dat duurt naar verwachting 2 minuten.","<b>Is er netstroom?</b> Dan kun je wisselen naar een gewone 220 V naaimotor, en later weer terug. In de tekening in 3D zie je stap voor stap hoe."]:["<b>The solar panel</b> on the roof charges the battery during the day.","<b>The battery</b> is in a steel box that can be locked.","<b>4 Connections</b> run from the box, one for each tailor. If one stops, the others keep working.","<b>A small motor</b> turns the wheel of your own machine. Your machine is not opened.","<b>With the foot pedal</b> you choose how fast you sew.","<b>Is the motor not working?</b> Then you put the belt of your treadle back. We expect this to take 2 minutes.","<b>Is there grid power?</b> Then you can change to an ordinary 220 V sewing motor, and back again later. The 3D drawing shows you how, step by step."]).map(x=>"<li>"+x+"</li>").join("")+"</ol>")
  +dt(nl?"Wat kan niet?":"What is not possible?","<ul>"+(nl?li("Strijken:","een gewoon strijkijzer vraagt te veel stroom.")+li("Plastic en industriële machines:","die passen niet bij deze motor.")+li("Lange regentijd:","bij weinig zon is er minder stroom. Dan kan niet iedereen de hele dag naaien."):li("Ironing:","an ordinary iron needs too much power.")+li("Plastic and industrial machines:","they do not fit this motor.")+li("Long rainy periods:","with little sun there is less power. Then not everyone can sew all day."))+"</ul>")
@@ -7639,7 +7781,7 @@ function roleDia(){ css(); if(window.__skipRoleDia){ const d0=document.getElemen
  if(!r||!RD[r]||SEEN[r]){ if(d) d.hidden=true; document.body.classList.remove("rdon"); return; }
  if(!cr) return; if(!d){ d=document.createElement("section"); d.id="roledia"; d.setAttribute("aria-live","polite"); }
  const sec=cr.parentNode; if(d.previousElementSibling!==sec) sec.parentNode.insertBefore(d,sec.nextSibling);
- const nl=isNL(), hasSt=stadGekozen(), _cb=hasSt?document.querySelector('#cityseg button[aria-pressed="true"]'):null, _C=hasSt?((window.__DCSTAD&&window.__DCSTAD[(_cb&&_cb.dataset.c)||'kumasi'])||{sym:'GH₵',pay:'MoMo'}):{sym:'€',pay:nl?'mobiel geld':'mobile money'}, _sy=(nl||!hasSt||(window.__cur&&window.__cur()==='eur'))?'€':_C.sym, x=RD[r][nl?"nl":((window.curUILang&&RD[r][window.curUILang()])?window.curUILang():"en")].map(function(t){return String(t).replace(/GH₵/g,_sy).replace(/MoMo/g,_C.pay)}), L=nl?["Wat betekent dit voor jou?","Wie?","Wat?","Waarom?","Wanneer?","Verder naar de vragen"]:["What does this mean for you?","Who?","What?","Why?","When?","On to the questions"];
+ const nl=isNL(), hasSt=stadGekozen(), _cb=hasSt?document.querySelector('#cityseg button[aria-pressed="true"]'):null, _C=hasSt?((window.__DCSTAD&&window.__DCSTAD[(_cb&&_cb.dataset.c)||''])||{sym:'GH₵',pay:'MoMo'}):{sym:'€',pay:nl?'mobiel geld':'mobile money'}, _sy=(nl||!hasSt||(window.__cur&&window.__cur()==='eur'))?'€':_C.sym, x=RD[r][nl?"nl":((window.curUILang&&RD[r][window.curUILang()])?window.curUILang():"en")].map(function(t){return String(t).replace(/GH₵/g,_sy).replace(/MoMo/g,_C.pay)}), L=nl?["Wat betekent dit voor jou?","Wie?","Wat?","Waarom?","Wanneer?","Verder naar de vragen"]:["What does this mean for you?","Who?","What?","Why?","When?","On to the questions"];
  d.hidden=false; document.body.classList.add("rdon"); CUR=r;
  const hpStad=r==='aanmeld' && _cb ? _cb.dataset.c : '';
  const hpTaal=window.curUILang?.()||'en';
@@ -7833,6 +7975,9 @@ setTimeout(draw,400);
     window.scrollTo(0,0);
   }
   var ROUTES={
+    'older':{open:startDeel,title:()=>txt('#oudere')},
+    'missing':{open:startDeel,title:()=>startZin('missing')},
+    'ask':{open:startDeel,title:()=>startZin('ask')},
     'help':{open:startDeel,title:function(){return txt('#helpen');}},
     'more':{open:startDeel,title:function(){return txt('#allesmeer');}},
     'contact':{open:startDeel,title:function(){return txt('#contactjump');}},
@@ -8139,22 +8284,6 @@ setTimeout(draw,400);
     };
     go(15);
   }
-  function openAfCityPick(){
-    closeAll();
-    try{ history.replaceState({heRoute:''},'',baseUrl()); }catch(_){}
-    setTitle(null);
-    var go=function(n){
-      var rb=document.querySelectorAll('#regio2step .r2btn');
-      if(rb.length>=1){
-        var pr=routing; routing=true;
-        try{ if(rb[0].getAttribute('aria-pressed')!=='true') rb[0].click(); } finally { routing=pr; }
-        setTimeout(function(){ var cs=document.getElementById('cityseg'); if(cs) cs.scrollIntoView({behavior:'smooth',block:'center'}); },180);
-        return;
-      }
-      if(n>0) setTimeout(function(){ go(n-1); },100);
-    };
-    go(15);
-  }
   var CITY_NM=HE_STEDEN.map(function(s){return s.naam});
   function roleBtnTxt(sel){
     var e=document.querySelector(sel);
@@ -8172,10 +8301,22 @@ setTimeout(draw,400);
       return nm;
     }
   };
-  var BAD_CITY_DEF={
-    open:function(){ openAfCityPick(); },
-    close:function(){ closeAll(); },
-    title:function(){ return ''; }
+  function stadDoel(k){
+    const [pad,c]=k.split('/');
+    return (Object.hasOwn(AF_ROLES,pad)||['startup','machines'].includes(pad))&&!Object.hasOwn(CITIES,c)?pad:'';
+  }
+  const KEUZE_DEF={
+    open(r){
+      closeAll();
+      window.__setReg('af');
+      if(r.city){
+        const knop=document.querySelector('#cityseg [data-c="'+r.city+'"]');
+        if(knop?.getAttribute('aria-pressed')==='false') knop.click();
+        try{sessionStorage.setItem('he_stad_gekozen','1');}catch(e){}
+      }
+      window.scrollTo(0,0);
+    },
+    title:r=>startZin(r.city?r.key.split('/')[0]:'city')
   };
   function isRoleKey(k){
     k=norm(k);
@@ -8188,7 +8329,7 @@ setTimeout(draw,400);
     if(k==='work-with-us/sketchup') return {key:k,parent:null,def:ROUTES.earn,taskEnded:true};
     if(k==='donate'){ var w=window.__filmStad?window.__filmStad():''; k=(w&&w!=='nl')?'give/'+w:'give-nl'; } /* 0.305 */
     if(/^post\/[a-z0-9-]+$/i.test(k)) return {key:k,parent:null,def:{open:function(){ closeAll(); if(window.__laadPosts) window.__laadPosts(true); },close:function(){},title:function(){ return ''; }}};
-    var mE=k&&k.match(/^earn\/([a-z]+)$/); if(mE&&CITIES[mE[1]]) k='data-collector/'+mE[1];
+    if(k.startsWith('earn/')) k='data-collector/'+k.slice(5);
     if(!k) return {key:'',parent:null,def:null};
     if(ROUTES[k]) return {key:k,parent:ROUTES[k].parent||null,def:ROUTES[k]};
     var mCh=k.match(/^all-details\/([1-9]|10|11|12)$/);
@@ -8197,9 +8338,16 @@ setTimeout(draw,400);
     if(m3&&D3_MAP[m3[1]]) return {key:k,parent:'3d',mKey:D3_MAP[m3[1]].k,def:D3_DEF};
     if(NL_ROLES[k]) return {key:k,parent:null,region:'nl',city:null,sel:NL_ROLES[k],def:ROLE_DEF};
     var parts=k.split('/');
-    if(AF_ROLES[parts[0]]){
+    const pad=parts[0];
+    if(stadDoel(k)){
+      const bekend=window.__filmStad?.();
+      if(parts.length===1 && Object.hasOwn(CITIES,bekend)) return resolve(pad+'/'+bekend);
+      return {key:pad,parent:null,def:KEUZE_DEF};
+    }
+    if(['startup','machines'].includes(pad)) return {key:k,city:parts[1],parent:null,def:KEUZE_DEF};
+    if(Object.hasOwn(AF_ROLES,pad)){
       if(parts.length===2&&CITIES[parts[1]]) return {key:k,parent:null,region:'af',city:parts[1],sel:AF_ROLES[parts[0]],def:ROLE_DEF};
-      return {key:'',parent:null,badCity:true,def:BAD_CITY_DEF};
+      return null;
     }
     return null;
   }
@@ -8289,6 +8437,12 @@ setTimeout(draw,400);
     if(document.getElementById('panelfocus')||document.getElementById('sitekaart')) return;
     var b=e.target.closest('button'); if(!b) return;
     var k=HUISKNOP[b.id]||(b.closest('#johnslot')?'adNL':(b.closest('#rolegroups')&&b.dataset.r?'roledia':''));
+    const afPad=Object.keys(AF_ROLES).find(pad=>b.matches(AF_ROLES[pad]));
+    if(afPad&&(!document.querySelector('#cityseg [aria-pressed=true]')||afPad==='enterprise')){
+      e.preventDefault(); e.stopImmediatePropagation();
+      const pad=afPad==='enterprise'?'startup':afPad;
+      push(pad); applyRoute(pad); return;
+    }
     if(!k||b.closest('#adNL,#tour,#story7,#washwrap,#escapebox')) return;
     var y=b.getBoundingClientRect().top, was=cur();
     routing=true; try{ closeAll(k); }catch(_){} finally{ routing=false; }
@@ -8358,7 +8512,7 @@ setTimeout(draw,400);
       setTitle(null);
       return;
     }
-    if(r.badCity){ r.def.open(r); return; }
+
     /* 0.234: na herladen staat de geschiedenis er al: niet nog eens opbouwen */
     if(history.state&&history.state.heRoute===r.key){
       var sh=curShield();
@@ -8413,7 +8567,7 @@ setTimeout(draw,400);
       if(rMapNl[rid]){ setTimeout(function(){ if(!routing&&openCheck()) push(rMapNl[rid]); },60); }
       else if(rMapAf[rid]){
         var cb=document.querySelector('#cityseg button[aria-pressed="true"]');
-        var ct=(cb&&cb.getAttribute('data-c'))||'kumasi';
+        var ct=(cb&&cb.getAttribute('data-c'))||'';
         if(CITIES[ct]) setTimeout(function(){ if(!routing&&openCheck()) push(rMapAf[rid]+'/'+ct); },60);
       }
       return;
@@ -8448,7 +8602,7 @@ setTimeout(draw,400);
     var top=function(){ try{ window.scrollTo({top:0,behavior:'auto'}); }catch(_){ window.scrollTo(0,0); } };
     setTimeout(top,120); setTimeout(top,400);
   },true);
-  window.__heRouter={ga:function(k){ var r=resolve(k); if(!r||!r.def) return; vervang=true; push(k); applyRoute(k); },push:push,back:back,goHome:goHome,apply:applyRoute,cur:cur,isRole:isRoleKey,busy:function(){ return routing; },routes:ROUTES,refreshTitle:function(){ setTitle(resolve(cur())); }};
+  window.__heRouter={stadDoel:stadDoel,ga:function(k){ var r=resolve(k); if(!r||!r.def) return; vervang=true; push(k); applyRoute(k); },push:push,back:back,goHome:goHome,apply:applyRoute,cur:cur,isRole:isRoleKey,busy:function(){ return routing; },routes:ROUTES,refreshTitle:function(){ setTitle(resolve(cur())); }};
   // Een rechtstreekse taaklink heeft de rest van de pagina niet nodig.
   if(/^#i-am-data-collector\//.test(location.hash)) init();
   else if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(init,80); });
@@ -8496,7 +8650,7 @@ setTimeout(draw,400);
    if(!on)return;
    if(k==='doel'){ var dl=ul()+(nl()?1:0); if(pn.dataset.l!==dl||!pn.firstChild){ pn.dataset.l=dl; pn.innerHTML=(window.__doelHtml?window.__doelHtml():'')+(window.__figR?window.__figR('doel'):''); var dg=pn.querySelector('#fase1go'); if(dg) dg.onclick=function(){ if(window.__earnDC) window.__earnDC(); }; var da=pn.querySelector('#fase1ate'); if(da) da.onclick=function(){ if(window.__earnDC) window.__earnDC(); }; } return; }
    if(k==='faq'){ if(window.__renderFAQInto) window.__renderFAQInto(pn); return; }
-   var x=window.heRelatief(k); if(k==='spel'){ var _sc=(document.querySelector('#cityseg button[aria-pressed="true"]')&&document.querySelector('#cityseg button[aria-pressed="true"]').dataset.c)||window.__workCity||'kumasi'; var _cp=((window.__DCSTAD&&window.__DCSTAD[_sc])||{pay:'MoMo'}).pay; x+='<section class="rbox rb2" style="margin-top:6px"><p><b>'+(nl()?'We zijn nog volop aan het onderzoeken en voorbereiden. Alles op deze pagina is bedoeld om met jou mee te denken — wij kunnen nog niets beloven.':'We are still busy researching and preparing. Everything on this page is meant to think along with you — nothing has been promised.')+'</b></p></section><section class="rbox"><h3>'+window.__dcRulesKop(nl())+'</h3><ol style="margin:6px 0 0 18px;padding:0">'+window.__dcRulesLi(nl(),_cp)+'</ol></section>'; }
+   var x=window.heRelatief(k); if(k==='spel'){ var _sc=(document.querySelector('#cityseg button[aria-pressed="true"]')&&document.querySelector('#cityseg button[aria-pressed="true"]').dataset.c)||window.__workCity||''; var _cp=((window.__DCSTAD&&window.__DCSTAD[_sc])||{pay:'MoMo'}).pay; x+='<section class="rbox rb2" style="margin-top:6px"><p><b>'+(nl()?'We zijn nog volop aan het onderzoeken en voorbereiden. Alles op deze pagina is bedoeld om met jou mee te denken — wij kunnen nog niets beloven.':'We are still busy researching and preparing. Everything on this page is meant to think along with you — nothing has been promised.')+'</b></p></section><section class="rbox"><h3>'+window.__dcRulesKop(nl())+'</h3><ol style="margin:6px 0 0 18px;padding:0">'+window.__dcRulesLi(nl(),_cp)+'</ol></section>'; }
    if(k==='part') x+=partnerHTML(nl());
    if(k==='prijs'){ var N2=nl(); /* 0.261 (John 18-12): uitleg hoe de prijslijst is gemaakt */
     x+='<section class="rbox kblauw" style="margin-top:6px"><h3><span class="hico hico-boek" aria-hidden="true"></span>'+(N2?'Hoe is deze prijslijst gemaakt?':'How was this price list made?')+'</h3>'
@@ -8551,14 +8705,14 @@ setTimeout(draw,400);
   html+='<p style="margin:0 0 10px;font-size:14px">'+T4('<b>Kies jouw stad</b>, dan zie je welke taken er voor je klaarliggen.','<b>Choose your city</b> to see which tasks are waiting for you.','<b>Choisissez votre ville</b> pour voir quelles tâches vous attendent.','<b>Elige tu ciudad</b> para ver qué tareas te esperan.')+'</p>';
   html+='<div id="wcitypick">';
   html+='</div></div>';
-  if(!wCity){
+  if(!Object.hasOwn(HE_STEDEN.lijst,wCity)){
     w.innerHTML=html;
     var wp=w.querySelector('#wcitypick'); if(wp) wp.appendChild(window.__afKies('data-wcity',wCity,function(c){ window.__workCity=c; shortcuts(); }));
     return;
   }
   /* 0.86 (besluit John 01-12): Kitale en Conakry doen volwaardig mee, in hun eigen munt (DC Vergoedingen rij 53-74) */
-  var C=(window.__DCSTAD&&window.__DCSTAD[wCity])||(window.__DCSTAD&&window.__DCSTAD.kumasi)||{sym:'GH₵',ex:13,tot:417,fee:{'DC-T1a':60},dS:5,dL:10,txt:12,pay:'MoMo',markt:'Suame/Adum'};
-  var cNaam=(cityList.filter(function(x){return x[0]===wCity;})[0]||cityList[0])[1], cKort=cNaam.split(' ')[0];
+  var C=window.__DCSTAD[wCity];
+  var cNaam=(cityList.filter(function(x){return x[0]===wCity;})[0])[1], cKort=cNaam.split(' ')[0];
   var cTaal={
     kumasi:T4('Twi, Engels of Nederlands','Twi, English or Dutch','twi, anglais ou néerlandais','twi, inglés o neerlandés'),
     kitale:T4('Swahili of Engels','Swahili or English','swahili ou anglais','suajili o inglés'),
@@ -8732,8 +8886,8 @@ setTimeout(draw,400);
    var btn=elT.querySelector('button'); if(window.HE_LABEL) window.HE_LABEL.kaart(elT,c.id,tb); if(window.HE_TEAM) HE_TEAM.taak(elT,c.id);
    btn.onclick=function(){
     if(window.__panelClose) window.__panelClose(true); else { open=null; fill(); }
-     if(c.id==='aanmeld'&&window.__earnDC){ var _wc=wCity||'kumasi'; window.__earnDC(_wc); if(window.__heRouter&&!window.__heRouter.busy()) window.__heRouter.push('data-collector/'+_wc); return; }
-     if(c.id!=='taal_ticket'&&window.__goRole){ var _wc2=wCity||'kumasi', _rm={jong_gh:'build/'+_wc2,ondernemer:'enterprise/'+_wc2,jong_nl:'build-nl'}; window.__goRole(c.id, c.id==='jong_nl'?'nl':'af', _wc2); if(window.__heRouter&&!window.__heRouter.busy()&&_rm[c.id]) window.__heRouter.push(_rm[c.id]); return; } /* 0.85: eerst regio en stad, dan de rol (knoppen deden niets vanaf een vers scherm) */
+     if(c.id==='aanmeld'&&window.__earnDC){ var _wc=wCity; window.__earnDC(_wc); if(window.__heRouter&&!window.__heRouter.busy()) window.__heRouter.push('data-collector/'+_wc); return; }
+     if(c.id!=='taal_ticket'&&window.__goRole){ var _wc2=wCity, _rm={jong_gh:'build/'+_wc2,ondernemer:'enterprise/'+_wc2,jong_nl:'build-nl'}; window.__goRole(c.id, c.id==='jong_nl'?'nl':'af', _wc2); if(window.__heRouter&&!window.__heRouter.busy()&&_rm[c.id]) window.__heRouter.push(_rm[c.id]); return; } /* 0.85: eerst regio en stad, dan de rol (knoppen deden niets vanaf een vers scherm) */
     try{ var sk=document.querySelector('#tour:not([hidden]) [data-tv="skip"]'); if(sk) sk.click(); }catch(e){}
     if(c.id==='taal_ticket'){
      if(window.__openTextTicket){ window.__openTextTicket(); if(window.__heRouter&&!window.__heRouter.busy()) window.__heRouter.push('work-with-us/check-texts'); return; }
@@ -10604,8 +10758,8 @@ body.wpon #workwrap{margin-top:4px}body.wpon #workwrap .focusbar{position:sticky
   }
   /* alleen op deze telefoon: gekozen stad en laatst geopende taak onthouden */
   document.addEventListener('click', function(e){
-    var c = e.target && e.target.closest && e.target.closest('#cityseg button[data-c],[data-earncity],[data-wcity]');
-    if(c && e.isTrusted) lsS('he_stad', c.dataset.c || c.dataset.earncity || c.dataset.wcity);
+    var c = e.target && e.target.closest && e.target.closest('#cityseg button[data-c],[data-earncity],[data-wcity],#keuzes [data-stad]');
+    if(c && e.isTrusted) lsS('he_stad', c.dataset.c || c.dataset.earncity || c.dataset.wcity || c.dataset.stad);
     setTimeout(function(){ try{ var st = window.__wash && window.__wash.state(); if(st && st.fromDC) lsS('he_taak', st.fromDC); }catch(_){} }, 60);
   }, true);
   function wisAlles(){
@@ -11800,7 +11954,7 @@ html body:not(.hf-meer) .book>#tourbtn,html body:not(.hf-meer) .book>#story7btn,
 #filmbtn small{display:block;margin-top:5px;font-size:14.5px;line-height:1.35;font-weight:600;color:#fff}
 #filmbtn:active,#start3 .s3:active{transform:scale(.985)}
 /* 0.407 (John 27-12): op een kleine telefoon eerst twee zinnen, de rest achter Lees meer */
-.subkort{display:none}@media(max-width:400px){html:not([data-leesmeer]) .book>header .subkort:not([hidden]){display:block;text-align:center;margin:0 auto 12px;font-size:inherit}html:not([data-leesmeer]) .book>header .subkort:not([hidden])+*{margin-top:0}html:not([data-leesmeer]) .book>header:has(.subkort:not([hidden])) p.sub[data-t="subtitle"]{display:none}}
+.subkort{display:none}html:not([data-leesmeer]) .book>header .subkort:not([hidden]){display:block;text-align:center;margin:0 auto 12px;font-size:inherit}html:not([data-leesmeer]) .book>header .subkort:not([hidden])+*{margin-top:0}html:not([data-leesmeer]) .book>header:has(.subkort:not([hidden])) p.sub[data-t="subtitle"]{display:none}
 .subkort button{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;border:0;background:none;color:inherit;font:700 16px/1.2 inherit;font-family:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 #start3 .rij{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 #start3 .s3{min-height:104px;padding:12px 4px 10px;border:2px solid #1d2433;border-radius:16px;background:var(--panel,#fff);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:clamp(14px,4vw,17px);line-height:1.2;text-align:center;overflow-wrap:anywhere}
@@ -11823,9 +11977,13 @@ html body:not(.hf-meer) .book>#tourbtn,html body:not(.hf-meer) .book>#story7btn,
 /* 0.407 (John 27-12): Lees meer op een kleine telefoon. De lange tekst zelf verandert niet, dus vertalen en voorlezen blijven werken. */
 (function(){ var p=document.querySelector('.book>header p.sub[data-t="subtitle"]'), k=document.getElementById('subkort'); if(!p||!k) return;
  var M={nl:'Lees meer',en:'Read more',fr:'Lire la suite',es:'Leer más',sw:'Soma zaidi',su:'Lire la suite'}, vorig='';
- function doe(){ var t=(p.textContent||'').trim(), l=(window.curUILang&&window.curUILang())||'en'; if(t+l===vorig) return; vorig=t+l;
+ function doe(){ var t=(p.textContent||'').trim(), l=(window.curUILang&&window.curUILang())||'en'; if(t+l+startZin('intro')===vorig) return; vorig=t+l+startZin('intro');
   var z=t.match(/[^.!?]+[.!?]+(?=\s|$)/g)||[]; if(z.length<4||t.length<150){ k.hidden=true; return; }
-  var tw=z.length>=6?z[2]:z[1]; k.textContent=z[0].trim()+' '+tw.trim()+' '; var b=document.createElement('button'); b.type='button'; b.textContent=M[l]||M.en; b.onclick=function(){ document.documentElement.setAttribute('data-leesmeer','1'); }; k.appendChild(b); k.hidden=false; }
+  k.textContent=startZin('intro');
+  const status=document.createElement('small');
+  status.textContent=startZin('status');
+  k.appendChild(status);
+  var b=document.createElement('button'); b.type='button'; b.textContent=M[l]||M.en; b.onclick=function(){ document.documentElement.setAttribute('data-leesmeer','1'); }; k.appendChild(b); k.hidden=false; }
  new MutationObserver(function(){ setTimeout(doe,60); }).observe(p,{childList:true,subtree:true,characterData:true}); document.addEventListener('click',function(){ setTimeout(doe,400); },true); doe(); })();
 </script>
 <script>
@@ -11946,7 +12104,7 @@ html body:not(.hf-meer) .book>#tourbtn,html body:not(.hf-meer) .book>#story7btn,
    +'<div class="rij"><button type="button" class="s3 geld" data-s3="'+(nl?'geef':'geld')+'">'+IC[nl?'geef':'geld']+'<span>'+t(nl?'geef':'geld')+'</span></button><button type="button" class="s3" data-s3="rond">'+IC.rond+'<span>'+t('rond')+'</span></button></div><button type="button" class="s3 klein" data-s3="spel">'+IC.spel+'<span>'+t('spel')+'</span></button>'; /* 0.405 (John 27-12): spel niet naast geld */
   var ouder=document.createElement('a');
   ouder.id='voorouderen'; ouder.className='startlink';
-  ouder.href='ouderen/?lang='+encodeURIComponent(L());
+  ouder.href='#older';
   ouder.textContent=({nl:'Voor ouderen',fr:'Pour les seniors',su:'Pour les seniors',es:'Para mayores',sw:'Kwa wazee'}[L()]||'For older people');
   h.appendChild(ouder);
   h.querySelector('#filmbtn small').textContent=info.sub+mb;
