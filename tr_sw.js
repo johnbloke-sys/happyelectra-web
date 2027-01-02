@@ -236,5 +236,9 @@ Object.assign(window.__TRL.sw, {
   "How you can help": "Jinsi unavyoweza kusaidia",
   "Write to or call John": "Mwandikie au mpigie John",
   "Choose another location": "Chagua mahali pengine",
-  "What works already?": "Nini kinafanya kazi tayari?"
+  "What works already?": "Nini kinafanya kazi tayari?",
+  "Built-in socket (the plug type of your city), # V, earthed": "Soketi ya ukutani (aina ya plagi ya jiji lako), # V, yenye ardhi",
+  "Surface socket (the plug type of your city), single, with switch and earth": "Soketi ya juu ya ukuta (aina ya plagi ya jiji lako), moja, yenye swichi na ardhi",
+  "Plug (the plug type of your city), earthed, at least # A": "Plagi (aina ya plagi ya jiji lako), yenye ardhi, angalau # A",
+  "Plug (the plug type of your city), earthed, #–# A": "Plagi (aina ya plagi ya jiji lako), yenye ardhi, #–# A"
 });

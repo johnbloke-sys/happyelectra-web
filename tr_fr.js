@@ -221,5 +221,9 @@ Object.assign(window.__TRL.fr, {
   "How you can help": "Comment tu peux aider",
   "Write to or call John": "Écris ou téléphone à John",
   "Choose another location": "Choisir un autre lieu",
-  "What works already?": "Qu’est-ce qui fonctionne déjà ?"
+  "What works already?": "Qu’est-ce qui fonctionne déjà ?",
+  "Built-in socket (the plug type of your city), # V, earthed": "Prise encastrée (le type de prise de votre ville), # V, avec terre",
+  "Surface socket (the plug type of your city), single, with switch and earth": "Prise en saillie (le type de prise de votre ville), simple, avec interrupteur et terre",
+  "Plug (the plug type of your city), earthed, at least # A": "Fiche (le type de prise de votre ville), avec terre, au moins # A",
+  "Plug (the plug type of your city), earthed, #–# A": "Fiche (le type de prise de votre ville), avec terre, #–# A"
 });

@@ -235,5 +235,9 @@ Object.assign(window.__TRL.es, {
   "How you can help": "Cómo puedes ayudar",
   "Write to or call John": "Escribe o llama a John",
   "Choose another location": "Elegir otro lugar",
-  "What works already?": "¿Qué funciona ya?"
+  "What works already?": "¿Qué funciona ya?",
+  "Built-in socket (the plug type of your city), # V, earthed": "Enchufe empotrado (el tipo de enchufe de tu ciudad), # V, con tierra",
+  "Surface socket (the plug type of your city), single, with switch and earth": "Enchufe de superficie (el tipo de enchufe de tu ciudad), sencillo, con interruptor y tierra",
+  "Plug (the plug type of your city), earthed, at least # A": "Clavija (el tipo de enchufe de tu ciudad), con tierra, al menos # A",
+  "Plug (the plug type of your city), earthed, #–# A": "Clavija (el tipo de enchufe de tu ciudad), con tierra, #–# A"
 });
