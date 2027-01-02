@@ -563,13 +563,37 @@ function ak_vast_antwoord($vraag, $L, $coach = 'ama') {
       'es' => "Sí, sigues siendo anónimo. Recibes un código personal de 4 caracteres en tu teléfono, sin nombre, cuenta ni contraseña.",
       'sw' => "Ndiyo, unabaki bila jina. Unapata msimbo wa herufi 4 kwenye simu yako, bila jina, akaunti wala nenosiri."
     ]],
-    // 25. Start-up beginnen
-    ['~^(?:kan ik een start up beginnen|kan ik zelf beginnen|can i start a startup|puis je lancer une startup|puedo empezar un negocio|naweza kuanza biashara)\??$~u', [
-      'nl' => "Dat is ons doel, maar het kan nu nog niet. Eerst moet een machine laten zien dat hij goed werkt. Je kunt nu wel beginnen met betaalde taken vanaf 18 jaar.",
-      'en' => "That is our goal, but not yet. First a machine must prove it works well. You can start with paid tasks now from age 18.",
-      'fr' => "C’est notre objectif, mais pas encore. Une machine doit d’abord prouver qu’elle fonctionne bien. Tu peux déjà commencer par des tâches rémunérées dès 18 ans.",
-      'es' => "Ese es nuestro objetivo, pero aún no. Primero una máquina debe demostrar que funciona bien. Ya puedes empezar con tareas pagadas desde los 18 años.",
-      'sw' => "Hilo ni lengo letu, lakini bado. Kwanza mashine ithibitishe inafanya kazi vizuri. Unaweza kuanza na kazi zenye malipo sasa kuanzia miaka 18."
+    // 25. Start-up beginnen (besluit John 2-1-2027: team van 2-3 bouwt = gestart, nog geen start-up gestart, geen beloftes over inkomen)
+    ['~^(?:kan ik een start up beginnen|kan ik een startup beginnen|kan ik zelf beginnen|can i start a start up|can i start a startup|puis je lancer une start up|puis je lancer une startup|puedo empezar una start up|puedo empezar un negocio|naweza kuanza start up|naweza kuanza biashara)\??$~u', [
+      'nl' => "Wij helpen jongvolwassenen in Afrika een eigen start-up te beginnen met een team van 2 of 3 mensen. Er is nog geen start-up gestart. Nu kun je beginnen met betaalde taken vanaf 18 jaar. Wij doen geen beloftes over inkomen.",
+      'en' => "We help young adults in Africa start their own start-up with a team of 2 or 3 people. No start-up has started yet. Right now you can start with paid tasks from age 18. We make no promises about income.",
+      'fr' => "Nous aidons de jeunes adultes en Afrique à lancer leur start-up en équipe de 2 ou 3 personnes. Aucune start-up n’a encore démarré. Maintenant tu peux commencer par des tâches rémunérées dès 18 ans. Nous ne promettons aucun revenu.",
+      'es' => "Ayudamos a jóvenes adultos en África a iniciar su start-up con un equipo de 2 o 3 personas. Aún no ha empezado ninguna start-up. Ahora puedes empezar con tareas remuneradas desde los 18 años. No prometemos ingresos.",
+      'sw' => "Tunasaidia vijana barani Afrika kuanzisha start-up yao wakiwa timu ya watu 2 au 3. Bado hakuna start-up iliyoanza. Sasa unaweza kuanza na kazi zenye malipo kuanzia miaka 18. Hatuahidi mapato."
+    ]],
+    // 25b. Wat is een start-up (besluit John 2-1-2027: bouwen met 2 of 3 mensen telt al als gestart)
+    ['~^(?:wat is een start up|wat is een startup|what is a start up|what is a startup|c ?est quoi une start up|qu ?est ce qu ?une start up|c ?est quoi une startup|que es una start up|que es una startup|start up ni nini|startup ni nini)\??$~u', [
+      'nl' => "Bij ons is een start-up een team van 2 of 3 jongvolwassenen in Afrika dat machines voor wassen, naaien of koken bouwt en verhuurt in de eigen wijk. Een start-up is gestart zodra het team aan het bouwen is. Er is nog geen start-up gestart.",
+      'en' => "With us, a start-up is a team of 2 or 3 young adults in Africa who build and rent out machines for washing, sewing or cooking in their own neighbourhood. A start-up has started as soon as the team is building. No start-up has started yet.",
+      'fr' => "Chez nous, une start-up est une équipe de 2 ou 3 jeunes adultes en Afrique qui construisent et louent des machines pour laver, coudre ou cuisiner dans leur quartier. Une start-up a démarré dès que l’équipe construit. Aucune start-up n’a encore démarré.",
+      'es' => "Con nosotros, una start-up es un equipo de 2 o 3 jóvenes adultos en África que construyen y alquilan máquinas para lavar, coser o cocinar en su propio barrio. Una start-up ha empezado en cuanto el equipo está construyendo. Aún no ha empezado ninguna start-up.",
+      'sw' => "Kwetu, start-up ni timu ya vijana 2 au 3 barani Afrika wanaojenga na kukodisha mashine za kufua, kushona au kupika katika mtaa wao. Start-up inakuwa imeanza mara tu timu inapoanza kujenga. Bado hakuna start-up iliyoanza."
+    ]],
+    // 25c. Wat is stap 1
+    ['~^(?:wat is stap 1|wat is de eerste stap|hoe begin ik|what is step 1|what is the first step|quelle est l ?etape 1|quelle est la premiere etape|cual es el paso 1|cual es el primer paso|hatua ya kwanza ni ipi|hatua ya 1 ni ipi)\??$~u', [
+      'nl' => "Stap 1 is nu beginnen met losse betaalde taken in je stad (vanaf 18 jaar), zoals prijzen meten of korte gesprekken voeren. Zo leer je het werk kennen en bouwen we stap voor stap toe naar een start-up-team van 2 of 3 mensen.",
+      'en' => "Step 1 right now is starting with separate paid tasks in your city (from age 18), like checking prices or short interviews. That way you learn the work as we build step by step towards a start-up team of 2 or 3 people.",
+      'fr' => "L’étape 1 est de commencer maintenant par des tâches rémunérées dans ta ville (dès 18 ans), comme relever des prix ou faire de courts entretiens. Tu découvres ainsi le travail pour bâtir pas à pas une équipe start-up de 2 ou 3 personnes.",
+      'es' => "El paso 1 ahora es empezar con tareas remuneradas en tu ciudad (desde los 18 años), como medir precios o hacer entrevistas cortas. Así conoces el trabajo y avanzamos paso a paso hacia un equipo start-up de 2 o 3 personas.",
+      'sw' => "Hatua ya 1 sasa ni kuanza na kazi moja moja zenye malipo katika mji wako (kuanzia miaka 18), kama kukagua bei au mahojiano mafupi. Hivyo unajifunza kazi tunapojenga hatua kwa hatua kuelekea timu ya start-up ya watu 2 au 3."
+    ]],
+    // 25d. Wie is de eigenaar van de machine (besluit John 2-1-2027: blijft altijd van het project)
+    ['~^(?:wie is de eigenaar van de machine|van wie is de machine|who owns the machine|who is the owner of the machine|a qui appartient la machine|qui est proprietaire de la machine|qui est le proprietaire de la machine|quien es el dueno de la maquina|de quien es la maquina|nani mmiliki wa mashine|mashine ni ya nani)\??$~u', [
+      'nl' => "De machine blijft altijd van het project. De start-up verhuurt hem in de eigen wijk. Waarom: niemand heeft schuld, en we zorgen samen voor onderhoud.",
+      'en' => "The machine always belongs to the project. The start-up rents it out in its own neighbourhood. Why: nobody has debt, and we take care of maintenance together.",
+      'fr' => "La machine reste toujours la propriété du projet. La start-up la loue dans son quartier. Pourquoi : personne n’a de dette, et nous assurons l’entretien ensemble.",
+      'es' => "La máquina siempre pertenece al proyecto. La start-up la alquila en su propio barrio. Por qué: nadie tiene deudas, y cuidamos el mantenimiento juntos.",
+      'sw' => "Mashine inabaki kuwa mali ya mradi siku zote. Start-up inaikodisha katika mtaa wake. Kwa nini: hakuna mtu mwenye deni, na tunatunza matengenezo pamoja."
     ]],
     // 26. Gereedschap bouwers
     ['~^(?:moet ik zelf gereedschap hebben|do i need my own tools|dois je avoir mes outils|necesito mis propias herramientas|je ninahitaji vifaa vyangu)\??$~u', [

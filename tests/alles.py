@@ -1032,6 +1032,76 @@ def taalproef(browser, basis, snel):
     print('Talen', len(schermen_lijst), 'schermen, 4 talen', flush=True)
 
 
+def wasfilm_proef(browser, basis):
+    with pagina(browser, basis, (760, 'nl', 'light', False), ['Wasfilm 3D']) as p:
+        try:
+            p.goto(f'{basis}/3d.html?lang=nl#was', wait_until='domcontentloaded')
+            p.wait_for_timeout(400)
+            if not p.locator('#wf-btn').is_visible():
+                fout('Wasfilm 3D', 'knop Bekijk de film niet zichtbaar op 3d.html#was')
+            p.goto(f'{basis}/3d.html?wasfilm=1#was', wait_until='load')
+            p.wait_for_function('() => window.__WASFILM3D !== undefined', timeout=15000)
+            p.wait_for_timeout(400)
+            for i in range(21):
+                res = p.evaluate('(i) => { window.__WASFILM3D.set(i, 0.6); return {b: window.__WASFILM3D.box3Check(), z: window.__WASFILM3D.zichtCheck(i)}; }', i)
+                if res.get('b'):
+                    fout(f'Wasfilm zin {i+1}', 'botsing: ' + ', '.join(res['b']))
+                if res.get('z'):
+                    fout(f'Wasfilm zin {i+1}', 'zicht: ' + ', '.join(res['z']))
+        except Error as e:
+            fout('Wasfilm 3D', str(e)[:160])
+    print('Wasfilm 21 zinnen zicht + Box3', flush=True)
+
+
+def losse_paginas_proef(browser, basis):
+    paginas = [
+        'bedrijven/', 'experts/', 'ouderen/', 'meedoen/', 'workshops/',
+        'geefdoor/', 'kraam/', 'scenarios/', 'ontwerp/', '3d.html'
+    ]
+    sm = (ROOT / 'sitemap.xml').read_text(encoding='utf-8')
+    for pad in ('/experts/', '/scenarios/'):
+        if pad not in sm:
+            fout('Sitemap', f'{pad} ontbreekt in sitemap.xml')
+    with pagina(browser, basis, (390, 'nl', 'light', False), ['Losse paginas']) as p:
+        for pad in paginas:
+            try:
+                p.goto(f'{basis}/{pad}?lang=nl', wait_until='domcontentloaded')
+                p.wait_for_timeout(350)
+                info = p.evaluate("""() => {
+                    const t = (document.title || '').trim();
+                    const md = document.querySelector('meta[name="description"]');
+                    const d = md ? (md.getAttribute('content') || '').trim() : '';
+                    const blok = document.querySelector('.he-sd-blok');
+                    const weg = document.querySelector('.he-sd-weg');
+                    const knoppen = weg ? Array.from(weg.querySelectorAll('a')).map(a => ({
+                        txt: a.textContent.trim(),
+                        href: a.getAttribute('href') || '',
+                        h: Math.round(a.getBoundingClientRect().height)
+                    })) : [];
+                    return {
+                        t, d,
+                        kern: blok ? blok.textContent.trim() : '',
+                        knoppen,
+                        overflow: document.documentElement.scrollWidth > window.innerWidth + 2
+                    };
+                }""")
+                if not info['t'] or info['t'] == 'Hi Happy Electra':
+                    fout(f'Pagina {pad}', f'ontbrekende of te algemene titel: {info["t"]}')
+                if not info['d'] or len(info['d']) > 155 or 'start-up' not in info['d'].lower():
+                    fout(f'Pagina {pad}', f'omschrijving ongeldig ({len(info["d"])} tekens): {info["d"]}')
+                if 'Er is nog geen start-up gestart' not in info['kern'] or 'start-up' not in info['kern'].lower():
+                    fout(f'Pagina {pad}', 'mist verplichte start-up kernzin')
+                if len(info['knoppen']) < 2:
+                    fout(f'Pagina {pad}', 'mist knop volgende stap en/of Start onderaan')
+                elif any(k['h'] < 44 for k in info['knoppen']):
+                    fout(f'Pagina {pad}', f'knop onderaan lager dan 44px: {info["knoppen"]}')
+                if info['overflow']:
+                    fout(f'Pagina {pad}', 'horizontale overflow op 390px')
+            except Error as e:
+                fout(f'Pagina {pad}', str(e)[:140])
+    print('Losse paginas', len(paginas), 'met titel, omschrijving, kern en volgende stap', flush=True)
+
+
 def eerste_film_stem(browser, basis):
     with pagina(browser, basis, (390,'nl','light',False), ['Eerste film stem']) as p:
         p.goto(f'{basis}/film/eerste-indruk.html?lang=nl', wait_until='domcontentloaded')
@@ -1134,6 +1204,8 @@ def main():
                     fout(adres, str(e))
         zoeken(browser, basis, args.snel)
         taalproef(browser, basis, args.snel)
+        wasfilm_proef(browser, basis)
+        losse_paginas_proef(browser, basis)
         prijsproef(browser, basis)
         try:
             aanmelden(browser, basis)

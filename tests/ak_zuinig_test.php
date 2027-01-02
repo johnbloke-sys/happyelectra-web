@@ -431,6 +431,49 @@ foreach ($alleTalen as $startL) {
   }
 }
 
+// Opdracht 152 + rij 162: 4 start-up-vragen in 5 talen voor Ama en Kofi (geen beloftes over inkomen, machine blijft van het project)
+$suVragen = [
+  ['nl', 'Wat is een start-up?', '2 of 3', 'nog geen start-up gestart'],
+  ['en', 'What is a start-up?', '2 or 3', 'No start-up has started'],
+  ['fr', 'C’est quoi une start-up ?', '2 ou 3', 'Aucune start-up'],
+  ['es', '¿Qué es una start-up?', '2 o 3', 'ninguna start-up'],
+  ['sw', 'Start-up ni nini?', '2 au 3', 'hakuna start-up'],
+  ['nl', 'Kan ik een start-up beginnen?', 'nog geen start-up gestart', 'betaalde taken'],
+  ['en', 'Can I start a start-up?', 'No start-up has started', 'paid tasks'],
+  ['fr', 'Puis-je lancer une start-up ?', 'Aucune start-up', 'rémunérées'],
+  ['es', '¿Puedo empezar una start-up?', 'ninguna start-up', 'remuneradas'],
+  ['sw', 'Naweza kuanza start-up?', 'hakuna start-up', 'malipo'],
+  ['nl', 'Wat is stap 1?', 'betaalde taken', '2 of 3'],
+  ['en', 'What is step 1?', 'paid tasks', '2 or 3'],
+  ['fr', 'Quelle est l’étape 1 ?', 'rémunérées', '2 ou 3'],
+  ['es', '¿Cuál es el paso 1?', 'remuneradas', '2 o 3'],
+  ['sw', 'Hatua ya 1 ni ipi?', 'malipo', '2 au 3'],
+  ['nl', 'Wie is de eigenaar van de machine?', 'project', 'onderhoud'],
+  ['en', 'Who owns the machine?', 'project', 'maintenance'],
+  ['fr', 'À qui appartient la machine ?', 'projet', 'entretien'],
+  ['es', '¿Quién es el dueño de la máquina?', 'proyecto', 'mantenimiento'],
+  ['sw', 'Nani mmiliki wa mashine?', 'mradi', 'matengenezo'],
+];
+foreach ($suVragen as [$tl, $vr, $e1, $e2]) {
+  foreach (['ama', 'kofi'] as $coach) {
+    $checks++;
+    $ant = ak_vast_antwoord($vr, $tl, $coach);
+    if (!is_string($ant) || stripos($ant, $e1) === false || stripos($ant, $e2) === false) {
+      $fouten[] = "Start-up bot ($coach/$tl): '$vr' -> " . var_export($ant, true);
+    }
+    if (is_string($ant) && (stripos($ant, 'ligt nog niet vast') !== false || stripos($ant, 'vraag het john') !== false)) {
+      $fouten[] = "Oude eigendomszin nog aanwezig ($coach/$tl): $ant";
+    }
+  }
+}
+foreach (['publiek', 'kofi'] as $doel) {
+  $checks++;
+  $kf = ak_kennis_kern($doel);
+  if (stripos($kf, 'Er is nog geen start-up gestart') === false || stripos($kf, 'De machine blijft altijd van het project') === false) {
+    $fouten[] = "Kernfeiten ($doel) missen start-up of eigendomsbesluit van John";
+  }
+}
+
 $gem = count($lengtes) ? round(array_sum($lengtes) / count($lengtes)) : 0;
 $max = count($lengtes) ? max($lengtes) : 0;
 
