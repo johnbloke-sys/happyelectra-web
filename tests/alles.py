@@ -325,6 +325,26 @@ def schermen(browser, basis, geval, woorden, fotos):
                     }"""):
                         fout(label, 'bovenste knoppen na Eerst rondkijken')
                     p.locator('#regio2step .r2btn').first.click()
+                    p.locator('[data-stad=kigali]').wait_for()
+                    p.set_viewport_size(dict(width=360,height=640))
+                    if not p.evaluate("""() => {
+                        const steden=[...document.querySelectorAll('#keuzes [data-stad]')];
+                        return steden.length===8 && steden.every(b=>{
+                            const r=b.getBoundingClientRect();
+                            return r.top>=0 && r.bottom<=640 && r.height>=44;
+                        })
+                    }"""):
+                        fout(label, 'acht steden niet in beeld bij 360×640')
+                    if fotos:
+                        p.screenshot(path=fotos/(label+'-steden.png'))
+                    p.click('[data-stad=kigali]')
+                    p.locator('[data-keuze=more]').wait_for()
+                    for w in (320,360,390,800,1280,breed):
+                        p.set_viewport_size(dict(width=w,height=844))
+                        meet(p,label+f'/kigali-{w}',woorden)
+                    if fotos:
+                        p.screenshot(path=fotos/(label+'-kigali.png'),full_page=True)
+                    p.click('[data-keuze=more]')
                     for w,h in [(600,960),(800,1280),(1280,800),(1340,800)]:
                         p.set_viewport_size(dict(width=w, height=h))
                         p.locator('#hep-meer1').wait_for()
@@ -354,6 +374,78 @@ def schermen(browser, basis, geval, woorden, fotos):
                         meer.click()
             except Error as e:
                 fout(plek[0], f'{selector} {e}')
+
+
+def vergelijk_start(browser, basis, fotos, origineel):
+    """Bewaar alleen bij de PR foto's van beide versies onder dezelfde omstandigheden."""
+    for versie in ('voor', 'na'):
+        with pagina(browser, basis, (360,'nl','light',False), [versie]) as p:
+            if versie == 'voor':
+                p.route(basis+'/?lang=nl', lambda route: route.fulfill(
+                    content_type='text/html; charset=utf-8', body=origineel.read_bytes()))
+            p.set_viewport_size(dict(width=360, height=640))
+            p.goto(basis+'/?lang=nl')
+            p.locator('#eerst').wait_for()
+            p.screenshot(path=fotos/f'{versie}-start.png')
+            p.locator('.r2btn').first.click()
+            p.locator('#cityseg' if versie=='voor' else '.stadkeuze').wait_for()
+            p.screenshot(path=fotos/f'{versie}-afrika.png')
+            p.click('#cityseg [data-c=conakry]' if versie=='voor' else '[data-stad=conakry]')
+            p.wait_for_timeout(300)
+            p.screenshot(path=fotos/f'{versie}-conakry.png', full_page=True)
+
+
+def startkeuzes(browser, basis, woorden, fotos):
+    # Elke route begint met een leeg profiel. Controleer ook de bestemming na de tweede tik.
+    gevallen = [('fr','conakry','startup','begin','#roledia'),
+                ('en','nairobi','build',None,'body'),
+                ('sw','kigali','machines','wash','#roledia'),
+                ('nl',None,'older','opinion','body'),
+                ('nl',None,'help','expert','body')]
+    for taal, stad, eerste, tweede, doel in gevallen:
+        label = 'start-' + (stad or eerste)
+        with pagina(browser, basis, (360,taal,'light',False), [label]) as p:
+            try:
+                p.goto(f'{basis}/?lang={taal}', wait_until='domcontentloaded')
+                p.locator('.r2btn').nth(0 if stad else 1).click()
+                if stad:
+                    p.locator(f'[data-stad={stad}]').click()
+                p.locator('#keuzes [data-keuze=startup]' if stad else '#helpen').wait_for()
+                if 'Kumasi' in p.inner_text('body'):
+                    fout(label, 'verkeerde stad')
+                if eerste in ('older','help'):
+                    p.click('#oudere' if eerste=='older' else '#helpen')
+                else:
+                    p.click(f'[data-keuze={eerste}]')
+                if tweede:
+                    p.locator(f'[data-keuze={tweede}]').wait_for()
+                    meet(p,label,woorden)
+                    if fotos:
+                        p.screenshot(path=fotos/(label+'.png'),full_page=True)
+                    p.click(f'[data-keuze={tweede}]')
+                pad = {'startup':'#data-collector/conakry','machines':'#wash/kigali',
+                       'build':'/bedrijven/','older':'/ouderen/','help':'/experts/'}[eerste]
+                p.wait_for_url('**'+pad+'**')
+                p.locator(doel).wait_for()
+                if 'Kumasi' in p.inner_text('body') or (eerste=='build' and 'stad=nairobi' not in p.url):
+                    fout(label, 'verkeerde stad na tweede tik')
+            except Error as e:
+                fout(label,str(e))
+    with pagina(browser, basis, (360,'fr','dark',False), ['direct']) as p:
+        try:
+            p.goto(basis+'/?lang=fr#enterprise',wait_until='domcontentloaded')
+            for pad in ('wash','sewing','cooking','give','build','i-am-data-collector','data-collector','enterprise'):
+                p.evaluate('pad=>location.hash=pad',pad)
+                p.wait_for_function('pad=>document.body.dataset.deelstart===pad',arg=pad)
+                if p.locator('.stadkeuze button:visible').count()!=8:
+                    fout('direct',pad+' vraagt niet om een stad')
+            p.click('[data-stad=conakry]')
+            p.wait_for_url('**#enterprise/conakry')
+            p.locator('#roledia').wait_for()
+            if 'Kumasi' in p.inner_text('body'):
+                fout('direct','Kumasi na keuze Conakry')
+        except Error as e:
+            fout('direct',str(e))
 
 
 def aanmelden(browser, basis):
@@ -944,6 +1036,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--snel', action='store_true')
     parser.add_argument('--fotos', type=Path)
+    parser.add_argument('--vergelijk-start', type=Path)
     args = parser.parse_args()
     start = time.monotonic()
     regel9()
@@ -965,6 +1058,9 @@ def main():
                   '--proxy-server=http://127.0.0.1:1', '--proxy-bypass-list=127.0.0.1'])
         losse_iconen(browser, basis)
         tablet(browser, basis, args.fotos)
+        startkeuzes(browser, basis, woorden, args.fotos)
+        if args.fotos and args.vergelijk_start:
+            vergelijk_start(browser, basis, args.fotos, args.vergelijk_start)
         eerste_film_stem(browser, basis)
         # Eerste film start zonder extra tik, de maanfilm met een zin vooraf, en in Nederland nooit de straatfilm.
         for beurt, vooraf, bestand in [('0',False,'eerste-indruk'), ('1',True,'film/index'), ('2',False,'eerste-indruk')]:
