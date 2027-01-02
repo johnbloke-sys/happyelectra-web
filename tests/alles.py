@@ -945,6 +945,10 @@ def main():
     regel9()
     php()
     feedbacklimiet()
+    r_stad = subprocess.run([sys.executable, str(ROOT/'tests/stad_lek_test.py')] + (['--snel'] if args.snel else []),
+                            cwd=ROOT, capture_output=True, text=True, timeout=180)
+    if r_stad.returncode:
+        fout('stad_lek_test', (r_stad.stdout or r_stad.stderr).strip())
     lijst = re.search(r'Schrijf nooit: ([^.]+)', (ROOT/'AGENTS.md').read_text())[1]
     woorden = re.compile(r'\b(?:'+'|'.join(map(re.escape, lijst.split(', ')))+r')\b', re.I)
     gevallen = list(itertools.product([320, 390, 1300, 1460], TALEN, ['light','dark'], [False, True]))
