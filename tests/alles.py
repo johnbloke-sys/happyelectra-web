@@ -220,7 +220,7 @@ def schermen(browser, basis, geval, woorden, fotos):
     plek = [label]
     with pagina(browser, basis, geval, plek) as p:
         for naam, pad, selector in [
-            ('start', '/', '#start3'), ('contact', '', '#hecontact'),
+            ('start', '/', '#start3' if terug else '#eerst'), ('contact', '', '#hecontact'),
             ('taken', '#earn', '#earncity'), ('rondkijken', '#look-around', 'body.hf-meer'),
             ('doneren', '#donate', '#roledia'), ('privacy', '/privacy/', '#taalknop'),
             ('voeding', '/lifestyle/', '#app'), ('lopen', '/runners/', '#app'),
@@ -243,6 +243,29 @@ def schermen(browser, basis, geval, woorden, fotos):
                         fout(plek[0], 'onverwacht thema ' + actief)
                 p.wait_for_timeout(200)
                 meet(p, plek[0], woorden)
+                if fotos and naam == 'start':
+                    p.screenshot(path=fotos / (label+'.png'))
+                if naam == 'start' and not terug:
+                    if p.locator('button:visible').count() > 8:
+                        fout(label, 'meer dan acht knoppen bij aankomst')
+                    p.locator('#regio2step .r2btn').last.click()
+                    p.locator('#schrijf').wait_for()
+                    if p.locator('button:visible').count() > 9:
+                        fout(label, 'meer dan negen knoppen voor Nederland')
+                    for w, h in [(800,1280), (1280,800)]:
+                        p.set_viewport_size(dict(width=w, height=h))
+                        if not p.evaluate("""() => [...document.querySelectorAll('#welkom .actie')].filter(e=>{
+                            const r=e.getBoundingClientRect();return r.height>=44 && r.top>=0 && r.bottom<=innerHeight
+                        }).length===3"""):
+                            fout(label, f'drie keuzes niet in beeld bij {w}×{h}')
+                    p.set_viewport_size(dict(width=breed, height=844))
+                    meet(p, label+'/nederland', woorden)
+                    if fotos:
+                        p.screenshot(path=fotos / (label+'-nl.png'))
+                    p.locator('#plek').click()
+                    p.locator('#eerst').click()
+                    p.locator('#voorouderen').wait_for()
+                    meet(p, label+'/rondkijken', woorden)
                 if naam == 'start' and p.locator('[href*="scenarios"],[data-route*="scenarios"]').count():
                     fout(plek[0], 'ontwerpen staan buiten Wassen op start')
                 if naam == 'start' and breed == 1460:
@@ -254,8 +277,6 @@ def schermen(browser, basis, geval, woorden, fotos):
                         p.locator('.he-contact-card').wait_for()
                         meet(p, plek[0] + '/meer', woorden)
                         meer.click()
-                if fotos and naam == 'start':
-                    p.screenshot(path=fotos / (label+'.png'))
             except Error as e:
                 fout(plek[0], f'{selector} {e}')
 
@@ -785,6 +806,14 @@ def main():
         browser = pw.chromium.launch(executable_path=shutil.which('chromium'),
             args=['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1', '--disable-background-networking',
                   '--proxy-server=http://127.0.0.1:1', '--proxy-bypass-list=127.0.0.1'])
+        for adres, doel in [('earn','#earncity'), ('donate','#roledia'), ('film','#film-frame'),
+                            ('rules','#panelfocus #bp-spel'), ('contact','#hecontact .he-contact-card')]:
+            with pagina(browser, basis, (390,'nl','light',False), [adres]) as p:
+                try:
+                    p.goto(f'{basis}/?lang=nl#{adres}', wait_until='domcontentloaded')
+                    p.locator(doel).wait_for()
+                except Error as e:
+                    fout(adres, str(e))
         zoeken(browser, basis, args.snel)
         prijsproef(browser, basis)
         try:
