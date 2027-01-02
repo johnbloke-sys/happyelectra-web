@@ -25,7 +25,7 @@ if(rawL==="su") rawL="fr";
 var L=/^(nl|en|fr|es|sw)$/.test(rawL)?rawL:"nl";
 
 var KERN={
-  nl:"Wij helpen jongvolwassenen in Afrika een eigen start-up te beginnen. Zij verhuren machines voor wassen, naaien en koken in hun eigen wijk. Er is nog geen start-up gestart. Nu kun je beginnen met betaalde taken.",
+  nl:"Wij helpen jongvolwassenen in Afrika een eigen start-up te beginnen. Zij verhuren machines voor wassen, naaien en koken in hun eigen wijk. Er is nog geen start-up gestart. Beginnen kan nu met betaalde taken.",
   en:"We help young adults in Africa start their own start-up. They rent out machines for washing, sewing and cooking in their own neighbourhood. No start-up has started yet. Right now you can start with paid tasks.",
   fr:"Nous aidons de jeunes adultes en Afrique à lancer leur propre start-up. Ils louent des machines pour laver, coudre et cuisiner dans leur quartier. Aucune start-up n’a encore démarré. Maintenant tu peux commencer par des tâches rémunérées.",
   es:"Ayudamos a jóvenes adultos en África a iniciar su propia start-up. Alquilan máquinas para lavar, coser y cocinar en su propio barrio. Aún no ha empezado ninguna start-up. Ahora puedes empezar con tareas remuneradas.",
@@ -95,21 +95,21 @@ var PAGINAS={
       sw:"Kwa wazee: shiriki uzoefu na start-up — Hi Happy Electra"
     },
     desc:{
-      nl:"Deel je ervaring als oudere of gepensioneerde met jongvolwassenen in Afrika die een eigen start-up op zonnestroom willen beginnen.",
+      nl:"Deel uw ervaring als oudere of gepensioneerde met jongvolwassenen in Afrika die een eigen start-up op zonnestroom willen beginnen.",
       en:"Share your life and work experience with young adults in Africa starting their own solar-powered rental start-up.",
       fr:"Partagez votre expérience avec de jeunes adultes en Afrique qui lancent leur start-up sur l’énergie solaire.",
       es:"Comparte tu experiencia con jóvenes adultos en África que inician su propia start-up con energía solar.",
       sw:"Shiriki uzoefu wako na vijana barani Afrika wanaoanzisha start-up yao ya nishati ya jua."
     },
     rol:{
-      nl:"Als oudere of gepensioneerde deel je ervaring en vakkennis met een start-up-team dat voor het eerst machines bouwt en verhuurt.",
+      nl:"Als oudere of gepensioneerde deelt u ervaring en vakkennis met een start-up-team dat voor het eerst machines bouwt en verhuurt.",
       en:"As an older or retired adult, you share practical experience with a start-up team building and renting out machines for the first time.",
       fr:"En tant que retraité ou aîné, vous partagez votre expérience avec une équipe start-up qui construit et loue des machines.",
       es:"Como persona mayor o jubilada, compartes experiencia con un equipo start-up que construye y alquila máquinas.",
       sw:"Kama mzee au mstaafu, unashiriki uzoefu na timu ya start-up inayojenga na kukodisha mashine."
     },
     nextHref:"meedoen/?lang={L}",
-    nextTxt:{nl:"Bekijk hoe je rustig meedoet",en:"See how to take part",fr:"Voir comment participer",es:"Ver cómo participar",sw:"Ona jinsi ya kushiriki"}
+    nextTxt:{nl:"Bekijk hoe u rustig meedoet",en:"See how to take part",fr:"Voir comment participer",es:"Ver cómo participar",sw:"Ona jinsi ya kushiriki"}
   },
   meedoen:{
     titel:{

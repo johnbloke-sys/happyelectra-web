@@ -1032,6 +1032,35 @@ def taalproef(browser, basis, snel):
     print('Talen', len(schermen_lijst), 'schermen, 4 talen', flush=True)
 
 
+def taalwissel(browser, basis):
+    """Wisselen van taal geeft precies dezelfde tekst als een vers geladen scherm."""
+    tekst = """()=>{const o=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+        for(let n;n=w.nextNode();){const e=n.parentElement;
+          if(!e||e.closest('script,style,#johnbar,select')||!e.getClientRects().length)continue;
+          const t=n.data.trim().replace(/\\s+/g,' ');if(t.length>1)o.push(t)}return o}"""
+    for van, naar in [('fr', 'nl'), ('es', 'en'), ('nl', 'sw')]:
+        for route in ['', 'startup/nairobi', 'help', 'build-nl', 'wash/nairobi']:
+            beeld = []
+            for eerst in (naar, van):
+                plek = f'Taal {van}-{naar} {route or "start"}'
+                with pagina(browser, basis, (390, eerst, 'light', False), [plek]) as p:
+                    try:
+                        p.add_init_script("localStorage.he_film_beurt='0'")
+                        p.goto(f'{basis}/?lang={eerst}#{route}')
+                        p.wait_for_timeout(900)
+                        if eerst != naar:
+                            p.locator('#lang-'+naar).evaluate('e=>e.click()')
+                            p.wait_for_timeout(1200)
+                        beeld.append(p.evaluate(tekst))
+                        if re.search(r'\{\w+\}', ' '.join(beeld[-1])):
+                            fout(plek, 'niet ingevulde plek in de tekst')
+                    except Error as e:
+                        fout(plek, str(e))
+            if len(beeld) == 2 and sorted(beeld[0]) != sorted(beeld[1]):
+                fout(plek, 'talen door elkaar: '+str([t for t in beeld[1] if t not in beeld[0]][:3]))
+    print('Taalwissel 3 talen, 5 schermen', flush=True)
+
+
 def wasfilm_proef(browser, basis):
     with pagina(browser, basis, (760, 'nl', 'light', False), ['Wasfilm 3D']) as p:
         try:
@@ -1203,6 +1232,7 @@ def main():
                 except Error as e:
                     fout(adres, str(e))
         zoeken(browser, basis, args.snel)
+        taalwissel(browser, basis)
         taalproef(browser, basis, args.snel)
         wasfilm_proef(browser, basis)
         losse_paginas_proef(browser, basis)
