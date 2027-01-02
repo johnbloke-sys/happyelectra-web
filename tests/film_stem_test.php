@@ -119,12 +119,27 @@ file_put_contents($akMap . '/he_ak.json', json_encode([]));
 $rGeen = film_stem_maak('nl', 'Kore', 'Test zonder sleutel.');
 $ok(empty($rGeen['ok']) && $rGeen['fout'] === 'stemgeenai', 'Ontbrekende sleutel niet herkend');
 
-// Controleer dat beheer/index.html het blok en de foutteksten bevat
+// 8. Lichte formaten uit de browser (Ogg/Opus, WebM/Opus, MP4/AAC) accepteren en mime bewaren
+$nepOgg = "OggS\x00\x02" . str_repeat("\x00", 180);
+$gOgg = film_stem_keur_goed('wasmachine', 'nl', 2, base64_encode($nepOgg), 'Kore');
+$ok(!empty($gOgg['ok']) && ($gOgg['film_stem']['per_taal']['nl']['zinnen']['2']['mime'] ?? '') === 'audio/ogg', 'Ogg/Opus goedkeuren mislukt: ' . json_encode($gOgg));
+$nepWebm = "\x1A\x45\xDF\xA3" . str_repeat("\x00", 180);
+$gWebm = film_stem_keur_goed('wasmachine', 'nl', 3, base64_encode($nepWebm), 'Kore');
+$ok(!empty($gWebm['ok']) && ($gWebm['film_stem']['per_taal']['nl']['zinnen']['3']['mime'] ?? '') === 'audio/webm', 'WebM/Opus goedkeuren mislukt: ' . json_encode($gWebm));
+$nepMp4 = "\x00\x00\x00\x18ftypM4A " . str_repeat("\x00", 180);
+$gMp4 = film_stem_keur_goed('wasmachine', 'nl', 4, base64_encode($nepMp4), 'Kore');
+$ok(!empty($gMp4['ok']) && ($gMp4['film_stem']['per_taal']['nl']['zinnen']['4']['mime'] ?? '') === 'audio/mp4', 'MP4/AAC goedkeuren mislukt: ' . json_encode($gMp4));
+$pcmRes = film_stem_pcm_naar_mp3(str_repeat("\x00\x00", 24000));
+$ok(is_array($pcmRes) && in_array($pcmRes[0], ['audio/mpeg', 'audio/wav'], true) && strlen($pcmRes[1]) > 44, 'PCM omzetting faalde');
+
+// Controleer dat beheer/index.html het blok, de compressie en de waarschuwing voor 149 bevat
 $beheerHtml = (string)file_get_contents(dirname(__DIR__) . '/beheer/index.html');
 $ok(strpos($beheerHtml, 'Stem voor de film') !== false && strpos($beheerHtml, 'stemgrens:') !== false && strpos($beheerHtml, 'stemvol:') !== false, 'beheer/index.html mist Stem voor de film of foutteksten');
+$ok(strpos($beheerHtml, 'stem_licht.js') !== false && strpos($beheerHtml, 'Nog niet inspreken') !== false && strpos($beheerHtml, 'opdracht 149') !== false, 'beheer/index.html mist stem_licht.js of waarschuwing voor opdracht 149');
+$ok(is_file(dirname(__DIR__) . '/beheer/stem_licht.js'), 'beheer/stem_licht.js ontbreekt');
 
 if ($fouten) {
   fwrite(STDERR, "FOUTEN (" . count($fouten) . "):\n- " . implode("\n- ", $fouten) . "\n");
   exit(1);
 }
-echo "film_stem_test.php: ALLE $checks CHECKS GESLAAGD (5 talen, 2 stemmen, 700 kB-grens, € 2/mnd-grens, ak_kosten).\n";
+echo "film_stem_test.php: ALLE $checks CHECKS GESLAAGD (5 talen, 2 stemmen, Ogg/WebM/MP4, 700 kB-grens, € 2/mnd-grens, ak_kosten).\n";

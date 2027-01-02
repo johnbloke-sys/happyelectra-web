@@ -74,7 +74,7 @@ function ak_wa_stuur($s, $v, $p) { // telt elk bericht; boven de grens gaat er n
   if (!$mag || $mag[0] !== 'ja') { if ($mag && $mag[0] === 'vol') he_alarm('akwavol', 'Ama en Kofi hebben op WhatsApp de grens van deze maand bereikt. Ze antwoorden daar nu niet meer.', 86400); return false; }
   if ($mag[1] === (int)floor($max * 0.8)) he_alarm('akwa80', 'Ama en Kofi hebben op WhatsApp 80 procent van de berichten van deze maand gebruikt.', 86400);
   $r = ak_wa_vraag($s['wa']['t'], $s['wa']['p'] . '/messages', ['messaging_product' => 'whatsapp', 'recipient_type' => 'individual'] + ak_wa_naar($v) + $p);
-  if ($r[0] === 200) return true;
+  if ($r[0] === 200) { ak_doe('he_ak', function (&$x) { if (isset($x['wa'])) { if (!isset($x['wa']['proef']) || !is_array($x['wa']['proef'])) $x['wa']['proef'] = []; $x['wa']['proef']['uit'] = time(); } return true; }); return true; }
   ak_doe('he_ak_s', function (&$G) { if (isset($G['wam']['n']) && $G['wam']['n'] > 0) $G['wam']['n']--; return true; }); // niet verstuurd is niet geteld
   $fout = ak_wa_fout_code($r, 'waweg'); $wat = ak_wa_fout_tekst($fout);
   ak_doe('he_ak', function (&$x) use ($wat) { $x['mis'] = [time(), $wat]; return true; }); he_alarm('akwastuk', 'Ama en Kofi op WhatsApp: ' . $wat); return false;
@@ -191,6 +191,32 @@ function ak_wa_aan($s) { // geeft '' of een fout; Meta klopt hierbij meteen aan 
   return $r[0] === 200 && !empty($r[1]['success']) ? '' : ak_wa_fout_code($r, 'wakoppel');
 }
 
+/* ---------- aflevering bijhouden voor proef na aanzetten (geen nummers, geen tekst) ---------- */
+function ak_wa_status($st) {
+  if (!is_array($st) || empty($st['status']) || !is_string($st['status'])) return;
+  $s = strtolower($st['status']);
+  if ($s === 'delivered' || $s === 'read') {
+    ak_doe('he_ak', function (&$x) {
+      if (!isset($x['wa']) || !is_array($x['wa'])) return false;
+      if (!isset($x['wa']['proef']) || !is_array($x['wa']['proef'])) $x['wa']['proef'] = [];
+      $x['wa']['proef']['afgeleverd'] = time();
+      unset($x['wa']['proef']['mislukt']);
+      return true;
+    });
+  } elseif ($s === 'failed') {
+    $err = isset($st['errors'][0]) && is_array($st['errors'][0]) ? $st['errors'][0] : [];
+    $fout = ak_wa_fout_code([400, ['error' => $err]], 'waweg');
+    $wat = ak_wa_fout_tekst($fout);
+    ak_doe('he_ak', function (&$x) use ($wat) {
+      if (!isset($x['wa']) || !is_array($x['wa'])) return false;
+      if (!isset($x['wa']['proef']) || !is_array($x['wa']['proef'])) $x['wa']['proef'] = [];
+      $x['wa']['proef']['mislukt'] = [time(), $wat];
+      $x['mis'] = [time(), $wat];
+      return true;
+    });
+  }
+}
+
 /* ---------- hier klopt WhatsApp aan ---------- */
 if (isset($_SERVER['SCRIPT_FILENAME']) && realpath($_SERVER['SCRIPT_FILENAME']) === __FILE__) {
   header('Cache-Control: no-store'); header('X-Content-Type-Options: nosniff'); header('X-Robots-Tag: noindex, nofollow'); $s = ak_stand();
@@ -206,5 +232,6 @@ if (isset($_SERVER['SCRIPT_FILENAME']) && realpath($_SERVER['SCRIPT_FILENAME']) 
   if (empty($s['wa']['aan'])) exit; $j = json_decode($raw, true); $n = 0;
   foreach (is_array($j) && isset($j['entry']) && is_array($j['entry']) ? $j['entry'] : [] as $e) foreach (isset($e['changes']) && is_array($e['changes']) ? $e['changes'] : [] as $c) {
     $w = isset($c['value']) && is_array($c['value']) ? $c['value'] : []; if (!isset($c['field'], $w['metadata']['phone_number_id']) || $c['field'] !== 'messages' || (string)$w['metadata']['phone_number_id'] !== $s['wa']['p']) continue;
-    foreach (isset($w['messages']) && is_array($w['messages']) ? $w['messages'] : [] as $m) { if (++$n > 10) break 3; $u = ak_wa_om($m, $w); if ($u) ak_werk($s, $u); } }
+    foreach (isset($w['statuses']) && is_array($w['statuses']) ? $w['statuses'] : [] as $st) ak_wa_status($st);
+    foreach (isset($w['messages']) && is_array($w['messages']) ? $w['messages'] : [] as $m) { if (++$n > 10) break 3; $u = ak_wa_om($m, $w); if ($u) { ak_doe('he_ak', function (&$x) { if (isset($x['wa'])) { if (!isset($x['wa']['proef']) || !is_array($x['wa']['proef'])) $x['wa']['proef'] = []; $x['wa']['proef']['in'] = time(); } return true; }); ak_werk($s, $u); } } }
 }

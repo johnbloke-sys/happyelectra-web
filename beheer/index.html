@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="google" content="notranslate">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com; form-action 'none'; base-uri 'none'">
 <title>Werkplek van John — Hi Happy Electra</title>
 <link rel="icon" href="../icon-192.png">
 <style>
@@ -19,8 +19,8 @@ body{background-image:radial-gradient(#e6e1d3 1px,transparent 1px);background-si
 .paneel{border:3px solid var(--navy);border-radius:16px;background:#e6eaf6;padding:14px}
 button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid #2563eb;outline-offset:2px}h1:focus,h2:focus{outline:none}
-.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
-.pil{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:6px 14px;border:1.5px solid #94a3b8;border-radius:999px;background:#fff;color:inherit;text-decoration:none;font-weight:600;font-size:14.5px}
+.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pil{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:6px 14px;border:1.5px solid #94a3b8;border-radius:999px;background:#fff;color:inherit;text-decoration:none;font-weight:600;font-size:14.5px;max-width:100%}
 h1{font-size:22px;line-height:1.25;margin:0 0 4px}h2{font-size:18px;line-height:1.3;margin:20px 0 8px;display:flex;align-items:center;gap:10px}
 p{margin:0 0 10px}.klein{font-size:14px;color:var(--zacht)}
 .ico{width:22px;height:22px;flex:none;color:var(--sun)}
@@ -111,6 +111,7 @@ select{min-height:44px;width:100%;min-width:0;max-width:360px;font:inherit;paddi
 <body>
 <main id="app"></main><nav class="nav" id="nav" hidden></nav>
 <noscript>Zet JavaScript aan.</noscript>
+<script src="stem_licht.js"></script>
 <script>
 (function(){
 "use strict";
@@ -622,13 +623,21 @@ function akVak(){var g=S.o.ak,o=[],zet=function(id,wat){return function(){var t=
    el("div",{cls:"tact"},[g.aan?btn("Zet uit",akDoe({wat:"uit"}),"rood"):btn("Zet aan",akDoe({wat:"aan"}),"geel"),S.zeker==="akwis"?btn("Ja, wis de sleutels",akDoe({wat:"wis"}),"rood"):btn("Wis de sleutels",function(){S.zeker="akwis";teken(true)})])].concat(akVeld("akp","Proefvraag, alleen voor jou"),[el("div",{cls:"tact"},[["ama","Vraag het Ama"],["kofi","Vraag het Kofi"]].map(function(x){return btn(x[1],function(){var q=(S.akp||"").trim();if(q)akDoe({wat:"proef",v:q,c:x[0]},function(r){S.akg=r.tekst})()})}))])}
  o.unshift(akModelKies(false),akZuinigKies(g),botKosten(g.kosten),akKosten(g.kosten));if(g.ai)o.push(akLeer());if(S.akb&&!S.akw)o.push(p("Even bezig…"));if(S.akf&&!S.akw)o.push(el("p",{cls:"fout",role:"alert"},S.akf));if(S.akg)o.push(el("p",{role:"status",style:"margin-top:10px;white-space:pre-wrap"},S.akg));return el("div",{cls:"wit"},o)}
 /* ---------- Ama en Kofi op WhatsApp (John 27-12-2026): vier gegevens van Meta, aan en uit, en een grens per maand ---------- */
+var waProefTimer=null;
+function waProefPoll(){
+ if(waProefTimer){clearTimeout(waProefTimer);waProefTimer=null}
+ if(!S.waProefStart)return;
+ var nu=Math.floor(Date.now()/1000),g=S.o&&S.o.ak,w=g&&g.wa,pr=w&&w.proef||{};
+ if((pr.afgeleverd&&pr.afgeleverd>=S.waProefStart)||(pr.mislukt&&pr.mislukt[0]>=S.waProefStart)||nu-S.waProefStart>=130){teken(true);return}
+ waProefTimer=setTimeout(function(){if(!S.waProefStart)return;laad(true);waProefPoll()},5000);
+}
 function waVak(){var g=S.o.ak,w=g&&g.wa,o;if(!w)return p("Nu niet te lezen.");
  var klaar=el("div",{cls:"wit",style:"margin-bottom:12px"},[el("strong",null,"Klaarzetten voordat je begint"),
   el("ul",{style:"padding-left:20px;margin:8px 0 0;display:grid;gap:6px;overflow-wrap:anywhere"},[
    el("li",null,"Een aparte simkaart die sms of een telefoontje kan ontvangen (niet je eigen nummer)."),
    el("li",null,"Staat er al WhatsApp op dat nummer? Verwijder eerst het account in de app (Instellingen → Account → Account verwijderen)."),
    el("li",null,"Je inlog van Meta voor Bedrijven (met volledige rechten) en tweestapsverificatie aan."),
-   el("li",null,"Een betaalwijze om alleen bij Meta zelf in te vullen als Meta daarom vraagt."),
+   el("li",null,"Een betaalwijze bij de hand om alleen bij Meta zelf in te vullen. Meta kan erom vragen."),
    el("li",null,"De sleutel van Google AI Studio (project met betaling aan; gedeeld met Telegram)."),
    el("li",null,"Een veilige plek (wachtwoordkluis) om de vier gegevens van Meta even op te slaan; deel ze nooit.")
   ])]);
@@ -641,18 +650,48 @@ function waVak(){var g=S.o.ak,w=g&&g.wa,o;if(!w)return p("Nu niet te lezen.");
   el("li",{cls:"wit"},[p("Neem voor Ama en Kofi een apart nummer. Gebruik nooit je persoonlijke nummer of het nummer van Contact op de site. Gebruik geen sim met alleen data: de sim moet sms of een telefoontje kunnen ontvangen."),
    el("strong",null,"Zet je een bestaand nummer over, dan ben je de oude gesprekken kwijt. Maak eerst een reservekopie."),
    p("Staat er al WhatsApp of WhatsApp Business op de nieuwe sim? Verwijder dan eerst het account in de app via Instellingen → Account → Account verwijderen. Alleen de app weghalen is niet genoeg. Wacht vijf minuten.")]),
-  el("li",{cls:"wit"},"Kosten bij Meta: sinds 1-10-2026 rekent Meta ook antwoorden. De eerste 1000 berichten per maand per nummer zijn gratis. Meta vraagt misschien om een betaalwijze (Billing & payments → Add payment method): vul die alleen bij Meta zelf in, nooit op deze site. Onze site stopt vanzelf bij 1000 berichten per maand, tenzij je hier een andere grens kiest."),
+  el("li",{cls:"wit"},"Kosten bij Meta: sinds 1-10-2026 rekent Meta ook antwoorden. De eerste 1000 berichten per maand per nummer zijn gratis. Meta kan erom vragen om een betaalwijze toe te voegen (Billing & payments → Add payment method): vul die alleen bij Meta zelf in, nooit op deze site. Onze site stopt vanzelf bij 1000 berichten per maand, tenzij je hier een andere grens kiest."),
   el("li",{cls:"wit"},"Maak bij Business Settings → System users een systeemgebruiker. Geef die via Assign Assets volledige rechten (Full control) op de app én op het WhatsApp-account. Tik op Generate token voor een vaste sleutel met whatsapp_business_messaging en whatsapp_business_management."),
-  el("li",{cls:"wit"},"Open App settings → Basic, tik op Show bij App secret, en zet de app op Live via Publish. Plak de vier gegevens hieronder. Stuur ze naar niemand, ook niet naar Claude.")
+  el("li",{cls:"wit"},"Open App settings → Basic en tik op Show bij App secret. Kopieer de vier gegevens, maar plak ze pas na de volgende stap."),
+  el("li",{cls:"wit"},[el("strong",null,"Zet de app eerst op Live via Publish."),p("Open in je app bij Meta links Publish en tik op Publish. Doe dit vóór je hieronder plakt en aanzet: zonder Publish kan Meta berichten aannemen zonder ze af te leveren en zonder foutmelding. Plak daarna de vier gegevens hieronder. Stuur ze naar niemand, ook niet naar Claude.")])
  ])].concat(akVeld("wat1","Toegangssleutel (access token)",true),akVeld("wat2","ID van het telefoonnummer (Phone number ID)"),akVeld("wat3","ID van het berichtenaccount (Messaging account ID, vroeger WhatsApp Business Account ID). Het getal is hetzelfde gebleven."),akVeld("wat4","App-geheim (App secret)",true),[el("div",{cls:"tact"},btn("Kijk na en bewaar",function(){var v=function(k){return(S[k]||"").trim()};akDoe({wat:"wa",t:v("wat1"),p:v("wat2"),b:v("wat3"),a:v("wat4")},function(){S.wat1=S.wat2=S.wat3=S.wat4=""})()},"geel"))]);
- else o=[p(w.aan?"Ama en Kofi staan aan op WhatsApp: "+w.naam+", "+w.nr+".":"Stap 3 van 3. Het nummer "+w.nr+" klopt. Zet Ama en Kofi aan op WhatsApp."),p("Deze maand verstuurd: "+w.n+" van hooguit "+w.max+" berichten (inclusief plaatjes, lijsten en knoppen). Daarna stoppen ze vanzelf tot de volgende maand.","klein"),
+ else{
+  var pr=w.proef||{},nu=Math.floor(Date.now()/1000),proefBlok=null;
+  if(w.aan){
+   var pRijen=[el("strong",null,"Proef na het aanzetten")];
+   if(!S.waProefStart){
+    pRijen.push(p("Stuur na het aanzetten altijd één proefbericht vanaf een andere telefoon. Zonder Publish kan Meta een bericht aannemen zonder het af te leveren."));
+    if(pr.afgeleverd)pRijen.push(p("Laatste aflevering door Meta: "+dat(pr.afgeleverd,true)+".","klein"));
+    if(pr.uit&&(!pr.afgeleverd||pr.uit>pr.afgeleverd+120))pRijen.push(el("p",{cls:"fout",role:"alert"},"Het laatste antwoord is nog niet als afgeleverd gemeld door Meta. Kijk eerst bij Publish in je app bij Meta."));
+    pRijen.push(el("div",{cls:"tact"},btn("Start proefbericht-controle",function(){S.waProefStart=Math.floor(Date.now()/1000);teken(true);waProefPoll()},"geel")));
+   }else if(pr.afgeleverd&&pr.afgeleverd>=S.waProefStart){
+    pRijen.push(p("Gelukt: Meta heeft het antwoord echt afgeleverd ("+dat(pr.afgeleverd,true)+")."));
+    pRijen.push(el("div",{cls:"tact"},btn("Sluit proef",function(){S.waProefStart=0;teken(true)})));
+   }else if(pr.mislukt&&pr.mislukt[0]>=S.waProefStart){
+    pRijen.push(el("p",{cls:"fout",role:"alert"},"Meta kon het antwoord niet afleveren: "+pr.mislukt[1]));
+    pRijen.push(el("div",{cls:"tact"},btn("Opnieuw proberen",function(){S.waProefStart=Math.floor(Date.now()/1000);teken(true);waProefPoll()},"geel")));
+   }else if(nu-S.waProefStart>=120){
+    pRijen.push(el("p",{cls:"fout",role:"alert"},"Na 2 minuten is het antwoord nog niet afgeleverd door Meta. Kijk eerst bij Publish: zonder Publish kan Meta berichten aannemen zonder ze af te leveren en zonder foutmelding."));
+    pRijen.push(el("div",{cls:"tact"},[btn("Kijk nu opnieuw",function(){laad(true)},"geel"),btn("Start 2 minuten opnieuw",function(){S.waProefStart=Math.floor(Date.now()/1000);teken(true);waProefPoll()})]));
+   }else{
+    var rest=Math.max(0,120-(nu-S.waProefStart));
+    pRijen.push(p("Stuur nu vanaf een andere telefoon ‘Hallo’ naar "+w.nr+". Deze pagina kijkt automatisch mee (nog "+rest+" s)."));
+    if(pr.in&&pr.in>=S.waProefStart)pRijen.push(p("✓ Bericht ontvangen door onze server.","klein"));
+    if(pr.uit&&pr.uit>=S.waProefStart)pRijen.push(p("✓ Antwoord verstuurd naar Meta; wachten op melding dat het is afgeleverd…","klein"));
+    pRijen.push(el("div",{cls:"tact"},[btn("Nu verversen",function(){laad(true)}),btn("Stop proef",function(){S.waProefStart=0;if(waProefTimer){clearTimeout(waProefTimer);waProefTimer=null}teken(true)})]));
+   }
+   proefBlok=el("div",{cls:"wit",style:"margin:10px 0"},pRijen);
+  }
+  o=[p(w.aan?"Ama en Kofi staan aan op WhatsApp: "+w.naam+", "+w.nr+".":"Stap 3 van 3. Het nummer "+w.nr+" klopt. Zet Ama en Kofi aan op WhatsApp."),p("Deze maand verstuurd: "+w.n+" van hooguit "+w.max+" berichten (inclusief plaatjes, lijsten en knoppen). Daarna stoppen ze vanzelf tot de volgende maand.","klein"),
    g.mis&&p("Laatste storing, "+dat(g.mis[0],true)+": "+g.mis[1],"klein"),
+   proefBlok,
    el("div",{cls:"tact"},[w.aan?btn("Zet uit",akDoe({wat:"wauit"}),"rood"):btn("Zet aan",akDoe({wat:"waan"}),"geel"),S.zeker==="wawis"?btn("Ja, wis de gegevens",akDoe({wat:"wawis"}),"rood"):btn("Wis de gegevens",function(){S.zeker="wawis";teken(true)})]),
-   p("Hoeveel berichten per maand mogen ze sturen? Sinds 1-10-2026 rekent Meta ook antwoorden; de eerste 1000 per maand per nummer zijn gratis. Meta vraagt misschien om een betaalwijze (vul die alleen bij Meta zelf in). Zonder andere keuze stopt de site bij 1000 berichten."),el("div",{cls:"tact"},[500,1000,2000,5000].map(function(m){return btn((m===w.max?"✓ ":"")+m,akDoe({wat:"wamax",m:m}),m===w.max?"geel":null)})),
+   p("Hoeveel berichten per maand mogen ze sturen? Sinds 1-10-2026 rekent Meta ook antwoorden; de eerste 1000 per maand per nummer zijn gratis. Meta kan erom vragen om een betaalwijze toe te voegen (vul die alleen bij Meta zelf in). Zonder andere keuze stopt de site bij 1000 berichten."),el("div",{cls:"tact"},[500,1000,2000,5000].map(function(m){return btn((m===w.max?"✓ ":"")+m,akDoe({wat:"wamax",m:m}),m===w.max?"geel":null)})),
    el("details",null,[el("summary",null,"Koppelen lukt niet vanzelf?"),p("Open bij Meta je app → WhatsApp → Configuration, tik op Edit bij Webhook, vul dit adres en de controlecode in en zet messages aan. Tik daarna hier nog eens op Zet aan."),p("Adres: https://happyelectra.africa/wash/ak_wa.php"),p("Controlecode: "+w.v)])];
+ }
  o.unshift(klaar);
  if(S.akb&&S.akw)o.push(p("Even bezig…"));if(S.akf&&S.akw)o.push(el("p",{cls:"fout",role:"alert"},S.akf));return el("div",{cls:"wit"},o)}
-/* ---------- Stem voor de film (opdracht 143, John 2-1-2027): Gemini TTS met bestaande Google-sleutel, grens € 2/mnd, max 700 kB/taal ---------- */
+/* ---------- Stem voor de film (opdracht 143 + 150, John 2-1-2027): Gemini TTS met bestaande Google-sleutel, grens € 2/mnd, max 700 kB/taal ---------- */
 var FILM_ZINNEN={
  nl:["Ik ben John. In steden in Afrika wassen veel mensen met de hand.","Wij willen dat lichter maken met een eenvoudige wasmachine op zonnestroom.","Deze wasmachine is nog niet gebouwd. Dit is ons ontwerp.","Je kunt de machine ter plekke bouwen en repareren.","Een ondernemer huurt de machine. Klanten betalen een klein bedrag per teil was.","Nu zie je hoe je de machine bouwt, en hoe je hem gebruikt.","Op de werkbank zaag je vierkante stalen buizen op maat.","Een lasser last de buizen tot een laag, sterk frame. Met bouten staat het vast op een betonvloer.","Op het frame komen vier steunwielen met lagers. Rollen en aanslagen houden de ton op zijn plek.","Hoog langs de ton, tussen de steunwielen, zit één motor met een spatkap. Niet eronder, want daar loopt het water.","De trommel is een blauwe ton met drie ribben binnenin. Onderaan zit een vlakke schroefdop voor water.","Naast de opening staat het stalen kastje, met de sleutel en de tijdklok achter een klep. De rode noodstop blijft altijd vrij.","Het zonnepaneel ligt op het dak en de accu staat binnen. Een elektricien sluit alle stroom veilig aan.","Onder de grond loopt een dichte buis naar een put met gruis, minstens vijf meter verderop.","Leg hooguit vijf kilo droge was in de ton. Vul met vijfendertig liter water. De sleutel staat uit.","Doe vijftig gram zeep erbij. Open de klep en draai de sleutel om. Alleen jij hebt de sleutel.","Zet de tijdklok op twaalf minuten. De ton draait rustig. Houd je handen altijd uit de ton.","Is er gevaar? Druk op de rode noodstop. Dan stopt de machine meteen.","Klaar met draaien? Zet de sleutel uit en haal hem eruit. Wacht tot de ton stilstaat en blokkeer de ton.","Zet de trechter onder de dop en draai de dop los. Wacht tot het water weg is naar de put.","Haal de was er in kleine delen uit. Pak de laatste sok met de grijper. Houd je hoofd buiten de ton."],
  en:["I am John. In cities in Africa, many people wash laundry by hand.","We want to make that lighter with a simple washing machine on solar power.","This washing machine has not been built yet. This is our design.","You can build and repair the machine locally.","An entrepreneur rents the machine. Customers pay a small amount per basin of laundry.","Now you will see how to build the machine, and how to use it.","On the workbench, you saw square steel tubes to size.","A welder welds the tubes into a low, strong frame. Bolts fix it to a concrete floor.","Four support wheels with bearings go on the frame. Rollers and stops hold the drum in place.","High along the drum, between the support wheels, sits one motor with a splash guard. Not underneath, where water runs.","The drum is a blue barrel with three ribs inside. Underneath sits a flat screw cap for water.","Next to the opening stands the steel box, with the key and timer behind a flap. The red emergency stop always stays free.","The solar panel sits on the roof and the battery is indoors. An electrician connects all power safely.","Underground, a closed pipe runs to a gravel pit, at least five metres away.","Put at most five kilos of dry laundry in the drum. Add thirty-five litres of water. The key is off.","Add fifty grams of soap. Open the flap and turn the key. Only you have the key.","Set the timer to twelve minutes. The drum turns gently. Always keep your hands out of the drum.","Is there danger? Press the red emergency stop. Then the machine stops at once.","Finished turning? Turn the key off and take it out. Wait until the drum stands still and secure the drum.","Place the funnel under the cap and unscrew the cap. Wait until the water drains to the pit.","Take the laundry out in small loads. Use the grabber for the last sock. Keep your head outside the drum."],
@@ -666,8 +705,16 @@ function filmStemVak(){
  var proef=S.fsProef||{}; if(!S.fsProef)S.fsProef=proef;
  function eur(x){return "€ "+Number(x||0).toFixed(2).replace(".",",")}
  function kb(b){return Math.round((b||0)/1024)+" kB"}
+ function lichtMaak(r,cb){
+  if(typeof window.HE_STEM_LICHT==="function"&&r&&r.data&&r.mime&&r.mime.indexOf("wav")!==-1){
+   S.fsBezig="Even kleiner maken voor snelle opslag…";teken(true);
+   window.HE_STEM_LICHT(r.mime,r.data).then(function(l){
+    S.fsBezig=false;cb(l&&l.data?l:r);teken(true);
+   },function(){S.fsBezig=false;cb(r);teken(true)});
+  }else{cb(r)}
+ }
  function doe(body,cb){
-  if(S.fsBezig)return; S.fsBezig=true; S.fsFout=""; teken(true);
+  if(S.fsBezig)return; S.fsBezig="Even bezig met Google…"; S.fsFout=""; teken(true);
   api(Object.assign({act:"film_stem",film:fs.film,taal:taal},body),function(r){
    S.fsBezig=false;
    if(!r.ok){S.fsFout=ft(r);teken(true);return}
@@ -678,6 +725,10 @@ function filmStemVak(){
   });
  }
  var o=[
+  el("div",{cls:"wit",style:"margin-bottom:10px;border-left:6px solid #d97706;background:#fffbeb"},[
+   el("strong",null,"Nog niet inspreken"),
+   p("Wacht tot de film van opdracht 149 is goedgekeurd. Anders betaal je twee keer.")
+  ]),
   p("Gebruikt dezelfde Google-sleutel als Ama en Kofi ("+fs.model+", ca. € 0,05 per taal van 3 min). Geen tweede sleutel nodig."),
   p("Deze maand uitgegeven aan filmstemmen: "+eur(fs.maand_euro)+" van hooguit "+eur(fs.max_euro)+" (telt mee in Kosten van Ama en Kofi).","klein")
  ];
@@ -695,7 +746,7 @@ function filmStemVak(){
   o.push(el("div",{cls:"wit",style:"margin-top:8px"},[
    el("strong",null,(gekozen?"✓ ":"")+fs.stemmen[st]),
    el("div",{cls:"tact"},[
-    btn("Luister",function(){doe({wat:"proef",stem:st,tekst:pt.proefzin},function(r){proef[pk]={mime:r.mime,data:r.data}})}),
+    btn("Luister",function(){doe({wat:"proef",stem:st,tekst:pt.proefzin},function(r){lichtMaak(r,function(l){proef[pk]={mime:l.mime,data:l.data}})})}),
     btn(gekozen?"Gekozen":"Kies deze stem",function(){doe({wat:"kies_stem",stem:st})},gekozen?"geel":null)
    ]),
    au&&el("audio",{controls:true,src:"data:"+au.mime+";base64,"+au.data,style:"width:100%;margin-top:6px"})
@@ -711,7 +762,7 @@ function filmStemVak(){
   var knoppen=[
    btn(klad||opServer?"Opnieuw maken":"Maak stem",function(){
     var st=pt.stem||Object.keys(fs.stemmen)[0];
-    doe({wat:"proef",stem:st,tekst:tekst},function(r){proef[zk]={mime:r.mime,data:r.data,bytes:r.bytes,stem:st}});
+    doe({wat:"proef",stem:st,tekst:tekst},function(r){lichtMaak(r,function(l){proef[zk]={mime:l.mime,data:l.data,bytes:l.bytes,stem:st}})});
    })
   ];
   if(klad)knoppen.push(btn("Goedkeuren ("+kb(klad.bytes)+")",function(){
@@ -723,7 +774,7 @@ function filmStemVak(){
   else if(opServer)rijen.push(el("audio",{controls:true,src:"../wash/film_stem.php?film="+encodeURIComponent(fs.film)+"&taal="+taal+"&zin="+nr+"&t="+opServer.t,style:"width:100%;margin-top:6px"}));
   o.push(el("div",{cls:"wit",style:"margin-top:8px"},rijen));
  });
- if(S.fsBezig)o.push(p("Even bezig met Google…"));
+ if(S.fsBezig)o.push(p(typeof S.fsBezig==="string"?S.fsBezig:"Even bezig met Google…"));
  if(S.fsFout)o.push(el("p",{cls:"fout",role:"alert"},S.fsFout));
  return el("div",{cls:"wit"},o);
 }
