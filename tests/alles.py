@@ -266,6 +266,26 @@ def schermen(browser, basis, geval, woorden, fotos):
                     p.locator('#eerst').click()
                     p.locator('#voorouderen').wait_for()
                     meet(p, label+'/rondkijken', woorden)
+                    p.set_viewport_size(dict(width=390, height=844))
+                    if not p.evaluate("""() => {
+                        const y=['lang-toggle','contactjump','zoekknop','snelset']
+                            .map(id=>document.getElementById(id).getBoundingClientRect().top);
+                        return Math.max(...y)-Math.min(...y)<2 && !document.getElementById('themaseg').offsetWidth
+                    }"""):
+                        fout(label, 'bovenste knoppen na Eerst rondkijken')
+                    p.locator('#regio2step .r2btn').first.click()
+                    for w,h in [(600,960),(800,1280),(1280,800),(1340,800)]:
+                        p.set_viewport_size(dict(width=w, height=h))
+                        p.locator('#hep-meer1').wait_for()
+                        if not p.evaluate("""() => {
+                            const [start,vraag,...rest]=['#start3','#regio2step','#filmbtn','#start3 .rij',
+                                '#hep-meer1','#heposts'].map(s=>document.querySelector(s).getBoundingClientRect());
+                            return document.documentElement.scrollWidth<=innerWidth &&
+                              (innerWidth<900 ? [vraag,...rest].every(r=>Math.abs(r.width-start.width)<=2 &&
+                               Math.abs(r.x-start.x)<=2) : Math.abs(start.top-vraag.top)<=2 && vraag.left>=start.right)
+                        }"""):
+                            fout(label, f'indeling bij {w}×{h}')
+                    p.set_viewport_size(dict(width=breed, height=844))
                 if naam == 'start' and p.locator('[href*="scenarios"],[data-route*="scenarios"]').count():
                     fout(plek[0], 'ontwerpen staan buiten Wassen op start')
                 if naam == 'start' and breed == 1460:
