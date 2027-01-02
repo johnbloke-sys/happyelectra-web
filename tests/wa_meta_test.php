@@ -290,8 +290,18 @@ $logInhoud = json_encode($mockLog);
 $ok(strpos($logInhoud, $token) === false && strpos($logInhoud, $secret) === false, 'Sleutel of geheim gelekt in uitgaande berichten!');
 $ok(ak_wa_teller() >= 10, 'WhatsApp-teller telt niet goed: ' . ak_wa_teller());
 
+/* ---------- 5. Aflever-status (opdracht 150: Publish en Proef na het aanzetten) ---------- */
+ak_wa_status(['status' => 'failed', 'errors' => [['code' => 131030, 'message' => 'Recipient phone number not in allowed list']]]);
+$stFail = ak_stand();
+$ok(!empty($stFail['wa']['proef']['mislukt'][1]) && strpos($stFail['wa']['proef']['mislukt'][1], 'Publish') !== false, 'Mislukte aflevering niet opgeslagen in wa.proef');
+$ok(!preg_match('/\b131030\b/', (string)($stFail['wa']['proef']['mislukt'][1] ?? '')), 'Kale foutcode in wa.proef.mislukt');
+ak_wa_status(['status' => 'delivered']);
+$stDel = ak_stand();
+$ok(!empty($stDel['wa']['proef']['afgeleverd']) && empty($stDel['wa']['proef']['mislukt']), 'Afgeleverd-status niet opgeslagen of mislukt niet gewist');
+$ok(strpos($beheerHtml, 'Proef na het aanzetten') !== false && strpos($beheerHtml, 'Kijk eerst bij Publish') !== false && strpos($beheerHtml, 'Meta kan erom vragen') !== false, 'beheer/index.html mist Publish-proef of betaalwijze-tekst');
+
 if ($fouten) {
   fwrite(STDERR, "FOUTEN (" . count($fouten) . "):\n- " . implode("\n- ", $fouten) . "\n");
   exit(1);
 }
-echo "wa_meta_test.php: ALLE $checks CHECKS GESLAAGD (11 Meta-fouten + setup + 10 gesprekken in 5 talen).\n";
+echo "wa_meta_test.php: ALLE $checks CHECKS GESLAAGD (11 Meta-fouten + setup + 10 gesprekken in 5 talen + afleverproef).\n";

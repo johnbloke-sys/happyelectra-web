@@ -78,7 +78,7 @@ function film_stem_status($film = 'wasmachine') {
     $zinnen = [];
     foreach ($m['zinnen'] as $nr => $info) {
       $pad = ak_map() . '/film_stem/' . $film . '/' . $taal . '/' . sprintf('z%02d.mp3', (int)$nr);
-      if (is_file($pad)) $zinnen[(string)$nr] = ['bytes' => (int)filesize($pad), 'stem' => (string)($info['stem'] ?? ''), 't' => (int)($info['t'] ?? 0)];
+      if (is_file($pad)) $zinnen[(string)$nr] = ['bytes' => (int)filesize($pad), 'stem' => (string)($info['stem'] ?? ''), 't' => (int)($info['t'] ?? 0), 'mime' => (string)($info['mime'] ?? 'audio/mpeg')];
     }
     $tot = 0; foreach ($zinnen as $z) $tot += $z['bytes'];
     $perTaal[$taal] = [
@@ -115,11 +115,20 @@ function film_stem_pcm_naar_mp3($pcm, $sampleRate = 24000) {
       if ($rc === 0 && is_string($mp3) && strlen($mp3) > 64) return ['audio/mpeg', $mp3];
     }
   }
-  // Terugval zonder ffmpeg: 0,4 s stilte aan PCM toevoegen + WAV-kop (voor lokale tests/servers zonder ffmpeg)
-  $stilte = str_repeat("\x00\x00", (int)round($sampleRate * 0.4));
-  $data = $pcm . $stilte;
-  $len = strlen($data);
-  $wav = 'RIFF' . pack('V', 36 + $len) . 'WAVEfmt ' . pack('VvvVVvv', 16, 1, 1, $sampleRate, $sampleRate * 2, 2, 16) . 'data' . pack('V', $len) . $data;
+  // Terugval zonder ffmpeg: terugbrengen naar 12 kHz 8-bit mono + 0,4 s stilte (12 kB/s i.p.v. 48 kB/s);
+  // de browser van John (beheer/stem_licht.js) perst dit daarna nog verder terug naar ~2,5 kB/s Opus/AAC.
+  $stap = max(1, (int)round($sampleRate / 12000));
+  $doelRate = (int)round($sampleRate / $stap);
+  $n = (int)(strlen($pcm) / 2);
+  $out = '';
+  for ($i = 0; $i < $n; $i += $stap) {
+    $s = unpack('v', substr($pcm, $i * 2, 2))[1];
+    if ($s >= 32768) $s -= 65536;
+    $out .= chr(max(0, min(255, (($s >> 8) + 128))));
+  }
+  $out .= str_repeat("\x80", (int)round($doelRate * 0.4));
+  $len = strlen($out);
+  $wav = 'RIFF' . pack('V', 36 + $len) . 'WAVEfmt ' . pack('VvvVVvv', 16, 1, 1, $doelRate, $doelRate, 1, 8) . 'data' . pack('V', $len) . $out;
   return ['audio/wav', $wav];
 }
 
@@ -200,11 +209,15 @@ function film_stem_keur_goed($film, $taal, $zin, $b64, $stem = '') {
   if ($zin < 1 || $zin > 60 || !is_string($b64) || strlen($b64) > 1000000) return ['ok' => false, 'fout' => 'fout'];
   $bytes = base64_decode($b64, true);
   if ($bytes === false || strlen($bytes) < 32) return ['ok' => false, 'fout' => 'fout'];
-  // Controleer geldige MP3- of WAV-kop
+  // Controleer geldige MP3-, Ogg/Opus-, WebM/Opus-, MP4/AAC- of WAV-kop
   $b0 = ord($bytes[0]); $b1 = ord($bytes[1]);
-  $isMp3 = substr($bytes, 0, 3) === 'ID3' || ($b0 === 0xFF && ($b1 & 0xE0) === 0xE0);
-  $isWav = substr($bytes, 0, 4) === 'RIFF' && substr($bytes, 8, 4) === 'WAVE';
-  if (!$isMp3 && !$isWav) return ['ok' => false, 'fout' => 'fout'];
+  $mime = '';
+  if (substr($bytes, 0, 3) === 'ID3' || ($b0 === 0xFF && ($b1 & 0xE0) === 0xE0)) $mime = 'audio/mpeg';
+  elseif (substr($bytes, 0, 4) === 'OggS') $mime = 'audio/ogg';
+  elseif (substr($bytes, 0, 4) === "\x1A\x45\xDF\xA3") $mime = 'audio/webm';
+  elseif (substr($bytes, 4, 4) === 'ftyp') $mime = 'audio/mp4';
+  elseif (substr($bytes, 0, 4) === 'RIFF' && substr($bytes, 8, 4) === 'WAVE') $mime = 'audio/wav';
+  if ($mime === '') return ['ok' => false, 'fout' => 'fout'];
 
   $m = film_stem_meta_lees($film, $taal);
   $nieuwTot = strlen($bytes);
@@ -221,7 +234,7 @@ function film_stem_keur_goed($film, $taal, $zin, $b64, $stem = '') {
     return ['ok' => false, 'fout' => 'opslag'];
   }
   if ($stem !== '' && isset(FILM_STEM_STEMMEN[$stem])) $m['stem'] = $stem;
-  $m['zinnen'][(string)$zin] = ['bytes' => strlen($bytes), 'mime' => $isMp3 ? 'audio/mpeg' : 'audio/wav', 'stem' => (string)($m['stem'] ?? ''), 't' => time()];
+  $m['zinnen'][(string)$zin] = ['bytes' => strlen($bytes), 'mime' => $mime, 'stem' => (string)($m['stem'] ?? ''), 't' => time()];
   if (!film_stem_meta_bewaar($film, $taal, $m)) return ['ok' => false, 'fout' => 'opslag'];
   return ['ok' => true, 'film_stem' => film_stem_status($film)];
 }
