@@ -919,7 +919,7 @@ body[data-deelstart="more"] header .tools #themaseg{display:none!important}
   main.book, main.book :is(p,li,small,label,.sub,.note), #roledia, #panelfocus p {
    font-size:max(18px,1rem)!important;
   }
-  :is(main.book,#roledia,#panelfocus,#film-overlay,#hep) :is(button,.btn,.startlink,summary,.hep-cta,input,select,textarea){
+  :is(main.book,#roledia,#panelfocus,#film-overlay,#hep) :is(button,.btn,.startlink,.hsrij a,summary,.hep-cta,input,select,textarea):not(:where(html.lees-icoon .tts-wrap:not(.active) .tts-btn:not([data-all]),.tts-mini .tts-btn)){
    font-size:max(20px,1.1rem)!important;min-height:56px!important;
    white-space:normal!important;overflow-wrap:anywhere;box-sizing:border-box;
   }
@@ -958,8 +958,9 @@ body[data-deelstart="more"] #voorouderen{display:flex;align-items:center;justify
 #welkom{width:min(100%,560px);margin:0 auto 12px;gap:12px}
 #welkom p{margin:0 auto 8px;line-height:1.45;font-size:clamp(18px,2vw,22px)}
 #welkom .actie{min-height:76px;padding:14px 20px;display:flex;align-items:center;gap:18px;text-align:left;background:var(--panel);color:var(--ink);border:2px solid currentColor;border-radius:16px;font:700 clamp(19px,3vw,24px)/1.25 var(--f-display,inherit);cursor:pointer}
-#welkom .actie:first-of-type{background:var(--sun);color:#1d2433}
+#welkom #kijken{background:var(--sun);color:#1d2433}
 #welkom .hico{flex:none;width:32px;height:32px;background:currentColor;margin:0}
+#film-top #film-close{flex:0 1 auto!important;white-space:normal!important}
 #welkom .startlink{justify-self:center}
 #plek{font-size:15px}
 html[data-waar="thuis"] body[data-start]:not(.hf):not(.focuson):not(.wpon) main.book{
@@ -992,6 +993,7 @@ body.r2af #start3 .rij{order:-1}
  <button type="button" class="actie" id="kijken"><span aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z" fill="currentColor"/></svg></span><span></span></button>
  <button type="button" class="actie" id="helpen"><span aria-hidden="true" class="hico hico-samen"></span><span></span></button>
  <button type="button" class="actie" id="schrijf"><span aria-hidden="true" class="hico hico-ballon"></span><span></span></button>
+ <a class="actie" id="oudere" href="ouderen/"><span aria-hidden="true" class="hico hico-boek"></span><span></span></a>
  <button type="button" class="startlink" id="allesmeer"></button>
  <button type="button" class="startlink" id="plek"></button>
 </div>
@@ -7220,13 +7222,15 @@ window.__johnJump=function(mode){
       john:zin("Ik ben John. Samen met mensen in Afrika werk ik aan wassen, naaien en koken op zonnestroom.","I’m John. I work with people in Africa on washing, sewing and cooking with solar power."),
       eerst:zin("Eerst rondkijken","Look around first"),
       kijken:zin("Kijk wat we doen","See what we do"),
+      oudere:zin('Voor ouderen: rustig en met grote letters','For older people: a calm page with large print'),
       helpen:zin("Zo kun je helpen","How you can help"),
       schrijf:zin("Schrijf of bel John","Write to or call John"),
       plek:zin("Andere plek kiezen","Choose another location"),
       werkt:zin("Wat werkt al?","What works already?")
     };
     document.querySelector('#welkom p').textContent=gekozen==='nl'?tekst.john:tekst.kort;
-    ['kijken','helpen','schrijf'].forEach(function(id){document.querySelector('#'+id+' span:last-child').textContent=tekst[id];});
+    document.getElementById('oudere').href='ouderen/?lang='+encodeURIComponent(taal);
+    ['kijken','helpen','schrijf','oudere'].forEach(function(id){document.querySelector('#'+id+' span:last-child').textContent=tekst[id];});
     ['eerst','plek'].forEach(function(id){document.getElementById(id).textContent=tekst[id];});
     document.getElementById('allesmeer').textContent=window.__filmT('meer');
     document.getElementById('startterug').textContent=({nl:'◀ Terug',fr:'◀ Retour',su:'◀ Retour',es:'◀ Volver',sw:'◀ Rudi'}[taal]||'◀ Back');
@@ -11796,8 +11800,12 @@ html body:not(.hf-meer) .book>#tourbtn,html body:not(.hf-meer) .book>#story7btn,
  function L(){ return (window.curUILang&&window.curUILang())||'en'; }
  function t(k){ return T[k][L()]||T[k].en; }
  function R(){ return window.__heRouter; }
- function filmBeurt(){ try{ var n=parseInt(localStorage.getItem('he_film_beurt')||'0',10); return (n===1||n===2)?n:0; }catch(e){ return 0; } }
- function volgendeBeurt(){ try{ localStorage.setItem('he_film_beurt',String((filmBeurt()+1)%3)); }catch(e){} }
+ function rustig(){
+  try{ if(localStorage.getItem('wash_startregio')==='nl') return true; }catch(e){}
+  return weet()==='nl';
+ }
+ function filmBeurt(){ try{ var n=parseInt(localStorage.getItem('he_film_beurt')||'0',10); return (n===1||n===2&&!rustig())?n:0; }catch(e){ return 0; } }
+ function volgendeBeurt(){ try{ localStorage.setItem('he_film_beurt',String((filmBeurt()+1)%(rustig()?2:3))); }catch(e){} }
  function filmInfo(b){
   var l=L(), nl=(weet()||(l==='nl'?'nl':''))==='nl', avond=false;
   try{ avond=localStorage.getItem('he_film_stijl')==='avond'; }catch(e){}
@@ -11822,15 +11830,21 @@ html body:not(.hf-meer) .book>#tourbtn,html body:not(.hf-meer) .book>#story7btn,
   var b=document.createElement('button'); b.type='button'; b.id='film-close'; b.textContent=t('terug'); b.style.cssText='min-height:44px;padding:6px 14px;border:2px solid #2a78d6;border-radius:10px;background:#fff;color:#1d2433;font:700 14.5px system-ui,sans-serif;cursor:pointer;flex:none';
   b.onclick=function(){ if(R()&&R().cur()==='film') R().goHome(); else { o.remove(); document.body.style.overflow=''; } teken(); };
   top.appendChild(b); o.appendChild(top);
-  if(!force&&window.HE_PROFIEL&&window.HE_PROFIEL.weinig&&window.HE_PROFIEL.weinig()){
-   var g=document.createElement('div'); g.className='he-ld-gate'; g.style.cssText='flex:1 1 auto;margin:16px';
+  if(!force){
+   var weinig=window.HE_PROFIEL&&window.HE_PROFIEL.weinig&&window.HE_PROFIEL.weinig();
+   var g=document.createElement('div'); g.className='he-ld-gate'; g.dataset.l=L(); g.style.cssText='flex:1 1 auto;margin:16px;min-height:0';
    var _l=L();
    var gm={nl:'Weinig data staat aan. Deze film kost ongeveer '+info.grootte+'.',en:'Low data is on. This film uses about '+info.grootte+'.',fr:'Peu de données est activé. Ce film utilise environ '+info.grootte+'.',es:'Pocos datos está activado. Esta película usa unos '+info.grootte+'.',sw:'Data kidogo imewashwa. Filamu hii inatumia takriban '+info.grootte+'.'};
    var gb={nl:'Laad film (~'+info.grootte+')',en:'Load film (~'+info.grootte+')',fr:'Charger le film (~'+info.grootte+')',es:'Cargar película (~'+info.grootte+')',sw:'Pakia filamu (~'+info.grootte+')'};
+   function zin(nl,en){return _l==='nl'?nl:window.TRX(en,_l==='tw'?'en':_l)||en;}
+   var uitleg=document.createElement('p'); uitleg.textContent=zin('In Afrika werken we samen met gezinnen om wassen, naaien en koken op zonnestroom makkelijker te maken.','We work with families in Africa to make it easier to wash, sew and cook with solar power.');
+   uitleg.style.cssText='max-width:32em;font-size:clamp(20px,3vw,28px);line-height:1.5';
+   g.appendChild(uitleg); g.style.overflowY='auto'; g.style.justifyContent='safe center';
    var p=document.createElement('p'); p.textContent=gm[_l]||gm.en;
-   var bt=document.createElement('button'); bt.type='button'; bt.textContent=gb[_l]||gb.en;
-   bt.onclick=function(){ film(c,st,true,kijken); };
-   g.appendChild(p); g.appendChild(bt); o.appendChild(g);
+   var bt=document.createElement('button'); bt.type='button'; bt.id='film-start'; bt.textContent=weinig?(gb[_l]||gb.en):zin('Start de film','Start the film');
+   bt.onclick=function(){ film(c,true,true,kijken); };
+   if(weinig) g.appendChild(p);
+   g.appendChild(bt); o.appendChild(g);
   } else {
    var f=document.createElement('iframe'); f.id='film-frame'; f.dataset.l=L(); f.title=t('titel'); f.setAttribute('allow','autoplay; fullscreen'); f.style.cssText='border:0;width:100%;flex:1 1 auto;min-height:0';
    if(kijken){
@@ -11871,7 +11885,7 @@ html body:not(.hf-meer) .book>#tourbtn,html body:not(.hf-meer) .book>#story7btn,
  function teken(){
   var h=document.getElementById('start3'); if(!h) return; var nl=weet()==='nl', gez=false; try{ gez=localStorage.getItem('he_intro_gezien')==='1'; }catch(e){}
   var m=document.getElementById('meerbtn'); if(m){ var mt='<span>'+t('meer')+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'; if(m.dataset.l!==L()){ m.dataset.l=L(); m.innerHTML=mt; } m.onclick=function(){ window.__hfOpen('meer'); }; }
-  var ff=document.getElementById('film-frame'); if(ff&&ff.dataset.l&&ff.dataset.l!==L()) window.__openFilm();
+  var ff=document.querySelector('#film-frame,#film-overlay .he-ld-gate'); if(ff&&ff.dataset.l&&ff.dataset.l!==L()) window.__openFilm();
   var ec=document.getElementById('earncity'); if(ec&&ec.dataset.film&&ec.dataset.film!==L()) vraag();
   var ld=!!(window.HE_PROFIEL&&window.HE_PROFIEL.weinig&&window.HE_PROFIEL.weinig());
   var beurt=filmBeurt(), info=filmInfo(beurt);

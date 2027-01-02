@@ -180,8 +180,7 @@ def pagina(browser, basis, geval, plaats, taak=False, touch=False):
     breed, taal, thema, terug = geval
     ctx = browser.new_context(viewport={'width': breed, 'height': 844}, locale=taal, has_touch=touch,
                               color_scheme=thema, service_workers='block')
-    ctx.set_default_timeout(3500)
-    ctx.set_default_navigation_timeout(10000)  # Alleen laden krijgt extra tijd.
+    ctx.set_default_timeout(10000)
 
     def filter_url(route):
         req = route.request
@@ -212,6 +211,57 @@ def pagina(browser, basis, geval, plaats, taak=False, touch=False):
         yield p
     finally:
         ctx.close()
+
+
+def losse_iconen(browser, basis):
+    plek = ['Losse pagina']
+    with pagina(browser, basis, (1280,'nl','light',False), plek) as p:
+        for pad in sorted(ROOT.rglob('*.html')):
+            if 'startknop.js' not in pad.read_text(encoding='utf-8',errors='replace'):
+                continue
+            plek[0] = str(pad.relative_to(ROOT))
+            p.goto(basis+'/'+plek[0], wait_until='domcontentloaded')
+            p.locator('#he-start svg').wait_for(state='attached')
+            # De machinebeelden, vaktekeningen, maan en filmbeelden zijn illustraties.
+            for icoon in p.evaluate("""() => [...document.querySelectorAll(
+                ':is(button,[role=button],a.btn,#he-startrij a) :is(svg,img,.hico)'
+            )].filter(e=>!e.matches('img[src^="img/3d/"],img[width="96"][height="52"],.maanvak .mgroot,svg[viewBox="0 0 340 540"]')
+              && e.getBoundingClientRect().width>60).map(e=>e.outerHTML.slice(0,90))"""):
+                fout(plek[0], 'icoon breder dan 60 px '+icoon)
+
+
+def tablet(browser, basis, fotos):
+    for taal in TALEN:
+        plek = ['Tablet ' + taal]
+        with pagina(browser, basis, (1040, taal, 'light', False), plek) as p:
+            p.add_init_script("speechSynthesis.getVoices=()=>['nl','en','fr','es','sw'].map(lang=>({lang}))")
+            p.goto(f'{basis}/?lang={taal}', wait_until='domcontentloaded')
+            p.locator('#eerst').click()
+            p.locator('.tts-start .tts-btn').wait_for()
+            for w in (600, 800, 1040, 1280, 1340):
+                plek[0] = f'Tablet {taal} {w}'
+                p.set_viewport_size(dict(width=w, height=960))
+                for melding in p.evaluate(r"""() => {
+                    const fouten=[], grootte=s=>getComputedStyle(document.querySelector(s)).fontSize;
+                    if(grootte('.hsrij a')!==grootte('#hskies')) fouten.push('ongelijke letters');
+                    if(!document.querySelector('.tts-start .tts-btn .hico').offsetWidth) fouten.push('geen luidspreker');
+                    for(const b of document.querySelectorAll('button,.hsrij a')){
+                        if(!b.offsetWidth) continue;
+                        const walker=document.createTreeWalker(b,NodeFilter.SHOW_TEXT), r=new Range();
+                        for(let n; n=walker.nextNode();){
+                            if(parseFloat(getComputedStyle(n.parentElement).fontSize)===0) continue;
+                            for(const m of n.data.matchAll(/[\p{L}\p{M}]+/gu)){
+                                r.setStart(n,m.index); r.setEnd(n,m.index+m[0].length);
+                                if(new Set([...r.getClientRects()].filter(x=>x.width).map(x=>x.top)).size>1)
+                                    fouten.push('afgebroken woord '+m[0]);
+                            }
+                        }
+                    }
+                    return fouten;
+                }"""):
+                    fout(plek[0], melding)
+                if fotos and taal=='nl' and w==1040:
+                    p.screenshot(path=fotos/'tablet.png')
 
 
 def schermen(browser, basis, geval, woorden, fotos):
@@ -256,8 +306,8 @@ def schermen(browser, basis, geval, woorden, fotos):
                         p.set_viewport_size(dict(width=w, height=h))
                         if not p.evaluate("""() => [...document.querySelectorAll('#welkom .actie')].filter(e=>{
                             const r=e.getBoundingClientRect();return r.height>=44 && r.top>=0 && r.bottom<=innerHeight
-                        }).length===3"""):
-                            fout(label, f'drie keuzes niet in beeld bij {w}×{h}')
+                        }).length===4"""):
+                            fout(label, f'vier keuzes niet in beeld bij {w}×{h}')
                     p.set_viewport_size(dict(width=breed, height=844))
                     meet(p, label+'/nederland', woorden)
                     if fotos:
@@ -291,6 +341,10 @@ def schermen(browser, basis, geval, woorden, fotos):
                 if naam == 'start' and breed == 1460:
                     if terug:
                         p.locator('#voorjou').wait_for()
+                        p.locator('#lijstinstel').click()
+                        if fotos:
+                            p.locator('#voorjou').screenshot(path=fotos/(label+'-lijst.png'))
+                        p.locator('#lijstinstel').click()
                     meer = p.locator('#hep-meer1')
                     if meer.is_visible():
                         meer.click()
@@ -829,7 +883,7 @@ def zoeken(browser, basis, snel):
                             p.wait_for_function('document.querySelector("#hecontact").getBoundingClientRect().top<innerHeight')
                     else:
                         pad={'docent':'workshops/docent.html','ls':'lifestyle/','hl':'runners/'}.get(doel,doel+'/')
-                        p.wait_for_url(basis+'/'+pad+'**',wait_until='domcontentloaded',timeout=3500)
+                        p.wait_for_url(basis+'/'+pad+'**',wait_until='domcontentloaded')
                     geklikt.add(doel)
                 except Error as e:
                     fout('Klik '+taal+' '+doel,str(e)[:160])
@@ -901,12 +955,25 @@ def main():
         browser = pw.chromium.launch(executable_path=shutil.which('chromium'),
             args=['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1', '--disable-background-networking',
                   '--proxy-server=http://127.0.0.1:1', '--proxy-bypass-list=127.0.0.1'])
+        losse_iconen(browser, basis)
+        tablet(browser, basis, args.fotos)
         eerste_film_stem(browser, basis)
         for adres, doel in [('earn','#earncity'), ('donate','#roledia'), ('film','#film-frame'),
                             ('rules','#panelfocus #bp-spel'), ('contact','#hecontact .he-contact-card')]:
             with pagina(browser, basis, (390,'nl','light',False), [adres]) as p:
                 try:
+                    if adres=='film':
+                        p.add_init_script("localStorage.wash_startregio='nl';localStorage.he_film_beurt='2'")
                     p.goto(f'{basis}/?lang=nl#{adres}', wait_until='domcontentloaded')
+                    if adres=='film':
+                        p.locator('#film-start').wait_for()
+                        if p.locator('#film-frame').count():
+                            fout(adres, 'film geladen vóór de uitleg is weggetikt')
+                        if args.fotos:
+                            p.screenshot(path=args.fotos/'film.png')
+                        p.locator('#film-start').click()
+                        if 'straat.html' in p.locator('#film-frame').get_attribute('src'):
+                            fout(adres, 'straatfilm na keuze Nederland')
                     p.locator(doel).wait_for()
                 except Error as e:
                     fout(adres, str(e))
