@@ -289,5 +289,34 @@ foreach ($klachten as $L => $lijst) {
   }
 }
 unset($GLOBALS['AK_TEST_AI']);
+
+// Opdracht 137: Google-bedrag vergelijken, schatting 1000 antwoorden, WhatsApp-grens 1000 voor alle berichttypen
+$sch = ak_schatting_1000('2027-01-02', AK_MODELLEN[0]);
+t($sch['laag'] > 0 && $sch['hoog'] > $sch['laag'] && $sch['model'] === AK_MODELLEN[0], 'schatting 1000 antwoorden laag < hoog');
+$maandNu = substr(ak_vandaag(), 0, 7);
+$boekG = ['dagen' => [$maandNu . '-02' => ['vragen' => 10, 'euro' => 0.45]], 'google' => [$maandNu => 1.56]];
+$mG = ak_maand($boekG, $maandNu);
+t($mG['google'] === 1.56 && abs(($mG['google'] - $mG['euro']) - 1.11) < 1e-9, 'Google-bedrag en verschil per maand');
+t(ak_maand(['dagen' => []], $maandNu)['google'] === null, 'geen Google-bedrag is null');
+$kNu = ak_kosten();
+t(isset($kNu['schatting_1000']['laag'], $kNu['schatting_1000']['hoog']), 'ak_kosten bevat schatting_1000');
+
+require_once __DIR__ . '/../wash/ak_wa.php';
+t(ak_wa_max([]) === 1000 && ak_wa_max(['wa' => []]) === 1000 && ak_wa_max(['wa' => ['m' => 0]]) === 1000, 'WhatsApp standaardgrens is 1000');
+t(ak_wa_max(['wa' => ['m' => 500]]) === 500, 'WhatsApp gekozen grens blijft gelden');
+ak_doe('he_ak_s', function (&$G) {
+  $G['wam'] = ['d' => gmdate('Y-m'), 'n' => 1000];
+  return true;
+});
+$waS = ['wa' => ['t' => 'x', 'p' => '123456789']];
+$waV = ['L' => 'nl', 'wa' => ['wie' => 'test137', 'naar' => '31600000000', 'bs' => false], 'menu' => false, 'k' => [['Ama', 'ama'], ['Kofi', 'kofi'], ['Meer', 'meer']]];
+t(ak_wa_bericht($waS, $waV, 'test knoppen') === false, 'WhatsApp stopt bij 1000 voor knoppen');
+t(ak_wa_bericht($waS, ['menu' => true, 'm' => [['Optie 1', 'o1'], ['Optie 2', 'o2']]] + $waV, 'test lijst') === false, 'WhatsApp stopt bij 1000 voor lijst');
+t(ak_wa_bericht($waS, ['naarjohn' => true] + $waV, 'test cta') === false, 'WhatsApp stopt bij 1000 voor cta_url');
+t(ak_wa_plaatje($waS, $waV, 'https://happyelectra.africa/img/bot/team.jpg', 'test foto') === false, 'WhatsApp stopt bij 1000 voor plaatjes');
+foreach (['Bedrag van Google deze maand', 'Schatting kosten van Google voor 1000 antwoorden', '1-10-2026', 'oude app bij Meta', 'geen sim met alleen data', 'betaalwijze'] as $zin) {
+  t(strpos($beh, $zin) !== false, 'beheer/index.html bevat: ' . $zin);
+}
+
 exec('rm -rf ' . escapeshellarg($map));
 echo $fout ? "FOUT: $fout van $n\n" : "OK: $n controles geslaagd (proef Ama en Kofi 31-12-2026).\n"; exit($fout ? 1 : 0);

@@ -17,7 +17,7 @@ const AK_TARIEVEN = [
 const AK_EURO_PER_DOLLAR = 0.90;
 
 function ak_model() {
-  $model = ak_stand()['model'] ?? null;
+  $model = function_exists('ak_stand') ? (ak_stand()['model'] ?? null) : null;
   return in_array($model, AK_MODELLEN, true) ? $model : AK_MODELLEN[0];
 }
 
@@ -158,7 +158,17 @@ function ak_maand($boek, $maand) {
   ksort($laatste);
   krsort($dagen);
   return ['in'=>$in,'korting'=>$korting,'laatste'=>end($laatste) ?: null,'modellen'=>$modellen,'maand'=>$maand, 'vragen'=>$n, 'euro'=>$euro, 'cent'=>$n ? 100*$euro/$n : null,
-          'grens'=>$boek['grens'] ?? 15, 'dagen'=>array_values(array_slice($dagen, 0, 7))];
+          'grens'=>$boek['grens'] ?? 15,
+          'google'=>isset($boek['google'][$maand]) && is_numeric($boek['google'][$maand]) ? (float)$boek['google'][$maand] : null,
+          'dagen'=>array_values(array_slice($dagen, 0, 7))];
+}
+
+function ak_schatting_1000($dag, $model) {
+  $p = ak_prijs($dag, $model);
+  // Schatting op basis van de tarieven van Google: laag = zuinig (~3.500 in, 200 uit), hoog = volledige kennis zonder korting (~24.000 in, 250 uit).
+  $laag = (3500 * $p['in'] + 200 * $p['uit']) * AK_EURO_PER_DOLLAR / 1000.0;
+  $hoog = (24000 * $p['in'] + 250 * $p['uit']) * AK_EURO_PER_DOLLAR / 1000.0;
+  return ['model' => $model, 'laag' => round($laag, 2), 'hoog' => round($hoog, 2)];
 }
 
 function ak_grafiek($boek, $vandaag) {
@@ -180,7 +190,10 @@ function ak_kosten() {
   $boek = is_file($pad) ? json_decode((string)@file_get_contents($pad), true) : [];
   if (!is_array($boek)) return null;
   $dag = ak_vandaag();
-  return ak_maand($boek, substr($dag,0,7)) + ['grafiek'=>ak_grafiek($boek, $dag)];
+  return ak_maand($boek, substr($dag,0,7)) + [
+    'schatting_1000' => ak_schatting_1000($dag, ak_model()),
+    'grafiek' => ak_grafiek($boek, $dag)
+  ];
 }
 
 function zuri_kosten() {

@@ -15,7 +15,7 @@ function ak_wa_vraag($sleutel, $pad, $p = null, $tijd = 15) { // geeft [code, in
   $j = json_decode($r[1], true); return [$r[0], is_array($j) ? $j : []];
 }
 function ak_wa_klaar($s) { return !empty($s['g']) && !empty($s['wa']['t']) && !empty($s['wa']['p']) && !empty($s['wa']['a']) && !empty($s['wa']['b']); }
-function ak_wa_max($s) { return isset($s['wa']['m']) ? (int)$s['wa']['m'] : 1000; }
+function ak_wa_max($s) { return isset($s['wa']['m']) && (int)$s['wa']['m'] > 0 ? (int)$s['wa']['m'] : 1000; }
 function ak_wa_teller() { $G = json_decode((string)@file_get_contents(ak_map() . '/he_ak_s.json'), true); return is_array($G) && isset($G['wam']['d']) && $G['wam']['d'] === gmdate('Y-m') ? (int)$G['wam']['n'] : 0; }
 
 /* ---------- versturen ---------- */
