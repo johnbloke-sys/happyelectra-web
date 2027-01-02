@@ -227,3 +227,14 @@ Object.assign(window.__TRL.sw, {
   "The washing machine has a new target price of # euros. That is our goal, not proven yet.": "Mashine ya kufua ina bei mpya ya lengo ya euro #. Hilo ni lengo letu, bado halijathibitishwa.",
   "The charge current limiter protects the battery from too high a charging current.": "Kidhibiti cha mkondo wa kuchaji hulinda betri dhidi ya mkondo wa kuchaji ulio juu sana."
 });
+
+Object.assign(window.__TRL.sw, {
+  "We work together on washing, sewing and cooking with solar power.": "Tunashirikiana kufua, kushona na kupika kwa nishati ya jua.",
+  "I’m John. I work with people in Africa on washing, sewing and cooking with solar power.": "Mimi ni John. Nashirikiana na watu barani Afrika kufua, kushona na kupika kwa nishati ya jua.",
+  "Look around first": "Tazama kwanza",
+  "See what we do": "Tazama tunachofanya",
+  "How you can help": "Jinsi unavyoweza kusaidia",
+  "Write to or call John": "Mwandikie au mpigie John",
+  "Choose another location": "Chagua mahali pengine",
+  "What works already?": "Nini kinafanya kazi tayari?"
+});

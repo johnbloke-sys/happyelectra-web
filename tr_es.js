@@ -226,3 +226,14 @@ Object.assign(window.__TRL.es, {
   "The washing machine has a new target price of # euros. That is our goal, not proven yet.": "La lavadora tiene un nuevo precio objetivo de # euros. Es nuestro objetivo, aún no demostrado.",
   "The charge current limiter protects the battery from too high a charging current.": "El limitador de corriente de carga protege la batería contra una corriente de carga demasiado alta."
 });
+
+Object.assign(window.__TRL.es, {
+  "We work together on washing, sewing and cooking with solar power.": "Trabajamos juntos para lavar, coser y cocinar con energía solar.",
+  "I’m John. I work with people in Africa on washing, sewing and cooking with solar power.": "Soy John. Trabajo con personas en África para lavar, coser y cocinar con energía solar.",
+  "Look around first": "Explorar primero",
+  "See what we do": "Mira lo que hacemos",
+  "How you can help": "Cómo puedes ayudar",
+  "Write to or call John": "Escribe o llama a John",
+  "Choose another location": "Elegir otro lugar",
+  "What works already?": "¿Qué funciona ya?"
+});
