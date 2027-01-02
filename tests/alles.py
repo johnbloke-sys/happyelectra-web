@@ -958,22 +958,28 @@ def main():
         losse_iconen(browser, basis)
         tablet(browser, basis, args.fotos)
         eerste_film_stem(browser, basis)
-        for adres, doel in [('earn','#earncity'), ('donate','#roledia'), ('film','#film-frame'),
-                            ('rules','#panelfocus #bp-spel'), ('contact','#hecontact .he-contact-card')]:
-            with pagina(browser, basis, (390,'nl','light',False), [adres]) as p:
+        # Eerste film start zonder extra tik, de maanfilm met een zin vooraf, en in Nederland nooit de straatfilm.
+        for beurt, vooraf, bestand in [('0',False,'eerste-indruk'), ('1',True,'film/index'), ('2',False,'eerste-indruk')]:
+            with pagina(browser, basis, (390,'nl','light',False), ['film'+beurt]) as p:
                 try:
-                    if adres=='film':
-                        p.add_init_script("localStorage.wash_startregio='nl';localStorage.he_film_beurt='2'")
-                    p.goto(f'{basis}/?lang=nl#{adres}', wait_until='domcontentloaded')
-                    if adres=='film':
-                        p.locator('#film-start').wait_for()
-                        if p.locator('#film-frame').count():
-                            fout(adres, 'film geladen vóór de uitleg is weggetikt')
+                    p.add_init_script(f"localStorage.wash_startregio='nl';localStorage.he_film_beurt='{beurt}'")
+                    p.goto(f'{basis}/?lang=nl#film', wait_until='domcontentloaded')
+                    p.locator('#film-start, #film-frame').first.wait_for()
+                    if bool(p.locator('#film-start').count()) != vooraf:
+                        fout('film'+beurt, 'uitleg vooraf klopt niet')
+                    if vooraf:
                         if args.fotos:
                             p.screenshot(path=args.fotos/'film.png')
                         p.locator('#film-start').click()
-                        if 'straat.html' in p.locator('#film-frame').get_attribute('src'):
-                            fout(adres, 'straatfilm na keuze Nederland')
+                    if bestand not in p.locator('#film-frame').get_attribute('src'):
+                        fout('film'+beurt, 'verkeerde film')
+                except Error as e:
+                    fout('film'+beurt, str(e))
+        for adres, doel in [('earn','#earncity'), ('donate','#roledia'),
+                            ('rules','#panelfocus #bp-spel'), ('contact','#hecontact .he-contact-card')]:
+            with pagina(browser, basis, (390,'nl','light',False), [adres]) as p:
+                try:
+                    p.goto(f'{basis}/?lang=nl#{adres}', wait_until='domcontentloaded')
                     p.locator(doel).wait_for()
                 except Error as e:
                     fout(adres, str(e))
