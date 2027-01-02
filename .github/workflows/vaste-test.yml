@@ -23,6 +23,7 @@ jobs:
       - name: Snelle test zonder externe verbindingen
         run: python tests/alles.py --snel --fotos /tmp/startschermen
       - name: Schermfoto's bij de pull request
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: startschermen
