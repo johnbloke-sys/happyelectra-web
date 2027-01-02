@@ -115,20 +115,12 @@ function film_stem_pcm_naar_mp3($pcm, $sampleRate = 24000) {
       if ($rc === 0 && is_string($mp3) && strlen($mp3) > 64) return ['audio/mpeg', $mp3];
     }
   }
-  // Terugval zonder ffmpeg: terugbrengen naar 12 kHz 8-bit mono + 0,4 s stilte (12 kB/s i.p.v. 48 kB/s);
-  // de browser van John (beheer/stem_licht.js) perst dit daarna nog verder terug naar ~2,5 kB/s Opus/AAC.
-  $stap = max(1, (int)round($sampleRate / 12000));
-  $doelRate = (int)round($sampleRate / $stap);
-  $n = (int)(strlen($pcm) / 2);
-  $out = '';
-  for ($i = 0; $i < $n; $i += $stap) {
-    $s = unpack('v', substr($pcm, $i * 2, 2))[1];
-    if ($s >= 32768) $s -= 65536;
-    $out .= chr(max(0, min(255, (($s >> 8) + 128))));
-  }
-  $out .= str_repeat("\x80", (int)round($doelRate * 0.4));
+  // Terugval zonder ffmpeg: 16-bit mono WAV met 0,4 s rustige pauze aan het eind;
+  // de browser van John (beheer/stem_licht.js + lame.min.js) zet dit direct om naar 24 kbps MP3 (werkt ook op iPhone en oude browsers).
+  $doelRate = in_array((int)$sampleRate, [16000, 22050, 24000, 32000, 44100, 48000], true) ? (int)$sampleRate : 24000;
+  $out = $pcm . str_repeat("\x00\x00", (int)round($doelRate * 0.4));
   $len = strlen($out);
-  $wav = 'RIFF' . pack('V', 36 + $len) . 'WAVEfmt ' . pack('VvvVVvv', 16, 1, 1, $doelRate, $doelRate, 1, 8) . 'data' . pack('V', $len) . $out;
+  $wav = 'RIFF' . pack('V', 36 + $len) . 'WAVEfmt ' . pack('VvvVVvv', 16, 1, 1, $doelRate, $doelRate * 2, 2, 16) . 'data' . pack('V', $len) . $out;
   return ['audio/wav', $wav];
 }
 

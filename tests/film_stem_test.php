@@ -135,8 +135,10 @@ $ok(is_array($pcmRes) && in_array($pcmRes[0], ['audio/mpeg', 'audio/wav'], true)
 // Controleer dat beheer/index.html het blok, de compressie en de waarschuwing voor 149 bevat
 $beheerHtml = (string)file_get_contents(dirname(__DIR__) . '/beheer/index.html');
 $ok(strpos($beheerHtml, 'Stem voor de film') !== false && strpos($beheerHtml, 'stemgrens:') !== false && strpos($beheerHtml, 'stemvol:') !== false, 'beheer/index.html mist Stem voor de film of foutteksten');
-$ok(strpos($beheerHtml, 'stem_licht.js') !== false && strpos($beheerHtml, 'Nog niet inspreken') !== false && strpos($beheerHtml, 'opdracht 149') !== false, 'beheer/index.html mist stem_licht.js of waarschuwing voor opdracht 149');
-$ok(is_file(dirname(__DIR__) . '/beheer/stem_licht.js'), 'beheer/stem_licht.js ontbreekt');
+$ok(strpos($beheerHtml, 'lame.min.js') !== false && strpos($beheerHtml, 'stem_licht.js') !== false && strpos($beheerHtml, 'Nog niet inspreken') !== false && strpos($beheerHtml, 'opdracht 149') !== false, 'beheer/index.html mist lame.min.js, stem_licht.js of waarschuwing voor opdracht 149');
+$ok(is_file(dirname(__DIR__) . '/beheer/stem_licht.js') && is_file(dirname(__DIR__) . '/beheer/lame.min.js'), 'beheer/stem_licht.js of beheer/lame.min.js ontbreekt');
+$stemJs = (string)file_get_contents(dirname(__DIR__) . '/beheer/stem_licht.js');
+$ok(strpos($stemJs, 'Mp3Encoder') !== false && strpos($stemJs, 'audio/ogg') === false && strpos($stemJs, 'audio/webm') === false, 'stem_licht.js moet universele MP3 maken (geen Ogg/WebM voor iPhone-compatibiliteit)');
 
 if ($fouten) {
   fwrite(STDERR, "FOUTEN (" . count($fouten) . "):\n- " . implode("\n- ", $fouten) . "\n");

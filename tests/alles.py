@@ -1032,6 +1032,27 @@ def taalproef(browser, basis, snel):
     print('Talen', len(schermen_lijst), 'schermen, 4 talen', flush=True)
 
 
+def wasfilm_proef(browser, basis):
+    with pagina(browser, basis, (760, 'nl', 'light', False), ['Wasfilm 3D']) as p:
+        try:
+            p.goto(f'{basis}/3d.html?lang=nl#was', wait_until='domcontentloaded')
+            p.wait_for_timeout(400)
+            if not p.locator('#wf-btn').is_visible():
+                fout('Wasfilm 3D', 'knop Bekijk de film niet zichtbaar op 3d.html#was')
+            p.goto(f'{basis}/3d.html?wasfilm=1#was', wait_until='load')
+            p.wait_for_function('() => window.__WASFILM3D !== undefined', timeout=15000)
+            p.wait_for_timeout(400)
+            for i in range(21):
+                res = p.evaluate('(i) => { window.__WASFILM3D.set(i, 0.6); return {b: window.__WASFILM3D.box3Check(), z: window.__WASFILM3D.zichtCheck(i)}; }', i)
+                if res.get('b'):
+                    fout(f'Wasfilm zin {i+1}', 'botsing: ' + ', '.join(res['b']))
+                if res.get('z'):
+                    fout(f'Wasfilm zin {i+1}', 'zicht: ' + ', '.join(res['z']))
+        except Error as e:
+            fout('Wasfilm 3D', str(e)[:160])
+    print('Wasfilm 21 zinnen zicht + Box3', flush=True)
+
+
 def eerste_film_stem(browser, basis):
     with pagina(browser, basis, (390,'nl','light',False), ['Eerste film stem']) as p:
         p.goto(f'{basis}/film/eerste-indruk.html?lang=nl', wait_until='domcontentloaded')
@@ -1134,6 +1155,7 @@ def main():
                     fout(adres, str(e))
         zoeken(browser, basis, args.snel)
         taalproef(browser, basis, args.snel)
+        wasfilm_proef(browser, basis)
         prijsproef(browser, basis)
         try:
             aanmelden(browser, basis)
