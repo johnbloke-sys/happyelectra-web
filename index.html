@@ -5532,7 +5532,14 @@ function dcTicketBoard(preview=false){
   if(isOpen&&isMarkt(tk.num))marktUitleg(card,tk,qAll);
   if(!tk.r) if(window.HE_LABEL) window.HE_LABEL.kaart(card,tk.num,box);
   if(isOpen&&window.HE_TEAM) HE_TEAM.taak(card.querySelector(".tbody"),tk.num);
-  card.querySelector('.trow').onclick=function(){ dcOpenTk=isOpen?'':(tk.key||tk.num); if(dcOpenTk) taakStap('open',tk.num); render(); setTimeout(function(){ var c=document.querySelector('#washwrap .tcompact .trow[aria-expanded="true"]'); if(c) c.scrollIntoView({behavior:'smooth',block:'nearest'}); },60); };
+  card.querySelector('.trow').onclick=function(){
+   dcOpenTk=isOpen?'':(tk.key||tk.num);
+   if(dcOpenTk) taakStap('open',tk.num);
+   render();
+   // Verplaats de lijst direct, zodat de volgende tik geen bewegend doel heeft.
+   var c=wrap.querySelector('.tcompact .trow[aria-expanded="true"]');
+   if(c) c.scrollIntoView({behavior:'instant',block:'nearest'});
+  };
   if(!isOpen||tk.locked){ box.appendChild(card); return; }
   card.querySelector('.tstart').onclick=function(){ dcOpenTk='';
    st.prijsRonde=tk.r?.n;
@@ -7113,7 +7120,9 @@ document.body.classList.remove('washadv');document.body.classList.remove('washst
  focusPaused=false;
  persist();paint();render();
  window.scrollTo(0,0);
- setTimeout(function(){try{if(wrap.dataset.vraag)return; if(document.body.classList.contains('focuson'))window.scrollTo(0,0);else wrap.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}},250);
+ // De takenlijst is al op zijn plek. Spring niet terug als iemand al een taak kiest.
+ if(wrap.querySelector('.tcompact')) return;
+ setTimeout(function(){try{if(wrap.dataset.vraag||wrap.querySelector('.tcompact'))return; if(document.body.classList.contains('focuson'))window.scrollTo(0,0);else wrap.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}},250);
 }
 /* 0.256: onthoud waar je was in een taak, voor 'Ga verder waar je was' */
 function bewaarPlek(){ try{ if(!st.role||st.role==='kennis') return; if(st.saved){ localStorage.removeItem('he_verder'); return; } var naam=window.__wash.naam(); localStorage.setItem('he_verder',JSON.stringify({role:st.role,blok:st.blok,fromDC:st.fromDC,startRij:st.startRij,dcDeel:st.dcDeel,tTicket:st.tTicket,naam:naam,stad:stadNu()||st.stad||''})); }catch(e){} }
