@@ -392,6 +392,40 @@ function hb_zuri() {
   ];
 }
 
+if ($act === 'film_stem') {
+  require_once __DIR__ . '/film_stem.php';
+  if (!hb_rem('film_stem', 120, 900)) hb_uit(['ok' => false, 'fout' => 'wacht'], 429);
+  $wat = isset($in['wat']) && is_string($in['wat']) ? $in['wat'] : '';
+  $film = isset($in['film']) && is_string($in['film']) ? $in['film'] : 'wasmachine';
+  $taal = isset($in['taal']) && is_string($in['taal']) ? $in['taal'] : 'nl';
+  if ($wat === 'status') hb_uit(['ok' => true, 'film_stem' => film_stem_status($film)]);
+  if ($wat === 'kies_stem') {
+    $res = film_stem_kies($film, $taal, isset($in['stem']) && is_string($in['stem']) ? $in['stem'] : '');
+    hb_uit($res, !empty($res['ok']) ? 200 : 422);
+  }
+  if ($wat === 'proef') {
+    @set_time_limit(90); flock($lock, LOCK_UN);
+    $stem = isset($in['stem']) && is_string($in['stem']) ? $in['stem'] : '';
+    $tekst = isset($in['tekst']) && is_string($in['tekst']) ? $in['tekst'] : '';
+    $res = film_stem_maak($taal, $stem, $tekst);
+    hb_uit($res, !empty($res['ok']) ? 200 : 422);
+  }
+  if ($wat === 'keur_goed') {
+    if (!hb_vast()) hb_uit(['ok' => false, 'fout' => 'plek'], 503);
+    $zin = isset($in['zin']) ? (int)$in['zin'] : 0;
+    $b64 = isset($in['data']) && is_string($in['data']) ? $in['data'] : '';
+    $stem = isset($in['stem']) && is_string($in['stem']) ? $in['stem'] : '';
+    $res = film_stem_keur_goed($film, $taal, $zin, $b64, $stem);
+    hb_uit($res, !empty($res['ok']) ? 200 : 422);
+  }
+  if ($wat === 'wis_zin') {
+    $zin = isset($in['zin']) ? (int)$in['zin'] : 0;
+    $res = film_stem_wis_zin($film, $taal, $zin);
+    hb_uit($res, !empty($res['ok']) ? 200 : 422);
+  }
+  hb_uit(['ok' => false, 'fout' => 'fout'], 400);
+}
+
 if ($act === 'zuri') {
   require_once __DIR__ . '/zuri.php';
   if (!hb_rem('zuri', 60, 900)) hb_uit(['ok' => false, 'fout' => 'wacht'], 429);
@@ -764,6 +798,7 @@ require_once __DIR__ . '/stem.php'; $sm = hs_lees(); $uit['stem'] = $sm === null
 require_once __DIR__ . '/verhaal.php'; $hv = hv_lees(); $uit['verhaal'] = $hv === null ? null : hv_beheer($hv);
 require_once __DIR__ . '/posts.php'; $hp = hp_lees(); $uit['posts'] = $hp === null ? null : hp_beheer($hp);
 require_once __DIR__ . '/ak_proef.php'; $uit['akp'] = akp_status();
+require_once __DIR__ . '/film_stem.php'; $uit['film_stem'] = film_stem_status();
 $uit['zuri'] = hb_zuri();
 $uit['esy'] = hb_esy();
 // misbruik in 24 uur
