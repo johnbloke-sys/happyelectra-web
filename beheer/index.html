@@ -691,18 +691,21 @@ function akpCijfers(pr){
    if(x.meting.euro!=null){euro+=x.meting.euro;betaald++}
   })
  });
- return {telling:telling,ms:ms,n:n,euro:euro,betaald:betaald}
+ var heeftLezer=pr&&pr.lezer_euro!=null;
+ var lezerEuro=heeftLezer?Number(pr.lezer_euro)||0:0;
+ return {telling:telling,ms:ms,n:n,euro:euro,betaald:betaald,heeftLezer:heeftLezer,lezerEuro:lezerEuro,proefEuro:euro+lezerEuro}
 }
 function akSamenvatting(pr){
  var c=akpCijfers(pr),telling=c.telling,ms=c.ms,n=c.n,euro=c.euro,betaald=c.betaald;
  return "Gekozen model · "+(pr.model||"onbekend")+". Manier · "+(pr.zuinig?"zuinig":"oud")+". Antwoorden · "+telling.goed+" goed, "+telling.twijfel+" twijfel, "+telling.fout+" fout. Vangnet · "+(pr.vangnet||0)+" keer."+
   (n?" Gemiddeld "+Math.round(ms/n)+" ms per antwoord.":"")+
-  (betaald?" Schatting per vraag zonder tweede lezer · "+(100*euro/betaald).toFixed(2).replace(".",",")+" eurocent. Dat is ongeveer € "+(100*euro/betaald).toFixed(2).replace(".",",")+" voor 100 vragen.":"")+
+  (betaald?" Schatting per antwoord voor een bezoeker · "+(100*euro/betaald).toFixed(2).replace(".",",")+" eurocent (ongeveer € "+(100*euro/betaald).toFixed(2).replace(".",",")+" voor 100 antwoorden, incl. vangnet).":"")+
+  (betaald?(c.heeftLezer?" Kosten van deze proef met tweede lezer · € "+c.proefEuro.toFixed(4).replace(".",",")+" (antwoorden € "+euro.toFixed(4).replace(".",",")+" + tweede lezer € "+c.lezerEuro.toFixed(4).replace(".",",")+").":" Kosten van deze proef (alleen antwoorden; tweede lezer niet gemeten) · € "+euro.toFixed(4).replace(".",",")+"."):"")+
   (n>betaald?" Voor "+(n-betaald)+" antwoorden ontbreken kosten.":"")
 }
 function akpTekst(pr){
  var u=pr&&pr.uitslag?pr.uitslag:[],c=akpCijfers(pr),telling=c.telling;
- var kosten=c.betaald?"€ "+c.euro.toFixed(4).replace(".",",")+" (schatting, zonder tweede lezer)":"onbekend";
+ var kosten=c.betaald?("bezoeker "+(100*c.euro/c.betaald).toFixed(2).replace(".",",")+" eurocent per antwoord; deze proef "+(c.heeftLezer?"met tweede lezer € "+c.proefEuro.toFixed(4).replace(".",",")+" (antwoorden € "+c.euro.toFixed(4).replace(".",",")+" + tweede lezer € "+c.lezerEuro.toFixed(4).replace(".",",")+")":"€ "+c.euro.toFixed(4).replace(".",",")+" (tweede lezer niet gemeten)")):"onbekend";
  var L=[
   "Uitslag proef Ama en Kofi ("+akpNaam(pr)+", "+u.length+" vragen, "+pr.gc+" aanroepen naar Google)",
   "Manier: "+(pr.zuinig?"zuinig":"oud"),

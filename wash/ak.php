@@ -476,14 +476,35 @@ function ak_gemini($sleutel, $p, $proef = false, $model = null) {
   $toegestaan = ($proef || !empty($GLOBALS['AK_PROEF'])) ? AK_PROEF_MODELLEN : AK_MODELLEN;
   if (!in_array($model, $toegestaan, true)) return ['code'=>400];
   if (!empty($GLOBALS['AK_PROEF'])) $GLOBALS['AK_PROEF']['gc'] = (int)($GLOBALS['AK_PROEF']['gc'] ?? 0) + 1;
-  if (PHP_SAPI === 'cli' && !empty($GLOBALS['AK_TEST_AI']) && is_callable($GLOBALS['AK_TEST_AI'])) return ($GLOBALS['AK_TEST_AI'])($p, $model);
-  $b = ak_test('HE_AK_TEST') ?: 'https://generativelanguage.googleapis.com'; $js = json_encode($p, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
-  for ($i = 0; $i < 2; $i++) { $r = ak_web($b . '/v1beta/models/' . $model . ':generateContent', ['Content-Type: application/json', 'x-goog-api-key: ' . $sleutel], $js, 45); if ($proef || !empty($GLOBALS['AK_PROEF']) || $r[0] === 200 || ($r[0] !== 429 && $r[0] < 500 && $r[0] !== 0)) break; if ($i === 0) usleep(1500000); }
-  $j = $r[0] === 200 ? json_decode($r[1], true) : null;
-  if (is_array($j) && !ak_test('HE_AK_TEST')) {
+  $vanTest = false;
+  if (PHP_SAPI === 'cli' && !empty($GLOBALS['AK_TEST_AI']) && is_callable($GLOBALS['AK_TEST_AI'])) {
+    $j = ($GLOBALS['AK_TEST_AI'])($p, $model);
+    $r = [is_array($j) && !isset($j['code']) ? 200 : (int)($j['code'] ?? 500), ''];
+    $vanTest = true;
+  } else {
+    $b = ak_test('HE_AK_TEST') ?: 'https://generativelanguage.googleapis.com'; $js = json_encode($p, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+    for ($i = 0; $i < 2; $i++) { $r = ak_web($b . '/v1beta/models/' . $model . ':generateContent', ['Content-Type: application/json', 'x-goog-api-key: ' . $sleutel], $js, 45); if ($proef || !empty($GLOBALS['AK_PROEF']) || $r[0] === 200 || ($r[0] !== 429 && $r[0] < 500 && $r[0] !== 0)) break; if ($i === 0) usleep(1500000); }
+    $j = $r[0] === 200 ? json_decode($r[1], true) : null;
+  }
+  if (is_array($j) && !isset($j['code']) && !ak_test('HE_AK_TEST') && (!$vanTest || !empty($j['usageMetadata']))) {
     $bron = $proef ? 'lezer' : (!empty($GLOBALS['AK_PROEF']) ? 'proef' : 'gesprek');
     $meting = ak_boek_antwoord($j, $bron);
-    if ($bron === 'proef') $GLOBALS['AK_PROEF']['meting'] = $meting;
+    if ($bron === 'proef') {
+      $oud = $GLOBALS['AK_PROEF']['meting'] ?? null;
+      if ($oud) {
+        $m = ($oud['model'] === $meting['model']) ? $meting['model'] : ($oud['model'] . ' + ' . $meting['model']);
+        $e = ($oud['euro'] !== null && $meting['euro'] !== null) ? ($oud['euro'] + $meting['euro']) : null;
+        $GLOBALS['AK_PROEF']['meting'] = ['model'=>$m,'euro'=>$e,'aanroepen'=>($oud['aanroepen'] ?? 1) + 1];
+      } else {
+        $GLOBALS['AK_PROEF']['meting'] = $meting + ['aanroepen'=>1];
+      }
+    } elseif ($bron === 'lezer' && isset($GLOBALS['AK_LEZER_METING']) && is_array($GLOBALS['AK_LEZER_METING'])) {
+      $GLOBALS['AK_LEZER_METING']['aanroepen'] = ($GLOBALS['AK_LEZER_METING']['aanroepen'] ?? 0) + 1;
+      if ($meting['euro'] !== null) {
+        $GLOBALS['AK_LEZER_METING']['euro'] = ($GLOBALS['AK_LEZER_METING']['euro'] ?? 0.0) + $meting['euro'];
+        $GLOBALS['AK_LEZER_METING']['betaald'] = ($GLOBALS['AK_LEZER_METING']['betaald'] ?? 0) + 1;
+      }
+    }
   }
   return is_array($j) ? $j : ['code' => $r[0]]; }
 function ak_tg_uit($tok, $m, $p) { if (!empty($GLOBALS['AK_PROEF'])) { if ($m === 'sendPhoto') $GLOBALS['AK_PROEF']['uit'][] = ['soort' => 'foto', 'tekst' => (string)($p['caption'] ?? '')]; return ['ok' => true]; } return he_tg($tok, $m, $p); }

@@ -370,19 +370,25 @@ function akp_gemini_oordeel($sleutel, $vraag, $taal, $verwacht, $goed, $antwoord
       ]
     ]
   ];
-  for ($gc = 1; $gc <= 2; $gc++) {
-    $r = ak_gemini($sleutel, $req, true, AK_MODELLEN[1]);
-    // Bij een HTTP-fout boekt ak_gemini zelf niets. Tel de poging zonder kosten.
-    if (isset($r['code']) && !ak_test('HE_AK_TEST')) ak_boek_antwoord([], 'lezer');
-    if (isset($r['candidates']) || $gc === 2) break;
-    sleep(3);
+  $GLOBALS['AK_LEZER_METING'] = ['euro' => 0.0, 'betaald' => 0, 'aanroepen' => 0];
+  try {
+    for ($gc = 1; $gc <= 2; $gc++) {
+      $r = ak_gemini($sleutel, $req, true, AK_MODELLEN[1]);
+      // Bij een HTTP-fout boekt ak_gemini zelf niets. Tel de poging zonder kosten.
+      if (isset($r['code']) && !ak_test('HE_AK_TEST')) ak_boek_antwoord([], 'lezer');
+      if (isset($r['candidates']) || $gc === 2) break;
+      sleep(3);
+    }
+    $lezer = $GLOBALS['AK_LEZER_METING'];
+  } finally {
+    unset($GLOBALS['AK_LEZER_METING']);
   }
   $txt = '';
   if (isset($r['candidates'][0]['content']['parts']) && is_array($r['candidates'][0]['content']['parts'])) {
     foreach ($r['candidates'][0]['content']['parts'] as $p) if (empty($p['thought']) && isset($p['text'])) $txt .= $p['text'];
   }
   $j = json_decode(trim($txt), true);
-  if (!is_array($j)) return ['gc' => $gc, 'per' => []];
+  if (!is_array($j)) return ['gc' => $gc, 'per' => [], 'lezer' => $lezer];
   $uit = [];
   foreach ($sleutels as $k) {
     if (isset($j[$k]['oordeel']) && in_array($j[$k]['oordeel'], ['goed', 'twijfel', 'fout'], true)) {
@@ -390,7 +396,7 @@ function akp_gemini_oordeel($sleutel, $vraag, $taal, $verwacht, $goed, $antwoord
       $uit[$k] = ['oordeel' => $j[$k]['oordeel'], 'reden' => ak_kort($rd, 100)];
     }
   }
-  return ['gc' => $gc, 'per' => $uit];
+  return ['gc' => $gc, 'per' => $uit, 'lezer' => $lezer];
 }
 
 function akp_combineer($vast, $ai) {
@@ -583,6 +589,9 @@ function akp_start($modus, $model, $zuinig = false) {
     'nu' => 0,
     'gc' => 0,
     'vangnet' => 0,
+    'lezer_euro' => 0.0,
+    'lezer_betaald' => 0,
+    'lezer_aanroepen' => 0,
     'max_gc' => min(AKP_MAX_GOOGLE, akp_maximum($items)),
     'plan' => $items,
     'uitslag' => []
@@ -653,6 +662,9 @@ function akp_stap($proefId) {
   $uid = ($idx + 1) * 1000;
   $gcNu = (int)$pr['gc'];
   $vangnetNu = (int)($pr['vangnet'] ?? 0);
+  $lezerEuroNu = (float)($pr['lezer_euro'] ?? 0.0);
+  $lezerBetaaldNu = (int)($pr['lezer_betaald'] ?? 0);
+  $lezerAanroepenNu = (int)($pr['lezer_aanroepen'] ?? 0);
   $maxGc = (int)$pr['max_gc'];
   $nieuweRijen = [];
 
@@ -685,6 +697,9 @@ function akp_stap($proefId) {
     if (!$alleVastGoed && $gcNu < $maxGc && count($antw) === count($soorten)) {
       $aiRes = akp_gemini_oordeel($s['g'], $item['vraag'], $item['taal'], $item['verwacht'], $item['goed'], $antw, $bewijs);
       $gcNu += $aiRes['gc'];
+      $lezerEuroNu += (float)($aiRes['lezer']['euro'] ?? 0.0);
+      $lezerBetaaldNu += (int)($aiRes['lezer']['betaald'] ?? 0);
+      $lezerAanroepenNu += (int)($aiRes['lezer']['aanroepen'] ?? 0);
       $aiOordeel = $aiRes['per'];
     }
     foreach ($soorten as $sk) {
@@ -738,6 +753,9 @@ function akp_stap($proefId) {
       if ($gcNu < $maxGc && count($antw) === count($soorten)) {
         $aiRes = akp_gemini_oordeel($s['g'], $b['vraag'], $item['taal'], $b['verwacht'], $b['goed'], $antw, $bewijs);
         $gcNu += $aiRes['gc'];
+        $lezerEuroNu += (float)($aiRes['lezer']['euro'] ?? 0.0);
+        $lezerBetaaldNu += (int)($aiRes['lezer']['betaald'] ?? 0);
+        $lezerAanroepenNu += (int)($aiRes['lezer']['aanroepen'] ?? 0);
         $aiOordeel = $aiRes['per'];
       }
       foreach ($soorten as $sk) {
@@ -774,6 +792,9 @@ function akp_stap($proefId) {
     $op['proef']['nu'] = $idx + 1;
     $op['proef']['gc'] = $gcNu;
     $op['proef']['vangnet'] = $vangnetNu;
+    $op['proef']['lezer_euro'] = $lezerEuroNu;
+    $op['proef']['lezer_betaald'] = $lezerBetaaldNu;
+    $op['proef']['lezer_aanroepen'] = $lezerAanroepenNu;
   }
   $op['proef']['bezig_idx'] = -1;
   $op['proef']['bezig_tot'] = 0;

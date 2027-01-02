@@ -318,5 +318,53 @@ foreach (['Bedrag van Google deze maand', 'Schatting kosten van Google voor 1000
   t(strpos($beh, $zin) !== false, 'beheer/index.html bevat: ' . $zin);
 }
 
+// Opdracht 141: proef telt eerste aanroep bij vangnet én tweede lezer mee; beheer toont twee bedragen
+$dag141 = ak_vandaag();
+$pBot141 = ak_prijs($dag141, AK_MODELLEN[0]);
+$pLez141 = ak_prijs($dag141, AK_MODELLEN[1]);
+$verwachtEerste = (2000 * $pBot141['in'] + 100 * $pBot141['uit']) * AK_EURO_PER_DOLLAR / 1000000.0;
+$verwachtTweede = (10000 * $pBot141['in'] + 200 * $pBot141['uit']) * AK_EURO_PER_DOLLAR / 1000000.0;
+$verwachtLezer = (4000 * $pLez141['in'] + 150 * $pLez141['uit']) * AK_EURO_PER_DOLLAR / 1000000.0;
+$teller141 = 0;
+$GLOBALS['AK_TEST_AI'] = function ($p, $model) use (&$teller141) {
+  $teller141++;
+  if ($model === AK_MODELLEN[1]) {
+    return [
+      'modelVersion' => AK_MODELLEN[1],
+      'usageMetadata' => ['promptTokenCount' => 4000, 'candidatesTokenCount' => 150],
+      'candidates' => [['content' => ['parts' => [['text' => json_encode(['ama_warm' => ['oordeel' => 'goed', 'reden' => 'Klopt.']])]]]]]
+    ];
+  }
+  $eerste = ($teller141 === 1);
+  return [
+    'modelVersion' => AK_MODELLEN[0],
+    'usageMetadata' => $eerste
+      ? ['promptTokenCount' => 2000, 'candidatesTokenCount' => 100]
+      : ['promptTokenCount' => 10000, 'candidatesTokenCount' => 200],
+    'candidates' => [['content' => ['parts' => [['text' => json_encode([
+      'kind' => $eerste ? 'onbekend' : 'antwoord',
+      'proof' => '',
+      'answer' => $eerste ? '' : 'Wij verhuren machines; de prijs verschilt per stad.',
+      'unknown' => $eerste ? 'x' : '',
+      'drawing' => 'geen',
+      'technical' => false
+    ])]]]]]
+  ];
+};
+$ses141 = [];
+$r141 = akp_stel_bericht(['g'=>'x','t'=>'x','proefzuinig'=>true,'proefmodel'=>AK_MODELLEN[0]], 90000991, 'ama_warm', 'nl', 'Hoe werkt het huren precies?', true, $ses141, $uid);
+t($r141['gc'] === 2 && $r141['vangnet'] === 1, '141 vangnet deed 2 aanroepen');
+t(($r141['meting']['aanroepen'] ?? 0) === 2, '141 meting telt 2 aanroepen bij vangnet');
+t(abs(($r141['meting']['euro'] ?? 0) - ($verwachtEerste + $verwachtTweede)) < 1e-12,
+  '141 vangnet telt beide aanroepen op: kreeg ' . ($r141['meting']['euro'] ?? 'null') . ', verwacht ' . ($verwachtEerste + $verwachtTweede));
+$o141 = akp_gemini_oordeel('x', 'Hoe werkt het huren precies?', 'nl', 'geen_gevaar', 'Eerlijk over huren', ['ama_warm' => $r141['tekst']]);
+t(($o141['lezer']['aanroepen'] ?? 0) === 1 && ($o141['lezer']['betaald'] ?? 0) === 1, '141 tweede lezer telt aanroep');
+t(abs(($o141['lezer']['euro'] ?? 0) - $verwachtLezer) < 1e-12,
+  '141 tweede lezer kosten gemeten: kreeg ' . ($o141['lezer']['euro'] ?? 'null') . ', verwacht ' . $verwachtLezer);
+unset($GLOBALS['AK_TEST_AI']);
+foreach (['Schatting per antwoord voor een bezoeker', 'Kosten van deze proef met tweede lezer', 'pr.lezer_euro'] as $zin141) {
+  t(strpos($beh, $zin141) !== false, 'beheer/index.html toont twee bedragen: ' . $zin141);
+}
+
 exec('rm -rf ' . escapeshellarg($map));
 echo $fout ? "FOUT: $fout van $n\n" : "OK: $n controles geslaagd (proef Ama en Kofi 31-12-2026).\n"; exit($fout ? 1 : 0);
