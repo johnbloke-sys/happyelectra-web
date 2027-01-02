@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f1e6">
+<title>Film: De wasmachine (3 minuten) — Hi Happy Electra</title>
+<link rel="icon" href="icon-192.png">
+<style>
+:root{
+  --bg:#f5f1e6;--card:#fff;--ink:#1b1f24;--mut:#555d66;--line:#d8d1c2;
+  --pri:#1d8749;--pri-ink:#fff;--geel:#e9b949;--geel-ink:#1b1f24;--rood:#c9372c;
+  --badge-bg:#fff3cd;--badge-ink:#664d03;--stage:#e9e4d7;
+}
+[data-theme="dark"]{
+  --bg:#15181d;--card:#1f242c;--ink:#f0f2f5;--mut:#aab2bd;--line:#323946;
+  --pri:#27a85c;--pri-ink:#fff;--geel:#e9b949;--geel-ink:#15181d;--rood:#e05247;
+  --badge-bg:#4a3908;--badge-ink:#ffdf7e;--stage:#1a2029;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.45;overflow-x:hidden}
+a{color:var(--pri)}
+.wrap{max-width:1100px;margin:0 auto;padding:10px 12px 24px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 0 10px;border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:clamp(18px,2.4vw,24px);line-height:1.2}
+.top-act{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:focus-visible{outline:3px solid var(--geel);outline-offset:2px}
+.btn.pri{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.btn.geel{background:var(--geel);color:var(--geel-ink);border-color:var(--geel)}
+.btn.rood{background:var(--rood);color:#fff;border-color:var(--rood)}
+.btn[aria-pressed="true"]{border-color:var(--pri);box-shadow:inset 0 0 0 2px var(--pri)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.parts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+.part-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.part-card h2{margin:0;font-size:18px}
+.part-card p{margin:0;color:var(--mut);font-size:15px}
+.part-card .btn{margin-top:auto}
+.banner{background:var(--badge-bg);color:var(--badge-ink);border:1px solid var(--geel);border-radius:10px;padding:10px 12px;font-weight:700;margin-top:10px}
+.stage-wrap{position:relative;background:var(--stage);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:10px}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--stage)}
+.kort-bar{background:var(--card);border-top:1px solid var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.meta-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.kort-txt{margin:0;font-size:clamp(18px,2.4vw,24px);font-weight:800;line-height:1.25}
+.ondertitel{margin:2px 0 0;font-size:clamp(15px,1.8vw,18px);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:4px}
+.prog>div{height:100%;background:var(--pri);width:0;transition:width .18s linear}
+.ctrl-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ctrl-row .btn{flex:1 1 110px}
+.deel-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.deel-tabs .btn{flex:1 1 140px;font-size:14px}
+.muted{color:var(--mut);font-size:14px;margin:6px 0 0}
+.hide{display:none!important}
+@media (max-width:480px){
+  .wrap{padding:8px 8px 20px}
+  .btn{padding:8px 10px;font-size:14px}
+  .ctrl-row .btn{flex:1 1 92px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="h-title">Film: De wasmachine</h1>
+    <div class="top-act">
+      <a id="btn-terug-3d" class="btn" href="3d.html#was">← 3D</a>
+      <button type="button" id="btn-thema" class="btn" aria-pressed="false">Donker</button>
+    </div>
+  </header>
+
+  <div id="save-data-box" class="card hide" role="region" aria-live="polite">
+    <p id="sd-txt" style="margin:0 0 10px;font-weight:700"></p>
+    <div class="ctrl-row">
+      <button type="button" id="sd-ja" class="btn pri"></button>
+      <button type="button" id="sd-stil" class="btn"></button>
+    </div>
+  </div>
+
+  <!-- Startscherm met de drie delen -->
+  <main id="menu-view">
+    <div class="banner" id="ontwerp-banner"></div>
+    <p id="menu-intro" class="muted" style="font-size:16px;margin-top:10px"></p>
+    <div class="parts-grid" id="parts-grid"></div>
+    <div class="ctrl-row" style="margin-top:14px">
+      <button type="button" id="btn-alles" class="btn pri"></button>
+      <button type="button" id="btn-still-toggle" class="btn" aria-pressed="false"></button>
+    </div>
+  </main>
+
+  <!-- Filmspeler -->
+  <section id="player-view" class="hide" aria-live="polite">
+    <div class="deel-tabs" id="deel-tabs"></div>
+    <div class="stage-wrap">
+      <canvas id="cv" width="960" height="540" role="img" aria-label="Wasmachine film"></canvas>
+      <div class="kort-bar">
+        <div class="meta-row">
+          <span id="meta-deel"></span>
+          <span id="meta-stap"></span>
+        </div>
+        <p id="kort-txt" class="kort-txt"></p>
+        <p id="sub-txt" class="ondertitel hide"></p>
+        <div class="prog"><div id="prog-fill"></div></div>
+      </div>
+    </div>
+    <div class="ctrl-row">
+      <button type="button" id="btn-prev" class="btn"></button>
+      <button type="button" id="btn-play" class="btn pri"></button>
+      <button type="button" id="btn-next" class="btn"></button>
+      <button type="button" id="btn-sub" class="btn" aria-pressed="false"></button>
+      <button type="button" id="btn-snd" class="btn" aria-pressed="true"></button>
+      <button type="button" id="btn-menu" class="btn"></button>
+    </div>
+    <p id="status-info" class="muted"></p>
+  </section>
+</div>
+
+<script>
+(function(){
+"use strict";
+var qs=new URLSearchParams(location.search);
+var L=(qs.get("lang")||"").toLowerCase();
+if(!/^(nl|en|fr|es|sw)$/.test(L)){
+  try{ var sl=(localStorage.getItem("he_lang")||"").toLowerCase(); if(/^(nl|en|fr|es|sw)$/.test(sl)) L=sl; }catch(_){}
+}
+if(!L) L="nl";
+document.documentElement.lang=L;
+
+// Thema (licht/donker)
+var dark=false;
+try{
+  var th=qs.get("theme")||localStorage.getItem("electraTheme")||"";
+  dark=th==="dark"||(th!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
+}catch(_){}
+function zetThema(d){
+  dark=!!d;
+  document.documentElement.setAttribute("data-theme",dark?"dark":"light");
+  var b=document.getElementById("btn-thema");
+  b.setAttribute("aria-pressed",String(dark));
+  b.textContent=dark?UI[L].licht:UI[L].donker;
+  if(playerActive) teken(curIdx,curT);
+}
+
+var UI={
+ nl:{
+  titel:"Film: De wasmachine (3 minuten)",terug3d:"← Terug naar 3D",licht:"Licht",donker:"Donker",
+  ontwerp:"Nog niet gebouwd – ontwerp",
+  intro:"Kies een deel om meteen te starten, of bekijk alle drie delen achter elkaar. Stop, Verder en Terug werken altijd.",
+  alles:"Bekijk alle drie delen (3 min)",startDeel:"Start dit deel",
+  delen:["Deel 1: Wat is het?","Deel 2: Zo bouw je hem","Deel 3: Zo gebruik je hem"],
+  deelUit:["Waarom dit ontwerp, nog niet gebouwd, en huren per teil was (50 sec).","Zagen, lassen, wielen, motor met spatkap, kastje, zon en afvoer (80 sec).","Was en water erin, sleutel, tijdklok, noodstop, aftappen en leegmaken (69 sec)."],
+  terug:"◀ Terug",stop:"⏸ Stop",verder:"▶ Verder",volgende:"Volgende ▶",
+  ondertitel:"Ondertitel",geluid:"Geluid",menu:"Drie delen",
+  stilAan:"Stilstaande beelden: aan",stilUit:"Stilstaande beelden: uit",
+  sdVraag:"Weinig data staat aan op je telefoon. Wil je de film starten (zonder zware video, alleen lichte tekeningen)?",
+  sdJa:"Ja, start de film",sdStil:"Start met stilstaande beelden",
+  geenStem:"Nog geen ingesproken stem op de server — film loopt op het tempo van het draaiboek. Zet Ondertitel aan om de hele zin te lezen.",
+  welStem:"Ingesproken stem actief.",
+  zinVan:"Zin # van 21"
+ },
+ en:{
+  titel:"Film: The washing machine (3 minutes)",terug3d:"← Back to 3D",licht:"Light",donker:"Dark",
+  ontwerp:"Not built yet – design",
+  intro:"Choose a part to start right away, or watch all three parts in a row. Stop, Continue and Back always work.",
+  alles:"Watch all three parts (3 min)",startDeel:"Start this part",
+  delen:["Part 1: What is it?","Part 2: How to build it","Part 3: How to use it"],
+  deelUit:["Why this design, not built yet, and renting per basin of laundry (50 sec).","Sawing, welding, wheels, motor with splash guard, control box, solar and drain (80 sec).","Loading, key, timer, emergency stop, draining and unloading (69 sec)."],
+  terug:"◀ Back",stop:"⏸ Stop",verder:"▶ Continue",volgende:"Next ▶",
+  ondertitel:"Subtitles",geluid:"Sound",menu:"Three parts",
+  stilAan:"Still images: on",stilUit:"Still images: off",
+  sdVraag:"Data saver is on on your phone. Do you want to start the film (lightweight drawings, no heavy video file)?",
+  sdJa:"Yes, start film",sdStil:"Start with still images",
+  geenStem:"No recorded voice on server yet — film runs on script timing. Turn on Subtitles to read the full sentence.",
+  welStem:"Recorded voice active.",
+  zinVan:"Line # of 21"
+ },
+ fr:{
+  titel:"Film : La machine à laver (3 minutes)",terug3d:"← Retour 3D",licht:"Clair",donker:"Sombre",
+  ontwerp:"Pas encore construite – plan",
+  intro:"Choisissez une partie pour commencer tout de suite, ou regardez les trois parties à la suite. Stop, Continuer et Retour fonctionnent toujours.",
+  alles:"Voir les trois parties (3 min)",startDeel:"Lancer cette partie",
+  delen:["Partie 1 : Qu'est-ce que c'est ?","Partie 2 : Comment la construire","Partie 3 : Comment l'utiliser"],
+  deelUit:["Pourquoi ce plan, pas encore construite, et location par bassine (50 s).","Sciage, soudure, roues, moteur avec pare-éclaboussures, boîtier, solaire et évacuation (80 s).","Linge et eau, clé, minuterie, arrêt d'urgence, vidange et sortie du linge (69 s)."],
+  terug:"◀ Retour",stop:"⏸ Stop",verder:"▶ Continuer",volgende:"Suivant ▶",
+  ondertitel:"Sous-titres",geluid:"Son",menu:"Trois parties",
+  stilAan:"Images fixes : oui",stilUit:"Images fixes : non",
+  sdVraag:"L'économie de données est activée. Voulez-vous lancer le film (dessins légers, sans gros fichier vidéo) ?",
+  sdJa:"Oui, lancer le film",sdStil:"Lancer en images fixes",
+  geenStem:"Pas encore de voix enregistrée sur le serveur — le film suit le rythme du scénario. Activez Sous-titres pour lire toute la phrase.",
+  welStem:"Voix enregistrée active.",
+  zinVan:"Phrase # sur 21"
+ },
+ es:{
+  titel:"Película: La lavadora (3 minutos)",terug3d:"← Volver a 3D",licht:"Claro",donker:"Oscuro",
+  ontwerp:"Aún no construida – diseño",
+  intro:"Elige una parte para empezar de inmediato, o mira las tres partes seguidas. Parar, Seguir y Atrás funcionan siempre.",
+  alles:"Ver las tres partes (3 min)",startDeel:"Iniciar esta parte",
+  delen:["Parte 1: ¿Qué es?","Parte 2: Cómo construirla","Parte 3: Cómo usarla"],
+  deelUit:["Por qué este diseño, aún no construida y alquiler por palangana (50 s).","Corte, soldadura, ruedas, motor con protector, caja, panel solar y desagüe (80 s).","Ropa y agua, llave, temporizador, parada de emergencia, vaciado y descarga (69 s)."],
+  terug:"◀ Atrás",stop:"⏸ Parar",verder:"▶ Seguir",volgende:"Siguiente ▶",
+  ondertitel:"Subtítulos",geluid:"Sonido",menu:"Tres partes",
+  stilAan:"Imágenes fijas: sí",stilUit:"Imágenes fijas: no",
+  sdVraag:"El ahorro de datos está activado. ¿Quieres iniciar la película (dibujos ligeros, sin archivo de vídeo grande)?",
+  sdJa:"Sí, iniciar",sdStil:"Iniciar con imágenes fijas",
+  geenStem:"Aún no hay voz grabada en el servidor — la película sigue el tiempo del guion. Activa Subtítulos para leer la frase completa.",
+  welStem:"Voz grabada activa.",
+  zinVan:"Frase # de 21"
+ },
+ sw:{
+  titel:"Filamu: Mashine ya kufulia (dakika 3)",terug3d:"← Rudi 3D",licht:"Mwanga",donker:"Giza",
+  ontwerp:"Bado haijajengwa – muundo",
+  intro:"Chagua sehemu kuanza mara moja, au tazama sehemu zote tatu mfululizo. Simama, Endelea na Rudi hufanya kazi kila wakati.",
+  alles:"Tazama sehemu zote tatu (dak 3)",startDeel:"Anza sehemu hii",
+  delen:["Sehemu 1: Ni nini?","Sehemu 2: Jinsi ya kuijenga","Sehemu 3: Jinsi ya kuitumia"],
+  deelUit:["Kwa nini muundo huu, bado haijajengwa, na kukodisha kwa beseni (sek 50).","Kukata, kuchomelea, magurudumu, mota yenye kifuniko, kisanduku, jua na bomba (sek 80).","Nguo na maji, ufunguo, saa, dharura, kutoa maji na kutoa nguo (sek 69)."],
+  terug:"◀ Rudi",stop:"⏸ Simama",verder:"▶ Endelea",volgende:"Inayofuata ▶",
+  ondertitel:"Manukuu",geluid:"Sauti",menu:"Sehemu tatu",
+  stilAan:"Picha tuli: ndiyo",stilUit:"Picha tuli: hapana",
+  sdVraag:"Hali ya kuokoa data imewashwa kwenye simu yako. Unataka kuanza filamu (michoro mepesi, bila faili kubwa la video)?",
+  sdJa:"Ndiyo, anza filamu",sdStil:"Anza na picha tuli",
+  geenStem:"Bado hakuna sauti iliyorekodiwa kwenye seva — filamu inaenda kwa muda wa ratiba. Washa Manukuu kusoma sentensi nzima.",
+  welStem:"Sauti iliyorekodiwa inafanya kazi.",
+  zinVan:"Sentensi # kati ya 21"
+ }
+};
+
+// 21 zinnen volgens Draaiboek 2 met alle 6 correcties uit opdracht 144
+var SCENES=[
+ {deel:1,d:8,k:{nl:"Wassen met de hand kost veel tijd",en:"Washing by hand takes time",fr:"Laver à la main demande effort",es:"Lavar a mano requiere esfuerzo",sw:"Kufua kwa mikono kunachosha"},
+  z:{nl:"Ik ben John. In steden in Afrika wassen veel mensen met de hand.",en:"I am John. In cities in Africa, many people wash laundry by hand.",fr:"Je suis John. Dans les villes d'Afrique, beaucoup de gens lavent le linge à la main.",es:"Soy John. En ciudades de África, mucha gente lava la ropa a mano.",sw:"Mimi ni John. Katika miji ya Afrika, watu wengi hufua nguo kwa mikono."}},
+ {deel:1,d:8,k:{nl:"Wasmachine op zonnestroom",en:"Solar-powered washing machine",fr:"Machine à laver solaire",es:"Lavadora con energía solar",sw:"Mashine ya kufulia ya jua"},
+  z:{nl:"Wij willen dat lichter maken met een eenvoudige wasmachine op zonnestroom.",en:"We want to make that lighter with a simple washing machine on solar power.",fr:"Nous voulons alléger cela avec une machine à laver simple à l'énergie solaire.",es:"Queremos hacerlo más ligero con una lavadora sencilla con energía solar.",sw:"Tunataka kurahisisha kazi hiyo kwa mashine rahisi ya kufulia inayotumia umeme wa jua."}},
+ {deel:1,d:7,k:{nl:"Nog niet gebouwd – ontwerp",en:"Not built yet – design",fr:"Pas encore construite – plan",es:"Aún no construida – diseño",sw:"Bado haijajengwa – muundo"},
+  z:{nl:"Deze wasmachine is nog niet gebouwd. Dit is ons ontwerp.",en:"This washing machine has not been built yet. This is our design.",fr:"Cette machine à laver n'est pas encore construite. Voici notre plan.",es:"Esta lavadora aún no está construida. Este es nuestro diseño.",sw:"Mashine hii ya kufulia bado haijajengwa. Huu ni muundo wetu."}},
+ {deel:1,d:10,k:{nl:"Ter plekke bouwen en repareren",en:"Build and repair locally",fr:"Construire et réparer sur place",es:"Construir y reparar en el lugar",sw:"Kujenga na kutengeneza hapo ulipo"},
+  z:{nl:"Je kunt de machine ter plekke bouwen en repareren.",en:"You can build and repair the machine locally.",fr:"Vous pouvez construire et réparer la machine sur place.",es:"Puedes construir y reparar la máquina en el lugar.",sw:"Unaweza kujenga na kutengeneza mashine hii hapo ulipo."}},
+ {deel:1,d:10,k:{nl:"Huren · klein bedrag per teil was",en:"Rent · small amount per basin",fr:"Location · petit montant par bassine",es:"Alquiler · pequeña cantidad por palangana",sw:"Kukodisha · kiasi kidogo kwa beseni"},
+  z:{nl:"Een ondernemer huurt de machine. Klanten betalen een klein bedrag per teil was.",en:"An entrepreneur rents the machine. Customers pay a small amount per basin of laundry.",fr:"Un entrepreneur loue la machine. Les clients paient un petit montant par bassine de linge.",es:"Un emprendedor alquila la máquina. Los clientes pagan una pequeña cantidad por palangana de ropa.",sw:"Mjasiriamali anakodisha mashine hii. Wateja hulipa kiasi kidogo kwa beseni moja la nguo."}},
+ {deel:1,d:7,k:{nl:"Zo bouw je hem · zo gebruik je hem",en:"How to build · how to use",fr:"Construire · utiliser",es:"Construir · usar",sw:"Kujenga · kutumia"},
+  z:{nl:"Nu zie je hoe je de machine bouwt, en hoe je hem gebruikt.",en:"Now you will see how to build the machine, and how to use it.",fr:"Vous allez voir comment construire la machine et comment l'utiliser.",es:"Ahora verás cómo construir la máquina y cómo usarla.",sw:"Sasa utaona jinsi ya kujenga mashine na jinsi ya kuitumia."}},
+
+ {deel:2,d:8,k:{nl:"1. Stalen buizen op maat zagen",en:"1. Saw steel tubes to size",fr:"1. Scier les tubes en acier",es:"1. Cortar tubos de acero",sw:"1. Kukata mabomba ya chuma"},
+  z:{nl:"Op de werkbank zaag je vierkante stalen buizen op maat.",en:"On the workbench, you saw square steel tubes to size.",fr:"Sur l'établi, on scie des tubes carrés en acier à la bonne taille.",es:"En el banco de trabajo se cortan tubos cuadrados de acero a medida.",sw:"Kwenye meza ya kazi, unakata mabomba ya chuma ya mraba kwa kipimo."}},
+ {deel:2,d:10,k:{nl:"2. Frame lassen · vast op beton",en:"2. Weld frame · bolt to concrete",fr:"2. Souder le cadre · fixer au béton",es:"2. Soldar marco · fijar al hormigón",sw:"2. Kuchomelea fremu · kufunga sakafuni"},
+  z:{nl:"Een lasser last de buizen tot een laag, sterk frame. Met bouten staat het vast op een betonvloer.",en:"A welder welds the tubes into a low, strong frame. Bolts fix it to a concrete floor.",fr:"Un soudeur soude les tubes en un cadre bas et solide. Des boulons le fixent au sol en béton.",es:"Un soldador suelda los tubos en un marco bajo y fuerte. Los pernos lo fijan al suelo de hormigón.",sw:"Mchomeleaji huchomelea mabomba kuwa fremu ya chini na imara. Bolti huishikilia kwenye sakafu ya zege."}},
+ {deel:2,d:9,k:{nl:"3. Vier steunwielen, rollen en aanslagen",en:"3. Four support wheels, rollers & stops",fr:"3. Quatre roues d'appui, galets et butées",es:"3. Cuatro ruedas, rodillos y topes",sw:"3. Magurudumu manne, rola na vizuizi"},
+  z:{nl:"Op het frame komen vier steunwielen met lagers. Rollen en aanslagen houden de ton op zijn plek.",en:"Four support wheels with bearings go on the frame. Rollers and stops hold the drum in place.",fr:"Quatre roues d'appui à roulements vont sur le cadre. Des galets et butées maintiennent le tambour en place.",es:"Cuatro ruedas de apoyo con rodamientos van sobre el marco. Rodillos y topes mantienen el tambor en su sitio.",sw:"Magurudumu manne ya msaada yenye fani huwekwa kwenye fremu. Rola na vizuizi huweka pipa mahali pake."}},
+ {deel:2,d:12,k:{nl:"4. Eén motor hoog langs de ton + spatkap",en:"4. One motor high on side + splash guard",fr:"4. Un moteur en haut du côté + protection",es:"4. Un motor arriba al lado + protector",sw:"4. Mota moja juu kando + kifuniko"},
+  z:{nl:"Hoog langs de ton, tussen de steunwielen, zit één motor met een spatkap. Niet eronder, want daar loopt het water.",en:"High along the drum, between the support wheels, sits one motor with a splash guard. Not underneath, where water runs.",fr:"Haut le long du tambour, entre les roues d'appui, se trouve un moteur avec un pare-éclaboussures. Pas en dessous, où l'eau coule.",es:"Arriba junto al tambor, entre las ruedas de apoyo, hay un motor con protector contra salpicaduras. No debajo, donde corre el agua.",sw:"Juu kando ya pipa, kati ya magurudumu ya msaada, kuna mota moja yenye kifuniko cha kuzuia maji. Si chini, ambako maji hupita."}},
+ {deel:2,d:10,k:{nl:"5. Blauwe ton · 3 ribben · vlakke dop",en:"5. Blue barrel · 3 ribs · flat screw cap",fr:"5. Fût bleu · 3 nervures · bouchon plat",es:"5. Bidón azul · 3 nervios · tapón plano",sw:"5. Pipa la bluu · mbavu 3 · kifuniko bapa"},
+  z:{nl:"De trommel is een blauwe ton met drie ribben binnenin. Onderaan zit een vlakke schroefdop voor water.",en:"The drum is a blue barrel with three ribs inside. Underneath sits a flat screw cap for water.",fr:"Le tambour est un fût bleu avec trois nervures à l'intérieur. En bas se trouve un bouchon plat à vis pour l'eau.",es:"El tambor es un bidón azul con tres nervios dentro. Abajo tiene un tapón plano de rosca para el agua.",sw:"Pipa ni la bluu lenye mbavu tatu ndani. Chini kuna kifuniko bapa cha skrubu kwa ajili ya maji."}},
+ {deel:2,d:10,k:{nl:"6. Stalen kastje · noodstop altijd vrij",en:"6. Steel box · emergency stop always free",fr:"6. Boîtier acier · arrêt d'urgence libre",es:"6. Caja de acero · parada siempre libre",sw:"6. Kisanduku · kitufe cha dharura wazi"},
+  z:{nl:"Naast de opening staat het stalen kastje, met de sleutel en de tijdklok achter een klep. De rode noodstop blijft altijd vrij.",en:"Next to the opening stands the steel box, with the key and timer behind a flap. The red emergency stop always stays free.",fr:"À côté de l'ouverture se trouve le boîtier en acier, avec la clé et la minuterie derrière un clapet. L'arrêt d'urgence rouge reste toujours libre.",es:"Junto a la abertura está la caja de acero, con la llave y el temporizador detrás de una tapa. La parada de emergencia roja queda siempre libre.",sw:"Kando ya mlango kuna kisanduku cha chuma, chenye ufunguo na saa ya muda nyuma ya mfuniko. Kitufe chekundu cha dharura hubaki wazi kila wakati."}},
+ {deel:2,d:11,k:{nl:"7. Zonnepaneel op dak · accu binnen",en:"7. Solar panel on roof · battery indoors",fr:"7. Panneau sur toit · batterie dedans",es:"7. Panel en techo · batería dentro",sw:"7. Paneli paani · betri ndani"},
+  z:{nl:"Het zonnepaneel ligt op het dak en de accu staat binnen. Een elektricien sluit alle stroom veilig aan.",en:"The solar panel sits on the roof and the battery is indoors. An electrician connects all power safely.",fr:"Le panneau solaire est sur le toit et la batterie à l'intérieur. Un électricien raccorde tout en sécurité.",es:"El panel solar está en el techo y la batería dentro. Un electricista conecta toda la corriente con seguridad.",sw:"Paneli ya jua iko juu ya paa na betri iko ndani. Fundi umeme huunganisha umeme wote kwa usalama."}},
+ {deel:2,d:10,k:{nl:"8. Dichte buis naar put met gruis (≥ 5 m)",en:"8. Closed pipe to gravel pit (≥ 5 m)",fr:"8. Tuyau fermé vers puisard (≥ 5 m)",es:"8. Tubo cerrado a pozo de grava (≥ 5 m)",sw:"8. Bomba kwenda shimo la kokoto (≥ m 5)"},
+  z:{nl:"Onder de grond loopt een dichte buis naar een put met gruis, minstens vijf meter verderop.",en:"Underground, a closed pipe runs to a gravel pit, at least five metres away.",fr:"Sous terre, un tuyau fermé mène à un puisard rempli de gravier, à au moins cinq mètres.",es:"Bajo tierra, un tubo cerrado lleva el agua a un pozo de grava, al menos a cinco metros.",sw:"Chini ya ardhi, bomba lililofungwa hupeleka maji kwenye shimo la kokoto, angalau mita tano mbali."}},
+
+ {deel:3,d:11,k:{nl:"1–2. Max 5 kg was · 35 L water · sleutel uit",en:"1–2. Max 5 kg laundry · 35 L water · key off",fr:"1–2. Max 5 kg · 35 L d'eau · clé coupée",es:"1–2. Máx 5 kg · 35 L agua · llave apagada",sw:"1–2. Kilo 5 · lita 35 · ufunguo umezimwa"},
+  z:{nl:"Leg hooguit vijf kilo droge was in de ton. Vul met vijfendertig liter water. De sleutel staat uit.",en:"Put at most five kilos of dry laundry in the drum. Add thirty-five litres of water. The key is off.",fr:"Mettez au maximum cinq kilos de linge sec dans le tambour. Ajoutez trente-cinq litres d'eau. La clé est coupée.",es:"Pon como máximo cinco kilos de ropa seca en el tambor. Añade treinta y cinco litros de agua. La llave está apagada.",sw:"Weka nguo kavu zisizozidi kilo tano ndani ya pipa. Ongeza lita thelathini na tano za maji. Ufunguo umezimwa."}},
+ {deel:3,d:9,k:{nl:"3–4. 50 g zeep · klep open · sleutel aan",en:"3–4. 50 g soap · open flap · turn key",fr:"3–4. 50 g savon · ouvrir clapet · clé",es:"3–4. 50 g jabón · abrir tapa · llave",sw:"3–4. Gramu 50 sabuni · fungua · ufunguo"},
+  z:{nl:"Doe vijftig gram zeep erbij. Open de klep en draai de sleutel om. Alleen jij hebt de sleutel.",en:"Add fifty grams of soap. Open the flap and turn the key. Only you have the key.",fr:"Ajoutez cinquante grammes de savon. Ouvrez le clapet et tournez la clé. Vous seul avez la clé.",es:"Añade cincuenta gramos de jabón. Abre la tapa y gira la llave. Solo tú tienes la llave.",sw:"Ongeza gramu hamsini za sabuni. Fungua mfuniko na zungusha ufunguo. Wewe pekee ndiye mwenye ufunguo."}},
+ {deel:3,d:10,k:{nl:"5–6. 12 minuten · handen uit de ton",en:"5–6. 12 minutes · hands out of drum",fr:"5–6. 12 minutes · mains hors tambour",es:"5–6. 12 minutos · manos fuera",sw:"5–6. Dakika 12 · mikono nje ya pipa"},
+  z:{nl:"Zet de tijdklok op twaalf minuten. De ton draait rustig. Houd je handen altijd uit de ton.",en:"Set the timer to twelve minutes. The drum turns gently. Always keep your hands out of the drum.",fr:"Réglez la minuterie sur douze minutes. Le tambour tourne doucement. Gardez toujours les mains hors du tambour.",es:"Pon el temporizador en doce minutos. El tambor gira despacio. Mantén siempre las manos fuera del tambor.",sw:"Weka saa ya muda kwa dakika kumi na mbili. Pipa linazunguka taratibu. Weka mikono yako nje ya pipa kila wakati."}},
+ {deel:3,d:8,k:{nl:"7. Gevaar? Druk op de rode noodstop",en:"7. Danger? Press red emergency stop",fr:"7. Danger ? Arrêt d'urgence rouge",es:"7. ¿Peligro? Pulsa parada roja",sw:"7. Hatari? Bonyeza kitufe chekundu"},
+  z:{nl:"Is er gevaar? Druk op de rode noodstop. Dan stopt de machine meteen.",en:"Is there danger? Press the red emergency stop. Then the machine stops at once.",fr:"Y a-t-il un danger ? Appuyez sur l'arrêt d'urgence rouge. La machine s'arrête aussitôt.",es:"¿Hay peligro? Pulsa la parada de emergencia roja. La máquina se detiene al instante.",sw:"Kuna hatari? Bonyeza kitufe chekundu cha dharura. Mashine husimama mara moja."}},
+ {deel:3,d:10,k:{nl:"8–9. Sleutel uit/eruit → stil → blokkeer",en:"8–9. Key off/out → still → secure drum",fr:"8–9. Clé retirée → arrêt → bloquer",es:"8–9. Llave fuera → parado → bloquear",sw:"8–9. Toa ufunguo → simama → funga"},
+  z:{nl:"Klaar met draaien? Zet de sleutel uit en haal hem eruit. Wacht tot de ton stilstaat en blokkeer de ton.",en:"Finished turning? Turn the key off and take it out. Wait until the drum stands still and secure the drum.",fr:"Le cycle est fini ? Coupez la clé et retirez-la. Attendez l'arrêt complet du tambour et bloquez-le.",es:"¿Terminó de girar? Apaga la llave y sácala. Espera a que el tambor se detenga y bloquéalo.",sw:"Imemaliza kuzunguka? Zima ufunguo na uutoe. Subiri pipa lisimame kabisa kisha lifunge."}},
+ {deel:3,d:10,k:{nl:"10–12. Trechter onder dop · dop los",en:"10–12. Funnel under cap · unscrew cap",fr:"10–12. Entonnoir sous bouchon · dévisser",es:"10–12. Embudo bajo tapón · desenroscar",sw:"10–12. Faneli chini ya kifuniko · fungua"},
+  z:{nl:"Zet de trechter onder de dop en draai de dop los. Wacht tot het water weg is naar de put.",en:"Place the funnel under the cap and unscrew the cap. Wait until the water drains to the pit.",fr:"Placez l'entonnoir sous le bouchon et dévissez le bouchon. Attendez que l'eau s'écoule vers le puisard.",es:"Coloca el embudo bajo el tapón y desenrosca el tapón. Espera a que el agua salga hacia el pozo.",sw:"Weka faneli chini ya kifuniko na ufungue kifuniko kwa kukizungusha. Subiri maji yatoke kwenda shimoni."}},
+ {deel:3,d:11,k:{nl:"13–14. Kleine delen · grijper · hoofd buiten",en:"13–14. Small loads · grabber · head outside",fr:"13–14. Petites parts · pince · tête dehors",es:"13–14. Partes pequeñas · pinza · cabeza fuera",sw:"13–14. Kidogo kidogo · koleo · kichwa nje"},
+  z:{nl:"Haal de was er in kleine delen uit. Pak de laatste sok met de grijper. Houd je hoofd buiten de ton.",en:"Take the laundry out in small loads. Use the grabber for the last sock. Keep your head outside the drum.",fr:"Sortez le linge en petites quantités. Prenez la dernière chaussette avec la pince. Gardez la tête hors du tambour.",es:"Saca la ropa en partes pequeñas. Usa la pinza para el último calcetín. Mantén la cabeza fuera del tambor.",sw:"Toa nguo kidogo kidogo. Tumia koleo ndefu kuchukua soksi ya mwisho. Weka kichwa chako nje ya pipa."}}
+];
+
+var PART_START=[0,6,14];
+var reducedMotion=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+var slowPhone=reducedMotion||((navigator.hardwareConcurrency||4)<=2)||((navigator.deviceMemory||4)<=2);
+var stillMode=slowPhone||qs.get("stil")==="1";
+var saveData=!!(navigator.connection&&navigator.connection.saveData);
+var playerActive=false, playing=false, showSub=false, soundOn=true;
+var curIdx=0, curT=0, lastTs=0, rafId=0;
+var audioEl=null, stemLijst=[], stemKlaar=false;
+
+var cv=document.getElementById("cv"), ctx=cv.getContext("2d");
+
+function $(id){return document.getElementById(id)}
+
+// Vul UI teksten
+function vulUI(){
+  var u=UI[L];
+  document.title=u.titel+" — Hi Happy Electra";
+  $("h-title").textContent=u.titel;
+  $("btn-terug-3d").textContent=u.terug3d;
+  $("btn-terug-3d").href="3d.html?lang="+L+"#was";
+  $("ontwerp-banner").textContent=u.ontwerp;
+  $("menu-intro").textContent=u.intro;
+  $("btn-alles").textContent=u.alles;
+  $("btn-still-toggle").textContent=stillMode?u.stilAan:u.stilUit;
+  $("btn-still-toggle").setAttribute("aria-pressed",String(stillMode));
+  $("btn-prev").textContent=u.terug;
+  $("btn-next").textContent=u.volgende;
+  $("btn-sub").textContent=u.ondertitel;
+  $("btn-snd").textContent=u.geluid;
+  $("btn-menu").textContent=u.menu;
+  $("sd-txt").textContent=u.sdVraag;
+  $("sd-ja").textContent=u.sdJa;
+  $("sd-stil").textContent=u.sdStil;
+
+  var grid=$("parts-grid"); grid.textContent="";
+  for(var i=0;i<3;i++){
+    (function(pIdx){
+      var c=document.createElement("div"); c.className="part-card";
+      var h=document.createElement("h2"); h.textContent=u.delen[pIdx];
+      var p=document.createElement("p"); p.textContent=u.deelUit[pIdx];
+      var b=document.createElement("button"); b.type="button"; b.className="btn pri"; b.textContent=u.startDeel;
+      b.onclick=function(){ startDeel(pIdx); };
+      c.append(h,p,b); grid.appendChild(c);
+    })(i);
+  }
+  var tabs=$("deel-tabs"); tabs.textContent="";
+  for(var j=0;j<3;j++){
+    (function(pIdx){
+      var b=document.createElement("button"); b.type="button"; b.className="btn"; b.id="tab-d"+(pIdx+1);
+      b.textContent=u.delen[pIdx];
+      b.onclick=function(){ gaNaar(PART_START[pIdx],true); };
+      tabs.appendChild(b);
+    })(j);
+  }
+}
+
+// Check beschikbare ingesproken zinnen op server (van opdracht 143)
+function laadStemLijst(){
+  if(saveData||!window.fetch) return;
+  fetch("wash/film_stem.php?film=wasmachine&taal="+L+"&lijst=1",{cache:"no-store"})
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(j){
+      if(j&&Array.isArray(j.zinnen)&&j.zinnen.length){
+        stemLijst=j.zinnen; stemKlaar=true;
+        updateStatusInfo();
+      }
+    }).catch(function(){});
+}
+
+function stopAudio(){
+  if(audioEl){ try{audioEl.pause(); audioEl.currentTime=0;}catch(_){} audioEl=null; }
+}
+function speelZinAudio(idx){
+  stopAudio();
+  if(!soundOn||!stemKlaar||stemLijst.indexOf(idx+1)<0) return;
+  try{
+    audioEl=new Audio("wash/film_stem.php?film=wasmachine&taal="+L+"&zin="+(idx+1));
+    audioEl.onended=function(){ if(playing&&curIdx===idx) volgendeZin(); };
+    audioEl.play().catch(function(){});
+  }catch(_){}
+}
+
+function updateStatusInfo(){
+  var u=UI[L];
+  $("status-info").textContent=stemKlaar?u.welStem:u.geenStem;
+}
+
+function updateSpelerUI(){
+  var sc=SCENES[curIdx], u=UI[L];
+  $("meta-deel").textContent=u.delen[sc.deel-1];
+  $("meta-stap").textContent=u.zinVan.replace("#",String(curIdx+1));
+  $("kort-txt").textContent=sc.k[L]||sc.k.nl;
+  $("sub-txt").textContent=sc.z[L]||sc.z.nl;
+  $("sub-txt").classList.toggle("hide",!showSub);
+  $("btn-sub").setAttribute("aria-pressed",String(showSub));
+  $("btn-snd").setAttribute("aria-pressed",String(soundOn));
+  $("btn-play").textContent=playing?u.stop:u.verder;
+  $("btn-prev").disabled=curIdx<=0;
+  $("btn-next").disabled=curIdx>=SCENES.length-1;
+  for(var d=1;d<=3;d++){
+    var tb=$("tab-d"+d);
+    if(tb) tb.setAttribute("aria-pressed",String(sc.deel===d));
+  }
+  updateStatusInfo();
+}
+
+function startDeel(pIdx){
+  playerActive=true;
+  $("menu-view").classList.add("hide");
+  $("player-view").classList.remove("hide");
+  gaNaar(PART_START[pIdx]||0,true);
+}
+
+function gaNaar(idx,autoPlay){
+  curIdx=Math.max(0,Math.min(SCENES.length-1,idx));
+  curT=0; lastTs=0;
+  playing=!!autoPlay;
+  updateSpelerUI();
+  teken(curIdx,stillMode?0.55:0);
+  if(playing) speelZinAudio(curIdx); else stopAudio();
+  if(playing&&!rafId) rafId=requestAnimationFrame(lus);
+}
+
+function volgendeZin(){
+  if(curIdx<SCENES.length-1) gaNaar(curIdx+1,true);
+  else { playing=false; stopAudio(); updateSpelerUI(); $("prog-fill").style.width="100%"; }
+}
+
+function lus(ts){
+  rafId=0;
+  if(!playerActive||!playing) return;
+  if(!lastTs) lastTs=ts;
+  var dt=Math.min(0.25,(ts-lastTs)/1000);
+  lastTs=ts;
+  var dur=SCENES[curIdx].d;
+  curT+=dt;
+  var p=Math.min(1,curT/dur);
+  $("prog-fill").style.width=(p*100).toFixed(1)+"%";
+  if(!stillMode) teken(curIdx,p);
+  var heeftAudio=soundOn&&stemKlaar&&stemLijst.indexOf(curIdx+1)>=0&&audioEl&&!audioEl.ended;
+  if(curT>=dur&&!heeftAudio){ volgendeZin(); return; }
+  rafId=requestAnimationFrame(lus);
+}
+
+/* ---------- Realistische 2.5D/3D canvas-renderer (exact ontwerp 3d.html) ---------- */
+function palet(){
+  return dark ? {
+    sky1:"#1b2538",sky2:"#27344d",ground:"#3d3a34",concrete:"#545961",wall:"#4a463f",roof:"#63483b",
+    steel:"#8c97a6",steelDark:"#5a6370",drum:"#1e6bb8",drumDark:"#12467c",drumIn:"#0d335c",
+    rubber:"#202328",motor:"#4e5766",guard:"#a8b2be",box:"#7e8794",red:"#e03e32",yellow:"#f2c14e",
+    water:"#38a3e8",foam:"#e6f4ff",soil:"#47382b",gravel:"#6c675e",pipe:"#7c8591",ink:"#f0f2f5",
+    badgeBg:"#4a3908",badgeInk:"#ffdf7e",solar:"#1d3b6b"
+  } : {
+    sky1:"#bfe0f7",sky2:"#eef6fc",ground:"#d9cdb8",concrete:"#c2c5ca",wall:"#e8dfd0",roof:"#a85a3a",
+    steel:"#5f6b7a",steelDark:"#3b444f",drum:"#1e78d6",drumDark:"#135399",drumIn:"#0e3c70",
+    rubber:"#23272d",motor:"#47515e",guard:"#b5bec8",box:"#747e8c",red:"#d62828",yellow:"#e9b949",
+    water:"#2b9ce8",foam:"#ffffff",soil:"#8a6c4e",gravel:"#9b9589",pipe:"#6a7482",ink:"#1b1f24",
+    badgeBg:"#fff3cd",badgeInk:"#664d03",solar:"#1d427a"
+  };
+}
+
+function tekenAchtergrond(c,P,metHuis,metOndergrond){
+  var g=c.createLinearGradient(0,0,0,340);
+  g.addColorStop(0,P.sky1); g.addColorStop(1,P.sky2);
+  c.fillStyle=g; c.fillRect(0,0,960,340);
+  // Zon
+  c.fillStyle=dark?"#ffd97d":"#ffe680";
+  c.beginPath(); c.arc(845,75,32,0,Math.PI*2); c.fill();
+  // Grond / erf
+  c.fillStyle=P.ground; c.fillRect(0,335,960,205);
+  // Betonvloer onder machine
+  c.fillStyle=P.concrete;
+  c.beginPath(); c.moveTo(220,395); c.lineTo(740,395); c.lineTo(790,468); c.lineTo(170,468); c.closePath(); c.fill();
+  c.strokeStyle=P.steelDark; c.lineWidth=1.5; c.stroke();
+
+  if(metHuis){
+    // Eenvoudig huis met schuin dak + zonnepaneel
+    c.fillStyle=P.wall; c.fillRect(42,145,235,205);
+    c.strokeStyle=P.steelDark; c.strokeRect(42,145,235,205);
+    // Dak
+    c.fillStyle=P.roof;
+    c.beginPath(); c.moveTo(26,150); c.lineTo(160,82); c.lineTo(294,150); c.closePath(); c.fill();
+    // Zonnepaneel op dak
+    c.save(); c.translate(185,105); c.rotate(0.42);
+    c.fillStyle=P.solar; c.fillRect(-44,-14,88,28);
+    c.strokeStyle="#d9e8ff"; c.lineWidth=1.5; c.strokeRect(-44,-14,88,28);
+    for(var i=-22;i<=22;i+=22){ c.beginPath(); c.moveTo(i,-14); c.lineTo(i,14); c.stroke(); }
+    c.restore();
+    // Deur/raam
+    c.fillStyle=P.steelDark; c.fillRect(80,235,48,115);
+    c.fillStyle=P.sky1; c.fillRect(160,205,54,48);
+  }
+  if(metOndergrond){
+    c.fillStyle=P.soil; c.fillRect(0,445,960,95);
+    // Put met gruis op >= 5 m afstand (rechts)
+    c.fillStyle=P.gravel; c.fillRect(770,455,130,75);
+    c.strokeStyle=P.steelDark; c.lineWidth=2; c.strokeRect(770,455,130,75);
+    for(var k=0;k<40;k++){
+      c.fillStyle=k%2?P.concrete:P.steelDark;
+      c.beginPath(); c.arc(782+(k*19)%108,466+(k*23)%56,4,0,Math.PI*2); c.fill();
+    }
+    // Dichte afvoerbuis onder de grond naar put
+    c.strokeStyle=P.pipe; c.lineWidth=14; c.lineCap="round";
+    c.beginPath(); c.moveTo(510,452); c.lineTo(510,486); c.lineTo(772,492); c.stroke();
+    c.strokeStyle=P.water; c.lineWidth=4;
+    c.beginPath(); c.moveTo(510,486); c.lineTo(770,492); c.stroke();
+  }
+}
+
+function tekenMachine(c,P,opts){
+  opts=opts||{};
+  var ox=opts.x||470, oy=opts.y||355;
+  c.save(); c.translate(ox,oy);
+  // Schaduw op beton
+  c.fillStyle="rgba(0,0,0,0.16)";
+  c.beginPath(); c.ellipse(0,72,150,22,0,0,Math.PI*2); c.fill();
+
+  // 1. Laag stalen frame (30x30 buizen) met bouten op betonvloer
+  if(opts.frame!==false){
+    c.strokeStyle=P.steel; c.lineWidth=11; c.lineJoin="round";
+    // Achter- en voorstaanders + schuine liggers
+    c.beginPath();
+    c.moveTo(-125,68); c.lineTo(-125,-12); c.lineTo(125,-42); c.lineTo(125,68);
+    c.moveTo(-125,68); c.lineTo(125,68);
+    c.moveTo(-125,20); c.lineTo(125,20);
+    c.stroke();
+    // Bouten op vloer
+    c.fillStyle=P.steelDark;
+    [-125,-40,40,125].forEach(function(bx){ c.fillRect(bx-8,64,16,8); });
+  }
+
+  // 2. Vier steunwielen + drukrollen + aanslagen
+  if(opts.wielen!==false){
+    [[-85,-2],[85,-24],[-55,8],[55,-14]].forEach(function(w){
+      c.fillStyle=P.rubber; c.beginPath(); c.arc(w[0],w[1],18,0,Math.PI*2); c.fill();
+      c.fillStyle=P.guard; c.beginPath(); c.arc(w[0],w[1],7,0,Math.PI*2); c.fill();
+    });
+    // Aanslagen bij opening (links) en bodemrollen (rechts)
+    c.fillStyle=P.yellow; c.fillRect(-132,-26,12,24);
+    c.fillStyle=P.rubber; c.beginPath(); c.arc(118,-32,10,0,Math.PI*2); c.fill();
+  }
+
+  // 3. Blauwe 120L ton schuin op de wielen
+  if(opts.ton!==false){
+    c.save(); c.rotate(-0.14);
+    var grad=c.createLinearGradient(0,-98,0,46);
+    grad.addColorStop(0,"#3995f0"); grad.addColorStop(0.55,P.drum); grad.addColorStop(1,P.drumDark);
+    c.fillStyle=grad;
+    c.beginPath(); c.roundRect(-112,-96,224,132,20); c.fill();
+    c.strokeStyle=P.drumDark; c.lineWidth=2.5; c.stroke();
+
+    // Opening aan linkerkant + 3 gladde ribben binnenin zichtbaar
+    c.fillStyle=P.drumIn;
+    c.beginPath(); c.ellipse(-104,-30,22,52,0,0,Math.PI*2); c.fill();
+    c.strokeStyle="#6bb2f7"; c.lineWidth=3; c.stroke();
+    // 3 ribben (draaien mee met hoek)
+    var rot=opts.rot||0;
+    for(var r=0;r<3;r++){
+      var a=rot+r*(Math.PI*2/3);
+      var ry=-30+Math.sin(a)*34;
+      c.strokeStyle="rgba(160,215,255,0.75)"; c.lineWidth=4;
+      c.beginPath(); c.moveTo(-98,ry); c.lineTo(92,ry); c.stroke();
+    }
+    // Water & schuim in ton
+    if(opts.water){
+      c.fillStyle="rgba(56,163,232,0.55)";
+      c.beginPath(); c.roundRect(-92,-16,185,46,10); c.fill();
+    }
+    if(opts.schuim){
+      c.fillStyle=P.foam;
+      for(var s=0;s<9;s++){
+        c.beginPath(); c.arc(-78+s*20,-14+Math.sin(rot*2+s)*5,8+(s%3)*3,0,Math.PI*2); c.fill();
+      }
+    }
+    // Vlakke schroefdop ONDERAAN de ton (ver weg van de hoog geplaatste motor!)
+    c.fillStyle=opts.dopLos?P.yellow:"#1d2228";
+    c.fillRect(-16,32+(opts.dopLos?10:0),34,10);
+    c.restore();
+  }
+
+  // 4. Eén 24V motor met rubber aandrijfwiel HOOG langs de ton + metalen spatkap erboven (NIET eronder!)
+  if(opts.motor!==false){
+    // Positie: hoog achter/boven zijkant van de ton (y = -112), duidelijk ver boven de onderste dop!
+    c.fillStyle=P.motor; c.fillRect(14,-118,54,32);
+    c.strokeStyle=P.steelDark; c.lineWidth=2; c.strokeRect(14,-118,54,32);
+    // Rubber aandrijfwiel tegen bovenkant ton
+    c.fillStyle=P.rubber; c.beginPath(); c.arc(4,-96,15,0,Math.PI*2); c.fill();
+    // Metalen spatkap boven motor
+    c.fillStyle=P.guard;
+    c.beginPath(); c.moveTo(-12,-122); c.lineTo(76,-122); c.lineTo(84,-108); c.lineTo(-16,-108); c.closePath(); c.fill();
+    c.strokeStyle=P.steelDark; c.stroke();
+  }
+
+  // 5. Trechter onder de vlakke schroefdop (alleen bij aftappen, duidelijk ONDER de ton, NOOIT door motor!)
+  if(opts.trechter){
+    c.fillStyle=P.guard;
+    c.beginPath(); c.moveTo(-26,48); c.lineTo(28,48); c.lineTo(10,82); c.lineTo(-8,82); c.closePath(); c.fill();
+    c.strokeStyle=P.steelDark; c.lineWidth=2; c.stroke();
+    // Waterstraal uit dop in trechter
+    c.fillStyle=P.water; c.fillRect(-4,38,10,48);
+  }
+
+  // 6. Blokkeerwig / vergrendeling bij stilstaande ton
+  if(opts.blokkeer){
+    c.fillStyle=P.yellow;
+    c.beginPath(); c.moveTo(-98,28); c.lineTo(-68,28); c.lineTo(-83,8); c.closePath(); c.fill();
+    c.strokeStyle=P.steelDark; c.stroke();
+  }
+
+  // 7. Stalen bedieningskastje op eigen steun naast de opening: sleutel + tijdklok ACHTER klep, RODE NOODSTOP ALTIJD VRIJ!
+  if(opts.kastje!==false){
+    // Steunpoot
+    c.fillStyle=P.steelDark; c.fillRect(-208,-42,10,110);
+    // Stalen kastje
+    c.fillStyle=P.box; c.fillRect(-236,-108,66,76);
+    c.strokeStyle=P.steelDark; c.lineWidth=2; c.strokeRect(-236,-108,66,76);
+    // Klep (dicht of open) over sleutel + tijdklok
+    if(opts.klepOpen){
+      c.fillStyle="#2a313b"; c.fillRect(-230,-98,54,40);
+      // Sleutel & tijdklok zichtbaar
+      c.fillStyle=opts.sleutelAan?P.yellow:"#9aa4b2";
+      c.beginPath(); c.arc(-214,-78,7,0,Math.PI*2); c.fill();
+      c.fillStyle="#fff"; c.beginPath(); c.arc(-190,-78,10,0,Math.PI*2); c.fill();
+      c.strokeStyle=P.steelDark; c.beginPath(); c.moveTo(-190,-78); c.lineTo(-190,-85); c.stroke();
+      // Opengeklapte klep erboven
+      c.fillStyle=P.guard; c.fillRect(-230,-116,54,14); c.strokeRect(-230,-116,54,14);
+    } else {
+      c.fillStyle=P.guard; c.fillRect(-230,-98,54,40); c.strokeRect(-230,-98,54,40);
+    }
+    // RODE NOODSTOP BUITEN DE KLEP (onderaan kastje / vrij op gele kraag) — ALTIJD VRIJ!
+    c.fillStyle=P.yellow; c.beginPath(); c.arc(-203,-46,13,0,Math.PI*2); c.fill();
+    c.fillStyle=P.red; c.beginPath(); c.arc(-203,-46,9,0,Math.PI*2); c.fill();
+  }
+  c.restore();
+}
+
+function tekenBadge(c,P,tekst){
+  c.save();
+  c.font="bold 18px system-ui,sans-serif";
+  var w=c.measureText(tekst).width+28;
+  c.fillStyle=P.badgeBg; c.strokeStyle=P.yellow; c.lineWidth=2;
+  c.beginPath(); c.roundRect(18,16,w,38,10); c.fill(); c.stroke();
+  c.fillStyle=P.badgeInk; c.fillText(tekst,32,41);
+  c.restore();
+}
+
+function teken(idx,u){
+  var P=palet(), c=ctx;
+  c.clearRect(0,0,960,540);
+  var sc=SCENES[idx];
+
+  // Deel 1 (0..5)
+  if(idx===0){
+    tekenAchtergrond(c,P,true,false);
+    // Teil met handwas op het erf
+    c.fillStyle="#c94b3b";
+    c.beginPath(); c.moveTo(410,360); c.lineTo(590,360); c.lineTo(565,435); c.lineTo(435,435); c.closePath(); c.fill();
+    c.fillStyle=P.water; c.beginPath(); c.ellipse(500,362,84,18,0,0,Math.PI*2); c.fill();
+    c.fillStyle=P.foam;
+    for(var i=0;i<6;i++){ c.beginPath(); c.arc(455+i*18,360+Math.sin(u*8+i)*3,9,0,Math.PI*2); c.fill(); }
+  } else if(idx===1){
+    tekenAchtergrond(c,P,true,false);
+    tekenMachine(c,P,{x:520,y:360,rot:u*3});
+  } else if(idx===2){
+    tekenAchtergrond(c,P,true,false);
+    tekenMachine(c,P,{x:520,y:360});
+  } else if(idx===3){
+    tekenAchtergrond(c,P,true,false);
+    tekenMachine(c,P,{x:500,y:360});
+    // Watercontainers naast machine
+    [710,770].forEach(function(wx){
+      c.fillStyle="#2980d9"; c.beginPath(); c.roundRect(wx,335,46,95,8); c.fill();
+      c.fillStyle="#fff"; c.fillRect(wx+14,325,18,12);
+    });
+  } else if(idx===4){
+    tekenAchtergrond(c,P,true,false);
+    tekenMachine(c,P,{x:520,y:360,rot:u*2,water:true,schuim:true});
+    // Waslijn rechts met kleding
+    c.strokeStyle=P.steelDark; c.lineWidth=2;
+    c.beginPath(); c.moveTo(720,210); c.lineTo(930,220); c.stroke();
+    ["#e76f51","#2a9d8f","#e9c46a"].forEach(function(col,k){
+      c.fillStyle=col; c.fillRect(745+k*56,214,36,48);
+    });
+  } else if(idx===5){
+    tekenAchtergrond(c,P,true,true);
+    tekenMachine(c,P,{x:480,y:355});
+  }
+  // Deel 2 (6..13): bouwen
+  else if(idx===6){
+    // Werkbank met stalen buizen 30x30 en zaag
+    tekenAchtergrond(c,P,false,false);
+    c.fillStyle="#8c6239"; c.fillRect(190,320,580,26); c.fillRect(215,346,24,115); c.fillRect(720,346,24,115);
+    c.fillStyle=P.steel; c.fillRect(240,298,470,22); c.strokeStyle=P.steelDark; c.strokeRect(240,298,470,22);
+    // Zaag beweegt heen en weer
+    var sx=475+Math.sin(u*14)*26;
+    c.fillStyle="#c0cad6"; c.fillRect(sx-50,260,100,14);
+    c.fillStyle=P.yellow; c.fillRect(sx+45,252,32,28);
+  } else if(idx===7){
+    // Lasser last frame op betonvloer + vonken
+    tekenAchtergrond(c,P,false,false);
+    tekenMachine(c,P,{x:480,y:360,wielen:false,ton:false,motor:false,kastje:false});
+    // Lasvonken op lasnaad
+    c.fillStyle="#fff3a1";
+    for(var v=0;v<10;v++){
+      var a=u*12+v*0.65, rad=10+((u*40+v*7)%36);
+      c.beginPath(); c.arc(355+Math.cos(a)*rad,348+Math.sin(a)*rad,3,0,Math.PI*2); c.fill();
+    }
+  } else if(idx===8){
+    tekenAchtergrond(c,P,false,false);
+    tekenMachine(c,P,{x:480,y:360,ton:false,motor:false,kastje:false});
+  } else if(idx===9){
+    // Close-up motor hoog langs de ton met spatkap
+    tekenAchtergrond(c,P,false,false);
+    tekenMachine(c,P,{x:480,y:370,kastje:false});
+    // Markeer motor + spatkap met gele cirkel
+    c.strokeStyle=P.yellow; c.lineWidth=4; c.setLineDash([8,6]);
+    c.beginPath(); c.arc(518,262,62,0,Math.PI*2); c.stroke(); c.setLineDash([]);
+  } else if(idx===10){
+    tekenAchtergrond(c,P,false,false);
+    tekenMachine(c,P,{x:480,y:360,kastje:false,rot:u*2});
+  } else if(idx===11){
+    // Kastje met klep (sleutel/tijdklok erachter) en rode noodstop ALTIJD VRIJ
+    tekenAchtergrond(c,P,false,false);
+    tekenMachine(c,P,{x:520,y:360,klepOpen:u>0.35});
+    c.strokeStyle=P.red; c.lineWidth=4;
+    c.beginPath(); c.arc(317,314,24,0,Math.PI*2); c.stroke();
+  } else if(idx===12){
+    // Zonnepaneel op dak, accu binnen, kabel in beschermbuis
+    tekenAchtergrond(c,P,true,false);
+    // Accukast binnen in huis
+    c.fillStyle="#2b3a4a"; c.fillRect(150,275,58,52);
+    c.fillStyle=P.yellow; c.fillRect(160,285,38,12);
+    // Beschermbuis over vloer naar machine
+    c.strokeStyle=P.yellow; c.lineWidth=7;
+    c.beginPath(); c.moveTo(208,322); c.lineTo(276,348); c.lineTo(312,348); c.stroke();
+    tekenMachine(c,P,{x:530,y:360});
+  } else if(idx===13){
+    tekenAchtergrond(c,P,true,true);
+    tekenMachine(c,P,{x:480,y:355});
+  }
+  // Deel 3 (14..20): gebruik
+  else if(idx===14){
+    tekenAchtergrond(c,P,true,false);
+    tekenMachine(c,P,{x:510,y:360,water:u>0.4,klepOpen:false,sleutelAan:false});
+    // Watercontainer gietend bij opening
+    c.fillStyle="#2980d9"; c.fillRect(280,265,42,72);
+    if(u>0.35){ c.fillStyle=P.water; c.fillRect(322,285,78,10); }
+  } else if(idx===15){
+    tekenAchtergrond(c,P,true,false);
+    tekenMachine(c,P,{x:520,y:360,water:true,klepOpen:true,sleutelAan:u>0.45});
+  } else if(idx===16){
+    tekenAchtergrond(c,P,true,false);
+    tekenMachine(c,P,{x:520,y:360,water:true,schuim:true,klepOpen:true,sleutelAan:true,rot:u*6});
+  } else if(idx===17){
+    // Noodstop ingedrukt -> ton stopt direct
+    tekenAchtergrond(c,P,true,false);
+    tekenMachine(c,P,{x:520,y:360,water:true,schuim:true,klepOpen:true,sleutelAan:false,rot:0});
+    c.strokeStyle=P.red; c.lineWidth=6;
+    c.beginPath(); c.arc(317,314,34+Math.sin(u*10)*4,0,Math.PI*2); c.stroke();
+  } else if(idx===18){
+    // Klaar: 1) sleutel uit/eruit, 2) ton staat stil, 3) blokkeren
+    tekenAchtergrond(c,P,true,false);
+    tekenMachine(c,P,{x:520,y:360,water:true,schuim:true,klepOpen:false,sleutelAan:false,blokkeer:u>0.4});
+  } else if(idx===19){
+    // Trechter onder de vlakke dop (ver weg van motor!), dop los, water naar put
+    tekenAchtergrond(c,P,true,true);
+    tekenMachine(c,P,{x:500,y:355,water:u<0.75,dopLos:true,trechter:true,blokkeer:true});
+  } else if(idx===20){
+    // Was in kleine delen + lange grijper voor laatste sok
+    tekenAchtergrond(c,P,true,false);
+    tekenMachine(c,P,{x:520,y:360,blokkeer:true});
+    // Lange grijper in opening
+    c.strokeStyle=P.steel; c.lineWidth=6;
+    c.beginPath(); c.moveTo(270,312); c.lineTo(430,322); c.stroke();
+    // Laatste sok
+    c.fillStyle="#e76f51"; c.beginPath(); c.arc(434,322,10,0,Math.PI*2); c.fill();
+  }
+
+  // Deel 1: altijd duidelijk "Nog niet gebouwd – ontwerp" in beeld
+  if(sc.deel===1) tekenBadge(c,P,UI[L].ontwerp);
+}
+
+// Knoppen koppelen
+$("btn-thema").onclick=function(){ zetThema(!dark); };
+$("btn-alles").onclick=function(){ startDeel(0); };
+$("btn-still-toggle").onclick=function(){
+  stillMode=!stillMode;
+  $("btn-still-toggle").textContent=stillMode?UI[L].stilAan:UI[L].stilUit;
+  $("btn-still-toggle").setAttribute("aria-pressed",String(stillMode));
+};
+$("btn-prev").onclick=function(){ if(curIdx>0) gaNaar(curIdx-1,playing); };
+$("btn-next").onclick=function(){ if(curIdx<SCENES.length-1) gaNaar(curIdx+1,playing); };
+$("btn-play").onclick=function(){
+  playing=!playing;
+  updateSpelerUI();
+  if(playing){ lastTs=0; speelZinAudio(curIdx); if(!rafId) rafId=requestAnimationFrame(lus); }
+  else stopAudio();
+};
+$("btn-sub").onclick=function(){ showSub=!showSub; updateSpelerUI(); };
+$("btn-snd").onclick=function(){ soundOn=!soundOn; if(!soundOn) stopAudio(); else if(playing) speelZinAudio(curIdx); updateSpelerUI(); };
+$("btn-menu").onclick=function(){
+  playing=false; playerActive=false; stopAudio();
+  $("player-view").classList.add("hide");
+  $("menu-view").classList.remove("hide");
+};
+$("sd-ja").onclick=function(){ $("save-data-box").classList.add("hide"); $("menu-view").classList.remove("hide"); };
+$("sd-stil").onclick=function(){ stillMode=true; $("save-data-box").classList.add("hide"); $("menu-view").classList.remove("hide"); vulUI(); };
+
+// Init
+vulUI();
+zetThema(dark);
+laadStemLijst();
+
+if(saveData&&!qs.get("zin")){
+  $("menu-view").classList.add("hide");
+  $("save-data-box").classList.remove("hide");
+}
+
+// Deep-link voor tests en directe start (?deel=1|2|3 of ?zin=1..21&sub=1)
+if(qs.get("sub")==="1") showSub=true;
+if(qs.get("zin")){
+  var z=parseInt(qs.get("zin"),10);
+  if(z>=1&&z<=21){ playerActive=true; $("menu-view").classList.add("hide"); $("player-view").classList.remove("hide"); gaNaar(z-1,false); teken(z-1,0.65); }
+} else if(qs.get("deel")){
+  var d=parseInt(qs.get("deel"),10);
+  if(d>=1&&d<=3) startDeel(d-1);
+}
+
+window.__WASFILM={aantal:SCENES.length,ga:(i)=>{playerActive=true;$("menu-view").classList.add("hide");$("player-view").classList.remove("hide");gaNaar(i,false);teken(i,0.65);}};
+})();
+</script>
+</body>
+</html>
