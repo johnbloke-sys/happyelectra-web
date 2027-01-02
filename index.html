@@ -1,6 +1,48 @@
 <!doctype html><html><head>
 <script>/* 0.261: deel-adres ?scherm=... opent het juiste scherm */(function(){try{var q=new URLSearchParams(location.search),k=q.get('scherm');if(k&&!location.hash){q.delete('scherm');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+'#'+k.replace(/[^a-z0-9\/_-]/gi,''));}}catch(_){}})();</script><meta charset=utf8>
 <script>
+const startZinnen={
+  intro:["Wij helpen jongvolwassenen in Afrika een eigen start-up te beginnen. Zij verhuren machines voor wassen, naaien en koken in hun eigen wijk.", "We help young adults in Africa start their own businesses renting out machines for washing, sewing and cooking in their neighbourhood."],
+  status:["Er draait nog geen start-up. Onze Alles-Kokers op netstroom worden al gebruikt. De andere machines moeten we nog bouwen.", "No start-up is running yet. Our grid-powered All-Cookers are already in use. We still have to build the other machines."],
+  city:["Tik op je stad", "Tap your city"],
+  missing:["Mijn stad staat er niet bij", "My city is not listed"],
+  write:["Schrijf John welke stad", "Tell John which city"],
+  browse:["Rondkijken zonder stad", "Explore without a city"],
+  question:["Wat wil je doen?", "What would you like to do?"],
+  startup:["Een start-up beginnen", "Start a start-up"],
+  paid:["Geld verdienen met een taak", "Earn money with a task"],
+  build:["Bouwen of repareren", "Build or repair"],
+  trade:["Elektricien, monteur, lasser", "Electrician, mechanic, welder"],
+  machines:["Wassen, naaien of koken", "Wash, sew or cook"],
+  ask:["Vraag of schrijf ons", "Ask us or write to us"],
+  ama:["Vraag het Ama", "Ask Ama"],
+  contact:["Contact", "Contact"],
+  wash:["Wassen", "Washing"],
+  sewing:["Naaien", "Sewing"],
+  cooking:["Koken", "Cooking"],
+  one:["Leer je wijk kennen met betaalde taken.", "Get to know your neighbourhood through paid tasks."],
+  two:["Vorm een klein team.", "Form a small team."],
+  three:["Bouw en test de eerste machine.", "Build and test the first machine."],
+  four:["Vind je eerste klanten.", "Find your first customers."],
+  five:["Rol uit in je eigen wijk.", "Expand in your own neighbourhood."],
+  now:["Nu kan alleen stap 1.", "Only step 1 is possible now."],
+  begin:["Begin met stap 1", "Start with step 1"],
+  enterprise:["Ik wil sociaal ondernemen", "I want to start a social enterprise"],
+  expert:["Ik heb een vak: kijk mee met een ontwerp", "I have a trade: review a design"],
+  review:["Geef tips over een machine.", "Suggest improvements to a machine."],
+  give:["Geef geld of bied je tijd aan.", "Donate money or offer your time."],
+  family:["Vraag wat zij in hun wijk nodig hebben.", "Ask what they need in their neighbourhood."],
+  join:["Vertel wat je kunt en wilt doen.", "Tell us what you can and want to do."],
+  opinion:["Vertel wat u ervan vindt", "Tell us what you think"],
+  calm:["Doe rustig mee", "Join at your own pace"],
+  gift:["Geef iets", "Make a gift"]
+};
+function startZin(k){
+  const [nl,en]=startZinnen[k], taal=window.curUILang?.();
+  return taal==='nl'?nl:window.TRX?.(en,taal==='tw'?'en':taal)||en;
+}
+function startStappen(){return ['one','two','three','four','five'].map(startZin);}
+function startDoel(){return startZin('intro')+' '+startZin('status');}
 function contactTaal(en,fr,es,sw){
  const l=window.curUILang?.();
  return ({fr,es,sw,su:fr})[l]||en;
@@ -268,7 +310,8 @@ body.washon.focuson #washwrap{margin-top:4px!important}
 body.washpaused #washwrap{display:none!important}
 body.washpaused #focusback{position:fixed!important;top:auto!important;bottom:18px;left:50%;transform:translateX(-50%);margin:0;max-width:none;z-index:10050}
 body.washpaused #focusback button{border-radius:999px!important;box-shadow:0 6px 18px rgba(0,0,0,.28);padding:12px 28px;background:#2a78d6!important;background-image:none!important;color:#fff!important}
-</style><title>Hi Happy Electra – Solar washing, sewing and cooking start-ups</title><meta name="description" content="We work with young adults in Africa on solar washing, solar sewing and solar cooking. Our grid-powered All-Cookers are already in use; we still have to build the rest."><meta property="og:type" content="website"><meta property="og:site_name" content="Hi Happy Electra"><meta property="og:title" content="Hi Happy Electra – Solar washing, sewing and cooking"><meta property="og:description" content="Working together in Africa on solar washing, sewing and cooking. Our All-Cookers are already in use; we still have to build the rest."><meta property="og:url" content="https://happyelectra.africa/"><meta property="og:image" content="https://happyelectra.africa/og/start.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="800"><meta property="og:image:height" content="420"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Hi Happy Electra – Solar washing, sewing and cooking"><meta name="twitter:description" content="Working together in Africa on solar washing, sewing and cooking. Our All-Cookers are already in use; we still have to build the rest."><meta name="twitter:image" content="https://happyelectra.africa/og/start.jpg"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0f766e"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><style id="v122tap">/* 0.122: alle knoppen minstens 44 px hoog (makkelijk tikken op telefoon) */
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Hi Happy Electra", "url": "https://happyelectra.africa/", "logo": "https://happyelectra.africa/icon-512.png", "description": "We help young adults in Africa start small businesses renting out machines for washing, sewing and cooking. No start-up runs yet: join the first ones."}</script>
+<title>Hi Happy Electra - Start-ups in Africa on solar power: washing, sewing, cooking</title><meta name="description" content="We help young adults in Africa start small businesses renting out machines for washing, sewing and cooking. No start-up runs yet: join the first ones."><meta property="og:type" content="website"><meta property="og:site_name" content="Hi Happy Electra"><meta property="og:title" content="Hi Happy Electra - Start-ups in Africa on solar power: washing, sewing, cooking"><meta property="og:description" content="We help young adults in Africa start small businesses renting out machines for washing, sewing and cooking. No start-up runs yet: join the first ones."><meta property="og:url" content="https://happyelectra.africa/"><meta property="og:image" content="https://happyelectra.africa/og/start.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="800"><meta property="og:image:height" content="420"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Hi Happy Electra - Start-ups in Africa on solar power: washing, sewing, cooking"><meta name="twitter:description" content="We help young adults in Africa start small businesses renting out machines for washing, sewing and cooking. No start-up runs yet: join the first ones."><meta name="twitter:image" content="https://happyelectra.africa/og/start.jpg"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0f766e"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><style id="v122tap">/* 0.122: alle knoppen minstens 44 px hoog (makkelijk tikken op telefoon) */
 #washwrap .qnavrow button,.dcbox summary,#washwrap .focusbar .btn,#focusback button,header .tools .seg.lang button,#lang-toggle,header .tools .seg:not(.lang),.chgbtn{min-height:44px!important}
 .v122fee td,.v122fee th{padding:4px 2px!important;white-space:normal!important}.v122fee tr>*:first-child{width:34%}
 #washwrap .cbtn,#washwrap .citybtn,.citybtn,#washwrap button.btn{min-height:44px}
@@ -3697,7 +3740,7 @@ window.__themaVerf=paintTheme; document.getElementById("th-light").onclick=()=>s
 function askTxt(h){ const d=document.createElement("div"); d.innerHTML=h; return (d.textContent||"").replace(/\s+/g," ").trim(); }
 const FAQ_GROUPS = () => NL() ? [
   {t:"Algemeen", qs:[
-    ["Wat is Hi Happy Electra?", "Hi Happy Electra is een klein initiatief met gezinnen en werkplaatsen in Afrika. Onze Alles-Kokers op netstroom worden al gebruikt. De wasmachine, de naaimachine op zon en het koken op zon moeten we nog bouwen. De wijk denkt mee over het ontwerp, de prijs, de regels en wat er met de opbrengst gebeurt."],
+    ["Wat is Hi Happy Electra?", startDoel()],
     ["Wat kost een abonnement?", "De prijzen zijn richtprijzen uit ons rekenmodel. Alleen de Alles-Kokers op netstroom worden al gebruikt. De andere prijzen zijn voor apparaten die we nog moeten bouwen. Het plan is dat gezinnen per week achteraf betalen met mobiel geld. Wasvrouwen betalen dan per teil achteraf aan Mama en iemand uit de familie, met mobiel geld of contant. Er is geen schuld of aanbetaling. Onderhoud en reparatie zitten erbij. Data Collectors meten de kosten per stad. <button type=\"button\" class=\"faq-link\" data-open-prijs=\"1\">Bekijk de prijslijst</button>"],
     ["In welke steden werken jullie?", "We beginnen waar mensen meedoen. We verzamelen gegevens in 8 steden: Kumasi, Kitale, Conakry, Dakar, Lagos (Nigeria), Nairobi (Kenia), Kampala (Oeganda) en Kigali (Rwanda). Zo ontdekken we snel wat in elke stad echt werkt."],
     ["Waar blijven mijn antwoorden en mijn code?", "Je krijgt op deze telefoon één vaste code van 4 tekens, zonder naam. Je antwoorden worden veilig op je telefoon bewaard en automatisch verstuurd zodra je internet hebt. Wil je later iets vragen of laten weghalen, noem dan alleen die code."],
@@ -3734,7 +3777,7 @@ const FAQ_GROUPS = () => NL() ? [
     ["Wat als mijn internet op straat wegvalt?", "Geen probleem: je antwoorden worden direct op je telefoon opgeslagen en pas verstuurd zodra je weer verbinding hebt."]
   ]},
   {t:"Bouwer & jongvolwassene", qs:[
-    ["Kan ik zelf een start-up beginnen?", "Dat is ons doel, maar het kan nu nog niet. Een start-up is een klein, nieuw bedrijf. Jongvolwassenen verhuren dan in hun eigen wijk een machine voor wassen, naaien of koken. Eerst moet een machine laten zien dat hij goed werkt. Je kunt nu wel beginnen met betaalde taken, vanaf 18 jaar. Zo leer je de wijk, de klanten en de techniek kennen."],
+    ["Kan ik zelf een start-up beginnen?", startStappen().join(' ')+' '+startZin('now')],
     ["Wat ga ik bouwen en leer ik er iets van?", "Je bouwt in tweetallen aan het lage, gelaste frame, de ton, de Natte Kleding Pers en de elektra. Zo leer je werken met zonnestroom."],
     ["Hoe werkt de vergoeding bij het bouwen?", "Elke bouwklus is opgedeeld in kleine taken met vooraf een vaste vergoeding per goedgekeurde taak (gebaseerd op lokale vaktarieven)."],
     ["Moet ik zelf duur gereedschap hebben?", "Nee. Het project betaalt het gereedschap: we huren een boormachine, of kopen er een tweedehands als huren niet kan. Ook boortjes voor staal en handgereedschap koopt het project. Het gereedschap blijft van het project en wordt veilig opgeborgen, zodat de volgende bouwers het ook kunnen gebruiken."],
@@ -3751,7 +3794,7 @@ const FAQ_GROUPS = () => NL() ? [
   ]}
 ] : [
   {t:"General", qs:[
-    ["What is Hi Happy Electra?", "Hi Happy Electra is a small initiative working with families and workshops in Africa. Our grid-powered All-Cookers are already in use. We still need to build the washing machine, the solar sewing machine and the solar cooking equipment. Local people help decide on the design, prices, rules and how to use the income."],
+    ["What is Hi Happy Electra?", startDoel()],
     ["What does a subscription cost?", "The prices are estimates from our model. Only the grid-powered All-Cookers are already in use. The other prices are for equipment we still need to build. The plan is for families to pay weekly after use by mobile money. Women who wash clothes for customers would pay Mama and a family member per tub after use, in cash or by mobile money. There is no debt or deposit. Maintenance and repairs are included. Data Collectors check local costs in each city. <button type=\"button\" class=\"faq-link\" data-open-prijs=\"1\">View the price list</button>"],
     ["Which cities do you work in?", "We start where people take part. We collect data in 8 cities: Kumasi, Kitale, Conakry, Dakar, Lagos (Nigeria), Nairobi (Kenya), Kampala (Uganda) and Kigali (Rwanda). That way we quickly learn what truly works in each city."],
     ["Where do my answers and my code go?", "You get one personal 4-character code on this phone, with no name. Your answers are saved safely on your phone and sent automatically when you have internet. If you ever want to ask something or have them removed, just mention your code."],
@@ -3788,7 +3831,7 @@ const FAQ_GROUPS = () => NL() ? [
     ["What if my mobile internet drops on the street?", "No problem: your answers are saved on your phone right away and sent as soon as you are back online."]
   ]},
   {t:"Builder & young adult", qs:[
-    ["Can I start a start-up myself?", "That is our goal, but it is not possible yet. A start-up is a small, new business. Young adults would rent out a machine for washing, sewing or cooking in their own neighbourhood. First a machine has to show that it works well. You can already start with paid tasks, from the age of 18. That way you get to know the neighbourhood, the customers and the technology."],
+    ["Can I start a start-up myself?", startStappen().join(' ')+' '+startZin('now')],
     ["What will I build and what do I learn?", "You work in pairs on the low welded frame, the drum, the Wet Clothes Press and the wiring. You learn to work with solar power."],
     ["How does payment work for building?", "Every job is split into small tasks with a fixed fee agreed in advance per approved task (based on local craft rates)."],
     ["Do I need my own expensive tools?", "No. The project pays for the tools: we rent a drill, or buy a second-hand one if renting is not possible. The project also buys steel drill bits and hand tools. The tools stay with the project and are stored safely, so the next builders can use them too."],
@@ -5068,10 +5111,10 @@ function atelierIdeaal(nl){ var P=function(h,x){ return '<li><b>'+h+'</b> '+x+'<
   :P('At least 3 tailors,','preferably 4, in one place or right next to each other. One Solar Sewing Hub has 4 connections.')+P('Their own cast-iron sewing machines,','with a treadle or a separate motor, such as Butterfly or Singer. Plastic and industrial machines do not fit.')+P('Enough customers:','they sew on at least 4 days a week.')+P('Often no electricity.','That is where solar power helps most.')+P('A sunny roof','or a sturdy spot of about 2.3 by 1.2 metres, without shade in the middle of the day.')+P('A dry place that can be locked,','close to the machines, for the battery box.')+P('A contact person','aged 18 or older with a smartphone, who is there almost every day.')+P('An owner','who agrees to a solar panel on the roof.'))+'</ul>'; }
 function doelHtml(){ return (window.HE_STAND?window.HE_STAND.blok('doel'):'')+doelHtml0(); /* 0.372 */ }
 /* 0.404 (John 27-12): start-ups met jongvolwassenen, en de geldteller uit kas.js */
-function startupHtml(nl){ return '<section class="rbox kgroen startupdoel"><h3><span class="hico hico-plant" aria-hidden="true"></span>'+(nl?'Ons doel: start-ups met jongvolwassenen':'Our goal: start-ups with young adults')+'</h3>'
- +'<p>'+(nl?'Een start-up is een klein, nieuw bedrijf. Wij willen jongvolwassenen in Afrika helpen om er samen een te beginnen, in hun eigen wijk. Zij verhuren dan machines voor wassen, naaien of koken. Buren betalen voor het gebruik en hoeven niets te kopen.':'A start-up is a small, new business. We want to help young adults in Africa start one together, in their own neighbourhood. They would rent out machines for washing, sewing or cooking. Neighbours pay for the use and do not have to buy anything.')+'</p><ol style="margin:6px 0 0 18px;padding:0">'
- +(nl?['<b>Nu:</b> je zoekt mee naar goede plekken. Je krijgt een vergoeding per taak.','<b>Daarna:</b> een groep uit de wijk bouwt en test de eerste machine. Wij betalen de taken en het materiaal.','<b>Werkt de machine goed?</b> Dan kan er een start-up groeien, met mensen uit de wijk zelf.']:['<b>Now:</b> you help to find good places. You get a fee per task.','<b>After that:</b> a small group from the neighbourhood builds and tests the first machine. We pay for the tasks and the materials.','<b>Does the machine work well?</b> Then a start-up can grow, with people from the neighbourhood itself.']).map(function(x){return '<li>'+x+'</li>'}).join('')
- +'</ol><p class="note">'+(nl?'Er draait nu nog geen start-up. Eerst moet een machine laten zien dat hij goed werkt.':'No start-up is running yet. First a machine has to show that it works well.')+'</p></section>'; }
+function startupHtml(){
+ return '<section class="rbox kgroen startupdoel"><h3><span class="hico hico-plant" aria-hidden="true"></span>'+startZin('startup')+'</h3>'
+   +'<p>'+startDoel()+'</p><ol><li>'+startStappen().join('</li><li>')+'</li></ol><p>'+startZin('now')+'</p></section>';
+}
 window.__startupHtml=startupHtml;
 function kasHtml(nl){ var k=window.HE_KAS; if(!k) return ''; var lg=(window.curUILang&&window.curUILang())||'nl', nf=function(v){ return Number(v).toLocaleString({nl:'nl-NL',fr:'fr-FR',es:'es-ES',su:'fr-FR'}[lg]||'en-GB',{useGrouping:'always'}); }; var r=function(a,b){ return '<tr><td>'+a+'</td><td style="text-align:right;white-space:nowrap"><b>€ '+nf(b)+'</b></td></tr>'; };
  return '<section class="rbox kasnu"><h3>'+(nl?'Hoeveel geld is er nu?':'How much money is there now?')+'</h3><table style="width:100%;max-width:420px">'+r(nl?'Gekregen aan giften':'Received in gifts',k.ontvangen)+r(nl?'Uitgegeven':'Spent',k.uitgegeven)+r(nl?'Nog over':'Still left',k.ontvangen-k.uitgegeven)+'</table><p class="note">'+(nl?'Zo stond het op ':'This was the amount on ')+k.datum+'.</p><p>'+(nl?'Dit geld is voor de vergoedingen van mensen die een taak doen, en voor materiaal. We geven het niet als lening en we delen het niet uit.':'This money is for the fees of people who do a task, and for materials. We do not lend it and we do not hand it out.')+'</p></section>'; }
