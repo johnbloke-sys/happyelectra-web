@@ -19,7 +19,7 @@
       && /^(\.\.\/|\/|index\.html)([?#].*)?$/.test(a.getAttribute('href')||'');
   }
   var stijl=document.createElement('style');
-  stijl.textContent='#he-zoek,#he-start{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;box-sizing:border-box;background:#fff;color:#1d2340;border:1px solid #9aa7b8;border-radius:14px;font:600 15px/1 system-ui,sans-serif;text-decoration:none;position:relative;z-index:60}#he-startrij{display:flex;justify-content:flex-start;padding:8px 10px;width:100%;box-sizing:border-box;flex:0 0 auto}.he-oud{display:none!important}';
+  stijl.textContent='#he-zoek,#he-start{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;box-sizing:border-box;background:#fff;color:#1d2340;border:1px solid #9aa7b8;border-radius:14px;font:600 15px/1 system-ui,sans-serif;text-decoration:none;position:relative;z-index:60}#he-startrij{display:flex;justify-content:flex-start;padding:8px 10px;width:100%;box-sizing:border-box;flex:0 0 auto}#he-zoek svg,#he-start svg{width:22px;height:22px;min-width:0;flex:none;margin:0;background:none;border-radius:0}.he-oud{display:none!important}';
   function ruim(){ Array.prototype.forEach.call(document.querySelectorAll('a[href]'),function(a){ if(isOud(a)) a.classList.add('he-oud'); }); }
   function lijn(){
     var rij=document.getElementById('he-startrij');
