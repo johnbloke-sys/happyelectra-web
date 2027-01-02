@@ -329,12 +329,12 @@ details summary{min-height:44px;display:list-item;padding-top:10px;padding-botto
 .s7ok{margin:12px 0 0;font-weight:600}
 </style>
 <script src="modules.js?v=0.469"></script>
-<script src="interface/team.js"></script>
-<script src="interface/dc-prijzen.js?v=0.469"></script>
+<script defer src="interface/team.js"></script>
+<script>window.heDcPrijzen=function(cb){if(window.HE_DC_RONDES){if(cb)cb();return;}var q=window._heDcQ||(window._heDcQ=[]);if(cb)q.push(cb);if(window._heDcL)return;window._heDcL=1;var s=document.createElement("script");s.src="interface/dc-prijzen.js?v=0.469";s.onload=s.onerror=function(){window._heDcL=0;q.splice(0).forEach(function(f){try{f();}catch(e){}});};document.head.appendChild(s);};</script>
 <script src="kas.js?v=0.469"></script><script src="steden.js?v=0.469"></script><script>if(!window.HE_STEDEN)document.write('<script src="steden.js?v=0.469&p=2"><\/script>')</script>
 <script defer src="kraam/knop.js?v=0.469"></script>
-<script defer src="kraam/prijs.js?v=0.469"></script><script src="veilig.js?v=0.469"></script><script src="kaarttaal.js?v=0.469"></script><script src="stand.js?v=0.469"></script><script src="stem.js?v=0.469"></script><script src="bundel.js?v=0.469"></script><script src="labels.js?v=0.469"></script><script src="rekenhart.js?v=0.469"></script><script src="teller.js?v=0.469"></script>
-<script src="games/punten.js?v=0.469"></script><script src="wassom.js?v=0.469"></script><script src="veranderd.js?v=0.469"></script><script src="mijlpalen.js?v=0.469"></script><script src="taaltickets.js?v=0.469"></script>
+<script defer src="kraam/prijs.js?v=0.469"></script><script defer src="veilig.js?v=0.469"></script><script defer src="kaarttaal.js?v=0.469"></script><script defer src="stand.js?v=0.469"></script><script src="stem.js?v=0.469"></script><script defer src="bundel.js?v=0.469"></script><script defer src="labels.js?v=0.469"></script><script src="rekenhart.js?v=0.469"></script><script defer src="teller.js?v=0.469"></script>
+<script defer src="games/punten.js?v=0.469"></script><script src="wassom.js?v=0.469"></script><script defer src="veranderd.js?v=0.469"></script><script src="mijlpalen.js?v=0.469"></script><script defer src="taaltickets.js?v=0.469"></script>
 <script>/* 0.176 (besluit John 12-12): één bron. RKB(blok, sleutel, reserve) = basis uit het Rekenhart; RKnl/RKen = getal met komma of punt */
 window.RKB=function(b,k,d){ try{ var x=window.HE_REKENHART[b][k]||window.HE_REKENHART.heet[k]; return (x&&typeof x.basis==="number"&&isFinite(x.basis))?x.basis:d; }catch(e){ return d; } };
 window.RKK=function(){ try{ var s=window.HE_STEDEN.lijst.kumasi.koers; if(s>0) return s; }catch(e){} try{ var k=window.HE_REKENHART.algemeen.koers.basis; if(k>0) return k; }catch(e){} try{ var k2=window.HE_REKENHART.koers; if(k2>0) return k2; }catch(e){} return 13; };
@@ -3715,6 +3715,8 @@ function trOne(n,l){ const v=n.nodeValue; if(!v||v.trim().length<3) return; cons
 function paintCur(){ const row=document.querySelector(".cityrow"); if(!row) return; let el=document.getElementById("curseg"); if(!el){ el=document.createElement("div"); el.className="seg"; el.id="curseg"; el.style.alignSelf="center"; el.innerHTML='<button type="button" data-cu="local"></button><button type="button" data-cu="eur">€</button>'; row.appendChild(el); el.querySelectorAll("button").forEach(b=>b.onclick=()=>{ curPref=b.dataset.cu; applyAll(); }); }
   el.hidden=!cityPicked||NL(); el.querySelector('[data-cu="local"]').textContent=cityPicked?SYM():""; el.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.cu===curPref))); }
 function applyAll(){
+ /* Eerst de taalknop: curUILang leest die, anders blijft de vorige taal staan. */
+  ["en","es","fr","nl","su","sw","tw"].forEach(l=>document.getElementById("lang-"+l).setAttribute("aria-pressed",String(uiLang===l)));
  if(window.__filmT) window.__startTekst();
   CUR=(NL()||!cityPicked||curPref==="eur"||roles.some(r=>r==="giver"||r==="gh_nl"||r==="jong_nl"))?"eur":"ghs"; /* 30-10-2026: Nederlandse rollen altijd in euro */ /* 30-10-2026: zonder gekozen stad altijd euro */
   document.documentElement.lang=uiLang;
@@ -3724,7 +3726,6 @@ function applyAll(){
   { const mh=document.querySelector('[data-t="meansH"]'); if(mh&&roles.includes("john")&&lang!=="tw") mh.textContent=t("meansJ"); }
   
   document.getElementById("rules").innerHTML=rulesHTML(); if(window.__renderCL) window.__renderCL(); else document.getElementById("modelstamp").textContent=t("stamp")+modelStamp.replace("(version ","("+({nl:"versie ",es:"versión ",fr:"version ",sw:"toleo ",tw:"version ",su:"version "}[uiLang]||"version ")); try{ buildAsk(); }catch(e){}
-  ["en","es","fr","nl","su","sw","tw"].forEach(l=>document.getElementById("lang-"+l).setAttribute("aria-pressed",String(uiLang===l)));
   paintCity(); paintCur(); buildRoles(); buildGhTip(); buildKnobs(); update();
   try{ if(window.__onLangRefresh) window.__onLangRefresh(); }catch(e){}
   try{ if(window.__draw7) window.__draw7(); }catch(e){}
@@ -5395,6 +5396,7 @@ function prijsKaarten(tickets,q){
   'DC-T4':['Bellen en WhatsApp','Calls and WhatsApp','Appels et WhatsApp','Llamadas y WhatsApp','Simu na WhatsApp'],
   'DC-T6':['AliExpress','AliExpress','AliExpress','AliExpress','AliExpress']
  };
+ if(!window.HE_DC_RONDES){ if(window.heDcPrijzen) window.heDcPrijzen(function(){ try{ render(); }catch(e){} }); return tickets; }
  return tickets.flatMap(t=>{
   const rondes=HE_DC_RONDES.rondes(stad(),t.num);
   if(!rondes.length)return [t];
@@ -6018,6 +6020,7 @@ function dcPriceListPanel(curQ){
  var nl=NL();
  var box=el('div','');
  var focusBom=dcListState.openBom||''; /* 0.91 (verzoek John): een geopend materiaal staat alleen op het scherm */
+ if(!window.HE_DC_RONDES){ if(window.heDcPrijzen) window.heDcPrijzen(function(){ try{ render(); }catch(e){} }); return box; }
  const ronde=HE_DC_RONDES.rondes(stad(),st.fromDC||'').find(r=>r.n===(st.prijsRonde||1));
  const sleutel=['wash_prijs85',stad(),bezoekersCode(),st.fromDC,ronde?.n].join(':');
  const catalogus=ronde?ronde.lijst.map(r=>{
@@ -8974,17 +8977,24 @@ setTimeout(draw,400);
   };
   window.adNLsync=function(){
     var doel=document.getElementById('adNL');
-    if(doel) doel.hidden=false;
+    if(doel){
+      doel.hidden=false;
+      if(doel.offsetParent===null && !document.getElementById('sitekaart')) return;
+    }
     window.heLees(function(){ window.adNLsync(); },doel);
   };
-  // De bestaande serviceworker bewaart ook later opgevraagde bestanden.
+  // De bestaande serviceworker bewaart ook later opgevraagde bestanden, pas nadat het startscherm rustig geladen is.
   if(navigator.serviceWorker){
     navigator.serviceWorker.ready.then(function(){
       function bewaar(){
-        if(!bezig&&!window.heVerhaal) fetch(bron,{priority:'low'}).catch(function(){});
+        if(bezig||window.heVerhaal) return;
+        if(navigator.connection&&navigator.connection.saveData) return;
+        if(window.HE_PROFIEL&&window.HE_PROFIEL.weinig&&window.HE_PROFIEL.weinig()) return;
+        fetch(bron,{priority:'low'}).catch(function(){});
       }
-      if(navigator.serviceWorker.controller) bewaar();
-      else navigator.serviceWorker.addEventListener('controllerchange',bewaar,{once:true});
+      function plan(){ setTimeout(bewaar,8000); }
+      if(navigator.serviceWorker.controller) plan();
+      else navigator.serviceWorker.addEventListener('controllerchange',plan,{once:true});
     });
   }
   var OPEN7=false;
